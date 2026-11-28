@@ -99,12 +99,20 @@ var VO={k:'ct_esther_mute',au:null,srv:null,unl:false,
  muted:function(){try{return localStorage.getItem(this.k)==='1'}catch(e){return false}},
  setMute:function(m){try{localStorage.setItem(this.k,m?'1':'0')}catch(e){}if(m)this.stop()},
  unlock:function(){if(this.unl)return;this.unl=true;try{this.au=new Audio();this.au.playsInline=true;this.au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';var p=this.au.play();if(p&&p.catch)p.catch(function(){})}catch(e){}try{if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}},
- stop:function(){try{if(this.au){this.au.pause()}}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}},
+ stop:function(){this.gen=(this.gen||0)+1;try{if(this.au){this.au.onended=null;this.au.pause()}}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}},
  clean:function(t){return String(t||'').replace(/<[^>]*>/g,' ').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim().slice(0,600)},
- say:function(t){if(this.muted())return;t=this.clean(t);if(!t)return;this.stop();var self=this;
+ say:function(t){if(this.muted())return;t=this.clean(t);if(!t)return;this.stop();var self=this,gen=(this.gen=(this.gen||0)+1);
   if(this.srv===false){this.local(t);return}
-  var done=false,to=setTimeout(function(){if(!done){done=true;self.srv=false;self.local(t)}},4000);
-  fetch('/api/app/esther/speak',{method:'POST',headers:{'Content-Type':'application/json','X-CT-App':'1'},credentials:'same-origin',body:JSON.stringify({text:t})}).then(function(r){var ct=r.headers.get('content-type')||'';if(!r.ok||ct.indexOf('audio')<0)throw 0;if(done)throw 0;clearTimeout(to);to=setTimeout(function(){if(!done){done=true;self.local(t)}},25000);return r.blob()}).then(function(b){if(done)return;done=true;clearTimeout(to);self.srv=true;if(!self.au){self.au=new Audio();self.au.playsInline=true}self.au.src=URL.createObjectURL(b);var p=self.au.play();if(p&&p.catch)p.catch(function(){self.local(t)})}).catch(function(){if(done)return;done=true;clearTimeout(to);self.srv=false;self.local(t)})},
+  var parts=(t.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g)||[t]).map(function(x){return x.trim()}).filter(Boolean),out=[];
+  /* merge very short bits so each request is a natural phrase */
+  parts.forEach(function(x){if(out.length&&(out[out.length-1].length<40))out[out.length-1]+=' '+x;else out.push(x)});
+  var get=function(x){return fetch('/api/app/esther/speak',{method:'POST',headers:{'Content-Type':'application/json','X-CT-App':'1'},credentials:'same-origin',body:JSON.stringify({text:x})}).then(function(r){var ct=r.headers.get('content-type')||'';if(!r.ok||ct.indexOf('audio')<0)throw 0;return r.blob()})};
+  var i=0,next=null,first=true,timer=setTimeout(function(){if(first&&gen===self.gen){first=false;self.srv=false;self.local(t)}},6000);
+  var playOne=function(p){p.then(function(b){if(gen!==self.gen)return;if(first){first=false;clearTimeout(timer);self.srv=true}else if(self.srv===false)return;
+     if(!self.au){self.au=new Audio();self.au.playsInline=true}var a=self.au;a.onended=function(){if(gen!==self.gen)return;if(i<out.length){playOne(next);i++;next=i<out.length?get(out[i]):null}};
+     a.src=URL.createObjectURL(b);var pr=a.play();if(pr&&pr.catch)pr.catch(function(){})})
+   .catch(function(){if(gen!==self.gen)return;if(first){first=false;clearTimeout(timer);self.srv=false;self.local(out.slice(i-1).join(' '))}})};
+  var p0=get(out[0]);i=1;next=i<out.length?get(out[i]):null;playOne(p0)},
  local:function(t){try{if(!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(t),vs=speechSynthesis.getVoices()||[];var pick=null,pref=/Samantha|Ava|Allison|Susan|Zira|Jenny|Aria|Google US English|Victoria|Karen/i;for(var i=0;i<vs.length;i++){if(/^en(-|_)US/i.test(vs[i].lang)&&pref.test(vs[i].name)){pick=vs[i];break}}if(!pick)for(var j=0;j<vs.length;j++){if(/^en/i.test(vs[j].lang)){pick=vs[j];break}}if(pick)u.voice=pick;u.lang='en-US';u.rate=1;u.pitch=0.95;speechSynthesis.speak(u)}catch(e){}}};
 function spIcon(){return VO.muted()?'&#128263;':'&#128266;'}
 function answer(q,from){if(busy)return;busy=true;var qq=box&&box.querySelector('.ctal-q');if(qq)qq.hidden=true;bub(q,'me');var typing=bub('Esther is typing…','');var s=st(),done=function(r){busy=false;if(typing)typing.remove();
