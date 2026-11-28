@@ -106,7 +106,7 @@ function answer(q,from){if(busy)return;busy=true;var qq=box&&box.querySelector('
   C().api('POST','/api/app/alex',{q:q.slice(0,500),screen:from||'',plan:s.plan}).then(function(j){if(!t)return;clearTimeout(t);if(j&&j.ok&&j.answer)done({answer:j.answer,go:j.go,how:j.how,src:'ai'});else if(j&&j.ok&&j.unknown)done(null);else loc()}).catch(function(){if(t){clearTimeout(t);loc()}})}
  else setTimeout(loc,450)}
 
-function open(from){css();if(box)return;box=document.createElement('div');box.className='ctal';
+function open(from){css();if(box)return;var _bp=document.getElementById('ctalb');if(_bp)_bp.remove();box=document.createElement('div');box.className='ctal';
  box.innerHTML='<div class="ctal-s" role="dialog" aria-label="Ask Esther"><div class="ctal-h"><img src="/assets/toon/esther-head.jpg" alt=""><div><b>Esther</b><small>Chief of staff, ClaimTract</small></div><button class="ctal-x" aria-label="Close">&times;</button></div><div class="ctal-m"></div><div class="ctal-q"></div><div class="ctal-sg" hidden></div><form class="ctal-f"><input placeholder="Ask Esther about the ClaimTract app" maxlength="300" enterkeyhint="send"><button aria-label="Send">&#10148;</button></form></div>';
  document.body.appendChild(box);
  var L=null;try{L=JSON.parse(localStorage.getItem(K_LOG)||'null')}catch(e){}
@@ -118,12 +118,16 @@ function open(from){css();if(box)return;box=document.createElement('div');box.cl
  if(box.__cat)box.querySelector('.ctal-q').hidden=true;box.querySelector('.ctal-q').innerHTML=Q.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('');
  box.addEventListener('click',function(e){if(e.target===box||e.target.closest('.ctal-x')){close();return}
   if(e.target.closest('[data-alhs]')){hsHow();ev('alex_homescreen',{});return}
-  var g=e.target.closest('[data-algo]');if(g){var k=g.dataset.algo;close();try{if(k==='introgate'&&window.ctIntroGate)window.ctIntroGate(function(){});else if(k==='cardvideos'&&window.ctCardVideos)window.ctCardVideos();else C().go(k)}catch(x){}ev('alex_go',{to:k});return}
+  var g=e.target.closest('[data-algo]');if(g){var k=g.dataset.algo;close();backPill(from);try{if(k==='introgate'&&window.ctIntroGate)window.ctIntroGate(function(){});else if(k==='cardvideos'&&window.ctCardVideos)window.ctCardVideos();else C().go(k)}catch(x){}ev('alex_go',{to:k});return}
   var q=e.target.closest('.ctal-q button');if(q){if(/everything|what can i say/i.test(q.textContent)){bub(q.textContent,'me');catShow();save();return}answer(q.textContent,from)}});
  box.querySelector('.ctal-f input').addEventListener('input',function(){var sg=box.querySelector('.ctal-sg'),L=catFind(this.value);if(!L.length){sg.hidden=true;sg.innerHTML='';return}sg.innerHTML=catRows(L);sg.hidden=false});
  box.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var i=box.querySelector('input'),v=i.value.trim();if(!v)return;i.value='';var sg=box.querySelector('.ctal-sg');sg.hidden=true;answer(v,from)});
  try{var S2=st();if(S2.R&&S2.ME)C().api('GET','/api/app/alex/inbox').then(function(j){if(j&&j.ok&&j.items&&box)j.items.forEach(function(it){bub('Following up on your question about '+(it.topic||'that')+': '+it.answer,'',it.go||null)});if(j&&j.items&&j.items.length)save()}).catch(function(){})}catch(e){}
  document.documentElement.style.overflow='hidden';ev('alex_open',{from:from||''})}
+function backPill(from){try{var o=document.getElementById('ctalb');if(o)o.remove();var st=document.getElementById('ctalbs');if(!st){st=document.createElement('style');st.id='ctalbs';st.textContent='#ctalb{position:fixed;left:12px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:99990;display:flex;align-items:center;gap:7px;padding:5px 6px 5px 5px;border-radius:99px;background:#111;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.28);animation:ctalbIn .25s ease-out}#ctalb img{width:28px;height:28px;border-radius:50%;object-fit:cover}#ctalb button{all:unset;cursor:pointer}#ctalb .x{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:14px;margin-left:2px}@keyframes ctalbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}';document.head.appendChild(st)}
+ var p=document.createElement('div');p.id='ctalb';p.innerHTML='<button class="go" aria-label="Back to Esther" style="display:flex;align-items:center;gap:7px"><img src="/assets/toon/esther-head.jpg" alt="">&lsaquo; Back to Esther</button><button class="x" aria-label="Dismiss">&times;</button>';document.body.appendChild(p);
+ var kill=function(){if(p.parentNode)p.remove()},t=setTimeout(kill,45000);
+ p.querySelector('.go').addEventListener('click',function(){clearTimeout(t);kill();open(from);ev('alex_back',{})});p.querySelector('.x').addEventListener('click',function(){clearTimeout(t);kill()})}catch(e){}}
 function close(){if(box){save();box.remove();box=null}document.documentElement.style.overflow=''}
 window.ctAlex=open;
 document.addEventListener('click',function(e){var t=e.target.closest('[data-alex]');if(!t)return;e.preventDefault();e.stopPropagation();open(t.dataset.alex)},true);
