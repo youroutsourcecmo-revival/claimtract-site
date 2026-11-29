@@ -1,0 +1,51 @@
+/* Corner Esther: a green-screen clip keyed live on a canvas, standing in the lower-right corner.
+   Works on every phone (no alpha-video support needed). Ezekiel 11/29.
+   ctEstherClip({src, poster, host, id, onEnd}) -> element; el.stop() removes it. */
+(function(){
+ var CSS='.ctx-e{position:absolute;right:0;bottom:0;width:44%;max-width:260px;aspect-ratio:1/1;z-index:440;pointer-events:auto;transition:opacity .45s,transform .45s;-webkit-tap-highlight-color:transparent}'+
+  '.ctx-e.out{opacity:0;transform:translateY(12px);pointer-events:none}'+
+  '.ctx-e canvas{width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}'+
+  '.ctx-e .x{position:absolute!important;top:6%;right:16%;flex:none!important;width:26px!important;height:26px!important;min-height:0!important;border:0;border-radius:50%!important;background:rgba(0,0,0,.6)!important;color:#fff!important;font:700 15px/26px Inter,sans-serif!important;text-align:center;cursor:pointer;padding:0!important}'+
+  '.ctx-e .snd{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:none;align-items:center;gap:5px;background:rgba(0,0,0,.7);color:#fff;font:700 11.5px Inter,sans-serif;border-radius:14px;padding:6px 10px;white-space:nowrap}'+
+  '.ctx-e.muted .snd{display:flex}'+
+  '.ctx-e.paused canvas{opacity:.75}'+
+  '@media (min-width:700px){.ctx-e{width:30%}}';
+ function css(){if(document.getElementById('ctx-e-css'))return;var s=document.createElement('style');s.id='ctx-e-css';s.textContent=CSS;document.head.appendChild(s)}
+
+ function key(ctx,w,h){
+  var im=ctx.getImageData(0,0,w,h),d=im.data,i,r,g,b,m,s,a;
+  for(i=0;i<d.length;i+=4){
+   r=d[i];g=d[i+1];b=d[i+2];m=r>b?r:b;s=g-m;
+   if(s>14&&g>60){a=1-(s-14)/34;if(a<0)a=0;d[i+3]=a*a*255|0}
+   if(g>m)d[i+1]=m;   /* take the green tint off her edges */
+  }
+  ctx.putImageData(im,0,0);
+ }
+
+ window.ctEstherClip=function(o){
+  css();o=o||{};var host=o.host||document.getElementById('app')||document.body;
+  if(o.id){var old=document.getElementById(o.id);if(old&&old.stop)old.stop()}
+  var el=document.createElement('div');el.className='ctx-e';if(o.id)el.id=o.id;if(o.bottom)el.style.bottom=o.bottom;
+  el.innerHTML='<canvas width="360" height="360" aria-label="Esther, chief of staff, explaining this screen"></canvas><button class="x" type="button" aria-label="Close Esther">&times;</button><div class="snd">&#128264; Tap to hear Esther</div>';
+  var cv=el.querySelector('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true}),v=document.createElement('video'),raf=0,done=false;
+  v.src=o.src;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.crossOrigin='anonymous';
+  if(o.poster){var p=new Image();p.onload=function(){if(v.currentTime===0){ctx.drawImage(p,0,0,360,360);key(ctx,360,360)}};p.src=o.poster}
+  function draw(){if(done)return;if(v.readyState>=2){ctx.clearRect(0,0,360,360);ctx.drawImage(v,0,0,360,360);key(ctx,360,360)}raf=requestAnimationFrame(draw)}
+  function stop(){if(done)return;done=true;cancelAnimationFrame(raf);try{v.pause()}catch(_){}el.classList.add('out');setTimeout(function(){el.remove()},480)}
+  el.stop=stop;
+  function go(muted){v.muted=!!muted;el.classList.toggle('muted',!!muted);return v.play()}
+  v.addEventListener('playing',function(){el.classList.remove('paused')});
+  v.addEventListener('pause',function(){if(!v.ended)el.classList.add('paused')});
+  v.addEventListener('ended',function(){if(o.onEnd)try{o.onEnd()}catch(_){}stop()});
+  v.addEventListener('error',function(){stop()});
+  el.addEventListener('click',function(e){
+   e.stopPropagation();
+   if(e.target.closest('.x')){try{window.track&&track('esther_clip_close',{at:Math.round(v.currentTime)})}catch(_){}stop();return}
+   if(v.muted){v.muted=false;el.classList.remove('muted');if(v.paused)v.play().catch(function(){});return}
+   if(v.paused)v.play().catch(function(){});else v.pause();
+  });
+  host.appendChild(el);draw();
+  go(false).catch(function(){go(true).catch(function(){})});
+  return el;
+ };
+})();
