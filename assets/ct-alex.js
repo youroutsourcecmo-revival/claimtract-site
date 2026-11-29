@@ -61,10 +61,20 @@ var CAT=[
  ['Grow','insights','Insights','Which shares bring you calls','insights stats views'],
  ['Grow','earn','Referrals','$25 a month for every adjuster you bring','referral earn 25'],
  ['Grow','edit','Your profile','Your photo, name and details on every card','edit photo name profile headshot'],
- ['Grow','plans','\u{1F451} ClaimTract Pro','Your assistant picks up while you’re on a roof','pro upgrade plans crown trial']
+ ['Grow','plans','\u{1F451} ClaimTract Pro','Your assistant picks up while you’re on a roof','pro upgrade plans crown trial'],
+ ['Help','human','Talk to a person','Stuck? Tell me what went wrong and a person on the team answers you by the next morning, Florida time.','human person talk help support ticket stuck problem broken someone real']
 ];
 function catRows(L){var g='';return L.map(function(c){var h=(c[0]!==g?'<div class="ctal-ch">'+esc(c[0])+'</div>':'');g=c[0];return h+'<button type="button" class="ctal-r" data-algo="'+c[1]+'"><b>'+esc(c[2])+'</b><small>'+esc(c[3])+'</small></button>'}).join('')}
 function catFind(q){q=q.toLowerCase().trim();if(!q)return [];var w=q.split(/\s+/);return CAT.filter(function(c){var t=(c[2]+' '+c[3]+' '+c[4]).toLowerCase();return w.every(function(x){return t.indexOf(x)>=0})}).sort(function(a,b){var sc=function(c){var t=c[2].toLowerCase(),d=c[3].toLowerCase(),n=0;w.forEach(function(x){if(t.indexOf(x)>=0)n+=3;if(d.indexOf(x)>=0)n+=2});return n};return sc(b)-sc(a)}).slice(0,5)}
+/* Talk to a person (Nov 29): Esther takes the problem and sends it to CloseGPT form "Esther Ticket" (input 3nqzih), whose automation texts Ezekiel. */
+var TKT='https://app.closegpt.ai/api/input/3nqzih/contact?public_key=1ayfBdgvwiJXRH8M1bZu',tmode=false;
+function tStart(){tmode=true;var t='Of course'+cn()+'. Tell me what went wrong, in your own words, and I\'ll get it to a person on the team.';bub(t,'');VO.say(t);save()}
+function tSend(issue){tmode=false;var M=st().ME||{},A=M.adjuster||{},P=M.profile||{},nm=String(A.name||P.name||M.name||'').trim().split(/\s+/),ph=String(P.phone||A.phone||'').replace(/\D/g,'');if(ph.length===10)ph='1'+ph;
+ var body={firstName:nm[0]||'Adjuster',lastName:nm.slice(1).join(' ')||'-',phone:{value:ph?'+'+ph:''},email:{value:A.email||M.email||'no-email@claimtract.app'},issue:String(issue).slice(0,600)};
+ var wait=bub('Sending this to the team…','');
+ fetch(TKT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(wait)wait.remove();if(!(j&&(j.success||j.succeed)))throw 0;var t='Done. A person on the team has it and will answer you by tomorrow morning, Florida time.';bub(t,'');VO.say(t);save();ev('esther_ticket',{ok:1})})
+ .catch(function(){if(wait)wait.remove();var t='I couldn\'t send that just now. Tap the wrench button to report it, and the team will see it.';bub(t,'');VO.say(t);save();ev('esther_ticket',{ok:0})});
+ try{var s=st();if(s.R&&s.ME)C().api('POST','/api/app/alex/unknown',{q:('TICKET: '+issue).slice(0,500),screen:'ticket'})}catch(e){}}
 function catShow(){var m=box&&box.querySelector('.ctal-m');if(!m)return;var d=document.createElement('div');d.className='ctal-b ctal-cat';d.innerHTML='<div class="ctal-ct">Everything in ClaimTract. Tap to jump there.</div>'+catRows(CAT);m.appendChild(d);m.scrollTop=Math.max(0,d.offsetTop-m.offsetTop-60)}
 
 var DEF=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEF=e});
@@ -115,7 +125,7 @@ var VO={k:'ct_esther_mute',au:null,srv:null,unl:false,
   var p0=get(out[0]);i=1;next=i<out.length?get(out[i]):null;playOne(p0)},
  local:function(t){try{if(!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(t),vs=speechSynthesis.getVoices()||[];var pick=null,pref=/Samantha|Ava|Allison|Susan|Zira|Jenny|Aria|Google US English|Victoria|Karen/i;for(var i=0;i<vs.length;i++){if(/^en(-|_)US/i.test(vs[i].lang)&&pref.test(vs[i].name)){pick=vs[i];break}}if(!pick)for(var j=0;j<vs.length;j++){if(/^en/i.test(vs[j].lang)){pick=vs[j];break}}if(pick)u.voice=pick;u.lang='en-US';u.rate=1;u.pitch=0.95;speechSynthesis.speak(u)}catch(e){}}};
 function spIcon(){return VO.muted()?'&#128263;':'&#128266;'}
-function answer(q,from){if(busy)return;busy=true;var qq=box&&box.querySelector('.ctal-q');if(qq)qq.hidden=true;bub(q,'me');var typing=bub('Esther is typing…','');var s=st(),done=function(r){busy=false;if(typing)typing.remove();
+function answer(q,from){if(busy)return;busy=true;var qq=box&&box.querySelector('.ctal-q');if(qq)qq.hidden=true;bub(q,'me');if(tmode){busy=false;tSend(q);return}if(/\b(talk|speak|chat)\s+(to|with)\s+(a\s+)?(human|person|someone|somebody|real person)|\b(need|want)\s+(a\s+)?(human|person|real person)\b|^(human|person|agent|support)$/i.test(q.trim().replace(/[?!.]/g,''))){busy=false;tStart();return}var typing=bub('Esther is typing…','');var s=st(),done=function(r){busy=false;if(typing)typing.remove();
   if(r&&r.answer){bub(r.answer,'',r.go||null);if(r.how)bub(r.how,'tip');VO.say(r.answer+(r.how?' '+r.how:''));ev('alex_answer',{q:q.slice(0,200),src:r.src||'map'})}
   else{bub('Good question'+cn()+'. I don\'t have that one yet, so I\'ve passed it to the team. I\'ll come back to you right here with the answer.','');VO.say('Good question. I don\'t have that one yet, so I\'ve passed it to the team. I\'ll come back to you right here with the answer.');
    try{if(s.R&&s.ME)C().api('POST','/api/app/alex/unknown',{q:q.slice(0,500),screen:from||''})}catch(e){}ev('alex_unknown',{q:q.slice(0,200),screen:from||''})}
@@ -140,7 +150,7 @@ function open(from){css();if(box)return;var _bp=document.getElementById('ctalb')
  if(box.__cat)box.querySelector('.ctal-q').hidden=true;box.querySelector('.ctal-q').innerHTML=Q.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('');
  box.addEventListener('click',function(e){VO.unlock();var sp=e.target.closest('.ctal-sp');if(sp){var m=!VO.muted();VO.setMute(m);sp.innerHTML=spIcon();ev('esther_mute',{on:m});return}if(e.target===box||e.target.closest('.ctal-x')){close();return}
   if(e.target.closest('[data-alhs]')){hsHow();ev('alex_homescreen',{});return}
-  var g=e.target.closest('[data-algo]');if(g){var k=g.dataset.algo;close();backPill(from);try{if(k==='introgate'&&window.ctIntroGate)window.ctIntroGate(function(){});else if(k==='cardvideos'&&window.ctCardVideos)window.ctCardVideos();else C().go(k)}catch(x){}ev('alex_go',{to:k});return}
+  var g=e.target.closest('[data-algo]');if(g){var k=g.dataset.algo;if(k==='human'){tStart();return}close();backPill(from);try{if(k==='introgate'&&window.ctIntroGate)window.ctIntroGate(function(){});else if(k==='cardvideos'&&window.ctCardVideos)window.ctCardVideos();else C().go(k)}catch(x){}ev('alex_go',{to:k});return}
   var q=e.target.closest('.ctal-q button');if(q){if(/everything|what can i say/i.test(q.textContent)){bub(q.textContent,'me');catShow();save();return}answer(q.textContent,from)}});
  box.querySelector('.ctal-f input').addEventListener('input',function(){var sg=box.querySelector('.ctal-sg'),L=catFind(this.value);if(!L.length){sg.hidden=true;sg.innerHTML='';return}sg.innerHTML=catRows(L);sg.hidden=false});
  box.querySelector('form').addEventListener('submit',function(e){e.preventDefault();VO.unlock();var i=box.querySelector('input'),v=i.value.trim();if(!v)return;i.value='';var sg=box.querySelector('.ctal-sg');sg.hidden=true;answer(v,from)});
