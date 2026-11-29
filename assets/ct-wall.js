@@ -5,7 +5,7 @@ var G=[
  ['Gets you found',[['13-page website'],['Get found'],['Google profile kit'],['Search'],['Video hero'],['Read it to me']]],
  ['Wins the homeowner',[['Click to call'],['Text and email me'],['Live chat'],['After-hours replies'],['Bookings'],['Meet links'],['Contact card'],['License Verified badge'],['3 a.m. mode'],['Save to home screen'],['Homeowner tools'],['Claim binder'],['Photo hints'],['"Did this help?"'],['Ask Cedric a question','new','pro'],['Memory jogger','new']]],
  ['Spreads the word',[['Text a homeowner'],['Share card'],['Referrals'],['QR code'],['Door ticketing'],['Print a handout'],['Before-visit text'],['Your videos']]],
- ['Runs your day',[['Edit website'],['What\'s working'],['Email alerts'],['Activity alerts'],['Sophia, your assistant']]]
+ ['Runs your day',[['Edit website'],['What\'s working'],['Email alerts'],['Activity alerts'],['Sophia, your assistant'],['Carrier booking link','new']]]
 ];
 var PAL=['#F59E0B','#EF4444','#8B5CF6','#3B82F6','#10B981','#EC4899','#0F172A'];
 var N=G.reduce(function(a,g){return a+g[1].length},0);
