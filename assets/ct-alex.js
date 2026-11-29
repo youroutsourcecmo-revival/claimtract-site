@@ -73,7 +73,7 @@ function tStart(){tmode=true;tIssue='';var t='Of course'+cn()+'. Tell me what we
 function tStep(q){if(tmode==='phone'){var d=String(q).replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);if(d.length!==10){var t0='I need a 10-digit mobile number so the team can reach you. What\'s your best number?';bub(t0,'');VO.say(t0);save();return}tmode=false;tSend(tIssue,d);return}
  tIssue=String(q);if(!tPhone()){tmode='phone';var t1='Got it. What\'s the best mobile number for the team to reach you?';bub(t1,'');VO.say(t1);save();return}tmode=false;tSend(tIssue,tPhone())}
 function tSend(issue,phd){tmode=false;var M=st().ME||{},A=M.adjuster||{},P=M.profile||{},nm=String(A.name||P.name||M.name||'').trim().split(/\s+/),ph='1'+phd;
- var body={firstName:nm[0]||'Adjuster',lastName:nm.slice(1).join(' ')||'-',phone:{value:'+'+ph},email:{value:A.email||M.email||'no-email@claimtract.app'},issue:String(issue).slice(0,600)};
+ var body={firstName:nm[0]||first()||'Adjuster',lastName:nm.slice(1).join(' ')||'-',phone:{value:'+'+ph},email:{value:A.email||M.email||'no-email@claimtract.app'},issue:String(issue).slice(0,600)};
  var wait=bub('Sending this to the team…','');
  fetch(TKT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(wait)wait.remove();if(!(j&&(j.success||j.succeed)))throw 0;var t='Done. A person on the team has it and will answer you by tomorrow morning, Florida time.';bub(t,'');VO.say(t);save();ev('esther_ticket',{ok:1})})
  .catch(function(){if(wait)wait.remove();var t='I couldn\'t send that just now. Tap the wrench button to report it, and the team will see it.';bub(t,'');VO.say(t);save();ev('esther_ticket',{ok:0})});
