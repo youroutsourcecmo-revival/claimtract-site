@@ -11,7 +11,7 @@ const PAGES=[
  ['Card: contact','/cedric-moore/?watch=card&s=shield'],
  ['Card: door ticket','/cedric-moore/?s=ticket'],
  ['Claim binder','/cedric-moore/?binder=1'],
- ['Free (adjuster home)','/free/']];
+ ['Free (adjuster home)','/free/'],['Builder preview','/free/build/?view=preview']];
 const WIDTHS=(process.env.W||'320,375,414,768').split(',').map(Number);
 (async()=>{const br=await chromium.launch({executablePath:'/usr/bin/google-chrome'});let bad=0;
  for(const w of WIDTHS){const c=await br.newContext({viewport:{width:w,height:w>700?1024:740},deviceScaleFactor:2,isMobile:w<700,hasTouch:true});const p=await c.newPage();

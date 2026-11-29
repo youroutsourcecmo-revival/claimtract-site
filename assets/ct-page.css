@@ -410,3 +410,9 @@ body.pvmode #pv .own{display:none!important}body.pvmode #pv{border:0!important;b
 .pv .hero2.hasv,.smp~.pv .hero2.hasv{padding:calc(56.25vw + 16px) 16px 18px!important}
 .pv .ctf{padding:20px 16px}
 }
+
+/* About folds down like an accordion (Ezekiel 11/29) */
+.pab-ab>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}.pab-ab>summary::-webkit-details-marker{display:none}.pab-ab>summary h3{margin:0!important}.pab-ab>summary .pab-cv{flex:none;width:28px;height:28px;border-radius:50%;background:#23262C;display:grid;place-items:center;transition:transform .25s}.pab-ab>summary .pab-cv::before{content:'';width:8px;height:8px;border-right:2px solid var(--p-ac,#F5A524);border-bottom:2px solid var(--p-ac,#F5A524);transform:translateY(-2px) rotate(45deg)}.pab-ab[open]>summary .pab-cv{transform:rotate(180deg)}.pab-ab .pab-abb{padding-top:8px;animation:pabIn .3s ease-out}@keyframes pabIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Density check fixes (Nov 29): labels at 11px, banner link a real tap target */
+.pab-g i,.pab-x i,.rl{font-size:11px!important}
+.smp a{display:inline-block;padding:5px 2px;margin:-5px 0}
