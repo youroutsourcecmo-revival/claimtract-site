@@ -473,13 +473,13 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 function labOpen(){var o=document.createElement('div');o.className='ssh';var pro=typeof plan!=='undefined'&&plan!=='free'&&plan!=='trial';
  o.innerHTML='<div class="b"><i class="g"></i><b class="t">The Founders Lab <span class="cr">&#128081; PRO</span></b>'+
  '<p>40 public adjusters building the first tool ever made to get us found. Founders don\'t just use ClaimTract. They decide what it becomes.</p>'+
- '<div class="lab"><div><b>Talk to Ezekiel</b><small>Send him a voice note, a short video or a message, any day.</small></div><div><b>Live labs</b><small>Tap "I\'m in" and pick a topic: a tough claim or a feature idea. When five or more founders are in, Ezekiel opens a Google Meet.</small></div><div><b>Your ideas get built</b><small>If it\'s feasible, it goes on the roadmap and gets built, tested by founders first.</small></div></div>'+
+ '<div class="lab"><div><b>Talk to Ezekiel</b><small>Send him a voice note, a short video or a message, any day.</small></div><div><b>Live labs</b><small>Tap "I\'m in" and pick a topic: a tough claim or a feature idea. When five or more founders are in, Ezekiel opens a Google Meet.</small></div><div><b>Ezekiel, I have an idea</b><small>Say it or type it right here. If it\'s feasible, it goes on the roadmap and gets built, tested by founders first.</small></div></div>'+
  '<button class="go2 rm" data-labgo="roadmap">See the roadmap &rsaquo;</button>'+
- (pro?'<div class="two"><button class="go2 sx" data-labgo="talk">Talk to Ezekiel</button><button class="go2" data-labgo="in">I\'m in for the next lab</button></div>':
+ (pro?'<button class="go2 rm" data-labgo="idea" style="background:#111;color:#fff;border-color:#111;margin-top:8px">Ezekiel, I have an idea</button>'+'<div class="two"><button class="go2 sx" data-labgo="talk">Talk to Ezekiel</button><button class="go2" data-labgo="in">I\'m in for the next lab</button></div>':
  '<div class="fm"><b>40 founding members. That\'s all.</b><p>If you can still read this, a founding seat is open: everything, for life, at $99 a month. When the 40th seat fills, sales close to everyone, freemium included. Nobody else gets in until everything on the roadmap is built and battle-tested by the 40 founders.</p><button class="go" data-act="plan" data-p="pro">Start my $1 trial</button><small>14 days for $1. Your freemium website stays yours either way.</small></div>')+'</div>';
  (document.getElementById('app')||document.body).appendChild(o);requestAnimationFrame(function(){o.classList.add('in')});
  function cl(){o.classList.remove('in');setTimeout(function(){o.remove()},250)}
- o.addEventListener('click',function(e){if(e.target===o)return cl();var g=e.target.closest('[data-labgo]');if(g){cl();if(g.dataset.labgo==='roadmap')go('roadmap');else toast('Founders Lab','Coming with your founder seat.')}else if(e.target.closest('[data-act]'))cl()});
+ o.addEventListener('click',function(e){if(e.target===o)return cl();var g=e.target.closest('[data-labgo]');if(g){cl();if(g.dataset.labgo==='roadmap')go('roadmap');else if(g.dataset.labgo==='idea'){setTimeout(function(){window.ctIdea&&window.ctIdea()},260)}else toast('Founders Lab','Coming with your founder seat.')}else if(e.target.closest('[data-act]'))cl()});
  try{track('lab_open',{})}catch(_){}}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-tab="lab"]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();labOpen()},true);
 /* Version label tap (Ezekiel 11/29): what's in this edition and what Sophia is trained on; Esther's explainer video goes on top when rendered */
@@ -1470,7 +1470,7 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==='
 
  var step='menu';
  function draw(){var f=isF();if(!f)step='form';var X='<button class="x" data-w="close" aria-label="Close">&times;</button>';
-  if(step==='menu'){bx.innerHTML=X+'<h2>Founder line to Ezekiel</h2>'+(function(){var on=!!(window.__tog&&window.__tog.xp);return '<button data-w="xp" class="xpr'+(on?' on':'')+'"><i></i><span>Explainer videos <b>'+(on?'On':'Off')+'</b></span></button>'})()+'<div class="menu"><button data-w="bug">Something\'s broken</button><button data-w="idea" class="y">I have an idea</button><button data-w="vid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>Record a video for Ezekiel</button><button data-w="road">See the Roadmap &rarr;</button></div>';return}
+  if(step==='menu'){bx.innerHTML=X+'<h2>Founder line to Ezekiel</h2>'+(function(){var on=!!(window.__tog&&window.__tog.xp);return '<button data-w="xp" class="xpr'+(on?' on':'')+'"><i></i><span>Explainer videos <b>'+(on?'On':'Off')+'</b></span></button>'})()+'<div class="menu"><button data-w="bug">Something\'s broken</button><button data-w="vid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>Record a video for Ezekiel</button><button data-w="road">See the Roadmap &rarr;</button></div>';return}
   var hasSR=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
   bx.innerHTML=X+'<h2>'+(f?'<button class="bk2" data-w="menu" aria-label="Back">&lsaquo;</button>':'')+(f?(kind==='bug'?'Something\'s broken':'I have an idea'):'Report a problem')+'</h2>'+
   '<textarea id="wrt" placeholder="'+(kind==='bug'?'What did you tap, and what happened?':'What should it do for you?')+'"></textarea>'+
@@ -1489,6 +1489,7 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==='
  function show(){draw();wrxPlay(kind)}
  function stopRec(){if(rec){try{rec.stop()}catch(e){}rec=null}var m=bx.querySelector('.mic');if(m){m.classList.remove('rec');m.lastChild.textContent='Tap to talk'}}
  function open(){kind='bug';step='menu';sh.classList.add('on');draw();lg('wrench','opened')}
+ window.ctIdea=function(){kind='idea';step='form';sh.classList.add('on');show();lg('lab','idea')};
  window.ctIdea=function(topic){kind='idea';step='form';sh.classList.add('on');draw();var ta=bx.querySelector('#wrt');if(ta){ta.value='About "'+topic+'": ';try{ta.focus()}catch(_){}}lg('wrench','roadmap_idea')};
  function close(){stopRec();wrxStop();sh.classList.remove('on')}
  /* Movable FAB: drag anywhere inside the app, position remembered; a tap still opens it */
