@@ -14,6 +14,6 @@ var v=document.getElementById('v'),fr=document.getElementById('fr'),W=null,cv=do
 function draw(){var w=v.videoWidth,h=v.videoHeight>>1;if(w){if(off.width!==w){off.width=w;off.height=h*2;cv.width=w;cv.height=h}ox.drawImage(v,0,0);var c=ox.getImageData(0,0,w,h),m=ox.getImageData(0,h,w,h),a=c.data,b=m.data;for(var i=0;i<a.length;i+=4)a[i+3]=b[i];cx.putImageData(c,0,0)}if(!v.paused&&!v.ended)raf=requestAnimationFrame(draw)}
 v.addEventListener('playing',function(){cancelAnimationFrame(raf);draw()});
 document.getElementById('go').onclick=function(){this.remove();v.currentTime=0;v.play()};
-v.addEventListener('timeupdate',function(){if(!W&&v.currentTime>6.4){W=ctWall(fr,{behind:1,size:29,step:120});W.show()}if(W&&v.duration&&v.duration-v.currentTime<.8&&!W.h){W.h=1;W.hide()}});
+v.addEventListener('timeupdate',function(){if(!W&&v.currentTime>6.4){W=ctWall(fr,{behind:1,size:29,step:850});W.show()}if(W&&v.duration&&v.duration-v.currentTime<.8&&!W.h){W.h=1;W.hide()}});
 v.addEventListener('ended',function(){var b=document.createElement('button');b.className='go';b.textContent='↻ Replay';b.onclick=function(){b.remove();W=null;v.currentTime=0;v.play()};fr.appendChild(b)});
 </script></body></html>
