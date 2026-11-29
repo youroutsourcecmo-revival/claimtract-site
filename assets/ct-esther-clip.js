@@ -9,6 +9,7 @@
   '.ctx-e .snd{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:none;align-items:center;gap:5px;background:rgba(0,0,0,.7);color:#fff;font:700 11.5px Inter,sans-serif;border-radius:14px;padding:6px 10px;white-space:nowrap}'+
   '.ctx-e.muted .snd{display:flex}'+
   '.ctx-e.paused canvas{opacity:.75}'+
+  '.ctx-e.lft{left:0;right:auto;max-width:200px}.ctx-e.lft .x{right:auto;left:16%}'+
   '@media (min-width:700px){.ctx-e{width:30%}}';
  function css(){if(document.getElementById('ctx-e-css'))return;var s=document.createElement('style');s.id='ctx-e-css';s.textContent=CSS;document.head.appendChild(s)}
 
@@ -25,12 +26,12 @@
  window.ctEstherClip=function(o){
   css();o=o||{};var host=o.host||document.getElementById('app')||document.body;
   if(o.id){var old=document.getElementById(o.id);if(old&&old.stop)old.stop()}
-  var el=document.createElement('div');el.className='ctx-e';if(o.id)el.id=o.id;if(o.bottom)el.style.bottom=o.bottom;
-  el.innerHTML='<canvas width="360" height="360" aria-label="Esther, chief of staff, explaining this screen"></canvas><button class="x" type="button" aria-label="Close Esther">&times;</button><div class="snd">&#128264; Tap to hear Esther</div>';
+  var CW=o.cw||360,CH=o.ch||360;var el=document.createElement('div');el.className='ctx-e'+(o.side==='left'?' lft':'');if(o.id)el.id=o.id;if(o.bottom)el.style.bottom=o.bottom;if(o.width)el.style.width=o.width;el.style.aspectRatio=CW+'/'+CH;
+  var who=o.who||'Esther';el.innerHTML='<canvas width="'+CW+'" height="'+CH+'" aria-label="'+who+'"></canvas><button class="x" type="button" aria-label="Close">&times;</button><div class="snd">&#128264; Tap to hear '+who+'</div>';
   var cv=el.querySelector('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true}),v=document.createElement('video'),raf=0,done=false;
   v.src=o.src;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.crossOrigin='anonymous';
-  if(o.poster){var p=new Image();p.onload=function(){if(v.currentTime===0){ctx.drawImage(p,0,0,360,360);key(ctx,360,360)}};p.src=o.poster}
-  function draw(){if(done)return;if(v.readyState>=2){ctx.clearRect(0,0,360,360);ctx.drawImage(v,0,0,360,360);key(ctx,360,360)}raf=requestAnimationFrame(draw)}
+  if(o.poster){var p=new Image();p.onload=function(){if(v.currentTime===0){ctx.drawImage(p,0,0,CW,CH);key(ctx,CW,CH)}};p.src=o.poster}
+  function draw(){if(done)return;if(v.readyState>=2){ctx.clearRect(0,0,CW,CH);ctx.drawImage(v,0,0,CW,CH);key(ctx,CW,CH)}raf=requestAnimationFrame(draw)}
   function stop(){if(done)return;done=true;cancelAnimationFrame(raf);try{v.pause()}catch(_){}el.classList.add('out');setTimeout(function(){el.remove()},480)}
   el.stop=stop;
   function go(muted){v.muted=!!muted;el.classList.toggle('muted',!!muted);return v.play()}
@@ -45,7 +46,7 @@
    if(v.paused)v.play().catch(function(){});else v.pause();
   });
   host.appendChild(el);draw();
-  go(false).catch(function(){go(true).catch(function(){})});
+  if(o.muted)go(true).catch(function(){});else go(false).catch(function(){go(true).catch(function(){})});
   return el;
  };
 })();
