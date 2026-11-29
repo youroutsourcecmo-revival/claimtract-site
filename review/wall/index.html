@@ -2,16 +2,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>body{margin:0;min-height:100vh;background:#1b1d22;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Inter,sans-serif;color:#cfd3da;gap:12px;padding:16px;box-sizing:border-box}
 .fr{position:relative;width:min(390px,92vw);aspect-ratio:9/16;max-height:86vh;border-radius:34px;overflow:hidden;background:#F3F2EE;box-shadow:0 0 0 10px #0b0c0e,0 30px 60px rgba(0,0,0,.5)}
-.fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;mix-blend-mode:multiply}
 .go{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(0,0,0,.35);border:0;color:#fff;font:800 16px Inter;cursor:pointer}
 small{font-size:12px}.tag{font:700 10px Inter;letter-spacing:.08em;color:#F5A524}</style></head><body>
 <div class="tag">SCRATCH · TOOL WALL AS A LIVE LAYER · NOT LIVE IN THE APP YET</div>
 <div class="fr" id="fr"><video id="v" src="/assets/sophia-tools-v3.mp4" playsinline preload="auto"></video><button class="go" id="go">&#9654; Tap to play</button></div>
 <small>The wall comes in after the logo and the office shot, then fades before the genie pour.</small>
-<script src="/assets/ct-wall.js?v=2"></script>
+<script src="/assets/ct-wall.js?v=3"></script>
 <script>
 var v=document.getElementById('v'),fr=document.getElementById('fr'),W=null;
 document.getElementById('go').onclick=function(){this.remove();v.currentTime=0;v.play()};
-v.addEventListener('timeupdate',function(){if(!W&&v.currentTime>6.4){W=ctWall(fr);W.show()}if(W&&v.duration&&v.duration-v.currentTime<.8&&!W.h){W.h=1;W.hide()}});
+v.addEventListener('timeupdate',function(){if(!W&&v.currentTime>6.4){W=ctWall(fr,{behind:1,size:29,step:120});W.show()}if(W&&v.duration&&v.duration-v.currentTime<.8&&!W.h){W.h=1;W.hide()}});
 v.addEventListener('ended',function(){var b=document.createElement('button');b.className='go';b.textContent='↻ Replay';b.onclick=function(){b.remove();W=null;v.currentTime=0;v.play()};fr.appendChild(b)});
 </script></body></html>
