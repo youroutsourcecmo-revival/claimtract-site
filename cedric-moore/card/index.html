@@ -303,13 +303,13 @@ class Component extends DCLogic {
     this.hush(); const tk = (this.tk = (this.tk || 0) + 1);
     const msgs = this.aiMsgs(text);
     if (!this.sid) this.sid = 'sc_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    this.setState({ flowOpts: [], want: null, flowEnd: null, busy: true, thread: (this.state.thread || []).concat([{ me: true, t: text }]) });
+    this.setState({ flowOpts: [], want: null, flowEnd: null, busy: true, thread: text ? (this.state.thread || []).concat([{ me: true, t: text }]) : (this.state.thread || []) });
     setTimeout(() => { if (this.tk === tk) this.setState({ flowTyping: true }); }, 400);
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const to = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, 15000);
     fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, messages: msgs }), signal: ctl ? ctl.signal : undefined })
       .then((r) => { if (!r.ok) throw 0; return r.json(); })
       .then((j) => { clearTimeout(to); const rep = j && (j.reply || j.message || ''); if (!rep) throw 0; this.ai = true; if (this.tk === tk) this.aiShow(String(rep), tk); })
-      .catch(() => { clearTimeout(to); if (this.tk !== tk) return; this.ai = false; const th = (this.state.thread || []).slice(0, -1); this.setState({ flowTyping: false, busy: false, thread: th }); fallback(); });
+      .catch(() => { clearTimeout(to); if (this.tk !== tk) return; this.ai = false; const th = text ? (this.state.thread || []).slice(0, -1) : (this.state.thread || []); this.setState({ flowTyping: false, busy: false, thread: th }); fallback(); });
   }
   aiShow(rep, tk) {
     const parts = rep.replace(/\r/g, '').split(/\n\s*\n+/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
@@ -327,7 +327,7 @@ class Component extends DCLogic {
       if (/\b(photo|picture|pic)\b/.test(low) && /\?|send|snap|take/.test(low)) { this.setState({ busy: false, want: 'photo', wantNext: null, flowEnd: 'camera' }); return; }
       const q = (last.match(/[^.!?]*\?\s*$/) || [''])[0].trim();
       const yn = /^(is|are|do|does|did|has|have|had|would|could|can|was|were|will|should)\b/i.test(q);
-      this.setState({ busy: false, flowOpts: yn ? [['Yes', null], ['No', null]] : [] });
+      this.setState({ busy: false, flowOpts: [] });
     }, at);
   }
   rescue() { const tk = (this.tk = (this.tk || 0) + 1); this.flowGo('ask', tk); }
@@ -366,7 +366,7 @@ class Component extends DCLogic {
   sendPhoto() { if (this.state.want !== 'photo') return; if (this.state.wantNext === null) { this.aiTurn('[Photo sent]', () => this.rescue()); return; } this.flowPick('Photo sent', this.state.wantNext); }
   pickLine(l) { this.unlock(); this.hush(); const start = TREE.starts[l] || ('test_' + ['roof', 'sink', 'appl', 'toilet', 'ac', 'smell', 'floor'][this.state.open]); const tk = (this.tk = (this.tk || 0) + 1);
     this.setState({ line: l, flow: true, thread: [], flowOpts: [], flowEnd: null, flowTyping: false, want: null });
-    setTimeout(() => { if (this.tk === tk) this.flowGo(start, tk); }, 450); }
+    setTimeout(() => { if (this.tk !== tk) return; if (this.ai === false) this.flowGo(start, tk); else this.aiTurn(null, () => { const t2 = (this.tk = (this.tk || 0) + 1); this.flowGo(start, t2); }); }, 450); }
   renderVals() {
     const s = this.state; const ah = s.video === 'ah';
     const CH = s.open >= 0 || s.fading >= 0 || !!s.scrolledDown;
