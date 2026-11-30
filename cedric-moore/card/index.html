@@ -251,20 +251,25 @@ class Component extends DCLogic {
     if (!a) { this.speakLive(text); return; }
     if (!this.au) { this.playing = false; return; }
     this.playing = true; const au = this.au; clearTimeout(this.stopT);
-    const go = () => { try { au.currentTime = a[0]; const p = au.play(); if (p && p.then) p.then(() => this.setState({ aud: 'playing' })).catch((er) => { this.playing = false; this.setState({ aud: 'blocked: ' + (er && er.name) }); }); } catch (e) { this.playing = false; return; } this.stopT = setTimeout(() => { try { au.pause(); } catch (e) {} this.next(); }, a[1] * 1000 + 120); };
+    const go = () => { try { au.currentTime = a[0]; const p = au.play(); if (p && p.then) p.then(() => this.setState({ aud: 'playing' })).catch((er) => { this.playing = false; this.setState({ aud: 'blocked: ' + (er && er.name) }); }); } catch (e) { this.playing = false; return; } const end = a[0] + a[1] + 0.05, t0 = Date.now(); clearInterval(this.watchT); this.watchT = setInterval(() => { if (au.currentTime >= end || Date.now() - t0 > a[1] * 1000 + 9000) { clearInterval(this.watchT); try { au.pause(); } catch (e) {} this.next(); } }, 40); };
     if (au.readyState >= 1) go(); else au.addEventListener('loadedmetadata', go, { once: true });
+  }
+  voiceFor(text) {
+    this.vc = this.vc || {};
+    if (!this.vc[text]) this.vc[text] = fetch(AI_SPEAK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, text: text }) })
+      .then((r) => { const ct = r.headers.get('content-type') || ''; if (!r.ok || ct.indexOf('audio') < 0) throw 0; return r.blob(); });
+    return this.vc[text];
   }
   speakLive(text) {
     if (this.spk === false) { this.next(); return; }
     this.playing = true; const g = (this.spg = (this.spg || 0) + 1);
-    fetch(AI_SPEAK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, text: text }) })
-      .then((r) => { const ct = r.headers.get('content-type') || ''; if (!r.ok || ct.indexOf('audio') < 0) throw 0; return r.blob(); })
+    this.voiceFor(text)
       .then((b) => { if (g !== this.spg) return; if (!this.au2) { this.au2 = new Audio(); this.au2.playsInline = true; } const a2 = this.au2; a2.onended = () => { if (g === this.spg) this.next(); }; a2.src = URL.createObjectURL(b); const pr = a2.play(); if (pr && pr.catch) pr.catch(() => this.next()); })
       .catch(() => { this.spk = false; if (g === this.spg) this.next(); });
   }
   quiet() { try { document.querySelectorAll('video').forEach((v) => { if (!v.paused) v.pause(); }); } catch (e) {} }
   say(text) { this.quiet(); if (this.state.muted || !this.au) return; if (this.playing) this.q.push(text); else this.playNow(text); }
-  hush() { try { this.q = []; clearTimeout(this.stopT); this.spg = (this.spg || 0) + 1; if (this.au) this.au.pause(); if (this.au2) this.au2.pause(); this.playing = false; } catch (e) {} }
+  hush() { try { this.q = []; clearTimeout(this.stopT); clearInterval(this.watchT); this.spg = (this.spg || 0) + 1; if (this.au) this.au.pause(); if (this.au2) this.au2.pause(); this.playing = false; } catch (e) {} }
   dur(text) { const a = AUD[text]; return a ? a[1] : Math.max(1.5, text.split(' ').length * 0.33); }
   flowGo(key, tk) {
     const node = TREE.nodes[key]; let at = 0;
@@ -309,6 +314,7 @@ class Component extends DCLogic {
   aiShow(rep, tk) {
     const parts = rep.replace(/\r/g, '').split(/\n\s*\n+/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
     let at = 0; this.setState({ flowTyping: false });
+    if (!this.state.muted && this.spk !== false) parts.forEach((line) => { if (!AUD[line]) this.voiceFor(line).catch(() => {}); });
     parts.forEach((line, i) => {
       if (i > 0) { setTimeout(() => { if (this.tk === tk) this.setState({ flowTyping: true }); }, at); at += 900; }
       setTimeout(() => { if (this.tk !== tk) return; this.setState({ flowTyping: false, thread: (this.state.thread || []).concat([{ me: false, t: line }]) }); this.say(line); }, at);
