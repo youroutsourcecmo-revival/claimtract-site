@@ -45,9 +45,9 @@ button{font-family:inherit}
 <img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:{{photo}};height:{{photo}};border-radius:50%;object-fit:cover;border:2px solid {{cA}};flex:none;transition:width 0.55s cubic-bezier(.4,0,.2,1),height 0.55s cubic-bezier(.4,0,.2,1)">
 <div style="display:flex;flex-direction:column;gap:{{nmGap}};min-width:0">
 <div style="font-size:{{nmSize}};font-weight:700;transition:font-size 0.55s cubic-bezier(.4,0,.2,1)">Cedric Moore</div>
-<a href="#verify" style="display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:{{cBd}};border:1px solid {{cA}};color:{{cA}};border-radius:14px;padding:{{bdPad}};font-size:{{bdSize}};font-weight:600;text-decoration:none">
+<a href="#verify" style="display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:{{cBd}};border:1px solid {{cA}};color:{{cA}};border-radius:14px;padding:{{bdPad}};font-size:{{bdSize}};font-weight:600;text-decoration:none;white-space:nowrap">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
-Licensed Public Adjuster · Verified</a>
+Licensed Public Adjuster</a>
 </div>
 <sc-if value="{{shareBtnOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{openShare}}" aria-label="Share" style="margin-left:auto;flex:none;width:{{call}};height:{{call}};border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"></path><path d="M8 11H5v10h14V11h-3"></path></svg></button></sc-if>
 <a href="tel:+14075550142" aria-label="Call" style="margin-left:{{telMl}};flex:none;width:{{call}};height:{{call}};background:transparent;display:flex;align-items:center;justify-content:center">
@@ -402,7 +402,7 @@ class Component extends DCLogic {
       caretLabel: s.hidden ? 'Show the video' : 'Hide the video',
       dockPos: s.hidden ? 'sticky' : 'relative',
       dockShadow: (s.hidden || s.scrolledDown) ? '0 2px 8px rgba(23,33,43,0.12)' : 'none',
-      swapLabel: ah ? SETS[rot][0] : 'Back to: Attention homeowner!',
+      swapLabel: ah ? SETS[rot][0] : 'Back',
       rotEye: SETS[rot][1], rotHead: SETS[rot][2], rotSub: SETS[rot][3], rotSecs: ROT_MS / 1000 + 's',
       rotEven: s.open < 0 && rot % 2 === 0, rotOdd: s.open < 0 && rot % 2 === 1,
       barEven: false, barOdd: false,
