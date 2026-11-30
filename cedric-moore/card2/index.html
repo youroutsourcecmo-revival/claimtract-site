@@ -131,7 +131,9 @@ h1{margin:8px 0 8px;font-size:clamp(25px,7vw,32px);line-height:1.12;letter-spaci
   var $ = function(id){ return document.getElementById(id); };
   var app = $('app'), list = $('list'), go = $('go');
   var q = new URLSearchParams(location.search), from = (q.get('from') || '').replace(/[^\w .'-]/g, '').slice(0, 30);
+  var to = (q.get('to') || '').replace(/[^\w .'-]/g, '').slice(0, 30);
   if (from) $('from').textContent = from + ' shared this with you';
+  if (to) document.querySelector('h1').textContent = to + ', has any of this ever happened in your home?';
   if (CFG.meet) { $('meet').href = CFG.meet; $('meet').hidden = false; }
   if (CFG.cal) { $('cal').href = CFG.cal; $('cal').hidden = false; }
 
