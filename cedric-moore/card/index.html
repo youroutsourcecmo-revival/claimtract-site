@@ -136,14 +136,7 @@ License verified by ClaimTract</a>
 <div aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;background:{{cP}};color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">E</div>
 <div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;line-height:1.4">{{dr.ask}}</div>
 </div>
-<sc-if value="{{dr.noLine}}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
-<sc-for list="{{dr.lines}}" as="ln" hint-placeholder-count="6">
-<button onClick="{{ln.pick}}" style="min-height:38px;border:1.5px solid {{cP}};background:#FFFFFF;color:{{cPd}};border-radius:19px;font-size:14px;font-weight:600;text-align:right;padding:6px 14px;cursor:pointer;max-width:88%;animation:{{anim}};animation-delay:{{ln.d}}">{{ln.label}}</button>
-</sc-for>
-<button onClick="{{dr.other}}" style="min-height:38px;border:1.5px dashed {{cP}};background:#FFFFFF;color:{{cPd}};border-radius:19px;font-size:14px;font-weight:600;padding:6px 14px;cursor:pointer;animation:{{anim}};animation-delay:{{otherD}}">Something else</button>
-</div>
-</sc-if>
+
 </sc-if>
 <sc-if value="{{dr.hasLine}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-end;max-width:88%;background:{{cP}};color:#FFFFFF;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:14px;animation:{{anim}};animation-delay:0s">{{dr.picked}}</div>
@@ -292,7 +285,7 @@ class Component extends DCLogic {
     }, at);
   }
   aiMsgs(extra) {
-    const s = this.state; const ask = ['Which of these sounds like your roof?'].concat(Array(6).fill('Which of these sounds like you?'))[s.open] || 'Which of these sounds like you?';
+    const s = this.state; const ask = ["What's going on with your roof?", "What happened under the sink?", "Tell me about the hose or line. What happened?", "What happened with the toilet or tub?", "What did you notice with the AC?", "Where's the smell, and what have you noticed?", "What have you noticed about the floor?"][s.open] || "What's going on with your home?";
     const m = [{ role: 'assistant', content: ask }, { role: 'user', content: s.line || '' }];
     (s.thread || []).forEach((x) => { if (x.vid || !x.t) return; const r = x.me ? 'user' : 'assistant'; const l = m[m.length - 1]; if (l.role === r) l.content += ' ' + x.t; else m.push({ role: r, content: x.t }); });
     if (extra) { const l = m[m.length - 1]; if (l.role === 'user') l.content += ' ' + extra; else m.push({ role: 'user', content: extra }); }
@@ -438,12 +431,12 @@ class Component extends DCLogic {
       notPicked: s.open < 0 || s.flowEnd === 'share',
       footPad: s.open >= 0 ? '8px 10px' : '6px 10px 8px',
       drawers: D.map((dr, i) => {
-        const ASK = ["Which of these sounds like your roof?", "Which of these sounds like you?", "Which of these sounds like you?", "Which of these sounds like you?", "Which of these sounds like you?", "Which of these sounds like you?", "Which of these sounds like you?"];
+        const ASK = ["What's going on with your roof?", "What happened under the sink?", "Tell me about the hose or line. What happened?", "What happened with the toilet or tub?", "What did you notice with the AC?", "Where's the smell, and what have you noticed?", "What have you noticed about the floor?"];
         const open = s.open === i; const ln = open ? s.line : null;
         const op = ln === 'Something else' ? ['Every house is different, so let\'s see if yours qualifies.', 'Tell me what you noticed, in your own words.'] : (dr.op[ln] || []);
-        return { show: (s.open < 0 || open) ? 'block' : 'none', closed: !open, fo: (s.fading >= 0 && s.fading !== i) ? '0' : '1', rule: open ? '0' : '1px solid #E4E1D8', ask: ASK[i] || 'Which of these sounds like your house?',
+        return { show: (s.open < 0 || open) ? 'block' : 'none', closed: !open, fo: (s.fading >= 0 && s.fading !== i) ? '0' : '1', rule: open ? '0' : '1px solid #E4E1D8', ask: ASK[i] || "What's going on with your home?",
           n: i + 1, label: dr.label, arc: dr.arc, sub: dr.sub, open: open, arrow: open ? '\u25B2' : '\u25BC',
-          toggle: () => { this.unlock(); if (open) this.hush(); if (open || !this.state.soft) { this.tk = (this.tk || 0) + 1; this.setState(open ? { open: -1, line: null, typing: false, busy: false, flow: false, thread: [], flowOpts: [], flowEnd: null, flowTyping: false } : { open: i, line: null, hidden: true }); return; } try { let n = document.activeElement; while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) { n.scrollTo({ top: 0, behavior: 'smooth' }); break; } n = n.parentElement; } } catch (e) {} this.setState({ fading: i, hidden: true }); this.setState({ busy: true }); const tk = (this.tk = (this.tk || 0) + 1); setTimeout(() => { if (this.tk === tk) this.setState({ open: i, fading: -1, line: null, typing: true }); }, 550); setTimeout(() => { if (this.tk === tk) { this.setState({ typing: false }); this.say("Hi, I'm Esther, Cedric's assistant."); this.say(ASK[i]); } }, 550 + 1400); setTimeout(() => { if (this.tk === tk) this.setState({ busy: false }); }, 550 + 1400 + 12200); },
+          toggle: () => { this.unlock(); if (open) this.hush(); if (open || !this.state.soft) { this.tk = (this.tk || 0) + 1; this.setState(open ? { open: -1, line: null, typing: false, busy: false, flow: false, thread: [], flowOpts: [], flowEnd: null, flowTyping: false } : { open: i, line: null, hidden: true }); return; } try { let n = document.activeElement; while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) { n.scrollTo({ top: 0, behavior: 'smooth' }); break; } n = n.parentElement; } } catch (e) {} this.setState({ fading: i, hidden: true }); this.setState({ busy: true }); const tk = (this.tk = (this.tk || 0) + 1); setTimeout(() => { if (this.tk === tk) this.setState({ open: i, fading: -1, line: null, typing: true }); }, 550); setTimeout(() => { if (this.tk === tk) { this.setState({ typing: false }); this.say("Hi, I'm Esther, Cedric's assistant."); this.say(ASK[i]); } }, 550 + 1400); setTimeout(() => { if (this.tk === tk) this.setState({ busy: false }); }, 550 + 1400 + 2600); },
           noLine: !ln, hasLine: !!ln, picked: ln || '',
           lines: dr.lines.map((l, k) => ({ label: l, d: s.soft ? (2.8 + k * 1.5) + 's' : '0s', pick: () => this.pickLine(l) })),
           other: () => this.pickLine('Something else'),
