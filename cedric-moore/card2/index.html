@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex">
+<title>Cedric Moore, Public Adjuster</title>
+<link rel="manifest" href="/cedric-moore/card/manifest.json">
+<link rel="apple-touch-icon" href="/assets/app-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cedric Moore">
+<script src="/assets/ct-install.js" data-title="Save Cedric to your home screen" data-sub="Keep your adjuster one tap away. Nothing to download, and it opens full screen like an app." defer></script>
+<style>
+:root{--ink:#1C1F24;--mute:#6B7079;--line:#E6E8EC;--bg:#FFFFFF;--soft:#F3F4F6;--me:#DCF1FB;--teal:#0F8C7A;--blue:#2F7BF6;--green:#22C55E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+/* header (appears after Done) */
+.hdr{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:none}
+.on .hdr{display:flex;animation:hin .35s ease}
+@keyframes hin{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+.av{position:relative;flex:none;width:44px;height:44px}
+.av img{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block}
+.av i{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid #fff}
+.who{flex:1;min-width:0}
+.who b{display:block;font-size:16px;line-height:1.2}
+.who a{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:12.5px;color:var(--teal);text-decoration:none;font-weight:600}
+.acts{display:flex;gap:6px}
+.acts a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);text-decoration:none}
+.acts a[hidden]{display:none}
+/* opener */
+.open{padding:calc(22px + env(safe-area-inset-top)) 20px 24px;transition:opacity .3s ease}
+.on .open{display:none}
+.mini{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.mini img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.mini span{font-size:13px;color:var(--mute);line-height:1.3}
+.mini b{color:var(--ink);display:block;font-size:14px}
+.eye{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
+h1{margin:8px 0 8px;font-size:clamp(25px,7vw,32px);line-height:1.12;letter-spacing:-.02em}
+.sub{margin:0 0 18px;font-size:clamp(15px,4.2vw,17px);line-height:1.45;color:var(--mute)}
+.list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.list label{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-size:15.5px;line-height:1.3;transition:border-color .15s,background .15s}
+.list input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #C7CBD2;display:grid;place-items:center;transition:all .15s}
+.box svg{opacity:0;transition:opacity .15s}
+.list input:checked + .box{background:var(--teal);border-color:var(--teal)}
+.list input:checked + .box svg{opacity:1}
+.list label:has(input:checked){border-color:var(--teal);background:#F0FAF8}
+.done{position:sticky;bottom:0;padding:14px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 30%)}
+.done button{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.done button:disabled{background:#C7CBD2;cursor:default}
+.done .none{display:block;width:auto;min-height:0;margin:10px auto 0;padding:6px;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;font-weight:400;text-decoration:underline;cursor:pointer}
+/* chat */
+.chat{display:none;flex:1;flex-direction:column}
+.on .chat{display:flex}
+.msgs{flex:1;padding:16px 14px 10px;display:flex;flex-direction:column;gap:12px}
+.note{align-self:center;font-size:12.5px;color:var(--mute);background:var(--soft);padding:5px 12px;border-radius:999px}
+.row{display:flex;gap:9px;align-items:flex-end;max-width:88%}
+.row img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
+.b{padding:11px 14px;border-radius:16px;font-size:16px;line-height:1.42;background:var(--soft);white-space:pre-wrap;word-wrap:break-word}
+.me{align-self:flex-end}
+.me .b{background:var(--me);border-bottom-right-radius:5px}
+.her .b{border-bottom-left-radius:5px}
+.me img.ph{width:180px;max-width:60vw;border-radius:14px;display:block}
+.dots{display:inline-flex;gap:4px;padding:15px 16px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#9AA0A8;animation:d 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes d{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.bar{position:sticky;bottom:0;display:flex;align-items:flex-end;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.bar textarea{flex:1;resize:none;max-height:120px;min-height:44px;padding:11px 14px;border:1px solid var(--line);border-radius:22px;font:inherit;font-size:16px;line-height:1.35;outline:none;background:var(--soft)}
+.ib{flex:none;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:var(--soft)}
+.send{background:var(--teal)}
+.send:disabled{background:#C7CBD2}
+@media (min-width:700px){.wrap{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="hdr">
+    <div class="av"><img src="/assets/cedric-headshot.jpg" alt="Cedric Moore"><i></i></div>
+    <div class="who"><b>Cedric Moore</b>
+      <a id="lic" href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Licensed Public Adjuster · Verified</a>
+    </div>
+    <div class="acts">
+      <a id="cal" hidden aria-label="Book a time" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1F24" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a>
+      <a id="meet" hidden aria-label="Video call" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1F24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3"/></svg></a>
+      <a id="tel" href="tel:+14075550142" aria-label="Call Cedric"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0F8C7A"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+    </div>
+  </header>
+
+  <section class="open" id="open">
+    <div class="mini"><img src="/assets/cedric-headshot.jpg" alt=""><span><b>Cedric Moore</b><span id="from">Licensed Public Adjuster</span></span></div>
+    <div class="eye">A free, no-obligation, insurance-grade opinion</div>
+    <h1>Has any of this ever happened in your home?</h1>
+    <p class="sub">Check everything that applies, even if it happened a while ago. Cedric will tell you whether it's worth a closer look.</p>
+    <ul class="list" id="list"></ul>
+    <div class="done">
+      <button type="button" id="go" disabled>Done</button>
+      <button type="button" class="none" id="none">None of these, but something else</button>
+    </div>
+  </section>
+
+  <section class="chat" id="chat">
+    <div class="msgs" id="msgs"></div>
+    <div class="bar">
+      <button type="button" class="ib" id="cam" aria-label="Send a photo or video"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1C1F24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>
+      <input type="file" id="file" accept="image/*,video/*" hidden>
+      <textarea id="txt" rows="1" placeholder="Message Esther"></textarea>
+      <button type="button" class="ib send" id="send" aria-label="Send" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  var CFG = { adj: 'cedric-moore', name: 'Cedric', meet: '', cal: '' }; // meet/cal links come from his back office
+  var AI_URL = '/api/esther/homeowner';
+  var OPEN = "Hi, I'm Esther, Cedric Moore's assistant. What's going on with your home?";
+  var ITEMS = [
+    'A stain on a ceiling',
+    'A toilet or tub that overflowed',
+    'A leak under a sink, or a swollen cabinet',
+    'A dishwasher, washer or fridge line that leaked',
+    'The AC dripped, or water around the unit',
+    'Missing shingles or a roof leak after a storm',
+    'A floor that lifted, buckled or feels soft',
+    'Bubbled paint, a musty smell, or dark spots that came back',
+    'The power went out and food spoiled',
+    'A claim that was denied or paid less than I expected'
+  ];
+  var $ = function(id){ return document.getElementById(id); };
+  var app = $('app'), list = $('list'), go = $('go');
+  var q = new URLSearchParams(location.search), from = (q.get('from') || '').replace(/[^\w .'-]/g, '').slice(0, 30);
+  if (from) $('from').textContent = from + ' shared this with you';
+  if (CFG.meet) { $('meet').href = CFG.meet; $('meet').hidden = false; }
+  if (CFG.cal) { $('cal').href = CFG.cal; $('cal').hidden = false; }
+
+  var CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  ITEMS.forEach(function(t, i){
+    var li = document.createElement('li');
+    li.innerHTML = '<label><input type="checkbox" value="' + i + '"><span class="box">' + CHECK + '</span><span>' + t + '</span></label>';
+    list.appendChild(li);
+  });
+  list.addEventListener('change', function(){ go.disabled = !list.querySelector('input:checked'); });
+
+  var sid = 'sc_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  var msgs = [{ role: 'assistant', content: OPEN }];
+  var busy = false;
+
+  function el(cls, html){ var d = document.createElement('div'); d.className = cls; d.innerHTML = html; return d; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function scroll(){ requestAnimationFrame(function(){ window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }); }
+  function her(text){ var r = el('row her', '<img src="/assets/cedric-headshot.jpg" alt=""><div class="b">' + esc(text) + '</div>'); $('msgs').appendChild(r); scroll(); }
+  function me(html){ var r = el('row me', '<div class="b">' + html + '</div>'); $('msgs').appendChild(r); scroll(); }
+  function typing(on){ var t = $('typing'); if (on && !t) { t = el('row her', '<img src="/assets/cedric-headshot.jpg" alt=""><div class="b dots"><i></i><i></i><i></i></div>'); t.id = 'typing'; $('msgs').appendChild(t); scroll(); } if (!on && t) t.remove(); }
+
+  function ask(userText){
+    busy = true; $('send').disabled = true;
+    var last = msgs[msgs.length - 1];
+    if (last.role === 'user') last.content += ' ' + userText; else msgs.push({ role: 'user', content: userText });
+    setTimeout(function(){ if (busy) typing(true); }, 350);
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function(){ try { ctl && ctl.abort(); } catch(e){} }, 25000);
+    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: CFG.adj, sid: sid, messages: msgs }), signal: ctl ? ctl.signal : undefined })
+      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(j){
+        clearTimeout(to);
+        var rep = String((j && (j.reply || j.message)) || '').trim(); if (!rep) throw 0;
+        msgs.push({ role: 'assistant', content: rep });
+        var parts = rep.replace(/\r/g, '').split(/\n\s*\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+        var at = 0;
+        typing(false);
+        parts.forEach(function(p, i){
+          setTimeout(function(){ typing(false); her(p); if (i < parts.length - 1) typing(true); }, at);
+          at += Math.min(2200, 500 + p.length * 18);
+        });
+        setTimeout(function(){ busy = false; syncSend(); }, at);
+        if (/anyone else who might be interested/i.test(rep) && window.ctInstall) window.ctInstall.soon(6000);
+      })
+      .catch(function(){
+        clearTimeout(to); typing(false); busy = false; syncSend();
+        her("Sorry, I lost my connection for a second. You can also call Cedric directly with the phone button at the top.");
+      });
+  }
+
+  function morph(firstText){
+    app.classList.add('on');
+    window.scrollTo(0, 0);
+    if (from) $('msgs').appendChild(el('note', esc(from) + ' shared Cedric with you'));
+    her(OPEN);
+    if (firstText) { me(esc(firstText)); setTimeout(function(){ ask(firstText); }, 300); }
+    else setTimeout(function(){ $('txt').focus(); }, 300);
+  }
+
+  go.addEventListener('click', function(){
+    var picked = [].slice.call(list.querySelectorAll('input:checked')).map(function(c){ return ITEMS[+c.value]; });
+    if (!picked.length) return;
+    morph(picked.length === 1 ? 'This happened in my home: ' + picked[0].toLowerCase() + '.' : 'These happened in my home: ' + picked.map(function(p){ return p.toLowerCase(); }).join('; ') + '.');
+  });
+  $('none').addEventListener('click', function(){ morph(''); });
+
+  var txt = $('txt');
+  function syncSend(){ $('send').disabled = busy || !txt.value.trim(); }
+  txt.addEventListener('input', function(){ txt.style.height = 'auto'; txt.style.height = Math.min(120, txt.scrollHeight) + 'px'; syncSend(); });
+  function sendText(){ var v = txt.value.trim(); if (!v || busy) return; txt.value = ''; txt.style.height = ''; me(esc(v)); ask(v); }
+  $('send').addEventListener('click', sendText);
+  txt.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey && !('ontouchstart' in window)) { e.preventDefault(); sendText(); } });
+
+  $('cam').addEventListener('click', function(){ $('file').click(); });
+  $('file').addEventListener('change', function(){
+    var f = this.files && this.files[0]; if (!f) return;
+    var url = URL.createObjectURL(f);
+    me(/^video/.test(f.type) ? '<video class="ph" src="' + url + '" muted playsinline controls style="width:180px;max-width:60vw;border-radius:14px"></video>' : '<img class="ph" src="' + url + '" alt="Photo sent">');
+    if (!busy) ask(/^video/.test(f.type) ? '[I sent a video]' : '[I sent a photo]');
+    this.value = '';
+  });
+})();
+</script>
+</body>
+</html>
