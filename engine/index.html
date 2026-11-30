@@ -77,6 +77,9 @@ Licensed Public Adjuster · Verified</a>
 <sc-if value="{{ahPlaying}}" hint-placeholder-val="{{ true }}">
 <video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls playsInline preload="metadata" onEnded="{{endVideo}}" onPlay="{{vidPlay}}" style="width:100%;height:100%;object-fit:cover;display:block;background:#FFFFFF"></video>
 </sc-if>
+<sc-if value="{{paPlaying}}" hint-placeholder-val="{{ false }}">
+<video src="/assets/card/pa.mp4" poster="/assets/card/pa-poster.jpg" controls playsInline preload="metadata" onEnded="{{endVideo}}" onPlay="{{vidPlay}}" style="width:100%;height:100%;object-fit:cover;display:block;background:#FFFFFF"></video>
+</sc-if>
 <sc-if value="{{showPoster}}" hint-placeholder-val="{{ false }}">
 <img src="{{poster}}" alt="{{videoTitle}}" style="width:100%;height:100%;object-fit:cover;display:block">
 </sc-if>
@@ -382,10 +385,10 @@ class Component extends DCLogic {
     return {
       poster: ah ? '/assets/card/ah-poster.jpg' : '/assets/card/pa-poster.jpg',
       videoTitle: ah ? 'Attention homeowner!' : 'What is a public adjuster?',
-      videoLen: ah ? '2:54' : 'Video coming',
+      videoLen: ah ? '2:54' : '1:33',
       progress: s.ended ? '100%' : '24%',
       playing: !s.ended, ended: s.ended,
-      ahPlaying: ah && !s.ended, paPlaying: !ah && !s.ended, showPoster: !(ah && !s.ended),
+      ahPlaying: ah && !s.ended, paPlaying: !ah && !s.ended, showPoster: !!s.ended,
       endVideo: () => this.setState({ ended: true }),
       swap: () => this.setState({ video: ah ? 'pa' : 'ah', ended: false, hidden: false }),
       toggleVideo: () => this.setState({ hidden: !s.hidden }),
