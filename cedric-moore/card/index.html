@@ -6,6 +6,12 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#17212B">
 <title>Cedric Moore, Public Adjuster</title>
+<link rel="manifest" href="/cedric-moore/card/manifest.json">
+<link rel="apple-touch-icon" href="/assets/app-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cedric Moore">
+<script src="/assets/ct-install.js" data-title="Save Cedric to your home screen" data-sub="Keep your adjuster one tap away. Nothing to download, and it opens full screen like an app." defer></script>
 <script src="/vendor/react.js"></script>
 <script src="/vendor/react-dom.js"></script>
 <script src="/support.js"></script>
@@ -279,8 +285,8 @@ class Component extends DCLogic {
       if (inp === 'pills') this.setState({ busy: false, flowOpts: node.options.map((o) => [o.label, o.next]) });
       else if (inp === 'text' || inp === 'contact') this.setState({ busy: false, want: inp, wantNext: node.next });
       else if (inp === 'photo') this.setState({ busy: false, want: 'photo', wantNext: node.next, flowEnd: 'camera' });
-      else if (node.end === 'video') this.setState({ busy: false, flowEnd: 'share', thread: (this.state.thread || []).concat([{ vid: true, t: '' }]) });
-      else if (node.end === 'share') this.setState({ busy: false, flowEnd: 'share' });
+      else if (node.end === 'video') { this.setState({ busy: false, flowEnd: 'share', thread: (this.state.thread || []).concat([{ vid: true, t: '' }]) }); try { window.ctInstall && window.ctInstall.soon(6000); } catch (e) {} }
+      else if (node.end === 'share') { this.setState({ busy: false, flowEnd: 'share' }); try { window.ctInstall && window.ctInstall.soon(6000); } catch (e) {} }
       else if (node.next) this.flowGo(node.next, tk);
     }, at);
   }
@@ -316,7 +322,7 @@ class Component extends DCLogic {
     setTimeout(() => {
       if (this.tk !== tk) return;
       const last = parts[parts.length - 1] || ''; const low = rep.toLowerCase();
-      if (/anyone else who might be interested/.test(low)) { this.setState({ busy: false, flowEnd: 'share' }); return; }
+      if (/anyone else who might be interested/.test(low)) { this.setState({ busy: false, flowEnd: 'share' }); try { window.ctInstall && window.ctInstall.soon(6000); } catch (e) {} return; }
       if (/\b(photo|picture|pic)\b/.test(low) && /\?|send|snap|take/.test(low)) { this.setState({ busy: false, want: 'photo', wantNext: null, flowEnd: 'camera' }); return; }
       const q = (last.match(/[^.!?]*\?\s*$/) || [''])[0].trim();
       const yn = /^(is|are|do|does|did|has|have|had|would|could|can|was|were|will|should)\b/i.test(q);
