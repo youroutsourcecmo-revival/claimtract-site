@@ -67,7 +67,7 @@ License verified by ClaimTract</a>
 <div style="max-height:{{videoMax}};overflow:hidden;transition:max-height 0.55s cubic-bezier(.4,0,.2,1)">
 <div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:12px 12px 0 0;overflow:hidden;background:#FFFFFF;border:1px solid #E4E1D8">
 <sc-if value="{{ahPlaying}}" hint-placeholder-val="{{ true }}">
-<video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls playsInline preload="metadata" onEnded="{{endVideo}}" style="width:100%;height:100%;object-fit:cover;display:block;background:#FFFFFF"></video>
+<video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls playsInline preload="metadata" onEnded="{{endVideo}}" onPlay="{{vidPlay}}" style="width:100%;height:100%;object-fit:cover;display:block;background:#FFFFFF"></video>
 </sc-if>
 <sc-if value="{{showPoster}}" hint-placeholder-val="{{ false }}">
 <img src="{{poster}}" alt="{{videoTitle}}" style="width:100%;height:100%;object-fit:cover;display:block">
@@ -262,7 +262,8 @@ class Component extends DCLogic {
       .then((b) => { if (g !== this.spg) return; if (!this.au2) { this.au2 = new Audio(); this.au2.playsInline = true; } const a2 = this.au2; a2.onended = () => { if (g === this.spg) this.next(); }; a2.src = URL.createObjectURL(b); const pr = a2.play(); if (pr && pr.catch) pr.catch(() => this.next()); })
       .catch(() => { this.spk = false; if (g === this.spg) this.next(); });
   }
-  say(text) { if (this.state.muted || !this.au) return; if (this.playing) this.q.push(text); else this.playNow(text); }
+  quiet() { try { document.querySelectorAll('video').forEach((v) => { if (!v.paused) v.pause(); }); } catch (e) {} }
+  say(text) { this.quiet(); if (this.state.muted || !this.au) return; if (this.playing) this.q.push(text); else this.playNow(text); }
   hush() { try { this.q = []; clearTimeout(this.stopT); this.spg = (this.spg || 0) + 1; if (this.au) this.au.pause(); if (this.au2) this.au2.pause(); this.playing = false; } catch (e) {} }
   dur(text) { const a = AUD[text]; return a ? a[1] : Math.max(1.5, text.split(' ').length * 0.33); }
   flowGo(key, tk) {
@@ -401,7 +402,7 @@ class Component extends DCLogic {
       ...(() => { const T = THEMES[s.theme || 0]; return { cP: T[1], cL: T[2], cLt: T[3], cA: T[4], cPd: T[5], cBd: T[6], cT: T[7] }; })(),
       themes: THEMES.map((T, k) => ({ name: T[0], c: T[1], ring: (s.theme || 0) === k ? '#17212B' : '#FFFFFF', pick: () => this.setState({ theme: k }) })),
       ph: s.want === 'contact' ? 'Your name and best number' : (s.want === 'text' ? 'Type your answer' : 'Message Esther'),
-      send: () => this.sendTyped(), cam: () => this.sendPhoto(),
+      send: () => this.sendTyped(), vidPlay: () => this.hush(), cam: () => this.sendPhoto(),
       muteIcon: s.muted ? 'M4 9v6h4l5 4V5L8 9H4zM16 9l5 6M21 9l-5 6' : 'M4 9v6h4l5 4V5L8 9H4zM16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13', muteLabel: s.muted ? 'Turn Esther\'s voice on' : 'Mute Esther',
       toggleMute: () => { const m = !this.state.muted; if (m) this.hush(); this.setState({ muted: m }); },
       sallyShow: s.open < 0 && !s.scrolledDown,
