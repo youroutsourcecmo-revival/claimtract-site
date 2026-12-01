@@ -8,7 +8,7 @@
     if (!j.acting_as && !j.test) return;
     var oa = j.owner_access || {}, last = oa.last && oa.last[0];
     var d = document.createElement('div'); d.id = 'ct-ownerstrip';
-    d.style.cssText = 'position:relative;z-index:5;display:flex;align-items:center;gap:8px;min-height:26px;box-sizing:border-box;padding:3px 10px;background:#1c2530;color:#cfd6df;font:12px/1.3 system-ui,sans-serif;border-bottom:1px solid #35404d';
+    d.style.cssText = 'position:relative;z-index:5;display:flex;align-items:center;gap:8px;min-height:26px;box-sizing:border-box;padding:3px 10px;background:#1c2530;color:#cfd6df;font:13px/1.3 system-ui,sans-serif;border-bottom:1px solid #35404d';
     var t = document.createElement('span'); t.style.flex = '1';
     t.textContent = (j.test ? 'Test account. ' : '') + (j.acting_as ? 'Owner access since ' + fmt(j.acting_as.started_at) + '.' : (last ? 'Owner last opened ' + fmt(last) + '.' : ''));
     d.appendChild(t);
