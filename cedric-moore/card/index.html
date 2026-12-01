@@ -39,7 +39,7 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#0F
 @keyframes ctGenieIn{0%{transform:scale(0.03,0.02);opacity:0}45%{transform:scale(0.55,0.3) skewX(-10deg);opacity:0.9}100%{transform:none;opacity:1}}
 @keyframes ctGenieUp{0%{transform:scale(0.04,0.02);opacity:0}45%{transform:scale(0.45,0.35) skewX(8deg);opacity:0.85}100%{transform:none;opacity:1}}
 @keyframes ctFade{from{opacity:0}to{opacity:1}}
-.ctWide .ctRoot{max-width:none!important}
+.ctWide .ctRoot{max-width:none!important;min-height:0!important}.ctId{display:none}@media(min-width:760px){.ctWide .ctHdRow{display:none!important}.ctWide .ctDock{display:grid!important;grid-template-columns:minmax(220px,280px) 1fr;column-gap:32px;row-gap:0!important;align-items:center;background:#17212B;padding:26px 28px 0!important}.ctWide .ctId{display:block}.ctWide:not(.ctShow) .ctDock{padding-bottom:26px!important}.ctWide .ctDock>.ctBelow{grid-column:1/-1;margin:24px -28px 0!important}.ctWide .ctDock .ctVid{max-width:none!important}.ctWide .ctDock>div:has(> .ctVid){border-radius:12px;overflow:hidden}}.ctWide button[aria-label="Share"]{display:none!important}.ctWide:not(.ctShow) .ctBelow{display:none!important}.ctWide.ctShow .ctBelow{animation:ctFade .8s ease both}
 @media(min-width:760px){.ctWide .ctVid{max-width:640px;margin:0 auto}.ctWide div:has(> .ctVid){background:#17212B}.ctWide .ctList{display:grid!important;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start;padding:14px 22px!important}.ctWide .ctList>*:not(.ctDr){grid-column:1/-1}}
 @media(min-width:1000px){.ctWide .ctList{grid-template-columns:1fr 1fr 1fr}}
 @keyframes ctIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -81,7 +81,7 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#0F
 <div style="font-size:12px;color:#C9D1D9">Sally shared this with you</div>
 </sc-if>
 <sc-if value="{{preChat}}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;gap:{{hdGap}};align-items:center">
+<div class="ctHdRow" style="display:flex;gap:{{hdGap}};align-items:center">
 <img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:{{photo}};height:{{photo}};border-radius:50%;object-fit:cover;border:2px solid {{cA}};flex:none;transition:width 0.55s cubic-bezier(.4,0,.2,1),height 0.55s cubic-bezier(.4,0,.2,1)">
 <div style="display:flex;flex-direction:column;gap:{{nmGap}};min-width:0">
 <div style="display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0"><span style="font-size:{{nmSize}};font-weight:700">Cedric Moore</span><span style="font-size:11px;color:#9FB0BC;overflow:hidden;text-overflow:ellipsis">FL Lic. #{{lic}}</span></div>
@@ -107,7 +107,7 @@ Public Adjuster</a>
 </div>
 <sc-if value="{{hiddenV}}" hint-placeholder-val="{{ false }}">
 <div style="padding:0">
-<div style="position:relative;margin-top:0px;display:flex;align-items:stretch;background:{{cL}};border-radius:{{lipRadius}};overflow:hidden;box-shadow:{{lipShadow}}">
+<div class="ctBelow" style="position:relative;margin-top:0px;display:flex;align-items:stretch;background:{{cL}};border-radius:{{lipRadius}};overflow:hidden;box-shadow:{{lipShadow}}">
 <sc-if value="{{barEven}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:absolute;left:0;top:0;height:1px;background:{{cLt}};animation:ctBar {{rotSecs}} linear both"></div></sc-if>
 <sc-if value="{{barOdd}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position:absolute;left:0;top:0;height:1px;background:{{cLt}};animation:ctBar {{rotSecs}} linear both"></div></sc-if>
 <button onClick="{{swap}}" style="flex:1;min-width:0;min-height:30px;border:0;background:transparent;color:{{cLt}};font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;padding:0 4px">
@@ -120,7 +120,18 @@ Public Adjuster</a>
 </sc-if>
 </div>
 
-<div style="padding:{{dockPad}};display:flex;flex-direction:column;gap:{{dockGap}};transition:padding 0.55s cubic-bezier(.4,0,.2,1)">
+<div class="ctDock" style="padding:{{dockPad}};display:flex;flex-direction:column;gap:{{dockGap}};transition:padding 0.55s cubic-bezier(.4,0,.2,1)">
+<sc-if value="{{preChat}}" hint-placeholder-val="{{ true }}">
+<div class="ctId">
+<img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:116px;height:116px;border-radius:50%;object-fit:cover;border:3px solid {{cA}};display:block">
+<div style="font-size:26px;font-weight:800;color:#FFFFFF;margin-top:14px;line-height:1.15">Cedric Moore</div>
+<div style="font-size:14px;color:#C9D1D9;margin-top:4px;line-height:1.4">Licensed Public Insurance Adjuster · Florida</div>
+<div style="font-size:13px;color:#9FB0BC;margin-top:2px">License #{{lic}}</div>
+<a href="#verify" onClick="{{credOpenA}}" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:{{cBd}};border:1px solid {{cA}};color:{{cA}};border-radius:16px;padding:7px 12px;font-size:13px;font-weight:700;text-decoration:none"><img src="/assets/ct-shield.png" alt="" style="width:19px;height:21px;display:block;flex:none">License verified by ClaimTract &#8250;</a>
+<a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener" style="display:block;margin-top:10px;font-size:13px;color:#C9D1D9;text-decoration:underline">Check his license with the State &#8599;</a>
+<div style="font-size:13px;color:#9FB0BC;margin-top:16px;line-height:1.45;border-top:1px solid rgba(255,255,255,.12);padding-top:12px">Works for you, not the insurance company.</div>
+</div>
+</sc-if>
 <div style="max-height:{{videoMax}};overflow:hidden;transition:max-height 0.55s cubic-bezier(.4,0,.2,1)">
 <div class="ctVid" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:0;overflow:hidden;background:#FFFFFF;border:0">
 <sc-if value="{{ahPlaying}}" hint-placeholder-val="{{ true }}">
@@ -138,7 +149,7 @@ Public Adjuster</a>
 </div>
 </div>
 <sc-if value="{{notHidden}}" hint-placeholder-val="{{ true }}">
-<div style="position:relative;margin-top:{{lipTop}};display:flex;align-items:stretch;background:{{cL}};border-radius:{{lipRadius}};overflow:hidden;box-shadow:{{lipShadow}}">
+<div class="ctBelow" style="position:relative;margin-top:{{lipTop}};display:flex;align-items:stretch;background:{{cL}};border-radius:{{lipRadius}};overflow:hidden;box-shadow:{{lipShadow}}">
 <sc-if value="{{barEven}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:absolute;left:0;top:0;height:1px;background:{{cLt}};animation:ctBar {{rotSecs}} linear both"></div></sc-if>
 <sc-if value="{{barOdd}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position:absolute;left:0;top:0;height:1px;background:{{cLt}};animation:ctBar {{rotSecs}} linear both"></div></sc-if>
 <button onClick="{{swap}}" style="flex:1;min-width:0;min-height:30px;border:0;background:transparent;color:{{cLt}};font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;padding:0 4px">
@@ -151,7 +162,7 @@ Public Adjuster</a>
 </div>
 
 </div>
-<div class="ctList" style="padding:12px;display:flex;flex-direction:column;gap:8px">
+<div class="ctList ctBelow" style="padding:12px;display:flex;flex-direction:column;gap:8px">
 <sc-if value="{{noneOpen}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{rotEven}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:4px 6px 6px;opacity:{{fadeOp}};transition:opacity 0.4s ease;animation:ctFade 0.6s ease both">
@@ -332,6 +343,13 @@ function ctPost(o) { try { if (window.parent && window.parent !== window) window
 const CT_DEMO = /[?&]demo=1/.test(location.search);
 const CT_EMBED = /[?&]embed=1/.test(location.search);
 if (CT_EMBED) { try { document.documentElement.classList.add('ctWide'); } catch (e) {} }
+// In an article: the checkboxes appear after REVEAL seconds (length to match the final video; ?reveal=N overrides). The frame grows to fit, no inner scroll.
+const REVEAL = (() => { const m = location.search.match(/[?&]reveal=(\d+)/); return m ? +m[1] : 15; })();
+if (CT_EMBED) {
+  setTimeout(() => { try { document.documentElement.classList.add('ctShow'); } catch (e) {} }, REVEAL * 1000);
+  let lastH = 0; const postH = () => { try { const r = document.querySelector('.ctRoot'); const h = Math.ceil(r ? r.getBoundingClientRect().height : document.documentElement.scrollHeight); if (h && Math.abs(h - lastH) > 2) { lastH = h; ctPost({ ev: 'h', h: h }); } } catch (e) {} };
+  setInterval(postH, 400); try { new ResizeObserver(postH).observe(document.documentElement); } catch (e) {}
+}
 setTimeout(() => ctPost({ ev: 'open' }), 300);
 const LIC = "W111111"; // adjuster's Florida license number, filled per adjuster
 const SETS = [["What is a public adjuster?", "PROBABLY NOTHING, RIGHT?", "Did any of these happen at your house?", "Tap the ones you remember to see if you may be owed huge sums of money right now and not even know it."]];
