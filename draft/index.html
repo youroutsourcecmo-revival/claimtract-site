@@ -550,6 +550,17 @@ section:not(.hero):not([hidden]){min-height:100vh;min-height:100svh;display:flex
 .swp.done{opacity:0}
 @media(max-width:820px){.swp{right:auto;left:-14px;top:-58px;width:170px}.swp svg{width:118px;transform:rotate(4deg)}.swp span{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.swp svg{animation:none}}
+</style><style id="crs-css">
+.crs{background:#111;color:#F2F2F2;border-radius:20px;padding:16px;max-width:400px;width:100%;box-sizing:border-box;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.crs-st{display:flex;gap:6px;margin-bottom:12px}.crs-st i{flex:1;font:800 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;font-style:normal;text-align:center;padding:6px 4px;border-radius:8px;background:#1d2127;color:#8a9099}.crs-st i.on{background:#F5A524;color:#111}
+.crs-c{display:none;min-height:250px}.crs-c.on{display:block;animation:crsF .35s ease}
+@keyframes crsF{from{opacity:0;transform:translateY(8px)}}
+.crs-q{background:#1d2127;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.4;animation:crsF .4s ease both}.crs-q:nth-child(2){animation-delay:.25s}.crs-q:nth-child(3){animation-delay:.5s}.crs-q b{display:block;font-size:12px;color:#F5C451;margin-bottom:2px}
+.crs-n{margin-top:10px;font-weight:800;color:#F5C451;font-size:14px}
+.crs-l,.crs-m{background:#fff;color:#111;border-radius:14px;padding:16px;margin-top:6px}.crs-l small,.crs-m small{display:block;font:800 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#8F5400}.crs-l b,.crs-m b{display:block;font-size:19px;margin:6px 0}.crs-l p,.crs-m p{margin:0;color:#444;font-size:14px}
+.crs-ok{display:inline-block;margin-top:10px;background:#E8F7EF;color:#0B6B4B;border-radius:8px;padding:5px 10px;font-weight:800;font-size:13px}
+.crs-go{display:block;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:12px;background:#F5A524;color:#111;font:800 15px Inter,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.crs-c.on,.crs-q{animation:none}}
 </style></head>
 <body><div class="drill-flag">SCRATCH COPY · DRILL-DOWN DRAWERS + FREEMIUM/PRO TABS</div>
 <script>(function(){if(/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)||/iP(hone|ad|od)/.test(navigator.userAgent))document.documentElement.classList.add('saf')})();</script>
@@ -940,7 +951,38 @@ hero.addEventListener('pointerdown',function(){held=true});addEventListener('poi
     <div class="chbox"><iframe src="/free/chat/?v=2" allowtransparency="true" title="Live chat assistant" loading="lazy" allow="autoplay; microphone"></iframe></div>
   <div class="ctab-v ctab-solo"><div class="ctab" role="tablist"><button type="button" class="on" data-t="free">Freemium</button><button type="button" data-t="pro">Pro &#128081;</button></div><div class="ctab-p" data-p="free"><div class="ctab-card"><b>On freemium</b><p>Everything shown above.</p></div></div><div class="ctab-p" data-p="pro" hidden><div class="ctab-card"><b>Pro adds &#128081;</b><ul><li>Your own Esther, renamed by you</li><li>Offer to talk and Join now</li></ul><a class="cq-go pro" href="#pricing">Try Pro, $1 &rarr;</a></div></div></div><div class="cdw" data-k="assistant"><button type="button" class="cdw-o" aria-expanded="false"><span>Can software really sound like your office?</span><i>&#9662;</i></button><div class="cdw-in" hidden><div class="cq"><button type="button" class="cq-q" aria-expanded="false">What does she know?<i>+</i></button><div class="cq-a" hidden><p>A generic bot knows nothing about you. She&#x27;s trained on your website and greets homeowners by your name. She answers from your pages while you&#x27;re somewhere else. Want to talk to her?</p><a class="cq-go " href="/free/build/?view=preview" data-cta>Talk to her &rarr;</a></div></div><div class="cq"><button type="button" class="cq-q" aria-expanded="false">Will she say something wrong?<i>+</i></button><div class="cq-a" hidden><p>That fear is fair. She answers from your website, and you approve your website before anything goes live. Want to test her yourself?</p><a class="cq-go " href="/free/build/?view=preview" data-cta>Talk to her &rarr;</a></div></div><div class="cq"><button type="button" class="cq-q" aria-expanded="false">Can I jump in myself?<i>+</i></button><div class="cq-a" hidden><p>Yes. Live chat from your phone lets you take over when it counts. She opens the door; you close it. Want to try it from your phone?</p><a class="cq-go " href="/free/build/?view=preview" data-cta>See my website &rarr;</a></div></div><div class="cq"><button type="button" class="cq-q" aria-expanded="false">What does Pro add?<i>+</i></button><div class="cq-a" hidden><p>Your own copy of Esther in your back office, renamed by you. A solo adjuster with no staff now has a chief of staff. Want to meet her?</p><a class="cq-go pro" href="#pricing">Try Pro, $1 &rarr;</a></div></div><button type="button" class="cdw-x" aria-label="Close questions">&#9652;</button></div></div></section>
 
-  <section class="tg" id="how">
+  <section class="tg flip" id="course">
+ <div class="tg-w">
+  <div class="tg-c">
+   <p class="k">The ClaimTract course &#128081; PRO</p>
+   <h2>A course written by adjusters who've been there.</h2>
+   <p>Every adjuster on ClaimTract taps and talks about real claims to build his own pages. When the same lesson shows up again and again across those stories, its core becomes a lesson in the course. Names and addresses never make it in. What's left is what worked, told by people who did it.</p>
+   <p class="tg-q">Tap through it. Wouldn't you rather learn from fifty adjusters than guess alone?</p>
+  </div>
+  <div class="tg-v">
+   <div class="ctab-v ctab-solo" id="crsTabs"><div class="ctab" role="tablist"><button type="button" class="on" data-t="free">Freemium</button><button type="button" data-t="pro">Pro &#128081;</button></div>
+    <div class="ctab-p" data-p="free"><div class="ctab-card"><b>On freemium</b><ul><li>Tap and talk turns your stories into your own pages</li><li>Every story you tell makes your site more yours</li></ul><a class="cq-go" href="/free/build/?view=preview" data-cta>Build my website &rarr;</a></div></div>
+    <div class="ctab-p" data-p="pro" hidden>
+     <div class="crs" id="crs">
+      <div class="crs-st"><i class="on">1 Stories</i><i>2 The lesson</i><i>3 The course</i></div>
+      <div class="crs-c on" data-s="1"><div class="crs-q"><b>Adjuster in Tampa</b>&ldquo;The carrier called the ceiling old damage. Here's how I showed them it wasn't...&rdquo;</div><div class="crs-q"><b>Adjuster in Ocala</b>&ldquo;They said it had been leaking for years. What turned it around was...&rdquo;</div><div class="crs-q"><b>Adjuster in Jacksonville</b>&ldquo;Old damage, they said. Again. So I...&rdquo;</div><div class="crs-n"><span id="crsN">0</span> adjusters told this same story</div></div>
+      <div class="crs-c" data-s="2"><div class="crs-l"><small>The core lesson</small><b>When the carrier calls it old damage</b><p>The pattern that kept showing up, with every name and address taken out.</p></div></div>
+      <div class="crs-c" data-s="3"><div class="crs-m"><small>Module 3 &middot; Lesson 2</small><b>When the carrier calls it old damage</b><p>Built from real files. Read it, listen to it, use it on your next claim.</p><span class="crs-ok">&#10003; In your Pro course</span></div></div>
+      <button type="button" class="crs-go" id="crsGo">See the lesson &rarr;</button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+<div class="cdw" data-k="course"><button type="button" class="cdw-o" aria-expanded="false"><span>Who actually writes this course?</span><i>&#9662;</i></button><div class="cdw-in" hidden>
+<div class="cq"><button type="button" class="cq-q" aria-expanded="false">Where do the lessons come from?<i>+</i></button><div class="cq-a" hidden><p>Most courses come from one person's opinion. This one comes from adjusters on ClaimTract telling real claim stories to build their own pages. When a lesson repeats across many of them, its core becomes course material. Want to learn from the whole field?</p><a class="cq-go pro" href="#pricing">Try Pro, $1 &rarr;</a></div></div>
+<div class="cq"><button type="button" class="cq-q" aria-expanded="false">Will my homeowners' details end up in it?<i>+</i></button><div class="cq-a" hidden><p>Never. Names and addresses are stripped before anything becomes a page, and the course only keeps the lesson, not the file. Your clients stay private while the lesson helps everyone. Fair enough?</p><a class="cq-go pro" href="#pricing">Try Pro, $1 &rarr;</a></div></div>
+<div class="cq"><button type="button" class="cq-q" aria-expanded="false">Do I have to contribute?<i>+</i></button><div class="cq-a" hidden><p>You already will, just by building your pages with tap and talk. That's for your own benefit first: every story makes your site more yours. The course is the extra you get back. Why not start with your website?</p><a class="cq-go" href="/free/build/?view=preview" data-cta>Build my website &rarr;</a></div></div>
+<div class="cq"><button type="button" class="cq-q" aria-expanded="false">What does the course cover?<i>+</i></button><div class="cq-a" hidden><p>Whatever adjusters keep running into: the situations, the pushback, what worked. It grows as more adjusters join, so it's never finished and never stale. Want to see it grow?</p><a class="cq-go pro" href="#pricing">Try Pro, $1 &rarr;</a></div></div>
+<button type="button" class="cdw-x" aria-label="Close questions">&#9652;</button></div></div>
+</section>
+
+<section class="tg" id="how">
  <div class="tg-w">
   <div class="tg-c">
    <p class="k">How it works</p>
@@ -1479,5 +1521,12 @@ function f(){var r=s.getBoundingClientRect(),h=innerHeight;if(r.bottom<0||r.top>
 addEventListener('scroll',function(){if(!on){on=true;requestAnimationFrame(function(){f();on=false})}},{passive:true});addEventListener('resize',f);f();
 new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)v.play().catch(function(){});else v.pause()})}).observe(s)})();
 </script><script>document.querySelectorAll(".fsw").forEach(function(w){var c=w.closest(".pc");w.querySelectorAll("button").forEach(function(b){b.onclick=function(){var y=b.dataset.b==="y";w.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});c.querySelector(".fpm").hidden=y;c.querySelector(".fdm").hidden=y;c.querySelector(".fpy").hidden=!y;c.querySelector(".fdy").hidden=!y}})});</script><script src="/assets/ct-asst.js?v=1" data-slug="cedric-moore" data-scope="#ctxB" defer></script><!-- his own AI: the exit-stopper preview wears Cedric's assistant (Dec 2 05:45) -->
-<script>addEventListener('message',function(e){var d=e.data;if(d&&d.ct&&d.ev==='cred_open'){var w=document.getElementById('swpBinder');if(w)w.classList.add('done')}});</script></body>
+<script>addEventListener('message',function(e){var d=e.data;if(d&&d.ct&&d.ev==='cred_open'){var w=document.getElementById('swpBinder');if(w)w.classList.add('done')}});</script><script>/* course section: stories -> lesson -> course */
+(function(){var c=document.getElementById('crs');if(!c)return;var s=1,go=document.getElementById('crsGo'),n=document.getElementById('crsN'),L=['See the lesson \u2192','See it in the course \u2192','Start over'];
+function count(){var k=0;var t=setInterval(function(){k++;n.textContent=k;if(k>=7)clearInterval(t)},120)}
+function show(){c.querySelectorAll('.crs-c').forEach(function(x){x.classList.toggle('on',+x.dataset.s===s)});c.querySelectorAll('.crs-st i').forEach(function(x,i){x.classList.toggle('on',i<s)});go.textContent=L[s-1];if(s===1){n.textContent='0';setTimeout(count,700)}}
+go.onclick=function(){s=s===3?1:s+1;show()};
+var tb=document.querySelector('#crsTabs .ctab button[data-t=pro]');setTimeout(function(){tb&&tb.click()},0);
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){show();o.disconnect()}}).observe(c)})();
+</script></body>
 </html>
