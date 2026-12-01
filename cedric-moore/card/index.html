@@ -219,7 +219,7 @@ Public Adjuster</a>
 <div style="display:flex;flex-direction:column;gap:6px;transform-origin:50% calc(100vh - 80px);animation:ctGenieUp 1.4s cubic-bezier(.22,.7,.3,1) both">
 <sc-if value="{{typing}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:{{anim}};animation-delay:0s">
-<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
+<img src="/assets/assistant.webp" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div aria-label="Typing" style="background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:11px 13px;display:flex;gap:4px">
 <span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite"></span><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite 0.15s"></span><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite 0.3s"></span>
 </div>
@@ -227,11 +227,11 @@ Public Adjuster</a>
 </sc-if>
 <sc-if value="{{notTyping}}" hint-placeholder-val="{{ true }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:{{anim}};animation-delay:0s">
-<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
+<img src="/assets/assistant.webp" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;line-height:1.4">Hi, I'm Cedric's AI assistant.</div>
 </div>
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:{{anim}};animation-delay:{{askD}}">
-<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
+<img src="/assets/assistant.webp" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;line-height:1.4">{{dr.ask}}</div>
 </div>
 
@@ -241,7 +241,7 @@ Public Adjuster</a>
 <sc-if value="{{noFlow}}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{dr.bubbles}}" as="bb" hint-placeholder-count="3">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:{{anim}};animation-delay:{{bb.d}}">
-<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
+<img src="/assets/assistant.webp" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;line-height:1.4">{{bb.t}}</div>
 </div>
 </sc-for>
@@ -250,7 +250,7 @@ Public Adjuster</a>
 <sc-for list="{{thread}}" as="it" hint-placeholder-count="3">
 <sc-if value="{{it.hers}}" hint-placeholder-val="{{ true }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:ctIn 0.35s ease both">
-<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
+<img src="/assets/assistant.webp" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;line-height:1.4">{{it.t}}</div>
 </div>
 </sc-if>
@@ -284,7 +284,7 @@ Public Adjuster</a>
 </sc-if>
 <sc-if value="{{flowTyping}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;animation:ctIn 0.35s ease both">
-<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
+<img src="/assets/assistant.webp" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div aria-label="Typing" style="background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:11px 13px;display:flex;gap:4px"><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite"></span><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite 0.15s"></span><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite 0.3s"></span></div>
 </div>
 </sc-if>
