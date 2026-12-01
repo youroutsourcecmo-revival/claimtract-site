@@ -78,6 +78,7 @@
     var h = '<div class="cxc"><p><b>1. Photos</b> <small>(' + c.photos.length + ')</small></p>';
     h += '<div class="cxg">' + c.photos.map(function (p) { return '<div data-cxph="' + p.id + '" class="' + (S.sel === p.id ? 'on' : '') + '"><img loading="lazy" src="' + esc(p.url) + '" alt="Photo ' + p.no + '"><span>' + p.no + '</span></div>'; }).join('') + '</div>';
     h += '<label class="cxb g" style="display:inline-block">Add photos<input type="file" accept="image/*" multiple id="cxfile" style="display:none"></label> <small>Location and camera details are removed from every photo.</small></div>';
+    h += hintsCard(c);
     h += '<div class="cxc"><p><b>2. Talk over them</b></p><p class="cxm">Tell Sophia what she is looking at, like you are telling the homeowner. ' + (S.sel ? 'This note goes with photo ' + photoNo(c, S.sel) + ' (tap it again to talk about the whole claim).' : 'Tap a photo first if the note is about one photo.') + '</p>';
     if (S.rec) h += '<div class="cxrec"><span class="dot"></span><b id="cxtime">0:00</b><button class="cxb r" data-cxstop>Stop and add</button><button class="cxb g" data-cxcancelrec>Cancel</button></div>';
     else h += '<div class="cxrow"><button class="cxb y" data-cxrec' + (S.busy ? ' disabled' : '') + '>Record a voice note</button></div>' + '<textarea id="cxtext" placeholder="Or type it here (names and addresses get stripped either way)"></textarea><button class="cxb g" data-cxaddtext' + (S.busy ? ' disabled' : '') + '>Add typed note</button>';
@@ -86,6 +87,18 @@
     var words = c.notes.reduce(function (a, n) { return a + n.text.split(/\s+/).length; }, 0);
     h += '<div class="cxc"><p><b>3. Sophia writes</b></p><p class="cxm">A main article and as many answer pages as this claim supports, plus your Facebook, Instagram and Google post. It takes about a minute.' + (c.pages.length ? ' Writing again replaces the pages that are not live.' : '') + '</p><button class="cxb" data-cxwrite' + (S.busy || words < 25 ? ' disabled' : '') + '>' + (c.pages.length ? 'Write it again' : 'Write it') + '</button>' + (words < 25 ? ' <small>Talk for about a minute first.</small>' : '') + '</div>';
     return h;
+  }
+  /* Row 51: photo hints, building code and Florida statute notes for the selected photo (private; never on a public page) */
+  function hintsCard(c) {
+    var ph = null, i; for (i = 0; i < c.photos.length; i++) if (c.photos[i].id === S.sel) ph = c.photos[i];
+    if (!ph) ph = c.photos[0]; if (!ph || !ph.hints || !ph.hints.length || !c.hint_cards) return '';
+    var h = '<div class="cxc" data-cxhints><p><b>Hints for photo ' + ph.no + '</b> <small>(only you see these)</small></p>';
+    ph.hints.forEach(function (id) { var k = c.hint_cards[id]; if (!k) return;
+      h += '<details class="cxn"><summary><b>' + esc(k.title) + '</b></summary><p class="cxm">Look for:</p><ul style="margin:0 0 6px 18px;padding:0">' + k.look.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<p class="cxm"><b>Florida Building Code</b></p><ul style="margin:0 0 6px 18px;padding:0">' + k.code.map(function (x) { return '<li><b>' + esc(x.ref) + '</b>: ' + esc(x.text) + '</li>'; }).join('') + '</ul>' +
+        '<p class="cxm"><b>Florida statute</b></p><ul style="margin:0 0 6px 18px;padding:0">' + k.law.map(function (x) { return '<li><b>' + esc(x.ref) + '</b>: ' + esc(x.text) + '</li>'; }).join('') + '</ul>' +
+        '<p class="cxm"><b>Ask the carrier:</b> ' + esc(k.ask) + '</p><small>' + esc(k.note) + '</small></details>'; });
+    return h + '</div>';
   }
   function photoNo(c, id) { for (var i = 0; i < c.photos.length; i++) if (c.photos[i].id === id) return c.photos[i].no; return ''; }
   function stat(p) { var s = STAT[p.status] || [p.status, 'w']; return '<span class="cxs ' + s[1] + '">' + s[0] + '</span>'; }
