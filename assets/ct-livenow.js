@@ -21,7 +21,7 @@
     '.lnw .lnr .lntx small{display:block;font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lnw .lnask{color:#E5484D;font-weight:700}' +
     '.lnw .lnr time{flex:none;font-size:10px;color:var(--mu)}.lnw .lne{font-size:11.5px;color:var(--mu);padding:2px 0 4px}' +
     '.lnw .lnp{margin-top:8px;font-size:11px;color:var(--mu);display:flex;gap:8px;align-items:center}.lnw .lnp button{margin-left:auto;border:0;border-radius:9px;padding:7px 10px;background:#F5A524;color:#111;font:800 11px Inter,system-ui;cursor:pointer}' +
-    '.lnw .lnl{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:11.5px}.lnw .lnl a{margin-left:auto;color:inherit;font-weight:800;text-decoration:none;border:1px solid var(--ln);border-radius:9px;padding:5px 9px}' +
+    '.lnw .lnl{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:11.5px}.lnw .lncf{font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 0 6px}.lnw .lnl a{margin-left:auto;color:inherit;font-weight:800;text-decoration:none;border:1px solid var(--ln);border-radius:9px;padding:5px 9px}' +
     '.lnsh{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}' +
     '.lnsh .lnbx{background:var(--bg,#F6F5F1);color:inherit;width:100%;max-width:560px;max-height:88vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}' +
     '@media (min-width:700px){.lnsh{align-items:center}.lnsh .lnbx{border-radius:18px;max-height:80vh}}' +
@@ -50,14 +50,14 @@
     if (pro && r.photos) bits.push(r.photos + ' photo' + (r.photos > 1 ? 's' : ''));
     if (pro && r.came_back) bits.push('came back');
     if (!pro && !bits.length) bits.push(r.heat >= 3 ? 'She tapped a box or wrote' : r.heat === 2 ? 'She opened your widget' : 'She is reading');
-    return '<div class="lnr" data-lns="' + esc(r.sid) + '"><span class="lnt h' + r.heat + '">' + esc(r.tag || 'NEW') + '</span><div class="lntx"><b>' + head + '</b><small>' + bits.join(' · ') + '</small></div><time>' + ago(r.mins) + '</time></div>';
+    return '<div class="lnr" data-lns="' + esc(r.sid) + '"><span class="lnt h' + r.heat + '">' + esc(r.tag || 'NEW') + '</span><div class="lntx"><b>' + head + '</b><small>' + bits.join(' · ') + '</small>' + (r.came_from ? '<small class="lncf">came from: ' + esc(r.came_from) + '</small>' : '') + '</div><time>' + ago(r.mins) + '</time></div>';
   }
   function draw() {
     var el = document.getElementById('lnow'); if (!el || !LN) return;
     var pro = !!LN.pro, live = LN.live || [], leads = LN.leads || [];
     var h = '<div class="lnc"><div class="lnh"><span class="lnd' + (live.length ? '' : ' off') + '"></span><b>Live now</b><small>' + (live.length ? live.length + ' in your widget' : 'Last ' + LN.window_minutes + ' min') + '</small></div>';
     h += live.length ? live.slice(0, 6).map(function (r) { return rowHtml(r, pro); }).join('') : '<div class="lne">Waiting for someone to open your widget.</div>';
-    if (leads.length) h += leads.slice(0, 3).map(function (l) { return '<div class="lnl"><b>' + esc(l.who || 'New lead') + '</b><span style="color:var(--mu)">' + esc(l.phone) + ' · ' + ago(l.mins) + '</span><a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, '')) + '">Call</a></div>'; }).join('');
+    if (leads.length) h += leads.slice(0, 3).map(function (l) { return '<div class="lnl"><b>' + esc(l.who || 'New lead') + '</b><span style="color:var(--mu)">' + esc(l.phone) + ' · ' + ago(l.mins) + '</span><a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, '')) + '">Call</a></div>' + (l.came_from ? '<div class="lncf">came from: ' + esc(l.came_from) + '</div>' : ''); }).join('');
     var cb = LN.callbacks || [];
     if (cb.length) h += cb.map(function (c) { return '<div class="lncb"><div class="lntx"><b>Call back' + (c.who ? ': ' + esc(c.who) : '') + '</b><small>' + esc(c.phone || 'She asked for you; her number comes when she leaves it') + ' · asked ' + ago(c.mins) + (c.reminded ? ' · reminded at 8 a.m.' : '') + '</small></div>' + (c.phone ? '<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, '')) + '">Call</a>' : '') + '<button data-lncb="' + esc(c.sid) + '">Called back</button></div>'; }).join('');
     if (!pro) h += '<div class="lnp"><span>On Pro you see who it is, everything she did, and you can join her chat.</span><button data-lnup>&#128081; Pro</button></div>';

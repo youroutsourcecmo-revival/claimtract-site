@@ -1,7 +1,7 @@
 {
-  "_note": "What brings her to each article, in her words (sample data for Cedric; the publish step will write this per article for every adjuster). Articles not listed open with the checkboxes. Each article carries 4 openers; the widget picks one at random, then asks her first name before the first question.",
+  "_note": "What brings her to each article, in her words (written at publish for every adjuster; the same rules as lib/pagetopics.js: 10 words or fewer, no cause, no verdict, no insurance words, one first question, 2 or 3 choices). Process and role articles (public-adjuster-cost-florida, will-insurer-drop-me) have no line and open with the checkboxes. Claim Engine articles carry theirs in the service: /api/pages/<slug>/topics.",
   "/cedric-moore/adjuster-only-roof/": {
-    "topic": "an adjuster who only looked at part of the house",
+    "topic": "an inspector who only looked at part of the house",
     "q": "What did they skip?",
     "o": [
       "Inside the house",
@@ -16,7 +16,7 @@
     ]
   },
   "/cedric-moore/cash-the-check/": {
-    "topic": "an insurance check that seems too low",
+    "topic": "a check that seems too low",
     "q": "Where are you with the check?",
     "o": [
       "Haven't cashed it",
@@ -46,7 +46,7 @@
     ]
   },
   "/cedric-moore/reservation-of-rights-letter/": {
-    "topic": "a reservation of rights letter",
+    "topic": "a letter from the company about your repairs",
     "q": "When did the letter arrive?",
     "o": [
       "This week",
@@ -61,7 +61,7 @@
     ]
   },
   "/cedric-moore/wear-and-tear-denial/": {
-    "topic": "a denial letter that says wear and tear",
+    "topic": "a letter that says no to your repairs",
     "q": "When did the letter arrive?",
     "o": [
       "This week",
@@ -76,7 +76,7 @@
     ]
   },
   "/cedric-moore/repairs-before-adjuster/": {
-    "topic": "repairs before the adjuster comes",
+    "topic": "repairs before anyone inspects the house",
     "q": "Have any repairs started?",
     "o": [
       "Not yet",
@@ -91,7 +91,7 @@
     ]
   },
   "/cedric-moore/roofer-handle-claim/": {
-    "topic": "a roofer offering to handle the claim",
+    "topic": "a roofer offering to handle the paperwork",
     "q": "Where are things with the roofer?",
     "o": [
       "Just talking so far",
@@ -106,7 +106,7 @@
     ]
   },
   "/cedric-moore/claim-taking-too-long/": {
-    "topic": "a claim that's taking forever",
+    "topic": "waiting a long time for an answer",
     "q": "How long has it been open?",
     "o": [
       "A few weeks",
@@ -121,7 +121,7 @@
     ]
   },
   "/cedric-moore/claim-deadlines-florida/": {
-    "topic": "how long you have to file or reopen a claim",
+    "topic": "how much time you have left to act",
     "q": "When did it happen?",
     "o": [
       "This year",
@@ -136,7 +136,7 @@
     ]
   },
   "/cedric-moore/recoverable-depreciation/": {
-    "topic": "money held back from an insurance check",
+    "topic": "money held back from a check",
     "q": "Have the repairs been finished?",
     "o": [
       "Not yet",
