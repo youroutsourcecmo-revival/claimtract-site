@@ -145,7 +145,7 @@ details.cd .qa b{color:var(--text)}
    <div class="qa">
     <p><b>Does she know she's talking to an assistant?</b> Yes. It introduces itself as your AI assistant, and your name and license are at the top the whole time. Isn't that the kind of honesty homeowners trust?</p>
     <p><b>Where does her number go?</b> Straight into your back office with her photos and the whole conversation, so you call her already knowing her story. How much faster is that first call?</p>
-    <p><b>Can I step into the chat?</b> On Pro, tap "Offer to talk" and your assistant asks her if she'd like to talk with you now. She says yes, you're in the chat and your assistant steps back. She says not now, your assistant keeps going and never asks twice. Want to see what else Pro adds?</p>
+    <p><b>Can I step into the chat?</b> On Pro, tap "Offer to talk" and your assistant asks her if she'd like to talk with you now. She says yes, you're in the chat and your assistant steps back. She says not now, your assistant keeps going and never asks twice. And any time she types something like "can I talk to a real person," you get pinged to join. Miss it, and your assistant gets her number for a callback. Want to see what else Pro adds?</p>
    </div>
   </details>
  </div>
@@ -174,15 +174,16 @@ details.cd .qa b{color:var(--text)}
    if(/^(These|This) appl/.test(t))return;
    var ph=t.match(/(\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/);if(ph){lc.classList.add('on');document.getElementById('lcN').textContent='New lead · '+t.replace(ph[1],'').replace(/[,\s]+$/,'').slice(0,40);document.getElementById('lcT').textContent='📞 '+ph[1];log('<b>Gave her name and number</b>');return}
    log(d.toCed?'She wrote to you':'She wrote',t);document.getElementById('lcT').textContent='“'+t.slice(0,90)+'”'}
-  else if(d.ev==='join'){if(d.yes){log('<b>She said yes.</b> You\'re in the chat.');offer.classList.remove('on');document.getElementById('ced').classList.add('on');setTimeout(function(){document.getElementById('cedIn').focus({preventScroll:true})},50)}else{log('She said not right now. Your assistant kept going.');offer.textContent='She said not right now'}}
+  else if(d.ev==='human'){setHeat(3);log('<b>🔥 She asked for you.</b> Join now, or your assistant gets her number for a callback.');offer.classList.add('on');offer.disabled=false;offer.textContent='Join now';offer.dataset.join='1'}
+  else if(d.ev==='join'){if(d.yes){log(offer.dataset.join?'<b>You joined the chat.</b>':'<b>She said yes.</b> You\'re in the chat.');offer.classList.remove('on');document.getElementById('ced').classList.add('on');setTimeout(function(){document.getElementById('cedIn').focus({preventScroll:true})},50)}else{log('She said not right now. Your assistant kept going.');offer.textContent='She said not right now'}}
   else if(d.ev==='reply'){log('Your assistant asked',(d.t||'').slice(0,140))}
  });
- offer.onclick=function(){log('<b>You offered to talk.</b> Your assistant will ask her at the next pause.');offer.disabled=true;offer.textContent='Asked · waiting on her yes';try{document.getElementById('w').contentWindow.postMessage({ct:1,cmd:'offer'},'*')}catch(e){}};
+ offer.onclick=function(){if(offer.dataset.join){offer.disabled=true;try{document.getElementById('w').contentWindow.postMessage({ct:1,cmd:'join'},'*')}catch(e){}return}log('<b>You offered to talk.</b> Your assistant will ask her at the next pause.');offer.disabled=true;offer.textContent='Asked · waiting on her yes';try{document.getElementById('w').contentWindow.postMessage({ct:1,cmd:'offer'},'*')}catch(e){}};
  function cedSend(t){t=(t||'').trim();if(!t)return;try{document.getElementById('w').contentWindow.postMessage({ct:1,cmd:'cedric',t:t},'*')}catch(e){}log('You wrote',t)}
  document.getElementById('cedGo').onclick=function(){var i=document.getElementById('cedIn');cedSend(i.value);i.value=''};
  document.getElementById('cedIn').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();cedSend(this.value);this.value=''}};
  document.querySelectorAll('.ced-q button').forEach(function(b){b.onclick=function(){cedSend(b.getAttribute('data-t'))}});
- document.getElementById('reset').onclick=function(){var w=document.getElementById('w');w.src='/engine/?demo=1&r='+Date.now();feed.innerHTML='<li class="empty">Waiting for someone to open your widget…</li>';heat=0;pics=0;t0=Date.now();g.style.width='0';tl.textContent='—';tl.style.color='';lc.classList.remove('on');offer.classList.remove('on');offer.disabled=false;offer.textContent='Offer to talk';document.getElementById('ced').classList.remove('on')};
+ document.getElementById('reset').onclick=function(){var w=document.getElementById('w');w.src='/engine/?demo=1&r='+Date.now();feed.innerHTML='<li class="empty">Waiting for someone to open your widget…</li>';heat=0;pics=0;t0=Date.now();g.style.width='0';tl.textContent='—';tl.style.color='';lc.classList.remove('on');offer.classList.remove('on');offer.disabled=false;offer.textContent='Offer to talk';delete offer.dataset.join;document.getElementById('ced').classList.remove('on')};
 })();
 </script>
 </body>

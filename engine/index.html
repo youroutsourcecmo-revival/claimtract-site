@@ -459,11 +459,31 @@ class Component extends DCLogic {
       setTimeout(() => { this.setState({ flowTyping: false, want: null, flowEnd: null, thread: (this.state.thread || []).concat([{ me: false, t: line }]), flowOpts: [['Yes, bring him in', '__ced_yes'], ['Not right now', '__ced_no']] }); this.say(line); ctPost({ ev: 'reply', t: line }); }, 1100); };
     go();
   }
+  wantsHuman(v) {
+    const t = v.toLowerCase();
+    if (/^(are|r) (you|u) (a |an )?(real|human|person|bot|robot|ai)\b|am i (talking|chatting|speaking) (to|with)/.test(t)) return false;
+    return /\b(human|real person|live person|actual person|real people|someone real|representative|an agent)\b/.test(t) || /\b(talk|speak|chat)\b.{0,20}\b(cedric|someone|somebody|a person|him|you guys|the adjuster)\b/.test(t) || /\bis cedric (there|around|available|online|in)\b/.test(t) || /\b(get|have) cedric\b/.test(t);
+  }
+  askHuman(v) {
+    this.hush(); const tk = (this.tk = (this.tk || 0) + 1); const s = this.state;
+    this.humanAsk = true; this.cedAsked = true;
+    const line = CT_DEMO ? 'Let me see if Cedric can join you right now.' : null;
+    const cb = "Cedric's out on an inspection right now. What's your name and best number so he can call you back?";
+    this.setState({ flowOpts: [], want: null, flowEnd: null, busy: true, thread: (s.thread || []).concat([{ me: true, t: v }]) });
+    ctPost({ ev: 'msg', t: v }); ctPost({ ev: 'human' });
+    const fall = () => { if (this.cedIn || this.tk !== tk) return; this.setState({ flowTyping: false, busy: false, want: 'contact', wantNext: null, thread: (this.state.thread || []).concat([{ me: false, t: cb }]) }); this.say(cb); ctPost({ ev: 'reply', t: cb }); };
+    setTimeout(() => { if (this.tk === tk) this.setState({ flowTyping: true }); }, 400);
+    if (!line) { setTimeout(fall, 1400); return; }
+    setTimeout(() => { if (this.tk !== tk) return; this.setState({ flowTyping: false, busy: false, thread: (this.state.thread || []).concat([{ me: false, t: line }]) }); this.say(line); ctPost({ ev: 'reply', t: line }); }, 1300);
+    setTimeout(fall, 45000);
+  }
+  joinNow() { if (this.cedIn) return; this.hush(); this.cedIn = true; this.tk = (this.tk || 0) + 1; this.setState({ flowOpts: [], want: null, flowEnd: null, busy: false, flowTyping: false, thread: (this.state.thread || []).concat([{ sys: true, t: 'Cedric joined the chat' }]) }); ctPost({ ev: 'join', yes: 1 }); }
   cedSay(t) { if (!this.cedIn || !t) return; this.setState({ thread: (this.state.thread || []).concat([{ ced: true, t: t }]) }); }
   sendTyped() {
     let v = ''; try { const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); v = (el.value || '').trim(); if (v) el.value = ''; } catch (e) {}
     if (!v) return; if (this.state.taH && this.state.taH !== '38px') this.setState({ taH: '38px' });
     if (this.cedIn) { this.setState({ thread: (this.state.thread || []).concat([{ me: true, t: v }]) }); ctPost({ ev: 'msg', t: v, toCed: 1 }); return; }
+    if (this.wantsHuman(v)) { this.askHuman(v); return; }
     const s = this.state; const w = s.want;
     if (s.line && this.ai !== false && !s.busy) { this.aiTurn(v, () => (s.want || (s.flowOpts || []).some((o) => o[1])) ? this.sendTypedScripted(v) : this.rescue()); return; }
     this.sendTypedScripted(v);
@@ -498,7 +518,7 @@ class Component extends DCLogic {
       const TA = '[aria-label="Message Cedric\'s assistant"]';
       document.addEventListener('input', (ev) => { const el = ev.target; if (el && el.matches && el.matches(TA)) this.growTa(el); });
       document.addEventListener('keydown', (ev) => { const el = ev.target; if (!el || !el.matches || !el.matches(TA)) return; if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); this.sendTyped(); } });
-      if (CT_DEMO) window.addEventListener('message', (ev) => { const d = ev.data; if (!d || !d.ct || !d.cmd) return; if (d.cmd === 'offer') this.offerCed(); else if (d.cmd === 'cedric') this.cedSay(String(d.t || '')); });
+      if (CT_DEMO) window.addEventListener('message', (ev) => { const d = ev.data; if (!d || !d.ct || !d.cmd) return; if (d.cmd === 'offer') this.offerCed(); else if (d.cmd === 'join') this.joinNow(); else if (d.cmd === 'cedric') this.cedSay(String(d.t || '')); });
     } catch (e) {} }
     if (!this.sl) { this.sl = true; try { document.addEventListener('scroll', (ev) => { try { const el = (ev.target === document || !ev.target.scrollTop && ev.target.scrollTop !== 0) ? (document.scrollingElement || document.documentElement) : ev.target; const st = el.scrollTop || 0; const was = !!this.state.scrolledDown; const down = was ? st > 150 : st > 200; if (this.state.open < 0 && down !== was) this.setState({ scrolledDown: down }); } catch (e) {} const st2 = this.state; if (!(st2.open < 0 || st2.flowEnd === 'share')) return; if (st2.forceShare) this.setState({ forceShare: false }); if (!st2.scrolling) this.setState({ scrolling: true }); clearTimeout(this.scT); this.scT = setTimeout(() => this.setState({ scrolling: false }), 600); }, true); } catch (e) {} }
     const rot = (s.rot || 0) % SETS.length; const rolling = s.open < 0 && s.fading < 0;
