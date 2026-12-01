@@ -88,7 +88,19 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
  .th{grid-column:2}.ft{grid-column:2}
 }
 </style>
-</head>
+<style id="cred-css">
+.cred{position:absolute;inset:0;z-index:40;display:none;align-items:flex-end;background:rgba(8,12,18,.55)}.cred.show{display:flex}
+.cred-s{width:100%;background:#fff;color:#111;border-radius:18px 18px 0 0;padding:18px 16px 20px;box-sizing:border-box;font:15px/1.45 Inter,system-ui,sans-serif;animation:credU .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes credU{from{transform:translateY(40px);opacity:0}}
+.cred-h{display:flex;gap:12px;align-items:center}.cred-h img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #F5A524}
+.cred-h b{display:block;font-size:17px}.cred-h small{display:block;color:#555;font-size:13px}
+.cred-x{margin-left:auto;align-self:flex-start;width:40px;height:40px;border:0;border-radius:50%;background:#eee;font-size:20px;cursor:pointer}
+.cred-v{display:flex;align-items:center;gap:8px;margin:14px 0 10px;padding:10px 12px;border:1.5px solid #0E9F6E;border-radius:12px;background:#E8F7EF;color:#0B6B4B;font-weight:800;font-size:14px}.cred-v img{width:20px;height:22px}
+.cred-r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee;font-size:14px}.cred-r span{color:#555}
+.cred-a{display:flex;gap:8px;margin-top:14px}.cred-a a,.cred-a button{flex:1;min-height:44px;border:0;border-radius:12px;font:800 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.cred-a a{background:#111;color:#fff}.cred-a button{background:#F5A524;color:#111}
+.cred-f{margin-top:10px;font-size:12px;color:#777;text-align:center}
+</style></head>
 <body>
 <div class="app" id="app">
  <header class="hd">
@@ -151,6 +163,15 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
   <button class="later" id="skip">Maybe later</button>
  </div>
 </div>
+<div class="cred" id="cred" role="dialog" aria-modal="true" aria-label="Cedric's credentials"><div class="cred-s">
+<div class="cred-h"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore</b><small>Licensed Public Adjuster · Orlando, FL</small></div><button class="cred-x" id="credX" aria-label="Close">&times;</button></div>
+<div class="cred-v"><img src="/assets/ct-shield.png" alt="">License verified by ClaimTract</div>
+<div class="cred-r"><span>License type</span><b>Public Adjuster</b></div>
+<div class="cred-r"><span>State</span><b>Florida</b></div>
+<div class="cred-r"><span>Status</span><b style="color:#0B6B4B">Active</b></div>
+<div class="cred-a"><a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener">Check the state's site</a><button type="button" id="credC">Message Cedric</button></div>
+<div class="cred-f">Sample adjuster. On your page, this shows your own license record.</div>
+</div></div>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i)};
@@ -177,6 +198,9 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
  $('go').onclick=close;$('skip').onclick=close;$('scrim').onclick=close;
  var seen=false;try{seen=localStorage.getItem('ct_binder_sheet')==='1'}catch(e){}
  if(!seen||/[?&]sheet/.test(location.search)){setTimeout(function(){app.classList.add('show')},700);try{localStorage.setItem('ct_binder_sheet','1')}catch(e){}}
+ var cred=$('cred');function credOpen(){cred.classList.add('show');try{parent.postMessage({ct:1,ev:'cred_open'},'*')}catch(e){}}
+ document.querySelector('.hd .who').onclick=credOpen;$('credX').onclick=function(){cred.classList.remove('show')};cred.onclick=function(e){if(e.target===cred)cred.classList.remove('show')};
+ $('credC').onclick=function(){cred.classList.remove('show');$('msg').focus()};
  th.scrollTop=th.scrollHeight;
 })();
 </script>
