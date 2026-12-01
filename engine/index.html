@@ -389,14 +389,21 @@ class Component extends DCLogic {
       if (this.tk !== tk) return;
       const last = parts[parts.length - 1] || ''; const low = rep.toLowerCase();
       if (/anyone else who might be interested/.test(low)) { this.setState({ busy: false, flowEnd: 'share' }); try { window.ctInstall && window.ctInstall.soon(6000); } catch (e) {} return; }
-      if (/\b(photo|picture|pic)\b/.test(low) && /\?|send|snap|take/.test(low)) { this.setState({ busy: false, want: 'photo', wantNext: null, flowEnd: 'camera' }); return; }
+      if (/\b(photo|picture|pic)\b/.test(low) && /\?|send|snap|take/.test(low)) { this.setState({ busy: false, want: 'photo', wantNext: null, flowEnd: 'camera', flowOpts: [['Yes', '__cam'], ['No', '__nocam']] }); return; }
       const q = (last.match(/[^.!?]*\?\s*$/) || [''])[0].trim();
       const yn = /^(is|are|do|does|did|has|have|had|would|could|can|was|were|will|should)\b/i.test(q);
       this.setState({ busy: false, flowOpts: [] });
     }, at);
   }
   rescue() { const tk = (this.tk = (this.tk || 0) + 1); this.flowGo('ask', tk); }
+  openCam() {
+    try { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.setAttribute('capture', 'environment'); i.style.display = 'none';
+      i.onchange = () => { if (i.files && i.files[0]) { this.setState({ want: null, flowEnd: null, flowOpts: [] }); this.aiTurn('Photo sent \uD83D\uDCF7', () => this.rescue()); } try { i.remove(); } catch (e) {} };
+      document.body.appendChild(i); i.click(); } catch (e) {}
+  }
   choose(label, next) {
+    if (next === '__cam') { this.openCam(); return; }
+    if (next === '__nocam') { this.setState({ want: null, flowEnd: null, flowOpts: [] }); this.aiTurn('Not right now.', () => this.rescue()); return; }
     if (next === null) { this.aiTurn(label, () => this.rescue()); return; }
     if (this.state.line && this.ai !== false) { this.aiTurn(label, () => this.flowPick(label, next)); return; }
     this.flowPick(label, next);
@@ -478,7 +485,7 @@ class Component extends DCLogic {
       ...(() => { const T = THEMES[s.theme || 0]; return { cP: T[1], cL: T[2], cLt: T[3], cA: T[4], cPd: T[5], cBd: T[6], cT: T[7] }; })(),
       themes: THEMES.map((T, k) => ({ name: T[0], c: T[1], ring: (s.theme || 0) === k ? '#17212B' : '#FFFFFF', pick: () => this.setState({ theme: k }) })),
       ph: s.want === 'contact' ? 'Your name and best number' : (s.want === 'text' ? 'Type your answer' : (s.want === 'photo' ? 'Tap the camera to send a photo' : 'Message Esther')),
-      send: () => this.sendTyped(), vidPlay: () => this.hush(), cam: () => this.sendPhoto(),
+      send: () => this.sendTyped(), vidPlay: () => this.hush(), cam: () => { if (this.state.want === 'photo' && this.state.wantNext === null) this.openCam(); else this.sendPhoto(); },
       muteIcon: s.muted ? 'M4 9v6h4l5 4V5L8 9H4zM16 9l5 6M21 9l-5 6' : 'M4 9v6h4l5 4V5L8 9H4zM16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13', muteLabel: s.muted ? 'Turn Esther\'s voice on' : 'Mute Esther',
       toggleMute: () => { const m = !this.state.muted; if (m) this.hush(); this.setState({ muted: m }); },
       sallyShow: false,
