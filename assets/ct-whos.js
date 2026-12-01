@@ -43,7 +43,7 @@
         (p.referral ? '<p><span class="wlk">Came from:</span> ' + esc(p.referral) + '</p>' : '') +
         '<p><span class="wlk">Visits:</span> ' + p.visits + (p.came_back ? ' (a return visit)' : '') + ' · first ' + esc(ago(Math.max(0, Math.round((Date.now() - Date.parse(p.first_at)) / 60e3)))) + '</p>' +
         '<ul class="wltr">' + (p.trail.length ? p.trail.slice(-14).map(function (e) { return '<li>' + esc(e.s) + (e.d ? ': ' + esc(String(e.d).slice(0, 90)) : '') + ' <small>visit ' + e.visit + '</small></li>'; }).join('') : '<li>No taps yet.</li>') + '</ul>' +
-        '<div class="wlb">' + (p.signed ? '' : '<button type="button" class="' + (p.alert ? 'on' : '') + '" data-wlalert="' + p.key + '" aria-pressed="' + p.alert + '">' + (p.alert ? 'Alert on for her' : 'Alert me about her') + '</button>' +
+        '<div class="wlb">' + (p.claim ? '<button type="button" class="on" data-wlclaim-open="' + p.claim + '">Open her claim binder</button>' : (p.sid && !p.signed ? '<button type="button" data-wltake="' + p.sid + '" data-wlname="' + esc(p.name || '') + '">Take her claim</button>' : '')) + (p.signed ? '' : '<button type="button" class="' + (p.alert ? 'on' : '') + '" data-wlalert="' + p.key + '" aria-pressed="' + p.alert + '">' + (p.alert ? 'Alert on for her' : 'Alert me about her') + '</button>' +
         '<button type="button" class="red" data-wlhired="' + p.key + '">' + (conf === p.key ? 'Yes, she hired me. Stop alerts for good' : 'She hired me') + '</button>') + '</div></div>';
     }
     return h;
@@ -78,6 +78,8 @@
     if (!ln) return; if (!host) { host = document.createElement('div'); host.id = 'wlook'; host.className = 'wlw'; ln.parentNode.insertBefore(host, ln.nextSibling); paint(); load(true); }
   }
   document.addEventListener('click', function (e) {
+    var tk = e.target.closest && e.target.closest('#wlook [data-wltake],#wlook [data-wlclaim-open]');
+    if (tk) { e.preventDefault(); if (tk.getAttribute('data-wltake')) window.dispatchEvent(new CustomEvent('ct-claim-take', { detail: { sid: tk.getAttribute('data-wltake'), name: tk.getAttribute('data-wlname') } })); else window.dispatchEvent(new CustomEvent('ct-claim-open', { detail: { id: tk.getAttribute('data-wlclaim-open') } })); return; }
     var t = e.target.closest && e.target.closest('#wlook [data-wl],#wlook [data-wlalert],#wlook [data-wlhired],#wlook [data-wlhottoggle],#wlook [data-wlclaim],#wlook [data-wlwordsave]'); if (!t) return;
     e.preventDefault();
     var k;

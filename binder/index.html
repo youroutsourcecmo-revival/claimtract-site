@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My claim binder">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Your claim binder</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0E151C;color:#17212B;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:#0E151C;position:relative;overflow:hidden}
+/* header */
+.hd{background:#17212B;color:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px;flex:none;z-index:3}
+.hd .who{display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-align:left}
+.hd .who img{width:22px;height:24px;flex:none}
+.hd .who b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:36px;height:36px;border:0;background:none;color:#5EEAD4;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ic svg{width:22px;height:22px}
+/* claim card pull-down */
+.pull{background:#17212B;color:#C9D3DC;flex:none;z-index:2;border-top:1px solid #243140}
+.pull button.tab{width:100%;border:0;background:none;color:#C9D3DC;font:inherit;font-size:12.5px;display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer}
+.pull .dot{width:8px;height:8px;border-radius:4px;background:#FBBF24;flex:none}
+.pull .tab span{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pull .chev{transition:transform .25s}
+.pull.open .chev{transform:rotate(180deg)}
+.card{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.pull.open .card{max-height:420px}
+.card .in{padding:4px 12px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px}
+.card dt{color:#7F8C99;font-size:11px}
+.card dd{color:#fff;font-weight:600}
+.card .wide{grid-column:1/-1}
+.card .row{grid-column:1/-1;display:flex;gap:6px;margin-top:4px}
+.card .row button{flex:1;height:32px;border-radius:8px;border:1px solid #2D3B4A;background:#1E2A36;color:#fff;font:inherit;font-size:12.5px;cursor:pointer}
+/* thread */
+.th{flex:1;overflow-y:auto;padding:10px 10px 6px;display:flex;flex-direction:column;gap:6px}
+.th>*{flex:none}
+.day{align-self:center;font-size:11px;color:#8A97A4;background:#17212B;border-radius:10px;padding:3px 9px;margin:4px 0}
+.sys{align-self:center;display:flex;align-items:center;gap:6px;font-size:12px;color:#5EEAD4;background:#0F2E2B;border:1px solid #14524C;border-radius:12px;padding:5px 10px;margin:6px 0}
+.sys img{width:14px;height:15px}
+.m{display:flex;align-items:flex-end;gap:6px;max-width:88%}
+.m .av{width:26px;height:26px;border-radius:13px;object-fit:cover;flex:none}
+.b{background:#fff;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;line-height:1.4}
+.b .n{display:block;font-size:11px;font-weight:700;color:#0F766E;margin-bottom:1px}
+.b .t{display:block;font-size:10.5px;color:#8A97A4;text-align:right;margin-top:2px}
+.me{align-self:flex-end;flex-direction:row-reverse}
+.me .b{background:#0F766E;color:#fff;border-radius:14px 14px 4px 14px}
+.me .b .t{color:#B7E4DE}
+.ced .b{border-left:3px solid #0F766E}
+.pic{width:150px;height:110px;border-radius:10px;display:block;background:linear-gradient(135deg,#8C6A4A,#5B4330);position:relative;overflow:hidden}
+.pic:after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+/* photo request card */
+.req{align-self:flex-start;max-width:88%;margin-left:32px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #CFE7E3}
+.req .top{display:flex;gap:8px;align-items:center;padding:8px 11px 4px;font-size:11px;font-weight:700;color:#0F766E;letter-spacing:.04em}
+.req p{padding:0 11px 8px;font-size:14px;line-height:1.4}
+.req .acts{display:flex;border-top:1px solid #E5EEEC}
+.req .acts button{flex:1;height:38px;border:0;background:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;color:#0F766E}
+.req .acts button+button{border-left:1px solid #E5EEEC;color:#5A6470;font-weight:600}
+.req.done .acts{display:none}
+.req .ok{display:none;padding:0 11px 8px;font-size:12.5px;color:#15803D;font-weight:600}
+.req.done .ok{display:block}
+/* input */
+.ft{flex:none;background:#fff;display:flex;align-items:center;gap:6px;padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+.ft .cam{width:36px;height:36px;border-radius:18px;border:0;background:#E6F2F0;color:#0F766E;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ft input{flex:1;min-width:0;height:36px;border:1px solid #C9D1CF;border-radius:18px;padding:0 14px;font:inherit;font-size:16px}
+.ft .send{width:36px;height:36px;border-radius:18px;border:0;background:#0F766E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ft svg{width:19px;height:19px}
+/* save sheet */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;z-index:9}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:10;transform:translateY(105%);transition:transform .35s ease}
+.show .scrim{display:block}
+.show .sheet{transform:none}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:#D5DAD9;margin:0 auto 10px}
+.sheet h2{font-size:17px;margin-bottom:4px}
+.sheet p{font-size:13.5px;color:#4A5561;line-height:1.45;margin-bottom:10px}
+.sheet label{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4;padding:9px 10px;border:1px solid #DCE3E1;border-radius:10px;margin-bottom:10px;cursor:pointer}
+.sheet input[type=checkbox]{width:18px;height:18px;margin-top:1px;accent-color:#0F766E;flex:none}
+.sheet .go{width:100%;height:44px;border:0;border-radius:12px;background:#17212B;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.sheet .go:disabled{opacity:.4}
+.sheet .later{width:100%;height:36px;border:0;background:none;color:#5A6470;font:inherit;font-size:13px;margin-top:4px;cursor:pointer}
+.how{font-size:12.5px;color:#4A5561;background:#F4F7F6;border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.45}
+@media (min-width:820px){
+ .app{max-width:860px;display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto 1fr auto}
+ .hd{grid-column:1/-1}
+ .pull{grid-row:2/4;border-top:0;border-right:1px solid #243140}
+ .pull button.tab{pointer-events:none}.pull .chev{display:none}
+ .pull .card{max-height:none}
+ .th{grid-column:2}.ft{grid-column:2}
+}
+
+.gal{position:absolute;inset:0;background:#0E151C;z-index:8;display:none;flex-direction:column}
+.gal.on{display:flex}.gal .gh{display:flex;align-items:center;gap:8px;background:#17212B;color:#fff;padding:10px 12px}.gal .gh b{flex:1;font-size:15px}
+.gal .gh button{border:0;background:#1E2A36;color:#fff;border-radius:8px;height:32px;padding:0 12px;font:inherit;font-size:13px;cursor:pointer}
+.gal .gg{flex:1;overflow:auto;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start}
+.gal .gg a{display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#243140}.gal .gg img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .none{grid-column:1/-1;color:#8A97A4;font-size:14px;padding:14px;text-align:center}
+.pic.real{width:150px;height:auto;max-height:200px;object-fit:cover;background:#243140}.pic.real:after{display:none}
+.err{padding:30px 20px;color:#fff;text-align:center;font-size:15px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <header class="hd">
+  <button class="who" aria-label="About your adjuster"><img src="/assets/ct-shield.png" alt=""><b id="nm">Your claim binder</b></button>
+  <button class="ic" aria-label="Talk to your adjuster" id="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+ </header>
+ <section class="pull" id="pull">
+  <button class="tab" id="tab" aria-expanded="false"><i class="dot"></i><span id="tabt">Loading your claim…</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="card"><dl class="in" id="facts"></dl></div>
+ </section>
+ <main class="th" id="th" aria-live="polite"></main>
+ <footer class="ft">
+  <button class="cam" id="cam" aria-label="Send a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  <input id="msg" type="text" placeholder="Message your adjuster" maxlength="1000" autocomplete="off" aria-label="Message your adjuster">
+  <button class="send" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>
+ </footer>
+ <div class="gal" id="gal"><div class="gh"><b id="galt"></b><button id="galadd" style="display:none">Add a letter</button><button id="galx">Close</button></div><div class="gg" id="gg"></div></div>
+ <div class="scrim" id="scrim"></div>
+ <div class="sheet" id="sheet" role="dialog" aria-label="Save your claim binder"><div class="grab"></div>
+  <h2>Save your claim binder</h2>
+  <p id="shp">This is where you'll talk with your adjuster, send photos and see where things stand.</p>
+  <div class="how" id="how">Tap <b>Share</b>, then <b>Add to Home Screen</b>. Your binder opens like an app.</div>
+  <label><input type="checkbox" id="ok1"><span id="shc">Your adjuster's assistant may read this conversation to help keep your claim moving. Your adjuster sees everything you send.</span></label>
+  <button class="go" id="go" disabled>Save my binder</button><button class="later" id="skip">Maybe later</button></div>
+</div>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},Q=new URLSearchParams(location.search),C=Q.get('c')||'',K=Q.get('k')||'',D=null,sig='',busy=false;
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function clock(iso){var d=new Date(iso),h=d.getHours(),m=('0'+d.getMinutes()).slice(-2);return ((h%12)||12)+':'+m+(h<12?' AM':' PM')}
+ function day(iso){var d=new Date(iso),t=new Date();if(d.toDateString()===t.toDateString())return 'Today';return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+ function api(path,opt){return fetch(path,opt).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j=j||{};j.__s=r.status;return j})}).catch(function(){return {ok:false,__s:0}})}
+ function post(p,b){b=Object.assign({c:C,k:K},b||{});return api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}
+ function fail(msg){$('th').innerHTML='<div class="err">'+esc(msg)+'</div>';$('tabt').textContent='';$('ft')&&0}
+ function atBottom(){var t=$('th');return t.scrollHeight-t.scrollTop-t.clientHeight<80}
+ function render(d){
+  var first=true,fn=d.adjuster.first,nm=d.adjuster.name;
+  document.title='Your claim binder · '+nm;$('nm').textContent=nm+', PA';
+  $('tabt').textContent=d.claim.title+' · '+d.claim.stands;
+  var f=d.claim,rows=[['Claim',f.title],['Date of loss',f.loss_date],['Insurance company',f.carrier],['Claim number',f.number]].filter(function(r){return r[1]});
+  $('facts').innerHTML=rows.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'<div class="wide"><dt>Where it stands</dt><dd>'+esc(f.stands)+'</dd></div><div class="wide"><dt>Last activity</dt><dd>'+esc(f.last_activity)+'</dd></div><div class="row"><button data-g="photos">Photos ('+d.photos.length+')</button><button data-g="letters">Letters ('+d.letters.length+')</button><button data-g="timeline">Timeline</button></div>';
+  var s=d.timeline.length+':'+(d.timeline.length?d.timeline[d.timeline.length-1].id:0)+':'+(d.request?d.request.id:0)+':'+d.requests.map(function(r){return r.status[0]}).join('');
+  if(s===sig)return;var stick=!sig||atBottom();sig=s;
+  var th=$('th'),h='',lastDay='',asst=nm.split(' ')[0]+'\'s assistant';
+  var byReq={};d.requests.forEach(function(r){byReq[r.id]=r});
+  d.timeline.forEach(function(m){
+   var dl=day(m.at);if(dl!==lastDay){h+='<div class="day">'+esc(dl)+'</div>';lastDay=dl}
+   if(m.kind==='event'){h+='<div class="sys"><img src="/assets/ct-shield.png" alt="">'+esc(m.text)+'</div>';return}
+   if(m.kind==='photo'){var ph=d.photos.concat(d.letters).filter(function(p){return p.id===m.ref})[0];h+='<div class="m me"><div class="b" style="padding:4px">'+(ph?'<img class="pic real" src="'+esc(ph.url)+'" alt="Your photo">':'<span>'+esc(m.text)+'</span>')+'<span class="t" style="padding:0 6px 2px">'+clock(m.at)+'</span></div></div>';return}
+   if(m.kind==='request'){var r=byReq[m.ref]||{},open=d.request&&d.request.id===m.ref;
+    h+='<div class="req'+(open?'':' done')+'" data-r="'+m.ref+'"><div class="top">PHOTO REQUEST FROM '+esc(fn.toUpperCase())+'</div><p>'+esc(m.text)+'</p>'+(open?'<div class="acts"><button data-act="snap">Take photo</button><button data-act="later">Not now</button></div>':'')+
+     '<div class="ok" style="'+(r.status==='later'?'color:#5A6470':'')+'">'+(r.status==='sent'?'&#10003; Sent to '+esc(fn):r.status==='later'?esc(fn)+' will see you\'ll send it later.':'')+'</div></div>';return}
+   if(m.who==='homeowner'){h+='<div class="m me"><div class="b">'+esc(m.text)+'<span class="t">'+clock(m.at)+'</span></div></div>';return}
+   if(m.who==='adjuster'){h+='<div class="m ced"><img class="av" src="/assets/ct-shield.png" alt=""><div class="b"><span class="n">'+esc(nm)+', PA</span>'+esc(m.text)+'<span class="t">'+clock(m.at)+'</span></div></div>';return}
+   h+='<div class="m"><img class="av" src="/assets/ct-shield.png" alt=""><div class="b"><span class="n">'+esc(asst)+'</span>'+esc(m.text)+'<span class="t">'+clock(m.at)+'</span></div></div>'});
+  th.innerHTML=h;if(stick)th.scrollTop=th.scrollHeight;
+ }
+ function load(){if(busy)return;busy=true;api('/api/binder/claim?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)).then(function(d){busy=false;if(!d.ok){if(!D)fail(d.__s===404?'This binder link is not valid. Ask your adjuster to send it again.':'Could not load your binder. Check your connection and try again.');return}D=d;render(d)})}
+ function camera(kind,cb){var i=document.createElement('input');i.type='file';i.accept='image/*';if(kind==='photo')i.setAttribute('capture','environment');i.style.display='none';document.body.appendChild(i);
+  i.onchange=function(){if(i.files&&i.files[0]){var fd=new FormData();fd.append('c',C);fd.append('k',K);fd.append('kind',kind);fd.append('photo',i.files[0],i.files[0].name||'photo');fetch('/api/binder/claim/photo',{method:'POST',body:fd}).then(function(r){return r.json().catch(function(){return {}})}).then(function(j){if(cb)cb(j);sig='';load()})}try{i.remove()}catch(e){}};i.click()}
+ function gal(kind){var g=$('gal'),list=kind==='letters'?D.letters:D.photos;$('galt').textContent=kind==='letters'?'Letters ('+list.length+')':'Photos ('+list.length+')';$('galadd').style.display=kind==='letters'?'':'none';$('galadd').onclick=function(){camera('letter',function(){g.classList.remove('on')})};
+  $('gg').innerHTML=list.length?list.map(function(p){return '<a href="'+esc(p.url)+'" target="_blank" rel="noopener"><img src="'+esc(p.url)+'" alt="'+(kind==='letters'?'Letter':'Photo')+'" loading="lazy"></a>'}).join(''):'<div class="none">'+(kind==='letters'?'No letters yet. Tap Add a letter and take a picture of one from your insurance company.':'No photos yet. Tap the camera below to send one.')+'</div>';g.classList.add('on')}
+ $('galx').onclick=function(){$('gal').classList.remove('on')};
+ var pull=$('pull'),tab=$('tab');tab.onclick=function(){var o=pull.classList.toggle('open');tab.setAttribute('aria-expanded',o)};
+ $('facts').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b||!D)return;var g=b.getAttribute('data-g');if(g==='timeline'){pull.classList.remove('open');$('th').scrollTop=0}else gal(g)});
+ $('th').addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var r=b.closest('.req'),rid=+r.getAttribute('data-r');
+  if(b.getAttribute('data-act')==='snap')camera('photo');else post('/api/binder/claim/later',{req:rid}).then(function(){sig='';load()})});
+ $('cam').onclick=function(){camera('photo')};
+ function send(){var v=$('msg').value.trim();if(!v)return;$('msg').value='';post('/api/binder/claim/msg',{t:v}).then(function(){sig='';load()})}
+ $('send').onclick=send;$('msg').onkeydown=function(e){if(e.key==='Enter')send()};
+ $('call').onclick=function(){post('/api/binder/claim/talk').then(function(){sig='';load()})};
+ var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);if(!ios)$('how').innerHTML='Tap the <b>&#8942;</b> menu, then <b>Add to Home screen</b>. Your binder opens like an app.';
+ $('ok1').onchange=function(){$('go').disabled=!this.checked};
+ function close(){$('app').classList.remove('show')}$('go').onclick=close;$('skip').onclick=close;$('scrim').onclick=close;
+ var seen=false;try{seen=localStorage.getItem('ct_binder_sheet_'+C)==='1'}catch(e){}
+ if(!seen&&!window.navigator.standalone){setTimeout(function(){$('app').classList.add('show')},900);try{localStorage.setItem('ct_binder_sheet_'+C,'1')}catch(e){}}
+ try{localStorage.setItem('ct_cb',JSON.stringify({c:C,k:K}))}catch(e){}
+ load();setInterval(function(){if(!document.hidden)load()},12000);
+})();
+</script>
+</body>
+</html>

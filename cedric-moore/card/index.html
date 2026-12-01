@@ -19,7 +19,32 @@
 <script src="/vendor/react.js"></script>
 <script src="/vendor/react-dom.js"></script>
 <script src="/support.js"></script>
-<script src="/assets/ct-photo.js" data-adjuster="cedric-moore" defer></script><!-- Lane C: her photos are stored for Cedric (Chats) -->
+<script src="/assets/ct-photo.js" data-adjuster="cedric-moore" defer></script>
+<script>/* Lane C: her widget becomes her claim binder. If her adjuster took her claim, the saved widget opens her binder (add ?card=1 to stay on the card). Checked with her own visitor id from this phone. */
+(function () {
+  try {
+    var q = location.search, m = /^\/([a-z0-9-]+)\/card\//.exec(location.pathname); if (!m || /[?&](demo|embed|pop)=1/.test(q)) return;
+    var stay = /[?&]card=1/.test(q), slug = m[1], seen = null;
+    function vid() { try { return localStorage.getItem('ct_vid') || localStorage.getItem('ct_wv') || ''; } catch (e) { return ''; } }
+    function bar(c) {
+      if (document.getElementById('ct_cb_banner')) return;
+      var d = document.createElement('a'); d.id = 'ct_cb_banner'; d.href = c.url; d.textContent = 'Your adjuster took your claim. Open your claim binder';
+      d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:99999;background:#0F766E;color:#fff;font:700 15px Inter,system-ui,sans-serif;text-align:center;padding:14px 12px;border-radius:14px;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.3)';
+      document.body.appendChild(d);
+    }
+    function check(first) {
+      var v = vid(); if (!v) return;
+      fetch('/api/binder/mine?adjuster=' + encodeURIComponent(slug) + '&vid=' + encodeURIComponent(v), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.claim) return; seen = j.claim;
+        try { localStorage.setItem('ct_cb', JSON.stringify({ c: j.claim.c, k: j.claim.k })); } catch (e) {}
+        if (first && !stay) location.replace(j.claim.url); else bar(j.claim);
+      }).catch(function () {});
+    }
+    check(true); setInterval(function () { if (!seen && !document.hidden) check(false); }, 20000);
+  } catch (e) {}
+})();
+</script>
+<!-- Lane C: her photos are stored for Cedric (Chats) -->
 </head>
 <body>
 <x-dc>

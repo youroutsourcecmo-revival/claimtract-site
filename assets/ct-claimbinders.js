@@ -1,0 +1,100 @@
+/* Lane C (Dec 2): "Claim binders" in the Back office (free/app), Pro. A card on Today under Who's looking: the claims you took, what is new in each, and one claim open in full:
+   the binder link to copy and send yourself, her timeline, your message box, "Ask for a photo", the claim facts and "where it stands", her photos and letters.
+   "Take her claim" (from Who's looking) turns one of your widget chats into her claim binder. Real mode only (signed in). Sends nothing to anyone; you send the link. */
+(function () {
+  'use strict';
+  function real() { try { return !!(window.__ct && window.__ct.api) && !/[?&]demo=/.test(location.search) && window.top === window.self; } catch (e) { return false; } }
+  function api(m, u, b) { return window.__ct.api(m, u, b); }
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ago(iso) { var m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60e3)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; }
+  var L = null, pro = true, openId = null, one = null, msg = '', form = null, busy = false, last = 0;
+  var DEFAULT_REQ = 'Open the cabinet under the sink and take a picture pointing up at the bottom of the sink.';
+  var css = document.createElement('style');
+  css.textContent = '.cbw{margin:0 0 10px}.cbw .cbc{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:10px 11px}' +
+    '.cbw .cbh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.cbw .cbh b{font-size:13px}.cbw .cbh small{margin-left:auto;color:var(--mu);font-size:10.5px}' +
+    '.cbw .cbr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ln);cursor:pointer}.cbw .cbr:first-of-type{border-top:0}' +
+    '.cbw .cbx{flex:1;min-width:0}.cbw .cbx b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbw .cbx small{display:block;font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.cbw .cbn{flex:none;min-width:16px;height:16px;border-radius:99px;background:#E5484D;color:#fff;font:800 9px/16px Inter,system-ui;text-align:center;padding:0 4px}.cbw .cbq{flex:none;font:800 8.5px Inter,system-ui;color:#E58A00}' +
+    '.cbw .cbd{padding:2px 0 10px;font-size:11.5px}.cbw .cbd p{margin:4px 0}.cbw .cbd .k{color:var(--mu)}.cbw .cbd input,.cbw .cbd textarea,.cbw .cbf input{width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:9px;padding:8px;font:16px Inter,system-ui;background:var(--cd);color:inherit;margin-top:5px}' +
+    '.cbw .cbt{max-height:210px;overflow:auto;border:1px solid var(--ln);border-radius:10px;padding:6px 8px;margin:6px 0}.cbw .cbt div{margin:3px 0;font-size:11.5px}.cbw .cbt small{color:var(--mu)}' +
+    '.cbw .cbb{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.cbw .cbb button,.cbw .cbb a{border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:9px;padding:8px 10px;font:700 11px Inter,system-ui;cursor:pointer;text-decoration:none}.cbw .cbb .pri{background:#F5A524;color:#111;border-color:#F5A524}' +
+    '.cbw .cbp{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}.cbw .cbp img{width:54px;height:54px;object-fit:cover;border-radius:7px}.cbw .cbm{margin-top:6px;font-size:11px;color:#E58A00}.cbw .cbe{font-size:11.5px;color:var(--mu);padding:2px 0 4px}' +
+    '.cbw .cbf{border-top:1px solid var(--ln);margin-top:8px;padding-top:8px}.cbw .cbf label{display:block;font-size:11px;color:var(--mu);margin-top:6px}';
+  document.head.appendChild(css);
+
+  function host() { return document.getElementById('cbind'); }
+  function place() {
+    var w = document.getElementById('wlook') || document.getElementById('lnow'), h = host();
+    if (!w) return; if (!h) { h = document.createElement('div'); h.id = 'cbind'; h.className = 'cbw'; w.parentNode.insertBefore(h, w.nextSibling); paint(); load(true); }
+  }
+  function listHtml() {
+    if (!L) return '';
+    var n = L.reduce(function (a, c) { return a + (c.unseen || 0); }, 0);
+    var h = '<div class="cbh"><b>Claim binders</b><small>' + (L.length ? L.length + (L.length === 1 ? ' claim' : ' claims') + (n ? ', ' + n + ' new' : '') : 'none yet') + '</small></div>';
+    if (!L.length && !form) h += '<div class="cbe">When you take a claim, her widget becomes her claim binder: your messages, the timeline, her letters and a photo request she answers from under the sink. Open someone in Who\'s looking and tap Take her claim.</div>';
+    L.forEach(function (c) {
+      h += '<div class="cbr" data-cb="' + c.id + '"><div class="cbx"><b>' + esc(c.name) + ' · ' + esc(c.title) + '</b><small>' + esc(c.last_activity) + '</small></div>' + (c.open_request ? '<span class="cbq">PHOTO ASKED</span>' : '') + (c.unseen ? '<span class="cbn">' + c.unseen + '</span>' : '') + '</div>';
+      if (openId === c.id && one) h += detail(one);
+    });
+    if (form) h += formHtml();
+    if (msg) h += '<div class="cbm">' + esc(msg) + '</div>';
+    return h;
+  }
+  function detail(d) {
+    var f = d.claim, h = '<div class="cbd" data-cbd>';
+    h += '<p><span class="k">Her binder link (you send it, we never do):</span><br><input type="text" readonly value="' + esc(d.link) + '" data-cblink aria-label="Her binder link"></p>';
+    h += '<div class="cbb"><button type="button" data-cbcopy>Copy link</button><a href="' + esc(d.link) + '" target="_blank" rel="noopener">See it as she does</a></div>';
+    h += '<div class="cbt" data-cbt>' + d.timeline.slice(-40).map(function (m) { var who = m.who === 'homeowner' ? (d.name || 'She') : m.who === 'adjuster' ? 'You' : m.who === 'system' ? '' : 'Assistant'; return '<div>' + (who ? '<b>' + esc(who) + ':</b> ' : '') + esc(m.kind === 'photo' ? '[a photo or letter]' : m.text) + ' <small>' + ago(m.at) + '</small></div>'; }).join('') + '</div>';
+    if (d.photos.length || d.letters.length) h += '<div class="cbp">' + d.photos.concat(d.letters).slice(-12).map(function (p) { return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener"><img src="' + esc(p.url) + '" alt="Her photo or letter" loading="lazy"></a>'; }).join('') + '</div>';
+    h += '<textarea rows="2" data-cbsay placeholder="Write to her (she sees it in her binder)" maxlength="1000" aria-label="Your message"></textarea>';
+    h += '<div class="cbb"><button type="button" class="pri" data-cbsend>Send</button><button type="button" data-cbask>' + (d.request ? 'Ask again for a photo' : 'Ask for a photo') + '</button></div>';
+    h += '<input type="text" data-cbreq value="' + esc(DEFAULT_REQ) + '" maxlength="300" aria-label="What to photograph">';
+    h += '<div class="cbf"><label>Claim</label><input data-cbi="title" value="' + esc(f.title || '') + '" maxlength="80"><label>Insurance company</label><input data-cbi="carrier" value="' + esc(f.carrier || '') + '" maxlength="60"><label>Claim number</label><input data-cbi="claim_no" value="' + esc(f.number || '') + '" maxlength="40"><label>Date of loss</label><input data-cbi="loss_date" value="' + esc(f.loss_date || '') + '" maxlength="30"><label>Where it stands (she sees this)</label><input data-cbi="stands" value="' + esc(f.stands || '') + '" maxlength="200">';
+    h += '<div class="cbb"><button type="button" data-cbsave>Save the facts</button></div></div></div>';
+    return h;
+  }
+  function formHtml() {
+    return '<div class="cbd cbf"><p><b>Take ' + esc(form.name || 'her') + ' claim</b><br><span class="k">Her widget chat and photos become the start of her binder. You can fill in the rest later.</span></p>' +
+      '<label>What the claim is (e.g. Kitchen water)</label><input data-cbf="title" maxlength="80" value="' + esc(form.title || '') + '"><label>Insurance company</label><input data-cbf="carrier" maxlength="60"><label>Claim number</label><input data-cbf="claim_no" maxlength="40">' +
+      '<div class="cbb"><button type="button" class="pri" data-cbgo>Take the claim</button><button type="button" data-cbno>Not now</button></div></div>';
+  }
+  function paint() {
+    var h = host(); if (!h) return; if (L === null) { h.innerHTML = ''; return; }
+    if (!pro && !L.length && !form) { h.innerHTML = ''; return; }
+    var a = document.activeElement; if (a && h.contains(a) && a.tagName !== 'BUTTON') return;
+    h.innerHTML = '<div class="cbc">' + listHtml() + '</div>';
+  }
+  function load(force) {
+    if (!real() || busy) return; if (!force && Date.now() - last < 9000) return; busy = true; last = Date.now();
+    api('GET', '/api/app/claim-binders.json').then(function (j) {
+      busy = false;
+      if (j && j.__s === 403) { pro = false; L = []; paint(); return; }
+      if (!j || !j.ok) return; pro = true; L = j.claims; if (openId) return open(openId, true); paint();
+    }).catch(function () { busy = false; });
+  }
+  function open(id, quiet) {
+    openId = id; return api('GET', '/api/app/claim-binders/' + id + '.json').then(function (j) { if (j && j.ok) { one = j; if (!quiet) msg = ''; var a = document.activeElement, h = host(); if (!(a && h && h.contains(a) && a.tagName !== 'BUTTON')) paint(); } });
+  }
+  function after(j, ok) { msg = j && j.ok ? ok || '' : (j && j.error) || 'That did not work. Try again.'; return open(openId, true).then(function () { paint(); load(true); }); }
+  window.addEventListener('ct-claim-take', function (e) { form = { sid: e.detail.sid, name: e.detail.name ? e.detail.name.split(' ')[0] + '\'s' : '', title: '' }; msg = ''; place(); paint(); var h = host(); if (h) h.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+  window.addEventListener('ct-claim-open', function (e) { place(); open(e.detail.id).then(function () { var h = host(); if (h) h.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('#cbind [data-cb],#cbind [data-cbcopy],#cbind [data-cbsend],#cbind [data-cbask],#cbind [data-cbsave],#cbind [data-cbgo],#cbind [data-cbno]'); if (!t) return;
+    e.preventDefault(); var h = host(), v;
+    if ((v = t.getAttribute('data-cb'))) { if (openId === v) { openId = null; one = null; return paint(); } one = null; return open(v).then(paint); }
+    if (t.hasAttribute('data-cbcopy')) { var inp = h.querySelector('[data-cblink]'); try { navigator.clipboard.writeText(inp.value); } catch (x) { inp.select(); document.execCommand('copy'); } t.textContent = 'Copied'; setTimeout(function () { t.textContent = 'Copy link'; }, 1500); return; }
+    if (t.hasAttribute('data-cbsend')) { var ta = h.querySelector('[data-cbsay]'), tx = ta.value.trim(); if (!tx) return; return api('POST', '/api/app/claim-binders/' + openId + '/say', { t: tx }).then(function (j) { return after(j, 'Sent. She sees it in her binder.'); }); }
+    if (t.hasAttribute('data-cbask')) { return api('POST', '/api/app/claim-binders/' + openId + '/request', { t: h.querySelector('[data-cbreq]').value }).then(function (j) { return after(j, 'Asked. She sees a photo request in her binder.'); }); }
+    if (t.hasAttribute('data-cbsave')) { var b = {}; [].forEach.call(h.querySelectorAll('[data-cbi]'), function (i) { b[i.getAttribute('data-cbi')] = i.value; }); return api('POST', '/api/app/claim-binders/' + openId + '/info', b).then(function (j) { return after(j, 'Saved.'); }); }
+    if (t.hasAttribute('data-cbno')) { form = null; return paint(); }
+    if (t.hasAttribute('data-cbgo')) {
+      var body = { sid: form.sid }; [].forEach.call(h.querySelectorAll('[data-cbf]'), function (i) { body[i.getAttribute('data-cbf')] = i.value; });
+      return api('POST', '/api/app/claim-binders/take', body).then(function (j) {
+        if (j && (j.ok || j.__s === 409)) { form = null; msg = j.ok ? 'Claim taken. Copy her link below and send it to her yourself.' : 'You already took this claim.'; openId = j.id; return api('GET', '/api/app/claim-binders.json').then(function (l) { if (l && l.ok) L = l.claims; return open(j.id, true).then(paint); }); }
+        msg = (j && j.error) || 'Could not take the claim.'; paint();
+      });
+    }
+  }, true);
+  function boot() { if (!document.body) return setTimeout(boot, 200); new MutationObserver(function () { if (real()) place(); }).observe(document.body, { childList: true, subtree: true }); setInterval(function () { if (real()) { place(); load(false); } }, 10000); if (real()) place(); }
+  boot();
+})();
