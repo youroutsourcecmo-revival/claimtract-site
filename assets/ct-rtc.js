@@ -38,9 +38,9 @@
 
   /* ---------- the call screen: one screen (absolute inside the app frame, never fixed) with the claim facts around the call, so it is useful and dense */
   var CSS = '#ctrtc{position:absolute;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:2000;background:#0B1218;color:#E8EEF3;display:none;flex-direction:column;font:14px Inter,system-ui,-apple-system,sans-serif}#ctrtc.on{display:flex}' +
-    '#ctrtc .rt-hd{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#17212B;min-height:48px}' +
-    '#ctrtc .rt-av{width:36px;height:36px;border-radius:18px;background:#0F766E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex:none}' +
-    '#ctrtc .rt-nm{flex:1;min-width:0;font-size:16px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ctrtc .rt-st{font-size:14px;color:#5EEAD4;white-space:nowrap}' +
+    '#ctrtc .rt-hd{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 10px 6px;background:#17212B;text-align:center}' +
+    '#ctrtc .rt-av{width:56px;height:56px;border-radius:28px;background:#0F766E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex:none;overflow:hidden}#ctrtc .rt-av img{width:100%;height:100%;object-fit:cover;display:block}' +
+    '#ctrtc .rt-nm{max-width:100%;font-size:16px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ctrtc .rt-sub{font-size:13px;color:#9FB0BF;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ctrtc .rt-st{font-size:14px;color:#5EEAD4}#ctrtc .rt-tm{font-size:14px;color:#fff;font-weight:600}' +
     '#ctrtc .rt-vb{flex:none;position:relative;background:#000;display:none;height:140px}#ctrtc.video .rt-vb{display:block}' +
     '#ctrtc.voice .rt-vb{display:block;position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden}' +
     '#ctrtc .rt-rv{width:100%;height:100%;object-fit:cover;display:block;background:#000}' +
@@ -61,7 +61,7 @@
     if (UI) return UI;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var d = document.createElement('div'); d.id = 'ctrtc'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Call');
-    d.innerHTML = '<div class="rt-hd"><div class="rt-av" data-av></div><span class="rt-nm" data-nm></span><span class="rt-st" data-st></span></div>' +
+    d.innerHTML = '<div class="rt-hd"><div class="rt-av" data-av></div><b class="rt-nm" data-nm></b><div class="rt-sub" data-sub></div><div class="rt-st" data-st></div><div class="rt-tm" data-tm></div></div>' +
       '<div class="rt-vb"><video class="rt-rv" data-rv autoplay playsinline></video><video class="rt-lv" data-lv autoplay playsinline muted></video></div>' +
       '<div class="rt-body" data-body></div><div class="rt-bar" data-bar></div>';
     var host = document.querySelector('.app') || document.body; try { if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; } catch (e) { /* */ }
@@ -71,8 +71,8 @@
     UI.body.addEventListener('click', function (e) { if (!S) return; var b = e.target.closest('[data-note]'); if (b) return saveNote(S, b); var p = e.target.closest('[data-ph]'); if (p) { var u2 = p.getAttribute('data-ph'); S.big = S.big === u2 ? '' : u2; paintBody(S); } });
     return UI;
   }
-  function show(name, video) { var u = buildUI(); try { window.scrollTo(0, 0); document.documentElement.style.overflow = 'hidden'; u.d.style.top = '0px'; var hr = u.d.parentNode.getBoundingClientRect(); u.d.style.top = (-hr.top) + 'px'; } catch (e) { /* */ } u.d.className = 'on ' + (video ? 'video' : 'voice'); u.d.querySelector('[data-nm]').textContent = short(name); u.d.querySelector('[data-av]').textContent = (name || '?').trim().charAt(0).toUpperCase(); }
-  function status(t) { var u = buildUI(); u.d.querySelector('[data-st]').textContent = t; u.d.setAttribute('data-status', t); }
+  function show(name, video) { var u = buildUI(); try { window.scrollTo(0, 0); document.documentElement.style.overflow = 'hidden'; u.d.style.top = '0px'; var hr = u.d.parentNode.getBoundingClientRect(); u.d.style.top = (-hr.top) + 'px'; } catch (e) { /* */ } u.d.className = 'on ' + (video ? 'video' : 'voice'); u.d.querySelector('[data-nm]').textContent = firstName(name).slice(0, 14); u.d.querySelector('[data-av]').textContent = (name || '?').trim().charAt(0).toUpperCase(); u.d.querySelector('[data-sub]').textContent = ''; u.d.querySelector('[data-tm]').textContent = '0:00'; }
+  function status(t, shown) { var u = buildUI(); u.d.querySelector('[data-st]').textContent = shown || t; u.d.setAttribute('data-status', t); }
   function bar(html) { buildUI().bar.innerHTML = html; }
   function hide() { if (!UI) return; try { document.documentElement.style.overflow = ''; } catch (e) { /* */ } UI.d.className = ''; try { UI.rv.srcObject = null; UI.lv.srcObject = null; } catch (e) { /* */ } UI.body.innerHTML = ''; }
 
@@ -86,6 +86,9 @@
     if ((i.chat || []).length) h += '<div class="rt-sh">Chat</div>' + i.chat.slice(-3).map(function (t) { return '<div class="rt-ln">' + esc(pv(t, 6)) + '</div>'; }).join('');
     if ((i.photos || []).length) h += '<div class="rt-sh">Photos</div>' + (s.big ? '<img class="rt-big" src="' + esc(s.big) + '" alt="Photo">' : '') + '<div class="rt-ph">' + i.photos.slice(-6).map(function (p) { return '<button data-ph="' + esc(p) + '" aria-label="Photo"><img src="' + esc(p) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>';
     if (i.saveNote) h += '<div class="rt-sh">Notes</div><textarea maxlength="1000" placeholder="Notes" aria-label="Notes"></textarea><button class="rt-sv" data-note>Save note</button>';
+    var av = u.d.querySelector('[data-av]'), sb = u.d.querySelector('[data-sub]');
+    if (i.photo && !av.querySelector('img')) { var im = document.createElement('img'); im.alt = ''; im.src = i.photo; im.onerror = function () { try { im.remove(); } catch (e) { /* initials stay */ } }; av.appendChild(im); }
+    sb.textContent = i.sub ? pv(i.sub, 5) : '';
     u.body.innerHTML = h; var ta = u.body.querySelector('textarea'); if (ta && keep) ta.value = keep;
   }
   function setInfo(s, o) {
@@ -101,7 +104,7 @@
 
   /* ---------- one call at a time */
   function leave(s, msg, delay) {
-    if (s.over) return; s.over = true; ringStop(); clearTimeout(s.pt); clearInterval(s.tm);
+    if (s.over) return; s.over = true; ringStop(); clearTimeout(s.pt); clearInterval(s.tm); clearInterval(s.tk);
     try { saveNote(s, null); } catch (e) { /* */ } // a note typed during the call is never lost
     try { if (s.pc) s.pc.close(); } catch (e) { /* */ } try { if (s.stream) s.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* */ }
     status(msg || 'Call ended'); bar('');
@@ -122,6 +125,9 @@
     var s = { ad: ad, call: incoming ? o.call : null, incoming: !!incoming, video: o.kind === 'video' || !!o.video, since: 0, queued: [], pend: [], remote: false, over: false, pc: null, stream: null, name: o.name || 'Call', tm: null, pt: null, t0: 0, fails: 0, consent: false, info: null, noteText: '' };
     s.mute = function (b) { var on = !(s.muted); s.muted = on; if (s.stream) s.stream.getAudioTracks().forEach(function (t) { t.enabled = !on; }); if (b) { b.textContent = on ? 'Unmute' : 'Mute'; b.className = on ? 'off' : ''; } };
     s.cam = function (b) { var on = !(s.camoff); s.camoff = on; if (s.stream) s.stream.getVideoTracks().forEach(function (t) { t.enabled = !on; }); if (b) { b.textContent = on ? 'Camera on' : 'Camera off'; b.className = on ? 'off' : ''; } };
+    s.speaker = function (b) { var on = !s.quiet; s.quiet = on; var v = buildUI().rv; try { v.volume = on ? 0.35 : 1; if (v.setSinkId) v.setSinkId('default'); } catch (e) { /* the browser decides the route */ } if (b) { b.textContent = on ? 'Speaker off' : 'Speaker'; b.className = on ? 'off' : ''; } };
+    s.reply = function () { var fn = s.info && s.info.replyChat; s.decline(); try { if (fn) fn(); } catch (e) { /* */ } };
+    s.t1 = Date.now(); s.tk = setInterval(function () { var n = Math.max(0, Math.floor((Date.now() - (s.t0 || s.t1)) / 1000)); var el = UI && UI.d.querySelector('[data-tm]'); if (el) el.textContent = Math.floor(n / 60) + ':' + ('0' + (n % 60)).slice(-2); }, 1000);
     s.hang = function () { if (s.call) { try { s.ad.end(s.call); } catch (e) { /* */ } } leave(s, 'Call ended', 600); };
     s.decline = function () { if (s.call) { try { s.ad.end(s.call); } catch (e) { /* */ } } leave(s, 'Declined', 300); };
     // the consent box: first time on this device, before the microphone or camera starts
@@ -131,7 +137,7 @@
     s.answerTap = function () { ringStop(); if (needConsent()) s.ask(); else go(s, o); };
     return s;
   }
-  function inCallBar(s) { bar('<button data-a="mute">Mute</button>' + (s.video ? '<button data-a="cam">Camera off</button>' : '') + '<button data-a="hang" class="red">Hang up</button>'); }
+  function inCallBar(s) { bar('<button data-a="mute">Mute</button><button data-a="speaker">Speaker</button>' + (s.video ? '<button data-a="cam">Camera off</button>' : '') + '<button data-a="hang" class="red">End</button>'); }
   function peer(s, iceServers) {
     var pc = new RTCPeerConnection({ iceServers: iceServers || [{ urls: 'stun:stun.l.google.com:19302' }] }); s.pc = pc;
     s.stream.getTracks().forEach(function (t) { pc.addTrack(t, s.stream); });
@@ -139,7 +145,7 @@
     pc.onicecandidate = function (e) { if (!e.candidate) return; var c = e.candidate.toJSON ? e.candidate.toJSON() : e.candidate; if (s.call) s.ad.sendIce(s.call, c); else s.queued.push(c); };
     pc.onconnectionstatechange = function () {
       if (s.over) return;
-      if (pc.connectionState === 'connected') { T.connected++; s.t0 = s.t0 || Date.now(); status('Connected 0:00'); s.tm = s.tm || setInterval(function () { var n = Math.floor((Date.now() - s.t0) / 1000); status('Connected ' + Math.floor(n / 60) + ':' + ('0' + (n % 60)).slice(-2)); }, 1000); }
+      if (pc.connectionState === 'connected') { T.connected++; s.t0 = s.t0 || Date.now(); status('Connected 0:00', 'Connected'); s.tm = s.tm || setInterval(function () { var n = Math.floor((Date.now() - s.t0) / 1000); status('Connected ' + Math.floor(n / 60) + ':' + ('0' + (n % 60)).slice(-2), 'Connected'); }, 1000); }
       else if (pc.connectionState === 'failed') { try { if (s.call) s.ad.end(s.call); } catch (e2) { /* */ } leave(s, 'Call failed'); }
     };
     return pc;
@@ -160,7 +166,7 @@
     }).catch(function () { s.fails++; }).then(function () { if (!s.over) s.pt = setTimeout(function () { loop(s); }, 1000); });
   }
   function go(s, o) { // outgoing: dial; incoming: she or he has tapped Answer
-    status(s.incoming ? 'Connecting…' : 'Calling…'); inCallBar(s); buildUI().d.classList.toggle('video', s.video); T.started++;
+    status(s.incoming ? 'Connecting\u2026' : 'Calling\u2026', s.incoming ? null : 'Calling ' + firstName(s.name).slice(0, 14) + '\u2026'); inCallBar(s); buildUI().d.classList.toggle('video', s.video); T.started++;
     media(s.video).then(function (stream) {
       if (s.over) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
       s.stream = stream; var u = buildUI(); if (s.video) { u.lv.srcObject = stream; }
@@ -186,7 +192,7 @@
     dial: function (ad, o) { if (S) return false; var s = S = sess(ad, o, false); show(s.name, s.video); setInfo(s, o); if (needConsent()) s.ask(); else go(s, o); return true; },
     ring: function (ad, o) { // somebody is calling
       if (S) return false; var s = S = sess(ad, o, true); show(s.name, s.video); setInfo(s, o); status(s.video ? 'Video call' : 'Voice call');
-      bar('<button data-a="answerTap" class="grn">Answer</button><button data-a="decline" class="red">Decline</button>'); ringStart();
+      bar('<button data-a="answerTap" class="grn">Answer</button><button data-a="decline" class="red">Decline</button><button data-a="reply" aria-label="Reply in chat" title="Reply in chat">Reply</button>'); ringStart();
       (function watch() { if (s.over || s.pc) return; ad.poll(s.call, 0).then(function (r) { if (s.over || s.pc) return; if (r && r.ok && r.state !== 'ringing') return leave(s, why(r.state, s), 2500); if (r && r.__s === 404) return leave(s, 'Call ended', 600); setTimeout(watch, 1500); }).catch(function () { setTimeout(watch, 2500); }); })();
       return true;
     }

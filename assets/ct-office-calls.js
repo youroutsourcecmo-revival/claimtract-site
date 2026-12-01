@@ -25,6 +25,8 @@
         var v = d.visitor || {}, f = d.claim || {}, nm = String(d.name || 'She').split(' ')[0];
         var chat = (d.timeline || []).filter(function (m) { return m.kind === 'msg' || (!m.kind && m.text); }).slice(-3).map(function (m) { return (m.who === 'homeowner' ? nm : m.who === 'adjuster' ? 'You' : 'Helper') + ': ' + m.text; });
         return {
+          sub: [f.title, v.town].filter(Boolean).join(' · '),
+          replyChat: function () { window.dispatchEvent(new CustomEvent('ct-claim-open', { detail: { id: id } })); var n = 0, iv = setInterval(function () { var ta = document.querySelector('#cbind [data-cbsay]'); if (ta || ++n > 20) { clearInterval(iv); if (ta) { ta.value = "Can't talk now, I'll call you back"; try { ta.focus(); } catch (e) { /* */ } } } }, 250); },
           rows: [['Claim', f.title], ['Insurance', f.carrier], ['Town', v.town], ['Temp', cap(v.tag)], ['Visits', v.visits ? String(v.visits) : ''], ['Stands', f.stands]],
           trail: (v.trail || []).map(function (t) { return t.s; }), chat: chat, photos: (d.photos || []).map(function (p) { return p.url; }),
           saveNote: function (t) { return api('POST', P + id + '/note', { t: t }).then(function (j) { if (!j || !j.ok) throw new Error('not saved'); }); }

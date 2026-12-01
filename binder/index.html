@@ -130,7 +130,7 @@ button{font:inherit;font-size:14px;cursor:pointer}
   start:function(o,v){return post('/api/binder/claim/call/start',{offer:o,video:!!v})},answer:function(c,a){return post('/api/binder/claim/call/answer',{call:c,answer:a})},
   sendIce:function(c,x){return post('/api/binder/claim/call/ice',{call:c,cand:x})},end:function(c){return post('/api/binder/claim/call/end',{call:c})},
   poll:function(c,s){return cget('?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)+'&call='+c+'&since='+(s||0))}};
- function info(){if(!D)return {};var f=D.claim,fn=D.adjuster.first;return {rows:[['Adjuster',fn],['Claim',f.title],['Insurance',f.carrier],['Date of loss',f.loss_date],['Stands',f.stands],['Items',String(D.items.length)]],
+ function info(){if(!D)return {};var f=D.claim,fn=D.adjuster.first;return {photo:D.adjuster.photo||'',sub:f.title,replyChat:function(){TAB='chat';tabs(D);pane();var m=$('msg');m.value="Can't talk now, I'll call you back";try{m.focus()}catch(e){}},rows:[['Adjuster',fn],['Claim',f.title],['Insurance',f.carrier],['Date of loss',f.loss_date],['Stands',f.stands],['Items',String(D.items.length)]],
   chat:D.timeline.filter(function(m){return m.kind==='msg'||(!m.kind&&m.text)}).slice(-3).map(function(m){return (m.who==='homeowner'?'You':m.who==='adjuster'?fn:'Helper')+': '+m.text}),photos:D.photos.map(function(p){return p.url})}}
  function dial(v){if(!window.CTRTC||!D)return;window.CTRTC.sound.unlock();window.CTRTC.dial(AD,{video:v,name:D.adjuster.first,info:info})}
  $('call').onclick=function(){dial(false)};$('vcall').onclick=function(){dial(true)};
@@ -140,6 +140,6 @@ button{font:inherit;font-size:14px;cursor:pointer}
  load();setInterval(function(){if(!document.hidden)load()},12000);
 })();
 </script>
-<script src="/assets/ct-rtc.js?v=2"></script>
+<script src="/assets/ct-rtc.js?v=3"></script>
 </body>
 </html>
