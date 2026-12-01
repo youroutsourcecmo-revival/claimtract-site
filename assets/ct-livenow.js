@@ -33,6 +33,11 @@
     '.lnsh .lngo{border:0;border-radius:12px;padding:11px;background:#111;color:#fff;font:800 13px Inter,system-ui;cursor:pointer}.lnsh .lngo.hot{background:#E5484D}.lnsh .lngo[disabled]{opacity:.45}' +
     '.lnsh .lnqk{display:flex;gap:6px;flex-wrap:wrap}.lnsh .lnqk button{border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:99px;padding:6px 10px;font:600 11px Inter,system-ui;cursor:pointer}' +
     '.lnsh .lnsay{display:flex;gap:6px}.lnsh .lnsay input{flex:1;min-width:0;border:1px solid var(--ln);border-radius:10px;padding:9px;font:14px Inter,system-ui;background:var(--cd);color:inherit}.lnsh .lnnote{font-size:10.5px;color:var(--mu)}';
+  css.textContent += '.lnw .lncb{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ln);font-size:11.5px}.lnw .lncb .lntx b{color:#E5484D}' +
+    '.lnw .lncb a,.lnw .lncb button{flex:none;border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:9px;padding:5px 9px;font:800 11px Inter,system-ui;text-decoration:none;cursor:pointer}.lnw .lncb a{background:#E5484D;border-color:#E5484D;color:#fff}' +
+    '.lnw .lncb .lntx{flex:1;min-width:0}.lnw .lncb .lntx b,.lnw .lncb .lntx small{display:block}.lnw .lncb .lntx small{color:var(--mu);font-size:10.5px}' +
+    '.hd .lnbadge{position:absolute;z-index:3;font-style:normal;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#E5484D;color:#fff;font:800 9px/16px Inter,system-ui;text-align:center;box-shadow:0 0 0 2px var(--bg,#fff)}' +
+    'img.lnalarm{filter:sepia(1) saturate(7) hue-rotate(-45deg) brightness(.95);animation:lnpulse 1.6s ease-in-out infinite}@keyframes lnpulse{50%{filter:sepia(1) saturate(7) hue-rotate(-45deg) brightness(1.25)}}';
   document.head.appendChild(css);
 
   var LN = null, timer = null, sheet = null;
@@ -53,12 +58,14 @@
     var h = '<div class="lnc"><div class="lnh"><span class="lnd' + (live.length ? '' : ' off') + '"></span><b>Live now</b><small>' + (live.length ? live.length + ' in your widget' : 'Last ' + LN.window_minutes + ' min') + '</small></div>';
     h += live.length ? live.slice(0, 6).map(function (r) { return rowHtml(r, pro); }).join('') : '<div class="lne">Waiting for someone to open your widget.</div>';
     if (leads.length) h += leads.slice(0, 3).map(function (l) { return '<div class="lnl"><b>' + esc(l.who || 'New lead') + '</b><span style="color:var(--mu)">' + esc(l.phone) + ' · ' + ago(l.mins) + '</span><a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, '')) + '">Call</a></div>'; }).join('');
+    var cb = LN.callbacks || [];
+    if (cb.length) h += cb.map(function (c) { return '<div class="lncb"><div class="lntx"><b>Call back' + (c.who ? ': ' + esc(c.who) : '') + '</b><small>' + esc(c.phone || 'She asked for you; her number comes when she leaves it') + ' · asked ' + ago(c.mins) + (c.reminded ? ' · reminded at 8 a.m.' : '') + '</small></div>' + (c.phone ? '<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, '')) + '">Call</a>' : '') + '<button data-lncb="' + esc(c.sid) + '">Called back</button></div>'; }).join('');
     if (!pro) h += '<div class="lnp"><span>On Pro you see who it is, everything she did, and you can join her chat.</span><button data-lnup>&#128081; Pro</button></div>';
     el.innerHTML = h + '</div>';
   }
   function load() {
-    if (!real() || !document.getElementById('lnow')) return;
-    api('GET', '/api/app/live-now.json').then(function (j) { if (j && j.ok) { LN = j; draw(); } }).catch(function () {});
+    if (!real()) return;
+    api('GET', '/api/app/live-now.json').then(function (j) { if (j && j.ok) { LN = j; draw(); alarm(); } }).catch(function () {});
   }
   // ---- her timeline (Pro)
   function openSheet(sid) {
@@ -99,6 +106,7 @@
     var row = t.closest('[data-lns]');
     if (row && row.closest('#lnow')) { if (LN && LN.pro) openSheet(row.getAttribute('data-lns')); else upgrade(); return; }
     if (t.closest('[data-lnup]')) return upgrade();
+    var cbb = t.closest('[data-lncb]'); if (cbb) { cbb.disabled = true; api('POST', '/api/app/live-now/' + cbb.getAttribute('data-lncb') + '/called', {}).then(load); return; }
     if (!sheet || !sheet.contains(t)) return;
     if (t.closest('[data-lnx]') || t === sheet) return closeSheet();
     if (t.closest('[data-lno]')) { t.closest('[data-lno]').disabled = true; return act('offer'); }
@@ -107,6 +115,25 @@
     if (t.closest('[data-lnsay]')) { var i = sheet.querySelector('.lnsay input'); return say(i && i.value); }
   });
   document.addEventListener('keydown', function (e) { if (sheet && e.key === 'Enter' && e.target && e.target.matches && e.target.matches('.lnsh .lnsay input')) { e.preventDefault(); say(e.target.value); } if (sheet && e.key === 'Escape') closeSheet(); });
+  // ---- alerts: a sound when she asks for you, the shield turns red, and a red badge on it until you mark the callback done.
+  var AC = null; document.addEventListener('pointerdown', function () { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} }, true);
+  function chime() { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); [0, 0.22, 0.44].forEach(function (d, i) { var o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + d; o.type = 'sine'; o.frequency.value = [880, 1175, 1568][i]; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.4); }); window.__lnChimes = (window.__lnChimes || 0) + 1; } catch (e) {} }
+  function heard() { try { return JSON.parse(localStorage.getItem('ct_ln_heard') || '{}'); } catch (e) { return {}; } }
+  function alarm() {
+    if (!LN) return; var want = {}; (LN.callbacks || []).forEach(function (c) { want[c.sid] = 1; }); (LN.live || []).forEach(function (r) { if (r.asked) want[r.sid] = 1; });
+    var h = heard(), fresh = Object.keys(want).filter(function (k) { return !h[k]; });
+    if (fresh.length) { fresh.forEach(function (k) { h[k] = Date.now(); }); try { localStorage.setItem('ct_ln_heard', JSON.stringify(h)); } catch (e) {} chime(); }
+    shield();
+  }
+  function shield() {
+    var n = LN ? (LN.callbacks || []).length : 0;
+    [].forEach.call(document.querySelectorAll('.hd.hdc > img'), function (img) {
+      img.classList.toggle('lnalarm', n > 0);
+      var b = img.nextElementSibling && img.nextElementSibling.classList.contains('lnbadge') ? img.nextElementSibling : null;
+      if (n > 0) { if (!b) { b = document.createElement('i'); b.className = 'lnbadge'; img.parentNode.insertBefore(b, img.nextSibling); } b.textContent = n; b.setAttribute('aria-label', n + ' to call back'); var hd = img.parentNode; if (getComputedStyle(hd).position === 'static') hd.style.position = 'relative'; b.style.left = (img.offsetLeft + img.offsetWidth - 9) + 'px'; b.style.top = Math.max(0, img.offsetTop - 5) + 'px'; } else if (b) b.remove();
+    });
+  }
+  setInterval(shield, 700);
   // Today is re-rendered often: fill #lnow as soon as it appears, from the last answer, and ask the server again every 8 seconds.
   var seen = null;
   setInterval(function () { var el = document.getElementById('lnow'); if (el && el !== seen) { seen = el; if (LN) draw(); load(); } }, 500);
