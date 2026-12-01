@@ -491,7 +491,7 @@ class Component extends DCLogic {
       shareOn: !!s.forceShare || ((s.open < 0 || s.flowEnd === 'share') && !(s.open < 0 && (s.chk || []).length > 0)),
       shareBtnOn: !s.forceShare && ((s.open >= 0 && s.flowEnd !== 'share') || (s.open < 0 && (s.chk || []).length > 0) || (!!s.scrolling && s.open < 0)),
       telMl: (!s.forceShare && ((s.open >= 0 && s.flowEnd !== 'share') || (s.open < 0 && (s.chk || []).length > 0) || (!!s.scrolling && s.open < 0))) ? '8px' : 'auto',
-      openShare: () => { this.setState({ forceShare: true, scrolling: false }); },
+      openShare: () => { clearTimeout(this.shT); this.setState({ forceShare: true, scrolling: false }); this.shT = setTimeout(() => this.setState({ forceShare: false }), 2000); },
       pageBg: s.open >= 0 ? '#0E161D' : '#F6F5F1', chatOn: s.open >= 0 ? '1' : '0',
       doneChk: () => { const c = (this.state.chk || []).slice().sort((a, b) => a - b); if (!c.length) return; const SAY = ['I have concerns about my roof', "I've had water damage in my kitchen", 'a hose or water line has leaked in my home', 'my toilet or bathtub has overflowed', "there's a stain on a ceiling near my AC", "I've noticed a musty smell, or spots that came back", 'a floor in my home feels warm, soft or lifted']; const txt = (c.length === 1 ? 'This applies to my home: ' : 'These apply to my home: ') + c.map((k) => SAY[k] || '').join('; ') + '.'; this.unlock(); try { document.querySelectorAll('video').forEach((v) => v.pause()); } catch (e) {} this.setState({ open: c[0], line: null, hidden: true, chk: [], genie: true }); setTimeout(() => this.setState({ genie: false }), 800); setTimeout(() => this.pickLine(txt), 60); },
       drawers: D.map((dr, i) => {
