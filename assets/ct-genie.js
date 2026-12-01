@@ -1,7 +1,7 @@
 /* CT-GENIE: after the logo splash, Sophia's welcome + tools video plays on every visit, then pours (Mac Genie) into the
    Sophia tab. Tapping Sophia pours her back out of the tab before the walk opens. */
 (function(){
-var SRC='/assets/sophia-tools-v4.mp4?v=1' /* stacked: color on top, Sophia cutout mask below (11/29) */,Q=new URLSearchParams(location.search),
+var SRC='/assets/sophia-tools-v6.mp4?v=1' /* stacked: color on top, Sophia cutout mask below (11/29); v6 '50 tools ... freemium' (12/1) */,Q=new URLSearchParams(location.search),
  ID=Q.get('id')||Q.get('uid')||Q.get('c')||'anon',K='ct_sx_tools_'+ID,app=document.getElementById('app');
 if(!app)return;
 var st=document.createElement('style');st.textContent='#sgx{position:absolute;inset:0;z-index:94;pointer-events:none}#sgx canvas{position:absolute;inset:0;width:100%;height:100%}#sgx .gb{position:absolute;z-index:3;right:10px;top:34px;display:flex;gap:6px;pointer-events:auto}#sgx .gb button{border:0;border-radius:99px;background:rgba(11,31,58,.82);color:#fff;font:700 10px Inter;padding:6px 11px;cursor:pointer}[data-tab=sophia].gpul svg,[data-tab=sophia].gpul i:first-child{animation:gpul .45s 2}@keyframes gpul{50%{transform:scale(1.55)}}';document.head.appendChild(st);
