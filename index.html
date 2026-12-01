@@ -1027,13 +1027,23 @@ function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp
 window.__ctExitShow=show;
 if(force&&Q.get('exitnow')){setTimeout(function(){show('forced')},400)}
 // desktop: mouse leaves through the top edge, moving up
-document.addEventListener('mouseout',function(e){if(e.relatedTarget||e.toElement)return;if(e.clientY<=0&&(e.movementY===undefined||e.movementY<=0))show('mouse')});
+document.addEventListener('mouseout',function(e){if(e.relatedTarget||e.toElement)return;if(e.clientY<=5&&(e.movementY===undefined||e.movementY<=0))show('mouse')});
 // phone: fast upward flick after a third of the page and 15 s
 addEventListener('scroll',function(){var y=scrollY,t=Date.now(),H=Math.max(1,document.documentElement.scrollHeight-innerHeight);scrolled=true;if(y>maxY)maxY=y;var dy=lastY-y,dt=t-lastT;if(dt>0&&dt<450&&dy>Math.max(260,innerHeight*.45)&&maxY/H>.33&&t-t0>15000&&innerWidth<=900)show('flick');if(dt>=450||dy<0){lastY=y;lastT=t}resetIdle()},{passive:true});
 function resetIdle(){clearTimeout(idle);if(innerWidth>900)return;idle=setTimeout(function(){if(scrolled)show('idle')},45000)}
 ['touchstart','keydown','click'].forEach(function(n){addEventListener(n,resetIdle,{passive:true})});
 // returning from another tab: a small chip, not the full sheet
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||shown||Date.now()-t0<10000||document.getElementById('ctxChip'))return;var c=document.createElement('button');c.id='ctxChip';c.type='button';c.textContent=v==='A'?'Your website is waiting →':'See your homeowner’s side →';c.onclick=function(){show('tab')};document.body.appendChild(c);setTimeout(function(){c.remove()},9000)});
+})();
+</script>
+<script>/* Dec 2: when a chat panel opens, the docked avatars step aside instead of being covered. Room to the left of the chat: they walk over beside it. No room (phones, small windows): they move to the left edge, smaller. One sound at a time stays with ct-one. */
+(function(){if(window.__ctAside)return;window.__ctAside=1;
+var st=document.createElement('style');st.textContent='.ez.dock,.ctx-box{transition:right .45s cubic-bezier(.2,.9,.3,1),left .45s cubic-bezier(.2,.9,.3,1),transform .45s}body.ct-aside .ez.dock,body.ct-aside .hero #ez.ez.dock,body.ct-aside .ctx-box{right:calc(var(--ct-chatw,0px) + 14px)!important}body.ct-aside-l .ez.dock,body.ct-aside-l .hero #ez.ez.dock,body.ct-aside-l .ctx-box{opacity:0!important;pointer-events:none!important;transition:opacity .3s}';document.head.appendChild(st);
+function panel(){var ids=['ctsFp','ctwFp'];for(var i=0;i<ids.length;i++){var p=document.getElementById(ids[i]);if(p&&!p.hidden){var r=p.getBoundingClientRect();if(r.width>40&&r.height>40&&getComputedStyle(p).display!=='none'&&getComputedStyle(p).visibility!=='hidden')return r}}return null}
+function av(){var e=document.querySelector('.ez.dock')||document.querySelector('.ctx-box.on');return e?e.getBoundingClientRect().width:0}
+var last='';function tick(){var r=panel(),b=document.body,s='';if(r){var w=innerWidth-r.left,room=r.left-av()-24;b.style.setProperty('--ct-chatw',w+'px');s=room>0?'r':'l'}
+ if(s!==last){b.classList.toggle('ct-aside',s==='r');b.classList.toggle('ct-aside-l',s==='l');if(s==='l'){document.querySelectorAll('.ez video,.ctx-box video').forEach(function(v){if(!v.paused&&!v.muted){try{v.pause()}catch(e){}}})}last=s}}
+setInterval(tick,300);addEventListener('resize',tick);
 })();
 </script>
 </body>
