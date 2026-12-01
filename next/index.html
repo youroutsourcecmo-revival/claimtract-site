@@ -91,7 +91,88 @@ details.cd .qa b{color:var(--text)}
  .hero .in{padding:40px 24px 56px}
  .grid{grid-template-columns:1fr 360px 1fr}
  .lab-copy{grid-column:1}.pc{grid-column:2}.office{grid-column:3}
- .ticker{position:absolute;right:24px;bottom:56px;width:360px}
+}
+
+/* hero avatar + badge (kept from the live page, Ezekiel 12/2) */
+.hero{flex-direction:column;justify-content:flex-end;align-items:stretch}.ez{order:2;position:relative;z-index:3;width:min(200px,52vw);margin:0 auto 18px;text-align:center}
+.ez-m{position:relative;cursor:pointer}
+.ez-m video,.ez-m img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent);mask-image:linear-gradient(to bottom,#000 90%,transparent)}
+.ez-p{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:0;border-radius:99px;background:#fff;color:#111;font:800 12.5px Inter,sans-serif;padding:8px 13px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.ez-n{display:block;margin-top:6px;font:800 13px Inter,sans-serif}.ez-n small{display:block;font:600 11.5px Inter,sans-serif;color:var(--mute)}
+.ctb{display:block;width:150px;height:auto;margin:18px 0 0 -14px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4));animation:ctbT 7s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes ctbT{0%,100%{transform:perspective(700px) rotateY(-16deg) rotateX(6deg)}50%{transform:perspective(700px) rotateY(16deg) rotateX(4deg) translateY(-4px)}}
+/* sections */
+.sec{border-top:1px solid var(--line);padding:46px 18px 48px}
+.sec.alt{background:linear-gradient(180deg,rgba(17,24,39,.55),rgba(11,15,23,0))}
+.sec p.lead+p.lead{margin-top:12px}
+.pro{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--gold);background:rgba(245,184,65,.1);border:1px solid rgba(245,184,65,.35);border-radius:999px;padding:3px 9px;vertical-align:middle}
+.cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card p{font-size:14.5px;color:#C9D2DE}
+.card .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(16,185,129,.14);color:var(--sig2);font:800 13px Inter,sans-serif;flex:none}
+.four{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.four span{font-size:13px;font-weight:700;border:1px solid #2B3A4E;border-radius:999px;padding:6px 12px;background:rgba(17,24,39,.7)}
+.radar{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.radar .rh{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+.radar .rr{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(31,41,55,.6);font-size:13.5px}
+.radar .rr:last-child{border:0}.radar .rr b{flex:1;min-width:0}.radar .rr small{color:var(--mute);font-size:12px;display:block;font-weight:500}
+.radar .lk{color:var(--mute);font-size:12px}
+.vs{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+.vs .col{border-radius:14px;padding:16px;border:1px solid var(--line)}
+.vs .old{background:rgba(127,29,29,.12);border-color:rgba(248,113,113,.25)}
+.vs .new{background:rgba(6,78,59,.18);border-color:rgba(16,185,129,.35)}
+.vs h3{font-size:15px;margin-bottom:10px}
+.vs li{list-style:none;font-size:14.5px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06);color:#D7DEE8}
+.vs li:first-child{border-top:0}
+.lic{margin:22px auto 0;max-width:420px;background:#fff;color:#17212B;border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.lic .row1{display:flex;gap:12px;align-items:center}.lic img.h{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #0F766E}
+.lic b{font-size:16px;display:block}.lic small{display:block;color:#4A5561;font-size:12.5px}
+.lic .ver{display:flex;gap:8px;align-items:center;margin-top:12px;background:#F4F7F6;border-radius:9px;padding:8px 10px;font-size:13px}
+.lic .btnl{display:block;text-align:center;margin-top:8px;border:1.5px solid #0F766E;color:#0F766E;border-radius:10px;padding:9px;font-weight:700;font-size:13.5px;text-decoration:none}
+.lic .btnf{background:#0F766E;color:#fff;border:0}
+.two{display:grid;grid-template-columns:1fr;gap:22px;margin-top:22px;align-items:center}
+.sms{max-width:360px;margin:0 auto;background:#0E151C;border:1px solid #273244;border-radius:22px;padding:14px}
+.sms .bub{background:#1F2A37;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:14px;margin-bottom:8px;color:#E6EBF2}
+.sms .lnk{background:#fff;color:#17212B;border-radius:12px;overflow:hidden;font-size:13px}
+.sms .lnk div{padding:9px 11px}.sms .lnk .im{height:120px;background:#17212B center/cover}
+.wall{margin-top:22px}
+.wall input{width:100%;background:#0B1220;border:1px solid #2B3A4E;color:var(--text);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px}
+.wall .flt{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.wall .flt button{background:none;border:1px solid #2B3A4E;color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.wall .flt button.on{background:var(--sig);color:#04130D;border-color:var(--sig)}
+.tools{display:grid;grid-template-columns:1fr;gap:8px}
+.tool{display:flex;align-items:flex-start;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.tool b{font-size:14px;display:block}.tool small{font-size:12.5px;color:var(--mute);display:block;margin-top:2px}
+.tool i{font-style:normal;font-size:12px;flex:none;margin-left:auto;color:var(--gold)}
+.tool[hidden]{display:none}
+.wall .cnt{font-size:13px;color:var(--mute);margin-top:10px}
+.founder{display:grid;grid-template-columns:1fr;gap:20px;margin-top:22px;align-items:center}
+.founder img{width:min(260px,70%);display:block;margin:0 auto;border-radius:16px}
+.price{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.plan.hot{border-color:rgba(245,184,65,.55);box-shadow:0 0 0 1px rgba(245,184,65,.25) inset}
+.plan h3{font-size:18px}.plan .amt{font-size:34px;font-weight:800;margin:6px 0 2px}.plan .amt small{font-size:14px;color:var(--mute);font-weight:600}
+.plan ul{margin:12px 0 16px}.plan li{list-style:none;font-size:14.5px;padding:6px 0 6px 24px;position:relative;color:#D7DEE8}
+.plan li:before{content:"\2713";position:absolute;left:0;color:var(--sig2);font-weight:800}
+.plan a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:800;text-decoration:none}
+.plan .a1{background:var(--sig);color:#04130D}.plan .a2{background:var(--gold);color:#1A1205}
+.final{text-align:center;padding:56px 18px 30px;border-top:1px solid var(--line)}
+.final h2{max-width:20ch;margin:0 auto 12px}
+.final a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:12px;background:var(--sig);color:#04130D;font-weight:800;text-decoration:none;margin-top:16px}
+details.cd{margin-top:22px}
+@media (min-width:900px){
+ .ez{position:absolute;right:3%;bottom:0;margin:0;width:auto;height:min(78%,640px);aspect-ratio:540/874}
+ .ez-m,.ez-m video,.ez-m img{height:100%;width:auto}
+ .ez .ez-p{position:absolute;right:62%;bottom:34%;white-space:nowrap}
+ .ez .ez-n{display:none}
+ .ticker{position:static;width:auto}
+ .cards.c4{grid-template-columns:repeat(4,1fr)}.cards.c3{grid-template-columns:repeat(3,1fr)}
+ .vs{grid-template-columns:1fr 1fr}
+ .two{grid-template-columns:1.1fr .9fr}
+ .tools{grid-template-columns:repeat(3,1fr)}
+ .founder{grid-template-columns:280px 1fr}
+ .price{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -104,6 +185,7 @@ details.cd .qa b{color:var(--text)}
 
 <section class="hero">
  <video autoplay muted loop playsinline poster="/assets/bg/bg-roof-table.jpg" src="/assets/bg/bg-roof-table.mp4"></video>
+ <div class="ez" id="ez"><div class="ez-m"><img src="/assets/ezekiel-black.webp" alt="Ezekiel Guichard" width="540" height="873"></div><button type="button" class="ez-p" id="ezP" hidden>&#128264; Tap to hear why I built this</button><span class="ez-n">Ezekiel Guichard<small>Former Florida public adjuster</small></span></div>
  <div class="in">
   <div class="eyebrow"><i class="dot"></i>For Florida licensed public adjusters</div>
   <h1>Get found by homeowners who have a claim and don't know it.</h1>
@@ -112,6 +194,7 @@ details.cd .qa b{color:var(--text)}
    <a class="p" href="/free/">See your website before you decide</a>
    <a class="s" href="#lab">Be the homeowner for 60 seconds</a>
   </div>
+  <img class="ctb" src="/assets/ct-badge-anim.webp" width="442" height="354" alt="Free forever: 13-page website and companion app, no credit card. Florida 3-20 adjusters only.">
   <div class="ticker" id="ticker" aria-hidden="true"></div>
   <p class="fine">Illustrative activity, not real homeowners.</p>
  </div>
@@ -151,10 +234,221 @@ details.cd .qa b{color:var(--text)}
  </div>
 </section>
 
+<section class="sec alt" id="engine">
+ <div class="wrap">
+  <div class="kick">The Claim Engine <span class="pro">&#128081; PRO</span></div>
+  <h2>One claim becomes your marketing department.</h2>
+  <p class="lead">You already did the hard part. You stood on the roof, shot a hundred and forty photos, and explained every one of them at the kitchen table. Yet all of that dies in a folder on your phone. Upload those photos, talk over them the way you'd talk to the homeowner, and Sophia turns that one claim into a pillar article and the answer pages around it, each one waiting on your thumb before it goes live. How many closed files are sitting on your old drives right now?</p>
+  <div class="cards c4">
+   <div class="card"><h3><span class="n">1</span>Upload and talk</h3><p>Photos from a claim you're working or one you closed years ago. Tell Sophia what she's looking at, like you're telling the homeowner. Could you do that from your truck?</p></div>
+   <div class="card"><h3><span class="n">2</span>Sophia writes</h3><p>A pillar article and as many answer pages as the claim supports, in plain words a homeowner understands. Names, addresses and carrier adjusters are stripped out. Who else writes for you at 2 a.m.?</p></div>
+   <div class="card"><h3><span class="n">3</span>Your thumb approves</h3><p>Nothing publishes without you. Approve it, reject it, or talk a minute about your own experience and she works it in. Isn't that the control you never had with a marketing agency?</p></div>
+   <div class="card"><h3><span class="n">4</span>One article, four places</h3><p>Every article is also a Facebook post, an Instagram post and a signal to Google that you're the authority. One upload, four doors. Which door does your next client walk through?</p></div>
+  </div>
+  <div class="four"><span>Your website</span><span>Facebook</span><span>Instagram</span><span>Google Business Profile</span></div>
+  <details class="cd"><summary>Questions about the Claim Engine <span>&#9662;</span></summary><div class="qa">
+   <p><b>Do I have to write anything?</b> No. You talk, Sophia writes, you approve. If you can explain a claim to a homeowner, you can feed the engine. When was the last time you had time to write a blog post?</p>
+   <p><b>Will my homeowner's name show up?</b> Never. Sophia strips homeowner names, addresses and carrier adjuster names from everything public, and every article carries a removal link. Wouldn't your homeowners appreciate that?</p>
+   <p><b>Can I start without a current claim?</b> Yes. Start from files you've already closed. Your past work becomes the content that gets you found. Want to see what one claim turns into?</p>
+  </div></details>
+ </div>
+</section>
+
+<section class="sec" id="radar">
+ <div class="wrap">
+  <div class="kick">See who's looking</div>
+  <h2>Know the moment she's reading about you.</h2>
+  <p class="lead">Most adjusters never know a homeowner was on their page. She reads, she wonders, she leaves, and nobody ever knows she was there. But ClaimTract shows you who's in your widget right now and how warm she is: reading your article is lukewarm, opening the widget is warm, and tapping a box or typing makes her hot. Wouldn't you rather know before she calls somebody else?</p>
+  <div class="radar" aria-hidden="true">
+   <div class="rh"><span>Who's looking now</span><span class="mono" style="color:var(--hot)">3 live</span></div>
+   <div class="rr"><span class="tag t-hot">HOT</span><b>Jane, referred by Sally<small>Sent 2 photos of a ceiling stain · came back today</small></b><span class="lk">&#128081;</span></div>
+   <div class="rr"><span class="tag t-warm">WARM</span><b>Someone in Kissimmee<small>Opened your widget on "Water under the kitchen sink"</small></b></div>
+   <div class="rr"><span class="tag t-cool">LUKEWARM</span><b>Someone in Winter Park<small>Reading "Should I cash a check that seems too low?"</small></b></div>
+  </div>
+  <div class="cards c3">
+   <div class="card"><h3>Freemium sees someone</h3><p>A live count of who's in your widget and every lead that converts: her story, her photos, her number. Isn't that already more than your website does today?</p></div>
+   <div class="card"><h3>Pro sees who <span class="pro">&#128081;</span></h3><p>Names, the referral chain ("Jane, referred by Sally"), return visits and her whole trail, with an alert switch per person. Who would you call first?</p></div>
+   <div class="card"><h3>Hot leads break through <span class="pro">&#128081;</span></h3><p>Pick your hot buttons by claim type or your own keywords. When she turns hot, the alert rings through your quiet hours, even at 1 a.m. Why sleep through your best lead of the month?</p></div>
+  </div>
+  <details class="cd"><summary>Questions about who's looking <span>&#9662;</span></summary><div class="qa">
+   <p><b>Will I get buzzed every time someone looks?</b> No. Views stay silent. You only hear about the ones you choose and the ones that turn hot. Isn't quiet until it matters exactly how it should be?</p>
+   <p><b>Can I step into the chat?</b> On Pro, tap Offer to talk and your assistant asks her at the next pause. And if she ever types "can I talk to a real person," you get pinged to join. Miss it, and your assistant takes her number, the badge stays red until you call, and on Pro you get a reminder the next morning. How many callbacks have slipped through your fingers before?</p>
+   <p><b>What happens once she hires me?</b> The alerts stop for good. Her widget becomes her claim binder, and from then on only the things you send on purpose notify anyone. Doesn't that feel professional?</p>
+  </div></details>
+ </div>
+</section>
+
+<section class="sec alt" id="begging">
+ <div class="wrap">
+  <div class="kick">Stop begging for leads</div>
+  <h2>The old way chases her. The new way is found by her.</h2>
+  <p class="lead">You know the grind: knocking doors after a storm, paying for a lead that four other adjusters bought too, waiting on a roofer to remember your name. Every one of those puts somebody else in control of your income. ClaimTract flips it, so she finds you, reads how you'd handle her problem and raises her own hand. Which side of that velvet rope would you rather stand on?</p>
+  <div class="vs">
+   <div class="col old"><h3>The old way</h3><ul><li>Knocking doors and hoping someone's home</li><li>Shared leads sold to four adjusters at once</li><li>Waiting on roofer and plumber referrals</li><li>Chasing storms from county to county</li><li>A first call spent explaining what a PA is</li></ul></div>
+   <div class="col new"><h3>Getting found</h3><ul><li>She searches her problem and lands on your article</li><li>She opens your widget, not your competitor's</li><li>She sends her story and her photos herself</li><li>You call her already knowing what happened</li><li>She already knows who you are and what you do</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="trust">
+ <div class="wrap">
+  <div class="kick">Trust, front and center</div>
+  <h2>Your license shows before she ever calls.</h2>
+  <p class="lead">Homeowners are told to check a public adjuster's license, and most never do because they don't know how. That doubt costs you the first call. So your name and license number ride on everything ClaimTract builds for you, with one tap to check it with the State, and a short video that explains what a public adjuster is before you say a word. How much easier is a first call when she already trusts you?</p>
+  <div class="lic" aria-hidden="true">
+   <div class="row1"><img class="h" src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore, PA</b><small>Licensed Public Insurance Adjuster, FL</small><small><b style="display:inline;font-size:12.5px">License #W111111</b></small></div></div>
+   <div class="ver"><img src="/assets/ct-shield.png" alt="" style="width:18px;height:20px">Cedric sent you this page. A ClaimTract-verified, state-licensed public insurance adjuster.</div>
+   <span class="btnl">Check his license with the State &#8599;</span>
+   <span class="btnl btnf">&#9654; What is a public adjuster?</span>
+  </div>
+  <p class="fine" style="text-align:center">Sample adjuster shown. ClaimTract checks each adjuster's license privately; the State's own lookup is one tap away.</p>
+ </div>
+</section>
+
+<section class="sec alt" id="binder">
+ <div class="wrap">
+  <div class="kick">Claim Binder Lab</div>
+  <h2>When you take the claim, her widget becomes her binder.</h2>
+  <p class="lead">After you sign her, the questions don't stop: where's the inspection, did you get my photos, what did that letter mean. Each one is a call that doesn't move the claim forward. But the same widget she started in becomes her claim binder on her home screen: your messages, the timeline, her letters, and a photo request she answers from under the sink, so you never drive back for one picture. How many trips would that save you this month?</p>
+  <div class="grid" style="grid-template-columns:1fr">
+   <div class="pc">
+    <span class="badge"><i class="dot"></i>LIVE PROTOTYPE · TAP AROUND</span>
+    <div class="phone"><div class="scr"><iframe title="Claim binder prototype" src="/engine/binder/" loading="lazy"></iframe></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="doors">
+ <div class="wrap">
+  <div class="kick">Doors and texts</div>
+  <h2>Every ticket and every text carries your widget.</h2>
+  <p class="lead">You leave a door ticket, you text that you're running late, you thank her after the visit. Each of those moments usually ends right there. With ClaimTract, every one of them opens your conversion widget, and the thank-you card asks her who else should see it, so Sally sends it to Jane and Jane lands in your back office. How many neighbors does one happy homeowner know?</p>
+  <div class="two">
+   <div class="cards" style="margin-top:0">
+    <div class="card"><h3>Door tickets</h3><p>A QR on every ticket opens your widget, already tagged so you know which street it came from. Which neighborhood would you start with?</p></div>
+    <div class="card"><h3>Running late, thanks for meeting</h3><p>Freemium sends a polished standard message. Pro lets you type your own words, like telling her son his Buzz Lightyear was cool. <span class="pro">&#128081;</span> Which one would she remember?</p></div>
+    <div class="card"><h3>The share ask</h3><p>After the visit she gets a card that makes it easy to pass you along by text, WhatsApp or Facebook. Isn't that how you always got your best work?</p></div>
+   </div>
+   <div class="sms" aria-hidden="true">
+    <div class="bub">Hi, it's Cedric. I'm running about 15 minutes behind, and I'm sorry about that. While you wait, grab your policy and any photos from before cleanup.</div>
+    <div class="lnk"><div class="im" style="background-image:url(/assets/cedric-headshot.jpg)"></div><div><b>Cedric Moore, Public Adjuster</b><br>Did any of these happen at your house?</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="roof">
+ <div class="wrap">
+  <div class="kick">While you're on the roof</div>
+  <h2>Somebody's answering while your hands are full.</h2>
+  <p class="lead">The lead that comes in while you're forty feet up is the one most adjusters lose. By the time you climb down, she's called the next name on Google. Your AI assistant answers her right away, gets her story, her photos and her number, and hands it all to you, while your back office keeps everything in one place. Who's answering your phone right now?</p>
+  <div class="cards c3">
+   <div class="card"><h3>Your AI assistant</h3><p>Introduces itself honestly as your AI assistant, asks what happened, what she did, and for photos, and never interprets her policy. Couldn't you use that around the clock?</p></div>
+   <div class="card"><h3>3 a.m. mode for her</h3><p>When she can't sleep over the claim, your page reads itself to her, searches itself, and prints a handout for the kitchen table. Who else gives her that at 3 a.m.?</p></div>
+   <div class="card"><h3>Esther in your back office</h3><p>Your in-app guide explains every screen and every tool, so you never wonder what a button does. And the wrench sends a problem straight to us with one tap. How much faster would you get set up?</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="arsenal">
+ <div class="wrap">
+  <div class="kick">Your arsenal</div>
+  <h2>Every tool, out on Front Street.</h2>
+  <p class="lead">Most software hides what you're missing. We put it all out where you can see it, with a crown on the Pro tools so you always know what's there. Search it, filter it, and see how much of your own marketing department you get the day you sign up. What would you have paid someone for all of this?</p>
+  <div class="wall">
+   <input id="tq" type="search" placeholder="Search tools, like &quot;photos&quot; or &quot;alerts&quot;" aria-label="Search tools">
+   <div class="flt" id="tf"></div>
+   <div class="tools" id="tl2"></div>
+   <p class="cnt">And that's just some of the 50 tools in your freemium marketing arsenal, plus 25 more on Pro.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="proof">
+ <div class="wrap">
+  <div class="kick">See it for yourself</div>
+  <h2>Walk through a real sample before you decide.</h2>
+  <p class="lead">Anyone can promise you a website. It's another thing to open one and use it the way your homeowner will. So we built a full sample for a sample adjuster, Cedric Moore: his pillar article, his answer pages, his widget in every section, his chat bubble and his binder. Wouldn't you rather poke at it than read about it?</p>
+  <div class="cards c3">
+   <a class="card" href="/cedric-moore/" style="text-decoration:none"><h3>His website &#8599;</h3><p>The pillar article with a curiosity trigger in every section and the chat bubble in the corner. Where would your story go?</p></a>
+   <a class="card" href="/cedric-moore/cash-the-check/" style="text-decoration:none"><h3>An answer page &#8599;</h3><p>Open the widget from the article and watch it start on her exact problem, a check that seems too low. Isn't that what she came for?</p></a>
+   <a class="card" href="/cedric-moore/card/" style="text-decoration:none"><h3>His widget by text &#8599;</h3><p>What Jane sees when Sally texts her the link: the checkboxes, the chat, the photos. Which box would your homeowners tap?</p></a>
+  </div>
+  <p class="fine">Cedric Moore is a sample adjuster, not a real person.</p>
+ </div>
+</section>
+
+<section class="sec" id="founder">
+ <div class="wrap">
+  <div class="kick">Built in the trenches</div>
+  <h2>Not in a boardroom. On the roof.</h2>
+  <div class="founder">
+   <img src="/assets/ezekiel-black.webp" alt="Ezekiel Guichard" loading="lazy">
+   <div>
+    <p class="lead">Ezekiel Guichard spent seventeen years as a Florida public adjuster, toe to toe with the carriers' independent adjusters. Finding homeowners was never the hard part; recognizing the ones who had a claim and didn't know it was. ClaimTract is that system, built for you by one of your own. Wouldn't you rather buy from someone who's stood where you stand?</p>
+    <p class="lead">The first forty adjusters become the Founders Lab. You get every new idea first, a voice on the roadmap, direct access to Ezekiel by voice note in the app, and live labs on Google Meet whenever five or more founders sign up for one. Want a seat at the table where it gets built?</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="pricing">
+ <div class="wrap">
+  <div class="kick">Your plan</div>
+  <h2>Start on freemium. Add Pro when you're ready.</h2>
+  <div class="price">
+   <div class="plan">
+    <h3>Freemium</h3><div class="amt">$0 <small>forever · no credit card</small></div>
+    <ul><li>Your own 13-page website</li><li>The conversion widget on every page and in every text</li><li>Every lead that converts: her story, photos and number</li><li>See when someone's in your widget</li><li>License badge and "What is a public adjuster" video</li><li>Door tickets, standard text cards and the share ask</li><li>Her claim binder, 3 a.m. mode, read-aloud and handouts</li><li>Esther in your back office</li></ul>
+    <a class="a1" href="/free/">See your website before you decide</a>
+   </div>
+   <div class="plan hot">
+    <h3>Pro <span class="pro">&#128081; FOUNDERS LAB</span></h3><div class="amt">$99 <small>a month, for life · first 40 adjusters</small></div>
+    <ul><li>Everything in freemium</li><li>The Claim Engine: one claim becomes your marketing department</li><li>Names, referral chains and return visits</li><li>Offer to talk and join her chat</li><li>Hot-button alerts that break through quiet hours</li><li>Your own words on every card</li><li>Callback reminders and "Get a quick answer"</li><li>The shared knowledge library and 3 team seats</li></ul>
+    <a class="a2" href="/free/">Try Pro for $1 for 14 days</a>
+    <p class="fine">Prefer to pay once a year? $799 for the year. Florida 3-20 licensees only.</p>
+   </div>
+  </div>
+  <details class="cd"><summary>Questions before you start <span>&#9662;</span></summary><div class="qa">
+   <p><b>Is freemium really free?</b> Yes. No credit card, no clock. Your website and your widget are yours to use for as long as you're a licensed adjuster. What do you have to lose by seeing it?</p>
+   <p><b>Who can join?</b> Florida licensed public adjusters holding a 3-20 license. If you're licensed, you're in. Shall we build yours?</p>
+   <p><b>Will homeowners know it's AI?</b> Yes, and that's the point. Your assistant introduces itself honestly, and your name and license sit at the top the whole time. Isn't honesty what makes her trust you?</p>
+   <p><b>What happens when the forty seats fill?</b> The Founders Lab closes, and the $99 price closes with it. Isn't it worth claiming your seat while one is open?</p>
+  </div></details>
+ </div>
+</section>
+
+<section class="final">
+ <h2>See your website before you decide.</h2>
+ <p class="lead" style="margin:0 auto">It takes a few minutes, it costs nothing, and you'll be looking at your own name and license on a site built to get you found. Why not see it tonight?</p>
+ <a href="/free/">See your website</a>
+</section>
+
 <footer class="end">Scratch copy for review · ClaimTract</footer>
 
 <script>
 (function(){
+
+ // avatar: silent loop, tap to hear (same files as the live page)
+ (function(){var box=document.getElementById('ez'),btn=document.getElementById('ezP');if(!box)return;var saf=/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)||/iP(hone|ad|od)/.test(navigator.userAgent),vt=document.createElement('video'),wm=!saf&&vt.canPlayType('video/webm; codecs="vp9, opus"');var SRC=wm?'/assets/ezekiel-intro.webm':'/assets/ezekiel-intro.mp4',LOOP=wm?'/assets/ezekiel-loop.webm':'/assets/ezekiel-loop.mp4';
+  var m=box.querySelector('.ez-m');m.innerHTML='<video id="ezV" muted autoplay loop playsinline webkit-playsinline preload="auto" poster="/assets/ezekiel-black.webp" src="'+LOOP+'"></video>';var v=document.getElementById('ezV');btn.hidden=false;
+  function toLoop(){v.muted=true;v.loop=true;if(v.getAttribute('src')!==LOOP)v.src=LOOP;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  function talk(){if(v.muted){v.muted=false;v.loop=false;if(v.getAttribute('src')!==SRC)v.src=SRC;else v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});btn.innerHTML='&#128263; Mute'}else{toLoop();btn.innerHTML='&#128264; Tap to hear why I built this'}}
+  btn.onclick=talk;m.onclick=talk;v.addEventListener('ended',function(){toLoop();btn.innerHTML='&#128264; Hear it again'})})();
+ // arsenal wall
+ (function(){var G=['Get found','Get the call','Know who\'s looking','Run the claim','Your staff','Grow'];
+  var T=[[0,'Your 13-page website','Built around the claims you work, with your name and license on every page',0],[0,'Pillar article','A living article that grows as you work claims',0],[0,'Answer pages','One page per question homeowners actually search',0],[0,'Facebook, Instagram and Google posts','Every article becomes four pieces of content',1],[0,'The Claim Engine','Upload photos, talk, approve: one claim becomes a library',1],[0,'Start from closed claims','Your old files become new content',1],[0,'Google Business Profile checklist','Set up your free profile the right way',0],[0,'License badge','Your license front and center, one tap to the State',0],[0,'"What is a public adjuster" video','Explains your job before the first call',0],[0,'Door tickets with QR','Every ticket opens your widget, tagged by street',0],[0,'Share cards','Pretty previews when your pages are shared',0],
+   [1,'Conversion widget','On every page and in every text you send',0],[1,'Curiosity triggers','Every black bar in an article opens the widget',0],[1,'Opens on her topic','Starts on the exact problem she was reading about',0],[1,'Chat bubble','The same chat, one tap from any page',0],[1,'Pop-out chat','She drags the chat to its own window on a computer',0],[1,'Photo intake','Camera or files, phone or computer',0],[1,'AI assistant','Gathers her story, photos and number, around the clock',0],[1,'Ask for a person','She asks for you, you get pinged to join',0],[1,'Callback request','Never lose the one who asked for you',0],[1,'Running-late and thank-you cards','Standard on freemium, your own words on Pro',0],[1,'Get a quick answer','She sends photos and a question from any page',1],
+   [2,'Live viewer count','See when someone is in your widget',0],[2,'Temperature gauge','Lukewarm, warm, hot',1],[2,'Names and referral chains','"Jane, referred by Sally"',1],[2,'Return visits','Know when she comes back',1],[2,'Per-person alerts','Switch alerts on for the people you choose',1],[2,'Hot-button alerts','By claim type and your own keywords',1],[2,'Hot leads break through','Rings through your quiet hours',1],[2,'Offer to talk','Your assistant asks her at the next pause',1],[2,'Callback reminder','A nudge at 8 a.m. if you still owe her a call',1],[2,'Red badge until you call','Missed requests stay red until you tap Called her',0],
+   [3,'Claim binder','Her widget becomes her binder when you take the claim',0],[3,'Photo request card','She answers your photo request from under the sink',0],[3,'Timeline and letters','Everything about her claim in one place',0],[3,'Save to home screen','Opens like an app, nothing to download',0],[3,'3 a.m. mode','Calm reading for a sleepless homeowner',0],[3,'Read it to me','Your page reads itself aloud',0],[3,'Search this page','She finds her answer fast',0],[3,'Print a handout','First steps for the kitchen table',0],
+   [4,'Esther in your back office','Explains every screen and tool',0],[4,'Sophia','Writes your articles from your claims',1],[4,'Knowledge library','Shared edge cases from adjusters across ClaimTract',1],[4,'3 team seats','Bring apprentices, each with their own leads',1],[4,'The wrench','Report a problem by voice, straight to us',0],[4,'Back office','Every lead, chat and photo in one place',0],
+   [5,'Roadmap','See what\'s coming next',0],[5,'Founders Lab','Ideas first, a voice on the roadmap, direct access',1],[5,'Insights','See what your pages and widget are doing',0],[5,'Affiliate link','Earn when an adjuster you refer pays',0]];
+  var f=document.getElementById('tf'),l=document.getElementById('tl2'),q=document.getElementById('tq'),cur=-1;
+  f.innerHTML='<button class="on" data-g="-1">All</button>'+G.map(function(g,i){return '<button data-g="'+i+'">'+g+'</button>'}).join('');
+  l.innerHTML=T.map(function(t){return '<div class="tool" data-g="'+t[0]+'"><div><b>'+t[1]+'</b><small>'+t[2]+'</small></div>'+(t[3]?'<i title="Pro">&#128081; Pro</i>':'')+'</div>'}).join('');
+  function run(){var s=(q.value||'').toLowerCase();[].forEach.call(l.children,function(e){var okG=cur<0||+e.dataset.g===cur,okS=!s||e.textContent.toLowerCase().indexOf(s)>=0;e.hidden=!(okG&&okS)})}
+  f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.dataset.g;[].forEach.call(f.children,function(x){x.classList.toggle('on',x===b)});run()});q.addEventListener('input',run)})();
  // hero ticker (illustrative)
  var T=[['t-hot','HOT','Kitchen water · Orlando · sent 2 photos'],['t-warm','WARM','Opened your widget · Kissimmee'],['t-cool','LUKEWARM','Reading "Water under the kitchen sink"'],['t-hot','HOT','Ceiling stain near AC · Winter Park'],['t-warm','WARM','Jane, referred by Sally · came back']];
  var tk=document.getElementById('ticker'),i=0;
