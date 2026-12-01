@@ -30,22 +30,52 @@ button{font-family:inherit}
 @keyframes ctBar{from{width:0}to{width:100%}}
 [data-chat="1"] div[style*="border:1px solid #E1E6E4"]{box-shadow:0 8px 22px rgba(0,0,0,.45);border-color:transparent !important}
 [data-chat="1"] div[style*="border-top:1px solid #E4E1D8"]{border-top-color:transparent !important}
+@keyframes ctGenie{0%{transform:none;opacity:1}55%{transform:scale(0.55,0.3) skewX(-10deg);opacity:0.9}100%{transform:scale(0.03,0.02);opacity:0}}
+@keyframes ctGenieIn{0%{transform:scale(0.03,0.02);opacity:0}45%{transform:scale(0.55,0.3) skewX(-10deg);opacity:0.9}100%{transform:none;opacity:1}}
 @keyframes ctFade{from{opacity:0}to{opacity:1}}
 @keyframes ctIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </helmet>
 <div data-chat="{{chatOn}}" style="width:100%;max-width:480px;margin:0 auto;min-height:100vh;box-sizing:border-box;background:{{pageBg}};transition:background 0.5s ease;font-family:Inter,system-ui,sans-serif;color:#17212B;display:flex;flex-direction:column">
+<sc-if value="{{genie}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position:fixed;left:50%;top:44px;width:100%;max-width:480px;transform:translateX(-50%);z-index:40;pointer-events:none"><img src="/assets/card/ah-poster.jpg" alt="" style="width:100%;display:block;transform-origin:calc(100% - 60px) -26px;animation:ctGenie 0.75s cubic-bezier(.55,0,.75,.2) forwards"></div>
+</sc-if>
+<sc-if value="{{credOn}}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:60;background:rgba(6,10,14,0.7);display:flex;align-items:flex-start;justify-content:center;padding:56px 12px 12px;animation:ctFade 0.2s ease both">
+<div role="dialog" aria-label="Who sent this" style="width:100%;max-width:440px;background:#FFFFFF;border-radius:16px;padding:16px;box-sizing:border-box;animation:ctIn 0.25s ease both;color:#17212B">
+<div style="display:flex;align-items:center;gap:12px">
+<img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid {{cP}};flex:none">
+<div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:800">Cedric Moore, PA</div><div style="font-size:13px;color:#4A5561;margin-top:2px">Licensed Public Insurance Adjuster, Florida</div></div>
+<button onClick="{{credClose}}" aria-label="Close" style="flex:none;width:36px;height:36px;border:0;background:#F1F3F2;border-radius:18px;font-size:18px;color:#17212B;cursor:pointer">&#x2715;</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:14px;background:#F4F7F6;border-radius:10px;padding:10px 12px"><img src="/assets/ct-shield.png" alt="" style="width:22px;height:24px;flex:none"><div style="font-size:13px;line-height:1.4">Cedric sent you this page. He's a licensed public adjuster, and his license is checked by ClaimTract.</div></div>
+<a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;border:1.5px solid {{cP}};color:{{cP}};border-radius:12px;font-size:14px;font-weight:700;text-decoration:none">Check his license with the State of Florida &#x2197;</a>
+<button onClick="{{credToPa}}" style="width:100%;min-height:44px;margin-top:8px;border:0;background:{{cP}};color:#FFFFFF;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>What is a public adjuster?</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{vmOn}}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:60;background:rgba(6,10,14,0.82);display:flex;align-items:flex-start;justify-content:center;padding:56px 0 12px;animation:ctFade 0.2s ease both">
+<div role="dialog" aria-label="Videos" style="width:100%;max-width:480px;background:#17212B;overflow:hidden;transform-origin:calc(100% - 60px) -40px;animation:{{vmAnim}}">
+<div style="display:flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;color:#FFFFFF"><div style="flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{vmTitle}}</div><button onClick="{{vmClose}}" aria-label="Close" style="flex:none;width:36px;height:36px;border:0;background:transparent;color:#FFFFFF;font-size:20px;cursor:pointer">&#x2715;</button></div>
+<sc-if value="{{vmAh}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls autoPlay playsInline onPlay="{{vidPlay}}" style="width:100%;aspect-ratio:16/9;display:block;background:#000"></video></sc-if>
+<sc-if value="{{vmPa}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/pa.mp4" poster="/assets/card/pa-poster.jpg" controls autoPlay playsInline onPlay="{{vidPlay}}" style="width:100%;aspect-ratio:16/9;display:block;background:#000"></video></sc-if>
+<button onClick="{{vmSwap}}" style="width:100%;min-height:40px;border:0;background:{{cL}};color:{{cLt}};font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="{{cLt}}" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>{{vmOther}}</button>
+</div>
+</div>
+</sc-if>
 <div style="display:contents">
 <div style="position:sticky;top:0;z-index:6;background:{{pageBg}};box-shadow:{{dockShadow}}">
 <div style="background:#17212B;color:#FFFFFF;padding:{{hdPad}};display:flex;flex-direction:column;gap:8px;transition:padding 0.55s cubic-bezier(.4,0,.2,1)">
 <sc-if value="{{sallyShow}}" hint-placeholder-val="{{ true }}">
 <div style="font-size:12px;color:#C9D1D9">Sally shared this with you</div>
 </sc-if>
+<sc-if value="{{preChat}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;gap:{{hdGap}};align-items:center">
 <img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:{{photo}};height:{{photo}};border-radius:50%;object-fit:cover;border:2px solid {{cA}};flex:none;transition:width 0.55s cubic-bezier(.4,0,.2,1),height 0.55s cubic-bezier(.4,0,.2,1)">
 <div style="display:flex;flex-direction:column;gap:{{nmGap}};min-width:0">
 <div style="font-size:{{nmSize}};font-weight:700;transition:font-size 0.55s cubic-bezier(.4,0,.2,1)">Cedric Moore</div>
-<a href="#verify" style="display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:{{cBd}};border:1px solid {{cA}};color:{{cA}};border-radius:14px;padding:{{bdPad}};font-size:{{bdSize}};font-weight:600;text-decoration:none;white-space:nowrap">
+<a href="#verify" onClick="{{credOpenA}}" style="display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:{{cBd}};border:1px solid {{cA}};color:{{cA}};border-radius:14px;padding:{{bdPad}};font-size:{{bdSize}};font-weight:600;text-decoration:none;white-space:nowrap">
 <img src="/assets/ct-shield.png" alt="ClaimTract verified" style="width:19px;height:21px;display:block;flex:none">
 Public Adjuster</a>
 </div>
@@ -54,6 +84,17 @@ Public Adjuster</a>
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{cL}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
 </a>
 </div>
+</sc-if>
+<sc-if value="{{inChat}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:4px;min-height:36px">
+<button onClick="{{credOpen}}" aria-label="Who sent this" style="display:flex;align-items:center;gap:8px;background:transparent;border:0;padding:4px 2px;color:#FFFFFF;cursor:pointer;min-width:0;min-height:36px">
+<img src="/assets/ct-shield.png" alt="" style="width:22px;height:24px;display:block;flex:none">
+<span style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Cedric Moore, PA</span>
+</button>
+<button onClick="{{vmOpen}}" aria-label="Videos" style="margin-left:auto;flex:none;width:36px;height:36px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"></rect><path d="M15.5 10.5l6-3.5v10l-6-3.5z"></path></svg></button>
+<button onClick="{{openShare}}" aria-label="Share" style="flex:none;width:36px;height:36px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"></path><path d="M8 11H5v10h14V11h-3"></path></svg></button>
+</div>
+</sc-if>
 
 </div>
 <sc-if value="{{hiddenV}}" hint-placeholder-val="{{ false }}">
@@ -131,7 +172,7 @@ Public Adjuster</a>
 <div style="display:flex;flex-direction:column;gap:6px">
 <sc-if value="{{typing}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:{{anim}};animation-delay:0s">
-<div aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;background:{{cP}};color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">E</div>
+<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div aria-label="Esther is typing" style="background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:11px 13px;display:flex;gap:4px">
 <span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite"></span><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite 0.15s"></span><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite 0.3s"></span>
 </div>
@@ -139,11 +180,11 @@ Public Adjuster</a>
 </sc-if>
 <sc-if value="{{notTyping}}" hint-placeholder-val="{{ true }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:{{anim}};animation-delay:0s">
-<div aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;background:{{cP}};color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">E</div>
+<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;line-height:1.4">Hi, I'm Esther, Cedric's assistant.</div>
 </div>
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:{{anim}};animation-delay:{{askD}}">
-<div aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;background:{{cP}};color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">E</div>
+<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;line-height:1.4">{{dr.ask}}</div>
 </div>
 
@@ -153,7 +194,7 @@ Public Adjuster</a>
 <sc-if value="{{noFlow}}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{dr.bubbles}}" as="bb" hint-placeholder-count="3">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:{{anim}};animation-delay:{{bb.d}}">
-<div aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;background:{{cP}};color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">E</div>
+<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;line-height:1.4">{{bb.t}}</div>
 </div>
 </sc-for>
@@ -162,7 +203,7 @@ Public Adjuster</a>
 <sc-for list="{{thread}}" as="it" hint-placeholder-count="3">
 <sc-if value="{{it.hers}}" hint-placeholder-val="{{ true }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:ctIn 0.35s ease both">
-<div aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;background:{{cP}};color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">E</div>
+<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;line-height:1.4">{{it.t}}</div>
 </div>
 </sc-if>
@@ -181,7 +222,7 @@ Public Adjuster</a>
 </sc-for>
 <sc-if value="{{flowTyping}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;animation:ctIn 0.35s ease both">
-<div aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;background:{{cP}};color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">E</div>
+<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div aria-label="Esther is typing" style="background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:11px 13px;display:flex;gap:4px"><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite"></span><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite 0.15s"></span><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite 0.3s"></span></div>
 </div>
 </sc-if>
@@ -408,7 +449,11 @@ class Component extends DCLogic {
       barEven: false, barOdd: false,
       lblEven: !ah || rot % 2 === 0, lblOdd: ah && rot % 2 === 1,
       noneOpen: s.open < 0,
-      notHidden: !(s.hidden || s.scrolledDown), hiddenV: !!(s.hidden || s.scrolledDown),
+      notHidden: !(s.hidden || s.scrolledDown) && s.open < 0, hiddenV: !!(s.hidden || s.scrolledDown) && s.open < 0,
+      preChat: s.open < 0, inChat: s.open >= 0, genie: !!s.genie,
+      credOn: !!s.cred, credOpen: () => this.setState({ cred: true }), credOpenA: (e) => { try { e && e.preventDefault && e.preventDefault(); } catch (x) {} this.setState({ cred: true }); }, credClose: () => this.setState({ cred: false }), credToPa: () => { this.hush(); this.setState({ cred: false, vm: 'pa', vmOut: false }); },
+      vmOn: !!s.vm, vmAh: s.vm === 'ah', vmPa: s.vm === 'pa', vmTitle: s.vm === 'pa' ? 'What is a public adjuster?' : 'Attention homeowner!', vmOther: s.vm === 'pa' ? 'Attention homeowner!' : 'What is a public adjuster?',
+      vmOpen: () => { this.hush(); this.setState({ vm: 'ah', vmOut: false }); }, vmAnim: s.vmOut ? 'ctGenie 0.45s cubic-bezier(.55,0,.75,.2) forwards' : 'ctGenieIn 0.6s cubic-bezier(.25,.8,.45,1) both', vmClose: () => { try { document.querySelectorAll('video').forEach((v) => v.pause()); } catch (e) {} this.setState({ vmOut: true }); setTimeout(() => this.setState({ vm: null, vmOut: false }), 450); }, vmSwap: () => this.setState({ vm: s.vm === 'pa' ? 'ah' : 'pa' }),
       footT: (!s.forceShare && s.scrolling && (s.open < 0 || s.flowEnd === 'share') && !(s.open < 0 && (s.chk || []).length > 0)) ? 'translateY(110%)' : 'none',
       audState: s.aud || 'not started',
       ...(() => { const T = THEMES[s.theme || 0]; return { cP: T[1], cL: T[2], cLt: T[3], cA: T[4], cPd: T[5], cBd: T[6], cT: T[7] }; })(),
@@ -449,7 +494,7 @@ class Component extends DCLogic {
       telMl: (!s.forceShare && ((s.open >= 0 && s.flowEnd !== 'share') || (s.open < 0 && (s.chk || []).length > 0) || (!!s.scrolling && s.open < 0))) ? '8px' : 'auto',
       openShare: () => { this.setState({ forceShare: true, scrolling: false }); },
       pageBg: s.open >= 0 ? '#0E161D' : '#F6F5F1', chatOn: s.open >= 0 ? '1' : '0',
-      doneChk: () => { const c = (this.state.chk || []).slice().sort((a, b) => a - b); if (!c.length) return; const SAY = ['I have concerns about my roof', "I've had water damage in my kitchen", 'a hose or water line has leaked in my home', 'my toilet or bathtub has overflowed', "there's a stain on a ceiling near my AC", "I've noticed a musty smell, or spots that came back", 'a floor in my home feels warm, soft or lifted']; const txt = (c.length === 1 ? 'This applies to my home: ' : 'These apply to my home: ') + c.map((k) => SAY[k] || '').join('; ') + '.'; this.unlock(); this.setState({ open: c[0], line: null, hidden: true, chk: [] }); setTimeout(() => this.pickLine(txt), 60); },
+      doneChk: () => { const c = (this.state.chk || []).slice().sort((a, b) => a - b); if (!c.length) return; const SAY = ['I have concerns about my roof', "I've had water damage in my kitchen", 'a hose or water line has leaked in my home', 'my toilet or bathtub has overflowed', "there's a stain on a ceiling near my AC", "I've noticed a musty smell, or spots that came back", 'a floor in my home feels warm, soft or lifted']; const txt = (c.length === 1 ? 'This applies to my home: ' : 'These apply to my home: ') + c.map((k) => SAY[k] || '').join('; ') + '.'; this.unlock(); try { document.querySelectorAll('video').forEach((v) => v.pause()); } catch (e) {} this.setState({ open: c[0], line: null, hidden: true, chk: [], genie: true }); setTimeout(() => this.setState({ genie: false }), 800); setTimeout(() => this.pickLine(txt), 60); },
       drawers: D.map((dr, i) => {
         const ASK = ["What's going on with your roof?", "What happened under the sink?", "Tell me about the hose or line. What happened?", "What happened with the toilet or tub?", "What did you notice with the AC?", "Where's the smell, and what have you noticed?", "What have you noticed about the floor?"];
         const open = s.open === i; const ln = open ? s.line : null;
