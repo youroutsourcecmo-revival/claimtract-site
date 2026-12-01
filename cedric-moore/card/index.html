@@ -752,5 +752,11 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script>/* Dec 2: on the builder preview the widget wears the name on the page (?an=Full Name) */
+(function(){try{var an=new URLSearchParams(location.search).get('an');if(!an)return;an=an.slice(0,60);var first=an.split(/\s+/)[0];
+function fix(n){if(n.nodeType===3){var v=n.nodeValue;if(v&&v.indexOf('Cedric')>=0)n.nodeValue=v.replace(/Cedric Moore/g,an).replace(/Cedric/g,first)}else if(n.nodeType===1){if(n.placeholder&&n.placeholder.indexOf('Cedric')>=0)n.placeholder=n.placeholder.replace(/Cedric/g,first);for(var i=0;i<n.childNodes.length;i++)fix(n.childNodes[i])}}
+var go=function(){fix(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')fix(m.target);m.addedNodes.forEach(fix)})}).observe(document.body,{childList:true,subtree:true,characterData:true})};
+if(document.body)go();else document.addEventListener('DOMContentLoaded',go);}catch(e){}})();
+</script>
 </body>
 </html>
