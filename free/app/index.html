@@ -575,7 +575,7 @@ function alertRow(a,i){var k=a[a.length-1];if(String(a[5]).indexOf('a_')===0)a=a
 
 
 var V={
-home:function(){return hdr()+'<div class="scr">'+statStrip()+'<div id="lnow" class="lnw"></div>'+dueCards()+
+home:function(){return hdr()+'<div class="scr">'+statStrip()+dueCards()+
  avLine()+
  '<div class="card avl on" data-go="livechat" style="cursor:pointer"><span class="ic" style="margin:0;width:28px;height:28px;background:#122119;color:#5BD48A">'+I('msg',14)+'</span><div><b>Live chat</b><small>2 homeowners on your website right now</small></div>'+CH+'</div>'+
  '<div class="card pg" data-go="mypage"><div class="av"></div><div class="t"><b>Your website</b><span>claimtract.app/cedric-moore</span><span class="live">Live</span></div><div class="views"><b>14</b><small>views today</small></div></div>'+
@@ -1195,7 +1195,7 @@ var R_HOME=function(){var p=ME.page,h=new Date().getHours(),g=h<12?'Good morning
  var pickTxt=PAGES.free[0].st==='mine'?('V'+pickedV+' is yours · '+(ME.personalized_pct||0)+'% personalized'):'Pick your version · 1 main article, 12 answers';
  var pg=p?'<div class="card pg" data-go="mypage"><div class="av"'+(ph?' style="background:url(&quot;'+hx(ph)+'&quot;) center/cover"></div>':' style="background:#1d2a3a;display:grid;place-items:center;color:#F5A524;font:800 14px Inter">'+hx(inits())+'</div>')+'<div class="t"><b>Your website</b><span>'+hx(pageHost())+'</span><span class="live"'+(p.status==='live'?'':' style="background:#3a3320;color:#F5A524"')+'>'+hx(p.status==='live'?'Live':p.status==='missing'?'Not found':(p.status||'Pending'))+'</span></div></div>'
   :'<a class="card row" href="/free/build/" target="_top" style="text-decoration:none;color:inherit;border-radius:16px">'+ic('house')+'<div><b>Build your freemium website</b><small>About ten minutes. Your license fills most of it in.</small></div>'+CH+'</a>';
- return '<div class="hd hdc">'+(window.__logo?'<img src="'+hx(window.__logo)+'" alt="Your logo" style="border-radius:8px">':'<img src="/assets/ct-shield.png" alt="ClaimTract">')+'</div><div class="scr">'+
+ return '<div class="hd hdc">'+(window.__logo?'<img src="'+hx(window.__logo)+'" alt="Your logo" style="border-radius:8px">':'<img src="/assets/ct-shield.png" alt="ClaimTract">')+'</div><div class="scr">'+'<div id="lnow" class="lnw"></div>'+
  (ME.settings&&('available_now' in ME.settings)?'<div class="card" style="padding:10px 12px;margin-bottom:8px"><div class="avl '+(ME.settings.available_now?'on':'')+'" style="padding:0;margin:0"><span class="d"></span><div style="flex:1"><b>'+(ME.settings.available_now?'Available now':'Not showing as available')+'</b><small>'+(ME.settings.available_now?'Your website shows a green "Available now" badge':'Turn it on when you can take calls')+'</small></div><button class="tg '+(ME.settings.available_now?'on':'')+'" data-rx="avail" aria-label="Available now"></button></div></div>':'')+(ME.license_required?'<div class="card row" data-go="license" style="border-color:#5A4512;border-radius:16px;margin-bottom:8px">'+ic('shield')+'<div><b>Verify your license</b><small>Your Trust card and page go live after one check with the state</small></div>'+CH+'</div>':'')+
  pg+'<div style="margin-top:9px"><button class="cta pulse" data-go="share">'+I('share',16)+'Share my website</button></div>'+crmCard()+
  '<div class="card row" data-act="pages" style="margin-top:8px;border-radius:16px">'+ic('book')+'<div><b>Your freemium website</b><small>'+pickTxt+'</small></div>'+CH+'</div>'+

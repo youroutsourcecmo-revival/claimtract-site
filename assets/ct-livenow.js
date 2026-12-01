@@ -1,0 +1,114 @@
+/* 0157 Build 1: "Live now" at the top of Today in the adjuster's Back office (free/app). Real mode only (signed in).
+   Reads GET /api/app/live-now.json every 8 seconds while Today is on screen. Pro: tap a homeowner for her timeline in plain English,
+   the temperature bar, Offer to talk, Join now, and your own lines in her chat (POST /api/app/live-now/<sid>/offer|join|say).
+   Freemium: sees that someone is in the widget and how warm, and every lead that converted. Sends nothing to anyone. */
+(function () {
+  'use strict';
+  function real() { try { return !!(window.__ct && window.__ct.api) && !/[?&]demo=/.test(location.search) && window.top === window.self; } catch (e) { return false; } }
+  function api(m, u, b) { return window.__ct.api(m, u, b); }
+  function upgrade() { try { if (typeof window.__ctUpgrade === 'function') window.__ctUpgrade(); else window.__ct.go('plans'); } catch (e) {} }
+  function tell(msg) { var n = sheet && sheet.querySelector('.lnft .lnnote'); if (n) n.textContent = msg; }
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ago(m) { return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; }
+  function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+  var css = document.createElement('style');
+  css.textContent = '.lnw{margin:0 0 10px}.lnw .lnc{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:10px 11px}' +
+    '.lnw .lnh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.lnw .lnh b{font-size:13px}.lnw .lnh .lnd{width:8px;height:8px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.18)}' +
+    '.lnw .lnh .lnd.off{background:var(--mu);box-shadow:none}.lnw .lnh small{margin-left:auto;color:var(--mu);font-size:10.5px}' +
+    '.lnw .lnr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ln);cursor:pointer}.lnw .lnr:first-of-type{border-top:0}' +
+    '.lnw .lnr .lnt{flex:none;font:800 8.5px/1 Inter,system-ui;letter-spacing:.06em;padding:4px 6px;border-radius:6px;color:#fff;background:#4C7DD8}' +
+    '.lnw .lnt.h3{background:#E5484D}.lnw .lnt.h2{background:#E58A00}.lnw .lnr .lntx{flex:1;min-width:0}.lnw .lnr .lntx b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.lnw .lnr .lntx small{display:block;font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lnw .lnask{color:#E5484D;font-weight:700}' +
+    '.lnw .lnr time{flex:none;font-size:10px;color:var(--mu)}.lnw .lne{font-size:11.5px;color:var(--mu);padding:2px 0 4px}' +
+    '.lnw .lnp{margin-top:8px;font-size:11px;color:var(--mu);display:flex;gap:8px;align-items:center}.lnw .lnp button{margin-left:auto;border:0;border-radius:9px;padding:7px 10px;background:#F5A524;color:#111;font:800 11px Inter,system-ui;cursor:pointer}' +
+    '.lnw .lnl{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:11.5px}.lnw .lnl a{margin-left:auto;color:inherit;font-weight:800;text-decoration:none;border:1px solid var(--ln);border-radius:9px;padding:5px 9px}' +
+    '.lnsh{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}' +
+    '.lnsh .lnbx{background:var(--bg,#F6F5F1);color:inherit;width:100%;max-width:560px;max-height:88vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}' +
+    '@media (min-width:700px){.lnsh{align-items:center}.lnsh .lnbx{border-radius:18px;max-height:80vh}}' +
+    '.lnsh .lnhd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--ln)}.lnsh .lnhd b{font-size:14px;flex:1;min-width:0}.lnsh .lnhd button{border:0;background:none;font-size:20px;color:inherit;cursor:pointer}' +
+    '.lnsh .lnmeta{padding:8px 14px 0;font-size:11px;color:var(--mu)}.lnsh .lnbar{display:flex;gap:4px;padding:8px 14px}.lnsh .lnbar i{flex:1;height:6px;border-radius:9px;background:var(--ln)}' +
+    '.lnsh .lnbar i.on1{background:#4C7DD8}.lnsh .lnbar i.on2{background:#E58A00}.lnsh .lnbar i.on3{background:#E5484D}.lnsh .lnbl{display:flex;justify-content:space-between;padding:0 14px 4px;font-size:9.5px;color:var(--mu)}' +
+    '.lnsh ol{list-style:none;margin:0;padding:8px 14px;overflow:auto;flex:1}.lnsh li{padding:6px 0;border-bottom:1px solid var(--ln);font-size:12px}.lnsh li small{display:block;color:var(--mu);font-size:10.5px;margin-top:2px}' +
+    '.lnsh li q{display:block;margin-top:3px;font-style:italic}.lnsh .lnft{padding:10px 14px 14px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:7px}' +
+    '.lnsh .lngo{border:0;border-radius:12px;padding:11px;background:#111;color:#fff;font:800 13px Inter,system-ui;cursor:pointer}.lnsh .lngo.hot{background:#E5484D}.lnsh .lngo[disabled]{opacity:.45}' +
+    '.lnsh .lnqk{display:flex;gap:6px;flex-wrap:wrap}.lnsh .lnqk button{border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:99px;padding:6px 10px;font:600 11px Inter,system-ui;cursor:pointer}' +
+    '.lnsh .lnsay{display:flex;gap:6px}.lnsh .lnsay input{flex:1;min-width:0;border:1px solid var(--ln);border-radius:10px;padding:9px;font:14px Inter,system-ui;background:var(--cd);color:inherit}.lnsh .lnnote{font-size:10.5px;color:var(--mu)}';
+  document.head.appendChild(css);
+
+  var LN = null, timer = null, sheet = null;
+  function rowHtml(r, pro) {
+    var head = pro ? (r.who ? esc(r.who) : r.topic ? esc(cap(r.topic)) : 'Someone in your widget') : (r.lead ? esc(r.who || 'New lead') + ' left her number' : 'Someone is in your widget');
+    var bits = [];
+    if (r.asked) bits.push('<span class="lnask">Asked for you</span>');
+    if (pro && r.who && r.topic) bits.push(esc(cap(r.topic)));
+    if (pro && r.town) bits.push(esc(r.town));
+    if (pro && r.photos) bits.push(r.photos + ' photo' + (r.photos > 1 ? 's' : ''));
+    if (pro && r.came_back) bits.push('came back');
+    if (!pro && !bits.length) bits.push(r.heat >= 3 ? 'She tapped a box or wrote' : r.heat === 2 ? 'She opened your widget' : 'She is reading');
+    return '<div class="lnr" data-lns="' + esc(r.sid) + '"><span class="lnt h' + r.heat + '">' + esc(r.tag || 'NEW') + '</span><div class="lntx"><b>' + head + '</b><small>' + bits.join(' · ') + '</small></div><time>' + ago(r.mins) + '</time></div>';
+  }
+  function draw() {
+    var el = document.getElementById('lnow'); if (!el || !LN) return;
+    var pro = !!LN.pro, live = LN.live || [], leads = LN.leads || [];
+    var h = '<div class="lnc"><div class="lnh"><span class="lnd' + (live.length ? '' : ' off') + '"></span><b>Live now</b><small>' + (live.length ? live.length + ' in your widget' : 'Last ' + LN.window_minutes + ' min') + '</small></div>';
+    h += live.length ? live.slice(0, 6).map(function (r) { return rowHtml(r, pro); }).join('') : '<div class="lne">Waiting for someone to open your widget.</div>';
+    if (leads.length) h += leads.slice(0, 3).map(function (l) { return '<div class="lnl"><b>' + esc(l.who || 'New lead') + '</b><span style="color:var(--mu)">' + esc(l.phone) + ' · ' + ago(l.mins) + '</span><a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, '')) + '">Call</a></div>'; }).join('');
+    if (!pro) h += '<div class="lnp"><span>On Pro you see who it is, everything she did, and you can join her chat.</span><button data-lnup>&#128081; Pro</button></div>';
+    el.innerHTML = h + '</div>';
+  }
+  function load() {
+    if (!real() || !document.getElementById('lnow')) return;
+    api('GET', '/api/app/live-now.json').then(function (j) { if (j && j.ok) { LN = j; draw(); } }).catch(function () {});
+  }
+  // ---- her timeline (Pro)
+  function openSheet(sid) {
+    closeSheet(); var host = document.getElementById('app') || document.body;
+    sheet = document.createElement('div'); sheet.className = 'lnsh'; sheet.dataset.sid = sid;
+    sheet.innerHTML = '<div class="lnbx"><div class="lnhd"><b>Loading…</b><button data-lnx aria-label="Close">&times;</button></div></div>';
+    host.appendChild(sheet); refreshSheet(); sheet.t = setInterval(refreshSheet, 4000);
+  }
+  function closeSheet() { if (sheet) { clearInterval(sheet.t); sheet.remove(); sheet = null; } }
+  function refreshSheet() {
+    if (!sheet) return; var sid = sheet.dataset.sid, keep = sheet.querySelector('.lnsay input'), typed = keep ? keep.value : '', focus = keep && document.activeElement === keep;
+    api('GET', '/api/app/live-now/' + sid + '.json').then(function (j) {
+      if (!sheet || sheet.dataset.sid !== sid) return;
+      if (!j || !j.ok) { sheet.querySelector('.lnbx').innerHTML = '<div class="lnhd"><b>' + esc(j && j.why || 'Not available') + '</b><button data-lnx aria-label="Close">&times;</button></div>'; return; }
+      var r = j.row, title = r.who || (r.topic ? cap(r.topic) : 'Someone in your widget');
+      var meta = [r.tag, r.town, r.photos ? r.photos + ' photo' + (r.photos > 1 ? 's' : '') : '', r.came_back ? 'came back' : '', r.phone || ''].filter(Boolean).map(esc).join(' · ');
+      var bar = '<div class="lnbar">' + [1, 2, 3].map(function (i) { return '<i class="' + (r.heat >= i ? 'on' + r.heat : '') + '"></i>'; }).join('') + '</div><div class="lnbl"><span>Lukewarm</span><span>Warm</span><span>Hot</span></div>';
+      var tl = '<ol>' + j.timeline.map(function (e) { return '<li>' + esc(e.s) + (e.d ? '<q>' + esc(e.d) + '</q>' : '') + '<small>' + ago(e.mins) + '</small></li>'; }).join('') + '</ol>';
+      var ft = '';
+      if (r.joined) ft = '<div class="lnnote">You\'re in the chat. Your assistant stepped back.</div><div class="lnqk"><button data-lnq="Hi, it\'s me. I\'ve been reading along. Do you have a couple of minutes for a few questions?">Say hi</button><button data-lnq="Would tomorrow morning or afternoon be better for me to come take a look?">Offer a visit</button></div><div class="lnsay"><input type="text" maxlength="600" placeholder="Type to her…" aria-label="Type to her"><button class="lngo" data-lnsay>Send</button></div>';
+      else if (r.asked || r.answer === 'yes') ft = '<button class="lngo hot" data-lnj>Join now</button><div class="lnnote">' + (r.asked ? 'She asked for you. If you don\'t join, your assistant takes her name and number for a callback.' : 'She said yes. Join her chat now.') + '</div>';
+      else if (r.offered) ft = '<button class="lngo" disabled>' + (r.answer === 'no' ? 'She said not right now' : 'Asked · waiting on her yes') + '</button><div class="lnnote">Your assistant asks only once.</div>';
+      else ft = '<button class="lngo" data-lno>Offer to talk</button><div class="lnnote">Your assistant asks her at the next pause if she\'d like to talk with you now.</div>';
+      sheet.querySelector('.lnbx').innerHTML = '<div class="lnhd"><b>' + esc(title) + '</b><button data-lnx aria-label="Close">&times;</button></div><div class="lnmeta">' + meta + '</div>' + bar + tl + '<div class="lnft">' + ft + '</div>';
+      var ol = sheet.querySelector('ol'); if (ol) ol.scrollTop = ol.scrollHeight;
+      var inp = sheet.querySelector('.lnsay input'); if (inp) { inp.value = typed; if (focus) inp.focus(); }
+    }).catch(function () {});
+  }
+  function act(what, body) {
+    if (!sheet) return; var sid = sheet.dataset.sid;
+    return api('POST', '/api/app/live-now/' + sid + '/' + what, body || {}).then(function (j) {
+      refreshSheet(); load(); if (!j || !j.ok) setTimeout(function () { tell('Not sent: ' + ((j && (j.why || j.error)) || 'try again.')); }, 600); return j;
+    }).catch(function () { tell('Not sent. Check your connection and try again.'); });
+  }
+  function say(t) { t = String(t || '').trim(); if (!t) return; var inp = sheet && sheet.querySelector('.lnsay input'); if (inp) inp.value = ''; act('say', { t: t }); }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var row = t.closest('[data-lns]');
+    if (row && row.closest('#lnow')) { if (LN && LN.pro) openSheet(row.getAttribute('data-lns')); else upgrade(); return; }
+    if (t.closest('[data-lnup]')) return upgrade();
+    if (!sheet || !sheet.contains(t)) return;
+    if (t.closest('[data-lnx]') || t === sheet) return closeSheet();
+    if (t.closest('[data-lno]')) { t.closest('[data-lno]').disabled = true; return act('offer'); }
+    if (t.closest('[data-lnj]')) { t.closest('[data-lnj]').disabled = true; return act('join'); }
+    if (t.closest('[data-lnq]')) return say(t.closest('[data-lnq]').getAttribute('data-lnq'));
+    if (t.closest('[data-lnsay]')) { var i = sheet.querySelector('.lnsay input'); return say(i && i.value); }
+  });
+  document.addEventListener('keydown', function (e) { if (sheet && e.key === 'Enter' && e.target && e.target.matches && e.target.matches('.lnsh .lnsay input')) { e.preventDefault(); say(e.target.value); } if (sheet && e.key === 'Escape') closeSheet(); });
+  // Today is re-rendered often: fill #lnow as soon as it appears, from the last answer, and ask the server again every 8 seconds.
+  var seen = null;
+  setInterval(function () { var el = document.getElementById('lnow'); if (el && el !== seen) { seen = el; if (LN) draw(); load(); } }, 500);
+  timer = setInterval(function () { if (!document.hidden) load(); }, 8000);
+})();

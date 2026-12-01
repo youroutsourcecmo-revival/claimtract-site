@@ -341,7 +341,32 @@ function hintsFor(q, open) {
   return HINTS[open] || HINTS[0];
 }
 const ADJ = "cedric-moore";
-function ctPost(o) { try { if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ ct: 1 }, o), '*'); } catch (e) {} }
+function ctPost(o) { try { if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ ct: 1 }, o), '*'); } catch (e) {} try { ctLiveSend(o); } catch (e) {} }
+  // 0157 Build 1: the same events also go to the adjuster's back office (Live now), and the widget picks up his Offer to talk / Join now / his lines.
+  const CT_LIVE = { app: null, sid: null, after: 0, timer: null, last: 0, busy: false };
+  const CT_LIVE_EV = { open: 1, check: 1, tap: 1, msg: 1, reply: 1, human: 1, join: 1 };
+  function ctLiveSid() {
+    const a = CT_LIVE.app; if (a && a.sid) return a.sid;
+    if (!CT_LIVE.sid) CT_LIVE.sid = 'sc_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    if (a) a.sid = CT_LIVE.sid; return CT_LIVE.sid;
+  }
+  function ctLiveVid() { try { let v = localStorage.getItem('ct_wv'); if (!v) { v = 'wv' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem('ct_wv', v); } return v; } catch (e) { return undefined; } }
+  function ctLiveSend(o) {
+    if (CT_DEMO || !o || !CT_LIVE_EV[o.ev]) return;
+    const b = { adjuster: ADJ, sid: ctLiveSid(), ev: o.ev };
+    if (o.ev === 'open') b.vid = ctLiveVid();
+    if (o.label != null) b.label = String(o.label); if (o.items) b.items = o.items; if (o.t != null) b.t = String(o.t); if (o.toCed) b.toCed = 1; if (o.yes != null) b.yes = o.yes ? 1 : 0;
+    try { fetch('/api/esther/homeowner/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), keepalive: true }).catch(() => {}); } catch (e) {}
+    CT_LIVE.last = Date.now(); if (!CT_LIVE.timer) CT_LIVE.timer = setInterval(ctLivePoll, 3000);
+  }
+  function ctLivePoll() {
+    if (Date.now() - CT_LIVE.last > 1800000) { clearInterval(CT_LIVE.timer); CT_LIVE.timer = null; return; }
+    if (CT_LIVE.busy || document.hidden) return; CT_LIVE.busy = true;
+    fetch('/api/esther/homeowner/cmd?adjuster=' + encodeURIComponent(ADJ) + '&sid=' + encodeURIComponent(ctLiveSid()) + '&after=' + CT_LIVE.after, { cache: 'no-store' })
+      .then((r) => r.ok ? r.json() : null).then((j) => { CT_LIVE.busy = false; const a = CT_LIVE.app; if (!j || !j.cmds || !a) return;
+        j.cmds.forEach((c) => { CT_LIVE.after = Math.max(CT_LIVE.after, c.id); try { if (c.cmd === 'offer') a.offerCed(); else if (c.cmd === 'join') a.joinNow(); else if (c.cmd === 'cedric') a.cedSay(String(c.t || '')); } catch (e) {} }); })
+      .catch(() => { CT_LIVE.busy = false; });
+  }
 const CT_DEMO = /[?&]demo=1/.test(location.search);
 const CT_EMBED = /[?&]embed=1/.test(location.search);
 if (CT_EMBED) { try { document.documentElement.classList.add('ctWide'); } catch (e) {} }
@@ -424,7 +449,7 @@ class Component extends DCLogic {
     this.hush(); const tk = (this.tk = (this.tk || 0) + 1);
     const msgs = this.aiMsgs(text);
     if (text) ctPost({ ev: 'msg', t: String(text) });
-    if (!this.sid) this.sid = (CT_DEMO ? 'sc_demo' : 'sc_') + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    if (!this.sid) this.sid = CT_DEMO ? 'sc_demo' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) : ctLiveSid();
     this.setState({ flowOpts: [], want: null, flowEnd: null, busy: true, thread: (text && !silent) ? (this.state.thread || []).concat([{ me: true, t: text }]) : (this.state.thread || []) });
     setTimeout(() => { if (this.tk === tk && this.repTk !== tk) this.setState({ flowTyping: true }); }, 400);
     const go = (n) => {
@@ -538,7 +563,7 @@ class Component extends DCLogic {
   askHuman(v) {
     this.hush(); const tk = (this.tk = (this.tk || 0) + 1); const s = this.state;
     this.humanAsk = true; this.cedAsked = true;
-    const line = CT_DEMO ? 'Let me see if Cedric can join you right now.' : null;
+    const line = 'Let me see if Cedric can join you right now.'; // 0157: live too; the back office gets the ping and has 45 seconds to Join now
     const cb = "Cedric's out on an inspection right now. What's your name and best number so he can call you back?";
     this.setState({ flowOpts: [], want: null, flowEnd: null, busy: true, thread: (s.thread || []).concat([{ me: true, t: v }]) });
     ctPost({ ev: 'msg', t: v }); ctPost({ ev: 'human' });
@@ -587,13 +612,13 @@ class Component extends DCLogic {
     { const k = (s.thread || []).length + '|' + !!s.flowTyping + '|' + (s.flowOpts || []).length; if (s.open >= 0 && k !== this.endK) { this.endK = k; setTimeout(() => { try { let n = document.querySelector('[data-ctend]'); while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) break; n = n.parentElement; } if (!n || n === document.body) n = document.scrollingElement || document.documentElement; n.scrollTo({ top: n.scrollHeight, behavior: 'smooth' }); } catch (x) {} }, 80); } }
     if (TOPIC && !this.tpc) { this.tpc = true; const ask = "Looks like you were reading about " + TOPIC.t + ". If you're here about something else, just tell me.";
       setTimeout(() => { this.unlock(); this.setState({ open: 8, line: "I was reading Cedric's article about " + TOPIC.t + ".", topicAsk: ask, flow: true, hidden: true, chk: [], thread: [{ me: false, t: TOPIC.q }], flowOpts: TOPIC.o.map((x) => [x, null]).concat([['Something else', '__else']]) }); ctPost({ ev: 'tap', items: ['Reading about ' + TOPIC.t] }); try { document.documentElement.classList.add('ctShow'); } catch (e) {} }, 0); }
-    if (!this.rs) { this.rs = true; if (/[?&]resume=1/.test(location.search)) { try { const o = JSON.parse(localStorage.getItem('ct_chat_' + ADJ) || 'null'); if (o && Date.now() - o.at < 86400000) { this.sid = o.sid; this.ai = o.ai; this.picN = o.picN; this.cedIn = o.cedIn; setTimeout(() => this.setState(Object.assign({ hidden: true }, o.st)), 0); } } catch (e) {} } }
+    if (!this.rs) { this.rs = true; if (/[?&]resume=1/.test(location.search)) { try { const o = JSON.parse(localStorage.getItem('ct_chat_' + ADJ) || 'null'); if (o && Date.now() - o.at < 86400000) { this.sid = o.sid; CT_LIVE.sid = o.sid; this.ai = o.ai; this.picN = o.picN; this.cedIn = o.cedIn; setTimeout(() => this.setState(Object.assign({ hidden: true }, o.st)), 0); } } catch (e) {} } }
     if (s.open >= 0 && s.flow) setTimeout(() => this.saveChat(false), 0);
     if (!this.kl) { this.kl = true; try {
       const TA = '[aria-label="Message Cedric\'s assistant"]';
       document.addEventListener('input', (ev) => { const el = ev.target; if (el && el.matches && el.matches(TA)) this.growTa(el); });
       document.addEventListener('keydown', (ev) => { const el = ev.target; if (!el || !el.matches || !el.matches(TA)) return; if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); this.sendTyped(); } });
-      if (CT_DEMO) window.addEventListener('message', (ev) => { const d = ev.data; if (!d || !d.ct || !d.cmd) return; if (d.cmd === 'offer') this.offerCed(); else if (d.cmd === 'join') this.joinNow(); else if (d.cmd === 'cedric') this.cedSay(String(d.t || '')); });
+      CT_LIVE.app = this; if (CT_DEMO) window.addEventListener('message', (ev) => { const d = ev.data; if (!d || !d.ct || !d.cmd) return; if (d.cmd === 'offer') this.offerCed(); else if (d.cmd === 'join') this.joinNow(); else if (d.cmd === 'cedric') this.cedSay(String(d.t || '')); });
     } catch (e) {} }
     if (!this.sl) { this.sl = true; try { document.addEventListener('scroll', (ev) => { try { const el = (ev.target === document || !ev.target.scrollTop && ev.target.scrollTop !== 0) ? (document.scrollingElement || document.documentElement) : ev.target; const st = el.scrollTop || 0; const was = !!this.state.scrolledDown; const down = was ? st > 150 : st > 200; if (this.state.open < 0 && down !== was) this.setState({ scrolledDown: down }); } catch (e) {} const st2 = this.state; if (!(st2.open < 0 || st2.flowEnd === 'share')) return; if (st2.forceShare) this.setState({ forceShare: false }); if (!st2.scrolling) this.setState({ scrolling: true }); clearTimeout(this.scT); this.scT = setTimeout(() => this.setState({ scrolling: false }), 600); }, true); } catch (e) {} }
     const rot = (s.rot || 0) % SETS.length; const rolling = s.open < 0 && s.fading < 0;
