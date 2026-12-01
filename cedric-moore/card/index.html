@@ -401,6 +401,8 @@ if (/[?&]pop=1/.test(location.search)) { try { document.documentElement.classLis
 if (/[?&]float=1/.test(location.search)) { try { document.documentElement.classList.add('ctFloat'); } catch (e) {} }
 // In an article: the checkboxes appear after REVEAL seconds (length to match the final video; ?reveal=N overrides). The frame grows to fit, no inner scroll.
 // Article start: the article tells the widget what she came for (Ezekiel 12/2: "We're not fishing here").
+const NAME_ASK = "Before we start, what's your first name?";
+function cleanName(v) { const w = (v || '').trim().replace(/^(it'?s|i'?m|my name is|this is|name'?s)\s+/i, '').split(/\s+/); if (!w[0] || w.length > 4) return ''; const n = w[0].replace(/[^A-Za-z'\-]/g, ''); if (n.length < 2 || /^(no|nope|why|skip|na|none|hi|hello|hey|yes)$/i.test(n)) return ''; return n.charAt(0).toUpperCase() + n.slice(1).toLowerCase(); }
 const GUIDE = (() => { try { const q = new URLSearchParams(location.search); if (q.get('guide') !== 'build') return null; return { step: (q.get('step') || 's1'), fn: (q.get('fn') || '').trim().slice(0, 40) }; } catch (e) { return null; } })();
 const GUIDE_STEPS = {
   s1: { ask: (fn) => (fn ? 'Hi ' + fn + '. ' : 'Hi there. ') + "I see you're choosing the look of your website. Do you lean light or dark?", opts: [['Light', 'light'], ['Dark', 'dark'], ["What's the difference?", 'q:diff']], tip: 'Pick light or dark. Light reads easiest on most phones; dark feels urgent. You can switch any time.' },
@@ -434,7 +436,7 @@ function guideReply(step, v) {
   if (/\b(person|human|ezekiel|talk to someone|real person)\b/.test(s)) return "I'll keep you moving here, and once your page is live your back office has a direct line to the team. Right now: " + S.tip.charAt(0).toLowerCase() + S.tip.slice(1);
   return "Good question. On this step: " + S.tip + " What would help most?";
 }
-const TOPIC = (() => { try { const q = new URLSearchParams(location.search); const t = (q.get('topic') || '').trim(); if (!t) return null; return { t: t.slice(0, 90), q: (q.get('q') || 'What did you notice first?').slice(0, 140), o: (q.get('o') || '').split('|').map((x) => x.trim()).filter(Boolean).slice(0, 3) }; } catch (e) { return null; } })();
+const TOPIC = (() => { try { const q = new URLSearchParams(location.search); const t = (q.get('topic') || '').trim(); if (!t) return null; return { t: t.slice(0, 90), q: (q.get('q') || 'What did you notice first?').slice(0, 140), o: (q.get('o') || '').split('|').map((x) => x.trim()).filter(Boolean).slice(0, 3), ov: (q.get('ov') || '').split('|').map((x) => x.trim()).filter(Boolean).slice(0, 4) }; } catch (e) { return null; } })();
 const REVEAL = (() => { const m = location.search.match(/[?&]reveal=(\d+)/); return m ? +m[1] : 15; })();
 if (CT_EMBED) {
   const show = () => { try { document.documentElement.classList.add('ctShow'); } catch (e) {} };
@@ -500,6 +502,7 @@ class Component extends DCLogic {
   aiMsgs(extra) {
     const s = this.state; const ask = ["What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?"][s.open] || "What's going on with your home?";
     const m = [{ role: 'assistant', content: s.topicAsk ? "Hi, I'm Cedric's AI assistant. " + s.topicAsk : ask }, { role: 'user', content: s.line || '' }];
+    if (this.hoName) m[1].content = (m[1].content ? m[1].content + ' ' : '') + '(My first name is ' + this.hoName + '. Use it now and then.)';
     (s.thread || []).forEach((x) => { if (x.vid || !x.t) return; const r = x.me ? 'user' : 'assistant'; const l = m[m.length - 1]; if (l.role === r) l.content += ' ' + x.t; else m.push({ role: r, content: x.t }); });
     if (extra) { const l = m[m.length - 1]; if (l.role === 'user') l.content += ' ' + extra; else m.push({ role: 'user', content: extra }); }
     return m;
@@ -643,6 +646,11 @@ class Component extends DCLogic {
   sendTyped() {
     let v = ''; try { const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); v = (el.value || '').trim(); if (v) el.value = ''; } catch (e) {}
     if (!v) return; if (this.state.taH && this.state.taH !== '38px') this.setState({ taH: '38px' });
+    if (this.nameWait) { const mode = this.nameWait; this.nameWait = null; const n = cleanName(v); this.hoName = n; ctPost({ ev: 'msg', t: v, name: n || '' });
+      this.setState({ thread: (this.state.thread || []).concat([{ me: true, t: v }]) });
+      if (mode === 'topic') { setTimeout(() => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: (n ? 'Nice to meet you, ' + n + '. ' : 'Thanks. ') + TOPIC.q }]), flowOpts: TOPIC.o.map((x) => [x, null]).concat([['Something else', '__else']]) }); }, 500); }
+      else { setTimeout(() => { if (n) this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: 'Nice to meet you, ' + n + '.' }]) }); this.pickLine(this.pendL, true); }, 450); }
+      return; }
     if (GUIDE) { const r = guideReply(this.gStep, v); this.setState({ flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: v }]) }); setTimeout(() => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: r }]) }); }, 600); return; }
     if (this.cedIn) { this.setState({ thread: (this.state.thread || []).concat([{ me: true, t: v }]) }); ctPost({ ev: 'msg', t: v, toCed: 1 }); return; }
     if (this.wantsHuman(v)) { this.askHuman(v); return; }
@@ -667,21 +675,22 @@ class Component extends DCLogic {
     }
   }
   sendPhoto() { if (this.state.want !== 'photo') return; if (this.state.wantNext === null) { this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue()); return; } this.flowPick('Photo sent', this.state.wantNext); }
-  pickLine(l) { this.unlock(); this.hush(); const start = TREE.starts[l] || ('test_' + ['roof', 'sink', 'appl', 'toilet', 'ac', 'smell', 'floor'][this.state.open]); const tk = (this.tk = (this.tk || 0) + 1);
-    this.setState({ line: l, flow: true, thread: [], flowOpts: [], flowEnd: null, flowTyping: false, want: null });
+  pickLine(l, keep) { if (!GUIDE && !keep && !this.hoName && !this.nameAsked) { this.nameAsked = true; this.pendL = l; this.unlock(); this.hush(); this.nameWait = 'line'; this.setState({ line: l, flow: true, thread: [{ me: false, t: "Hi, I'm Cedric's AI assistant." }, { me: false, t: NAME_ASK }], flowOpts: [], flowEnd: null, flowTyping: false, want: null }); return; }
+    this.unlock(); this.hush(); const start = TREE.starts[l] || ('test_' + ['roof', 'sink', 'appl', 'toilet', 'ac', 'smell', 'floor'][this.state.open]); const tk = (this.tk = (this.tk || 0) + 1);
+    this.setState({ line: l, flow: true, thread: keep ? (this.state.thread || []) : [], flowOpts: [], flowEnd: null, flowTyping: false, want: null });
     setTimeout(() => { if (this.tk !== tk) return; if (this.ai === false) this.flowGo(start, tk); else this.aiTurn(null, () => { const t2 = (this.tk = (this.tk || 0) + 1); this.flowGo(start, t2); }); }, 450); }
   renderVals() {
     const s = this.state; const ah = s.video === 'ah';
     const CH = true;
-    if (!this.hiv) this.hiv = setInterval(() => { try { const st = this.state; const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); if (el && GUIDE) { el.placeholder = 'Ask me about this step'; return; } if (!el || this.cedIn || st.open < 0 || st.want === 'contact' || st.want === 'text' || st.want === 'photo') return; const th = (st.thread || []).filter((m) => !m.me && !m.vid); const lq = th.length ? th[th.length - 1].t : ''; if (lq !== this.hq) { this.hq = lq; this.hc = 0; this.hk = 0; } const L = hintsFor(lq, st.open); this.hc = (this.hc || 0) + 1; const full = L[(this.hk || 0) % L.length]; if (this.hc > full.length + 30) { this.hc = 0; this.hk = (this.hk || 0) + 1; } el.placeholder = full.slice(0, Math.min(this.hc, full.length)) + (this.hc < full.length ? '\u258F' : ''); } catch (e) {} }, 55);
+    if (!this.hiv) this.hiv = setInterval(() => { try { const st = this.state; const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); if (el && GUIDE) { el.placeholder = 'Ask me about this step'; return; } if (el && this.nameWait) { el.placeholder = 'Your first name'; return; } if (!el || this.cedIn || st.open < 0 || st.want === 'contact' || st.want === 'text' || st.want === 'photo') return; const th = (st.thread || []).filter((m) => !m.me && !m.vid); const lq = th.length ? th[th.length - 1].t : ''; if (lq !== this.hq) { this.hq = lq; this.hc = 0; this.hk = 0; } const L = hintsFor(lq, st.open); this.hc = (this.hc || 0) + 1; const full = L[(this.hk || 0) % L.length]; if (this.hc > full.length + 30) { this.hc = 0; this.hk = (this.hk || 0) + 1; } el.placeholder = full.slice(0, Math.min(this.hc, full.length)) + (this.hc < full.length ? '\u258F' : ''); } catch (e) {} }, 55);
     if (!this.pre) { this.pre = true; try { fetch(SPRITE).then((r) => r.blob()).then((b) => { this.blobUrl = URL.createObjectURL(b); if (this.au && !this.playing) { this.au.src = this.blobUrl; this.au.load(); } this.setState({ aud: 'ready (downloaded)' }); }).catch(() => {}); } catch (e) {} }
     { const k = (s.thread || []).length + '|' + !!s.flowTyping + '|' + (s.flowOpts || []).length; if (s.open >= 0 && k !== this.endK) { this.endK = k; setTimeout(() => { try { let n = document.querySelector('[data-ctend]'); while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) break; n = n.parentElement; } if (!n || n === document.body) n = document.scrollingElement || document.documentElement; n.scrollTo({ top: n.scrollHeight, behavior: 'smooth' }); } catch (x) {} }, 80); } }
     if (GUIDE && !this.gd) { this.gd = true; this.gStep = GUIDE.step; this.gFn = GUIDE.fn; try { document.documentElement.classList.add('ctShow', 'ctGuide'); } catch (e) {}
       const S = GUIDE_STEPS[this.gStep] || GUIDE_STEPS.s1; const a = S.ask(this.gFn);
       setTimeout(() => { this.unlock(); this.setState({ open: 8, line: 'guide', flow: true, hidden: true, chk: [], thread: [{ me: false, t: a }], flowOpts: S.opts.map((o) => [o[0], '__g:' + o[1]]) }); }, 0);
       window.addEventListener('message', (e) => { const d = e.data; if (!d || !d.ct || d.ev !== 'gstep') return; this.gStep = d.step; if (d.fn) this.gFn = d.fn; const S2 = GUIDE_STEPS[d.step]; if (!S2) return; const a2 = S2.ask(this.gFn); this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: a2 }]), flowOpts: S2.opts.map((o) => [o[0], '__g:' + o[1]]) }); }); }
-    if (TOPIC && !this.tpc) { this.tpc = true; const ask = "Looks like you were reading about " + TOPIC.t + ". If you're here about something else, just tell me.";
-      setTimeout(() => { this.unlock(); this.setState({ open: 8, line: "I was reading Cedric's article about " + TOPIC.t + ".", topicAsk: ask, flow: true, hidden: true, chk: [], thread: [{ me: false, t: TOPIC.q }], flowOpts: TOPIC.o.map((x) => [x, null]).concat([['Something else', '__else']]) }); ctPost({ ev: 'tap', items: ['Reading about ' + TOPIC.t] }); try { document.documentElement.classList.add('ctShow'); } catch (e) {} }, 0); }
+    if (TOPIC && !this.tpc) { this.tpc = true; const ask = (TOPIC.ov && TOPIC.ov.length ? TOPIC.ov[Math.floor(Math.random() * TOPIC.ov.length)] : "Looks like you were reading about " + TOPIC.t + ".") + " If you're here about something else, just tell me.";
+      setTimeout(() => { this.unlock(); this.setState({ open: 8, line: "I was reading Cedric's article about " + TOPIC.t + ".", topicAsk: ask, flow: true, hidden: true, chk: [], thread: [{ me: false, t: NAME_ASK }], flowOpts: [] }); this.nameWait = 'topic'; ctPost({ ev: 'tap', items: ['Reading about ' + TOPIC.t] }); try { document.documentElement.classList.add('ctShow'); } catch (e) {} }, 0); }
     if (!this.rs) { this.rs = true; if (/[?&]resume=1/.test(location.search)) { try { const o = JSON.parse(localStorage.getItem('ct_chat_' + ADJ) || 'null'); if (o && Date.now() - o.at < 86400000) { this.sid = o.sid; CT_LIVE.sid = o.sid; this.ai = o.ai; this.picN = o.picN; this.cedIn = o.cedIn; setTimeout(() => this.setState(Object.assign({ hidden: true }, o.st)), 0); } } catch (e) {} } }
     if (s.open >= 0 && s.flow) setTimeout(() => this.saveChat(false), 0);
     if (!this.kl) { this.kl = true; try {

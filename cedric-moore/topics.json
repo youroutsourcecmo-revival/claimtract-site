@@ -1,5 +1,5 @@
 {
-  "_note": "What brings her to each article, in her words (sample data for Cedric; the publish step will write this per article for every adjuster). Articles not listed open with the checkboxes.",
+  "_note": "What brings her to each article, in her words (sample data for Cedric; the publish step will write this per article for every adjuster). Articles not listed open with the checkboxes. Each article carries 4 openers; the widget picks one at random, then asks her first name before the first question.",
   "/cedric-moore/adjuster-only-roof/": {
     "topic": "an adjuster who only looked at part of the house",
     "q": "What did they skip?",
@@ -7,6 +7,12 @@
       "Inside the house",
       "Part of the roof",
       "Outside, like a fence"
+    ],
+    "openers": [
+      "Looks like you were reading about an adjuster who only looked at part of the house.",
+      "I see you were reading about an adjuster who only looked at part of the house.",
+      "You were reading about an adjuster who only looked at part of the house. A lot of homeowners land on that page.",
+      "Reading about an adjuster who only looked at part of the house? I can help you sort out what's going on."
     ]
   },
   "/cedric-moore/cash-the-check/": {
@@ -16,6 +22,12 @@
       "Haven't cashed it",
       "Already cashed it",
       "Still waiting on it"
+    ],
+    "openers": [
+      "Looks like you were reading about an insurance check that seems too low.",
+      "I see you were reading about an insurance check that seems too low.",
+      "You were reading about an insurance check that seems too low. A lot of homeowners land on that page.",
+      "Reading about an insurance check that seems too low? I can help you sort out what's going on."
     ]
   },
   "/cedric-moore/first-check-smaller/": {
@@ -25,6 +37,12 @@
       "Yes, I have it",
       "No estimate",
       "Not sure"
+    ],
+    "openers": [
+      "Looks like you were reading about a first check smaller than the estimate.",
+      "I see you were reading about a first check smaller than the estimate.",
+      "You were reading about a first check smaller than the estimate. A lot of homeowners land on that page.",
+      "Reading about a first check smaller than the estimate? I can help you sort out what's going on."
     ]
   },
   "/cedric-moore/reservation-of-rights-letter/": {
@@ -34,6 +52,12 @@
       "This week",
       "This month",
       "Longer ago"
+    ],
+    "openers": [
+      "Looks like you were reading about a reservation of rights letter.",
+      "I see you were reading about a reservation of rights letter.",
+      "You were reading about a reservation of rights letter. A lot of homeowners land on that page.",
+      "Reading about a reservation of rights letter? I can help you sort out what's going on."
     ]
   },
   "/cedric-moore/wear-and-tear-denial/": {
@@ -43,6 +67,12 @@
       "This week",
       "This month",
       "Longer ago"
+    ],
+    "openers": [
+      "Looks like you were reading about a denial letter that says wear and tear.",
+      "I see you were reading about a denial letter that says wear and tear.",
+      "You were reading about a denial letter that says wear and tear. A lot of homeowners land on that page.",
+      "Reading about a denial letter that says wear and tear? I can help you sort out what's going on."
     ]
   },
   "/cedric-moore/repairs-before-adjuster/": {
@@ -52,6 +82,12 @@
       "Not yet",
       "Some temporary ones",
       "Already done"
+    ],
+    "openers": [
+      "Looks like you were reading about repairs before the adjuster comes.",
+      "I see you were reading about repairs before the adjuster comes.",
+      "You were reading about repairs before the adjuster comes. A lot of homeowners land on that page.",
+      "Reading about repairs before the adjuster comes? I can help you sort out what's going on."
     ]
   },
   "/cedric-moore/roofer-handle-claim/": {
@@ -61,6 +97,12 @@
       "Just talking so far",
       "They gave me paperwork",
       "Work already started"
+    ],
+    "openers": [
+      "Looks like you were reading about a roofer offering to handle the claim.",
+      "I see you were reading about a roofer offering to handle the claim.",
+      "You were reading about a roofer offering to handle the claim. A lot of homeowners land on that page.",
+      "Reading about a roofer offering to handle the claim? I can help you sort out what's going on."
     ]
   },
   "/cedric-moore/claim-taking-too-long/": {
@@ -70,6 +112,12 @@
       "A few weeks",
       "A few months",
       "Longer than that"
+    ],
+    "openers": [
+      "Looks like you were reading about a claim that's taking forever.",
+      "I see you were reading about a claim that's taking forever.",
+      "You were reading about a claim that's taking forever. A lot of homeowners land on that page.",
+      "Reading about a claim that's taking forever? I can help you sort out what's going on."
     ]
   },
   "/cedric-moore/claim-deadlines-florida/": {
@@ -79,6 +127,12 @@
       "This year",
       "Last year",
       "Longer ago"
+    ],
+    "openers": [
+      "Looks like you were reading about how long you have to file or reopen a claim.",
+      "I see you were reading about how long you have to file or reopen a claim.",
+      "You were reading about how long you have to file or reopen a claim. A lot of homeowners land on that page.",
+      "Reading about how long you have to file or reopen a claim? I can help you sort out what's going on."
     ]
   },
   "/cedric-moore/recoverable-depreciation/": {
@@ -88,6 +142,12 @@
       "Not yet",
       "Partly",
       "All done"
+    ],
+    "openers": [
+      "Looks like you were reading about money held back from an insurance check.",
+      "I see you were reading about money held back from an insurance check.",
+      "You were reading about money held back from an insurance check. A lot of homeowners land on that page.",
+      "Reading about money held back from an insurance check? I can help you sort out what's going on."
     ]
   }
 }
