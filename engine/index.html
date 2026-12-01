@@ -32,6 +32,7 @@ button{font-family:inherit}
 [data-chat="1"] div[style*="border-top:1px solid #E4E1D8"]{border-top-color:transparent !important}
 @keyframes ctGenie{0%{transform:none;opacity:1}55%{transform:scale(0.55,0.3) skewX(-10deg);opacity:0.9}100%{transform:scale(0.03,0.02);opacity:0}}
 @keyframes ctGenieIn{0%{transform:scale(0.03,0.02);opacity:0}45%{transform:scale(0.55,0.3) skewX(-10deg);opacity:0.9}100%{transform:none;opacity:1}}
+@keyframes ctGenieUp{0%{transform:scale(0.04,0.02);opacity:0}45%{transform:scale(0.45,0.35) skewX(8deg);opacity:0.85}100%{transform:none;opacity:1}}
 @keyframes ctFade{from{opacity:0}to{opacity:1}}
 @keyframes ctIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
@@ -167,7 +168,7 @@ Public Adjuster</a>
 </button>
 </sc-if>
 <sc-if value="{{dr.open}}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;flex-direction:column;gap:6px;transform-origin:50% calc(100vh - 80px);animation:ctGenieUp 1.4s cubic-bezier(.22,.7,.3,1) both">
 <sc-if value="{{typing}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:{{anim}};animation-delay:0s">
 <img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
