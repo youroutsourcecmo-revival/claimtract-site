@@ -11,6 +11,8 @@ function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmtPh(p){return p.length===10?'('+p.slice(0,3)+') '+p.slice(3,6)+'-'+p.slice(6):p}
 function vid(){try{var v=localStorage.getItem('ct_vid');if(!v){v='v'+Math.random().toString(36).slice(2,12);localStorage.setItem('ct_vid',v)}return v}catch(e){return 'anon'}}
+/* 2030 team logins: the link code that brought her (?r= or ?qr=), kept for this visit so her request lands with that team member */
+function ctRef(){var r='';try{var q=new URLSearchParams(location.search);r=(q.get('r')||q.get('qr')||'').replace(/[^a-z0-9]/gi,'').slice(0,20);if(r)sessionStorage.setItem('ct_ref',r);else r=sessionStorage.getItem('ct_ref')||''}catch(e){}return r}ctRef();
 function ev(name,f){if(SAMPLE||!SLUG)return;var b=Object.assign({name:name,page:SLUG,visitor_id:vid()},f||{});
  try{fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){})}catch(e){}}
 
@@ -299,7 +301,7 @@ function openWatch(mode){if(!mode&&phoneWrap())return;var old=$('.cth-wp');if(ol
  var f0=m.querySelector('form');if(f0)f0.onsubmit=function(e){e.preventDefault();var f=e.target,n=f.n.value.trim(),ph=f.p.value.replace(/\D/g,''),t=f.t.value,d=f.d.value.trim(),tags=[].map.call(f.querySelectorAll('.cth-chip.on'),function(c){return c.textContent});if(!n||ph.length<10){f.p.focus();return}
   var done=function(ok){f.outerHTML='<div class="cth-wd"><b>Got it, '+esc(n.split(' ')[0])+'.</b><p>'+(ok?esc(first)+' has your note'+(tags.length?' about '+esc(tags.join(', ').toLowerCase()):'')+(t?' and will call in the '+esc(t.toLowerCase()==='anytime'?'next few hours':t.toLowerCase()):'')+'. Watch for a text in the next minute.':'Something blocked the send. Call or text '+esc(first)+' directly:')+'</p>'+(PH?'<a href="tel:+1'+PH+'">Call '+fmtPh(PH)+'</a><a href="sms:+1'+PH+'">Text '+esc(first)+'</a>':'')+'<button type="button" class="cth-wk">Keep reading '+esc(first)+'&#39;s guide</button></div>';var k=m.querySelector('.cth-wk');if(k)k.onclick=cl};
   if(SAMPLE||!SLUG){done(true);return}
-  fetch('/api/pages/'+encodeURIComponent(SLUG)+'/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,best_time:t,topics:tags,story:d,source:'watch',visitor_id:vid()})}).then(function(r){done(r.ok)}).catch(function(){done(false)});ev('watch_lead',{topics:tags.join('|')})}}
+  fetch('/api/pages/'+encodeURIComponent(SLUG)+'/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,best_time:t,topics:tags,story:d,source:'watch',visitor_id:vid(),ref:ctRef()})}).then(function(r){done(r.ok)}).catch(function(){done(false)});ev('watch_lead',{topics:tags.join('|')})}}
 function ub64(t){try{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)))}catch(e){return ''}}
 function openMsg(){if(phoneWrap())return;var q=new URLSearchParams(location.search),t=ub64(q.get('t')||''),to=(q.get('to')||'').slice(0,30),first=FIRST==='your adjuster'?'your adjuster':FIRST;if(!t)return;
  var share=location.origin+location.pathname+'?watch=video&s=share'+(to?'&via='+encodeURIComponent(to):'') /* pass-along from a message card: cartoon first (11/28) */,sb='I thought of you. This is '+NAME+', the public adjuster who helped me. Worth 60 seconds: '+share;
