@@ -575,12 +575,12 @@ function alertRow(a,i){var k=a[a.length-1];if(String(a[5]).indexOf('a_')===0)a=a
 
 
 var V={
-home:function(){return hdr()+'<div class="scr">'+statStrip()+dueCards()+
+home:function(){return hdr()+'<div class="scr">'+statStrip()+'<div id="lnow" class="lnw"></div>'+dueCards()+
  avLine()+
  '<div class="card avl on" data-go="livechat" style="cursor:pointer"><span class="ic" style="margin:0;width:28px;height:28px;background:#122119;color:#5BD48A">'+I('msg',14)+'</span><div><b>Live chat</b><small>2 homeowners on your website right now</small></div>'+CH+'</div>'+
  '<div class="card pg" data-go="mypage"><div class="av"></div><div class="t"><b>Your website</b><span>claimtract.app/cedric-moore</span><span class="live">Live</span></div><div class="views"><b>14</b><small>views today</small></div></div>'+
  '<div style="margin-top:9px"><button class="cta pulse" data-go="share">'+I('share',16)+'Share my website</button></div>'+crmCard()+
- '<div class="card row" data-act="pages" style="margin-top:8px;border-radius:16px">'+ic('book')+'<div><b>'+(plan==='free'?'Your freemium website':'Your website')+'</b><small>'+(plan==='free'?'1 main article, 12 answers · make them yours':'3 claims, 38 pages · 13 need your OK')+'</small></div>'+(plan==='free'?'':'<span class="bd" style="position:static;min-width:18px;height:18px;border-radius:99px;background:#F5A524;color:#111;font:800 9px/18px Inter;text-align:center;padding:0 5px">13</span>')+CH+'</div>'+
+ '<div class="card row" data-act="pages" style="margin-top:8px;border-radius:16px">'+ic('book')+'<div><b>'+(plan==='free'?'Your freemium website':'Your website')+'</b><small>'+(plan==='free'?'1 main article, 12 answers · make them yours':(typeof R!=='undefined'&&R?(window.__rvTxt||'Your claims and answer pages'):'3 claims, 38 pages · 13 need your OK'))+'</small></div>'+(plan==='free'||(typeof R!=='undefined'&&R&&!window.__rvN)?'':'<span class="bd" style="position:static;min-width:18px;height:18px;border-radius:99px;background:#F5A524;color:#111;font:800 9px/18px Inter;text-align:center;padding:0 5px">'+(typeof R!=='undefined'&&R?window.__rvN:13)+'</span>')+CH+'</div>'+
  '<div class="card row" data-go="cards" style="margin-top:8px;border-radius:16px">'+ic('share')+'<div><b>Your viral engine</b><small>Every card you send, and everyone it reached</small></div>'+CH+'</div>'+'<div class="card row" data-go="doors" style="margin-top:8px;border-radius:16px">'+ic('house')+'<div><b>Door ticketing</b><small>Ponte Vedra · 9 scans · 3 homeowners told you what happened</small></div>'+CH+'</div>'+'<div class="card row" data-go="earn" style="margin-top:8px;border-radius:16px">'+ic('spark')+'<div><b>Your referrals</b><small>3 paying signups · $75 this month</small></div>'+CH+'</div>'+
   '<p class="lb">Right now <a data-tab="activity">See all</a></p><div class="card">'+alertRow(ALERTS[0])+alertRow(ALERTS[1])+'</div>'+
  '<p class="lb">Your free tools</p><div class="gr">'+
@@ -1888,6 +1888,50 @@ V.doors=function(){var pro=(typeof plan!=='undefined'&&plan!=='free'&&plan!=='tr
  try{fetch('/api/founder-seats',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||typeof j.open!=='boolean')return;window.__seatsLeft=j.open?Math.max(0,(j.cap||40)-(j.taken||0)):0})}catch(_){}
 })();
 
+/* ===== 2225 "Your pages" review (real mode). Paid: every claim from /api/app/review with NEEDS YOUR OK; the reader has Approve and
+   Send back (one reason chip + a required note + word notes that keep the picked words and a few words around them). Free: his own
+   main article and answers, read-only (the shared screens above). Nothing goes live without Approve. ===== */
+(function(){var RV=null,RVP=null,WN=[],RK={'Facts are wrong':'facts','Not how I\'d say it':'voice','Too long':'long','Names or address showing':'private','Wrong photo':'photo','Other':'other'};
+ var st=document.createElement('style');st.textContent='.st.back{background:#2A1A1A;color:#FF8A80}.st.sm{float:none;display:inline-block;margin-left:6px;font-size:7.5px;padding:2px 5px}.rvw{margin:0 0 10px;padding:9px 10px;border-radius:10px;background:#FFF3DC;color:#5A3A00;font:500 11.5px/1.45 Inter}.rvw b{display:block;font-size:10px;letter-spacing:.06em}#rsc span.on{background:#111;color:#fff}#art.rvm #arA .ok2{background:#111;color:#fff}#art.rvm #arL,#art.rvm #arLo{display:none}';document.head.appendChild(st);
+ window.__ctUpgrade=function(){openSx()};
+ function paid(){return R&&ME&&plan!=='free'}
+ function lab(s){return s==='needs_ok'?'NEEDS YOUR OK':s==='approved'?'LIVE':'SENT BACK'}
+ function cls(s){return s==='needs_ok'?'need':s==='approved'?'ok':'back'}
+ function sum(){if(!RV||RV.read_only)return;var c=RV.claims||[],n=c.reduce(function(s,x){return s+1+x.answers.length},0);window.__rvN=RV.needs||0;window.__rvTxt=c.length?c.length+' claim'+(c.length>1?'s':'')+', '+n+' page'+(n>1?'s':'')+(RV.needs?' · '+RV.needs+' need your OK':' · all approved'):'Nothing waiting for your OK'}
+ var pre=0,pt=setInterval(function(){if(++pre>60){clearInterval(pt);return}if(paid()&&!RV){clearInterval(pt);load(function(){if(typeof cur!=='undefined'&&cur&&cur.dataset&&cur.dataset.v==='home'&&!art.classList.contains('on')&&!sht.classList.contains('on'))render('home')})}},1000);
+ function load(cb){api('GET','/api/app/review').then(function(j){if(j&&j.ok){RV=j;sum();cb()}else{shB.innerHTML='<p class="s">'+hx((j&&j.error)||'Couldn\'t load your pages. Try again.')+'</p>'}})}
+ window.__rvReload=function(cb){RV=null;load(cb||function(){})};
+ var _pl=pagesList,_pf=pagesFocus,_oa=openArt;
+ pagesList=function(){if(R&&ME&&plan==='free'){if(!RV){load(function(){var c=RV.claims&&RV.claims[0];if(c){PAGES.free[0].t=c.title;PAGES.free[0].a=c.answers.map(function(a){return a.title})}if(sht.classList.contains('on')&&!sht.classList.contains('full'))_pl()});return _pl()}return _pl()}
+  if(!paid())return _pl();shT.textContent='Your website';sht.classList.remove('full');
+  if(!RV){shB.innerHTML='<p class="s" style="margin:0 2px 8px">Loading your pages...</p>';return load(pagesList)}
+  var L=RV.claims||[];shB.innerHTML='<p class="s" style="margin:0 2px 8px">'+(L.length?(RV.needs?RV.needs+' page'+(RV.needs>1?'s':'')+' need your OK. ':'')+'Pick a claim to see its answer pages.':'Nothing to review yet. When the writer finishes a page, it lands here for your OK.')+'</p>'+
+   L.map(function(c,i){return '<div class="pl" data-pi="'+i+'"><span class="k2">CLAIM</span><span class="st '+cls(c.needs?'needs_ok':c.state)+'">'+(c.needs?'NEEDS YOUR OK':lab(c.state))+'</span><b>'+hx(c.title)+'</b><small>'+hx(c.area||'Your website')+' · '+c.answers.length+' answer'+(c.answers.length===1?'':'s')+(c.needs?' · '+c.needs+' to approve':'')+'</small></div>'}).join('')};
+ pagesFocus=function(i){if(!paid())return _pf(i);var c=RV.claims[i];if(!c)return;sht.classList.add('full');shT.textContent=c.area||'Your claim';
+  shB.innerHTML='<div class="pl sel" data-open="'+i+'|-1"><span class="k2">CLAIM</span><span class="st '+cls(c.state)+'">'+lab(c.state)+'</span><b>'+hx(c.title)+'</b><small>Tap to read</small></div>'+
+   c.answers.map(function(a,j){return '<div class="an" data-open="'+i+'|'+j+'"><div style="flex:1"><span class="k2">ANSWER '+(j+1)+'</span>'+(a.state!=='approved'?'<span class="st sm '+cls(a.state)+'">'+lab(a.state)+'</span>':'')+'<b>'+hx(a.title)+'</b></div>'+CH+'</div>'}).join('')+'<button class="ghost" id="shBack" style="margin-top:8px">'+I('back',13)+'All claims</button>'};
+ function ctx(r){var a=document.createRange();a.selectNodeContents(arB);var b=a.cloneRange();a.setEnd(r.startContainer,r.startOffset);b.setStart(r.endContainer,r.endOffset);
+  var w=function(s){return String(s).replace(/\s+/g,' ').trim().split(' ').filter(Boolean)};return {before:w(a.toString()).slice(-5).join(' '),after:w(b.toString()).slice(0,5).join(' ')}}
+ openArt=function(i,j){art.classList.toggle('rvm',!!paid());if(!paid())return _oa(i,j);var c=RV&&RV.claims[i];if(!c)return;var it=j<0?c:c.answers[j];
+  api('GET','/api/app/review/'+it.id).then(function(r){if(!r.ok){toast('Couldn\'t open it',r.error||'Try again.');return}var pg=r.page,sb=r.last_send_back;RVP=pg;WN=[];notes=0;arN.style.display='none';
+   document.getElementById('arK').textContent=j<0?'Main article':'Answer '+(j+1);
+   arB.innerHTML='<h2 style="margin:0 0 4px">'+hx(pg.title)+'</h2><div class="by">For your OK · version '+pg.revision+'</div>'+
+    (pg.state==='sent_back'&&sb?'<div class="rvw"><b>WITH THE WRITER</b>'+hx(sb.reason_label)+': '+hx(sb.note)+(sb.word_notes&&sb.word_notes.length?' · '+sb.word_notes.length+' word note'+(sb.word_notes.length>1?'s':''):'')+'</div>':'')+
+    md(pg.body)+(pg.state==='needs_ok'?'<p style="color:#55585F;font-size:11px">Select any words to leave a note for the writer.</p>':'');
+   var A=document.getElementById('arA'),O=document.getElementById('arO'),X=document.getElementById('arR');A.style.display=pg.state==='needs_ok'?'flex':'none';O.textContent='Approve';X.textContent='Send back';
+   art.classList.add('on');arB.scrollTop=0})};
+ var nbs=document.getElementById('nbs'),_nbs=nbs.onclick;nbs.onclick=function(){if(!paid()||!RVP)return _nbs.apply(this,arguments);if(!rng)return;var t=document.getElementById('nbt').value.trim();if(!t){toast('Write your note','Tell the writer what to change here.');return}
+  var q=rng.toString().replace(/\s+/g,' ').trim();if(!q)return;var c=ctx(rng);WN.push({quote:q.slice(0,300),before:c.before,after:c.after,note:t.slice(0,500)});return _nbs.apply(this,arguments)};
+ rsc.onclick=function(e){var c=e.target.closest('span');if(!c)return;var was=c.classList.contains('on');rsc.querySelectorAll('span').forEach(function(s){s.classList.remove('on')});if(!was)c.classList.add('on');rsCheck()};
+ var arR=document.getElementById('arR'),_arR=arR.onclick;arR.onclick=function(){if(!paid()||!RVP)return _arR.apply(this,arguments);rst.value='';rsc.querySelectorAll('span').forEach(function(s){s.classList.remove('on')});rs.classList.add('on');rsCheck()};
+ var _rsg=rsg.onclick;rsg.onclick=function(){if(!paid()||!RVP)return _rsg.apply(this,arguments);if(!rsCheck())return;var ch=rsc.querySelector('.on'),pg=RVP;rsg.disabled=true;
+  api('POST','/api/app/review/'+pg.id+'/send-back',{reason:RK[ch.textContent]||'other',note:rst.value.trim(),word_notes:WN}).then(function(j){rsg.disabled=false;if(!j.ok){toast('Not sent',j.error||'Try again.');return}
+   rs.classList.remove('on');art.classList.remove('on');RVP=null;WN=[];toast('Sent back to the writer','You\'ll get the new version to approve.');window.__rvReload(function(){if(sht.classList.contains('full')){var k=RV.claims.findIndex(function(c){return c.id===pg.id||c.answers.some(function(a){return a.id===pg.id})});if(k>=0)pagesFocus(k);else pagesList()}else pagesList()})})};
+ var arO=document.getElementById('arO'),_arO=arO.onclick;arO.onclick=function(){if(!paid()||!RVP)return _arO.apply(this,arguments);var pg=RVP;arO.disabled=true;
+  api('POST','/api/app/review/'+pg.id+'/approve',{}).then(function(j){arO.disabled=false;if(!j.ok){toast('Not approved',j.error||'Try again.');return}art.classList.remove('on');RVP=null;toast('Approved','It goes live on your website and is ready to post.');
+   window.__rvReload(function(){var k=RV.claims.findIndex(function(c){return c.id===pg.id||c.answers.some(function(a){return a.id===pg.id})});if(k>=0&&sht.classList.contains('full'))pagesFocus(k);else pagesList()})})};
+})();
+
 boot();
 })();
 
@@ -1905,4 +1949,6 @@ boot();
 <script src="/assets/ct-esther-clip.js?v=4" defer></script>
 <script src="/assets/ct-alex.js?v=27" defer></script>
 <script src="/assets/ct-wall.js?v=13" defer></script><script src="/assets/ct-genie.js?v=22" defer></script><!-- CT-GENIE -->
+<script src="/assets/ct-laptop-gate.js?v=1" defer></script><!-- 2225 free app is phone-only -->
+<script src="/assets/ct-livenow.js" defer></script><!-- 0157 Build 1: Live now at the top of Today -->
 </body></html>
