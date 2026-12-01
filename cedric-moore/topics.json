@@ -1,0 +1,11 @@
+{
+  "_note": "What brings her to each article, in her words (sample data for Cedric; the publish step will write this per article for every adjuster). Articles not listed open with the checkboxes.",
+  "/cedric-moore/adjuster-only-roof/": {"topic": "an adjuster who only looked at part of the house", "q": "What did they skip?", "o": ["Inside the house", "Part of the roof", "Outside, like a fence"]},
+  "/cedric-moore/cash-the-check/": {"topic": "an insurance check that seems too low", "q": "Where are you with the check?", "o": ["Haven't cashed it", "Already cashed it", "Still waiting on it"]},
+  "/cedric-moore/first-check-smaller/": {"topic": "a first check smaller than the estimate", "q": "Did an estimate come with the check?", "o": ["Yes, I have it", "No estimate", "Not sure"]},
+  "/cedric-moore/reservation-of-rights-letter/": {"topic": "a reservation of rights letter", "q": "When did the letter arrive?", "o": ["This week", "This month", "Longer ago"]},
+  "/cedric-moore/wear-and-tear-denial/": {"topic": "a denial letter that says wear and tear", "q": "When did the letter arrive?", "o": ["This week", "This month", "Longer ago"]},
+  "/cedric-moore/repairs-before-adjuster/": {"topic": "repairs before the adjuster comes", "q": "Have any repairs started?", "o": ["Not yet", "Some temporary ones", "Already done"]},
+  "/cedric-moore/roofer-handle-claim/": {"topic": "a roofer offering to handle the claim", "q": "Where are things with the roofer?", "o": ["Just talking so far", "They gave me paperwork", "Work already started"]},
+  "/cedric-moore/claim-taking-too-long/": {"topic": "a claim that's taking forever", "q": "How long has it been open?", "o": ["A few weeks", "A few months", "Longer than that"]}
+}

@@ -211,7 +211,7 @@ Public Adjuster</a>
 
 </sc-if>
 <sc-if value="{{dr.hasLine}}" hint-placeholder-val="{{ false }}">
-<div style="align-self:flex-end;max-width:88%;background:{{cP}};color:#FFFFFF;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:14px;animation:{{anim}};animation-delay:0s">{{dr.picked}}</div>
+<div style="display:{{dr.pk}};align-self:flex-end;max-width:88%;background:{{cP}};color:#FFFFFF;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:14px;animation:{{anim}};animation-delay:0s">{{dr.picked}}</div>
 <sc-if value="{{noFlow}}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{dr.bubbles}}" as="bb" hint-placeholder-count="3">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:{{anim}};animation-delay:{{bb.d}}">
@@ -348,6 +348,8 @@ if (CT_EMBED) { try { document.documentElement.classList.add('ctWide'); } catch 
 if (/[?&]pop=1/.test(location.search)) { try { document.documentElement.classList.add('ctPop'); } catch (e) {} }
 if (/[?&]float=1/.test(location.search)) { try { document.documentElement.classList.add('ctFloat'); } catch (e) {} }
 // In an article: the checkboxes appear after REVEAL seconds (length to match the final video; ?reveal=N overrides). The frame grows to fit, no inner scroll.
+// Article start: the article tells the widget what she came for (Ezekiel 12/2: "We're not fishing here").
+const TOPIC = (() => { try { const q = new URLSearchParams(location.search); const t = (q.get('topic') || '').trim(); if (!t) return null; return { t: t.slice(0, 90), q: (q.get('q') || 'What did you notice first?').slice(0, 140), o: (q.get('o') || '').split('|').map((x) => x.trim()).filter(Boolean).slice(0, 3) }; } catch (e) { return null; } })();
 const REVEAL = (() => { const m = location.search.match(/[?&]reveal=(\d+)/); return m ? +m[1] : 15; })();
 if (CT_EMBED) {
   const show = () => { try { document.documentElement.classList.add('ctShow'); } catch (e) {} };
@@ -412,7 +414,7 @@ class Component extends DCLogic {
   }
   aiMsgs(extra) {
     const s = this.state; const ask = ["What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?"][s.open] || "What's going on with your home?";
-    const m = [{ role: 'assistant', content: ask }, { role: 'user', content: s.line || '' }];
+    const m = [{ role: 'assistant', content: s.topicAsk ? "Hi, I'm Cedric's AI assistant. " + s.topicAsk : ask }, { role: 'user', content: s.line || '' }];
     (s.thread || []).forEach((x) => { if (x.vid || !x.t) return; const r = x.me ? 'user' : 'assistant'; const l = m[m.length - 1]; if (l.role === r) l.content += ' ' + x.t; else m.push({ role: r, content: x.t }); });
     if (extra) { const l = m[m.length - 1]; if (l.role === 'user') l.content += ' ' + extra; else m.push({ role: 'user', content: extra }); }
     return m;
@@ -502,6 +504,7 @@ class Component extends DCLogic {
     if (next === '__ced_yes') { this.hush(); this.cedIn = true; this.tk = (this.tk || 0) + 1; this.setState({ flowOpts: [], want: null, flowEnd: null, busy: false, thread: (this.state.thread || []).concat([{ me: true, t: label }, { sys: true, t: 'Cedric joined the chat' }]) }); ctPost({ ev: 'join', yes: 1 }); return; }
     if (next === '__ced_no') { const p = this.cedPrev || {}; const line = "No problem. Let's keep going."; this.setState({ flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: label }]) }); ctPost({ ev: 'join', yes: 0 });
       setTimeout(() => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: line }]), want: p.want || null, wantNext: p.wantNext === undefined ? null : p.wantNext, flowEnd: p.flowEnd || null, flowOpts: p.flowOpts || [] }); this.say(line); ctPost({ ev: 'reply', t: line }); }, 700); return; }
+    if (next === '__else') { this.hush(); const line = "Got it. Tell me what's going on, in your own words."; this.setState({ flowOpts: [], line: 'Something else is going on at my home.', thread: (this.state.thread || []).concat([{ me: true, t: label }, { me: false, t: line }]) }); this.say(line); ctPost({ ev: 'reply', t: line }); return; }
     if (next === '__cam') { this.openCam(); return; }
     if (next === '__nocam') { this.setState({ want: null, flowEnd: null, flowOpts: [] }); this.aiTurn('Not right now.', () => this.rescue()); return; }
     if (next === null) { this.aiTurn(label, () => this.rescue()); return; }
@@ -582,6 +585,8 @@ class Component extends DCLogic {
     if (!this.hiv) this.hiv = setInterval(() => { try { const st = this.state; const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); if (!el || this.cedIn || st.open < 0 || st.want === 'contact' || st.want === 'text' || st.want === 'photo') return; const th = (st.thread || []).filter((m) => !m.me && !m.vid); const lq = th.length ? th[th.length - 1].t : ''; if (lq !== this.hq) { this.hq = lq; this.hc = 0; this.hk = 0; } const L = hintsFor(lq, st.open); this.hc = (this.hc || 0) + 1; const full = L[(this.hk || 0) % L.length]; if (this.hc > full.length + 30) { this.hc = 0; this.hk = (this.hk || 0) + 1; } el.placeholder = full.slice(0, Math.min(this.hc, full.length)) + (this.hc < full.length ? '\u258F' : ''); } catch (e) {} }, 55);
     if (!this.pre) { this.pre = true; try { fetch(SPRITE).then((r) => r.blob()).then((b) => { this.blobUrl = URL.createObjectURL(b); if (this.au && !this.playing) { this.au.src = this.blobUrl; this.au.load(); } this.setState({ aud: 'ready (downloaded)' }); }).catch(() => {}); } catch (e) {} }
     { const k = (s.thread || []).length + '|' + !!s.flowTyping + '|' + (s.flowOpts || []).length; if (s.open >= 0 && k !== this.endK) { this.endK = k; setTimeout(() => { try { let n = document.querySelector('[data-ctend]'); while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) break; n = n.parentElement; } if (!n || n === document.body) n = document.scrollingElement || document.documentElement; n.scrollTo({ top: n.scrollHeight, behavior: 'smooth' }); } catch (x) {} }, 80); } }
+    if (TOPIC && !this.tpc) { this.tpc = true; const ask = "Looks like you were reading about " + TOPIC.t + ". If you're here about something else, just tell me.";
+      setTimeout(() => { this.unlock(); this.setState({ open: 8, line: "I was reading Cedric's article about " + TOPIC.t + ".", topicAsk: ask, flow: true, hidden: true, chk: [], thread: [{ me: false, t: TOPIC.q }], flowOpts: TOPIC.o.map((x) => [x, null]).concat([['Something else', '__else']]) }); ctPost({ ev: 'tap', items: ['Reading about ' + TOPIC.t] }); try { document.documentElement.classList.add('ctShow'); } catch (e) {} }, 0); }
     if (!this.rs) { this.rs = true; if (/[?&]resume=1/.test(location.search)) { try { const o = JSON.parse(localStorage.getItem('ct_chat_' + ADJ) || 'null'); if (o && Date.now() - o.at < 86400000) { this.sid = o.sid; this.ai = o.ai; this.picN = o.picN; this.cedIn = o.cedIn; setTimeout(() => this.setState(Object.assign({ hidden: true }, o.st)), 0); } } catch (e) {} } }
     if (s.open >= 0 && s.flow) setTimeout(() => this.saveChat(false), 0);
     if (!this.kl) { this.kl = true; try {
@@ -672,7 +677,7 @@ class Component extends DCLogic {
         const ASK = [];
         const open = s.open === i; const ln = open ? s.line : null;
         const op = ln === 'Something else' ? ['Every house is different, so let\'s see if yours qualifies.', 'Tell me what you noticed, in your own words.'] : (dr.op[ln] || []);
-        return { gc: open ? '1 / -1' : 'auto', show: (s.open < 0 || open) ? 'block' : 'none', closed: !open, fo: (s.fading >= 0 && s.fading !== i) ? '0' : '1', rule: open ? '0' : '1px solid #E4E1D8', ask: ASK[i] || "What's going on with your home?",
+        return { gc: open ? '1 / -1' : 'auto', show: (s.open < 0 || open) ? 'block' : 'none', closed: !open, fo: (s.fading >= 0 && s.fading !== i) ? '0' : '1', rule: open ? '0' : '1px solid #E4E1D8', ask: s.topicAsk || ASK[i] || "What's going on with your home?", pk: s.topicAsk ? 'none' : 'block',
           n: i + 1, label: dr.label, arc: dr.arc, sub: dr.sub, open: open, arrow: open ? '\u25B2' : '\u25BC',
           ck: (s.chk || []).indexOf(i) >= 0 ? 'true' : 'false', tick: (s.chk || []).indexOf(i) >= 0 ? '\u2713' : '', boxBg: (s.chk || []).indexOf(i) >= 0 ? THEMES[s.theme || 0][1] : '#FFFFFF', boxLine: (s.chk || []).indexOf(i) >= 0 ? THEMES[s.theme || 0][1] : '#C3C8CF',
           check: () => { this.unlock(); const c = (this.state.chk || []).slice(); const k = c.indexOf(i); if (k >= 0) c.splice(k, 1); else c.push(i); if (k < 0) ctPost({ ev: 'check', label: dr.label }); this.setState({ chk: c }); },
