@@ -39,6 +39,7 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#0F
 @keyframes ctGenieIn{0%{transform:scale(0.03,0.02);opacity:0}45%{transform:scale(0.55,0.3) skewX(-10deg);opacity:0.9}100%{transform:none;opacity:1}}
 @keyframes ctGenieUp{0%{transform:scale(0.04,0.02);opacity:0}45%{transform:scale(0.45,0.35) skewX(8deg);opacity:0.85}100%{transform:none;opacity:1}}
 @keyframes ctFade{from{opacity:0}to{opacity:1}}
+.ctPopBtn{display:none}@media(hover:hover) and (pointer:fine){.ctPopBtn{display:flex}}.ctPop .ctPopBtn{display:none!important}.ctPop button[aria-label="Share"],.ctFloat button[aria-label="Share"]{display:none!important}
 .ctWide .ctRoot{max-width:none!important;min-height:0!important}.ctId{display:none}@media(min-width:760px){.ctWide .ctHdRow{display:none!important}.ctWide .ctDock{display:grid!important;grid-template-columns:minmax(220px,280px) 1fr;column-gap:32px;row-gap:0!important;align-items:center;background:#17212B;padding:26px 28px 0!important}.ctWide .ctId{display:block}.ctWide:not(.ctShow) .ctDock{padding-bottom:26px!important}.ctWide .ctDock>.ctBelow{grid-column:1/-1;margin:24px -28px 0!important}.ctWide .ctDock .ctVid{max-width:none!important}.ctWide .ctHead{gap:10px!important;padding:34px 24px 26px!important}.ctWide .ctEye{font-size:14px!important;letter-spacing:.18em!important}.ctWide .ctH1{font-size:38px!important;font-weight:800!important;line-height:1.15!important;letter-spacing:-.01em}.ctWide .ctSub{font-size:19px!important;line-height:1.5!important;max-width:680px;color:#3F4954!important}.ctWide .ctDr button[role=checkbox]{min-height:46px!important}.ctWide .ctDr button[role=checkbox] span:last-child{font-size:15.5px!important}.ctWide .ctDock>div:has(> .ctVid){border-radius:12px;overflow:hidden}}.ctWide button[aria-label="Share"]{display:none!important}.ctWide:not(.ctShow) .ctBelow{display:none!important}.ctWide.ctShow .ctBelow{animation:ctFade .8s ease both}
 @media(min-width:760px){.ctWide .ctVid{max-width:640px;margin:0 auto}.ctWide div:has(> .ctVid){background:#17212B}.ctWide .ctList{display:grid!important;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start;padding:14px 22px!important}.ctWide .ctList>*:not(.ctDr){grid-column:1/-1}}
 @media(min-width:1000px){.ctWide .ctList{grid-template-columns:1fr 1fr 1fr}}
@@ -98,7 +99,8 @@ Public Adjuster</a>
 <img src="/assets/ct-shield.png" alt="" style="width:22px;height:24px;display:block;flex:none">
 <span style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Cedric Moore, PA</span>
 </button>
-<button onClick="{{vmOpen}}" aria-label="Videos" style="margin-left:auto;flex:none;width:36px;height:36px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"></rect><path d="M15.5 10.5l6-3.5v10l-6-3.5z"></path></svg></button>
+<button onClick="{{popOut}}" aria-label="Pop out" title="Pop out into its own window" class="ctPopBtn" style="margin-left:auto;flex:none;width:36px;height:36px;border:0;background:transparent;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></button>
+<button onClick="{{vmOpen}}" aria-label="Videos" style="flex:none;width:36px;height:36px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"></rect><path d="M15.5 10.5l6-3.5v10l-6-3.5z"></path></svg></button>
 <button onClick="{{openShare}}" aria-label="Share" style="flex:none;width:36px;height:36px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"></path><path d="M8 11H5v10h14V11h-3"></path></svg></button>
 <button onClick="{{toggleMute}}" aria-label="{{muteLabel}}" style="flex:none;width:36px;height:36px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{muteIcon}}"></path></svg></button>
 </div>
@@ -343,6 +345,8 @@ function ctPost(o) { try { if (window.parent && window.parent !== window) window
 const CT_DEMO = /[?&]demo=1/.test(location.search);
 const CT_EMBED = /[?&]embed=1/.test(location.search);
 if (CT_EMBED) { try { document.documentElement.classList.add('ctWide'); } catch (e) {} }
+if (/[?&]pop=1/.test(location.search)) { try { document.documentElement.classList.add('ctPop'); } catch (e) {} }
+if (/[?&]float=1/.test(location.search)) { try { document.documentElement.classList.add('ctFloat'); } catch (e) {} }
 // In an article: the checkboxes appear after REVEAL seconds (length to match the final video; ?reveal=N overrides). The frame grows to fit, no inner scroll.
 const REVEAL = (() => { const m = location.search.match(/[?&]reveal=(\d+)/); return m ? +m[1] : 15; })();
 if (CT_EMBED) {
@@ -453,10 +457,46 @@ class Component extends DCLogic {
     }, at);
   }
   rescue() { const tk = (this.tk = (this.tk || 0) + 1); this.flowGo('ask', tk); }
-  openCam() {
+  openCam() { if (this.desk()) { this.camChooser(); return; } this.pickFile(); }
+  desk() { try { return matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) { return false; } }
+  pickFile() {
     try { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.style.display = 'none';
-      i.onchange = () => { if (i.files && i.files[0]) { const f = i.files[0]; let u = ''; try { u = URL.createObjectURL(f); } catch (e) {} this.photos = (this.photos || []).concat([f]); this.setState({ want: null, flowEnd: null, flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: '', img: u }]) }); try { window.ctSendPhoto && window.ctSendPhoto(f, this.sid); } catch (e) {} if (this.cedIn) ctPost({ ev: 'msg', t: '[Photo sent]' }); else this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue(), true); } try { i.remove(); } catch (e) {} };
+      i.onchange = () => { if (i.files && i.files[0]) this.gotPhoto(i.files[0]); try { i.remove(); } catch (e) {} };
       document.body.appendChild(i); i.click(); } catch (e) {}
+  }
+  gotPhoto(f) { let u = ''; try { u = URL.createObjectURL(f); } catch (e) {} this.photos = (this.photos || []).concat([f]); this.setState({ want: null, flowEnd: null, flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: '', img: u }]) }); try { window.ctSendPhoto && window.ctSendPhoto(f, this.sid); } catch (e) {} if (this.cedIn) ctPost({ ev: 'msg', t: '[Photo sent]' }); else this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue(), true); }
+  camPanel(html) {
+    const old = document.querySelector('.ctCamP'); if (old) old.remove();
+    const b = document.querySelector('[aria-label="Take or send a photo"]'); const row = b && b.parentElement; const foot = row && row.parentElement;
+    const d = document.createElement('div'); d.className = 'ctCamP'; d.innerHTML = html;
+    d.style.cssText = 'width:100%;max-width:420px;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px;box-shadow:0 6px 18px rgba(23,33,43,.12);padding:12px;margin:2px 0 6px;font-family:Inter,system-ui,sans-serif;color:#17212B;box-sizing:border-box';
+    if (foot) foot.insertBefore(d, row); else document.body.appendChild(d); try { d.scrollIntoView({ block: 'nearest' }); } catch (e) {} return d;
+  }
+  camChooser() {
+    const btn = 'display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;border-radius:10px;background:#F4F6F5;color:#17212B;font:600 15px Inter,sans-serif;cursor:pointer;padding:0 12px;margin-top:6px';
+    const d = this.camPanel('<div style="font-weight:700;font-size:14px;padding:2px 2px 4px">Add a photo</div><button data-c="cam" style="' + btn + '">&#128247; Use my camera</button><button data-c="file" style="' + btn + '">&#128444; Choose a file</button><button data-c="x" style="' + btn + ';background:transparent;justify-content:center;color:#5A6470">Cancel</button>');
+    d.addEventListener('click', (e) => { const c = e.target.closest('[data-c]'); if (!c) return; d.remove(); if (c.dataset.c === 'cam') this.webcam(); else if (c.dataset.c === 'file') this.pickFile(); });
+  }
+  webcam() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.pickFile(); return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then((stream) => {
+      const btn = 'flex:1;min-height:44px;border:0;border-radius:10px;font:700 15px Inter,sans-serif;cursor:pointer';
+      const d = this.camPanel('<video autoplay playsinline muted style="width:100%;border-radius:10px;background:#000;display:block;aspect-ratio:4/3;object-fit:cover"></video><div style="display:flex;gap:8px;margin-top:10px"><button data-c="x" style="' + btn + ';background:#F4F6F5;color:#17212B">Cancel</button><button data-c="snap" style="' + btn + ';background:#0F766E;color:#FFFFFF">Take picture</button></div>');
+      const v = d.querySelector('video'); v.srcObject = stream;
+      const stop = () => { try { stream.getTracks().forEach((t) => t.stop()); } catch (e) {} d.remove(); };
+      d.addEventListener('click', (e) => { const c = e.target.closest('[data-c]'); if (!c) return;
+        if (c.dataset.c === 'snap') { const cv = document.createElement('canvas'); cv.width = v.videoWidth || 1280; cv.height = v.videoHeight || 960; cv.getContext('2d').drawImage(v, 0, 0, cv.width, cv.height); cv.toBlob((bl) => { stop(); if (bl) this.gotPhoto(new File([bl], 'photo.jpg', { type: 'image/jpeg' })); }, 'image/jpeg', 0.9); }
+        else stop(); });
+    }).catch(() => this.pickFile());
+  }
+  popOut() {
+    this.saveChat(true); ctPost({ ev: 'popped' });
+    try { window.open('/' + ADJ + '/card/?pop=1&resume=1', 'ctChat_' + ADJ, 'popup=yes,width=460,height=800'); } catch (e) {}
+  }
+  saveChat(force) {
+    const s = this.state; if (s.open < 0 || !s.flow) return; const now = Date.now(); if (!force && this.svT && now - this.svT < 700) return; this.svT = now;
+    try { const th = (s.thread || []).map((m) => m.img ? { me: true, t: 'I sent a photo.' } : m);
+      localStorage.setItem('ct_chat_' + ADJ, JSON.stringify({ at: now, sid: this.sid, ai: this.ai, picN: this.picN || 0, cedIn: !!this.cedIn, st: { open: s.open, line: s.line, flow: s.flow, chk: s.chk, thread: th, want: s.want, wantNext: s.wantNext, flowEnd: s.flowEnd, flowOpts: s.flowOpts, busy: false, flowTyping: false } })); } catch (e) {}
   }
   choose(label, next) {
     if (next === '__ced_yes') { this.hush(); this.cedIn = true; this.tk = (this.tk || 0) + 1; this.setState({ flowOpts: [], want: null, flowEnd: null, busy: false, thread: (this.state.thread || []).concat([{ me: true, t: label }, { sys: true, t: 'Cedric joined the chat' }]) }); ctPost({ ev: 'join', yes: 1 }); return; }
@@ -542,6 +582,8 @@ class Component extends DCLogic {
     if (!this.hiv) this.hiv = setInterval(() => { try { const st = this.state; const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); if (!el || this.cedIn || st.open < 0 || st.want === 'contact' || st.want === 'text' || st.want === 'photo') return; const th = (st.thread || []).filter((m) => !m.me && !m.vid); const lq = th.length ? th[th.length - 1].t : ''; if (lq !== this.hq) { this.hq = lq; this.hc = 0; this.hk = 0; } const L = hintsFor(lq, st.open); this.hc = (this.hc || 0) + 1; const full = L[(this.hk || 0) % L.length]; if (this.hc > full.length + 30) { this.hc = 0; this.hk = (this.hk || 0) + 1; } el.placeholder = full.slice(0, Math.min(this.hc, full.length)) + (this.hc < full.length ? '\u258F' : ''); } catch (e) {} }, 55);
     if (!this.pre) { this.pre = true; try { fetch(SPRITE).then((r) => r.blob()).then((b) => { this.blobUrl = URL.createObjectURL(b); if (this.au && !this.playing) { this.au.src = this.blobUrl; this.au.load(); } this.setState({ aud: 'ready (downloaded)' }); }).catch(() => {}); } catch (e) {} }
     { const k = (s.thread || []).length + '|' + !!s.flowTyping + '|' + (s.flowOpts || []).length; if (s.open >= 0 && k !== this.endK) { this.endK = k; setTimeout(() => { try { let n = document.querySelector('[data-ctend]'); while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) break; n = n.parentElement; } if (!n || n === document.body) n = document.scrollingElement || document.documentElement; n.scrollTo({ top: n.scrollHeight, behavior: 'smooth' }); } catch (x) {} }, 80); } }
+    if (!this.rs) { this.rs = true; if (/[?&]resume=1/.test(location.search)) { try { const o = JSON.parse(localStorage.getItem('ct_chat_' + ADJ) || 'null'); if (o && Date.now() - o.at < 86400000) { this.sid = o.sid; this.ai = o.ai; this.picN = o.picN; this.cedIn = o.cedIn; setTimeout(() => this.setState(Object.assign({ hidden: true }, o.st)), 0); } } catch (e) {} } }
+    if (s.open >= 0 && s.flow) setTimeout(() => this.saveChat(false), 0);
     if (!this.kl) { this.kl = true; try {
       const TA = '[aria-label="Message Cedric\'s assistant"]';
       document.addEventListener('input', (ev) => { const el = ev.target; if (el && el.matches && el.matches(TA)) this.growTa(el); });
@@ -589,7 +631,7 @@ class Component extends DCLogic {
       ...(() => { const T = THEMES[s.theme || 0]; return { cP: T[1], cL: T[2], cLt: T[3], cA: T[4], cPd: T[5], cBd: T[6], cT: T[7] }; })(),
       themes: THEMES.map((T, k) => ({ name: T[0], c: T[1], ring: (s.theme || 0) === k ? '#17212B' : '#FFFFFF', pick: () => this.setState({ theme: k }) })),
       ph: this.cedIn ? 'Message Cedric' : s.want === 'contact' ? 'Your name and best number' : (s.want === 'text' ? 'Type your answer' : (s.want === 'photo' ? 'Or type a message' : 'Message Cedric\'s assistant')),
-      send: () => this.sendTyped(), vidPlay: () => this.hush(), cam: () => { if (this.cedIn || (this.state.want === 'photo' && this.state.wantNext === null)) this.openCam(); else this.sendPhoto(); },
+      popOut: () => this.popOut(), send: () => this.sendTyped(), vidPlay: () => this.hush(), cam: () => { if (this.state.want === 'photo' && this.state.wantNext != null) this.sendPhoto(); else this.openCam(); },
       muteIcon: s.muted ? 'M4 9v6h4l5 4V5L8 9H4zM16 9l5 6M21 9l-5 6' : 'M4 9v6h4l5 4V5L8 9H4zM16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13', muteLabel: s.muted ? 'Turn voice on' : 'Mute voice',
       toggleMute: () => { const m = !this.state.muted; if (m) this.hush(); this.setState({ muted: m }); },
       sallyShow: false,
