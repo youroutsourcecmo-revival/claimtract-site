@@ -63,7 +63,7 @@
       [].forEach.call(n.getElementsByTagName('img'), img);
       if (A.greeting) { var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) txt(t) }
     }
-    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') txt(m.target); else [].forEach.call(m.addedNodes, walk) }) }).observe(document, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') txt(m.target); else if (m.type === 'attributes') img(m.target); else [].forEach.call(m.addedNodes, walk) }) }).observe(document, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['src'] });
     document.addEventListener('DOMContentLoaded', function () { walk(document.body) });
   } catch (e) { /* the default look stays */ }
 })();
