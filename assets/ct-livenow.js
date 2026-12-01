@@ -21,7 +21,7 @@
     '.lnw .lnr .lntx small{display:block;font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lnw .lnask{color:#E5484D;font-weight:700}' +
     '.lnw .lnr time{flex:none;font-size:10px;color:var(--mu)}.lnw .lne{font-size:11.5px;color:var(--mu);padding:2px 0 4px}' +
     '.lnw .lnp{margin-top:8px;font-size:11px;color:var(--mu);display:flex;gap:8px;align-items:center}.lnw .lnp button{margin-left:auto;border:0;border-radius:9px;padding:7px 10px;background:#F5A524;color:#111;font:800 11px Inter,system-ui;cursor:pointer}' +
-    '.lnw .lnl{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:11.5px}.lnw .lncf{font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 0 6px}.lnw .lnl a{margin-left:auto;color:inherit;font-weight:800;text-decoration:none;border:1px solid var(--ln);border-radius:9px;padding:5px 9px}' +
+    '.lnw .lnl{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:11.5px}.lnw .lncf{font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lnw div.lncf{padding:0 0 6px}.lnw .lnh small,.lnw .lnr .lntx b,.lnw .lnr .lntx small,.lnw .lnr time,.lnw .lnl,.lnw .lne,.lnw .lncb,.lnw .lncb .lntx small,.lnw .lncb a,.lnw .lncb button,.lnw .lnp,.lnw .lnp button{font-size:13px}.lnw .lnr .lnt{font-size:13px;letter-spacing:.02em;padding:3px 6px}.lnw .lnl a{margin-left:auto;color:inherit;font-weight:800;text-decoration:none;border:1px solid var(--ln);border-radius:9px;padding:5px 9px}' +
     '.lnsh{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}' +
     '.lnsh .lnbx{background:var(--bg,#F6F5F1);color:inherit;width:100%;max-width:560px;max-height:88vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}' +
     '@media (min-width:700px){.lnsh{align-items:center}.lnsh .lnbx{border-radius:18px;max-height:80vh}}' +
@@ -41,6 +41,7 @@
   document.head.appendChild(css);
 
   var LN = null, timer = null, sheet = null;
+  function cf(t) { var w = String(t || '').trim().split(/\s+/); return w.length > 4 ? w.slice(0, 4).join(' ') + '\u2026' : w.join(' '); } // Dec 2 0400: the card keeps to 6 words (density law); the full headline is in Chats and on tap
   function rowHtml(r, pro) {
     var head = pro ? (r.who ? esc(r.who) : r.topic ? esc(cap(r.topic)) : 'Someone in your widget') : (r.lead ? esc(r.who || 'New lead') + ' left her number' : 'Someone is in your widget');
     var bits = [];
@@ -50,14 +51,14 @@
     if (pro && r.photos) bits.push(r.photos + ' photo' + (r.photos > 1 ? 's' : ''));
     if (pro && r.came_back) bits.push('came back');
     if (!pro && !bits.length) bits.push(r.heat >= 3 ? 'She tapped a box or wrote' : r.heat === 2 ? 'She opened your widget' : 'She is reading');
-    return '<div class="lnr" data-lns="' + esc(r.sid) + '"><span class="lnt h' + r.heat + '">' + esc(r.tag || 'NEW') + '</span><div class="lntx"><b>' + head + '</b><small>' + bits.join(' · ') + '</small>' + (r.came_from ? '<small class="lncf">came from: ' + esc(r.came_from) + '</small>' : '') + '</div><time>' + ago(r.mins) + '</time></div>';
+    return '<div class="lnr" role="button" tabindex="0" data-lns="' + esc(r.sid) + '"><span class="lnt h' + r.heat + '">' + esc(r.tag || 'NEW') + '</span><div class="lntx"><b>' + head + '</b><small>' + bits.join(' · ') + '</small>' + (r.came_from ? '<small class="lncf" title="came from: ' + esc(r.came_from) + '">came from: ' + esc(cf(r.came_from)) + '</small>' : '') + '</div><time>' + ago(r.mins) + '</time></div>';
   }
   function draw() {
     var el = document.getElementById('lnow'); if (!el || !LN) return;
     var pro = !!LN.pro, live = LN.live || [], leads = LN.leads || [];
     var h = '<div class="lnc"><div class="lnh"><span class="lnd' + (live.length ? '' : ' off') + '"></span><b>Live now</b><small>' + (live.length ? live.length + ' in your widget' : 'Last ' + LN.window_minutes + ' min') + '</small></div>';
     h += live.length ? live.slice(0, 6).map(function (r) { return rowHtml(r, pro); }).join('') : '<div class="lne">Waiting for someone to open your widget.</div>';
-    if (leads.length) h += leads.slice(0, 3).map(function (l) { return '<div class="lnl"><b>' + esc(l.who || 'New lead') + '</b><span style="color:var(--mu)">' + esc(l.phone) + ' · ' + ago(l.mins) + '</span><a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, '')) + '">Call</a></div>' + (l.came_from ? '<div class="lncf">came from: ' + esc(l.came_from) + '</div>' : ''); }).join('');
+    if (leads.length) h += leads.slice(0, 3).map(function (l) { return '<div class="lnl"><b>' + esc(l.who || 'New lead') + '</b><span style="color:var(--mu)">' + esc(l.phone) + ' · ' + ago(l.mins) + '</span><a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, '')) + '">Call</a></div>' + (l.came_from ? '<div class="lncf" title="came from: ' + esc(l.came_from) + '">came from: ' + esc(cf(l.came_from)) + '</div>' : ''); }).join('');
     var cb = LN.callbacks || [];
     if (cb.length) h += cb.map(function (c) { return '<div class="lncb"><div class="lntx"><b>Call back' + (c.who ? ': ' + esc(c.who) : '') + '</b><small>' + esc(c.phone || 'She asked for you; her number comes when she leaves it') + ' · asked ' + ago(c.mins) + (c.reminded ? ' · reminded at 8 a.m.' : '') + '</small></div>' + (c.phone ? '<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, '')) + '">Call</a>' : '') + '<button data-lncb="' + esc(c.sid) + '">Called back</button></div>'; }).join('');
     if (!pro) h += '<div class="lnp"><span>On Pro you see who it is, everything she did, and you can join her chat.</span><button data-lnup>&#128081; Pro</button></div>';
@@ -89,7 +90,7 @@
       else if (r.asked || r.answer === 'yes') ft = '<button class="lngo hot" data-lnj>Join now</button><div class="lnnote">' + (r.asked ? 'She asked for you. If you don\'t join, your assistant takes her name and number for a callback.' : 'She said yes. Join her chat now.') + '</div>';
       else if (r.offered) ft = '<button class="lngo" disabled>' + (r.answer === 'no' ? 'She said not right now' : 'Asked · waiting on her yes') + '</button><div class="lnnote">Your assistant asks only once.</div>';
       else ft = '<button class="lngo" data-lno>Offer to talk</button><div class="lnnote">Your assistant asks her at the next pause if she\'d like to talk with you now.</div>';
-      sheet.querySelector('.lnbx').innerHTML = '<div class="lnhd"><b>' + esc(title) + '</b><button data-lnx aria-label="Close">&times;</button></div><div class="lnmeta">' + meta + '</div>' + bar + tl + '<div class="lnft">' + ft + '</div>';
+      sheet.querySelector('.lnbx').innerHTML = '<div class="lnhd"><b>' + esc(title) + '</b><button data-lnx aria-label="Close">&times;</button></div><div class="lnmeta">' + meta + '</div>' + (r.came_from ? '<div class="lnmeta">came from: ' + esc(r.came_from) + '</div>' : '') + bar + tl + '<div class="lnft">' + ft + '</div>';
       var ol = sheet.querySelector('ol'); if (ol) ol.scrollTop = ol.scrollHeight;
       var inp = sheet.querySelector('.lnsay input'); if (inp) { inp.value = typed; if (focus) inp.focus(); }
     }).catch(function () {});
