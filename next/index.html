@@ -74,6 +74,11 @@ h2{font-size:clamp(25px,6.6vw,42px);line-height:1.08;font-weight:800;letter-spac
 .lead-card .row span{font-size:12px;border:1px solid #2B3A4E;border-radius:8px;padding:5px 8px}
 .offer{display:none;margin:0 12px 12px;width:calc(100% - 24px);min-height:42px;border:0;border-radius:10px;background:var(--hot);color:#1A0B02;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .offer.on{display:block}
+.ced{display:none;margin:0 12px 12px;border:1px solid rgba(16,185,129,.45);border-radius:12px;padding:10px;background:rgba(16,185,129,.06)}.ced.on{display:block}
+.ced-h{font-size:13px;font-weight:800;margin-bottom:8px}.ced-q{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ced-q button{background:none;border:1px solid #2B3A4E;color:var(--text);border-radius:16px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+.ced-r{display:flex;gap:6px}.ced-r input{flex:1;min-width:0;background:#0B1220;border:1px solid #2B3A4E;color:var(--text);border-radius:10px;padding:8px 10px;font:inherit;font-size:16px}
+.ced-r button{border:0;border-radius:10px;background:#10B981;color:#04140E;font:inherit;font-weight:800;padding:0 14px;cursor:pointer}
 .note{font-size:11.5px;color:var(--mute);padding:0 12px 12px}
 details.cd{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 details.cd summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
@@ -131,6 +136,7 @@ details.cd .qa b{color:var(--text)}
     <ul class="feed" id="feed"><li class="empty">Waiting for someone to open your widget…</li></ul>
     <div class="lead-card" id="lc"><b id="lcN">New lead</b><span class="q" id="lcT"></span><div class="row"><span id="lcP">0 photos</span><span>Referred by: Sally</span></div></div>
     <button class="offer" id="offer">Offer to talk</button>
+    <div class="ced" id="ced"><div class="ced-h">You're in the chat. Your assistant stepped back.</div><div class="ced-q"><button data-t="Hi, it's Cedric. I've been reading along. Do you have a couple of minutes for a few questions?">Say hi</button><button data-t="Would tomorrow morning or afternoon be better for me to come take a look?">Offer a visit</button></div><div class="ced-r"><input id="cedIn" placeholder="Type to her as Cedric" aria-label="Type to her as Cedric"><button id="cedGo">Send</button></div></div>
     <p class="note">On Pro you see who it is. On freemium you see that someone is in your widget, and every lead that converts still lands here.</p>
    </aside>
   </div>
@@ -139,7 +145,7 @@ details.cd .qa b{color:var(--text)}
    <div class="qa">
     <p><b>Does she know she's talking to an assistant?</b> Yes. It introduces itself as your AI assistant, and your name and license are at the top the whole time. Isn't that the kind of honesty homeowners trust?</p>
     <p><b>Where does her number go?</b> Straight into your back office with her photos and the whole conversation, so you call her already knowing her story. How much faster is that first call?</p>
-    <p><b>Can I step into the chat?</b> On Pro, tap "Offer to talk" and your assistant asks her if she'd like to talk with you now. She says yes, you're in. Want to see what else Pro adds?</p>
+    <p><b>Can I step into the chat?</b> On Pro, tap "Offer to talk" and your assistant asks her if she'd like to talk with you now. She says yes, you're in the chat and your assistant steps back. She says not now, your assistant keeps going and never asks twice. Want to see what else Pro adds?</p>
    </div>
   </details>
  </div>
@@ -167,11 +173,16 @@ details.cd .qa b{color:var(--text)}
   else if(d.ev==='msg'){var t=d.t||'';if(/^\[Photo/.test(t)){pics++;document.getElementById('lcP').textContent=pics+(pics===1?' photo':' photos');lc.classList.add('on');log('📷 Sent photo '+pics);return}
    if(/^(These|This) appl/.test(t))return;
    var ph=t.match(/(\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/);if(ph){lc.classList.add('on');document.getElementById('lcN').textContent='New lead · '+t.replace(ph[1],'').replace(/[,\s]+$/,'').slice(0,40);document.getElementById('lcT').textContent='📞 '+ph[1];log('<b>Gave her name and number</b>');return}
-   log('She wrote',t);document.getElementById('lcT').textContent='“'+t.slice(0,90)+'”'}
+   log(d.toCed?'She wrote to you':'She wrote',t);document.getElementById('lcT').textContent='“'+t.slice(0,90)+'”'}
+  else if(d.ev==='join'){if(d.yes){log('<b>She said yes.</b> You\'re in the chat.');offer.classList.remove('on');document.getElementById('ced').classList.add('on');setTimeout(function(){document.getElementById('cedIn').focus({preventScroll:true})},50)}else{log('She said not right now. Your assistant kept going.');offer.textContent='She said not right now'}}
   else if(d.ev==='reply'){log('Your assistant asked',(d.t||'').slice(0,140))}
  });
- offer.onclick=function(){log('<b>You offered to talk.</b> Your assistant is asking her now.');offer.disabled=true;offer.textContent='Asked · waiting on her yes'};
- document.getElementById('reset').onclick=function(){var w=document.getElementById('w');w.src='/engine/?demo=1&r='+Date.now();feed.innerHTML='<li class="empty">Waiting for someone to open your widget…</li>';heat=0;pics=0;t0=Date.now();g.style.width='0';tl.textContent='—';tl.style.color='';lc.classList.remove('on');offer.classList.remove('on');offer.disabled=false;offer.textContent='Offer to talk'};
+ offer.onclick=function(){log('<b>You offered to talk.</b> Your assistant will ask her at the next pause.');offer.disabled=true;offer.textContent='Asked · waiting on her yes';try{document.getElementById('w').contentWindow.postMessage({ct:1,cmd:'offer'},'*')}catch(e){}};
+ function cedSend(t){t=(t||'').trim();if(!t)return;try{document.getElementById('w').contentWindow.postMessage({ct:1,cmd:'cedric',t:t},'*')}catch(e){}log('You wrote',t)}
+ document.getElementById('cedGo').onclick=function(){var i=document.getElementById('cedIn');cedSend(i.value);i.value=''};
+ document.getElementById('cedIn').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();cedSend(this.value);this.value=''}};
+ document.querySelectorAll('.ced-q button').forEach(function(b){b.onclick=function(){cedSend(b.getAttribute('data-t'))}});
+ document.getElementById('reset').onclick=function(){var w=document.getElementById('w');w.src='/engine/?demo=1&r='+Date.now();feed.innerHTML='<li class="empty">Waiting for someone to open your widget…</li>';heat=0;pics=0;t0=Date.now();g.style.width='0';tl.textContent='—';tl.style.color='';lc.classList.remove('on');offer.classList.remove('on');offer.disabled=false;offer.textContent='Offer to talk';document.getElementById('ced').classList.remove('on')};
 })();
 </script>
 </body>

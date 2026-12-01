@@ -25,6 +25,7 @@
 body{margin:0;background:#F6F5F1}
 a{color:#0F766E}a:hover{color:#0B5A54}
 button{font-family:inherit}
+textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#0F766E!important;box-shadow:0 0 0 2px rgba(15,118,110,.15)}
 @keyframes ctDot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 @keyframes ctPulse{0%,100%{box-shadow:0 0 0 0 rgba(20,184,166,.55)}50%{box-shadow:0 0 0 8px rgba(20,184,166,0)}}
 @keyframes ctBar{from{width:0}to{width:100%}}
@@ -92,6 +93,7 @@ Public Adjuster</a>
 </button>
 <button onClick="{{vmOpen}}" aria-label="Videos" style="margin-left:auto;flex:none;width:36px;height:36px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"></rect><path d="M15.5 10.5l6-3.5v10l-6-3.5z"></path></svg></button>
 <button onClick="{{openShare}}" aria-label="Share" style="flex:none;width:36px;height:36px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"></path><path d="M8 11H5v10h14V11h-3"></path></svg></button>
+<button onClick="{{toggleMute}}" aria-label="{{muteLabel}}" style="flex:none;width:36px;height:36px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{muteIcon}}"></path></svg></button>
 </div>
 </sc-if>
 
@@ -209,6 +211,15 @@ Public Adjuster</a>
 <sc-if value="{{it.mine}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-end;max-width:88%;background:{{cP}};color:#FFFFFF;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:14px;animation:ctIn 0.35s ease both">{{it.t}}</div>
 </sc-if>
+<sc-if value="{{it.sys}}" hint-placeholder-val="{{ false }}">
+<div style="align-self:center;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:{{cPd}};background:#E6F2F0;border-radius:12px;padding:3px 10px 3px 3px;animation:ctIn 0.35s ease both"><img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:20px;height:20px;border-radius:10px;object-fit:cover;display:block">{{it.t}}</div>
+</sc-if>
+<sc-if value="{{it.ced}}" hint-placeholder-val="{{ false }}">
+<div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:ctIn 0.35s ease both">
+<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
+<div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-left:3px solid {{cP}};border-radius:14px 14px 14px 4px;padding:5px 11px 7px;font-size:14px;line-height:1.4"><div style="font-size:11px;font-weight:800;color:{{cPd}};margin-bottom:1px">Cedric</div>{{it.t}}</div>
+</div>
+</sc-if>
 <sc-if value="{{it.pic}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-end;max-width:62%;border-radius:14px 14px 4px 14px;overflow:hidden;border:2px solid {{cP}};animation:ctIn 0.35s ease both"><img src="{{it.img}}" alt="Your photo" style="display:block;width:100%;max-height:220px;object-fit:cover"></div>
 </sc-if>
@@ -223,7 +234,7 @@ Public Adjuster</a>
 </sc-if>
 </sc-for>
 <sc-if value="{{camChip}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{openCamera}}" aria-label="Take a photo" style="align-self:flex-start;margin-left:32px;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 8px;border:0;border-radius:20px;background:{{cP}};color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer;animation:ctIn 0.35s ease both,ctPulse 1.6s 0.4s 3"><span style="width:28px;height:28px;border-radius:14px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span>Take a photo</button>
+<button onClick="{{openCamera}}" aria-label="Take a photo" style="align-self:flex-start;margin-left:32px;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 8px;border:0;border-radius:20px;background:{{cP}};color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer;animation:ctIn 0.35s ease both,ctPulse 1.6s 0.4s 3"><span style="width:28px;height:28px;border-radius:14px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span>Take or choose a photo</button>
 </sc-if>
 <sc-if value="{{flowTyping}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;animation:ctIn 0.35s ease both">
@@ -237,6 +248,7 @@ Public Adjuster</a>
 </sc-for>
 </div>
 </sc-if>
+<div data-ctend="1" aria-hidden="true" style="height:1px;scroll-margin-bottom:96px"></div>
 </sc-if>
 </div>
 </sc-if>
@@ -251,19 +263,18 @@ Public Adjuster</a>
 </div>
 <div style="margin-top:auto;position:sticky;bottom:0;z-index:5;transform:{{footT}};transition:transform 0.25s ease;background:#FFFFFF;border-top:1px solid #E4E1D8;box-shadow:0 -2px 8px rgba(23,33,43,0.08);padding:{{footPad}};display:flex;flex-direction:column;gap:4px">
 <sc-if value="{{picked}}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;gap:6px;align-items:center">
-<button onClick="{{toggleMute}}" aria-label="{{muteLabel}}" style="width:30px;height:36px;flex:none;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6470" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{muteIcon}}"></path></svg></button>
-<button onClick="{{cam}}" aria-label="Take or send a photo" style="opacity:{{barOp}};transition:opacity 0.3s;width:36px;height:36px;flex:none;border:0;border-radius:18px;background:{{camBg}};box-shadow:{{camRing}};animation:{{camPulse}};display:flex;align-items:center;justify-content:center;cursor:pointer">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{cPd}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+<div style="display:flex;gap:2px;align-items:flex-end">
+<button onClick="{{cam}}" aria-label="Take or send a photo" style="opacity:{{barOp}};transition:opacity 0.3s;width:34px;height:38px;flex:none;border:0;background:transparent;padding:0;animation:{{camPulse}};display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="{{camStroke}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
 </button>
 <sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
-<input type="text" aria-label="Message Cedric's assistant" placeholder="{{ph}}" style="flex:1;min-width:0;height:36px;box-sizing:border-box;border:1px solid #C9D3D1;border-radius:18px;padding:0 12px;font-size:16px;background:#FFFFFF;color:#17212B">
+<textarea rows="1" aria-label="Message Cedric's assistant" placeholder="{{ph}}" style="flex:1;min-width:0;height:{{taH}};resize:none;overflow-y:auto;box-sizing:border-box;border:1px solid #C9D3D1;border-radius:18px;padding:8px 12px;font:inherit;font-size:16px;line-height:20px;background:#FFFFFF;color:#17212B;display:block"></textarea>
 </sc-if>
 <sc-if value="{{busy}}" hint-placeholder-val="{{ false }}">
-<div aria-live="polite" style="flex:1;min-width:0;height:36px;box-sizing:border-box;border:1px solid #E1E6E4;border-radius:18px;padding:0 12px;font-size:14px;background:#F4F6F5;color:#7A838E;display:flex;align-items:center">Typing…</div>
+<div aria-live="polite" style="flex:1;min-width:0;height:38px;box-sizing:border-box;border:1px solid #E1E6E4;border-radius:18px;padding:0 12px;font-size:14px;background:#F4F6F5;color:#7A838E;display:flex;align-items:center">Typing…</div>
 </sc-if>
-<button onClick="{{send}}" aria-label="Send" style="opacity:{{barOp}};transition:opacity 0.3s;width:36px;height:36px;flex:none;border:0;border-radius:18px;background:{{cP}};display:flex;align-items:center;justify-content:center;cursor:pointer">
-<svg width="17" height="17" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a1 1 0 0 0-1.39 1.17L4 11l9 1-9 1-1.99 6.23a1 1 0 0 0 1.39 1.17z"></path></svg>
+<button onClick="{{send}}" aria-label="Send" style="opacity:{{barOp}};transition:opacity 0.3s;width:36px;height:38px;flex:none;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="{{cP}}" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a1 1 0 0 0-1.39 1.17L4 11l9 1-9 1-1.99 6.23a1 1 0 0 0 1.39 1.17z"></path></svg>
 </button>
 </div>
 </sc-if>
@@ -415,11 +426,14 @@ class Component extends DCLogic {
   }
   rescue() { const tk = (this.tk = (this.tk || 0) + 1); this.flowGo('ask', tk); }
   openCam() {
-    try { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.setAttribute('capture', 'environment'); i.style.display = 'none';
-      i.onchange = () => { if (i.files && i.files[0]) { const f = i.files[0]; let u = ''; try { u = URL.createObjectURL(f); } catch (e) {} this.photos = (this.photos || []).concat([f]); this.setState({ want: null, flowEnd: null, flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: '', img: u }]) }); try { window.ctSendPhoto && window.ctSendPhoto(f, this.sid); } catch (e) {} this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue(), true); } try { i.remove(); } catch (e) {} };
+    try { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.style.display = 'none';
+      i.onchange = () => { if (i.files && i.files[0]) { const f = i.files[0]; let u = ''; try { u = URL.createObjectURL(f); } catch (e) {} this.photos = (this.photos || []).concat([f]); this.setState({ want: null, flowEnd: null, flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: '', img: u }]) }); try { window.ctSendPhoto && window.ctSendPhoto(f, this.sid); } catch (e) {} if (this.cedIn) ctPost({ ev: 'msg', t: '[Photo sent]' }); else this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue(), true); } try { i.remove(); } catch (e) {} };
       document.body.appendChild(i); i.click(); } catch (e) {}
   }
   choose(label, next) {
+    if (next === '__ced_yes') { this.hush(); this.cedIn = true; this.tk = (this.tk || 0) + 1; this.setState({ flowOpts: [], want: null, flowEnd: null, busy: false, thread: (this.state.thread || []).concat([{ me: true, t: label }, { sys: true, t: 'Cedric joined the chat' }]) }); ctPost({ ev: 'join', yes: 1 }); return; }
+    if (next === '__ced_no') { const p = this.cedPrev || {}; const line = "No problem. Let's keep going."; this.setState({ flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: label }]) }); ctPost({ ev: 'join', yes: 0 });
+      setTimeout(() => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: line }]), want: p.want || null, wantNext: p.wantNext === undefined ? null : p.wantNext, flowEnd: p.flowEnd || null, flowOpts: p.flowOpts || [] }); this.say(line); ctPost({ ev: 'reply', t: line }); }, 700); return; }
     if (next === '__cam') { this.openCam(); return; }
     if (next === '__nocam') { this.setState({ want: null, flowEnd: null, flowOpts: [] }); this.aiTurn('Not right now.', () => this.rescue()); return; }
     if (next === null) { this.aiTurn(label, () => this.rescue()); return; }
@@ -431,9 +445,26 @@ class Component extends DCLogic {
     this.setState({ flowOpts: [], want: null, flowEnd: null, thread: (this.state.thread || []).concat([{ me: true, t: label }]) });
     setTimeout(() => { if (this.tk === tk) this.flowGo(next, tk); }, 400);
   }
+  growTa(el) {
+    let h = '38px'; const v = el.value || '';
+    if (v) { const o = el.style.height; el.style.height = '0px'; const sh = el.scrollHeight; el.style.height = o; h = Math.min(120, Math.max(58, sh + 2)) + 'px'; }
+    if (this.state.taH !== h) this.setState({ taH: h });
+  }
+  offerCed() {
+    if (this.cedIn || this.cedAsked) return; this.cedAsked = true;
+    const go = () => { const s = this.state; if (s.busy || s.flowTyping || s.open < 0) { setTimeout(go, 600); return; }
+      this.cedPrev = { want: s.want, wantNext: s.wantNext, flowEnd: s.flowEnd, flowOpts: s.flowOpts || [] };
+      const line = 'Good news. Cedric is online right now and can join this chat to talk with you himself. Would you like that?';
+      this.setState({ flowTyping: true });
+      setTimeout(() => { this.setState({ flowTyping: false, want: null, flowEnd: null, thread: (this.state.thread || []).concat([{ me: false, t: line }]), flowOpts: [['Yes, bring him in', '__ced_yes'], ['Not right now', '__ced_no']] }); this.say(line); ctPost({ ev: 'reply', t: line }); }, 1100); };
+    go();
+  }
+  cedSay(t) { if (!this.cedIn || !t) return; this.setState({ thread: (this.state.thread || []).concat([{ ced: true, t: t }]) }); }
   sendTyped() {
-    let v = ''; try { const el = document.querySelector('input[aria-label="Message Cedric\'s assistant"]'); v = (el.value || '').trim(); if (v) el.value = ''; } catch (e) {}
-    if (!v) return; const s = this.state; const w = s.want;
+    let v = ''; try { const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); v = (el.value || '').trim(); if (v) el.value = ''; } catch (e) {}
+    if (!v) return; if (this.state.taH && this.state.taH !== '38px') this.setState({ taH: '38px' });
+    if (this.cedIn) { this.setState({ thread: (this.state.thread || []).concat([{ me: true, t: v }]) }); ctPost({ ev: 'msg', t: v, toCed: 1 }); return; }
+    const s = this.state; const w = s.want;
     if (s.line && this.ai !== false && !s.busy) { this.aiTurn(v, () => (s.want || (s.flowOpts || []).some((o) => o[1])) ? this.sendTypedScripted(v) : this.rescue()); return; }
     this.sendTypedScripted(v);
   }
@@ -460,8 +491,15 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state; const ah = s.video === 'ah';
     const CH = true;
-    if (!this.hiv) this.hiv = setInterval(() => { try { const st = this.state; const el = document.querySelector('input[aria-label="Message Cedric\'s assistant"]'); if (!el || st.open < 0 || st.want === 'contact' || st.want === 'text' || st.want === 'photo') return; const th = (st.thread || []).filter((m) => !m.me && !m.vid); const lq = th.length ? th[th.length - 1].t : ''; if (lq !== this.hq) { this.hq = lq; this.hc = 0; this.hk = 0; } const L = hintsFor(lq, st.open); this.hc = (this.hc || 0) + 1; const full = L[(this.hk || 0) % L.length]; if (this.hc > full.length + 30) { this.hc = 0; this.hk = (this.hk || 0) + 1; } el.placeholder = full.slice(0, Math.min(this.hc, full.length)) + (this.hc < full.length ? '\u258F' : ''); } catch (e) {} }, 55);
+    if (!this.hiv) this.hiv = setInterval(() => { try { const st = this.state; const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); if (!el || this.cedIn || st.open < 0 || st.want === 'contact' || st.want === 'text' || st.want === 'photo') return; const th = (st.thread || []).filter((m) => !m.me && !m.vid); const lq = th.length ? th[th.length - 1].t : ''; if (lq !== this.hq) { this.hq = lq; this.hc = 0; this.hk = 0; } const L = hintsFor(lq, st.open); this.hc = (this.hc || 0) + 1; const full = L[(this.hk || 0) % L.length]; if (this.hc > full.length + 30) { this.hc = 0; this.hk = (this.hk || 0) + 1; } el.placeholder = full.slice(0, Math.min(this.hc, full.length)) + (this.hc < full.length ? '\u258F' : ''); } catch (e) {} }, 55);
     if (!this.pre) { this.pre = true; try { fetch(SPRITE).then((r) => r.blob()).then((b) => { this.blobUrl = URL.createObjectURL(b); if (this.au && !this.playing) { this.au.src = this.blobUrl; this.au.load(); } this.setState({ aud: 'ready (downloaded)' }); }).catch(() => {}); } catch (e) {} }
+    { const k = (s.thread || []).length + '|' + !!s.flowTyping + '|' + (s.flowOpts || []).length; if (s.open >= 0 && k !== this.endK) { this.endK = k; setTimeout(() => { try { let n = document.querySelector('[data-ctend]'); while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) break; n = n.parentElement; } if (!n || n === document.body) n = document.scrollingElement || document.documentElement; n.scrollTo({ top: n.scrollHeight, behavior: 'smooth' }); } catch (x) {} }, 80); } }
+    if (!this.kl) { this.kl = true; try {
+      const TA = '[aria-label="Message Cedric\'s assistant"]';
+      document.addEventListener('input', (ev) => { const el = ev.target; if (el && el.matches && el.matches(TA)) this.growTa(el); });
+      document.addEventListener('keydown', (ev) => { const el = ev.target; if (!el || !el.matches || !el.matches(TA)) return; if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); this.sendTyped(); } });
+      if (CT_DEMO) window.addEventListener('message', (ev) => { const d = ev.data; if (!d || !d.ct || !d.cmd) return; if (d.cmd === 'offer') this.offerCed(); else if (d.cmd === 'cedric') this.cedSay(String(d.t || '')); });
+    } catch (e) {} }
     if (!this.sl) { this.sl = true; try { document.addEventListener('scroll', (ev) => { try { const el = (ev.target === document || !ev.target.scrollTop && ev.target.scrollTop !== 0) ? (document.scrollingElement || document.documentElement) : ev.target; const st = el.scrollTop || 0; const was = !!this.state.scrolledDown; const down = was ? st > 150 : st > 200; if (this.state.open < 0 && down !== was) this.setState({ scrolledDown: down }); } catch (e) {} const st2 = this.state; if (!(st2.open < 0 || st2.flowEnd === 'share')) return; if (st2.forceShare) this.setState({ forceShare: false }); if (!st2.scrolling) this.setState({ scrolling: true }); clearTimeout(this.scT); this.scT = setTimeout(() => this.setState({ scrolling: false }), 600); }, true); } catch (e) {} }
     const rot = (s.rot || 0) % SETS.length; const rolling = s.open < 0 && s.fading < 0;
     if (!this.iv) this.iv = setInterval(() => { const st = this.state; if (st.open < 0 && st.fading < 0 && st.video === 'ah') this.setState({ rot: ((st.rot || 0) + 1) % SETS.length }); }, ROT_MS);
@@ -502,15 +540,15 @@ class Component extends DCLogic {
       audState: s.aud || 'not started',
       ...(() => { const T = THEMES[s.theme || 0]; return { cP: T[1], cL: T[2], cLt: T[3], cA: T[4], cPd: T[5], cBd: T[6], cT: T[7] }; })(),
       themes: THEMES.map((T, k) => ({ name: T[0], c: T[1], ring: (s.theme || 0) === k ? '#17212B' : '#FFFFFF', pick: () => this.setState({ theme: k }) })),
-      ph: s.want === 'contact' ? 'Your name and best number' : (s.want === 'text' ? 'Type your answer' : (s.want === 'photo' ? 'Or type a message' : 'Message Cedric\'s assistant')),
-      send: () => this.sendTyped(), vidPlay: () => this.hush(), cam: () => { if (this.state.want === 'photo' && this.state.wantNext === null) this.openCam(); else this.sendPhoto(); },
+      ph: this.cedIn ? 'Message Cedric' : s.want === 'contact' ? 'Your name and best number' : (s.want === 'text' ? 'Type your answer' : (s.want === 'photo' ? 'Or type a message' : 'Message Cedric\'s assistant')),
+      send: () => this.sendTyped(), vidPlay: () => this.hush(), cam: () => { if (this.cedIn || (this.state.want === 'photo' && this.state.wantNext === null)) this.openCam(); else this.sendPhoto(); },
       muteIcon: s.muted ? 'M4 9v6h4l5 4V5L8 9H4zM16 9l5 6M21 9l-5 6' : 'M4 9v6h4l5 4V5L8 9H4zM16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13', muteLabel: s.muted ? 'Turn voice on' : 'Mute voice',
       toggleMute: () => { const m = !this.state.muted; if (m) this.hush(); this.setState({ muted: m }); },
       sallyShow: false,
       flowOn: !!s.flow && s.line != null, noFlow: !(s.flow && s.line != null), flowTyping: !!s.flowTyping,
-      thread: (s.thread || []).map((m) => ({ t: m.t, img: m.img || '', pic: !!m.img, vid: !!m.vid, mine: !!m.me && !m.vid && !m.img, hers: !m.me && !m.vid && !m.img })),
+      thread: (s.thread || []).map((m) => ({ t: m.t, img: m.img || '', pic: !!m.img, vid: !!m.vid, mine: !!m.me && !m.vid && !m.img, ced: !!m.ced, sys: !!m.sys, hers: !m.me && !m.vid && !m.img && !m.ced && !m.sys })),
       flowOpts: (s.flowOpts || []).map((o, k) => ({ label: o[0], d: (k * 0.4) + 's', pick: () => this.choose(o[0], o[1]) })),
-      camBg: s.flowEnd === 'camera' ? THEMES[s.theme || 0][2] : THEMES[s.theme || 0][7], camRing: 'none', camPulse: s.flowEnd === 'camera' ? 'ctPulse 1.4s infinite' : 'none',
+      camStroke: s.flowEnd === 'camera' ? THEMES[s.theme || 0][1] : '#5A6470', camPulse: 'none', taH: s.taH || '38px',
       fadeOp: s.fading >= 0 ? '0' : '1',
       anim: s.soft ? 'ctIn 0.35s ease both' : 'none',
       askD: s.soft ? '1.3s' : '0s',
@@ -531,7 +569,7 @@ class Component extends DCLogic {
       call: '28px',
       picked: s.open >= 0 && s.flowEnd !== 'share',
       notPicked: s.open < 0 || s.flowEnd === 'share',
-      footPad: s.open >= 0 ? '5px 8px' : '6px 10px 8px',
+      footPad: s.open >= 0 ? '6px 8px calc(14px + env(safe-area-inset-bottom))' : '6px 10px 8px',
       chkAny: s.open < 0 && (s.chk || []).length > 0,
       shareOn: !!s.forceShare || ((s.open < 0 || s.flowEnd === 'share') && !(s.open < 0 && (s.chk || []).length > 0)),
       shareBtnOn: !s.forceShare && ((s.open >= 0 && s.flowEnd !== 'share') || (s.open < 0 && (s.chk || []).length > 0) || (!!s.scrolling && s.open < 0)),
