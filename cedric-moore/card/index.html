@@ -19,6 +19,7 @@
 <script src="/vendor/react.js"></script>
 <script src="/vendor/react-dom.js"></script>
 <script src="/support.js"></script>
+<script src="/assets/ct-photo.js" data-adjuster="cedric-moore" defer></script><!-- Lane C: her photos are stored for Cedric (Chats) -->
 </head>
 <body>
 <x-dc>
@@ -491,7 +492,7 @@ class Component extends DCLogic {
       i.onchange = () => { if (i.files && i.files[0]) this.gotPhoto(i.files[0]); try { i.remove(); } catch (e) {} };
       document.body.appendChild(i); i.click(); } catch (e) {}
   }
-  gotPhoto(f) { let u = ''; try { u = URL.createObjectURL(f); } catch (e) {} this.photos = (this.photos || []).concat([f]); this.setState({ want: null, flowEnd: null, flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: '', img: u }]) }); try { window.ctSendPhoto && window.ctSendPhoto(f, this.sid); } catch (e) {} if (this.cedIn) ctPost({ ev: 'msg', t: '[Photo sent]' }); else this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue(), true); }
+  gotPhoto(f) { let u = ''; try { u = URL.createObjectURL(f); } catch (e) {} this.photos = (this.photos || []).concat([f]); this.setState({ want: null, flowEnd: null, flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: '', img: u }]) }); try { if (!CT_DEMO && window.ctSendPhoto) { if (!this.sid) this.sid = ctLiveSid(); window.ctSendPhoto(f, this.sid); } } catch (e) {} if (this.cedIn) ctPost({ ev: 'msg', t: '[Photo sent]' }); else this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue(), true); }
   camPanel(html) {
     const old = document.querySelector('.ctCamP'); if (old) old.remove();
     const b = document.querySelector('[aria-label="Take or send a photo"]'); const row = b && b.parentElement; const foot = row && row.parentElement;
