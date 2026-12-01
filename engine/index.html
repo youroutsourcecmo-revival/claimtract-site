@@ -378,11 +378,16 @@ class Component extends DCLogic {
     if (!this.sid) this.sid = 'sc_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     this.setState({ flowOpts: [], want: null, flowEnd: null, busy: true, thread: (text && !silent) ? (this.state.thread || []).concat([{ me: true, t: text }]) : (this.state.thread || []) });
     setTimeout(() => { if (this.tk === tk && this.repTk !== tk) this.setState({ flowTyping: true }); }, 400);
-    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const to = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, 15000);
+    const go = (n) => {
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const to = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, 30000);
     fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, messages: msgs }), signal: ctl ? ctl.signal : undefined })
       .then((r) => { if (!r.ok) throw 0; return r.json(); })
-      .then((j) => { clearTimeout(to); this.repTk = tk; const rep = j && (j.reply || j.message || ''); if (!rep) throw 0; this.ai = true; if (this.tk === tk) this.aiShow(String(rep), tk); })
-      .catch(() => { clearTimeout(to); if (this.tk !== tk) return; this.ai = false; const th = (text && !silent) ? (this.state.thread || []).slice(0, -1) : (this.state.thread || []); this.setState({ flowTyping: false, busy: false, thread: th }); fallback(); });
+      .then((j) => { clearTimeout(to); const rep = j && (j.reply || j.message || ''); if (!rep || /error occurred|contact support/i.test(rep)) throw 0; this.repTk = tk; this.ai = true; if (this.tk === tk) this.aiShow(String(rep), tk); })
+      .catch(() => { clearTimeout(to); if (this.tk !== tk) return; if (n < 2) { setTimeout(() => { if (this.tk === tk) go(n + 1); }, 1500 * (n + 1)); return; }
+        if (this.ai === true || text) { this.repTk = tk; this.aiShow("Sorry, I lost my connection for a moment. Could you send that one more time?", tk); return; }
+        this.ai = false; this.setState({ flowTyping: false, busy: false }); fallback(); });
+    };
+    go(0);
   }
   aiShow(rep, tk) {
     const parts = rep.replace(/\r/g, '').split(/\n\s*\n+/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
