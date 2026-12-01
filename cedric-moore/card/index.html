@@ -481,7 +481,7 @@ class Component extends DCLogic {
     setTimeout(() => { if (this.tk === tk && this.repTk !== tk) this.setState({ flowTyping: true }); }, 400);
     const go = (n) => {
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const to = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, 30000);
-    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, messages: msgs }), signal: ctl ? ctl.signal : undefined })
+    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, messages: msgs, page: (function(){ try { const u = new URLSearchParams(location.search); return { path: u.get('pg') || '', title: u.get('pt') || '', topic: u.get('topic') || '' }; } catch (e) { return {}; } })() }), signal: ctl ? ctl.signal : undefined })
       .then((r) => { if (!r.ok) throw 0; return r.json(); })
       .then((j) => { clearTimeout(to); const rep = j && (j.reply || j.message || ''); if (!rep || /error occurred|contact support/i.test(rep)) throw 0; this.repTk = tk; this.ai = true; if (this.tk === tk) this.aiShow(String(rep), tk); })
       .catch(() => { clearTimeout(to); if (this.tk !== tk) return; if (n < 2) { setTimeout(() => { if (this.tk === tk) go(n + 1); }, 1500 * (n + 1)); return; }
