@@ -401,6 +401,39 @@ if (/[?&]pop=1/.test(location.search)) { try { document.documentElement.classLis
 if (/[?&]float=1/.test(location.search)) { try { document.documentElement.classList.add('ctFloat'); } catch (e) {} }
 // In an article: the checkboxes appear after REVEAL seconds (length to match the final video; ?reveal=N overrides). The frame grows to fit, no inner scroll.
 // Article start: the article tells the widget what she came for (Ezekiel 12/2: "We're not fishing here").
+const GUIDE = (() => { try { const q = new URLSearchParams(location.search); if (q.get('guide') !== 'build') return null; return { step: (q.get('step') || 's1'), fn: (q.get('fn') || '').trim().slice(0, 40) }; } catch (e) { return null; } })();
+const GUIDE_STEPS = {
+  s1: { ask: (fn) => (fn ? 'Hi ' + fn + '. ' : 'Hi there. ') + "I see you're choosing the look of your website. Do you lean light or dark?", opts: [['Light', 'light'], ['Dark', 'dark'], ["What's the difference?", 'q:diff']], tip: 'Pick light or dark. Light reads easiest on most phones; dark feels urgent. You can switch any time.' },
+  s2: { ask: () => "Now the voice your pages speak in. Which one sounds most like you at the kitchen table?", opts: [['Thorough', 'thorough'], ['Straight to the point', 'straight'], ['Step by step', 'steps'], ['Story-led', 'story'], ['Help me choose', 'q:voice']], tip: 'Pick the voice that sounds like you talking to a homeowner. Every page you publish will use it, and you can change it later.' },
+  s3: { ask: () => "Tell me about you. This is what homeowners see on your page. Want a hand with any of it?", opts: [['What goes in my About?', 'q:about'], ['Why the phone number?', 'q:phone'], ['Is my license checked?', 'q:license']], tip: 'Fill in your name, the phone homeowners should call, your email and the area you serve. Your license details come from the state record.' },
+  s4: { ask: () => "Two quick agreements and you'll see your page. Want the short version of each?", opts: [['Short version', 'q:consent'], ["I'm ready", 'agree']], tip: 'Tick both boxes yourself: one is texts and calls about your free page, the other is the terms. Nothing is ticked for you.' },
+  s5: { ask: () => "This is your private preview. Nobody sees it until you approve it. Want me to point out what homeowners use most?", opts: [['Show me', 'q:tour'], ['Where do I approve?', 'approve']], tip: "Look it over. Tap Make changes to fix anything, or Approve and go live when it's right." },
+  done: { ask: (fn) => (fn ? 'Nice work, ' + fn + '. ' : 'Nice work. ') + "Your page is on its way. Next, put your back office on your phone. Want the two taps?", opts: [['Show me', 'q:pwa']], tip: 'Open your back office on your phone and add it to your home screen. That is where your leads land.' }
+};
+const GUIDE_ANS = {
+  diff: "Light is clean and bright and reads easiest on any phone, in sunlight too. Dark is bold and feels urgent, good if your work is mostly storm and water calls. Homeowners see the same page either way. Which feels like you?",
+  voice: "Think about how you explain a claim at the kitchen table. If you walk through every layer, pick Thorough. If you get to the point fast, Straight to the point. If you number the moves, Step by step. If you tell what happened to the last homeowner, Story-led. Which is closest?",
+  about: "Two or three sentences in your own words: how long you've been licensed, the areas you serve, and why you do this work. Homeowners want to know who's on their side. You can also talk it out later in your back office and it gets written for you. Want to start with how long you've been licensed?",
+  phone: "That's the number homeowners tap to call you from your page. Use the phone you actually answer, ideally your cell. It's never shown anywhere but your own pages. Is that your cell?",
+  license: "Yes. Your page carries a License Verified badge that opens your record on the state's own site, so a homeowner can check you in one tap. That's what makes a stranger trust you. Anything else on this step?",
+  consent: "The first box lets ClaimTract text and call you about your free page. The second is the terms of use and privacy. Both are required, and neither is ticked for you. Ready to tick them?",
+  tour: "Three things homeowners use most: the call button at the top, the answer pages to the questions they type at night, and the assistant in the corner who takes their story and photos for you. Want to approve it?",
+  pwa: "On iPhone: open your back office in Safari, tap Share, then Add to Home Screen. On Android: open it in Chrome, tap the three dots, then Install app. Then turn on notifications so leads reach you. Want me to stay with you while you do it?"
+};
+function guideReply(step, v) {
+  const s = (v || '').toLowerCase(); const S = GUIDE_STEPS[step] || GUIDE_STEPS.s1;
+  if (/\b(price|cost|pay|paid|card|charge|free|freemium|catch)\b/.test(s)) return "Your website and back office are freemium: no credit card and no clock. If you ever want Sophia writing pages from your claims, Pro is $1 for 14 days. For now, " + S.tip.charAt(0).toLowerCase() + S.tip.slice(1);
+  if (/\b(light|dark|color|colour|look|theme)\b/.test(s)) return GUIDE_ANS.diff;
+  if (/\b(voice|tone|sound|style|write|writing)\b/.test(s)) return GUIDE_ANS.voice;
+  if (/\b(about|bio|story)\b/.test(s)) return GUIDE_ANS.about;
+  if (/\b(phone|number|call)\b/.test(s)) return GUIDE_ANS.phone;
+  if (/\b(license|licence|verified|verify|state|dfs)\b/.test(s)) return GUIDE_ANS.license;
+  if (/\b(agree\w*|terms|consent|texts?|privacy|box(es)?)\b/.test(s)) return GUIDE_ANS.consent;
+  if (/\b(approve|live|publish|google|preview|see it|who can see)\b/.test(s)) return "Nobody sees it until you tap Approve and go live. After that it's yours, and you can edit it any time from your back office. Want me to show you where to approve?";
+  if (/\b(home screen|install|phone app|notification|back office)\b/.test(s)) return GUIDE_ANS.pwa;
+  if (/\b(person|human|ezekiel|talk to someone|real person)\b/.test(s)) return "I'll keep you moving here, and once your page is live your back office has a direct line to the team. Right now: " + S.tip.charAt(0).toLowerCase() + S.tip.slice(1);
+  return "Good question. On this step: " + S.tip + " What would help most?";
+}
 const TOPIC = (() => { try { const q = new URLSearchParams(location.search); const t = (q.get('topic') || '').trim(); if (!t) return null; return { t: t.slice(0, 90), q: (q.get('q') || 'What did you notice first?').slice(0, 140), o: (q.get('o') || '').split('|').map((x) => x.trim()).filter(Boolean).slice(0, 3) }; } catch (e) { return null; } })();
 const REVEAL = (() => { const m = location.search.match(/[?&]reveal=(\d+)/); return m ? +m[1] : 15; })();
 if (CT_EMBED) {
@@ -553,6 +586,11 @@ class Component extends DCLogic {
       localStorage.setItem('ct_chat_' + ADJ, JSON.stringify({ at: now, sid: this.sid, ai: this.ai, picN: this.picN || 0, cedIn: !!this.cedIn, st: { open: s.open, line: s.line, flow: s.flow, chk: s.chk, thread: th, want: s.want, wantNext: s.wantNext, flowEnd: s.flowEnd, flowOpts: s.flowOpts, busy: false, flowTyping: false } })); } catch (e) {}
   }
   choose(label, next) {
+    if (typeof next === 'string' && next.indexOf('__g:') === 0) { const k = next.slice(4); const th = (this.state.thread || []).concat([{ me: true, t: label }]);
+      if (k.indexOf('q:') === 0) { const ans = GUIDE_ANS[k.slice(2)] || guideReply(this.gStep, label); this.setState({ flowOpts: [], thread: th }); setTimeout(() => { const S = GUIDE_STEPS[this.gStep] || GUIDE_STEPS.s1; this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: ans }]), flowOpts: S.opts.filter((o) => o[1].indexOf('q:') !== 0).map((o) => [o[0], '__g:' + o[1]]) }); }, 500); return; }
+      try { window.parent.postMessage({ ct: 1, ev: 'guide', act: k }, '*'); } catch (e) {}
+      const done = { light: 'Light it is. You can switch any time. Tap Next when you are ready.', dark: 'Dark it is. You can switch any time. Tap Next when you are ready.', thorough: 'Thorough it is. Every page will explain each layer.', straight: 'Straight to the point. Every page gets to the move fast.', steps: 'Step by step. Every page numbers the moves.', story: 'Story-led. Every page opens with what happened.', agree: "Tick both boxes, then tap See my page.", approve: "There it is, right under your page: Approve and go live." }[k] || 'Done.';
+      this.setState({ flowOpts: [], thread: th }); setTimeout(() => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: done }]) }); }, 450); return; }
     if (next === '__ced_yes') { this.hush(); this.cedIn = true; this.tk = (this.tk || 0) + 1; this.setState({ flowOpts: [], want: null, flowEnd: null, busy: false, thread: (this.state.thread || []).concat([{ me: true, t: label }, { sys: true, t: 'Cedric joined the chat' }]) }); ctPost({ ev: 'join', yes: 1 }); return; }
     if (next === '__ced_no') { const p = this.cedPrev || {}; const line = "No problem. Let's keep going."; this.setState({ flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: label }]) }); ctPost({ ev: 'join', yes: 0 });
       setTimeout(() => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: line }]), want: p.want || null, wantNext: p.wantNext === undefined ? null : p.wantNext, flowEnd: p.flowEnd || null, flowOpts: p.flowOpts || [] }); this.say(line); ctPost({ ev: 'reply', t: line }); }, 700); return; }
@@ -605,6 +643,7 @@ class Component extends DCLogic {
   sendTyped() {
     let v = ''; try { const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); v = (el.value || '').trim(); if (v) el.value = ''; } catch (e) {}
     if (!v) return; if (this.state.taH && this.state.taH !== '38px') this.setState({ taH: '38px' });
+    if (GUIDE) { const r = guideReply(this.gStep, v); this.setState({ flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: v }]) }); setTimeout(() => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: r }]) }); }, 600); return; }
     if (this.cedIn) { this.setState({ thread: (this.state.thread || []).concat([{ me: true, t: v }]) }); ctPost({ ev: 'msg', t: v, toCed: 1 }); return; }
     if (this.wantsHuman(v)) { this.askHuman(v); return; }
     const s = this.state; const w = s.want;
@@ -634,9 +673,13 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state; const ah = s.video === 'ah';
     const CH = true;
-    if (!this.hiv) this.hiv = setInterval(() => { try { const st = this.state; const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); if (!el || this.cedIn || st.open < 0 || st.want === 'contact' || st.want === 'text' || st.want === 'photo') return; const th = (st.thread || []).filter((m) => !m.me && !m.vid); const lq = th.length ? th[th.length - 1].t : ''; if (lq !== this.hq) { this.hq = lq; this.hc = 0; this.hk = 0; } const L = hintsFor(lq, st.open); this.hc = (this.hc || 0) + 1; const full = L[(this.hk || 0) % L.length]; if (this.hc > full.length + 30) { this.hc = 0; this.hk = (this.hk || 0) + 1; } el.placeholder = full.slice(0, Math.min(this.hc, full.length)) + (this.hc < full.length ? '\u258F' : ''); } catch (e) {} }, 55);
+    if (!this.hiv) this.hiv = setInterval(() => { try { const st = this.state; const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); if (el && GUIDE) { el.placeholder = 'Ask me about this step'; return; } if (!el || this.cedIn || st.open < 0 || st.want === 'contact' || st.want === 'text' || st.want === 'photo') return; const th = (st.thread || []).filter((m) => !m.me && !m.vid); const lq = th.length ? th[th.length - 1].t : ''; if (lq !== this.hq) { this.hq = lq; this.hc = 0; this.hk = 0; } const L = hintsFor(lq, st.open); this.hc = (this.hc || 0) + 1; const full = L[(this.hk || 0) % L.length]; if (this.hc > full.length + 30) { this.hc = 0; this.hk = (this.hk || 0) + 1; } el.placeholder = full.slice(0, Math.min(this.hc, full.length)) + (this.hc < full.length ? '\u258F' : ''); } catch (e) {} }, 55);
     if (!this.pre) { this.pre = true; try { fetch(SPRITE).then((r) => r.blob()).then((b) => { this.blobUrl = URL.createObjectURL(b); if (this.au && !this.playing) { this.au.src = this.blobUrl; this.au.load(); } this.setState({ aud: 'ready (downloaded)' }); }).catch(() => {}); } catch (e) {} }
     { const k = (s.thread || []).length + '|' + !!s.flowTyping + '|' + (s.flowOpts || []).length; if (s.open >= 0 && k !== this.endK) { this.endK = k; setTimeout(() => { try { let n = document.querySelector('[data-ctend]'); while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) break; n = n.parentElement; } if (!n || n === document.body) n = document.scrollingElement || document.documentElement; n.scrollTo({ top: n.scrollHeight, behavior: 'smooth' }); } catch (x) {} }, 80); } }
+    if (GUIDE && !this.gd) { this.gd = true; this.gStep = GUIDE.step; this.gFn = GUIDE.fn; try { document.documentElement.classList.add('ctShow', 'ctGuide'); } catch (e) {}
+      const S = GUIDE_STEPS[this.gStep] || GUIDE_STEPS.s1; const a = S.ask(this.gFn);
+      setTimeout(() => { this.unlock(); this.setState({ open: 8, line: 'guide', flow: true, hidden: true, chk: [], thread: [{ me: false, t: a }], flowOpts: S.opts.map((o) => [o[0], '__g:' + o[1]]) }); }, 0);
+      window.addEventListener('message', (e) => { const d = e.data; if (!d || !d.ct || d.ev !== 'gstep') return; this.gStep = d.step; if (d.fn) this.gFn = d.fn; const S2 = GUIDE_STEPS[d.step]; if (!S2) return; const a2 = S2.ask(this.gFn); this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: a2 }]), flowOpts: S2.opts.map((o) => [o[0], '__g:' + o[1]]) }); }); }
     if (TOPIC && !this.tpc) { this.tpc = true; const ask = "Looks like you were reading about " + TOPIC.t + ". If you're here about something else, just tell me.";
       setTimeout(() => { this.unlock(); this.setState({ open: 8, line: "I was reading Cedric's article about " + TOPIC.t + ".", topicAsk: ask, flow: true, hidden: true, chk: [], thread: [{ me: false, t: TOPIC.q }], flowOpts: TOPIC.o.map((x) => [x, null]).concat([['Something else', '__else']]) }); ctPost({ ev: 'tap', items: ['Reading about ' + TOPIC.t] }); try { document.documentElement.classList.add('ctShow'); } catch (e) {} }, 0); }
     if (!this.rs) { this.rs = true; if (/[?&]resume=1/.test(location.search)) { try { const o = JSON.parse(localStorage.getItem('ct_chat_' + ADJ) || 'null'); if (o && Date.now() - o.at < 86400000) { this.sid = o.sid; CT_LIVE.sid = o.sid; this.ai = o.ai; this.picN = o.picN; this.cedIn = o.cedIn; setTimeout(() => this.setState(Object.assign({ hidden: true }, o.st)), 0); } } catch (e) {} } }
@@ -758,5 +801,7 @@ function fix(n){if(n.nodeType===3){var v=n.nodeValue;if(v&&v.indexOf('Cedric')>=
 var go=function(){fix(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')fix(m.target);m.addedNodes.forEach(fix)})}).observe(document.body,{childList:true,subtree:true,characterData:true})};
 if(document.body)go();else document.addEventListener('DOMContentLoaded',go);}catch(e){}})();
 </script>
+<style>.ctGuide button[aria-label="Share"],.ctGuide button[aria-label*="ideo"],.ctGuide .ctPopBtn{display:none!important}</style>
+<script>/* guide header */(function(){try{if(new URLSearchParams(location.search).get("guide")!=="build")return;var go=function(){var f=function(n){if(n.nodeType===3){if(n.nodeValue.indexOf("Cedric Moore, PA")>=0)n.nodeValue=n.nodeValue.replace("Cedric Moore, PA","ClaimTract")}else if(n.nodeType===1){for(var i=0;i<n.childNodes.length;i++)f(n.childNodes[i])}};f(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(f);if(m.type==="characterData")f(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true})};if(document.body)go();else document.addEventListener("DOMContentLoaded",go)}catch(e){}})();</script>
 </body>
 </html>
