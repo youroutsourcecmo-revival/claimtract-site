@@ -45,6 +45,29 @@
 })();
 </script>
 <!-- Lane C: her photos are stored for Cedric (Chats) -->
+<script>
+/* His own AI (Dec 2 05:45): her headshot and name. The pages service bakes window.__ASST into every adjuster's card; this static card asks for it once
+   (public words only), then dresses the default assistant picture and the "Hi, I'm X's AI assistant." line wherever they are drawn. Any failure leaves the default. */
+(function () {
+  try {
+    var A = window.__ASST, DEF = '/assets/assistant.webp', h = location.hostname, API = /(^|\.)claimtract\.app$/.test(h) ? '' : 'https://claimtract.app';
+    if (!A) { var S = (location.pathname.split('/')[1] || ''); if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(S)) return; var x = new XMLHttpRequest(); x.open('GET', API + '/api/pages/' + S + '/assistant', false); x.send(); if (x.status !== 200) return; A = JSON.parse(x.responseText); }
+    if (!A || !A.ok || (!A.photo && !A.greeting)) return; window.__ASST = A;
+    var RE = /Hi, I(?:'|’)m [A-Za-z .'’-]{1,40}'s AI assistant\./g, ph = A.photo ? API + A.photo : '';
+    function img(i) { if (ph && i.getAttribute('src') === DEF) { i.onerror = function () { i.onerror = null; i.src = DEF }; i.src = ph } }
+    function txt(t) { if (A.greeting && t.nodeValue && t.nodeValue.indexOf('AI assistant.') > -1) { RE.lastIndex = 0; if (RE.test(t.nodeValue)) { RE.lastIndex = 0; t.nodeValue = t.nodeValue.replace(RE, function () { return A.greeting }) } RE.lastIndex = 0 } }
+    function walk(n) {
+      if (n.nodeType === 3) return txt(n);
+      if (n.nodeType !== 1) return;
+      if (n.tagName === 'IMG') img(n);
+      [].forEach.call(n.getElementsByTagName('img'), img);
+      if (A.greeting) { var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) txt(t) }
+    }
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') txt(m.target); else [].forEach.call(m.addedNodes, walk) }) }).observe(document, { childList: true, subtree: true, characterData: true });
+    document.addEventListener('DOMContentLoaded', function () { walk(document.body) });
+  } catch (e) { /* the default look stays */ }
+})();
+</script>
 </head>
 <body>
 <x-dc>
