@@ -410,7 +410,7 @@ $('approve').onclick=function(){
  }).then(function(){
   var j=res,url=j.page_url||(j.would&&j.would.page_url)||('https://claimtract.app/'+(j.slug||slug())+'/');
   track(j.test?'free_approve_test_ok':'free_approve');
-  $('review').style.display='none';$('done').style.display='block';toolkit();try{localStorage.setItem('ct_signed','1');var xv=localStorage.getItem('ct_exit_v');if(xv&&/src=exit/.test(location.search))track('exit_built',xv)}catch(e){}
+  $('review').style.display='none';$('done').style.display='block';toolkit();try{localStorage.setItem('ct_signed','1');var xv=localStorage.getItem('ct_exit_v');if(xv&&/src=exit/.test(location.search)){track('exit_built',xv);fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'exit_built',variant:xv,page:'sales',visitor_id:localStorage.getItem('ct_vid')||'anon',path:location.pathname,phone:innerWidth<=900?1:0}),keepalive:true}).catch(function(){})}}catch(e){}
   var msg;
   if(j.test)msg='TEST MODE: nothing was published. The server says this page would be "'+((j.would&&j.would.status)||'live')+'" at '+url+(j.would&&j.would.reason?' ('+j.would.reason+')':'')+'.';
   else if(j.status==='held')msg='Thanks! Your website is built. One more look on our side before it goes live, because that license already has a page. We\'ll notify you as soon as it\'s up.';
