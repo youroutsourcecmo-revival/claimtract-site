@@ -74,7 +74,9 @@
   var STG = [['new', 'New'], ['contacted', 'Contacted'], ['booked', 'Booked'], ['won', 'Won'], ['lost', 'Lost']];
   var DEF_REPLIES = ['Thanks for reaching out. I can come take a look this week. What day works?', 'Got your message. Please send photos of the damage and your policy page when you can.', 'Checking in on your claim. Anything new from your insurance company?', 'Your claim deadline is coming up. Can we talk today?'];
   function replies() { var s = st(), r = s && s.ME && s.ME.settings && s.ME.settings.saved_replies; return r && r.length ? r : DEF_REPLIES; }
-  function tagsOf(l) { var q = String(l.question || ''), t = /Town: ([^\n]*)/.exec(q), w = /What happened: ([^\n]*)/.exec(q), o = []; if (w && w[1] && w[1] !== '-') o.push(w[1].trim()); if (t && t[1] && t[1] !== '-') o.push(t[1].trim()); return o; }
+  var DMG = { 'Roof or wind': 'Roof', 'Water or a leak': 'Water', 'Fire or smoke': 'Fire', 'Flood': 'Flood', 'Mold': 'Mold', 'Something else': 'Other' };
+  function shortTag(x) { x = DMG[x] || x; return x.length > 14 ? x.slice(0, 13) + '.' : x; }
+  function tagsOf(l) { var q = String(l.question || ''), t = /Town: ([^\n]*)/.exec(q), w = /What happened: ([^\n]*)/.exec(q), o = []; if (w && w[1] && w[1] !== '-') o.push(shortTag(w[1].trim())); if (t && t[1] && t[1] !== '-') o.push(shortTag(t[1].trim())); return o; }
   function openPipe(stage) {
     if (!isPro()) { upgrade(); return; }
     S.stage = stage || S.stage || 'all';
