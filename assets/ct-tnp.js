@@ -55,7 +55,7 @@
   /* ---------- card on Home ---------- */
   function paintCard(w) {
     var pro = isPro();
-    var rows = [['pipe', 'Leads pipeline', 'Every lead, new to won' + (pro ? '' : ' (Pro)'), ''],
+    var rows = [['pipe', 'Leads pipeline', 'Every lead, new to won' + (pro ? '' : ' (Pro)'), S.fu ? '<i>' + S.fu + ' to follow up</i>' : ''],
       ['lib', 'Knowledge library', pro ? 'Every lesson open' : 'A new lesson weekly', ''],
       ['rem', 'Homeowner reminders', 'Opt-in, who is due' + (pro ? '' : ' (Pro)'), S.due ? '<i>' + S.due + ' due</i>' : ''],
       ['web', 'Your other websites', 'Assistant and form' + (pro ? '' : ' (Pro)'), '']];
@@ -67,25 +67,37 @@
     if (ln.parentNode.querySelector('#tnpbox')) return;
     var w = document.createElement('div'); w.id = 'tnpbox'; w.className = 'card tnbx'; paintCard(w);
     var anchor = ln.parentNode.querySelector('#cengine') || ln; ln.parentNode.insertBefore(w, anchor.nextSibling);
-    if (isPro()) api('GET', '/api/app/reminders').then(function (j) { if (j && j.ok) { S.due = j.due || 0; var b = document.getElementById('tnpbox'); if (b) paintCard(b); } });
+    if (isPro()) { api('GET', '/api/app/reminders').then(function (j) { if (j && j.ok) { S.due = j.due || 0; var b = document.getElementById('tnpbox'); if (b) paintCard(b); } }); api('GET', '/api/app/followups').then(function (j) { if (j && j.ok) { S.fu = j.count || 0; var b = document.getElementById('tnpbox'); if (b) paintCard(b); } }); }
   }, 700);
 
   /* ---------- 75, 77, 81, 86 leads pipeline: every website lead, new to won ---------- */
   var STG = [['new', 'New'], ['contacted', 'Contacted'], ['booked', 'Booked'], ['won', 'Won'], ['lost', 'Lost']];
+  var DEF_REPLIES = ['Thanks for reaching out. I can come take a look this week. What day works?', 'Got your message. Please send photos of the damage and your policy page when you can.', 'Checking in on your claim. Anything new from your insurance company?', 'Your claim deadline is coming up. Can we talk today?'];
+  function replies() { var s = st(), r = s && s.ME && s.ME.settings && s.ME.settings.saved_replies; return r && r.length ? r : DEF_REPLIES; }
+  function tagsOf(l) { var q = String(l.question || ''), t = /Town: ([^\n]*)/.exec(q), w = /What happened: ([^\n]*)/.exec(q), o = []; if (w && w[1] && w[1] !== '-') o.push(w[1].trim()); if (t && t[1] && t[1] !== '-') o.push(t[1].trim()); return o; }
   function openPipe(stage) {
     if (!isPro()) { upgrade(); return; }
     S.stage = stage || S.stage || 'all';
     shell('pipe', '', '<p class="s">Loading</p>');
-    api('GET', '/api/app/leads' + (S.stage !== 'all' ? '?stage=' + S.stage : '')).then(function (j) {
+    Promise.all([api('GET', '/api/app/leads' + (S.stage !== 'all' ? '?stage=' + S.stage : '')), api('GET', '/api/app/followups')]).then(function (a) {
+      var j = a[0], fu = a[1];
       if (!j || !j.ok) { shell('pipe', '', '<p class="s">' + hx((j && j.error) || 'Could not load') + '</p>'); return; }
-      var tabs = '<div class="tp" style="margin-bottom:8px">' + [['all', 'All']].concat(STG).map(function (t) { return '<button data-tstage="' + t[0] + '" class="' + (S.stage === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
-      var KIND = { intake: 'Intake', ask: 'Question', jogger: 'Checklist' };
-      var h = tabs + (j.leads.length ? j.leads.map(function (l) {
+      var all = {}; j.leads.forEach(function (l) { tagsOf(l).forEach(function (x) { all[x] = 1; }); });
+      var tagList = Object.keys(all).sort(), cur = S.tag && all[S.tag] ? S.tag : '';
+      var leads = cur ? j.leads.filter(function (l) { return tagsOf(l).indexOf(cur) >= 0; }) : j.leads;
+      var tabs = '<div class="tp" style="margin-bottom:6px">' + [['all', 'All']].concat(STG).map(function (t) { return '<button data-tstage="' + t[0] + '" class="' + (S.stage === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
+      var tg = tagList.length ? '<div class="tp" style="margin-bottom:8px">' + tagList.map(function (x) { return '<button data-ttag="' + hx(x) + '" class="' + (cur === x ? 'on' : '') + '">' + hx(x) + '</button>'; }).join('') + '</div>' : '';
+      var fh = fu && fu.ok && fu.count ? '<div class="c"><b>Follow up</b><small>' + fu.count + ' waiting</small>' + fu.items.slice(0, 5).map(function (f) { return '<div class="r"><span style="flex:1;min-width:0;align-self:center;font-size:13px">' + hx(String(f.name || '').split(' ')[0]) + ' ' + f.days + 'd</span>' + (f.text_link ? '<a class="b g" href="' + hx(f.text_link) + '">Text</a>' : '') + (f.mail_link ? '<a class="b" href="' + hx(f.mail_link) + '">Email</a>' : '') + '</div>'; }).join('') + '</div>' : '';
+      var KIND = { intake: 'Intake', ask: 'Question', jogger: 'Checklist' }, RP = replies();
+      var h = fh + tabs + tg + (leads.length ? leads.map(function (l) {
+        var first = String(l.name || '').split(' ')[0], sm = function (body) { return encodeURIComponent(body.replace(/\{name\}/g, first)); };
         var contact = (l.phone ? '<a class="b g" href="tel:+1' + hx(l.phone) + '">Call</a><a class="b" href="sms:+1' + hx(l.phone) + '">Text</a>' : '') + (l.email ? '<a class="b" href="mailto:' + hx(l.email) + '">Email</a>' : '');
+        var rp = (l.phone || l.email) ? '<details><summary>Saved replies</summary>' + RP.map(function (r) { return '<div class="r"><span style="flex:1;min-width:0;font-size:13px">' + hx(r) + '</span>' + (l.phone ? '<a class="b" href="sms:+1' + hx(l.phone) + '?&body=' + sm(r) + '">Text</a>' : '') + (l.email ? '<a class="b" href="mailto:' + hx(l.email) + '?body=' + sm(r) + '">Email</a>' : '') + '</div>'; }).join('') + '</details>' : '';
         return '<div class="c"><b>' + hx(l.name || 'Someone') + '</b><small>' + hx(KIND[l.kind] || l.kind) + ' &middot; ' + hx(day(l.created_at)) + '</small>' + (l.question ? '<details><summary>Her words</summary><small style="color:inherit;white-space:pre-line">' + hx(String(l.question).slice(0, 600)) + '</small></details>' : '') +
-          '<div class="r">' + contact + '</div><div class="tp" style="margin-top:6px">' + STG.map(function (t) { return '<button data-tlead="' + l.id + '" data-tto="' + t[0] + '" class="' + (l.stage === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div></div>';
+          '<div class="r">' + contact + '</div>' + rp + '<div class="tp" style="margin-top:6px">' + STG.map(function (t) { return '<button data-tlead="' + l.id + '" data-tto="' + t[0] + '" class="' + (l.stage === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div></div>';
       }).join('') : '<p class="s">None yet</p>');
-      shell('pipe', 'Every lead from your pages and forms lands here, from new to won. Tap a stage to move it; call, text or email from the card.', h);
+      h += '<details style="margin-top:8px"><summary>Edit replies</summary><textarea id="trep" maxlength="2400" style="height:80px">' + hx(RP.join('\n')) + '</textarea><div class="r"><button class="b g" data-trepsave>Save</button></div></details>';
+      shell('pipe', 'Every lead from your pages and forms lands here, from new to won. Tap a stage to move it, or a tag (damage type or town) to filter. Call, text or email from the card, with a saved reply if you like. A lead that sits too long shows under Follow up: nothing is sent unless you tap.', h);
     });
   }
 
@@ -98,8 +110,8 @@
       S.lib = j;
       var sub = (j.pro ? 'Every lesson is open.' : (j.free_left ? 'You have one new lesson to open this week.' : 'You have used this week\'s lesson. A new one opens Monday, or Pro opens them all.')) + ' Ezekiel reads every answer to the first-year question at the bottom.';
       var h = j.lessons.map(function (l) {
-        var stt = l.open ? (l.read ? 'Read' : 'Open') : (l.soon ? 'Founders first' : (j.pro ? '' : 'Locked'));
-        return '<div class="c"><div class="row" data-tlesson="' + hx(l.id) + '"><div><b>' + hx(SHORT[l.id] || l.title) + '</b><small>' + l.min + ' min &middot; ' + (l.new ? 'New &middot; ' : '') + stt + '</small></div><span>&rsaquo;</span></div><div class="body" data-tbody="' + hx(l.id) + '" hidden></div></div>';
+        var stt = l.open ? (l.read ? 'Read' : 'Open') : (j.pro ? '' : 'Locked');
+        return '<div class="c"><div class="row" data-tlesson="' + hx(l.id) + '"><div><b>' + hx(SHORT[l.id] || l.title) + '</b><small>' + l.min + ' min &middot; ' + (l.soon ? 'Founders' : (l.new ? 'New &middot; ' : '') + stt) + '</small></div><span>&rsaquo;</span></div><div class="body" data-tbody="' + hx(l.id) + '" hidden></div></div>';
       }).join('');
       h += '<p class="lb">First year</p><div class="c"><textarea id="tans" maxlength="2000" placeholder="What do you wish somebody had told you your first year?"></textarea><div class="r"><button class="b g" data-tans>Send</button>' + (j.question.answered ? '<small style="align-self:center;color:#22C55E">Thanks</small>' : '') + '</div></div>';
       shell('lib', sub, h);
@@ -207,6 +219,8 @@
     if ((q = t.closest('[data-tnp]'))) { if (!real()) return; var k = q.dataset.tnp; if (k === 'pipe') openPipe(); else if (k === 'lib') openLib(); else if (k === 'rem') openRem(); else openWeb(); return; }
     var v = document.getElementById('tnpv'); if (!v || !v.contains(t)) return;
     if (t.closest('[data-thelp]')) { var hp = document.getElementById('thelp'); if (hp) hp.hidden = !hp.hidden; return; }
+    if ((q = t.closest('[data-ttag]'))) { S.tag = S.tag === q.dataset.ttag ? '' : q.dataset.ttag; openPipe(S.stage); return; }
+    if (t.closest('[data-trepsave]')) { var ta = document.getElementById('trep'), L = ta ? ta.value.split('\n').map(function (x) { return x.trim().slice(0, 300); }).filter(Boolean).slice(0, 8) : []; api('PUT', '/api/app/me', { settings: { saved_replies: L } }).then(function (j) { if (j && j.ok) { try { if (typeof window.__ct.hydrate === 'function') window.__ct.hydrate(j); } catch (e) {} var s2 = st(); if (s2 && s2.ME && s2.ME.settings) s2.ME.settings.saved_replies = L; say('Saved'); } else say((j && j.error) || 'Could not save'); }); return; }
     if ((q = t.closest('[data-tstage]'))) { openPipe(q.dataset.tstage); return; }
     if ((q = t.closest('[data-tlead]'))) { api('POST', '/api/app/leads/' + q.dataset.tlead + '/stage', { stage: q.dataset.tto }).then(function (j) { if (j && j.ok) { q.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === q); }); say('Moved to ' + q.textContent); } else say((j && j.error) || 'Could not move it'); }); return; }
     if ((q = t.closest('[data-tlesson]'))) { toggleLesson(q.dataset.tlesson); return; }
