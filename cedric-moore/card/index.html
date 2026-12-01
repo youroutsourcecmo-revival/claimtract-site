@@ -351,7 +351,7 @@ function ctPost(o) { try { if (window.parent && window.parent !== window) window
     if (!CT_LIVE.sid) CT_LIVE.sid = 'sc_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     if (a) a.sid = CT_LIVE.sid; return CT_LIVE.sid;
   }
-  function ctLiveVid() { try { let v = localStorage.getItem('ct_wv'); if (!v) { v = 'wv' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem('ct_wv', v); } return v; } catch (e) { return undefined; } }
+  function ctLiveVid() { try { /* Lane C: ONE visitor id for the page and the widget (same site, same storage), so her page visits, shares and widget taps are one person */ let v = localStorage.getItem('ct_vid') || localStorage.getItem('ct_wv'); if (!v) { v = 'v' + Math.random().toString(36).slice(2, 12); } localStorage.setItem('ct_vid', v); localStorage.setItem('ct_wv', v); return v; } catch (e) { return undefined; } }
   function ctLiveSend(o) {
     if (CT_DEMO || !o || !CT_LIVE_EV[o.ev]) return;
     const b = { adjuster: ADJ, sid: ctLiveSid(), ev: o.ev };
