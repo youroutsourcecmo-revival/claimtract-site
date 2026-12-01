@@ -35,10 +35,13 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#0F
 @keyframes ctGenieIn{0%{transform:scale(0.03,0.02);opacity:0}45%{transform:scale(0.55,0.3) skewX(-10deg);opacity:0.9}100%{transform:none;opacity:1}}
 @keyframes ctGenieUp{0%{transform:scale(0.04,0.02);opacity:0}45%{transform:scale(0.45,0.35) skewX(8deg);opacity:0.85}100%{transform:none;opacity:1}}
 @keyframes ctFade{from{opacity:0}to{opacity:1}}
+.ctWide .ctRoot{max-width:none!important}
+@media(min-width:760px){.ctWide .ctVid{max-width:640px;margin:0 auto}.ctWide .ctList{display:grid!important;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start;padding:14px 22px!important}.ctWide .ctList>*:not(.ctDr){grid-column:1/-1}}
+@media(min-width:1000px){.ctWide .ctList{grid-template-columns:1fr 1fr 1fr}}
 @keyframes ctIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </helmet>
-<div data-chat="{{chatOn}}" style="width:100%;max-width:480px;margin:0 auto;min-height:100vh;box-sizing:border-box;background:{{pageBg}};transition:background 0.5s ease;font-family:Inter,system-ui,sans-serif;color:#17212B;display:flex;flex-direction:column">
+<div class="ctRoot" data-chat="{{chatOn}}" style="width:100%;max-width:480px;margin:0 auto;min-height:100vh;box-sizing:border-box;background:{{pageBg}};transition:background 0.5s ease;font-family:Inter,system-ui,sans-serif;color:#17212B;display:flex;flex-direction:column">
 <sc-if value="{{genie}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position:fixed;left:50%;top:44px;width:100%;max-width:480px;transform:translateX(-50%);z-index:40;pointer-events:none"><img src="/assets/card/ah-poster.jpg" alt="" style="width:100%;display:block;transform-origin:calc(100% - 60px) -26px;animation:ctGenie 0.75s cubic-bezier(.55,0,.75,.2) forwards"></div>
 </sc-if>
@@ -115,7 +118,7 @@ Public Adjuster</a>
 
 <div style="padding:{{dockPad}};display:flex;flex-direction:column;gap:{{dockGap}};transition:padding 0.55s cubic-bezier(.4,0,.2,1)">
 <div style="max-height:{{videoMax}};overflow:hidden;transition:max-height 0.55s cubic-bezier(.4,0,.2,1)">
-<div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:0;overflow:hidden;background:#FFFFFF;border:0">
+<div class="ctVid" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:0;overflow:hidden;background:#FFFFFF;border:0">
 <sc-if value="{{ahPlaying}}" hint-placeholder-val="{{ true }}">
 <video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls playsInline preload="metadata" onEnded="{{endVideo}}" onPlay="{{vidPlay}}" style="width:100%;height:100%;object-fit:cover;display:block;background:#FFFFFF"></video>
 </sc-if>
@@ -144,7 +147,7 @@ Public Adjuster</a>
 </div>
 
 </div>
-<div style="padding:12px;display:flex;flex-direction:column;gap:8px">
+<div class="ctList" style="padding:12px;display:flex;flex-direction:column;gap:8px">
 <sc-if value="{{noneOpen}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{rotEven}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:4px 6px 6px;opacity:{{fadeOp}};transition:opacity 0.4s ease;animation:ctFade 0.6s ease both">
@@ -162,7 +165,7 @@ Public Adjuster</a>
 </sc-if>
 </sc-if>
 <sc-for list="{{drawers}}" as="dr" hint-placeholder-count="9">
-<div style="display:{{dr.show}};border-bottom:{{dr.rule}};overflow:hidden;opacity:{{dr.fo}};transition:opacity 0.4s ease">
+<div class="ctDr" style="grid-column:{{dr.gc}};display:{{dr.show}};border-bottom:{{dr.rule}};overflow:hidden;opacity:{{dr.fo}};transition:opacity 0.4s ease">
 <sc-if value="{{dr.closed}}" hint-placeholder-val="{{ true }}">
 <button onClick="{{dr.check}}" role="checkbox" aria-checked="{{dr.ck}}" style="width:100%;min-height:36px;border:0;background:transparent;display:flex;align-items:center;gap:10px;padding:4px 2px;text-align:left;cursor:pointer;color:#17212B">
 <span aria-hidden="true" style="width:18px;height:18px;flex:none;border-radius:5px;border:2px solid {{dr.boxLine}};background:{{dr.boxBg}};display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:12px;font-weight:800;line-height:1">{{dr.tick}}</span>
@@ -323,6 +326,7 @@ function hintsFor(q, open) {
 const ADJ = "cedric-moore";
 function ctPost(o) { try { if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ ct: 1 }, o), '*'); } catch (e) {} }
 const CT_DEMO = /[?&]demo=1/.test(location.search);
+if (/[?&]embed=1/.test(location.search)) { try { document.documentElement.classList.add('ctWide'); } catch (e) {} }
 setTimeout(() => ctPost({ ev: 'open' }), 300);
 const LIC = "W111111"; // adjuster's Florida license number, filled per adjuster
 const SETS = [["What is a public adjuster?", "PROBABLY NOTHING, RIGHT?", "Did any of these happen at your house?", "Tap the ones you remember to see if you may be owed huge sums of money right now and not even know it."]];
@@ -601,7 +605,7 @@ class Component extends DCLogic {
         const ASK = [];
         const open = s.open === i; const ln = open ? s.line : null;
         const op = ln === 'Something else' ? ['Every house is different, so let\'s see if yours qualifies.', 'Tell me what you noticed, in your own words.'] : (dr.op[ln] || []);
-        return { show: (s.open < 0 || open) ? 'block' : 'none', closed: !open, fo: (s.fading >= 0 && s.fading !== i) ? '0' : '1', rule: open ? '0' : '1px solid #E4E1D8', ask: ASK[i] || "What's going on with your home?",
+        return { gc: open ? '1 / -1' : 'auto', show: (s.open < 0 || open) ? 'block' : 'none', closed: !open, fo: (s.fading >= 0 && s.fading !== i) ? '0' : '1', rule: open ? '0' : '1px solid #E4E1D8', ask: ASK[i] || "What's going on with your home?",
           n: i + 1, label: dr.label, arc: dr.arc, sub: dr.sub, open: open, arrow: open ? '\u25B2' : '\u25BC',
           ck: (s.chk || []).indexOf(i) >= 0 ? 'true' : 'false', tick: (s.chk || []).indexOf(i) >= 0 ? '\u2713' : '', boxBg: (s.chk || []).indexOf(i) >= 0 ? THEMES[s.theme || 0][1] : '#FFFFFF', boxLine: (s.chk || []).indexOf(i) >= 0 ? THEMES[s.theme || 0][1] : '#C3C8CF',
           check: () => { this.unlock(); const c = (this.state.chk || []).slice(); const k = c.indexOf(i); if (k >= 0) c.splice(k, 1); else c.push(i); if (k < 0) ctPost({ ev: 'check', label: dr.label }); this.setState({ chk: c }); },
