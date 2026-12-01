@@ -411,7 +411,7 @@ class Component extends DCLogic {
   rescue() { const tk = (this.tk = (this.tk || 0) + 1); this.flowGo('ask', tk); }
   openCam() {
     try { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.setAttribute('capture', 'environment'); i.style.display = 'none';
-      i.onchange = () => { if (i.files && i.files[0]) { const f = i.files[0]; let u = ''; try { u = URL.createObjectURL(f); } catch (e) {} this.photos = (this.photos || []).concat([f]); this.setState({ want: null, flowEnd: null, flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: '', img: u }]) }); try { window.ctSendPhoto && window.ctSendPhoto(f, this.sid); } catch (e) {} this.aiTurn('[Photo sent]', () => this.rescue(), true); } try { i.remove(); } catch (e) {} };
+      i.onchange = () => { if (i.files && i.files[0]) { const f = i.files[0]; let u = ''; try { u = URL.createObjectURL(f); } catch (e) {} this.photos = (this.photos || []).concat([f]); this.setState({ want: null, flowEnd: null, flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: '', img: u }]) }); try { window.ctSendPhoto && window.ctSendPhoto(f, this.sid); } catch (e) {} this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue(), true); } try { i.remove(); } catch (e) {} };
       document.body.appendChild(i); i.click(); } catch (e) {}
   }
   choose(label, next) {
@@ -448,7 +448,7 @@ class Component extends DCLogic {
       setTimeout(() => { if (this.tk !== tk) return; this.setState({ flowTyping: false, flowOpts: opts, thread: (this.state.thread || []).concat([{ me: false, t: nudge }]) }); this.say(nudge); }, 1500);
     }
   }
-  sendPhoto() { if (this.state.want !== 'photo') return; if (this.state.wantNext === null) { this.aiTurn('[Photo sent]', () => this.rescue()); return; } this.flowPick('Photo sent', this.state.wantNext); }
+  sendPhoto() { if (this.state.want !== 'photo') return; if (this.state.wantNext === null) { this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue()); return; } this.flowPick('Photo sent', this.state.wantNext); }
   pickLine(l) { this.unlock(); this.hush(); const start = TREE.starts[l] || ('test_' + ['roof', 'sink', 'appl', 'toilet', 'ac', 'smell', 'floor'][this.state.open]); const tk = (this.tk = (this.tk || 0) + 1);
     this.setState({ line: l, flow: true, thread: [], flowOpts: [], flowEnd: null, flowTyping: false, want: null });
     setTimeout(() => { if (this.tk !== tk) return; if (this.ai === false) this.flowGo(start, tk); else this.aiTurn(null, () => { const t2 = (this.tk = (this.tk || 0) + 1); this.flowGo(start, t2); }); }, 450); }
