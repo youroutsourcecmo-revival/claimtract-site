@@ -334,7 +334,7 @@ function watchPage(){if(/[?&]binder=1/.test(location.search)){setTimeout(functio
 
 
 /* Curiosity triggers -> the conversion widget (Ezekiel 12/1 23:30). Every black article bar becomes a trigger.
-   Tapping one opens the live widget (/engine/) right there; the others stop being triggers and point to it.
+   Tapping one opens the live widget (/<slug>/card/) right there; the others stop being triggers and point to it.
    The widget is one page embedded live, so every widget change shows up here automatically. */
 function cwInit(){if(cwInit.on)return;if(!/^cedric/.test(SLUG))return;cwInit.on=1;
  var P=['Ever since that storm, I\'ve wondered about my roof.','I found water under my kitchen sink.','The fridge or washer line leaked once.','The toilet or tub ran over once.','There\'s a stain on my ceiling near the AC.','Spots came back after I cleaned them.','A spot on the floor feels soft or warm.','The power went out and our food spoiled.'];
@@ -346,14 +346,18 @@ function cwInit(){if(cwInit.on)return;if(!/^cedric/.test(SLUG))return;cwInit.on=
   a.querySelector('.ctw-t').addEventListener('click',function(){activate(a)})}
  function goto(a){a.className='ctw';a.innerHTML='<button type="button" class="ctw-g">Your chat with '+who+'\'s assistant is open. Take me there</button>';a.querySelector('.ctw-g').addEventListener('click',function(){if(open)open.scrollIntoView({behavior:'smooth',block:'start'})})}
  function activate(a){if(open)return;open=a;ev('widget_open',{at:+a.dataset.ctw});
-  a.innerHTML='<div class="ctw-o"><iframe title="Chat with '+who+'\'s assistant" src="/engine/?embed=1" allow="camera; autoplay; clipboard-write"></iframe></div><div class="ctw-c"><button type="button">Close &#9652;</button></div><button type="button" class="ctw-r" hidden>Reopen my chat with '+who+'\'s assistant &#9662;</button>';
+  a.innerHTML='<div class="ctw-o"><iframe title="Chat with '+who+'\'s assistant" src="/'+esc(SLUG)+'/card/?embed=1" allow="camera; autoplay; clipboard-write"></iframe></div><div class="ctw-c"><button type="button">Close &#9652;</button></div><button type="button" class="ctw-r" hidden>Reopen my chat with '+who+'\'s assistant &#9662;</button>';
   var o=a.querySelector('.ctw-o'),cl=a.querySelector('.ctw-c'),r=a.querySelector('.ctw-r');
   cl.querySelector('button').addEventListener('click',function(){o.hidden=true;cl.hidden=true;r.hidden=false});
   r.addEventListener('click',function(){o.hidden=false;cl.hidden=false;r.hidden=true});
   [].forEach.call(document.querySelectorAll('.ctw'),function(b){if(b!==a)goto(b)});
   setTimeout(function(){var y=a.getBoundingClientRect().top+scrollY-72;scrollTo({top:y,behavior:'smooth'})},60)}
  function scan(){[].forEach.call(document.querySelectorAll('aside.abrk'),function(a){if(open)goto(a);else trig(a)})}
- scan();try{new MutationObserver(function(){if(document.querySelector('aside.abrk'))scan()}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
+ scan();try{new MutationObserver(function(){if(document.querySelector('aside.abrk'))scan()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ /* The page's share buttons send the conversion widget, not the article (Ezekiel 12/1 23:39) */
+ var W=location.origin+'/'+SLUG+'/card/?s=share&r='+encodeURIComponent(vid()),RE=new RegExp('https%3A%2F%2F[^&]*?%2F'+SLUG+'(?:%2F[\\w-]*)*(?:%2F)?','gi'),RR=new RegExp('https?://[^\'"\\s]*?/'+SLUG+'(?:/[\\w-]*)*/?','gi');
+ [].forEach.call(document.querySelectorAll('.hsh-g a'),function(a){var h=a.getAttribute('href')||'';a.setAttribute('href',h.replace(RE,encodeURIComponent(W)).replace(RR,W));var oc=a.getAttribute('onclick');if(oc)a.setAttribute('onclick',oc.replace(RR,W))});
+ var mb=document.getElementById('hshMms');if(mb){var nb=mb.cloneNode(true);mb.parentNode.replaceChild(nb,mb);nb.addEventListener('click',function(e){e.preventDefault();var t='This made me think of you. It\'s from '+NAME+', a public adjuster: ';ev('msg_share',{via:'widget_text'});if(navigator.share){navigator.share({text:t,url:W}).catch(function(){})}else location.href='sms:?&body='+encodeURIComponent(t+W)})}}
 
 /* Get a quick answer (Pro, tool 34): photos + question + how to reply. Demoed on sample pages. Contact required; photos expire in 24h (Ezekiel 11/29) */
 function qaInit(){if(!SAMPLE||qaInit.on)return;qaInit.on=1;var re=/(text\s.*a\s*photo|text a photo)/i;

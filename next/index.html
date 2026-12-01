@@ -128,7 +128,7 @@ details.cd .qa b{color:var(--text)}
    </div>
    <div class="pc">
     <span class="badge"><i class="dot"></i>LIVE DEMO · TAP LIKE A HOMEOWNER</span>
-    <div class="phone"><div class="scr"><iframe id="w" title="ClaimTract conversion widget demo" src="/engine/?demo=1" allow="camera; autoplay"></iframe></div></div>
+    <div class="phone"><div class="scr"><iframe id="w" title="ClaimTract conversion widget demo" src="/cedric-moore/card/?demo=1" allow="camera; autoplay"></iframe></div></div>
     <button class="reset" id="reset">Start over</button>
    </div>
    <aside class="office" aria-live="polite">
@@ -183,7 +183,7 @@ details.cd .qa b{color:var(--text)}
  document.getElementById('cedGo').onclick=function(){var i=document.getElementById('cedIn');cedSend(i.value);i.value=''};
  document.getElementById('cedIn').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();cedSend(this.value);this.value=''}};
  document.querySelectorAll('.ced-q button').forEach(function(b){b.onclick=function(){cedSend(b.getAttribute('data-t'))}});
- document.getElementById('reset').onclick=function(){var w=document.getElementById('w');w.src='/engine/?demo=1&r='+Date.now();feed.innerHTML='<li class="empty">Waiting for someone to open your widget…</li>';heat=0;pics=0;t0=Date.now();g.style.width='0';tl.textContent='—';tl.style.color='';lc.classList.remove('on');offer.classList.remove('on');offer.disabled=false;offer.textContent='Offer to talk';delete offer.dataset.join;document.getElementById('ced').classList.remove('on')};
+ document.getElementById('reset').onclick=function(){var w=document.getElementById('w');w.src='/cedric-moore/card/?demo=1&r='+Date.now();feed.innerHTML='<li class="empty">Waiting for someone to open your widget…</li>';heat=0;pics=0;t0=Date.now();g.style.width='0';tl.textContent='—';tl.style.color='';lc.classList.remove('on');offer.classList.remove('on');offer.disabled=false;offer.textContent='Offer to talk';delete offer.dataset.join;document.getElementById('ced').classList.remove('on')};
 })();
 </script>
 </body>

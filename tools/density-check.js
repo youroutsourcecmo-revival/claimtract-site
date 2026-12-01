@@ -4,7 +4,7 @@
 const {chromium}=require('playwright');
 const B='http://localhost:8088',b64=t=>Buffer.from(t).toString('base64url');
 const PAGES=[
- ['Engine','/engine/'],['Engine Jane','/engine/?to=Jane'],['Website','/cedric-moore/'],['Answer page','/cedric-moore/cash-the-check/'],
+ ['Engine','/cedric-moore/card/'],['Engine Jane','/cedric-moore/card/?to=Jane'],['Website','/cedric-moore/'],['Answer page','/cedric-moore/cash-the-check/'],
  ['Card: running late','/cedric-moore/?m=late&to=Mary&t='+b64('Running about 15 minutes behind. See you shortly.')],
  ['Card: thanks','/cedric-moore/?m=thanks&to=Mary&t='+b64('Thanks for having me out today, Mary. I will be in touch as soon as I hear back.')],
  ['Card: shared','/cedric-moore/?watch=video&s=share&to=Janet&via=Mary'],
