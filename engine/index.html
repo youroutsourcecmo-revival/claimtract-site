@@ -222,6 +222,9 @@ Public Adjuster</a>
 </div>
 </sc-if>
 </sc-for>
+<sc-if value="{{camChip}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{openCamera}}" aria-label="Take a photo" style="align-self:flex-start;margin-left:32px;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 8px;border:0;border-radius:20px;background:{{cP}};color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer;animation:ctIn 0.35s ease both,ctPulse 1.6s 0.4s 3"><span style="width:28px;height:28px;border-radius:14px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span>Take a photo</button>
+</sc-if>
 <sc-if value="{{flowTyping}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;animation:ctIn 0.35s ease both">
 <img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
@@ -392,7 +395,7 @@ class Component extends DCLogic {
       if (this.tk !== tk) return;
       const last = parts[parts.length - 1] || ''; const low = rep.toLowerCase();
       if (/anyone else who might be interested/.test(low)) { this.setState({ busy: false, flowEnd: 'share' }); try { window.ctInstall && window.ctInstall.soon(6000); } catch (e) {} return; }
-      if (/\b(photo|picture|pic)\b/.test(low) && /\?|send|snap|take/.test(low)) { this.setState({ busy: false, want: 'photo', wantNext: null, flowEnd: 'camera', flowOpts: [['Yes', '__cam'], ['No', '__nocam']] }); return; }
+      if (/\b(photo|picture|pic)\b/.test(low) && /\?|send|snap|take/.test(low)) { this.setState({ busy: false, want: 'photo', wantNext: null, flowEnd: 'camera', flowOpts: [] }); return; }
       const q = (last.match(/[^.!?]*\?\s*$/) || [''])[0].trim();
       const yn = /^(is|are|do|does|did|has|have|had|would|could|can|was|were|will|should)\b/i.test(q);
       this.setState({ busy: false, flowOpts: [] });
@@ -479,7 +482,7 @@ class Component extends DCLogic {
       lblEven: !ah || rot % 2 === 0, lblOdd: ah && rot % 2 === 1,
       noneOpen: s.open < 0,
       notHidden: !(s.hidden || s.scrolledDown) && s.open < 0, hiddenV: !!(s.hidden || s.scrolledDown) && s.open < 0,
-      preChat: s.open < 0, inChat: s.open >= 0, lic: LIC, genie: !!s.genie,
+      preChat: s.open < 0, inChat: s.open >= 0, camChip: s.want === 'photo' && s.wantNext === null && !s.busy, openCamera: () => this.openCam(), lic: LIC, genie: !!s.genie,
       credOn: !!s.cred, credOpen: () => this.setState({ cred: true }), credOpenA: (e) => { try { e && e.preventDefault && e.preventDefault(); } catch (x) {} this.setState({ cred: true }); }, credClose: () => this.setState({ cred: false }), credToPa: () => { this.hush(); this.setState({ cred: false, vm: 'pa', vmOut: false }); },
       vmOn: !!s.vm, vmAh: s.vm === 'ah', vmPa: s.vm === 'pa', vmTitle: s.vm === 'pa' ? 'What is a public adjuster?' : 'Attention homeowner!', vmOther: s.vm === 'pa' ? 'Attention homeowner!' : 'What is a public adjuster?',
       vmOpen: () => { this.hush(); this.setState({ vm: 'ah', vmOut: false }); }, vmAnim: s.vmOut ? 'ctGenie 0.45s cubic-bezier(.55,0,.75,.2) forwards' : 'ctGenieIn 0.6s cubic-bezier(.25,.8,.45,1) both', vmClose: () => { try { document.querySelectorAll('video').forEach((v) => v.pause()); } catch (e) {} this.setState({ vmOut: true }); setTimeout(() => this.setState({ vm: null, vmOut: false }), 450); }, vmSwap: () => this.setState({ vm: s.vm === 'pa' ? 'ah' : 'pa' }),
@@ -487,7 +490,7 @@ class Component extends DCLogic {
       audState: s.aud || 'not started',
       ...(() => { const T = THEMES[s.theme || 0]; return { cP: T[1], cL: T[2], cLt: T[3], cA: T[4], cPd: T[5], cBd: T[6], cT: T[7] }; })(),
       themes: THEMES.map((T, k) => ({ name: T[0], c: T[1], ring: (s.theme || 0) === k ? '#17212B' : '#FFFFFF', pick: () => this.setState({ theme: k }) })),
-      ph: s.want === 'contact' ? 'Your name and best number' : (s.want === 'text' ? 'Type your answer' : (s.want === 'photo' ? 'Tap the camera to send a photo' : 'Message Esther')),
+      ph: s.want === 'contact' ? 'Your name and best number' : (s.want === 'text' ? 'Type your answer' : (s.want === 'photo' ? 'Or type a message' : 'Message Esther')),
       send: () => this.sendTyped(), vidPlay: () => this.hush(), cam: () => { if (this.state.want === 'photo' && this.state.wantNext === null) this.openCam(); else this.sendPhoto(); },
       muteIcon: s.muted ? 'M4 9v6h4l5 4V5L8 9H4zM16 9l5 6M21 9l-5 6' : 'M4 9v6h4l5 4V5L8 9H4zM16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13', muteLabel: s.muted ? 'Turn Esther\'s voice on' : 'Mute Esther',
       toggleMute: () => { const m = !this.state.muted; if (m) this.hush(); this.setState({ muted: m }); },
