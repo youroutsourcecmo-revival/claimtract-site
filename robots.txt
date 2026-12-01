@@ -4,3 +4,4 @@ Disallow: /README.md
 
 Sitemap: https://claimtract.app/sitemap.xml
 Disallow: /welcome/
+Sitemap: https://claimtract.app/sitemap-pages.xml
