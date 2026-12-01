@@ -62,7 +62,7 @@ button{font:inherit;font-size:14px;cursor:pointer}
 </head>
 <body>
 <div class="app" id="app">
- <header class="hd"><b id="nm">Your binder</b><button id="call" hidden>Call</button><button class="v" id="vcall" hidden>Video</button></header>
+ <header class="hd"><b id="nm">Your binder</b><button id="call">Call</button><button class="v" id="vcall">Video</button></header>
  <dl class="fx" id="facts"></dl>
  <nav class="tabs" id="tabs">
   <button data-t="chat" class="on">Chat</button><button data-t="photos">Photos</button><button data-t="letters">Letters</button><button data-t="calls">Calls</button>
@@ -130,14 +130,16 @@ button{font:inherit;font-size:14px;cursor:pointer}
   start:function(o,v){return post('/api/binder/claim/call/start',{offer:o,video:!!v})},answer:function(c,a){return post('/api/binder/claim/call/answer',{call:c,answer:a})},
   sendIce:function(c,x){return post('/api/binder/claim/call/ice',{call:c,cand:x})},end:function(c){return post('/api/binder/claim/call/end',{call:c})},
   poll:function(c,s){return cget('?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)+'&call='+c+'&since='+(s||0))}};
- function dial(v){if(!window.CTRTC||!D)return;window.CTRTC.sound.unlock();window.CTRTC.dial(AD,{video:v,name:D.adjuster.first})}
+ function info(){if(!D)return {};var f=D.claim,fn=D.adjuster.first;return {rows:[['Adjuster',fn],['Claim',f.title],['Insurance',f.carrier],['Date of loss',f.loss_date],['Stands',f.stands],['Items',String(D.items.length)]],
+  chat:D.timeline.filter(function(m){return m.kind==='msg'||(!m.kind&&m.text)}).slice(-3).map(function(m){return (m.who==='homeowner'?'You':m.who==='adjuster'?fn:'Helper')+': '+m.text}),photos:D.photos.map(function(p){return p.url})}}
+ function dial(v){if(!window.CTRTC||!D)return;window.CTRTC.sound.unlock();window.CTRTC.dial(AD,{video:v,name:D.adjuster.first,info:info})}
  $('call').onclick=function(){dial(false)};$('vcall').onclick=function(){dial(true)};
- function inc(){if(document.hidden||!window.CTRTC||window.CTRTC.busy()||!D)return;cget('?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)).then(function(j){if(j&&j.ok&&j.incoming&&!window.CTRTC.busy())window.CTRTC.ring(AD,{call:j.incoming.call,kind:j.incoming.kind,offer:j.incoming.offer,name:D.adjuster.first})})}
+ function inc(){if(document.hidden||!window.CTRTC||window.CTRTC.busy()||!D)return;cget('?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)).then(function(j){if(j&&j.ok&&j.incoming&&!window.CTRTC.busy())window.CTRTC.ring(AD,{call:j.incoming.call,kind:j.incoming.kind,offer:j.incoming.offer,name:D.adjuster.first,info:info})})}
  setInterval(inc,3000);
  try{localStorage.setItem('ct_cb',JSON.stringify({c:C,k:K}))}catch(e){}
  load();setInterval(function(){if(!document.hidden)load()},12000);
 })();
 </script>
-<script src="/assets/ct-rtc.js?v=1"></script>
+<script src="/assets/ct-rtc.js?v=2"></script>
 </body>
 </html>
