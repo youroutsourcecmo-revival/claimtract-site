@@ -43,21 +43,21 @@
   var LN = null, timer = null, sheet = null;
   function cf(t) { var w = String(t || '').trim().split(/\s+/); return w.length > 4 ? w.slice(0, 4).join(' ') + '\u2026' : w.join(' '); } // Dec 2 0400: the card keeps to 6 words (density law); the full headline is in Chats and on tap
   function rowHtml(r, pro) {
-    var head = pro ? (r.who ? esc(r.who) : r.topic ? esc(cap(r.topic)) : 'Someone in your widget') : (r.lead ? esc(r.who || 'New lead') + ' left her number' : 'Someone is in your widget');
+    var head = pro ? (r.who ? esc(r.who) : r.topic ? esc(cap(r.topic)) : 'Someone at your front desk') : (r.lead ? esc(r.who || 'New lead') + ' left her number' : 'Someone walked up to your front desk');
     var bits = [];
     if (r.asked) bits.push('<span class="lnask">Asked for you</span>');
     if (pro && r.who && r.topic) bits.push(esc(cap(r.topic)));
     if (pro && r.town) bits.push(esc(r.town));
     if (pro && r.photos) bits.push(r.photos + ' photo' + (r.photos > 1 ? 's' : ''));
     if (pro && r.came_back) bits.push('came back');
-    if (!pro && !bits.length) bits.push(r.heat >= 3 ? 'She tapped a box or wrote' : r.heat === 2 ? 'She opened your widget' : 'She is reading');
+    if (!pro && !bits.length) bits.push(r.heat >= 3 ? 'She tapped a box or wrote' : r.heat === 2 ? 'She opened your front desk' : 'She is reading');
     return '<div class="lnr" role="button" tabindex="0" data-lns="' + esc(r.sid) + '"><span class="lnt h' + r.heat + '">' + esc(r.tag || 'NEW') + '</span><div class="lntx"><b>' + head + '</b><small>' + bits.join(' · ') + '</small>' + (r.came_from ? '<small class="lncf" title="came from: ' + esc(r.came_from) + '">came from: ' + esc(cf(r.came_from)) + '</small>' : '') + '</div><time>' + ago(r.mins) + '</time></div>';
   }
   function draw() {
     var el = document.getElementById('lnow'); if (!el || !LN) return;
     var pro = !!LN.pro, live = LN.live || [], leads = LN.leads || [];
-    var h = '<div class="lnc"><div class="lnh"><span class="lnd' + (live.length ? '' : ' off') + '"></span><b>Live now</b><small>' + (live.length ? live.length + ' in your widget' : 'Last ' + LN.window_minutes + ' min') + '</small></div>';
-    h += live.length ? live.slice(0, 6).map(function (r) { return rowHtml(r, pro); }).join('') : '<div class="lne">Waiting for someone to open your widget.</div>';
+    var h = '<div class="lnc"><div class="lnh"><span class="lnd' + (live.length ? '' : ' off') + '"></span><b>Live now</b><small>' + (live.length ? live.length + ' at your front desk now' : 'Last ' + LN.window_minutes + ' min') + '</small></div>';
+    h += live.length ? live.slice(0, 6).map(function (r) { return rowHtml(r, pro); }).join('') : '<div class="lne">Waiting for someone to walk up to your front desk.</div>';
     if (leads.length) h += leads.slice(0, 3).map(function (l) { return '<div class="lnl"><b>' + esc(l.who || 'New lead') + '</b><span style="color:var(--mu)">' + esc(l.phone) + ' · ' + ago(l.mins) + '</span><a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, '')) + '">Call</a></div>' + (l.came_from ? '<div class="lncf" title="came from: ' + esc(l.came_from) + '">came from: ' + esc(cf(l.came_from)) + '</div>' : ''); }).join('');
     var cb = LN.callbacks || [];
     if (cb.length) h += cb.map(function (c) { return '<div class="lncb"><div class="lntx"><b>Call back' + (c.who ? ': ' + esc(c.who) : '') + '</b><small>' + esc(c.phone || 'She asked for you; her number comes when she leaves it') + ' · asked ' + ago(c.mins) + (c.reminded ? ' · reminded at 8 a.m.' : '') + '</small></div>' + (c.phone ? '<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, '')) + '">Call</a>' : '') + '<button data-lncb="' + esc(c.sid) + '">Called back</button></div>'; }).join('');
@@ -81,7 +81,7 @@
     api('GET', '/api/app/live-now/' + sid + '.json').then(function (j) {
       if (!sheet || sheet.dataset.sid !== sid) return;
       if (!j || !j.ok) { sheet.querySelector('.lnbx').innerHTML = '<div class="lnhd"><b>' + esc(j && j.why || 'Not available') + '</b><button data-lnx aria-label="Close">&times;</button></div>'; return; }
-      var r = j.row, title = r.who || (r.topic ? cap(r.topic) : 'Someone in your widget');
+      var r = j.row, title = r.who || (r.topic ? cap(r.topic) : 'Someone at your front desk');
       var meta = [r.tag, r.town, r.photos ? r.photos + ' photo' + (r.photos > 1 ? 's' : '') : '', r.came_back ? 'came back' : '', r.phone || ''].filter(Boolean).map(esc).join(' · ');
       var bar = '<div class="lnbar">' + [1, 2, 3].map(function (i) { return '<i class="' + (r.heat >= i ? 'on' + r.heat : '') + '"></i>'; }).join('') + '</div><div class="lnbl"><span>Lukewarm</span><span>Warm</span><span>Hot</span></div>';
       var tl = '<ol>' + j.timeline.map(function (e) { return '<li>' + esc(e.s) + (e.d ? '<q>' + esc(e.d) + '</q>' : '') + '<small>' + ago(e.mins) + '</small></li>'; }).join('') + '</ol>';

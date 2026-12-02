@@ -32,12 +32,12 @@
     if (top > seen) { chime(); try { localStorage.setItem('ct_wl_ring', String(top)); } catch (e) {} }
   }
   function who(p) { return p.name || ('Someone' + (p.town ? ' in ' + p.town : '')); }
-  function head() { var n = D.live; return '<div class="wlh"><b>Who\'s looking</b><small>' + (n ? n + (n === 1 ? ' person' : ' people') + ' in your widget now' : 'nobody in your widget right now') + '</small></div>'; }
+  function head() { var n = D.live; return '<div class="wlh"><b>Who\'s looking</b><small>' + (n ? n + (n === 1 ? ' person' : ' people') + ' at your front desk now' : 'nobody at your front desk right now') + '</small></div>'; }
   function row(p) {
     var t = p.tag ? '<span class="wlt h' + p.heat + '">' + p.tag + '</span>' : '<span class="wlt">SEEN</span>';
-    if (!D.pro) return '<div class="wlr" data-wl="up">' + t + '<div class="wlx"><b>Someone ' + (p.live ? 'is in your widget' : 'was in your widget') + (p.came_back ? ' (came back)' : '') + '</b><small>Pro shows who it is</small></div><time>' + ago(p.mins) + '</time></div>';
+    if (!D.pro) return '<div class="wlr" data-wl="up">' + t + '<div class="wlx"><b>Someone ' + (p.live ? 'walked up to your front desk' : 'was at your front desk') + (p.came_back ? ' (came back)' : '') + '</b><small>Pro shows who it is</small></div><time>' + ago(p.mins) + '</time></div>';
     var sub = [p.topic, p.visits > 1 ? p.visits + ' visits' : '', p.photos ? p.photos + (p.photos === 1 ? ' photo' : ' photos') : ''].filter(Boolean).join(' · ');
-    var h = '<div class="wlr" data-wl="' + p.key + '">' + t + '<div class="wlx"><b>' + esc(who(p)) + (p.alert ? ' &#128276;' : '') + (p.signed ? ' (hired you)' : '') + '</b><small>' + esc(sub || 'In your widget') + '</small></div><time>' + ago(p.mins) + '</time></div>';
+    var h = '<div class="wlr" data-wl="' + p.key + '">' + t + '<div class="wlx"><b>' + esc(who(p)) + (p.alert ? ' &#128276;' : '') + (p.signed ? ' (hired you)' : '') + '</b><small>' + esc(sub || 'At your front desk now') + '</small></div><time>' + ago(p.mins) + '</time></div>';
     if (open === p.key) {
       h += '<div class="wld">' + (p.phone ? '<p><span class="wlk">Number:</span> <a href="tel:' + esc(p.phone.replace(/\D/g, '')) + '">' + esc(p.phone) + '</a></p>' : '') +
         (p.referral ? '<p><span class="wlk">Came from:</span> ' + esc(p.referral) + '</p>' : '') +
@@ -51,7 +51,7 @@
   function hotHtml() {
     var hb = D.hot_buttons, h = '<div class="wlhot"><div class="wlb" style="margin-top:0"><button type="button" data-wlhottoggle>Hot buttons' + (hb.claims.length + hb.words.length ? ' (' + (hb.claims.length + hb.words.length) + ')' : '') + '</button></div>';
     if (hotOpen) {
-      h += '<div class="wln" style="margin-top:6px">Ring me, even in quiet hours, when someone in your widget touches one of these:</div><div class="wlb">' +
+      h += '<div class="wln" style="margin-top:6px">Ring me, even in quiet hours, when someone at your front desk touches one of these:</div><div class="wlb">' +
         hb.claim_types.map(function (c) { var on = hb.claims.indexOf(c.id) >= 0; return '<button type="button" class="' + (on ? 'on' : '') + '" data-wlclaim="' + c.id + '" aria-pressed="' + on + '">' + esc(c.label) + '</button>'; }).join('') + '</div>' +
         '<input type="text" data-wlwords placeholder="Your own words, separated by commas (e.g. denied, tarp)" value="' + esc(hb.words.join(', ')) + '" maxlength="200" aria-label="Your own hot words">' +
         '<div class="wlb"><button type="button" data-wlwordsave>Save my words</button></div>';
@@ -62,7 +62,7 @@
     var host = document.getElementById('wlook'); if (!host) return;
     if (!D || !D.ok) { host.innerHTML = ''; return; }
     var h = '<div class="wlc">' + head(), list = D.people || [];
-    h += list.length ? list.slice(0, D.pro ? 12 : 5).map(row).join('') : '<div class="wle">No one yet. When a homeowner opens your widget she shows up here, with how warm she is.</div>';
+    h += list.length ? list.slice(0, D.pro ? 12 : 5).map(row).join('') : '<div class="wle">No one yet. When a homeowner walks up to your front desk she shows up here, with how warm she is.</div>';
     if (D.pro) h += hotHtml();
     else h += '<div class="wlp"><div class="wln">Freemium shows that someone is there. <a href="#" data-wl="up" style="color:#F5A524;font-weight:700">Pro shows who it is</a>, their trail, return visits and who sent them.</div></div>';
     h += '<div class="wln">Views are silent. You hear only the people you turn an alert on for, anyone who goes HOT, a Hot button, and anyone asking for you' + (D.pro && D.quiet ? '. Quiet hours (' + esc(D.quiet.label) + ') hold everything but a Hot button.' : '.') + '</div>';

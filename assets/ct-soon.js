@@ -68,7 +68,7 @@
     if (!j || !j.ok) return noData(j);
     var w = j.week || {}, t = j.today || {}, h = '<div class="g">' + tile(t.views || 0, 'today') + tile(w.views || 0, 'this week') + tile(w.calls || 0, 'calls') + tile(w.bookings || 0, 'bookings') + '</div>';
     var rows = [];
-    if (j.looking) rows.push(['Looking now', j.looking.live ? j.looking.live + ' in widget' + (j.looking.hot ? ', ' + j.looking.hot + ' hot' : '') : 'Nobody now', '']);
+    if (j.looking) rows.push(['Looking now', j.looking.live ? j.looking.live + ' at your front desk' + (j.looking.hot ? ', ' + j.looking.hot + ' hot' : '') : 'Nobody now', '']);
     if (j.callbacks_open) rows.push(['Call back', j.callbacks_open + ' waiting', '']);
     rows.push(['Next booking', j.next_booking ? j.next_booking.name + ', ' + when(j.next_booking.at) : 'None yet', '']);
     rows.push(['Leads', (w.leads || 0) + ' numbers, ' + (w.chats || 0) + ' chats', '']);

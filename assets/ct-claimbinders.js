@@ -32,7 +32,7 @@
     if (!L) return '';
     var n = L.reduce(function (a, c) { return a + (c.unseen || 0); }, 0);
     var h = '<div class="cbh"><b>Claim binders</b><small>' + (L.length ? L.length + (L.length === 1 ? ' claim' : ' claims') + (n ? ', ' + n + ' new' : '') : 'none yet') + '</small></div>';
-    if (!L.length && !form) h += '<div class="cbe">When you take a claim, her widget becomes her claim binder: your messages, the timeline, her letters and a photo request she answers from under the sink. Open someone in Who\'s looking and tap Take her claim.</div>';
+    if (!L.length && !form) h += '<div class="cbe">When you take a claim, her front desk chat becomes her claim binder: your messages, the timeline, her letters and a photo request she answers from under the sink. Open someone in Who\'s looking and tap Take her claim.</div>';
     L.forEach(function (c) {
       h += '<div class="cbr" data-cb="' + c.id + '"><div class="cbx"><b>' + esc(c.name) + ' · ' + esc(c.title) + '</b><small>' + esc(c.last_activity) + '</small></div>' + (c.open_request ? '<span class="cbq">PHOTO ASKED</span>' : '') + (c.unseen ? '<span class="cbn">' + c.unseen + '</span>' : '') + '</div>';
       if (openId === c.id && one) h += detail(one);
@@ -56,7 +56,7 @@
     return h;
   }
   function formHtml() {
-    return '<div class="cbd cbf"><p><b>Take ' + esc(form.name || 'her') + ' claim</b><br><span class="k">Her widget chat and photos become the start of her binder. You can fill in the rest later.</span></p>' +
+    return '<div class="cbd cbf"><p><b>Take ' + esc(form.name || 'her') + ' claim</b><br><span class="k">Her front desk chat and photos become the start of her binder. You can fill in the rest later.</span></p>' +
       '<label>What the claim is (e.g. Kitchen water)</label><input data-cbf="title" maxlength="80" value="' + esc(form.title || '') + '"><label>Insurance company</label><input data-cbf="carrier" maxlength="60"><label>Claim number</label><input data-cbf="claim_no" maxlength="40">' +
       '<div class="cbb"><button type="button" class="pri" data-cbgo>Take the claim</button><button type="button" data-cbno>Not now</button></div></div>';
   }
