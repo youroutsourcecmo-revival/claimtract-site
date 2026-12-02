@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Scratch pad: scan card</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1d2228;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 12px}
+.lbl{color:#cfd6de;font-size:14px;margin:0 0 12px;text-align:center}
+.ph{width:390px;max-width:100%;height:800px;background:#f1eee8;border:12px solid #111;border-radius:48px;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#111;border-radius:18px;z-index:5}
+.scr{position:absolute;inset:0;overflow-y:auto;padding:52px 12px 20px}
+.card{background:#faf8f4;border-radius:16px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.hd{display:flex;align-items:center;gap:10px}.hd img{width:40px;height:40px;border-radius:50%;border:2px solid #F5A524;object-fit:cover}
+.hd b{flex:1;font-size:15px;color:#111}.ic{width:40px;height:40px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.tel{background:#16A34A}.x{background:#111;color:#fff;font-size:18px}
+.badge{display:inline-flex;align-items:center;gap:6px;margin:8px 0 6px;padding:6px 10px;border:1.5px solid #16A34A;border-radius:20px;background:#ecfdf3;color:#166534;font-size:13px;font-weight:700}
+.sk{display:block;margin:0 0 6px auto;background:none;border:0;color:#6b7280;font-size:13px;font-weight:600;cursor:pointer;min-height:32px;padding:0 2px}
+.vw{border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9}.vw video{width:100%;height:100%;display:block;object-fit:cover}
+.lip{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;min-height:40px;padding:0 18px;border:0;border-radius:22px;background:#14B8A6;color:#06201D;font:700 14px Inter,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(20,184,166,.35)}
+.acc{margin:12px 0 0;background:#111;border-radius:16px;color:#fff;overflow:hidden;box-shadow:0 0 0 1.5px rgba(245,165,36,.55)}
+.acc-t{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:14px 14px 12px;cursor:pointer;font:inherit}
+.eb{display:block;font:800 13px/1.2 Inter,sans-serif;letter-spacing:.08em;color:#F5A524}
+.hl{display:block;font:800 19px/1.25 Inter,sans-serif;margin:6px 0 4px}
+.sh{display:block;font:500 14px/1.4 Inter,sans-serif;color:#d6d3cc}
+.go{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;min-height:44px;border-radius:22px;background:#F5A524;color:#1A1205;font:800 15px Inter,sans-serif}
+.opts{padding:0 14px 14px;display:none}.acc.open .opts{display:block}.acc.open .go{display:none}
+.op{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid #2a2e33;font-size:15px;line-height:1.35;cursor:pointer}
+.op input{width:20px;height:20px;margin:1px 0 0;accent-color:#F5A524;flex:none}
+.done{width:100%;min-height:44px;margin-top:10px;border:0;border-radius:22px;background:#F5A524;color:#1A1205;font:800 15px Inter,sans-serif;cursor:pointer}.done:disabled{opacity:.45;cursor:default}
+.who{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:#fff;border-radius:12px;padding:10px 12px}.who b{font-size:14px}.who small{display:block;font-size:13px;color:#555}.who a{font-weight:800;color:#111;text-decoration:none;font-size:14px}
+.row{display:flex;gap:8px;margin-top:8px}.row input{flex:1;min-width:0;height:40px;border:1px solid #ddd;border-radius:20px;padding:0 12px;font-size:15px}
+.btns{display:flex;gap:8px;margin-top:8px}.btns button{min-height:40px;border:0;border-radius:20px;padding:0 14px;font:700 14px Inter,sans-serif;cursor:pointer;background:#111;color:#fff}.btns .sh1{background:#F5A524;color:#1A1205}
+.toast{margin-top:8px;font-size:13px;color:#166534;min-height:16px}
+/* chat takeover */
+.chat{position:absolute;inset:0;background:#fff;z-index:4;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s ease}
+.chat.on{transform:none}
+.ch-h{padding:48px 12px 10px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:10px;background:#faf8f4}
+.ch-h img{width:40px;height:40px;border-radius:50%;border:2px solid #F5A524;object-fit:cover}.ch-h div{flex:1}.ch-h b{display:block;font-size:15px}.ch-h small{font-size:13px;color:#16A34A}
+.ms{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f4f2ee}
+.m{max-width:82%;padding:10px 12px;border-radius:16px;font-size:15px;line-height:1.4}.a{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}.u{background:#F5A524;color:#1A1205;align-self:flex-end;border-bottom-right-radius:4px}
+.cm{display:flex;gap:8px;padding:10px 12px 14px;border-top:1px solid #eee}.cm input{flex:1;height:44px;border:1px solid #ddd;border-radius:22px;padding:0 14px;font-size:15px}.cm button{min-width:44px;height:44px;border:0;border-radius:50%;background:#111;color:#fff;font-size:18px;cursor:pointer}
+.note{color:#9aa4ae;font-size:13px;margin-top:14px;max-width:390px;text-align:center}
+</style></head><body>
+<p class="lbl">Scratch pad · what the homeowner sees when she scans</p>
+<div class="ph"><div class="notch"></div>
+ <div class="scr" id="scr"><div class="card">
+  <div class="hd"><img src="/assets/cedric-headshot.jpg" alt=""><b>Cedric Moore, Public Adjuster</b>
+   <a class="ic tel" href="tel:+14075550142" aria-label="Call Cedric"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+   <button class="ic x" type="button" aria-label="Close" onclick="tst('On the real card this closes it.')">&#x2715;</button></div>
+  <span class="badge">&#10004; License verified by ClaimTract &rsaquo;</span>
+  <button class="sk" id="sk" type="button">Skip to the end &rsaquo;</button>
+  <div class="vw"><video id="v" src="/assets/toon/owed.mp4" controls playsinline preload="metadata"></video></div>
+  <button class="lip" id="lip" type="button">&#9654; What is a public insurance adjuster?</button>
+  <div class="acc" id="acc">
+   <button class="acc-t" id="accT" type="button" aria-expanded="false">
+    <span class="eb">PROBABLY NOTHING, RIGHT?</span>
+    <span class="hl">You may be owed thousands, if not tens of thousands of dollars right now.</span>
+    <span class="sh">Tap what happened at your house, and Cedric will tell you if it's worth a closer look.</span>
+    <span class="go">Click here to get the facts &#9662;</span>
+   </button>
+   <div class="opts" id="opts">
+    <label class="op"><input type="checkbox">Ever since that storm, I've wondered about my roof.</label>
+    <label class="op"><input type="checkbox">I found water under my kitchen sink.</label>
+    <label class="op"><input type="checkbox">The fridge or washer line leaked once.</label>
+    <label class="op"><input type="checkbox">The toilet or tub ran over once.</label>
+    <label class="op"><input type="checkbox">There's a stain on my ceiling near the AC.</label>
+    <label class="op"><input type="checkbox">Spots came back after I cleaned them.</label>
+    <label class="op"><input type="checkbox">A spot on the floor feels soft or warm.</label>
+    <label class="op"><input type="checkbox">The power went out and our food spoiled.</label>
+    <button class="done" id="done" type="button" disabled>Done</button>
+   </div>
+  </div>
+  <div class="who"><div><b>Cedric Moore</b><small>Public adjuster</small></div><a href="tel:+14075550142">(407) 555-0142</a></div>
+  <div class="row"><input placeholder="Their first name"><input placeholder="Your name"></div>
+  <div class="btns"><button class="sh1" type="button" onclick="tst('Opens your phone\'s share sheet.')">&#8599; Share</button><button type="button" onclick="tst('Opens a text with Cedric\'s page.')">Text</button><button type="button" onclick="tst('Link copied.')">Copy link</button></div>
+  <div class="toast" id="toast"></div>
+ </div></div>
+ <div class="chat" id="chat">
+  <div class="ch-h"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore, Public Adjuster</b><small>&#9679; Cedric's AI assistant is here</small></div>
+   <a class="ic tel" href="tel:+14075550142" aria-label="Call Cedric"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+   <button class="ic x" type="button" id="chX" aria-label="Back to the card">&#x2715;</button></div>
+  <div class="ms" id="ms"></div>
+  <form class="cm" id="cm"><input id="ci" placeholder="Type here…" autocomplete="off"><button type="submit" aria-label="Send">&#10148;</button></form>
+ </div>
+</div>
+<p class="note">Scratch pad only. The live card hasn't changed. In the real chat, Cedric's assistant (the real AI) takes it from here.</p>
+<script>
+var v=document.getElementById('v'),lip=document.getElementById('lip'),main='/assets/toon/owed.mp4',pa=false;
+function tst(t){var e=document.getElementById('toast');e.textContent=t;clearTimeout(tst.t);tst.t=setTimeout(function(){e.textContent=''},2200)}
+document.getElementById('sk').onclick=function(){try{v.currentTime=Math.max(0,(v.duration||0)-0.2)}catch(e){}document.getElementById('acc').scrollIntoView({behavior:'smooth',block:'center'})};
+lip.onclick=function(){pa=!pa;v.src=pa?'/assets/card/pa.mp4':main;if(pa)v.poster='/assets/card/pa-poster.jpg';else v.removeAttribute('poster');v.play().catch(function(){});lip.innerHTML=pa?'&#9664; Back':'&#9654; What is a public insurance adjuster?'};
+var acc=document.getElementById('acc'),done=document.getElementById('done'),boxes=[].slice.call(document.querySelectorAll('.op input'));
+document.getElementById('accT').onclick=function(){acc.classList.toggle('open');this.setAttribute('aria-expanded',acc.classList.contains('open'))};
+boxes.forEach(function(b){b.onchange=function(){done.disabled=!boxes.some(function(x){return x.checked})}});
+var ms=document.getElementById('ms');function say(t,me){var d=document.createElement('div');d.className='m '+(me?'u':'a');d.textContent=t;ms.appendChild(d);ms.scrollTop=ms.scrollHeight}
+done.onclick=function(){var picked=boxes.filter(function(x){return x.checked}).map(function(x){return x.parentNode.textContent.trim()});v.pause();ms.innerHTML='';document.getElementById('chat').classList.add('on');
+ say('Hi, I\'m Cedric\'s AI assistant.');picked.forEach(function(p){say(p,true)});
+ setTimeout(function(){say(picked.length>1?'Thanks. Let\'s start with the first one: "'+picked[0]+'" About when did you first notice it?':'Thanks for telling me. About when did you first notice it?')},700)};
+document.getElementById('chX').onclick=function(){document.getElementById('chat').classList.remove('on')};
+document.getElementById('cm').onsubmit=function(e){e.preventDefault();var i=document.getElementById('ci'),t=i.value.trim();if(!t)return;say(t,true);i.value='';setTimeout(function(){say('Got it. Could you send me a photo of it? Cedric looks at every one himself.')},700)};
+</script></body></html>
