@@ -94,9 +94,9 @@
     } else if (WS === 'money') {
       var price = P, gross = pro * price, owe = pro * 199;
       h = '<div class="wr"><small>This month (sample)</small><b style="font-size:26px;color:#0F766E">' + money(gross - owe + TP * 25 * 2 / 3) + '</b><small>Running total ' + money((gross - owe) * 7) + '</small></div>' +
-        '<div class="wr"><b>You owe ClaimTract ' + money(owe) + '</b><small>' + pro + ' paid adjusters &times; $199 &middot; due the 1st</small></div>' +
+        '<div class="wr"><b>You owe ClaimTract ' + money(owe) + '</b><small>' + pro + ' active adjusters &times; $199 &middot; charged to your card on file on the 1st</small></div>' +
         '<button type="button" class="ghost" data-act="math" style="width:100%">' + (MATH ? 'Hide the math' : 'See the math') + '</button>' +
-        (MATH ? '<div class="wr d">' + pro + ' &times; $' + price + ' = ' + money(gross) + '<br>&minus; ' + pro + ' &times; $199 = ' + money(owe) + '<br>+ top-up profit ' + money(TP * 25 * 2 / 3) + '<br>Paused adjusters aren\u2019t billed.</div>' : '');
+        (MATH ? '<div class="wr d">' + pro + ' &times; $' + price + ' = ' + money(gross) + '<br>&minus; ' + pro + ' &times; $199 = ' + money(owe) + '<br>+ top-up profit ' + money(TP * 25 * 2 / 3) + '<br>Paused adjusters aren\u2019t billed. You bill your adjusters yourself; ClaimTract never does.</div>' : '');
     } else if (WS === 'brand') {
       h = '<div class="wr"><small>Your sign-up page</small><b>ClaimTract, brought to you by ' + (B.name || 'Your organization') + '</b></div><div class="wr"><small>Your link</small><b>' + $('bU').textContent + '</b></div><button type="button" class="ghost" data-act="copy" style="width:100%;margin-bottom:8px">Copy link</button><button type="button" class="ghost" data-act="editbrand" style="width:100%">Change name or mark</button>';
     } else if (WS === 'key') {
