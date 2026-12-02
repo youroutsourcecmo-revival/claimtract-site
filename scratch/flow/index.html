@@ -3,201 +3,222 @@
 <title>Scratch pad: one thread, start to finish</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0}body{background:#1d2228;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e7eaee;display:flex;flex-direction:column;align-items:center;padding:12px 8px 24px}
-.nar{width:390px;max-width:100%;display:flex;align-items:center;gap:8px;margin:0 0 8px;min-height:40px}
+.nar{width:760px;max-width:100%;display:flex;align-items:center;gap:8px;margin:0 0 8px;min-height:40px}
 .nar p{flex:1;margin:0;font-size:13px;line-height:1.35;color:#cfd6de}.nar b{color:#F5A524}
 .nb{min-height:32px;border:0;border-radius:16px;padding:0 12px;background:#F5A524;color:#1A1205;font:800 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}.nb[hidden]{display:none}
-.ph{width:390px;max-width:100%;height:780px;border:10px solid #111;border-radius:40px;overflow:hidden;position:relative;background:#0F1720}
-/* header */
-.hd{display:flex;align-items:center;gap:8px;padding:30px 8px 8px;background:#16202B;border-bottom:1px solid #223041}
+.pair{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.col{display:flex;flex-direction:column;align-items:center}.tag{font-size:13px;font-weight:800;letter-spacing:.06em;color:#F5A524;margin:0 0 6px}
+.ph{width:370px;max-width:calc(100vw - 16px);height:760px;border:10px solid #111;border-radius:40px;overflow:hidden;position:relative}
+.pc{background:#0F1720}.pj{background:#F4F2EE}
+.hd{display:flex;align-items:center;gap:8px;padding:28px 8px 8px}
+.pc .hd{background:#16202B;border-bottom:1px solid #223041}.pj .hd{background:#1B2733}
 .hd img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #F5A524}.hd .t{flex:1;min-width:0}.hd b{display:block;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hd small{display:block;font-size:13px;color:#5EEAD4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bk{width:40px;height:40px;border:0;background:none;color:#cfd6de;font-size:20px;cursor:pointer;flex:none}
-/* thread */
 .view{position:absolute;inset:0;display:flex;flex-direction:column}.view[hidden]{display:none}
 .ms{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:5px}
 .m{max-width:80%;padding:6px 9px;border-radius:10px;font-size:14px;line-height:1.38;white-space:pre-wrap;word-wrap:break-word}
 .m small{display:block;font-size:13px;font-weight:700;margin-bottom:1px}
 .l{background:#fff;color:#111;align-self:flex-start;border-top-left-radius:3px}.r{background:#F5A524;color:#1A1205;align-self:flex-end;border-top-right-radius:3px}
-.l.es small{color:#0F766E}.l.ja small{color:#6b21a8}.l.so small{color:#B4570F}
-.sys{align-self:center;font-size:13px;color:#93A1B0;text-align:center;max-width:90%;padding:2px 6px}
-.cd{align-self:stretch;background:#16202B;border:1px solid #2A3A4D;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.45;color:#dfe6ee}
-.cd h4{margin:0 0 3px;font-size:13px;color:#F5A524;letter-spacing:.04em;text-transform:uppercase}.cd .rw{display:flex;justify-content:space-between;gap:8px}.cd .rw span:first-child{color:#93A1B0}
-.cd button{margin-top:6px;min-height:32px;border:0;border-radius:16px;padding:0 12px;background:#F5A524;color:#1A1205;font:800 13px Inter,sans-serif;cursor:pointer}
-.pi{max-width:40%;border-radius:10px;display:block}.pi.r{padding:0;background:none}.pi.l{padding:0;background:none}
-.pg{align-self:flex-end;display:flex;gap:4px}.pg img{width:64px;height:64px;object-fit:cover;border-radius:8px}
-.vn{display:flex;align-items:center;gap:8px;min-width:170px}.vn button{width:28px;height:28px;border-radius:50%;border:0;background:#1A1205;color:#F5A524;cursor:pointer;flex:none}.vn i{flex:1;height:14px;background:repeating-linear-gradient(90deg,#1A1205 0 2px,transparent 2px 5px);opacity:.6;border-radius:2px}
+.pj .l{box-shadow:0 1px 2px rgba(0,0,0,.08)}.pj .r{background:#DCF8C6;color:#111}
+.k-es small{color:#0F766E}.k-ja small{color:#6b21a8}.k-so small{color:#B4570F}.k-ce small{color:#B4570F}
+.sys{align-self:center;font-size:13px;text-align:center;max-width:90%;padding:2px 6px}.pc .sys{color:#93A1B0}.pj .sys{color:#6b7280}
+.cd{align-self:stretch;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.45}
+.pc .cd{background:#16202B;border:1px solid #2A3A4D;color:#dfe6ee}.pj .cd{background:#fff;border:1px solid #e5e1d8;color:#111}
+.cd h4{margin:0 0 3px;font-size:13px;color:#F5A524;letter-spacing:.04em;text-transform:uppercase}.pj .cd h4{color:#B4570F}
+.cd .rw{display:flex;justify-content:space-between;gap:8px}.cd .rw span:first-child{color:#93A1B0}
+.cd button{margin-top:6px;min-height:32px;border:0;border-radius:16px;padding:0 12px;background:#F5A524;color:#1A1205;font:800 13px Inter,sans-serif;cursor:pointer}.cd button[disabled]{opacity:.5}
+.pi{max-width:40%;border-radius:10px;display:block}.pi.r{align-self:flex-end}.pi.l{align-self:flex-start}
+.pg{display:flex;gap:4px;flex-wrap:wrap;max-width:85%}.pg.r{align-self:flex-end;justify-content:flex-end}.pg.l{align-self:flex-start}.pg img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.dec{width:56px;height:72px;border-radius:6px;background:#fff;border:1px solid #ccc;padding:5px 4px;font-size:8px;line-height:1.2;color:#333;overflow:hidden}.dec b{display:block;font-size:8px;color:#111}.dec i{display:block;height:3px;background:#ddd;margin:3px 0;border-radius:1px}
+.vn{display:flex;align-items:center;gap:8px;min-width:160px}.vn button{width:28px;height:28px;border-radius:50%;border:0;background:#1A1205;color:#F5A524;cursor:pointer;flex:none}.vn i{flex:1;height:14px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px);opacity:.5;border-radius:2px}
 .dots{display:inline-flex;gap:3px}.dots i{width:6px;height:6px;border-radius:50%;background:#93A1B0;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dt{50%{opacity:.25}}
 .prog{height:4px;background:#2A3A4D;border-radius:2px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;width:0;background:#F5A524;transition:width 2.2s linear}
-/* action chips + composer */
 .ac{display:flex;gap:6px;padding:4px 8px 0;flex-wrap:wrap}.ac:empty{display:none}.ac button{min-height:32px;border:1px solid #F5A524;background:none;color:#F5A524;border-radius:16px;padding:0 10px;font:700 13px Inter,sans-serif;cursor:pointer}
-.cm{display:flex;align-items:center;gap:5px;padding:6px 8px 10px}.cm input{flex:1;min-width:0;height:40px;border:1px solid #2A3A4D;background:#16202B;color:#fff;border-radius:20px;padding:0 12px;font-size:14px}
+.pj .ac button{color:#fff;background:#B4570F;border-color:#B4570F}
+.cm{display:flex;align-items:center;gap:5px;padding:6px 8px 10px}.cm input{flex:1;min-width:0;height:40px;border-radius:20px;padding:0 12px;font-size:14px}
+.pc .cm input{border:1px solid #2A3A4D;background:#16202B;color:#fff}.pj .cm input{border:1px solid #ddd;background:#fff;color:#111}
 .ib{width:40px;height:40px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;background:#223041;color:#fff}.ib.cam{background:#F5A524}.ib.snd{background:#0F766E}.ib.rec{background:#DC2626;animation:pl 1s infinite}@keyframes pl{50%{opacity:.6}}
-.cm.off{opacity:.45;pointer-events:none}.glow{box-shadow:0 0 0 3px rgba(245,165,36,.6)}
-/* picker sheet */
+.cm.off{opacity:.45;pointer-events:none}.glow{box-shadow:0 0 0 3px rgba(245,165,36,.65)}
 .pk{position:absolute;left:0;right:0;bottom:0;background:#16202B;border-top:1px solid #2A3A4D;border-radius:14px 14px 0 0;padding:10px;z-index:6;transform:translateY(100%);transition:transform .25s}.pk.on{transform:none}
 .pk h4{margin:0 0 6px;font-size:13px;color:#cfd6de}.pk .row{display:flex;flex-wrap:wrap;gap:6px}.pk .row button{min-height:32px;border:1px solid #2A3A4D;background:#0F1720;color:#fff;border-radius:16px;padding:0 10px;font:600 13px Inter,sans-serif;cursor:pointer}
-/* article sheet */
 .sh{position:absolute;inset:0;z-index:8;background:#fff;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s ease}.sh.on{transform:none}
 .sh-h{display:flex;align-items:center;gap:6px;padding:28px 8px 6px;background:#111;color:#fff}.sh-h b{flex:1;font-size:13px;letter-spacing:.04em;color:#F5A524}.sh-h button{width:40px;height:40px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer}
 .sh iframe{flex:1;border:0;width:100%}
 .ok{position:absolute;inset:0;z-index:9;background:rgba(15,23,32,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s}.ok.on{opacity:1}
 .ok div{width:96px;height:96px;border-radius:50%;background:#16A34A;display:flex;align-items:center;justify-content:center;font-size:56px;color:#fff}.ok b{font-size:18px;color:#fff}.ok span{font-size:13px;color:#cfd6de}
-/* back office list */
 .tabs{display:flex;gap:4px;padding:8px}.tabs button{flex:1;min-height:36px;border:0;border-radius:10px;background:#16202B;color:#cfd6de;font:700 13px Inter,sans-serif;cursor:pointer}.tabs button.on{background:#F5A524;color:#1A1205}
 .ls{flex:1;overflow-y:auto;padding:0 8px}.it{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;border:0;border-bottom:1px solid #1E2A38;background:none;color:#e7eaee;text-align:left;cursor:pointer;padding:6px 2px}
-.av{width:36px;height:36px;border-radius:50%;background:#223041;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#F5A524;flex:none}.it .t{flex:1;min-width:0}.it b{display:block;font-size:14px}.it small{display:block;font-size:13px;color:#93A1B0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it em{font-style:normal;font-size:13px;color:#93A1B0}
+.av{width:36px;height:36px;border-radius:50%;background:#223041;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#F5A524;flex:none}.it .t{flex:1;min-width:0}.it b{display:block;font-size:14px}.it small{display:block;font-size:13px;color:#93A1B0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge{display:inline-block;font-size:13px;font-weight:800;padding:0 6px;border-radius:8px;background:#0F766E;color:#fff;margin-left:4px}
 .toast{position:absolute;left:8px;right:8px;bottom:64px;background:#111;color:#fff;font-size:13px;padding:8px 10px;border-radius:10px;z-index:7;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
-.foot{color:#7f8b97;font-size:13px;margin-top:10px;max-width:390px;text-align:center}
+.ntf{position:absolute;left:8px;right:8px;top:30px;z-index:9;background:#fff;color:#111;border-radius:14px;padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(-130%);transition:transform .3s}.ntf.on{transform:none}.ntf b{display:block;font-size:13px}
+.foot{color:#7f8b97;font-size:13px;margin-top:10px;max-width:760px;text-align:center}
 </style></head><body>
 <div class="nar"><p id="nar"></p><button class="nb" id="nb" hidden></button></div>
-<div class="ph" id="ph">
- <!-- THREAD -->
- <div class="view" id="vT">
-  <div class="hd"><button class="bk" id="bk" hidden aria-label="Back to My Clients">&#8249;</button><img src="/assets/cedric-headshot.jpg" alt=""><div class="t"><b id="hT">Jane Doe</b><small id="hS">Live now · on your front desk</small></div></div>
-  <div class="ms" id="ms"></div>
-  <div class="ac" id="ac"></div>
-  <form class="cm off" id="cm"><label class="ib cam" id="cam" aria-label="Camera or upload"><input id="cf" type="file" accept="image/*" multiple hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1205" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></label><input id="ci" placeholder="Type or dictate…" autocomplete="off"><button type="button" class="ib" id="mic" aria-label="Voice note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button><button type="submit" class="ib snd" aria-label="Send">&#10148;</button></form>
-  <div class="pk" id="pk"><h4 id="pkT"></h4><div class="row" id="pkR"></div></div>
- </div>
- <!-- BACK OFFICE LIST -->
- <div class="view" id="vL" hidden>
-  <div class="hd"><img src="/assets/cedric-headshot.jpg" alt=""><div class="t"><b>Back office</b><small id="lS">Cedric Moore</small></div></div>
-  <div class="tabs"><button type="button" data-t="live">Live 3</button><button type="button" data-t="people">My People 5</button><button type="button" data-t="clients" class="on">My Clients 1</button></div>
-  <div class="ls" id="ls"></div>
- </div>
- <div class="sh" id="sh"><div class="sh-h"><b id="shT"></b><button type="button" id="shX" aria-label="Close">&#x2715;</button></div><iframe id="sf" title="Article for approval"></iframe></div>
- <div class="ok" id="ok"><div>&#10003;</div><b>Approved. It's live.</b><span id="okS"></span></div>
- <div class="toast" id="toast"></div>
+<div class="pair">
+ <div class="col"><p class="tag">CEDRIC'S PHONE</p>
+ <div class="ph pc">
+  <div class="view" id="vT">
+   <div class="hd"><button class="bk" id="bk" hidden aria-label="Back to My Clients">&#8249;</button><img src="/assets/cedric-headshot.jpg" alt=""><div class="t"><b>Jane Doe</b><small id="hS">Live now · on your front desk</small></div></div>
+   <div class="ms" id="ms"></div>
+   <div class="ac" id="ac"></div>
+   <form class="cm off" id="cm"><label class="ib cam" id="cam" aria-label="Camera or upload"><input id="cf" type="file" accept="image/*" multiple hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1205" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></label><input id="ci" placeholder="Type or dictate…" autocomplete="off"><button type="button" class="ib" id="mic" aria-label="Voice note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button><button type="submit" class="ib snd" aria-label="Send">&#10148;</button></form>
+   <div class="pk" id="pk"><h4 id="pkT"></h4><div class="row" id="pkR"></div></div>
+  </div>
+  <div class="view" id="vL" hidden>
+   <div class="hd"><img src="/assets/cedric-headshot.jpg" alt=""><div class="t"><b>Back office</b><small id="lS">Cedric Moore</small></div></div>
+   <div class="tabs"><button type="button" data-t="live">Live 3</button><button type="button" data-t="people">My People 5</button><button type="button" data-t="clients" class="on">My Clients 1</button></div>
+   <div class="ls" id="ls"></div>
+  </div>
+  <div class="sh" id="sh"><div class="sh-h"><b id="shT"></b><button type="button" id="shX" aria-label="Close">&#x2715;</button></div><iframe id="sf" title="Article for approval"></iframe></div>
+  <div class="ok" id="ok"><div>&#10003;</div><b>Approved. It's live.</b><span id="okS"></span></div>
+  <div class="toast" id="toast"></div>
+ </div></div>
+ <div class="col"><p class="tag">JANE'S PHONE</p>
+ <div class="ph pj">
+  <div class="view">
+   <div class="hd"><img src="/assets/cedric-headshot.jpg" alt=""><div class="t"><b>Cedric Moore, PA</b><small id="jS">Chat with Cedric's assistant</small></div></div>
+   <div class="ms" id="jm"></div>
+   <div class="ac" id="jac"></div>
+   <div class="cm off"><span class="ib cam"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1205" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><input placeholder="Message" disabled></div>
+  </div>
+  <div class="ntf" id="ntf"></div>
+ </div></div>
 </div>
-<p class="foot">Scratch pad only. Nothing here is sent or published. The articles are the ones already on Cedric's sample site.</p>
+<p class="foot">Scratch pad only. Nothing here is sent or published. The articles are the ones already on Cedric's sample site. Jane's phone shows exactly what she sees in the same thread.</p>
 <script>
-var $=function(i){return document.getElementById(i)},ms=$('ms'),ac=$('ac'),cm=$('cm'),ci=$('ci');
+var $=function(i){return document.getElementById(i)},ms=$('ms'),jm=$('jm'),ac=$('ac'),jac=$('jac'),cm=$('cm'),ci=$('ci');
 var PH=['/assets/23cac51612839926de583862473f4aeb.jpg','/assets/30dac66bb359e77f634a857fa481e839.jpg','/assets/412a2a9ac295fcbec4a67288e40e66d3.jpg'];
 var ART=[['PILLAR ARTICLE','/cedric-moore/'],['CHILD ARTICLE 1','/cedric-moore/adjuster-only-roof/'],['CHILD ARTICLE 2','/cedric-moore/repairs-before-adjuster/'],['CHILD ARTICLE 3','/cedric-moore/recoverable-depreciation/'],['CHILD ARTICLE 4','/cedric-moore/wear-and-tear-denial/']];
 var S={stage:'esther',photo:0,art:0,friday:false,events:0};
 function nar(t,btn,fn){$('nar').innerHTML=t;var b=$('nb');if(btn){b.hidden=false;b.textContent=btn;b.onclick=function(){b.hidden=true;fn()}}else b.hidden=true}
-function scroll(){ms.scrollTop=ms.scrollHeight}
-function add(el){ms.appendChild(el);scroll();return el}
-function bub(cls,who,t){var d=document.createElement('div');d.className='m '+cls;if(who){var s=document.createElement('small');s.textContent=who;d.appendChild(s)}d.appendChild(document.createTextNode(t));return add(d)}
-function sys(t){var d=document.createElement('div');d.className='sys';d.textContent=t;return add(d)}
-function card(h){var d=document.createElement('div');d.className='cd';d.innerHTML=h;return add(d)}
-function typing(who,cls){var d=document.createElement('div');d.className='m l '+cls;d.innerHTML='<small>'+who+'</small><span class="dots"><i></i><i></i><i></i></span>';return add(d)}
-function later(ms_,fn){return new Promise(function(r){setTimeout(function(){fn&&fn();r()},ms_)})}
-function says(who,cls,t,d){var ty=typing(who,cls);return later(d||900,function(){ty.remove();bub('l '+cls,who,t)})}
-function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2400)}
-function chips(list){ac.innerHTML='';list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c[0];b.onclick=c[1];ac.appendChild(b)})}
-function enable(on){cm.classList.toggle('off',!on)}
+function later(t,fn){return new Promise(function(r){setTimeout(function(){fn&&fn();r()},t)})}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-
-/* ---------- 1. Sally shares, Jane picks, Esther talks ---------- */
+function put(box,e){box.appendChild(e);box.scrollTop=box.scrollHeight;return e}
+function el(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html||'';return d}
+var LB={es:["Your assistant","Cedric's assistant"],so:['Sophia','Sophia'],ja:['Jane',''],ce:['','Cedric']};
+function msg(who,t,vis){vis=vis||'b';
+ if(vis!=='j')put(ms,el('m '+(who==='ce'?'r':'l k-'+who),(who!=='ce'?'<small>'+LB[who][0]+'</small>':'')+esc(t)));
+ if(vis!=='c')put(jm,el('m '+(who==='ja'?'r':'l k-'+who),(who!=='ja'?'<small>'+LB[who][1]+'</small>':'')+esc(t)))}
+function sys(t,vis){vis=vis||'b';if(vis!=='j')put(ms,el('sys',esc(t)));if(vis!=='c')put(jm,el('sys',esc(t)))}
+function card(hC,hJ){var a=null,b=null;if(hC)a=put(ms,el('cd',hC));if(hJ)b=put(jm,el('cd',hJ===true?hC:hJ));return [a,b]}
+function pic(src,who){var a=document.createElement('img');a.className='pi '+(who==='ce'?'r':'l');a.src=src;put(ms,a);var b=document.createElement('img');b.className='pi '+(who==='ja'?'r':'l');b.src=src;put(jm,b)}
+function typing(who,vis){var d=[];vis=vis||'b';if(vis!=='j')d.push(put(ms,el('m l k-'+who,'<small>'+LB[who][0]+'</small><span class="dots"><i></i><i></i><i></i></span>')));if(vis!=='c')d.push(put(jm,el('m l k-'+who,'<small>'+LB[who][1]+'</small><span class="dots"><i></i><i></i><i></i></span>')));return d}
+function says(who,t,d,vis){var ty=typing(who,vis);return later(d||900,function(){ty.forEach(function(x){x.remove()});msg(who,t,vis)})}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2400)}
+function notify(title,t){var n=$('ntf');n.innerHTML='<b>'+esc(title)+'</b>'+esc(t);n.classList.add('on');setTimeout(function(){n.classList.remove('on')},3600)}
+function chips(box,list){box.innerHTML='';list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c[0];b.onclick=c[1];box.appendChild(b)})}
+function enable(on){cm.classList.toggle('off',!on)}
+function cap(s){return s.charAt(0)+s.slice(1).toLowerCase()}
+/* 1. share, pick, assistant */
 async function start(){
- nar('<b>Step 1.</b> Sally shared your page with Jane. Watch Esther talk with her.');
- sys('Sally Ruiz shared your page with Jane Doe.');await later(700);
- sys('Jane watched your video and picked: "Ever since that storm, I\'ve wondered about my roof."');await later(800);
- await says('Your assistant','es','Hi Jane, I\'m Cedric\'s AI assistant. Since that storm, has anyone in your neighborhood had their roof replaced, or have you seen tarps on roofs nearby?');
- await says('Jane','ja','Yes. Two houses on my street still have blue tarps.',1200);
- await says('Your assistant','es','Did you file a claim after that storm?');
- await says('Jane','ja','No. I didn\'t think it was bad enough.',1100);
- await says('Your assistant','es','That matters. When a storm damages a roof, the policy may pay for a brand-new roof, depending on what\'s in your policy. Cedric can give you his professional opinion on whether it\'s worth a closer look, at no cost. One photo is enough.',1300);
- await later(900);var p=document.createElement('img');p.className='pi l';p.src=PH[2];add(p);
- await says('Jane','ja','That\'s my living room ceiling.',700);
- await says('Your assistant','es','Thank you, Jane. Cedric looks at every photo himself.');
- sys('Jane is live in your chat right now.');
- nar('<b>Step 2.</b> Jump in. Jane sees everything you write here.','Jump in',function(){
-  $('hS').textContent='Live now · you\'re in the chat';enable(true);ci.focus();S.stage='jump';
-  nar('<b>Step 2.</b> Type or dictate to Jane. Hit send.');});
+ nar('<b>Step 1.</b> Sally shared Cedric\'s page with Jane. Watch both phones.');
+ sys('Sally Ruiz shared Cedric\'s page with Jane Doe.','c');await later(500);
+ sys('Jane watched the video and picked: "Ever since that storm, I\'ve wondered about my roof."','c');msg('ja','Ever since that storm, I\'ve wondered about my roof.','j');await later(700);
+ await says('es','Hi Jane, I\'m Cedric\'s AI assistant. Since that storm, has anyone in your neighborhood had their roof replaced, or have you seen tarps on roofs nearby?');
+ await later(900);msg('ja','Yes. Two houses on my street still have blue tarps.');
+ await says('es','Did you file a claim after that storm?');
+ await later(900);msg('ja','No. I didn\'t think it was bad enough.');
+ await says('es','That matters. When a storm damages a roof, the policy may pay for a brand-new roof, depending on what\'s in your policy. Cedric can give you his professional opinion on whether it\'s worth a closer look, at no cost. One photo is enough.',1200);
+ await later(900);pic(PH[2],'ja');msg('ja','That\'s my living room ceiling.');
+ await says('es','Thank you, Jane. Cedric looks at every photo himself.');
+ sys('Jane is live in your chat right now.','c');
+ nar('<b>Step 2.</b> Jump in on Cedric\'s phone. Jane sees everything you write.','Jump in',function(){
+  $('hS').textContent='Live now · you\'re in the chat';enable(true);ci.focus();S.stage='jump';$('jS').textContent='Cedric is here';
+  nar('<b>Step 2.</b> Type or dictate to Jane on Cedric\'s phone. Watch it land on hers.');});
 }
-/* ---------- send handler ---------- */
-cm.onsubmit=function(e){e.preventDefault();var t=ci.value.trim();if(!t)return;ci.value='';bub('r','',t);onMine(t,false)};
+cm.onsubmit=function(e){e.preventDefault();var t=ci.value.trim();if(!t)return;ci.value='';msg('ce',t);onMine(t,false)};
 async function onMine(t,isVoice){
- if(S.stage==='jump'){S.stage='booked0';await says('Jane','ja','Wow, thank you for getting back to me so fast.',1000);
-  nar('<b>Step 3.</b> Book her inspection right here in the chat.');chips([['📅 Book inspection',book]]);return}
+ if(S.stage==='jump'){S.stage='book0';await later(1000);msg('ja','Wow, thank you for getting back to me so fast.');
+  nar('<b>Step 3.</b> Set her inspection right in the chat.');chips(ac,[['📅 Set inspection',book]]);return}
  if(S.stage==='photos'){S.photo++;nextPhoto();return}
  if(S.stage==='client'){S.events++;
-  if(!S.friday&&S.events===1){var m=t.match(/(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/i),tm=t.match(/(\d{1,2})(?::(\d\d))?\s*(a\.?m\.?|p\.?m\.?|o'?clock)?/i);
-   var day=m?m[1][0].toUpperCase()+m[1].slice(1).toLowerCase():'Friday',hr=tm?tm[1]+(tm[2]?':'+tm[2]:':00')+' PM':'2:00 PM';
-   await later(600);card('<h4>Sent to Jane\'s binder</h4>The insurance company\'s inspection is set for <b>'+day+' at '+hr+'</b> with Ray Mojica, independent adjuster. Cedric will be there.');
-   sys('Jane got a notification on her phone.');
-   nar('<b>Step 7.</b> Leave a voice note if you like (microphone button), then close the record with ‹.');return}
-  if(S.friday){sys('Jane can see this in her binder.');
-   if(S.events>=2&&!S.angle){chips([['🔎 Ask Sophia to find an angle',angle]])}
-   if(isVoice&&S.events>=2&&!S.angle){angle()}
-  }else sys('Saved to Jane\'s binder.');
+  if(!S.friday&&S.events===1){var m=t.match(/(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/i),tm=t.match(/\b(\d{1,2})(?::(\d\d))?\s*(a\.?m\.?|p\.?m\.?|o'?\s?clock)/i);
+   var day=m?m[1][0].toUpperCase()+m[1].slice(1).toLowerCase():'Friday',hr=tm?tm[1]+':'+(tm[2]||'00')+' PM':'2:00 PM';
+   await later(600);card('<h4>Sent to Jane\'s binder</h4>Insurance company\'s inspection: <b>'+day+' at '+hr+'</b> with Ray Mojica, independent adjuster. Cedric will be there.','<h4>Inspection scheduled</h4>The insurance company\'s inspection is <b>'+day+' at '+hr+'</b> with Ray Mojica. Cedric will be there with you.');
+   notify('Cedric Moore, PA','Insurance inspection set for '+day+' at '+hr+'.');sys('Jane got a notification on her phone.','c');
+   nar('<b>Step 10.</b> Leave a voice note if you like (microphone), then close the record with ‹.');return}
+  if(S.friday&&S.events>=2&&!S.angle){chips(ac,[['🔎 Ask Sophia to find an angle',angle]]);if(isVoice)angle()}
  }
 }
-/* ---------- 3. booking ---------- */
-function book(){ac.innerHTML='';pick('Pick a time for her new business inspection',['Thu, Dec 4 · 10:00 AM','Thu, Dec 4 · 2:00 PM','Fri, Dec 5 · 9:00 AM'],async function(v){
- card('<h4>New business inspection</h4><div class="rw"><span>When</span><span>'+v+'</span></div><div class="rw"><span>Where</span><span>Jane\'s home</span></div><div class="rw"><span>Jane</span><span>Confirmed &#10003;</span></div>');
- await says('Jane','ja','Perfect. See you then.',900);
- nar('<b>Step 4.</b> Pretend the inspection happened. You assign her claim binder.','⏩ Inspection done',binder)})}
+/* 3. set inspection = binder issued, then declarations */
+function book(){ac.innerHTML='';pick('Pick a time for her inspection',['Thu, Dec 4 · 10:00 AM','Thu, Dec 4 · 2:00 PM','Fri, Dec 5 · 9:00 AM'],async function(v){S.when=v;
+ card('<h4>Inspection set</h4><div class="rw"><span>When</span><span>'+v+'</span></div><div class="rw"><span>Where</span><span>Jane\'s home</span></div>','<h4>Your inspection with Cedric</h4><div class="rw"><span>When</span><span>'+v+'</span></div><div class="rw"><span>Where</span><span>Your home</span></div>');
+ await later(500);card('<h4>Claim binder issued</h4>Jane has her binder now. She moved to My Clients.','<h4>Your claim binder is ready</h4>Everything about your claim lives here, in this chat.');
+ $('hS').textContent='Client · claim binder';$('jS').textContent='Your claim binder';notify('Cedric Moore, PA','Your inspection is set and your claim binder is ready.');
+ await says('es','Jane, before Cedric comes, please scan your insurance declarations pages, every page, front and back. That way Cedric can have your claim set up before the insurance adjuster ever shows up.',1100,'j');
+ sys('Your assistant asked Jane for her declarations pages.','c');
+ nar('<b>Step 4.</b> Now you\'re Jane. On her phone, scan her declarations pages.');
+ chips(jac,[['📷 Scan my declarations pages',scanDec]])})}
 function pick(title,opts,fn){$('pkT').textContent=title;var r=$('pkR');r.innerHTML='';opts.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=function(){$('pk').classList.remove('on');fn(o)};r.appendChild(b)});$('pk').classList.add('on')}
-/* ---------- 4. binder ---------- */
-async function binder(){sys('Thursday, after the inspection');
- card('<h4>Claim binder issued</h4><div class="rw"><span>Claim</span><span>Roof, wind</span></div><div class="rw"><span>Insurance company</span><span>Sample Mutual</span></div><div class="rw"><span>Claim number</span><span>SM-0000001</span></div><div class="rw"><span>Desk adjuster</span><span>Ronaldo Reyes</span></div><div class="rw"><span>Independent adjuster</span><span>Ray Mojica</span></div>');
- sys('Jane now has her claim binder. She moved to My Clients.');$('hS').textContent='Client · claim binder';
- await later(600);nar('<b>Step 5.</b> Upload your inspection photos with the camera button.');$('cam').classList.add('glow');S.stage='upload';
- pickPhotos=true}
+async function scanDec(){jac.innerHTML='';var pages=['Page 1 · front','Page 1 · back','Page 2 · front','Page 2 · back'];
+ var inner=pages.map(function(p){return '<div class="dec"><b>DECLARATIONS</b>'+p+'<i></i><i></i><i></i><i></i><i></i></div>'}).join('');
+ put(ms,el('pg l',inner));put(jm,el('pg r',inner));
+ var ty=typing('so','b');await later(1800);ty.forEach(function(x){x.remove()});
+ card('<h4>Sophia read her declarations</h4><div class="rw"><span>Insurance company</span><span>Sample Mutual</span></div><div class="rw"><span>Policy</span><span>HO3 · SM-POL-0000001</span></div><div class="rw"><span>Dwelling (A)</span><span>$385,000</span></div><div class="rw"><span>Hurricane deductible</span><span>2%</span></div><div class="rw"><span>Roof</span><span>Replacement cost</span></div>Claim drafted and ready to file before the adjuster comes.','<h4>Got your pages, thank you</h4>Cedric has what he needs to set up your claim before the insurance adjuster comes.');
+ nar('<b>Step 5.</b> Pretend inspection day came and went.','⏩ Inspection done',afterInsp)}
+async function afterInsp(){sys(S.when.split(' · ')[0]+', after the inspection');
+ card('<h4>Claim filed</h4><div class="rw"><span>Claim number</span><span>SM-0000001</span></div><div class="rw"><span>Desk adjuster</span><span>Ronaldo Reyes</span></div><div class="rw"><span>Independent adjuster</span><span>Ray Mojica</span></div>',true);
+ $('hS').textContent='Client · Roof, wind · SM-0000001';
+ await later(500);nar('<b>Step 6.</b> Upload your inspection photos with the camera button on Cedric\'s phone.');$('cam').classList.add('glow');pickPhotos=true}
 var pickPhotos=false;
 $('cam').addEventListener('click',function(e){if(!pickPhotos)return;e.preventDefault();pickPhotos=false;$('cam').classList.remove('glow');
  pick('Upload',['Pretend: my 3 inspection photos','Choose from this computer'],function(v){if(v[0]==='C'){$('cf').click();return}uploaded(PH)})});
 $('cf').onchange=function(){var fs=[].slice.call(this.files||[]).slice(0,3);this.value='';if(!fs.length)return;uploaded(fs.map(function(f){return URL.createObjectURL(f)}))};
 var UP=[];
-async function uploaded(srcs){UP=srcs;var g=document.createElement('div');g.className='pg';srcs.forEach(function(s){var i=document.createElement('img');i.src=s;g.appendChild(i)});add(g);
- var ty=typing('Sophia','so');await later(1800);ty.remove();bub('l so','Sophia','I looked at your '+srcs.length+' photo'+(srcs.length>1?'s':'')+'. Let\'s go through them one at a time. Jane can see this too.');
+async function uploaded(srcs){UP=srcs;var mk=function(side){var g=el('pg '+side);srcs.forEach(function(s){var i=document.createElement('img');i.src=s;g.appendChild(i)});return g};put(ms,mk('r'));put(jm,mk('l'));
+ var ty=typing('so');await later(1800);ty.forEach(function(x){x.remove()});msg('so','I looked at your '+srcs.length+' photo'+(srcs.length>1?'s':'')+'. Let\'s go through them one at a time.');
  S.stage='photos';S.photo=0;nextPhoto()}
-var QS=['This one shows missing and lifted shingles. Tell Jane what you\'re seeing here.','Here there are creased shingles, and a blue tarp two houses down. Tell Jane what this means for her roof.','This is the stain on her living room ceiling. Talk her through it.'];
+var QS=['Missing and lifted shingles here. Cedric, walk Jane through what you\'re seeing.','Creased shingles, and a blue tarp two houses down. Cedric, what does this mean for Jane\'s roof?','The stain on the living room ceiling. Cedric, how does this connect to the roof?'];
 async function nextPhoto(){if(S.photo>=UP.length){S.stage='writing';return writing()}
- await later(700);var i=document.createElement('img');i.className='pi l';i.src=UP[S.photo];add(i);
- await says('Sophia','so',QS[S.photo]||'Tell Jane about this one.',600);
- nar('<b>Step 6.</b> Photo '+(S.photo+1)+' of '+UP.length+'. Dictate or type to Jane about it, then send.');ci.focus()}
-async function writing(){nar('<b>Step 6.</b> Sophia is writing from your words.');
- var c=card('<h4>Sophia is writing</h4>One pillar article and three child articles, from your words and photos.<div class="prog"><i id="pb"></i></div>');
+ await later(700);pic(UP[S.photo],'so');await says('so',QS[S.photo]||'Tell Jane about this one.',600);
+ nar('<b>Step 7.</b> Photo '+(S.photo+1)+' of '+UP.length+'. Dictate or type to Jane about it on Cedric\'s phone.');ci.focus()}
+async function writing(){nar('<b>Step 8.</b> Sophia is writing from your words.');
+ var c=card('<h4>Sophia is writing</h4>One pillar article and three child articles, from your words and photos.<div class="prog"><i id="pb"></i></div>')[0];
  await later(60);$('pb').style.width='100%';await later(2400);
  c.innerHTML='<h4>Ready for your thumb</h4>Your pillar article is ready.<br><button type="button" id="rv0">Review it</button>';$('rv0').onclick=function(){this.disabled=true;review(0)};
- nar('<b>Step 7.</b> Review each article. Scroll to the bottom to approve.');}
-/* ---------- articles ---------- */
+ nar('<b>Step 8.</b> Review each article on Cedric\'s phone. Scroll to the bottom to approve. Jane doesn\'t see this part.');}
 function review(n){S.art=n;var a=ART[n];$('shT').textContent=a[0]+' · FOR YOUR APPROVAL';var f=$('sf');f.src=a[1];$('sh').classList.add('on');
  f.onload=function(){try{var d=f.contentDocument;var bar=d.createElement('div');bar.setAttribute('style','position:relative;z-index:2147483646;display:flex;gap:8px;padding:16px 12px 28px;background:#111;margin-top:16px');
   bar.innerHTML='<button type="button" id="ctRej" style="flex:1;min-height:40px;border:1px solid #555;background:none;color:#fff;border-radius:20px;font:700 14px Inter,sans-serif;cursor:pointer">Reject</button><button type="button" id="ctApp" style="flex:2;min-height:40px;border:0;background:#16A34A;color:#fff;border-radius:20px;font:800 14px Inter,sans-serif;cursor:pointer">Approve</button>';
   d.body.appendChild(bar);d.getElementById('ctApp').onclick=approve;d.getElementById('ctRej').onclick=reject}catch(e){}}}
-$('shX').onclick=function(){$('sh').classList.remove('on');toast('Still waiting for your thumb.');var c=card('<h4>Waiting for your thumb</h4>'+ART[S.art][0].toLowerCase()+'<br><button type="button">Review it</button>');c.querySelector('button').onclick=function(){c.remove();review(S.art)}};
-function reject(){$('sh').classList.remove('on');bub('l so','Sophia','Got it. Tell me what to change on this one and I\'ll rewrite it.');var c=card('<h4>Back with Sophia</h4>In this scratch pad, tap to see it again.<br><button type="button">Review it again</button>');c.querySelector('button').onclick=function(){c.remove();review(S.art)}}
-async function approve(){var n=S.art;$('okS').textContent=ART[n][0].charAt(0)+ART[n][0].slice(1).toLowerCase()+' is on your site.';$('ok').classList.add('on');await later(1500);$('ok').classList.remove('on');$('sh').classList.remove('on');
- card('<h4>&#10003; Live</h4>'+ART[n][0].charAt(0)+ART[n][0].slice(1).toLowerCase()+' approved and published.');
- if(n<3){await later(500);var c=card('<h4>Ready for your thumb</h4>'+ART[n+1][0].charAt(0)+ART[n+1][0].slice(1).toLowerCase()+' is ready.<br><button type="button">Review it</button>');c.querySelector('button').onclick=function(){this.disabled=true;review(n+1)}}
- else if(n===3){bub('l so','Sophia','All four are live. Jane can share them too.');enable(false);ac.innerHTML='';
-  nar('<b>Step 8.</b> Pretend a few days pass. Jane is in My Clients now.','⏩ A few days later',toList)}
- else{bub('l so','Sophia','Child article 4 is live. It answers what homeowners search after an adjuster says he won\'t pay for the roof.');nar('<b>Done.</b> That\'s the whole thread, start to finish. Tap ‹ to see Jane in My Clients.')}}
-/* ---------- back office ---------- */
+$('shX').onclick=function(){$('sh').classList.remove('on');toast('Still waiting for your thumb.');var c=card('<h4>Waiting for your thumb</h4>'+cap(ART[S.art][0])+'<br><button type="button">Review it</button>')[0];c.querySelector('button').onclick=function(){c.remove();review(S.art)}};
+function reject(){$('sh').classList.remove('on');msg('so','Got it. Tell me what to change on this one and I\'ll rewrite it.','c');var c=card('<h4>Back with Sophia</h4>In this scratch pad, tap to see it again.<br><button type="button">Review it again</button>')[0];c.querySelector('button').onclick=function(){c.remove();review(S.art)}}
+async function approve(){var n=S.art;$('okS').textContent=cap(ART[n][0])+' is on your site.';$('ok').classList.add('on');await later(1500);$('ok').classList.remove('on');$('sh').classList.remove('on');
+ card('<h4>&#10003; Live</h4>'+cap(ART[n][0])+' approved and published.');
+ if(n<3){await later(500);var c=card('<h4>Ready for your thumb</h4>'+cap(ART[n+1][0])+' is ready.<br><button type="button">Review it</button>')[0];c.querySelector('button').onclick=function(){this.disabled=true;review(n+1)}}
+ else if(n===3){msg('so','All four are live.','c');enable(false);ac.innerHTML='';
+  nar('<b>Step 9.</b> Pretend a few days pass. Jane is in My Clients.','⏩ A few days later',toList)}
+ else{msg('so','Child article 4 is live. It answers what homeowners search after an adjuster says he won\'t pay for the roof.','c');nar('<b>Done.</b> That\'s the whole thread, start to finish, on both phones.')}}
 var L={live:[['MR','Someone in Mandarin','Reading your roof article · 2 min'],['JS','Someone in Orange Park','On your front desk now'],['TK','Someone in Riverside','Watching your video']],
  people:[['SR','Sally Ruiz','Shared your page with Jane'],['AL','Ana Lopez','Sent a photo · Tuesday'],['BP','Bob Pratt','Asked about his AC leak'],['KW','Kim Wu','Talked with your assistant'],['DM','Dee Moss','Saved your contact']],
- clients:[['JD','Jane Doe','Roof, wind · Sample Mutual · binder issued']]};
+ clients:[['JD','Jane Doe','Roof, wind · Sample Mutual · SM-0000001']]};
 function toList(){$('vT').hidden=true;$('vL').hidden=false;tab('clients');$('bk').hidden=false;
- nar(S.friday?'<b>Friday, 2:00 PM.</b> Open Jane Doe and record what\'s happening.':'<b>Step 8.</b> Open My Clients, then tap Jane Doe.', S.friday||S.events===0?null:'⏩ It\'s Friday, 2:00 PM',S.friday||S.events===0?null:fri)}
+ if(S.friday)nar('<b>Friday, 2:00 PM.</b> Open Jane Doe and record what\'s happening.');
+ else if(S.events>0)nar('<b>Step 11.</b> Pretend it\'s Friday.','⏩ It\'s Friday, 2:00 PM',fri);
+ else nar('<b>Step 9.</b> Tap Jane Doe under My Clients.')}
 function fri(){S.friday=true;$('lS').textContent='Friday · 2:00 PM';toList()}
 function tab(t){[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.classList.toggle('on',b.dataset.t===t)});
- $('ls').innerHTML=L[t].map(function(r,i){return '<button type="button" class="it" data-i="'+i+'" data-t="'+t+'"><span class="av">'+r[0]+'</span><span class="t"><b>'+esc(r[1])+(t==='clients'?'<span class="badge">binder</span>':'')+'</b><small>'+esc(r[2])+'</small></span></button>'}).join('');
+ $('ls').innerHTML=L[t].map(function(r){return '<button type="button" class="it" data-t="'+t+'"><span class="av">'+r[0]+'</span><span class="t"><b>'+esc(r[1])+(t==='clients'?'<span class="badge">binder</span>':'')+'</b><small>'+esc(r[2])+'</small></span></button>'}).join('');
  [].forEach.call(document.querySelectorAll('.it'),function(b){b.onclick=function(){if(b.dataset.t==='clients')openJane();else toast('In this scratch pad, only Jane Doe opens.')}})}
 [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){tab(b.dataset.t)}});
-function openJane(){$('vL').hidden=true;$('vT').hidden=false;$('hT').textContent='Jane Doe';$('hS').textContent='Client · Roof, wind · SM-0000001';S.stage='client';enable(true);ac.innerHTML='';
- sys(S.friday?'Friday, 2:00 PM':'A few days later');scroll();
- if(S.friday)nar('<b>Friday.</b> Record each moment: you arrived, he pulled up, what happened on the roof. Close with ‹ between, if you like.');
- else nar('<b>Step 9.</b> Record a new event. Just type or dictate, like a chat.');ci.focus()}
+function openJane(){$('vL').hidden=true;$('vT').hidden=false;$('hS').textContent='Client · Roof, wind · SM-0000001';S.stage='client';enable(true);ac.innerHTML='';
+ if(!S.opened||S.friday!==S.lastF){sys(S.friday?'Friday, 2:00 PM':'A few days later');S.opened=1;S.lastF=S.friday}
+ nar(S.friday?'<b>Friday.</b> Record each moment: you arrived, he pulled up, what happened on the roof. Close with ‹ between if you like. Jane sees it all.':'<b>Step 10.</b> Record a new event. Just type or dictate, like a chat.');ci.focus()}
 $('bk').onclick=function(){if(S.recording)stopRec();toList()};
-/* ---------- voice notes ---------- */
 var rec=null,chunks=[],t0=0;
 $('mic').onclick=function(){if(S.recording){stopRec();return}
- if(navigator.mediaDevices&&window.MediaRecorder){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){rec=new MediaRecorder(st);chunks=[];rec.ondataavailable=function(e){chunks.push(e.data)};rec.onstop=function(){st.getTracks().forEach(function(x){x.stop()});voiceBubble(URL.createObjectURL(new Blob(chunks)))};rec.start();begin()}).catch(function(){rec=null;begin()})}else{rec=null;begin()}};
+ if(navigator.mediaDevices&&window.MediaRecorder){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){rec=new MediaRecorder(st);chunks=[];rec.ondataavailable=function(e){chunks.push(e.data)};rec.onstop=function(){st.getTracks().forEach(function(x){x.stop()});voice(URL.createObjectURL(new Blob(chunks)))};rec.start();begin()}).catch(function(){rec=null;begin()})}else{rec=null;begin()}};
 function begin(){S.recording=true;t0=Date.now();$('mic').classList.add('rec');toast('Recording. Tap the microphone again to stop.')}
-function stopRec(){S.recording=false;$('mic').classList.remove('rec');if(rec&&rec.state!=='inactive')rec.stop();else voiceBubble(null)}
-function voiceBubble(url){var s=Math.max(1,Math.round((Date.now()-t0)/1000)),d=document.createElement('div');d.className='m r';d.innerHTML='<div class="vn"><button type="button" aria-label="Play">&#9654;</button><i></i><span>0:'+String(s).padStart(2,'0')+'</span></div>';add(d);
- if(url){var a=new Audio(url);d.querySelector('button').onclick=function(){a.paused?a.play():a.pause()}}else d.querySelector('button').onclick=function(){toast('Your microphone was blocked, so this one has no sound.')};
+function stopRec(){S.recording=false;$('mic').classList.remove('rec');if(rec&&rec.state!=='inactive')rec.stop();else voice(null)}
+function voice(url){var s=Math.max(1,Math.round((Date.now()-t0)/1000)),h='<div class="vn"><button type="button" aria-label="Play">&#9654;</button><i></i><span>0:'+String(s).padStart(2,'0')+'</span></div>';
+ var a=put(ms,el('m r',h)),b=put(jm,el('m l k-ce','<small>Cedric</small>'+h));
+ [a,b].forEach(function(d){var bt=d.querySelector('button');if(url){var au=new Audio(url);bt.onclick=function(){au.paused?au.play():au.pause()}}else bt.onclick=function(){toast('Your microphone was blocked, so this one has no sound.')}});
  onMine('',true)}
-/* ---------- 10. Sophia finds an angle ---------- */
 async function angle(){if(S.angle)return;S.angle=true;ac.innerHTML='';
- var c=card('<h4>Sophia is on it</h4><span id="ag">Listening to your note…</span><div class="prog"><i id="pb2"></i></div>');await later(60);$('pb2').style.width='100%';
+ var c=card('<h4>Sophia is on it</h4><span id="ag">Listening to your note…</span><div class="prog"><i id="pb2"></i></div>')[0];await later(60);$('pb2').style.width='100%';
  await later(800);$('ag').textContent='Searching what homeowners ask after an adjuster says no…';await later(900);$('ag').textContent='Checking it against your four live articles…';await later(800);
  c.innerHTML='<h4>Angle found</h4>"The insurance adjuster told me he won\'t pay for my roof. Now what?" Homeowners search this, and none of your four articles answer it yet.<br><button type="button">Review child article 4</button>';
- c.querySelector('button').onclick=function(){this.disabled=true;review(4)};nar('<b>Step 10.</b> Sophia found a new angle. Review child article 4.')}
+ c.querySelector('button').onclick=function(){this.disabled=true;review(4)};nar('<b>Step 12.</b> Sophia found a new angle. Review child article 4.')}
 start();
 </script></body></html>
