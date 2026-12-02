@@ -160,7 +160,7 @@
     ['What if my Gemini key fails?', 'You and Ezekiel get an alert before it runs low or fails. If it does fail, assistants go quiet until it’s fixed, which is why the alert exists.'],
     ['Your product, my logo: brand risk.', 'The ClaimTract name stays on purpose; your logo carries the relationship. You never pretend to be a software company.'],
     ['Compliance and my adjusters’ licenses.', 'Licensed public adjusters only, with a license card linking to the state record. ClaimTract is software, not a public adjuster. The deal is software only: no referral or claim-flow payments.'],
-    ['Why wouldn’t adjusters just buy direct?', 'They can’t. Once an adjuster’s license number is registered under your link, ClaimTract won’t sign him direct while you’re an active partner. No poaching. That’s your protection.'],
+    ['Why wouldn’t adjusters just buy direct?', 'They can\u2019t. While he\u2019s paying through you, ClaimTract won\u2019t sign him direct. The only way out is a written release from you. No poaching, no fights. That\u2019s your protection.'],
     ['What about churn?', 'No churn numbers are promised. What keeps adjusters is what builds up: their pages, their binders and their claim content.'],
     ['Will the $199 go up?', 'Your terms are written into your agreement. Ask about a price lock on the call.'],
     ['What if I leave?', 'A partnership ends only in writing, or after 3 months in a row with zero paying adjusters. After that, your former adjusters may come to ClaimTract direct, but only at the published regular price, never a discount.'],
