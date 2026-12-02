@@ -31,7 +31,9 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
 .card dd{color:#fff;font-weight:600}
 .card .wide{grid-column:1/-1}
 .card .row{grid-column:1/-1;display:flex;gap:6px;margin-top:4px}
-.card .row button{flex:1;height:32px;border-radius:8px;border:1px solid #2D3B4A;background:#1E2A36;color:#fff;font:inherit;font-size:12.5px;cursor:pointer}
+.card .row button{flex:1;min-height:40px;border-radius:8px;border:1px solid #2D3B4A;background:#1E2A36;color:#fff;font:inherit;font-size:13px;cursor:pointer}.card .row button.on{background:#F5A524;color:#111;border-color:#F5A524}
+.card .vw{grid-column:1/-1;margin-top:6px;font-size:13px;color:#DDE3EA}.card .vw ul{list-style:none;margin:0;padding:0}.card .vw li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #2D3B4A}.card .vw li span{color:#9AA6B2;flex:none}.card .ph{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.card .ph i{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#8C6A4A,#5B4330);display:block}
+.toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:#111;color:#fff;font-size:13px;padding:9px 14px;border-radius:99px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
 /* thread */
 .th{flex:1;overflow-y:auto;padding:10px 10px 6px;display:flex;flex-direction:column;gap:6px}
 .th>*{flex:none}
@@ -89,24 +91,18 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
 }
 </style>
 <style id="cred-css">
-.cred{position:absolute;inset:0;z-index:40;display:none;align-items:flex-end;background:rgba(8,12,18,.55)}.cred.show{display:flex}
-.cred-s{width:100%;background:#fff;color:#111;border-radius:18px 18px 0 0;padding:18px 16px 20px;box-sizing:border-box;font:15px/1.45 Inter,system-ui,sans-serif;animation:credU .28s cubic-bezier(.2,.9,.3,1)}
-@keyframes credU{from{transform:translateY(40px);opacity:0}}
-.cred-h{display:flex;gap:12px;align-items:center}.cred-h img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #F5A524}
-.cred-h b{display:block;font-size:17px}.cred-h small{display:block;color:#555;font-size:13px}
-.cred-x{margin-left:auto;align-self:flex-start;width:40px;height:40px;border:0;border-radius:50%;background:#eee;font-size:20px;cursor:pointer}
-.cred-v{display:flex;align-items:center;gap:8px;margin:14px 0 10px;padding:10px 12px;border:1.5px solid #0E9F6E;border-radius:12px;background:#E8F7EF;color:#0B6B4B;font-weight:800;font-size:14px}.cred-v img{width:20px;height:22px}
-.cred-r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee;font-size:14px}.cred-r span{color:#555}
-.cred-a{display:flex;gap:8px;margin-top:14px}.cred-a a,.cred-a button{flex:1;min-height:44px;border:0;border-radius:12px;font:800 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
-.cred-a a{background:#111;color:#fff}.cred-a button{background:#F5A524;color:#111}
-.cred-f{margin-top:10px;font-size:12px;color:#777;text-align:center}
+.cred{position:absolute;inset:0;z-index:40;display:none;align-items:flex-start;justify-content:center;background:rgba(6,10,14,.7);padding:50px 10px 10px;box-sizing:border-box}.cred.show{display:flex}
+.cred-s{width:100%;max-width:400px;background:#fff;border-radius:14px;padding:12px;box-sizing:border-box;color:#17212B;font-family:Inter,system-ui,sans-serif;max-height:100%;overflow:auto}
+</style><style id="density">/* density gate: 40px taps, 13px text */
+.hd .who,.hd .ic,#tab,#snap,#later,#cam,#send,#skip,#go{min-height:40px}.hd .ic,#cam,#send{min-width:40px}#msg{min-height:40px;font-size:15px}
+.tab span,.card dt,.card dd,.day,.m .n,.m .t,.sys,.req p,.req .top,.ok,.how,label span{font-size:13px!important}
 </style></head>
 <body>
 <div class="app" id="app">
  <header class="hd">
   <button class="who" aria-label="About Cedric Moore"><img src="/assets/ct-shield.png" alt=""><b>Cedric Moore, PA</b></button>
   <button class="ic" aria-label="Call Cedric" id="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
-  <button class="ic" aria-label="Share Cedric's page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></button>
+  <button class="ic" aria-label="Share Cedric's page" id="shr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></button>
  </header>
 
  <section class="pull" id="pull">
@@ -118,7 +114,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
    <div><dt>Claim number</dt><dd>SM-0000000</dd></div>
    <div class="wide"><dt>Where it stands</dt><dd>Inspection set for Wednesday, 10 a.m.</dd></div>
    <div class="wide"><dt>Last activity</dt><dd>Cedric asked for 1 photo · 2 hours ago</dd></div>
-   <div class="row"><button>Photos (4)</button><button>Letters (1)</button><button>Timeline</button></div>
+   <div class="row"><button type="button" data-v="ph">Photos (4)</button><button type="button" data-v="lt">Letters (1)</button><button type="button" data-v="tl">Timeline</button></div><div class="vw" id="vw" hidden></div>
   </dl></div>
  </section>
 
@@ -163,14 +159,17 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
   <button class="later" id="skip">Maybe later</button>
  </div>
 </div>
-<div class="cred" id="cred" role="dialog" aria-modal="true" aria-label="Cedric's credentials"><div class="cred-s">
-<div class="cred-h"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore</b><small>Licensed Public Adjuster · Orlando, FL</small></div><button class="cred-x" id="credX" aria-label="Close">&times;</button></div>
-<div class="cred-v"><img src="/assets/ct-shield.png" alt="">License verified by ClaimTract</div>
-<div class="cred-r"><span>License type</span><b>Public Adjuster</b></div>
-<div class="cred-r"><span>State</span><b>Florida</b></div>
-<div class="cred-r"><span>Status</span><b style="color:#0B6B4B">Active</b></div>
-<div class="cred-a"><a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener">Check the state's site</a><button type="button" id="credC">Message Cedric</button></div>
-<div class="cred-f">Sample adjuster. On your page, this shows your own license record.</div>
+<div class="cred" id="cred"><div role="dialog" aria-label="Who sent this" class="cred-s">
+<div style="display:flex;align-items:center;gap:10px">
+<img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #0F766E;flex:none">
+<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">Cedric Moore, PA</div><div style="font-size:13px;color:#4A5561;margin-top:1px">Licensed Public Insurance Adjuster, FL</div><div style="font-size:13px;color:#17212B;margin-top:1px;font-weight:600">License #W111111</div></div>
+<button type="button" id="credX" aria-label="Close" style="flex:none;width:40px;height:40px;border:0;background:#F1F3F2;border-radius:20px;font-size:15px;color:#17212B;cursor:pointer">&#x2715;</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:10px;background:#F4F7F6;border-radius:9px;padding:7px 9px"><img src="/assets/ct-shield.png" alt="" style="width:18px;height:20px;flex:none"><div style="font-size:13px;line-height:1.35">Cedric sent you this page. A ClaimTract-verified, state-licensed public insurance adjuster.</div></div>
+<a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:40px;margin-top:10px;border:1.5px solid #0F766E;color:#0F766E;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">Check his license with the State &#x2197;</a>
+<a href="tel:+14075550142" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;margin-top:6px;border:1.5px solid #0F766E;color:#0F766E;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>Call Cedric</a>
+<button type="button" id="credPa" style="width:100%;min-height:40px;margin-top:6px;border:0;background:#0F766E;color:#FFFFFF;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>What is a public adjuster?</button>
+<div id="credV" hidden style="margin-top:8px;border-radius:10px;overflow:hidden;background:#000"><video src="/assets/card/pa.mp4" poster="/assets/card/pa-poster.jpg" controls playsinline preload="none" style="width:100%;aspect-ratio:16/9;display:block"></video></div>
 </div></div>
 <script>
 (function(){
@@ -200,7 +199,15 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
  if(!seen||/[?&]sheet/.test(location.search)){setTimeout(function(){app.classList.add('show')},700);try{localStorage.setItem('ct_binder_sheet','1')}catch(e){}}
  var cred=$('cred');function credOpen(){cred.classList.add('show');try{parent.postMessage({ct:1,ev:'cred_open'},'*')}catch(e){}}
  document.querySelector('.hd .who').onclick=credOpen;$('credX').onclick=function(){cred.classList.remove('show')};cred.onclick=function(e){if(e.target===cred)cred.classList.remove('show')};
- $('credC').onclick=function(){cred.classList.remove('show');$('msg').focus()};
+ $('credPa').onclick=function(){var v=$('credV');v.hidden=false;try{v.querySelector('video').play()}catch(e){}};
+ function credHide(){cred.classList.remove('show');var v=$('credV');v.hidden=true;try{v.querySelector('video').pause()}catch(e){}}
+ $('credX').onclick=credHide;cred.onclick=function(e){if(e.target===cred)credHide()};
+ var V={ph:'<div class="ph"><i></i><i></i><i></i><i></i></div><ul><li>Fridge line, under the cabinets<span>Nov 20</span></li><li>Kitchen floor, 3 more<span>Nov 20</span></li></ul>',
+  lt:'<ul><li>Letter of representation, from Cedric to Sample Mutual<span>Nov 21</span></li></ul>',
+  tl:'<ul><li>Fridge line broke<span>Nov 18</span></li><li>You told the assistant what happened<span>Nov 20</span></li><li>Cedric took your claim<span>Nov 21</span></li><li>Letter sent to your insurance company<span>Nov 21</span></li><li>Cedric asked for 1 photo<span>Today</span></li><li>Inspection<span>Wed 10 a.m.</span></li></ul>'};
+ document.querySelectorAll('.card .row button').forEach(function(b){b.onclick=function(){var vw=$('vw'),on=b.classList.contains('on');document.querySelectorAll('.card .row button').forEach(function(x){x.classList.remove('on')});if(on){vw.hidden=true;return}b.classList.add('on');vw.innerHTML=V[b.dataset.v];vw.hidden=false}});
+ function toast(t){var e=document.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
+ $('shr').onclick=function(){var u=location.origin+'/cedric-moore/';if(navigator.share){navigator.share({title:'Cedric Moore, PA',url:u}).catch(function(){})}else{try{navigator.clipboard.writeText(u).then(function(){toast('Link to Cedric\'s page copied')},function(){toast(u)})}catch(e){toast(u)}}};
  th.scrollTop=th.scrollHeight;
 })();
 </script>
