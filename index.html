@@ -51,7 +51,6 @@ h1 em{font-style:normal;color:var(--ac)}
 .bc li{position:relative;padding:9px 0 9px 30px;border-top:1px solid var(--ln);font-size:15px;color:var(--mu)}.bc li:first-child{border-top:0}
 .bc li::before{content:"\2713";position:absolute;left:4px;top:9px;color:var(--act);font-weight:800}.bc li b{color:var(--tx)}.bc .soon{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--act);color:var(--card);font-size:11px;font-weight:700;letter-spacing:.03em;vertical-align:1px}
 .bcta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;background:var(--soft);border:1px solid var(--softl);border-radius:18px;padding:18px 22px}.bcta p{margin:0;font-weight:700}
-.fpsw{grid-column:1/-1;justify-self:center;display:inline-flex;gap:4px;padding:4px;background:#F1ECE0;border-radius:99px}.fpsw button{min-height:42px;padding:0 20px;border:0;border-radius:99px;background:none;font:800 15px Inter,sans-serif;color:#555;cursor:pointer}.fpsw button.on{background:#111;color:#F5C451}
 .how{padding:10px 0 46px}.asst{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:10px 0 50px}
 .asst ul{list-style:none;margin:14px 0 18px;padding:0}.asst li{position:relative;padding:7px 0 7px 28px;color:var(--mu);font-size:15.5px;line-height:1.45}.asst li::before{content:"\2713";position:absolute;left:4px;top:7px;color:var(--act);font-weight:800}.asst li b{color:var(--tx)}
 .asst .tag{display:inline-block;font:700 12px Inter,sans-serif;color:var(--act);background:var(--soft);border-radius:8px;padding:5px 9px;margin-bottom:12px}
@@ -610,21 +609,13 @@ hero.addEventListener('pointerdown',function(){held=true});addEventListener('poi
   </section>
 
   <section class="asst" id="assistant">
-    <div class="fpsw" role="tablist" aria-label="Freemium or Pro"><button type="button" class="on" data-t="free">Freemium</button><button type="button" data-t="pro">Pro &#128081;</button></div>
     <div>
       <p class="k">Your talking assistant</p>
       <h2>Your website answers homeowners at 3 a.m.</h2>
-      <div class="fp-free">
       <span class="tag">Included while Florida Founder spots last</span>
+      
       <ul><li><b>Answers from your website,</b> not the whole internet</li><li><b>Live chat from your phone</b> whenever you're online</li><li><b>Takes over after hours,</b> so nobody gets a dead end</li><li><b>Pick its look and name</b> in your app</li></ul>
       <p style="font-weight:700">He's live in the box. Why not ask him the question your homeowners ask you?</p>
-      </div>
-      <div class="fp-pro" hidden>
-      <span class="tag">Pro &#128081; everything in freemium, plus</span>
-      <ul><li><b>Your own AI,</b> with the headshot and name you choose</li><li><b>Offer to talk:</b> she invites the homeowner to talk with you, live</li><li><b>Join now:</b> step into the conversation from your phone in one tap</li><li><b>She asked for you:</b> you get the alert the moment a homeowner wants you</li></ul>
-      <p style="font-weight:700">She opens the door, you walk through it. Why not try Pro 14 days for $1?</p>
-      <a class="btn" href="/free/build/?view=preview&amp;plan=founder">Try Pro for $1 &rarr;</a>
-      </div>
     </div>
     <div class="chbox"><iframe src="/free/chat/?v=3" allowtransparency="true" title="Live chat assistant" loading="lazy" allow="autoplay; microphone"></iframe></div>
   </section>
@@ -1056,7 +1047,5 @@ setInterval(tick,300);addEventListener('resize',tick);
 })();
 </script>
 <script src="/assets/ct-asst.js?v=1" data-slug="cedric-moore" data-scope="#ctxB" defer></script><!-- his own AI: the exit-stopper preview wears Cedric's assistant (Dec 2 05:45) -->
-<script>/* Freemium / Pro switch per section (Dec 2) */
-document.querySelectorAll('.fpsw').forEach(function(w){var sec=w.parentNode;w.querySelectorAll('button').forEach(function(b){b.onclick=function(){var pro=b.dataset.t==='pro';w.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});sec.querySelectorAll('.fp-free').forEach(function(e){e.hidden=pro});sec.querySelectorAll('.fp-pro').forEach(function(e){e.hidden=!pro});try{fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'fp_switch',page:'sales',sec:sec.id,v:b.dataset.t,path:location.pathname}),keepalive:true})}catch(e){}}})});
-</script></body>
+</body>
 </html>
