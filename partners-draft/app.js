@@ -51,7 +51,7 @@
   /* live phones (the real app pages) */
   var F = { w: ['/cedric-moore/card/?demo=1', 'Tap what happened at the house, like a homeowner would.'],
             o: ['/free/app/?demo=1&tap=1', 'The adjuster’s back office: who’s on his pages right now.'],
-            b: ['/engine/binder/', 'After he takes the claim, her widget becomes her binder. Tap his name.'] };
+            b: ['/engine/binder/', 'After he takes the claim, her front desk becomes her binder. Tap his name.'] };
   chipGroup('phT', function (b) { var f = F[b.dataset.f]; $('phF').src = f[0]; $('phC').textContent = f[1]; });
 
   /* content engine */
@@ -151,7 +151,7 @@
     '<b>17 years as a public adjuster.</b> First-party property claims written in bulk across Florida and Georgia, and briefly Texas: 30 to 50 houses a month, about three claims each, up to 54 files at once.',
     '<b>Duval County.</b> I trained and apprenticed other adjusters.',
     '<b>Two books on Amazon.</b> <a href="https://a.co/d/0exnVJpZ" target="_blank" rel="noopener">Cracking the Matrix</a>: you can&rsquo;t beat the system that decides who gets found, but you can make it choose you. <a href="https://amzn.asia/d/0friLOjP" target="_blank" rel="noopener">Sick of Winning</a>: become the answer Google is hunting for. ClaimTract is those two books turned into software.',
-    '<b>My edge</b> was never finding homeowners. Anybody can find homeowners. It was recognizing the homeowners who had a claim and didn&rsquo;t know it. ClaimTract carries that into every page and every widget.'];
+    '<b>My edge</b> was never finding homeowners. Anybody can find homeowners. It was recognizing the homeowners who had a claim and didn&rsquo;t know it. ClaimTract carries that into every page and every front desk.'];
   function tl(i) { $('tlB').innerHTML = TL[i]; }
   chipGroup('tl', function (b) { tl(+b.dataset.i); }); tl(0);
 
