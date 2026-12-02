@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "items": [
   {
    "title": "Public Adjusters Training Course",
@@ -16,7 +16,7 @@
   {
    "title": "Know who’s reading",
    "desc": "Share your page with a homeowner and see when they open it.",
-   "status": "coming",
+   "status": "deployed",
    "id": "know-whos-reading"
   },
   {
@@ -28,85 +28,85 @@
   {
    "title": "Return visitors",
    "desc": "Know when a homeowner comes back to your page.",
-   "status": "coming",
+   "status": "deployed",
    "id": "return-visitors"
   },
   {
    "title": "Where they’re from",
    "desc": "Visits to your pages by city.",
-   "status": "coming",
+   "status": "deployed",
    "id": "where-theyre-from"
   },
   {
    "title": "Tracked links",
    "desc": "Links for your cards, door hangers and partners, so you see what works.",
-   "status": "coming",
+   "status": "deployed",
    "id": "tracked-links"
   },
   {
    "title": "Visitor dashboard",
    "desc": "Views, calls and bookings, page by page.",
-   "status": "coming",
+   "status": "deployed",
    "id": "visitor-dashboard"
   },
   {
    "title": "Weekly report",
    "desc": "What homeowners use most on your pages, every week.",
-   "status": "coming",
+   "status": "deployed",
    "id": "weekly-report"
   },
   {
    "title": "Your dashboard in one view",
    "desc": "Your numbers at a glance the moment you log in.",
-   "status": "coming",
+   "status": "deployed",
    "id": "your-dashboard-in-one-view"
   },
   {
    "title": "City pages",
    "desc": "A page for every town you serve.",
-   "status": "coming",
+   "status": "deployed",
    "id": "city-pages"
   },
   {
    "title": "Damage-type pages",
    "desc": "Pages for water, wind, hail, fire and roof claims.",
-   "status": "coming",
+   "status": "deployed",
    "id": "damage-type-pages"
   },
   {
    "title": "Partner pages",
    "desc": "Pages for the roofers and plumbers who send you work.",
-   "status": "coming",
+   "status": "deployed",
    "id": "partner-pages"
   },
   {
    "title": "Your YouTube channel on your site",
    "desc": "New videos from your channel show up on your site by themselves.",
-   "status": "coming",
+   "status": "deployed",
    "id": "your-youtube-channel-on-your-site"
   },
   {
    "title": "Past-client check-ins",
    "desc": "A friendly check-in to past clients after a storm hits their area.",
-   "status": "coming",
+   "status": "deployed",
    "id": "past-client-check-ins"
   },
   {
    "title": "Homeowner reminders",
    "desc": "Reminders homeowners opt into, sent free through your Back office.",
-   "status": "coming",
+   "status": "deployed",
    "id": "homeowner-reminders"
   },
   {
    "title": "Follow-up that keeps you booked",
    "desc": "When a homeowner acts on one of your pages, follow-up starts by itself.",
-   "status": "coming",
+   "status": "deployed",
    "id": "follow-up-that-keeps-you-booked"
   },
   {
    "title": "Get paid to share",
    "desc": "$25 a month for every paying signup from your link.",
-   "status": "coming",
+   "status": "deployed",
    "id": "get-paid-to-share"
   }
  ]
