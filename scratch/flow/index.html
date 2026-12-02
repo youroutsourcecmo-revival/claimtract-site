@@ -53,6 +53,19 @@
 .toast{position:absolute;left:8px;right:8px;bottom:64px;background:#111;color:#fff;font-size:13px;padding:8px 10px;border-radius:10px;z-index:7;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
 .ntf{position:absolute;left:8px;right:8px;top:30px;z-index:9;background:#fff;color:#111;border-radius:14px;padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(-130%);transition:transform .3s}.ntf.on{transform:none}.ntf b{display:block;font-size:13px}
 .foot{color:#7f8b97;font-size:13px;margin-top:10px;max-width:760px;text-align:center}
+.bp{background:#17212B;color:#C9D3DC;flex:none;border-top:1px solid #243140}.bp[hidden]{display:none}
+.bp .tb{width:100%;min-height:36px;border:0;background:none;color:#C9D3DC;font:600 13px Inter,sans-serif;display:flex;align-items:center;gap:8px;padding:0 12px;cursor:pointer}
+.bp .dt{width:8px;height:8px;border-radius:4px;background:#FBBF24;flex:none}.bp .dt.nw{animation:pl 1s infinite}.bp .tb span{flex:1;text-align:left}.bp .cv{transition:transform .25s}.bp.open .cv{transform:rotate(180deg)}
+.bp .cdx{max-height:0;overflow:hidden;transition:max-height .35s ease}.bp.open .cdx{max-height:420px;overflow-y:auto}
+.bp dl{margin:0;padding:2px 12px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px}.bp dl div{min-width:0}.bp dt{color:#7F8C99;font-size:13px}.bp dd{margin:0;color:#fff;font-weight:600;font-size:13px}.bp .wd{grid-column:1/-1}
+.bp dd.wt{color:#7F8C99;font-weight:500;font-style:italic}.bp .fl dd{animation:fl 1.6s ease}@keyframes fl{0%{color:#F5A524}100%{color:#fff}}
+.pj{background:#0E151C!important}.pj .hd{background:#17212B!important;border-bottom:1px solid #243140}
+.pj .l{background:#fff;color:#17212B;border-left:3px solid #0F766E;border-radius:14px 14px 14px 4px;box-shadow:none}.pj .l small{color:#0F766E!important}
+.pj .r{background:#0F766E!important;color:#fff!important;border-radius:14px 14px 4px 14px}
+.pj .sys{color:#5EEAD4!important;background:#0F2E2B;border:1px solid #14524C;border-radius:12px;padding:4px 10px}
+.pj .cd{background:#fff!important;border:1px solid #CFE7E3!important;color:#17212B!important;border-radius:14px}.pj .cd h4{color:#0F766E!important}
+.pj .ac button{background:#0F766E!important;border-color:#0F766E!important;color:#fff!important}
+.pj .cm input{background:#17212B!important;border-color:#243140!important}
 </style></head><body>
 <div class="nar"><p id="nar"></p><button class="nb" id="nb" hidden></button></div>
 <div class="pair">
@@ -78,6 +91,7 @@
  <div class="ph pj">
   <div class="view">
    <div class="hd"><img src="/assets/cedric-headshot.jpg" alt=""><div class="t"><b>Cedric Moore, PA</b><small id="jS">Chat with Cedric's assistant</small></div></div>
+   <div class="bp" id="bp" hidden><button type="button" class="tb" id="bpT"><i class="dt" id="bpD"></i><span>Your claim binder</span><svg class="cv" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="cdx"><dl id="bpL"></dl></div></div>
    <div class="ms" id="jm"></div>
    <div class="ac" id="jac"></div>
    <div class="cm off"><span class="ib cam"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1205" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><input placeholder="Message" disabled></div>
@@ -136,7 +150,7 @@ async function onMine(t,isVoice){
   if(!S.friday&&S.events===1){var m=t.match(/(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/i),tm=t.match(/\b(\d{1,2})(?::(\d\d))?\s*(a\.?m\.?|p\.?m\.?|o'?\s?clock)/i);
    var day=m?m[1][0].toUpperCase()+m[1].slice(1).toLowerCase():'Friday',hr=tm?tm[1]+':'+(tm[2]||'00')+' PM':'2:00 PM';
    await later(600);card('<h4>Sent to Jane\'s binder</h4>Insurance company\'s inspection: <b>'+day+' at '+hr+'</b> with Ray Mojica, independent adjuster. Cedric will be there.','<h4>Inspection scheduled</h4>The insurance company\'s inspection is <b>'+day+' at '+hr+'</b> with Ray Mojica. Cedric will be there with you.');
-   notify('Cedric Moore, PA','Insurance inspection set for '+day+' at '+hr+'.');sys('Jane got a notification on her phone.','c');
+   notify('Cedric Moore, PA','Insurance inspection set for '+day+' at '+hr+'.');bset('insp','Insurance company\'s inspection',day+' · '+hr+' · Ray Mojica',true);bopen();sys('Jane got a notification on her phone.','c');
    nar('<b>Step 10.</b> Leave a voice note if you like (microphone), then close the record with ‹.');return}
   if(S.friday&&S.events>=2&&!S.angle){chips(ac,[['🔎 Ask Sophia to find an angle',angle]]);if(isVoice)angle()}
  }
@@ -145,7 +159,7 @@ async function onMine(t,isVoice){
 function book(){ac.innerHTML='';pick('Pick a time for her inspection',['Thu, Dec 4 · 10:00 AM','Thu, Dec 4 · 2:00 PM','Fri, Dec 5 · 9:00 AM'],async function(v){S.when=v;
  card('<h4>Inspection set</h4><div class="rw"><span>When</span><span>'+v+'</span></div><div class="rw"><span>Where</span><span>Jane\'s home</span></div>','<h4>Your inspection with Cedric</h4><div class="rw"><span>When</span><span>'+v+'</span></div><div class="rw"><span>Where</span><span>Your home</span></div>');
  await later(500);card('<h4>Claim binder issued</h4>Jane has her binder now. She moved to My Clients.','<h4>Your claim binder is ready</h4>Everything about your claim lives here, in this chat.');
- $('hS').textContent='Client · claim binder';$('jS').textContent='Your claim binder';notify('Cedric Moore, PA','Your inspection is set and your claim binder is ready.');
+ $('hS').textContent='Client · claim binder';$('jS').textContent='Your claim binder';bset('claim','Claim','Roof, wind');bset('when','Cedric\'s inspection',v);bset('carrier','Insurance company','Waiting for your declarations',false,true);bset('number','Claim number','After the inspection',false,true);bopen();notify('Cedric Moore, PA','Your inspection is set and your claim binder is ready.');
  await says('es','Jane, before Cedric comes, please scan your insurance declarations pages, every page, front and back. That way Cedric can have your claim set up before the insurance adjuster ever shows up.',1100,'j');
  sys('Your assistant asked Jane for her declarations pages.','c');
  nar('<b>Step 4.</b> Now you\'re Jane. On her phone, scan her declarations pages.');
@@ -156,10 +170,11 @@ async function scanDec(){jac.innerHTML='';var pages=['Page 1 · front','Page 1 �
  put(ms,el('pg l',inner));put(jm,el('pg r',inner));
  var ty=typing('so','b');await later(1800);ty.forEach(function(x){x.remove()});
  card('<h4>Sophia read her declarations</h4><div class="rw"><span>Insurance company</span><span>Sample Mutual</span></div><div class="rw"><span>Policy</span><span>HO3 · SM-POL-0000001</span></div><div class="rw"><span>Dwelling (A)</span><span>$385,000</span></div><div class="rw"><span>Hurricane deductible</span><span>2%</span></div><div class="rw"><span>Roof</span><span>Replacement cost</span></div>Claim drafted and ready to file before the adjuster comes.','<h4>Got your pages, thank you</h4>Cedric has what he needs to set up your claim before the insurance adjuster comes.');
+ bset('carrier','Insurance company','Sample Mutual');bset('policy','Policy','HO3 · SM-POL-0000001');bset('dwelling','Dwelling (A)','$385,000');bset('ded','Hurricane deductible','2%');bset('roof','Roof','Replacement cost');bopen();
  nar('<b>Step 5.</b> Pretend inspection day came and went.','⏩ Inspection done',afterInsp)}
 async function afterInsp(){sys(S.when.split(' · ')[0]+', after the inspection');
  card('<h4>Claim filed</h4><div class="rw"><span>Claim number</span><span>SM-0000001</span></div><div class="rw"><span>Desk adjuster</span><span>Ronaldo Reyes</span></div><div class="rw"><span>Independent adjuster</span><span>Ray Mojica</span></div>',true);
- $('hS').textContent='Client · Roof, wind · SM-0000001';
+ $('hS').textContent='Client · Roof, wind · SM-0000001';bset('number','Claim number','SM-0000001');bset('desk','Desk adjuster','Ronaldo Reyes');bset('ia','Independent adjuster','Ray Mojica');bopen();
  await later(500);nar('<b>Step 6.</b> Upload your inspection photos with the camera button on Cedric\'s phone.');$('cam').classList.add('glow');pickPhotos=true}
 var pickPhotos=false;
 $('cam').addEventListener('click',function(e){if(!pickPhotos)return;e.preventDefault();pickPhotos=false;$('cam').classList.remove('glow');
@@ -220,5 +235,12 @@ async function angle(){if(S.angle)return;S.angle=true;ac.innerHTML='';
  await later(800);$('ag').textContent='Searching what homeowners ask after an adjuster says no…';await later(900);$('ag').textContent='Checking it against your four live articles…';await later(800);
  c.innerHTML='<h4>Angle found</h4>"The insurance adjuster told me he won\'t pay for my roof. Now what?" Homeowners search this, and none of your four articles answer it yet.<br><button type="button">Review child article 4</button>';
  c.querySelector('button').onclick=function(){this.disabled=true;review(4)};nar('<b>Step 12.</b> Sophia found a new angle. Review child article 4.')}
+
+var BO=['claim','loss','when','carrier','policy','dwelling','ded','roof','number','desk','ia','insp'];
+function bset(k,label,val,wide,wait){var L=$('bpL'),r=L.querySelector('[data-k="'+k+'"]');if(!r){r=document.createElement('div');r.dataset.k=k;if(wide)r.className='wd';r.innerHTML='<dt></dt><dd></dd>';
+  var after=null;for(var i=BO.indexOf(k)+1;i<BO.length;i++){after=L.querySelector('[data-k="'+BO[i]+'"]');if(after)break}L.insertBefore(r,after)}
+ r.querySelector('dt').textContent=label;var d=r.querySelector('dd');d.textContent=val;d.classList.toggle('wt',!!wait);if(!wait){r.classList.remove('fl');void r.offsetWidth;r.classList.add('fl')}}
+function bopen(){var b=$('bp');b.hidden=false;b.classList.add('open');$('bpD').classList.add('nw');setTimeout(function(){$('bpD').classList.remove('nw')},3000)}
+$('bpT').onclick=function(){$('bp').classList.toggle('open')};
 start();
 </script></body></html>
