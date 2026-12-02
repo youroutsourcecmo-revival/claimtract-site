@@ -758,7 +758,7 @@ class Component extends DCLogic {
     }
   }
   sendPhoto() { if (this.state.want !== 'photo') return; if (this.state.wantNext === null) { this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue()); return; } this.flowPick('Photo sent', this.state.wantNext); }
-  pickLine(l, keep) { if (!GUIDE && !keep && !this.hoName && !this.nameAsked) { this.nameAsked = true; this.pendL = l; this.unlock(); this.hush(); this.nameWait = 'line'; this.setState({ line: l, flow: true, thread: [{ me: false, t: "Hi, I'm Cedric's AI assistant." }, { me: false, t: NAME_ASK }], flowOpts: [], flowEnd: null, flowTyping: false, want: null }); return; }
+  pickLine(l, keep) { if (!GUIDE && !keep && !this.hoName && !this.nameAsked) { this.nameAsked = true; this.pendL = l; this.unlock(); this.hush(); this.nameWait = 'line'; this.setState({ line: l, flow: true, thread: [{ me: false, t: NAME_ASK }], flowOpts: [], flowEnd: null, flowTyping: false, want: null }); return; }
     this.unlock(); this.hush(); const start = TREE.starts[l] || ('test_' + ['roof', 'sink', 'appl', 'toilet', 'ac', 'smell', 'floor'][this.state.open]); const tk = (this.tk = (this.tk || 0) + 1);
     this.setState({ line: l, flow: true, thread: keep ? (this.state.thread || []) : [], flowOpts: [], flowEnd: null, flowTyping: false, want: null });
     setTimeout(() => { if (this.tk !== tk) return; if (this.ai === false) this.flowGo(start, tk); else this.aiTurn(null, () => { const t2 = (this.tk = (this.tk || 0) + 1); this.flowGo(start, t2); }); }, 450); }
