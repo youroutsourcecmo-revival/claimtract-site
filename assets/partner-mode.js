@@ -34,7 +34,7 @@
   var fl = $('.drill-flag'); if (fl) fl.firstChild.nodeValue = 'SAMPLE PARTNER PAGE · WHAT ' + P.firm.toUpperCase() + "'S ADJUSTERS SEE";
 
   // 2. Sections that belong to ClaimTract direct only
-  ['pricing', 'pitch', 'questions', 'calc'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
+  ['pricing', 'pitch', 'questions', 'calc', 'who', 'books'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
 
   // 3. Hero: partner identity replaces Ezekiel's photo and the freemium badge
   var ez = $('#ez'); if (ez) ez.remove();
