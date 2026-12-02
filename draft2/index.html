@@ -900,7 +900,7 @@ hero.addEventListener('pointerdown',function(){held=true});addEventListener('poi
  <div class="tg-w">
   <div class="tg-c">
    <p class="k">Your website is waiting</p>
-   <h2>Type your name. Claim your freemium website.</h2>
+   <h2>Type your name. See your site first.</h2>
    <p>No credit card and no sales call. Type your name and open a private preview built from your license record. Why not check it out right now?</p>
    <form class="end-f" id="endF" action="/free/build/" method="get"><input type="hidden" name="view" value="preview"><input name="fn" placeholder="Your first name" autocomplete="given-name" aria-label="Your first name"><button class="btn" type="submit">See my website &rarr;</button></form>
   </div>
@@ -1548,7 +1548,7 @@ w.querySelector('[data-d=dt]').onclick=function(){try{win&&win.close()}catch(x){
 .d2-in b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B4570F}.d2-in span{font-size:15px;line-height:1.5;color:inherit}
 .d2-more{margin:18px auto 0;max-width:1296px;text-align:center;font-size:15px;color:#8B95A5}.d2-btn{white-space:normal}</style>
 <script>(function(){
-var CLAIM='/free/build/?view=preview',TXT='Claim your freemium website';
+var CLAIM='/free/build/?view=preview',TXT='See my site';
 var BAD=/\bPro\b|\$\s?\d|founder|\b1 for 14|trial|upgrade|crown|👑|pricing/i;
 function q(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function run(){
@@ -1566,7 +1566,7 @@ function run(){
   if(/#pricing|engine\.html|plan=founder|mailto:firms/.test(h)||(BAD.test(t)&&!/^#/.test(h))){a.remove();return}
   if(a.hasAttribute('data-cta')||/^\/free\/build/.test(h)){a.setAttribute('href',CLAIM);a.removeAttribute('target');
    var arrow=/→|&rarr;/.test(a.innerHTML)?' →':'';var b=a.querySelector('b');
-   if(b&&a.classList.contains('hb')){b.textContent='Claim My Freemium Website';}
+   if(b&&a.classList.contains('hb')){b.textContent='See My Freemium Site';}
    else if(!a.closest('.hdr-p')){a.textContent=TXT+arrow;}a.classList.add('d2-btn');}});
  q('form').forEach(function(f){if(/\/free\/build/.test(f.getAttribute('action')||'')){var b=f.querySelector('button');if(b)b.textContent=TXT+' →';}});
  // sentences about Pro, prices or trials
