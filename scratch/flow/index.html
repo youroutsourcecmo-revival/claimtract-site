@@ -66,6 +66,7 @@
 .pj .cd{background:#fff!important;border:1px solid #CFE7E3!important;color:#17212B!important;border-radius:14px}.pj .cd h4{color:#0F766E!important}
 .pj .ac button{background:#0F766E!important;border-color:#0F766E!important;color:#fff!important}
 .pj .cm input{background:#17212B!important;border-color:#243140!important}
+.so3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.so3 button{all:unset;cursor:pointer;background:#0F1720;border:1px solid #2A3A4D;border-radius:8px;overflow:hidden;display:block}.so3 img{width:100%;height:54px;object-fit:cover;display:block}.so3 b{display:block;font-size:13px;padding:3px 5px 0;color:#fff}.so3 span{display:block;font-size:13px;padding:0 5px 5px;color:#93A1B0;line-height:1.3;max-height:3.9em;overflow:hidden}.so3 button.big span{max-height:none}.so3 .done{color:#16A34A}
 </style></head><body>
 <div class="nar"><p id="nar"></p><button class="nb" id="nb" hidden></button></div>
 <div class="pair">
@@ -103,7 +104,7 @@
 <script>
 var $=function(i){return document.getElementById(i)},ms=$('ms'),jm=$('jm'),ac=$('ac'),jac=$('jac'),cm=$('cm'),ci=$('ci');
 var PH=['/assets/23cac51612839926de583862473f4aeb.jpg','/assets/30dac66bb359e77f634a857fa481e839.jpg','/assets/412a2a9ac295fcbec4a67288e40e66d3.jpg'];
-var ART=[['PILLAR ARTICLE','/cedric-moore/'],['CHILD ARTICLE 1','/cedric-moore/adjuster-only-roof/'],['CHILD ARTICLE 2','/cedric-moore/repairs-before-adjuster/'],['CHILD ARTICLE 3','/cedric-moore/recoverable-depreciation/'],['CHILD ARTICLE 4','/cedric-moore/wear-and-tear-denial/']];
+var ART=[['PILLAR ARTICLE','/cedric-moore/','Public adjuster vs. insurance adjuster: who works for you?'],['CHILD ARTICLE 1','/cedric-moore/adjuster-only-roof/','What to do when the adjuster only looked at part of the damage'],['CHILD ARTICLE 2','/cedric-moore/repairs-before-adjuster/','Should I make repairs before the insurance adjuster comes?'],['CHILD ARTICLE 3','/cedric-moore/recoverable-depreciation/','What is recoverable depreciation, and how do I get it back?'],['CHILD ARTICLE 4','/cedric-moore/wear-and-tear-denial/','My claim was denied for wear and tear. Now what?']];
 var S={stage:'esther',photo:0,art:0,friday:false,events:0};
 function nar(t,btn,fn){$('nar').innerHTML=t;var b=$('nb');if(btn){b.hidden=false;b.textContent=btn;b.onclick=function(){b.hidden=true;fn()}}else b.hidden=true}
 function later(t,fn){return new Promise(function(r){setTimeout(function(){fn&&fn();r()},t)})}
@@ -200,7 +201,7 @@ function review(n){S.art=n;var a=ART[n];$('shT').textContent=a[0]+' · FOR YOUR 
 $('shX').onclick=function(){$('sh').classList.remove('on');toast('Still waiting for your thumb.');var c=card('<h4>Waiting for your thumb</h4>'+cap(ART[S.art][0])+'<br><button type="button">Review it</button>')[0];c.querySelector('button').onclick=function(){c.remove();review(S.art)}};
 function reject(){$('sh').classList.remove('on');msg('so','Got it. Tell me what to change on this one and I\'ll rewrite it.','c');var c=card('<h4>Back with Sophia</h4>In this scratch pad, tap to see it again.<br><button type="button">Review it again</button>')[0];c.querySelector('button').onclick=function(){c.remove();review(S.art)}}
 async function approve(){var n=S.art;$('okS').textContent=cap(ART[n][0])+' is on your site.';$('ok').classList.add('on');await later(1500);$('ok').classList.remove('on');$('sh').classList.remove('on');
- card('<h4>&#10003; Live</h4>'+cap(ART[n][0])+' approved and published.');
+ card('<h4>&#10003; Live</h4>'+cap(ART[n][0])+' approved and published.');social(n);await later(400);
  if(n<3){await later(500);var c=card('<h4>Ready for your thumb</h4>'+cap(ART[n+1][0])+' is ready.<br><button type="button">Review it</button>')[0];c.querySelector('button').onclick=function(){this.disabled=true;review(n+1)}}
  else if(n===3){msg('so','All four are live.','c');enable(false);ac.innerHTML='';
   nar('<b>Step 9.</b> Pretend a few days pass. Jane is in My Clients.','⏩ A few days later',toList)}
@@ -242,5 +243,10 @@ function bset(k,label,val,wide,wait){var L=$('bpL'),r=L.querySelector('[data-k="
  r.querySelector('dt').textContent=label;var d=r.querySelector('dd');d.textContent=val;d.classList.toggle('wt',!!wait);if(!wait){r.classList.remove('fl');void r.offsetWidth;r.classList.add('fl')}}
 function bopen(){var b=$('bp');b.hidden=false;b.classList.add('open');$('bpD').classList.add('nw');setTimeout(function(){$('bpD').classList.remove('nw')},3000)}
 $('bpT').onclick=function(){$('bp').classList.toggle('open')};
+
+function social(n){var im=(UP[n%UP.length]||PH[n%3]),t=ART[n][2],P=[['Facebook',t+' A storm hit Jane\'s street, and the tarps went up. Here\'s what Cedric found on her roof, and what it means for yours.'],['Instagram','Tarps on the street? Your roof may be next. '+t+' Link in bio. #roofdamage #publicadjuster #orlando'],['Google','New guide from Cedric Moore, PA: '+t+' Read it on his site.']];
+ var c=card('<h4>Also ready from this article</h4><div class="so3">'+P.map(function(p){return '<button type="button"><img src="'+im+'" alt=""><b>'+p[0]+'</b><span>'+esc(p[1])+'</span></button>'}).join('')+'</div><button type="button" class="pa">Post all three</button>')[0];
+ [].forEach.call(c.querySelectorAll('.so3 button'),function(b){b.onclick=function(){b.classList.toggle('big')}});
+ c.querySelector('.pa').onclick=function(){this.disabled=true;this.textContent='All three posted ✓';[].forEach.call(c.querySelectorAll('.so3 b'),function(x){x.classList.add('done');x.textContent+=' ✓'})}}
 start();
 </script></body></html>
