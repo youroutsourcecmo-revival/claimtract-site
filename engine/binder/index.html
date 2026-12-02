@@ -197,7 +197,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
  $('cam').onclick=function(){camera(function(u){pic(u);asst('Thanks. Cedric will see that in your binder.')})};
  function send(){var v=$('msg').value.trim();if(!v)return;$('msg').value='';mine(v);asst('I passed that to Cedric. He usually answers within the day.')}
  $('send').onclick=send;$('msg').onkeydown=function(e){if(e.key==='Enter')send()};
- $('call').onclick=function(){asst('Cedric is with another client right now. I let him know you want to talk, and he\'ll call you back here.')};
+ $('call').onclick=function(){logSys('You called Cedric');asst('Cedric is with another client right now. I let him know you want to talk, and he\'ll call you back here.')};
  // save sheet on first open
  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);if(!ios)$('how').innerHTML='Tap the <b>⋮</b> menu, then <b>Add to Home screen</b>. Your binder opens like an app.';
  $('ok1').onchange=function(){$('go').disabled=!this.checked};
