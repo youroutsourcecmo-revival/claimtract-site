@@ -706,6 +706,33 @@ class Component extends DCLogic {
       setTimeout(() => { this.setState({ flowTyping: false, want: null, flowEnd: null, thread: (this.state.thread || []).concat([{ me: false, t: line }]), flowOpts: [['Yes, bring him in', '__ced_yes'], ['Not right now', '__ced_no']] }); this.say(line); ctPost({ ev: 'reply', t: line }); }, 1100); };
     go();
   }
+  ciStart(v) {
+    // Ezekiel 12/2: after the number, always try for last name, email and city (city lets him group visits)
+    const m = v.match(/(\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/); const nm = v.replace(m[1], '').replace(/[,\s]+$/, '').replace(/^[,\s]+/, '').trim();
+    const parts = nm.split(/\s+/).filter(Boolean); if (parts[0] && !this.hoName) this.hoName = parts[0];
+    this.ciOrig = v; this.ciDone = true; const q = [];
+    if (parts.length < 2) q.push(['last', (this.hoName ? 'Thanks, ' + this.hoName + '. ' : 'Thanks. ') + 'And your last name?']);
+    q.push(['email', "What's a good email for Cedric to send your claim notes to? You can type skip."]);
+    q.push(['city', 'Last one: what city is the house in? It helps Cedric plan his visits.']);
+    this.ciQ = q; this.ciRun = true; ctPost({ ev: 'msg', t: v });
+    this.setState({ flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: v }]) });
+    setTimeout(() => this.ciAsk(), 550);
+  }
+  ciAsk() { const n = this.ciQ[0]; if (!n) return this.ciEnd(); this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: n[1] }]) }); this.say(n[1]); }
+  ciAnswer(v) {
+    const n = this.ciQ.shift(); const skip = /^(skip|no|none|nope|n\/a|rather not)\b/i.test(v);
+    this.setState({ thread: (this.state.thread || []).concat([{ me: true, t: v }]) });
+    if (n && !skip) ctPost({ ev: 'detail', field: n[0], v: v.slice(0, 80) });
+    setTimeout(() => this.ciAsk(), 450);
+  }
+  ciEnd() {
+    this.ciRun = false; const v = this.ciOrig; const before = (this.state.thread || []).length;
+    const s = this.state;
+    if (s.line && this.ai !== false && !s.busy) this.aiTurn(v, () => (s.want || (s.flowOpts || []).some((o) => o[1])) ? this.sendTypedScripted(v) : this.rescue());
+    else this.sendTypedScripted(v);
+    // the continuation re-echoes her original message; drop that duplicate bubble
+    setTimeout(() => { const th = (this.state.thread || []).slice(); for (let i = th.length - 1; i >= before; i--) { if (th[i].me && th[i].t === v) { th.splice(i, 1); this.setState({ thread: th }); break; } } }, 60);
+  }
   wantsHuman(v) {
     const t = v.toLowerCase();
     if (/^(are|r) (you|u) (a |an )?(real|human|person|bot|robot|ai)\b|am i (talking|chatting|speaking) (to|with)/.test(t)) return false;
@@ -734,6 +761,8 @@ class Component extends DCLogic {
       if (mode === 'topic') { setTimeout(() => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: (n ? 'Nice to meet you, ' + n + '. ' : 'Thanks. ') + TOPIC.q }]), flowOpts: TOPIC.o.map((x) => [x, null]).concat([['Something else', '__else']]) }); }, 500); }
       else { setTimeout(() => { if (n) this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: 'Nice to meet you, ' + n + '.' }]) }); this.pickLine(this.pendL, true); }, 450); }
       return; }
+    if (!GUIDE && !this.cedIn && this.ciRun) { this.ciAnswer(v); return; }
+    if (!GUIDE && !this.cedIn && !this.ciDone && /(\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/.test(v)) { this.ciStart(v); return; }
     if (GUIDE) { const r = GUIDE.mode === 'sales' ? salesReply(this.gStep, v) : guideReply(this.gStep, v); this.setState({ flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: v }]) }); setTimeout(() => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: r }]) }); }, 600); return; }
     if (this.cedIn) { this.setState({ thread: (this.state.thread || []).concat([{ me: true, t: v }]) }); ctPost({ ev: 'msg', t: v, toCed: 1 }); return; }
     if (this.wantsHuman(v)) { this.askHuman(v); return; }

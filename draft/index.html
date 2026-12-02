@@ -1585,7 +1585,7 @@ addEventListener('message',function(e){var d=e.data;if(!d||!d.ct)return;
  else if(d.ev==='human'&&me){me.h=3;me.ask=1}
  else return;alert_();draw()});
 function alert_(){var a=document.getElementById('crAl');if(!me||me.h<3){a.className='cr-al';return}a.className='cr-al on'+(me.ask?' red':'');a.innerHTML=me.ask?'<b>&#128293; She asked for you.</b>Join now, or your assistant gets her number for a callback.':'<b>&#128293; Hot: someone is talking to your assistant.</b>Out of '+(V.length+1)+' people on your pages, this is the one. Tap to watch.';a.onclick=function(){document.getElementById('feed').scrollIntoView({block:'nearest',behavior:'smooth'})}}
-window.__crLead=function(n,p){if(me){me.lead=n||'Homeowner';me.ph=p;draw()}};document.getElementById('reset')&&document.getElementById('reset').addEventListener('click',function(){me=null;alert_();draw()});
+window.__crLead=function(n,p){if(me){me.lead=n||'Homeowner';me.ph=p;draw()}};window.__crDetail=function(f,v){if(!me)return;if(f==='last')me.lead=(me.lead&&me.lead!=='Homeowner'?me.lead+' ':'')+v;if(f==='city')me.p=v+' · '+me.p;draw()};document.getElementById('reset')&&document.getElementById('reset').addEventListener('click',function(){me=null;alert_();draw()});
 })();</script><script>/* emulated phone notification on Cedric's back office phone */
 (function(){var n=document.getElementById('pn');if(!n)return;var t=null,last='';
 function put(h,b){document.getElementById('pnH').textContent=h;document.getElementById('pnB').textContent=b;n.classList.add('on');clearTimeout(t);t=setTimeout(function(){n.classList.remove('on')},8000)}
@@ -1596,5 +1596,12 @@ addEventListener('message',function(e){var d=e.data;if(!d||!d.ct)return;
  else if(d.ev==='human')show('\uD83D\uDD25 She asked for you','A homeowner wants to talk to Cedric. Tap to join now.');
  else if(d.ev==='msg'){var m=(d.t||'').match(/(\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/);if(m){var nm=(d.t||'').replace(m[1],'').replace(/[,\s]+$/,'').trim().slice(0,40);show('📞 New lead: '+(nm||'Homeowner'),m[1]+' · Tap to call back. The story and photos are in Chats.');if(window.__crLead)window.__crLead(nm,m[1])}}});
 document.getElementById('reset')&&document.getElementById('reset').addEventListener('click',function(){last='';n.classList.remove('on')});
-})();</script></body>
+})();</script><script>/* lead details (last name, email, city) reach the back office */
+(function(){var L={last:'Last name',email:'Email',city:'City'};
+addEventListener('message',function(e){var d=e.data;if(!d||!d.ct||d.ev!=='detail')return;
+ var f=document.getElementById('feed');if(f){var li=document.createElement('li');li.innerHTML='<span class="tm mono">·</span><span class="b"><b>'+(L[d.field]||'Detail')+'</b><span class="q"></span></span>';li.querySelector('.q').textContent=d.v;f.appendChild(li);f.scrollTop=f.scrollHeight}
+ if(window.__crDetail)window.__crDetail(d.field,d.v);
+ var n=document.getElementById('lcN');if(n&&d.field==='last'){n.textContent=n.textContent.replace(/\s*$/,' '+d.v)}
+ var t=document.getElementById('lcT');if(t&&(d.field==='city'||d.field==='email')){t.textContent=(t.textContent?t.textContent+' · ':'')+(d.field==='city'?'📍 ':'✉️ ')+d.v}
+});})();</script></body>
 </html>
