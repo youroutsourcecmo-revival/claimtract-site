@@ -148,6 +148,7 @@ async function start(){
 }
 cm.onsubmit=function(e){e.preventDefault();var t=ci.value.trim();if(!t)return;ci.value='';msg('ce',t);onMine(t,false)};
 async function onMine(t,isVoice){
+ if(S.stage==='insp'){if(!S.hereSaid){S.hereSaid=1;await later(900);msg('ja','Coming to the door now!')}return}
  if(S.stage==='jump'){S.stage='book0';await later(1000);msg('ja','Wow, thank you for getting back to me so fast.');
   nar('<b>Step 3.</b> Set her inspection right in the chat.');chips(ac,[['📅 Set inspection',book]]);return}
  if(S.stage==='photos'){S.photo++;nextPhoto();return}
@@ -176,8 +177,8 @@ async function scanDec(){jac.innerHTML='';var pages=['Page 1 · front','Page 1 �
  var ty=typing('so','b');await later(1800);ty.forEach(function(x){x.remove()});
  card('<h4>Sophia read her declarations</h4><div class="rw"><span>Insurance company</span><span>Sample Mutual</span></div><div class="rw"><span>Policy</span><span>HO3 · SM-POL-0000001</span></div><div class="rw"><span>Dwelling (A)</span><span>$385,000</span></div><div class="rw"><span>Hurricane deductible</span><span>2%</span></div><div class="rw"><span>Roof</span><span>Replacement cost</span></div>Claim drafted and ready to file before the adjuster comes.','<h4>Got your pages, thank you</h4>Cedric has what he needs to set up your claim before the insurance adjuster comes.');
  bset('carrier','Insurance company','Sample Mutual');cset('dol','Date of loss','Oct 9, 2026 · wind');cset('carrier','Insurance company','Sample Mutual');cset('policy','Policy','HO3 · SM-POL-0000001');cset('dwelling','Dwelling (A)','$385,000');cset('ded','Hurricane deductible','2%');cset('roof','Roof','Replacement cost');copen();bset('policy','Policy','HO3 · SM-POL-0000001');bset('dwelling','Dwelling (A)','$385,000');bset('ded','Hurricane deductible','2%');bset('roof','Roof','Replacement cost');bopen();
- nar('<b>Step 5.</b> Pretend inspection day came and went.','⏩ Inspection done',afterInsp)}
-async function afterInsp(){sys(S.when.split(' · ')[0]+', after the inspection');
+ nar('<b>Step 5.</b> All set. Cedric closes his phone and gets on with his day.','Close Cedric\'s phone',closeAfterBook)}
+async function afterInsp(){S.stage='upload';sys(S.when.split(' · ')[0]+', after the inspection');
  card('<h4>Claims filed</h4><div class="rw"><span>Roof</span><span>SM-0000001</span></div><div class="rw"><span>Kitchen</span><span>SM-0000002</span></div><div class="rw"><span>A/C</span><span>SM-0000003</span></div><div class="rw"><span>Desk adjuster</span><span>Ronaldo Reyes</span></div><div class="rw"><span>Independent adjuster</span><span>Ray Mojica</span></div>',true);
  $('hS').textContent='Client · Roof, wind · SM-0000001';sys('Cedric found two more claims at Jane\'s house: the kitchen and the A/C.');
  [['kitchen','Kitchen, water','SM-0000002'],['ac','A/C, water','SM-0000003']].forEach(function(x){bset('claim','Claim',x[1],0,0,x[0]);bset('carrier','Insurance company','Sample Mutual',0,0,x[0]);bset('number','Claim number',x[2],0,0,x[0]);bset('desk','Desk adjuster','Ronaldo Reyes',0,0,x[0]);
@@ -224,6 +225,7 @@ var L={live:[['MR','Someone in Mandarin','Reading your roof article · 2 min'],[
  people:[['SR','Sally Ruiz','Shared your page with Jane'],['AL','Ana Lopez','Sent a photo · Tuesday'],['BP','Bob Pratt','Asked about his AC leak'],['KW','Kim Wu','Talked with your assistant'],['DM','Dee Moss','Saved your contact']],
  clients:[['JD','Jane Doe','Roof, wind · Sample Mutual · SM-0000001']]};
 function toList(){$('vT').hidden=true;$('vL').hidden=false;tab('clients');$('bk').hidden=false;
+ if(S.stage==='closed'||S.stage==='insp'){if(S.stage==='insp')S.stage='closed';nar('<b>Step 6.</b> Tap Jane Doe under My Clients.');return}
  if(S.friday)nar('<b>Friday, 2:00 PM.</b> Open Jane Doe and record what\'s happening.');
  else if(S.events>0)nar('<b>Step 11.</b> Pretend it\'s Friday.','⏩ It\'s Friday, 2:00 PM',fri);
  else nar('<b>Step 9.</b> Tap Jane Doe under My Clients.')}
@@ -232,7 +234,10 @@ function tab(t){[].forEach.call(document.querySelectorAll('.tabs button'),functi
  $('ls').innerHTML=L[t].map(function(r){return '<button type="button" class="it" data-t="'+t+'"><span class="av">'+r[0]+'</span><span class="t"><b>'+esc(r[1])+(t==='clients'?'<span class="badge">binder</span>':'')+'</b><small>'+esc(r[2])+'</small></span></button>'}).join('');
  [].forEach.call(document.querySelectorAll('.it'),function(b){b.onclick=function(){if(b.dataset.t==='clients')openJane();else toast('In this scratch pad, only Jane Doe opens.')}})}
 [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){tab(b.dataset.t)}});
-function openJane(){$('vL').hidden=true;$('vT').hidden=false;$('hS').textContent='Client · Roof, wind · SM-0000001';S.stage='client';enable(true);chips(ac,clientChips());
+function openJane(){if(S.stage==='closed'){if(!S.inspDay){toast('Tap ⏩ Inspection day first.');return}
+  $('vL').hidden=true;$('vT').hidden=false;S.stage='insp';enable(true);sys(S.when.split(' · ')[0]+' · inspection day');
+  chips(ac,[['✅ Inspection done',function(){ac.innerHTML='';afterInsp()}]]);nar('<b>Step 6.</b> Let Jane know you\'re here (she sees it), then tap Inspection done.');ci.focus();return}
+ $('vL').hidden=true;$('vT').hidden=false;$('hS').textContent='Client · Roof, wind · SM-0000001';S.stage='client';enable(true);chips(ac,clientChips());
  if(!S.opened||S.friday!==S.lastF){sys(S.friday?'Friday, 2:00 PM':'A few days later');S.opened=1;S.lastF=S.friday}
  nar(S.friday?'<b>Friday.</b> Record each moment: you arrived, he pulled up, what happened on the roof. Close with ‹ between if you like. Jane sees it all.':'<b>Step 10.</b> Record a new event. Just type or dictate, like a chat.');ci.focus()}
 $('bk').onclick=function(){if(S.recording)stopRec();toList()};
@@ -281,5 +286,9 @@ async function fwdEmail(){ac.innerHTML='';pick('Forward an email into this claim
  cset('deske','Desk adjuster email','<a href="mailto:rreyes@samplemutual.example">rreyes@samplemutual.example</a>');cset('deskp','Desk adjuster phone','<a href="tel:+18135550199">(813) 555-0199</a>');copen();
  sys('Only you see Sophia\'s email notes. Jane doesn\'t.','c');chips(ac,clientChips())})}
 function clientChips(){var l=[['📧 Forward an email',fwdEmail]];if(S.friday&&S.events>=2&&!S.angle)l.push(['🔎 Ask Sophia to find an angle',angle]);return l}
+
+function closeAfterBook(){S.stage='closed';enable(false);ac.innerHTML='';$('vT').hidden=true;$('vL').hidden=false;tab('clients');$('bk').hidden=false;$('lS').textContent='Cedric Moore';
+ nar('<b>Step 6.</b> Time passes. Now it\'s inspection day.','⏩ Inspection day',function(){S.inspDay=true;$('lS').textContent=S.when;
+  nar('<b>Step 6.</b> Cedric pulls up at Jane\'s house and opens his phone. Tap Jane Doe under My Clients.')})}
 start();
 </script></body></html>
