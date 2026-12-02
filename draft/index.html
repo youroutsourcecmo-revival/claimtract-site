@@ -586,6 +586,16 @@ section:not(.hero):not([hidden]){min-height:100vh;min-height:100svh;display:flex
 @keyframes crMe{50%{background:rgba(245,165,36,.28)}}
 .cr-sep{padding:8px 14px 2px;font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
 @media (prefers-reduced-motion:reduce){.cr-l li.me,.cr-l li.new{animation:none}}
+</style><style id="pn-css">
+.offph{position:relative}
+.pn{position:absolute;left:12px;right:12px;top:14px;z-index:20;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:18px;background:rgba(245,245,247,.97);color:#111;box-shadow:0 12px 30px rgba(0,0,0,.45);font:13px/1.35 Inter,system-ui,sans-serif;transform:translateY(-140%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pn.on{transform:none;opacity:1}
+.pn img{width:34px;height:38px;flex:none;border-radius:8px;background:#111;padding:3px;box-sizing:border-box;object-fit:contain}
+.pn>div{flex:1;min-width:0}
+.pn-t{display:flex;justify-content:space-between;font-size:11.5px;color:#6b7280}.pn-t b{color:#111;font-size:12px;letter-spacing:.02em}
+.pn-h{font-weight:800;font-size:13.5px;margin-top:1px}
+.pn-b{color:#333}
+@media (prefers-reduced-motion:reduce){.pn{transition:none}}
 </style></head>
 <body><div class="drill-flag">SCRATCH COPY · DRILL-DOWN DRAWERS + FREEMIUM/PRO TABS</div>
 <script>(function(){if(/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)||/iP(hone|ad|od)/.test(navigator.userAgent))document.documentElement.classList.add('saf')})();</script>
@@ -673,7 +683,7 @@ hero.addEventListener('pointerdown',function(){held=true});addEventListener('poi
     <div class="phone"><div class="scr"><iframe id="w" title="ClaimTract conversion widget demo" src="/cedric-moore/card/?demo=1" allow="camera; autoplay"></iframe></div></div>
     <button class="reset" id="reset">Start over</button>
    </div>
-   <div class="pc offw"><span class="badge"><i class="dot"></i>LIVE DEMO · YOUR BACK OFFICE, LIVE</span><div class="phone"><div class="scr offscr"><aside class="office" aria-live="polite">
+   <div class="pc offw"><span class="badge"><i class="dot"></i>LIVE DEMO · YOUR BACK OFFICE, LIVE</span><div class="phone offph"><div class="pn" id="pn" role="status" aria-live="polite"><img src="/assets/ct-shield.png" alt=""><div><div class="pn-t"><b>ClaimTract</b><span>now</span></div><div class="pn-h" id="pnH"></div><div class="pn-b" id="pnB"></div></div></div><div class="scr offscr"><aside class="office" aria-live="polite">
     <div class="hd"><span>Your back office · Live now</span><span class="sp"></span><span class="temp">Temp <span class="gauge"><i id="g"></i></span> <b id="tl" class="mono">—</b></span></div>
     <div class="cr-al" id="crAl" role="status"></div><div class="crowd" id="crowd"><div class="cr-h"><b id="crN">0</b> on your pages now <span class="cr-s">Sample activity</span></div><div class="cr-k"><span><i class="c1"></i>Lukewarm</span><span><i class="c2"></i>Warm</span><span><i class="c3"></i>Hot</span></div><ul class="cr-l" id="crL"></ul></div><div class="cr-sep">This visitor, step by step</div><ul class="feed" id="feed"><li class="empty">Waiting for someone to open your widget…</li></ul>
     <div class="lead-card" id="lc"><b id="lcN">New lead</b><span class="q" id="lcT"></span><div class="row"><span id="lcP">0 photos</span><span>Referred by: Sally</span></div></div>
@@ -1576,5 +1586,14 @@ addEventListener('message',function(e){var d=e.data;if(!d||!d.ct)return;
  else return;alert_();draw()});
 function alert_(){var a=document.getElementById('crAl');if(!me||me.h<3){a.className='cr-al';return}a.className='cr-al on'+(me.ask?' red':'');a.innerHTML=me.ask?'<b>&#128293; She asked for you.</b>Join now, or your assistant gets her number for a callback.':'<b>&#128293; Hot: someone is talking to your assistant.</b>Out of '+(V.length+1)+' people on your pages, this is the one. Tap to watch.';a.onclick=function(){document.getElementById('feed').scrollIntoView({block:'nearest',behavior:'smooth'})}}
 document.getElementById('reset')&&document.getElementById('reset').addEventListener('click',function(){me=null;alert_();draw()});
+})();</script><script>/* emulated phone notification on Cedric's back office phone */
+(function(){var n=document.getElementById('pn');if(!n)return;var t=null,last='';
+function show(h,b){if(last===h)return;last=h;document.getElementById('pnH').textContent=h;document.getElementById('pnB').textContent=b;n.classList.add('on');clearTimeout(t);t=setTimeout(function(){n.classList.remove('on')},7000)}
+n.onclick=function(){n.classList.remove('on');var a=document.getElementById('crAl')||document.getElementById('feed');a&&a.scrollIntoView({block:'nearest',behavior:'smooth'})};
+addEventListener('message',function(e){var d=e.data;if(!d||!d.ct)return;
+ if(d.ev==='tap')show('\uD83D\uDD25 Hot lead on your page','Someone is talking to your assistant right now. Tap to watch.');
+ else if(d.ev==='human')show('\uD83D\uDD25 She asked for you','A homeowner wants to talk to Cedric. Tap to join now.');
+ else if(d.ev==='msg'&&/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test(d.t||''))show('New lead: name and number','Your assistant got her number. Tap to call back.')});
+document.getElementById('reset')&&document.getElementById('reset').addEventListener('click',function(){last='';n.classList.remove('on')});
 })();</script></body>
 </html>
