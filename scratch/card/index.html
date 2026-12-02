@@ -38,13 +38,32 @@
 .m{max-width:82%;padding:10px 12px;border-radius:16px;font-size:15px;line-height:1.4}.a{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}.u{background:#F5A524;color:#1A1205;align-self:flex-end;border-bottom-right-radius:4px}
 .cm{display:flex;gap:8px;padding:10px 12px 14px;border-top:1px solid #eee}.cm input{flex:1;height:44px;border:1px solid #ddd;border-radius:22px;padding:0 14px;font-size:15px}.cm button{min-width:44px;height:44px;border:0;border-radius:50%;background:#111;color:#fff;font-size:18px;cursor:pointer}
 .note{color:#9aa4ae;font-size:13px;margin-top:14px;max-width:390px;text-align:center}
+.ph{width:360px!important;height:740px!important}
+.card{padding:10px}.hd{gap:8px}.hd img,.ch-h img{width:32px;height:32px}
+.hd b,.ch-h b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ch-h div{min-width:0}.ch-h small{font-size:13px}
+.ic{width:40px;height:40px;background:transparent!important;padding:0}
+.ic>*{pointer-events:none}.ic::before{content:none}
+.ic span.dot{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%}
+.tel span.dot{background:#16A34A}.x span.dot{background:#111;color:#fff;font-size:14px}
+.badge{font-size:13px;padding:3px 8px;margin:6px 0 4px}
+.sk{min-height:28px;margin:0 0 4px auto;font-size:13px}
+.lip{min-height:40px;padding:0 14px;font-size:13px;margin-top:8px;box-shadow:none}
+.acc{margin-top:10px;border-radius:14px}.acc-t{padding:11px 12px 10px}
+.eb{font-size:13px;letter-spacing:.05em}.hl{font-size:16px;line-height:1.25;margin:4px 0 3px}.sh{font-size:13px;line-height:1.35}
+.go{min-height:40px;margin-top:9px;font-size:14px;border-radius:20px}
+.opts{padding:0 12px 12px}.op{font-size:14px;padding:8px 0;gap:8px}.op input{width:18px;height:18px}
+.done{min-height:40px;font-size:14px;border-radius:20px;margin-top:8px}
+.ch-h{padding:44px 8px 8px;gap:8px}.ms{padding:10px;gap:6px}.m{font-size:14px;padding:8px 10px;border-radius:14px}
+.cm{padding:8px 10px 10px}.cm input{height:40px;font-size:14px}.cm button{min-width:40px;height:40px;font-size:15px}
+.scr{padding:48px 10px 16px}
 </style></head><body>
 <p class="lbl">Scratch pad · what the homeowner sees when she scans</p>
 <div class="ph"><div class="notch"></div>
  <div class="scr" id="scr"><div class="card">
-  <div class="hd"><img src="/assets/cedric-headshot.jpg" alt=""><b>Cedric Moore, Public Adjuster</b>
-   <a class="ic tel" href="tel:+14075550142" aria-label="Call Cedric"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-   <button class="ic x" type="button" aria-label="Close" onclick="tst('On the real card this closes it.')">&#x2715;</button></div>
+  <div class="hd"><img src="/assets/cedric-headshot.jpg" alt=""><b>Cedric Moore<small style="display:block;font:500 13px Inter,sans-serif;color:#555">Public adjuster</small></b>
+   <a class="ic tel" href="tel:+14075550142" aria-label="Call Cedric"><span class="dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></a>
+   <button class="ic x" type="button" aria-label="Close" onclick="tst('On the real card this closes it.')"><span class="dot">&#x2715;</span></button></div>
   <span class="badge">&#10004; License verified by ClaimTract &rsaquo;</span>
   <button class="sk" id="sk" type="button">Skip &rsaquo;</button>
   <div class="vw"><video id="v" src="/assets/toon/owed.mp4" controls playsinline preload="metadata"></video></div>
@@ -71,9 +90,9 @@
   <div class="toast" id="toast"></div>
  </div></div>
  <div class="chat" id="chat">
-  <div class="ch-h"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore, Public Adjuster</b><small>&#9679; Cedric's AI assistant is here</small></div>
-   <a class="ic tel" href="tel:+14075550142" aria-label="Call Cedric"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-   <button class="ic x" type="button" id="chX" aria-label="Back to the card">&#x2715;</button></div>
+  <div class="ch-h"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore</b><small>&#9679; Cedric's AI assistant is here</small></div>
+   <a class="ic tel" href="tel:+14075550142" aria-label="Call Cedric"><span class="dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></a>
+   <button class="ic x" type="button" id="chX" aria-label="Back to the card"><span class="dot">&#x2715;</span></button></div>
   <div class="ms" id="ms"></div>
   <form class="cm" id="cm"><input id="ci" placeholder="Type here…" autocomplete="off"><button type="submit" aria-label="Send">&#10148;</button></form>
  </div>
