@@ -168,6 +168,9 @@
   $('fq').innerHTML = FQ.map(function (q, i) { return '<button type="button" class="fc" data-i="' + i + '">' + q[0] + '</button>'; }).join('');
   $('fq').addEventListener('click', function (e) { var c = e.target.closest('.fc'); if (!c) return; var q = FQ[+c.dataset.i], on = c.classList.toggle('on'); c.textContent = on ? q[1] : q[0]; });
 
+  /* hero video: respect reduced motion */
+  (function () { var v = document.querySelector('.hbg'); if (!v) return; try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } } catch (e) {} })();
+
   /* course rule tester */
   (function () {
     if (!$('gv')) return;
