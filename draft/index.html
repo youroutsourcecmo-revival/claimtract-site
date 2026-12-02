@@ -1405,7 +1405,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   else if(d.ev==='tap'){log('<b>Tapped Done</b> · the chat opened',d.items.join(' · '));setHeat(3)}
   else if(d.ev==='msg'){var t=d.t||'';if(/^\[Photo/.test(t)){pics++;document.getElementById('lcP').textContent=pics+(pics===1?' photo':' photos');lc.classList.add('on');log('📷 Sent photo '+pics);return}
    if(/^(These|This) appl/.test(t))return;
-   var ph=t.match(/(\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/);if(ph){lc.classList.add('on');document.getElementById('lcN').textContent='New lead · '+t.replace(ph[1],'').replace(/[,\s]+$/,'').slice(0,40);document.getElementById('lcT').textContent='📞 '+ph[1];log('<b>Gave her name and number</b>');return}
+   var ph=t.match(/(\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/);if(ph){lc.classList.add('on');document.getElementById('lcN').textContent='New lead · '+t.replace(ph[1],'').replace(/[,\s]+$/,'').slice(0,40);document.getElementById('lcT').textContent='📞 '+ph[1];var nm=t.replace(ph[1],'').replace(/[,\s]+$/,'').slice(0,40);log('<b>Gave her name and number</b>','📞 '+(nm?nm+' · ':'')+ph[1]);return}
    log(d.toCed?'She wrote to you':'She wrote',t);document.getElementById('lcT').textContent='“'+t.slice(0,90)+'”'}
   else if(d.ev==='human'){setHeat(3);log('<b>🔥 She asked for you.</b> Join now, or your assistant gets her number for a callback.');offer.classList.add('on');offer.disabled=false;offer.textContent='Join now';offer.dataset.join='1'}
   else if(d.ev==='join'){if(d.yes){log(offer.dataset.join?'<b>You joined the chat.</b>':'<b>She said yes.</b> You\'re in the chat.');offer.classList.remove('on');document.getElementById('ced').classList.add('on');setTimeout(function(){document.getElementById('cedIn').focus({preventScroll:true})},50)}else{log('She said not right now. Your assistant kept going.');offer.textContent='She said not right now'}}
@@ -1572,7 +1572,7 @@ function add(h){V.push({id:++id,p:rnd(P),c:rnd(C),s:rnd(S),h:h||1,t:h?Math.floor
 for(var i=0;i<44;i++)add(Math.random()<.22?2:1);
 function fmt(t){return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
 function draw(){var w=V.filter(function(v){return v.h>1}).sort(function(a,b){return b.t-a.t}).slice(0,3),lk=V.filter(function(v){return v.h===1}).sort(function(a,b){return a.t-b.t}),all=w.concat(lk);N.textContent=V.length+(me?1:0);
- var html='';if(me)html+='<li class="me h'+me.h+(me.ask?' ask':'')+'" id="crMe"><i class="c'+me.h+'"></i><span><b>'+(me.ask?'Asked for you':me.h===3?'Talking to your assistant':'In your widget now')+'</b><small>'+me.p+'</small></span><em>'+fmt(me.t)+'</em></li>';
+ var html='';if(me)html+='<li class="me h'+me.h+(me.ask?' ask':'')+'" id="crMe"><i class="c'+me.h+'"></i><span><b>'+(me.lead?'New lead · '+me.lead:me.ask?'Asked for you':me.h===3?'Talking to your assistant':'In your widget now')+'</b><small>'+(me.ph?'📞 '+me.ph+' · ':'')+me.p+'</small></span><em>'+fmt(me.t)+'</em></li>';
  all.slice(0,me?9:10).forEach(function(v){html+='<li class="h'+v.h+(v.n?' new':'')+'"><i class="c'+v.h+'"></i><span>'+v.p+'<small>'+v.c+' · '+v.s+(v.h===2?' · opened widget':' · reading')+'</small></span><em>'+fmt(v.t)+'</em></li>';v.n=0});
  L.innerHTML=html;if(typeof alert_==='function')alert_();var m=document.getElementById('crMe');if(m)m.onclick=function(){document.getElementById('feed').scrollIntoView({block:'nearest',behavior:'smooth'})}}
 setInterval(function(){V.forEach(function(v){v.t+=2;if(v.h===1&&Math.random()<.02)v.h=2});
@@ -1585,15 +1585,16 @@ addEventListener('message',function(e){var d=e.data;if(!d||!d.ct)return;
  else if(d.ev==='human'&&me){me.h=3;me.ask=1}
  else return;alert_();draw()});
 function alert_(){var a=document.getElementById('crAl');if(!me||me.h<3){a.className='cr-al';return}a.className='cr-al on'+(me.ask?' red':'');a.innerHTML=me.ask?'<b>&#128293; She asked for you.</b>Join now, or your assistant gets her number for a callback.':'<b>&#128293; Hot: someone is talking to your assistant.</b>Out of '+(V.length+1)+' people on your pages, this is the one. Tap to watch.';a.onclick=function(){document.getElementById('feed').scrollIntoView({block:'nearest',behavior:'smooth'})}}
-document.getElementById('reset')&&document.getElementById('reset').addEventListener('click',function(){me=null;alert_();draw()});
+window.__crLead=function(n,p){if(me){me.lead=n||'Homeowner';me.ph=p;draw()}};document.getElementById('reset')&&document.getElementById('reset').addEventListener('click',function(){me=null;alert_();draw()});
 })();</script><script>/* emulated phone notification on Cedric's back office phone */
 (function(){var n=document.getElementById('pn');if(!n)return;var t=null,last='';
-function show(h,b){if(last===h)return;last=h;document.getElementById('pnH').textContent=h;document.getElementById('pnB').textContent=b;n.classList.add('on');clearTimeout(t);t=setTimeout(function(){n.classList.remove('on')},7000)}
+function put(h,b){document.getElementById('pnH').textContent=h;document.getElementById('pnB').textContent=b;n.classList.add('on');clearTimeout(t);t=setTimeout(function(){n.classList.remove('on')},8000)}
+function show(h,b){if(last===h)return;last=h;if(n.classList.contains('on')){n.classList.remove('on');clearTimeout(t);setTimeout(function(){put(h,b)},650)}else put(h,b)}
 n.onclick=function(){n.classList.remove('on');var a=document.getElementById('crAl')||document.getElementById('feed');a&&a.scrollIntoView({block:'nearest',behavior:'smooth'})};
 addEventListener('message',function(e){var d=e.data;if(!d||!d.ct)return;
  if(d.ev==='tap')show('\uD83D\uDD25 Hot lead on your page','Someone is talking to your assistant right now. Tap to watch.');
  else if(d.ev==='human')show('\uD83D\uDD25 She asked for you','A homeowner wants to talk to Cedric. Tap to join now.');
- else if(d.ev==='msg'&&/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test(d.t||''))show('New lead: name and number','Your assistant got her number. Tap to call back.')});
+ else if(d.ev==='msg'){var m=(d.t||'').match(/(\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/);if(m){var nm=(d.t||'').replace(m[1],'').replace(/[,\s]+$/,'').trim().slice(0,40);show('📞 New lead: '+(nm||'Homeowner'),m[1]+' · Tap to call back. The story and photos are in Chats.');if(window.__crLead)window.__crLead(nm,m[1])}}});
 document.getElementById('reset')&&document.getElementById('reset').addEventListener('click',function(){last='';n.classList.remove('on')});
 })();</script></body>
 </html>
