@@ -568,6 +568,24 @@ section:not(.hero):not([hidden]){min-height:100vh;min-height:100svh;display:flex
 .offscr .office{grid-column:auto;border-radius:0;box-shadow:none;min-height:100%}
 .offn{margin-top:12px;font:700 13px Inter,sans-serif;color:var(--mu)}
 @media(max-width:899px){.nx .pc.offw{grid-column:auto}}
+</style><style id="crowd-css">
+.crowd{padding:8px 12px 4px;border-bottom:1px solid #1F2937}
+.cr-h{display:flex;align-items:baseline;gap:6px;font-size:13px;color:#cfd6df}.cr-h b{font-size:18px;color:#fff}.cr-s{margin-left:auto;font:700 10px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
+.cr-k{display:flex;gap:10px;margin:4px 0 6px;font-size:11px;color:#9aa3ae}.cr-k i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.c1{background:#60A5FA}.c2{background:#F59E0B}.c3{background:#EF4444}
+.cr-l{list-style:none;margin:0;padding:0;max-height:330px;overflow:hidden}.nx .crowd .cr-l li{border:0!important;margin:0 0 2px!important;list-style:none}.nx .crowd .cr-l li::before,.nx .crowd .cr-l li::after{content:none!important;display:none!important}.cr-l li small{display:block;font-size:10.5px;color:#7c8794;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr-l li span{display:block}.cr-al{display:none;margin:8px 12px 0;padding:10px 12px;border-radius:12px;background:#F5A524;color:#111;font-size:13px;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:crAl .45s cubic-bezier(.2,.9,.3,1);cursor:pointer}.cr-al.on{display:block}.cr-al b{display:block;font-size:13.5px}.cr-al.red{background:#EF4444;color:#fff}@keyframes crAl{from{transform:translateY(-14px);opacity:0}}
+.cr-l li{display:flex;align-items:center;gap:8px;padding:6px 6px;border-radius:9px;font-size:12.5px;color:#cfd6df;transition:background .4s,opacity .4s}
+.cr-l li i{flex:none;width:9px;height:9px;border-radius:50%}
+.cr-l li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr-l li em{font-style:normal;font:700 10.5px "JetBrains Mono",monospace;color:#8b95a1}
+.cr-l li.h3 span{color:#fff}
+.cr-l li.new{animation:crIn .5s ease}@keyframes crIn{from{opacity:0;transform:translateX(-10px)}}
+.cr-l li.me{background:rgba(245,165,36,.14);outline:2px solid #F5A524;outline-offset:-2px;color:#fff;animation:crMe 1.6s ease-in-out infinite;cursor:pointer}
+.cr-l li.me span b{color:#F5C451}
+.cr-l li.me.ask{outline-color:#EF4444;background:rgba(239,68,68,.18)}
+@keyframes crMe{50%{background:rgba(245,165,36,.28)}}
+.cr-sep{padding:8px 14px 2px;font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
+@media (prefers-reduced-motion:reduce){.cr-l li.me,.cr-l li.new{animation:none}}
 </style></head>
 <body><div class="drill-flag">SCRATCH COPY · DRILL-DOWN DRAWERS + FREEMIUM/PRO TABS</div>
 <script>(function(){if(/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)||/iP(hone|ad|od)/.test(navigator.userAgent))document.documentElement.classList.add('saf')})();</script>
@@ -657,7 +675,7 @@ hero.addEventListener('pointerdown',function(){held=true});addEventListener('poi
    </div>
    <div class="pc offw"><span class="badge"><i class="dot"></i>LIVE DEMO · YOUR BACK OFFICE, LIVE</span><div class="phone"><div class="scr offscr"><aside class="office" aria-live="polite">
     <div class="hd"><span>Your back office · Live now</span><span class="sp"></span><span class="temp">Temp <span class="gauge"><i id="g"></i></span> <b id="tl" class="mono">—</b></span></div>
-    <ul class="feed" id="feed"><li class="empty">Waiting for someone to open your widget…</li></ul>
+    <div class="cr-al" id="crAl" role="status"></div><div class="crowd" id="crowd"><div class="cr-h"><b id="crN">0</b> on your pages now <span class="cr-s">Sample activity</span></div><div class="cr-k"><span><i class="c1"></i>Lukewarm</span><span><i class="c2"></i>Warm</span><span><i class="c3"></i>Hot</span></div><ul class="cr-l" id="crL"></ul></div><div class="cr-sep">This visitor, step by step</div><ul class="feed" id="feed"><li class="empty">Waiting for someone to open your widget…</li></ul>
     <div class="lead-card" id="lc"><b id="lcN">New lead</b><span class="q" id="lcT"></span><div class="row"><span id="lcP">0 photos</span><span>Referred by: Sally</span></div></div>
     <button class="offer" id="offer">Offer to talk</button>
     <div class="ced" id="ced"><div class="ced-h">You're in the chat. Your assistant stepped back.</div><div class="ced-q"><button data-t="Hi, it's Cedric. I've been reading along. Do you have a couple of minutes for a few questions?">Say hi</button><button data-t="Would tomorrow morning or afternoon be better for me to come take a look?">Offer a visit</button></div><div class="ced-r"><input id="cedIn" placeholder="Type to her as Cedric" aria-label="Type to her as Cedric"><button id="cedGo">Send</button></div></div>
@@ -1535,5 +1553,28 @@ function show(){c.querySelectorAll('.crs-c').forEach(function(x){x.classList.tog
 go.onclick=function(){s=s===3?1:s+1;show()};
 var tb=document.querySelector('#crsTabs .ctab button[data-t=pro]');setTimeout(function(){tb&&tb.click()},0);
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){show();o.disconnect()}}).observe(c)})();
-</script></body>
+</script><script>/* back office crowd: dozens of sample visitors across hundreds of pages; the real visitor stands out */
+(function(){var L=document.getElementById('crL'),N=document.getElementById('crN');if(!L)return;
+var P=["Should I cash a check that seems too low?","Claim deadlines in Florida","Insurance denied my roof","Water coming through my ceiling","Recoverable depreciation, explained","Who works for you, not the insurer?","My fridge line leaked","Reservation of rights letter","Can I reopen a closed claim?","Spots came back after I cleaned","Soft spot in my floor","Power out, food spoiled","Tub overflowed upstairs","Stain near the AC vent","Adjuster lowballed my claim","Hurricane damage checklist","What does a public adjuster do?","Roof leak after the storm","Supplement for missed damage","Appraisal clause, plain words"];
+var C=["Tampa","Orlando","Ocala","Jacksonville","Sarasota","Naples","Lakeland","Palm Bay","Fort Myers","Gainesville"];
+var S=['shared by text','shared on Facebook','door ticket QR','shared on WhatsApp','found on Google','your text card','shared by email','found on Google'];var V=[],me=null,id=0;function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function add(h){V.push({id:++id,p:rnd(P),c:rnd(C),s:rnd(S),h:h||1,t:h?Math.floor(Math.random()*240):0,n:1})}
+for(var i=0;i<44;i++)add(Math.random()<.22?2:1);
+function fmt(t){return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+function draw(){var w=V.filter(function(v){return v.h>1}).sort(function(a,b){return b.t-a.t}).slice(0,3),lk=V.filter(function(v){return v.h===1}).sort(function(a,b){return a.t-b.t}),all=w.concat(lk);N.textContent=V.length+(me?1:0);
+ var html='';if(me)html+='<li class="me h'+me.h+(me.ask?' ask':'')+'" id="crMe"><i class="c'+me.h+'"></i><span><b>'+(me.ask?'Asked for you':me.h===3?'Talking to your assistant':'In your widget now')+'</b><small>'+me.p+'</small></span><em>'+fmt(me.t)+'</em></li>';
+ all.slice(0,me?9:10).forEach(function(v){html+='<li class="h'+v.h+(v.n?' new':'')+'"><i class="c'+v.h+'"></i><span>'+v.p+'<small>'+v.c+' · '+v.s+(v.h===2?' · opened widget':' · reading')+'</small></span><em>'+fmt(v.t)+'</em></li>';v.n=0});
+ L.innerHTML=html;if(typeof alert_==='function')alert_();var m=document.getElementById('crMe');if(m)m.onclick=function(){document.getElementById('feed').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+setInterval(function(){V.forEach(function(v){v.t+=2;if(v.h===1&&Math.random()<.02)v.h=2});
+ if(Math.random()<.6)add();V=V.filter(function(v){return !(v.t>60&&Math.random()<.06)});if(V.length>60)V.splice(0,V.length-60);if(me)me.t+=2;draw()},2000);
+draw();
+addEventListener('message',function(e){var d=e.data;if(!d||!d.ct)return;
+ if(d.ev==='open'&&!me){me={p:'Widget Lab, your demo page',h:2,t:0}}
+ else if(d.ev==='check'&&me){me.h=Math.max(me.h,2)}
+ else if(d.ev==='tap'&&me){me.h=3}
+ else if(d.ev==='human'&&me){me.h=3;me.ask=1}
+ else return;alert_();draw()});
+function alert_(){var a=document.getElementById('crAl');if(!me||me.h<3){a.className='cr-al';return}a.className='cr-al on'+(me.ask?' red':'');a.innerHTML=me.ask?'<b>&#128293; She asked for you.</b>Join now, or your assistant gets her number for a callback.':'<b>&#128293; Hot: someone is talking to your assistant.</b>Out of '+(V.length+1)+' people on your pages, this is the one. Tap to watch.';a.onclick=function(){document.getElementById('feed').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+document.getElementById('reset')&&document.getElementById('reset').addEventListener('click',function(){me=null;alert_();draw()});
+})();</script></body>
 </html>
