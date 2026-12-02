@@ -106,11 +106,10 @@
   <div class="ch-h"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore</b><small>&#9679; AI assistant, online</small></div>
    <a class="ic tel" href="tel:+14075550142" aria-label="Call Cedric"><span class="dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></a>
    <button class="ic x" type="button" id="chX" aria-label="Back to the card"><span class="dot">&#x2715;</span></button></div>
-  <div class="ms" id="ms"></div>
-  <form class="cm" id="cm"><label class="cam" aria-label="Take or send a photo"><input id="cf" type="file" accept="image/*" capture="environment" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></label><input id="ci" placeholder="Type here…" autocomplete="off"><button type="submit" aria-label="Send">&#10148;</button></form>
+  <div style="flex:1;overflow:hidden;position:relative;background:#0f1720"><iframe id="rf" title="Chat with Cedric's assistant" style="position:absolute;left:0;right:0;top:-44px;height:calc(100% + 44px);border:0;width:100%" allow="camera; autoplay; clipboard-write"></iframe></div>
  </div>
 </div>
-<p class="note">Scratch pad only. The live card hasn't changed. In the real chat, Cedric's assistant (the real AI) takes it from here.</p>
+<p class="note">Scratch pad only. The live card hasn't changed. The chat after Done is the real working assistant.</p>
 <script>
 var v=document.getElementById('v'),lip=document.getElementById('lip'),main='/assets/toon/owed.mp4',pa=false;
 function tst(t){var e=document.getElementById('toast');e.textContent=t;clearTimeout(tst.t);tst.t=setTimeout(function(){e.textContent=''},2200)}
@@ -119,13 +118,11 @@ lip.onclick=function(){pa=!pa;v.src=pa?'/assets/card/pa.mp4':main;if(pa)v.poster
 var acc=document.getElementById('acc'),done=document.getElementById('done'),boxes=[].slice.call(document.querySelectorAll('.op input'));
 document.getElementById('accT').onclick=function(){acc.classList.toggle('open');this.setAttribute('aria-expanded',acc.classList.contains('open'))};
 boxes.forEach(function(b){b.onchange=function(){done.disabled=!boxes.some(function(x){return x.checked})}});
-var ms=document.getElementById('ms');function say(t,me){var d=document.createElement('div');d.className='m '+(me?'u':'a');d.textContent=t;ms.appendChild(d);ms.scrollTop=ms.scrollHeight}
-done.onclick=function(){var picked=boxes.filter(function(x){return x.checked}).map(function(x){return x.parentNode.textContent.trim()});v.pause();ms.innerHTML='';document.getElementById('chat').classList.add('on');
- say('Hi, I\'m Cedric\'s AI assistant.');picked.forEach(function(p){say(p,true)});
- setTimeout(function(){say(picked.length>1?'Thanks. Let\'s start with the first one: "'+picked[0]+'" About when did you first notice it?':'Thanks for telling me. About when did you first notice it?')},700)};
+
+done.onclick=function(){var picked=boxes.filter(function(x){return x.checked}).map(function(x){return x.parentNode.textContent.trim()});v.pause();
+ var ov='You told me: '+picked.join(' Also: ');var u='/cedric-moore/card/?embed=1&topic='+encodeURIComponent(picked[0].replace(/\.$/,''))+'&ov='+encodeURIComponent(ov);
+ document.getElementById('rf').src=u;document.getElementById('chat').classList.add('on')};
 document.getElementById('chX').onclick=function(){document.getElementById('chat').classList.remove('on')};
 var stp=0,R=['Since that storm, has anyone in your neighborhood had their roof replaced, or have you seen tarps on roofs nearby?','Did you file a claim after that storm?','That matters. When a storm damages a roof, the policy may pay for a brand-new roof, not just a patch, depending on what\'s in your policy. Cedric can give you his professional opinion on whether it\'s worth a closer look, at no cost and with no obligation. He just needs to see it. One photo from the ground or a window is enough. Tap the camera button below to send one.','Thank you. Cedric looks at every photo himself. Not a good moment to step outside? A photo of a ceiling stain works too.'];
-document.getElementById('cm').onsubmit=function(e){e.preventDefault();var i=document.getElementById('ci'),t=i.value.trim();if(!t)return;say(t,true);i.value='';var r=R[Math.min(stp,R.length-1)];stp++;setTimeout(function(){say(r)},700)};
 
-document.getElementById('cf').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var im=document.createElement('img');im.className='mi';im.src=URL.createObjectURL(f);ms.appendChild(im);ms.scrollTop=ms.scrollHeight;this.value='';setTimeout(function(){say('Got your photo. Cedric looks at every one himself, and he\'ll give you his opinion on whether it\'s worth a closer look. What\'s your first name, and the best number for him to reach you?')},800)};
 </script></body></html>
