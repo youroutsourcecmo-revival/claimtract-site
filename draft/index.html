@@ -601,8 +601,24 @@ section:not(.hero):not([hidden]){min-height:100vh;min-height:100svh;display:flex
 .labsw-c{margin:0;max-width:640px;font-size:14.5px;color:var(--mu)}
 body.lab-free #offer,body.lab-free #ced{display:none!important}
 body.lab-free .cr-l li:not(.me) small{display:none}
+</style><style id="fullvp">/* every section fills the screen on laptops (Dec 2) */
+@media(min-width:1024px){
+.w>section:not([hidden]),.nx{min-height:100svh;box-sizing:border-box;padding-top:max(56px,6vh);padding-bottom:max(56px,6vh)}
+.nx{border-image:linear-gradient(var(--bg) 0 0) fill 0//0 100vmax}
+}
+@media(min-width:1400px){.w{max-width:min(1440px,94vw)}.wrap,.tg-w,.ctab-v,.cdw,.ctab-solo{max-width:min(1360px,90vw)!important}}
+html,body{overflow-x:clip}
+.dvsw{display:inline-flex;gap:2px;margin-left:14px;vertical-align:middle;background:#2A2A2A;border-radius:99px;padding:2px}.dvsw button{min-height:28px;padding:0 12px;border:0;border-radius:99px;background:none;color:#F5C451;font:800 11px "JetBrains Mono",monospace;letter-spacing:.06em;cursor:pointer}.dvsw button.on{background:#F5C451;color:#111}
+#dvP{position:fixed;top:44px;right:18px;bottom:12px;width:417px;z-index:98;display:none;align-items:center;justify-content:center}
+body.dv-ip #dvP{display:flex}body.dv-ip{padding-right:450px}body.dv-ip #ez.ez.dock{right:650px!important}body.dv-ip #ctxt{right:450px!important}body.dv-ip #ctsFab{right:468px!important}
+.ipf{width:393px;height:min(852px,calc(100vh - 70px));background:#111;border-radius:52px;padding:12px;box-sizing:content-box;box-shadow:0 30px 70px rgba(0,0,0,.35),inset 0 0 0 2px #333;display:flex;flex-direction:column;overflow:hidden}
+.ipf .sb{height:44px;flex:none;background:#fff;border-radius:40px 40px 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font:700 14px Inter,sans-serif;color:#111;position:relative}.ipf .sb i{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:120px;height:32px;background:#111;border-radius:20px}
+.ipf .ab{flex:none;background:#fff;padding:4px 12px 8px}.ipf .ab div{background:#EFEFF1;border-radius:12px;height:36px;display:flex;align-items:center;gap:8px;padding:0 12px;font:500 14px Inter,sans-serif;color:#333}
+.ipf iframe{flex:1;width:393px;border:0;background:#fff;border-radius:0 0 40px 40px}
+html.inph .drill-flag{display:none}
+@media(max-width:1100px){.dvsw{display:none}}
 </style></head>
-<body><div class="drill-flag">SCRATCH COPY · DRILL-DOWN DRAWERS + FREEMIUM/PRO TABS</div>
+<body><script>if(window.top!==window.self&&/[?&]inph=1/.test(location.search))document.documentElement.classList.add("inph")</script><div class="drill-flag">SCRATCH COPY · DRILL-DOWN DRAWERS + FREEMIUM/PRO TABS<span class="dvsw" role="tablist" aria-label="View"><button type="button" class="on" data-d="dt">DESKTOP</button><button type="button" data-d="ip">+ IPHONE</button></span></div><div id="dvP" aria-hidden="true"></div>
 <script>(function(){if(/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)||/iP(hone|ad|od)/.test(navigator.userAgent))document.documentElement.classList.add('saf')})();</script>
 <section class="hero">
   <video id="hv" autoplay muted loop playsinline poster="/assets/bg/bg-roof-table.jpg"><source src="/assets/bg/bg-roof-table.mp4" type="video/mp4"></video>
@@ -1610,5 +1626,14 @@ addEventListener('message',function(e){var d=e.data;if(!d||!d.ct||d.ev!=='detail
 (function(){var w=document.getElementById('labsw');if(!w)return;var C=document.getElementById('labswC');
 var T={free:'Freemium: you see that someone is on your pages and how warm they are, you get the ping when one turns hot, and every lead that converts lands with name, number, email and city.',pro:'Pro adds who they are and how they found you (the share, the page, the city), Offer to talk and Join now, and the alert that she asked for you.'};
 function set(t){window.__labPro=t==='pro';document.body.classList.toggle('lab-free',t!=='pro');w.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});if(C)C.textContent=T[t];if(window.__crDraw)window.__crDraw()}
-w.querySelectorAll('button').forEach(function(b){b.onclick=function(){set(b.dataset.t)}});set('pro');})();</script></body>
+w.querySelectorAll('button').forEach(function(b){b.onclick=function(){set(b.dataset.t)}});set('pro');})();</script><script>/* Desktop / iPhone side-by-side view (Dec 2) */
+(function(){var w=document.querySelector('.dvsw');if(!w||document.documentElement.classList.contains('inph'))return;var P=document.getElementById('dvP'),fr=null;
+function sync(){if(!fr)return;var best=null,bd=1e9;document.querySelectorAll('section[id]').forEach(function(s){var d=Math.abs(s.getBoundingClientRect().top-60);if(d<bd){bd=d;best=s.id}});try{var e=fr.contentDocument.getElementById(best);if(e&&best!==sync.last){sync.last=best;fr.contentWindow.scrollTo({top:e.getBoundingClientRect().top+fr.contentWindow.scrollY-10,behavior:'smooth'})}}catch(x){}}
+var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(sync,250)},{passive:true});
+function set(d){w.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.d===d)});var ip=d==='ip';document.body.classList.toggle('dv-ip',ip);
+ if(ip&&!fr){P.innerHTML='<div class="ipf"><div class="sb"><span>9:41</span><i></i><span>5G</span></div><div class="ab"><div>&#128274; claimtract.com/draft</div></div><iframe title="This page on an iPhone" src="/draft/?inph=1"></iframe></div>';fr=P.querySelector('iframe');fr.onload=function(){sync.last=null;setTimeout(sync,400)}}
+ try{localStorage.setItem('ct_dv',d)}catch(x){}}
+w.querySelectorAll('button').forEach(function(b){b.onclick=function(){set(b.dataset.d)}});
+var sv='dt';try{sv=localStorage.getItem('ct_dv')||'dt'}catch(x){}if(innerWidth>1100&&sv==='ip')set('ip');})();
+</script></body>
 </html>
