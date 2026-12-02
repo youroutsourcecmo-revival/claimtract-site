@@ -150,7 +150,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
   var first=true,fn=d.adjuster.first,nm=d.adjuster.name;
   document.title='Your claim binder · '+nm;$('nm').textContent=nm+', PA';
   $('tabt').textContent=d.claim.title+' · '+d.claim.stands;
-  var f=d.claim,rows=[['Claim',f.title],['Date of loss',f.loss_date],['Insurance company',f.carrier],['Claim number',f.number]].filter(function(r){return r[1]});
+  var f=d.claim,rows=[['Claim',f.title],['Date of loss',f.loss_date],['Insurance company',f.carrier],['Claim number',f.number],['Desk adjuster',f.desk_adjuster],['Independent adjuster',f.ia]].filter(function(r){return r[1]});
   $('facts').innerHTML=rows.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'<div class="wide"><dt>Where it stands</dt><dd>'+esc(f.stands)+'</dd></div><div class="wide"><dt>Last activity</dt><dd>'+esc(f.last_activity)+'</dd></div><div class="row"><button data-g="photos">Photos ('+d.photos.length+')</button><button data-g="letters">Letters ('+d.letters.length+')</button><button data-g="timeline">Timeline</button></div><div class="row"><button data-g="calls">Call log ('+d.calls.length+')</button><button data-g="items">Damage list ('+d.items.length+')</button><button data-g="checklist">Checklist ('+d.checklist.filter(function(x){return x.done}).length+'/'+d.checklist.length+')</button></div><div class="row"><button id="cbk">Ask him to call me back</button></div>';
   var s=d.timeline.length+':'+(d.timeline.length?d.timeline[d.timeline.length-1].id:0)+':'+(d.request?d.request.id:0)+':'+d.requests.map(function(r){return r.status[0]}).join('');
   if(s===sig)return;var stick=!sig||atBottom();sig=s;

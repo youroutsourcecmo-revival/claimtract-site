@@ -86,7 +86,7 @@ button{font:inherit;font-size:14px;cursor:pointer}
  function post(p,b){b=Object.assign({c:C,k:K},b||{});return api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}
  function fail(msg){$('pane').innerHTML='<div class="err">'+esc(msg)+'</div>'}
  function row(id,cls,text,t){var o=OPEN[id];return '<button class="rw '+cls+(o?' full':'')+'" data-o="'+id+'">'+esc(o?text:pv(text))+(t?'<span class="t">'+esc(t)+'</span>':'')+'</button>'}
- function facts(d){var f=d.claim,rows=[['Claim',f.title],['Date of loss',f.loss_date],['Insurance',f.carrier],['Claim number',f.number],['Stands',f.stands],['Last activity',f.last_activity]].filter(function(r){return r[1]});
+ function facts(d){var f=d.claim,rows=[['Claim',f.title],['Date of loss',f.loss_date],['Insurance',f.carrier],['Claim number',f.number],['Desk adjuster',f.desk_adjuster],['Independent adjuster',f.ia],['Stands',f.stands],['Last activity',f.last_activity]].filter(function(r){return r[1]});
   $('facts').innerHTML=rows.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(pv(r[1],4))+'</dd></div>'}).join('')}
  function tabs(d){var on=d.checklist.filter(function(x){return x.done}).length;
   var lab={photos:'Photos '+d.photos.length,letters:'Letters '+d.letters.length,calls:'Calls '+d.calls.length,items:'Items '+d.items.length,checklist:'Checklist '+on+'/'+d.checklist.length};

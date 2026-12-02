@@ -113,6 +113,8 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
    <div><dt>Cause of loss</dt><dd id="cC">Wind</dd></div>
    <div><dt>Insurance company</dt><dd>Sample Mutual</dd></div>
    <div><dt>Claim number</dt><dd id="cK">SM-0000001</dd></div>
+   <div><dt>Desk adjuster</dt><dd id="cD">Dana Price · Sample Mutual</dd></div>
+   <div><dt>Independent adjuster</dt><dd id="cI">Mark Ellis · Coastline Adjusting</dd></div>
    <div class="wide"><dt>Where it stands</dt><dd id="cS">Cedric took this claim after his inspection.</dd></div>
    <div class="wide"><dt>Last activity</dt><dd id="cL">Letter sent to your insurance company · today</dd></div>
    <div class="row"><button type="button" data-v="ph">Photos</button><button type="button" data-v="lt">Letters</button><button type="button" data-v="tl">Timeline</button></div><div class="vw" id="vw" hidden></div>
@@ -212,8 +214,8 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
  $('credPa').onclick=function(){var v=$('credV');v.hidden=false;logSys('You watched "What is a public adjuster?"');try{v.querySelector('video').play()}catch(e){}};
  function credHide(){cred.classList.remove('show');var v=$('credV');v.hidden=true;try{v.querySelector('video').pause()}catch(e){}}
  $('credX').onclick=credHide;cred.onclick=function(e){if(e.target===cred)credHide()};
- var CL={roof:['Roof leak','Wind','SM-0000001','Cedric took this claim after his inspection.','Letter sent to your insurance company · today'],kit:['Kitchen water','Broken supply line','SM-0000002','Cedric took this claim after his inspection.','Cedric asked for 1 photo · today'],ac:['A/C','Power surge','SM-0000003','Cedric took this claim after his inspection.','Cedric is getting a repair estimate · today']},CUR='roof';
- document.querySelectorAll('#cl button').forEach(function(b){b.onclick=function(){CUR=b.dataset.c;document.querySelectorAll('#cl button').forEach(function(x){x.classList.toggle('on',x===b)});var c=CL[CUR];['cN','cC','cK','cS','cL'].forEach(function(id,i){$(id).textContent=c[i]});$('vw').hidden=true;document.querySelectorAll('.card .row:not(.cl) button').forEach(function(x){x.classList.remove('on')})}});
+ var CL={roof:['Roof leak','Wind','SM-0000001','Dana Price · Sample Mutual','Mark Ellis · Coastline Adjusting','Cedric took this claim after his inspection.','Letter sent to your insurance company · today'],kit:['Kitchen water','Broken supply line','SM-0000002','Dana Price · Sample Mutual','Rosa Vega · Bayline Claims','Cedric took this claim after his inspection.','Cedric asked for 1 photo · today'],ac:['A/C','Power surge','SM-0000003','Tom Grant · Sample Mutual','Mark Ellis · Coastline Adjusting','Cedric took this claim after his inspection.','Cedric is getting a repair estimate · today']},CUR='roof';
+ document.querySelectorAll('#cl button').forEach(function(b){b.onclick=function(){CUR=b.dataset.c;document.querySelectorAll('#cl button').forEach(function(x){x.classList.toggle('on',x===b)});var c=CL[CUR];['cN','cC','cK','cD','cI','cS','cL'].forEach(function(id,i){$(id).textContent=c[i]});$('vw').hidden=true;document.querySelectorAll('.card .row:not(.cl) button').forEach(function(x){x.classList.remove('on')})}});
  $('askC').onclick=function(){pull.classList.remove('open');tab.setAttribute('aria-expanded',false);$('msg').value='About my '+CL[CUR][0].toLowerCase()+' claim: ';$('msg').focus()};
  $('hsGo').onclick=function(){app.classList.add('show')};
  document.querySelectorAll('#win button').forEach(function(b){b.onclick=function(){var w=b.dataset.w;mine(b.textContent);$('bkOk').textContent='✓ Booked: Wed, Cedric arrives between '+w;$('bk').classList.add('done');asst('You\'re booked. Cedric will arrive Wednesday, any time between '+w+'. I\'ll remind you the day before.')}});
