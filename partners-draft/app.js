@@ -42,7 +42,9 @@
   }
   $('iN').oninput = calc; $('iT').oninput = calc;
   document.querySelectorAll('.stp button').forEach(function (b) { b.onclick = function () { var i = $('iN'); i.value = Math.max(1, Math.min(250, +i.value + (+b.dataset.d))); calc(); }; });
-  chipGroup('iP', function (b) { P = +b.dataset.p; calc(); });
+  chipGroup('iP', function (b) { P = +b.dataset.p; $('iPx').value = ''; calc(); });
+  $('iPx').oninput = function () { var v = parseInt(this.value.replace(/[^0-9]/g, ''), 10); if (!v) return; document.querySelectorAll('#iP .chip').forEach(function (x) { x.classList.remove('on'); }); P = Math.max(299, v); calc(); };
+  $('iPx').onblur = function () { var v = parseInt(this.value.replace(/[^0-9]/g, ''), 10); if (v && v < 299) { this.value = '299'; toast('$299 is the minimum'); } };
   $('cCopy').onclick = function () { $('apS').value = calc.s; toast('Added to your application'); $('apply').scrollIntoView({ behavior: 'smooth' }); };
   calc();
 
