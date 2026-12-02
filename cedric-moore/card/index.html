@@ -346,6 +346,17 @@ Public Adjuster</a>
 <svg width="24" height="24" viewBox="0 0 24 24" fill="{{cP}}" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a1 1 0 0 0-1.39 1.17L4 11l9 1-9 1-1.99 6.23a1 1 0 0 0 1.39 1.17z"></path></svg>
 </button>
 </div>
+<sc-if value="{{ntOn}}" hint-placeholder-val="{{ true }}">
+<div style="font-size:13px;line-height:17px;color:#7A838E;text-align:center;padding:0 4px">Esther is Cedric's AI assistant. Your chat is saved and shared with Cedric. It isn't legal advice. Sending a message means you agree. <button onClick="{{ntTog}}" aria-expanded="{{ntExp}}" style="border:0;background:transparent;color:#5A6470;font:inherit;font-size:13px;text-decoration:underline;padding:12px 6px;margin:-12px 0;cursor:pointer">Details</button></div>
+<sc-if value="{{ntOpen}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;line-height:18px;color:#3F4852;background:#F4F6F5;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px">
+<div><b>Who sees your chat:</b> Cedric and his firm.</div>
+<div><b>How long it's kept:</b> while you work with Cedric, and your claim binder stays open to you for at least a year after.</div>
+<div><b>Your words stay private:</b> nothing you say is made public without your permission, and never with your name, number or address.</div>
+<label style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;cursor:pointer"><span>Don't use my chat to improve Esther</span><input type="checkbox" checked="{{optOut}}" onChange="{{optTog}}" style="width:22px;height:22px;flex:none"></label>
+</div>
+</sc-if>
+</sc-if>
 </sc-if>
 <sc-if value="{{chkAny}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{doneChk}}" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#17212B;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">Done</button>
@@ -614,7 +625,7 @@ class Component extends DCLogic {
     setTimeout(() => { if (this.tk === tk && this.repTk !== tk) this.setState({ flowTyping: true }); }, 400);
     const go = (n) => {
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const to = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, 30000);
-    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, messages: msgs, page: (function(){ try { const u = new URLSearchParams(location.search); return { path: u.get('pg') || '', title: u.get('pt') || '', topic: u.get('topic') || '' }; } catch (e) { return {}; } })() }), signal: ctl ? ctl.signal : undefined })
+    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, noImprove: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), messages: msgs, page: (function(){ try { const u = new URLSearchParams(location.search); return { path: u.get('pg') || '', title: u.get('pt') || '', topic: u.get('topic') || '' }; } catch (e) { return {}; } })() }), signal: ctl ? ctl.signal : undefined })
       .then((r) => { if (!r.ok) throw 0; return r.json(); })
       .then((j) => { clearTimeout(to); const rep = j && (j.reply || j.message || ''); if (!rep || /error occurred|contact support/i.test(rep)) throw 0; this.repTk = tk; this.ai = true; if (this.tk === tk) this.aiShow(String(rep), tk); })
       .catch(() => { clearTimeout(to); if (this.tk !== tk) return; if (n < 2) { setTimeout(() => { if (this.tk === tk) go(n + 1); }, 1500 * (n + 1)); return; }
@@ -879,7 +890,7 @@ class Component extends DCLogic {
       anim: s.soft ? 'ctIn 0.35s ease both' : 'none',
       askD: s.soft ? '1.3s' : '0s',
       otherD: s.soft ? (2.8 + 6 * 1.5) + 's' : '0s',
-      typing: !!s.typing, notTyping: !s.typing, busy: !!s.busy, ready: !s.busy, barOp: s.busy ? '0.45' : '1',
+      ntOn: !GUIDE && !(s.thread || []).some((m) => m && m.me), ntOpen: !!s.ntOpen, ntExp: s.ntOpen ? 'true' : 'false', ntTog: () => this.setState({ ntOpen: !this.state.ntOpen }), optOut: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), optTog: () => { try { const on = localStorage.getItem('ct_noimprove') !== '1'; localStorage.setItem('ct_noimprove', on ? '1' : '0'); } catch (e) {} this.setState({ optT: Date.now() }); }, typing: !!s.typing, notTyping: !s.typing, busy: !!s.busy, ready: !s.busy, barOp: s.busy ? '0.45' : '1',
       setSoft: () => this.setState({ soft: true }),
       setSnap: () => this.setState({ soft: false }),
       softBd: s.soft ? '#0F766E' : '#D5D9DD', softBg: s.soft ? '#E6F2F0' : '#FFFFFF',
