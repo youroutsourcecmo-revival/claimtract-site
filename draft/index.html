@@ -1587,14 +1587,16 @@ var C=["Tampa","Orlando","Ocala","Jacksonville","Sarasota","Naples","Lakeland","
 var S=['shared by text','shared on Facebook','door ticket QR','shared on WhatsApp','found on Google','your text card','shared by email','found on Google'];var V=[],me=null,id=0;function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 var FN=['Linda','Maria','Denise','Rosa','Carmen','Tanya','Angela','Gloria','Patty','Sharon'];function add(h){V.push({id:++id,p:rnd(P),c:rnd(C),s:rnd(S),h:h||1,t:h?Math.floor(Math.random()*240):0,n:1,f:(h===2&&Math.random()<.45)?rnd(FN):''})}
 for(var i=0;i<44;i++)add(Math.random()<.22?2:1);
-var OPEN=null,AL={},HI={},CF=null;
+var OPEN=null,AL={},HI={},IN={},AJ={},CF=null;
 function det(v,PRO){if(!PRO)return '<li class="dt"><div class="cr-d"><p>Pro shows who it is, what she\'s reading and how she found you.</p><div class="cr-b"><button type="button" data-a="pro">See it on Pro</button></div></div></li>';
  var tr=['Found you: '+v.s,'Read: '+v.p];if(v.h>1)tr.push('Opened your widget');if(v.f)tr.push('Gave her first name: '+v.f);if(v.h>2)tr.push('Talking to your assistant');
- return '<li class="dt"><div class="cr-d"><p><span>Came from:</span> '+v.s+' · '+v.c+'</p><p><span>On your page:</span> '+v.p+'</p><ul>'+tr.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="cr-b">'+(HI[v.id]?'<button type="button" class="on" data-a="bind">Open her claim binder</button>':'<button type="button" data-a="take">Take her claim</button>')+(HI[v.id]?'':'<button type="button" class="'+(AL[v.id]?'on':'')+'" data-a="al">'+(AL[v.id]?'Alert on for her':'Alert me about her')+'</button><button type="button" class="red" data-a="hi">'+(CF===v.id?'Yes, she hired me. Stop alerts for good':'She hired me')+'</button>')+'</div></div></li>'}
+ return '<li class="dt"><div class="cr-d"><p><span>Came from:</span> '+v.s+' · '+v.c+'</p><p><span>On your page:</span> '+v.p+'</p><ul>'+tr.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="cr-b">'+(HI[v.id]?'<button type="button" class="on" data-a="bind">Open her claim binder</button>':'<button type="button" class="'+(IN[v.id]?'on':'')+'" data-a="insp">'+(IN[v.id]?'New business inspection scheduled &#10003;':'Schedule a new business inspection')+'</button>')+(HI[v.id]?'':'<button type="button" class="'+(AL[v.id]?'on':'')+'" data-a="al">'+(AL[v.id]?'Alert on for her':'Alert me about her')+'</button><button type="button" class="'+(AJ[v.id]?'on':'')+'" data-a="aj">'+(AJ[v.id]?'Asked to join &#10003; She sees your offer to talk':'Ask to join')+'</button>')+'</div></div></li>'}
 window.__crOpen=function(i){OPEN=i;CF=null;draw();var r=L.querySelector('li[data-v="'+i+'"]');if(r)r.scrollIntoView({block:'nearest',behavior:'smooth'})};
 L.addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(b){e.stopPropagation();var a=b.dataset.a;
  if(a==='pro'){var x=document.querySelector('#labsw button[data-t=pro]');x&&x.click();return}
- if(a==='take'||a==='bind'){var bd=document.getElementById('binder');bd&&bd.scrollIntoView({behavior:'smooth'});HI[OPEN]=1;draw();return}
+ if(a==='aj'){AJ[OPEN]=!AJ[OPEN];draw();return}
+ if(a==='insp'){IN[OPEN]=!IN[OPEN];draw();return}
+ if(a==='bind'){var bd=document.getElementById('binder');bd&&bd.scrollIntoView({behavior:'smooth'});HI[OPEN]=1;draw();return}
  if(a==='al'){AL[OPEN]=!AL[OPEN];draw();return}
  if(a==='hi'){if(CF===OPEN){HI[OPEN]=1;AL[OPEN]=0;CF=null}else CF=OPEN;draw();return}}
  var li=e.target.closest('li[data-v]');if(!li)return;var id=+li.dataset.v;OPEN=OPEN===id?null:id;CF=null;draw()});
