@@ -14,12 +14,12 @@
 
 .dnc{order:0!important;white-space:nowrap}
 </style></head><body><div id="wrap"><div class="dnc"><button type="button" class="ok" id="dnB">Density check</button><button type="button" class="dn-t" id="dnT">Outline</button><button type="button" class="dn-t" id="dnF">Follow: on</button></div>
-<div class="ipw"><div class="ipf"><div class="scrn"><div class="sb"><span>9:41</span><i></i><b>5G &#9646;</b></div><div class="ab"><div>&#128274; claimtract.com</div></div><iframe id="fr" title="The draft page on an iPhone" src="/draft/?inph=1"></iframe><div class="tb"><span>&#8249;</span><span>&#8250;</span><span>+</span><span>&#9633;</span><span>&#8943;</span></div><div class="hi"><i></i></div></div></div></div></div>
+<div class="ipw"><div class="ipf"><div class="scrn"><div class="sb"><span>9:41</span><i></i><b>5G &#9646;</b></div><div class="ab"><div>&#128274; claimtract.com</div></div><iframe id="fr" title="This page on an iPhone"></iframe><div class="tb"><span>&#8249;</span><span>&#8250;</span><span>+</span><span>&#9633;</span><span>&#8943;</span></div><div class="hi"><i></i></div></div></div></div></div>
 <script>
-(function(){var fr=document.getElementById('fr'),P=document.getElementById('wrap'),FOLLOW=true;
+(function(){var SRC=(new URLSearchParams(location.search).get('src')||'/draft/');if(!/^\/[a-z0-9\-\/]*$/i.test(SRC))SRC='/draft/';document.getElementById('fr').src=SRC+'?inph=1';var fr=document.getElementById('fr'),P=document.getElementById('wrap'),FOLLOW=true;
 function fit(){var w=document.querySelector('.ipw');var sc=Math.min(1,(innerHeight-70)/876,(innerWidth-16)/417);w.style.transform='scale('+sc+')';w.style.marginBottom=(-876*(1-sc))+'px';w.style.marginLeft=w.style.marginRight=(-417*(1-sc)/2)+'px'}addEventListener('resize',fit);fit();
 function go(id){if(!FOLLOW||!id)return;try{var e=fr.contentDocument.getElementById(id);if(e)fr.contentWindow.scrollTo({top:e.getBoundingClientRect().top+fr.contentWindow.scrollY-6,behavior:'smooth'})}catch(x){}}
-var last=null;try{var bc=new BroadcastChannel('ct-draft');bc.onmessage=function(m){if(m.data&&m.data.sec){last=m.data.sec;go(last)}}}catch(x){}
+var last=null;try{var bc=new BroadcastChannel('ct-draft');bc.onmessage=function(m){if(m.data&&m.data.sec&&(!m.data.path||m.data.path===SRC)){last=m.data.sec;go(last)}}}catch(x){}
 fr.onload=function(){setTimeout(function(){go(last)},500);setTimeout(dens,1200)};
 document.getElementById('dnF').onclick=function(){FOLLOW=!FOLLOW;this.textContent='Follow: '+(FOLLOW?'on':'off');if(FOLLOW)go(last)};
 var SHOW=false,dl=document.createElement('div');dl.className='dnl';document.body.appendChild(dl);var dt=null;

@@ -1123,7 +1123,7 @@ hero.addEventListener('pointerdown',function(){held=true});addEventListener('poi
  </div>
 <div class="cdw" data-k="end"><button type="button" class="cdw-o" aria-expanded="false"><span>Type your name. Watch your website appear.</span><i>&#9662;</i></button><div class="cdw-in" hidden><div class="cq"><button type="button" class="cq-q" aria-expanded="false">What happens when I type my name?<i>+</i></button><div class="cq-a" hidden><p>The builder opens and shows your page, with your name, in under a minute. You see what a homeowner will see. Nothing goes live until you approve it. Ready?</p><a class="cq-go " href="/free/build/?view=preview" data-cta>Show my website &rarr;</a></div></div><div class="cq"><button type="button" class="cq-q" aria-expanded="false">Do I need a card, a call or a commitment?<i>+</i></button><div class="cq-a" hidden><p>No credit card, no clock, no sales call. Freemium gives you the website, back office, widget and about 50 tools. Want to see yours?</p><a class="cq-go " href="/free/build/?view=preview" data-cta>Build my website &rarr;</a></div></div><div class="cq"><button type="button" class="cq-q" aria-expanded="false">When is Pro the right move?<i>+</i></button><div class="cq-a" hidden><p>When you want pages from every claim and names in who&#x27;s looking. Pro is $1 for 14 days, then $299 a month, an addition, never a requirement. Ready to see the difference?</p><a class="cq-go pro" href="#pricing">Try Pro, $1 &rarr;</a></div></div><button type="button" class="cdw-x" aria-label="Close questions">&#9652;</button></div></div></section>
 </div>
-<footer>Page by ClaimTract · <a href="/terms/" style="color:inherit">Terms</a> · <a href="/privacy/" style="color:inherit">Privacy</a></footer>
+<footer>Page by ClaimTract · <a href="/terms/" style="color:inherit">Terms</a> · <a href="/privacy/" style="color:inherit">Privacy</a> · <a href="/partners-draft/" style="color:inherit">Partners</a></footer>
 
 <script>
 (function(){
@@ -1640,7 +1640,7 @@ function set(t){window.__labPro=t==='pro';document.body.classList.toggle('lab-fr
 w.querySelectorAll('button').forEach(function(b){b.onclick=function(){set(b.dataset.t)}});set('pro');})();</script><script>/* iPhone companion window: same page, follows the section you're on (Dec 2) */
 (function(){var w=document.querySelector('.dvsw');if(!w||document.documentElement.classList.contains('inph'))return;var bc=null;try{bc=new BroadcastChannel('ct-draft')}catch(x){}
 var cur=null;function sec(){var best=null,bd=1e9;document.querySelectorAll('section[id]').forEach(function(s){if(s.hidden)return;var d=Math.abs(s.getBoundingClientRect().top-50);if(d<bd){bd=d;best=s.id}});return best}
-function send(){var id=sec();if(id&&id!==cur){cur=id;try{bc&&bc.postMessage({sec:id})}catch(x){}}}
+function send(){var id=sec();if(id&&id!==cur){cur=id;try{bc&&bc.postMessage({sec:id,path:location.pathname})}catch(x){}}}
 var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(send,200)},{passive:true});setInterval(function(){cur=null;send()},4000);
 var win=null;w.querySelector('[data-d=ip]').onclick=function(){win=window.open('/draft/phone/','ctPhone','popup=yes,width=470,height=980');if(win)try{win.focus()}catch(x){}setTimeout(function(){cur=null;send()},1500)};
 w.querySelector('[data-d=dt]').onclick=function(){try{win&&win.close()}catch(x){}};})();
