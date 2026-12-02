@@ -67,6 +67,9 @@
 .pj .ac button{background:#0F766E!important;border-color:#0F766E!important;color:#fff!important}
 .pj .cm input{background:#17212B!important;border-color:#243140!important}
 .so3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.so3 button{all:unset;cursor:pointer;background:#0F1720;border:1px solid #2A3A4D;border-radius:8px;overflow:hidden;display:block}.so3 img{width:100%;height:54px;object-fit:cover;display:block}.so3 b{display:block;font-size:13px;padding:3px 5px 0;color:#fff}.so3 span{display:block;font-size:13px;padding:0 5px 5px;color:#93A1B0;line-height:1.3;max-height:3.9em;overflow:hidden}.so3 button.big span{max-height:none}.so3 .done{color:#16A34A}
+.bp dd a{color:#5EEAD4;text-decoration:none}.bp .cpy{margin-left:6px;min-height:24px;border:1px solid #2D3B4A;background:#1E2A36;color:#fff;border-radius:12px;padding:0 8px;font:600 13px Inter,sans-serif;cursor:pointer}
+.gold{border-color:#F5A524!important}.gold li{margin:2px 0}.gold ul{margin:4px 0 0;padding-left:16px}
+.btabs{display:flex;gap:6px;padding:4px 12px 6px}.btabs:empty{display:none}.btabs button{flex:1;min-height:32px;border-radius:8px;border:1px solid #2D3B4A;background:#1E2A36;color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}.btabs button.on{background:#F5A524;color:#111;border-color:#F5A524}
 </style></head><body>
 <div class="nar"><p id="nar"></p><button class="nb" id="nb" hidden></button></div>
 <div class="pair">
@@ -74,6 +77,7 @@
  <div class="ph pc">
   <div class="view" id="vT">
    <div class="hd"><button class="bk" id="bk" hidden aria-label="Back to My Clients">&#8249;</button><img src="/assets/cedric-headshot.jpg" alt=""><div class="t"><b>Jane Doe</b><small id="hS">Live now · on your front desk</small></div></div>
+   <div class="bp" id="cp" hidden><button type="button" class="tb" id="cpT"><i class="dt" id="cpD"></i><span>Claim binder · Jane Doe</span><svg class="cv" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="cdx"><div class="btabs" id="cpX"></div><dl id="cpL"></dl></div></div>
    <div class="ms" id="ms"></div>
    <div class="ac" id="ac"></div>
    <form class="cm off" id="cm"><label class="ib cam" id="cam" aria-label="Camera or upload"><input id="cf" type="file" accept="image/*" multiple hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1205" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></label><input id="ci" placeholder="Type or dictate…" autocomplete="off"><button type="button" class="ib" id="mic" aria-label="Voice note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button><button type="submit" class="ib snd" aria-label="Send">&#10148;</button></form>
@@ -92,7 +96,7 @@
  <div class="ph pj">
   <div class="view">
    <div class="hd"><img src="/assets/cedric-headshot.jpg" alt=""><div class="t"><b>Cedric Moore, PA</b><small id="jS">Chat with Cedric's assistant</small></div></div>
-   <div class="bp" id="bp" hidden><button type="button" class="tb" id="bpT"><i class="dt" id="bpD"></i><span>Your claim binder</span><svg class="cv" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="cdx"><dl id="bpL"></dl></div></div>
+   <div class="bp" id="bp" hidden><button type="button" class="tb" id="bpT"><i class="dt" id="bpD"></i><span>Your claim binder</span><svg class="cv" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="cdx"><div class="btabs" id="bpX"></div><dl id="bpL"></dl></div></div>
    <div class="ms" id="jm"></div>
    <div class="ac" id="jac"></div>
    <div class="cm off"><span class="ib cam"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1205" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><input placeholder="Message" disabled></div>
@@ -151,16 +155,16 @@ async function onMine(t,isVoice){
   if(!S.friday&&S.events===1){var m=t.match(/(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/i),tm=t.match(/\b(\d{1,2})(?::(\d\d))?\s*(a\.?m\.?|p\.?m\.?|o'?\s?clock)/i);
    var day=m?m[1][0].toUpperCase()+m[1].slice(1).toLowerCase():'Friday',hr=tm?tm[1]+':'+(tm[2]||'00')+' PM':'2:00 PM';
    await later(600);card('<h4>Sent to Jane\'s binder</h4>Insurance company\'s inspection: <b>'+day+' at '+hr+'</b> with Ray Mojica, independent adjuster. Cedric will be there.','<h4>Inspection scheduled</h4>The insurance company\'s inspection is <b>'+day+' at '+hr+'</b> with Ray Mojica. Cedric will be there with you.');
-   notify('Cedric Moore, PA','Insurance inspection set for '+day+' at '+hr+'.');bset('insp','Insurance company\'s inspection',day+' · '+hr+' · Ray Mojica',true);bopen();sys('Jane got a notification on her phone.','c');
+   notify('Cedric Moore, PA','Insurance inspection set for '+day+' at '+hr+'.');bset('insp','Insurance company\'s inspection',day+' · '+hr+' · Ray Mojica',true);cset('insp','Insurance inspection',day+' · '+hr+' · Ray Mojica',true);bopen();sys('Jane got a notification on her phone.','c');
    nar('<b>Step 10.</b> Leave a voice note if you like (microphone), then close the record with ‹.');return}
-  if(S.friday&&S.events>=2&&!S.angle){chips(ac,[['🔎 Ask Sophia to find an angle',angle]]);if(isVoice)angle()}
+  if(S.friday&&S.events>=2&&!S.angle){chips(ac,clientChips());if(isVoice)angle()}
  }
 }
 /* 3. set inspection = binder issued, then declarations */
 function book(){ac.innerHTML='';pick('Pick a time for her inspection',['Thu, Dec 4 · 10:00 AM','Thu, Dec 4 · 2:00 PM','Fri, Dec 5 · 9:00 AM'],async function(v){S.when=v;
  card('<h4>Inspection set</h4><div class="rw"><span>When</span><span>'+v+'</span></div><div class="rw"><span>Where</span><span>Jane\'s home</span></div>','<h4>Your inspection with Cedric</h4><div class="rw"><span>When</span><span>'+v+'</span></div><div class="rw"><span>Where</span><span>Your home</span></div>');
  await later(500);card('<h4>Claim binder issued</h4>Jane has her binder now. She moved to My Clients.','<h4>Your claim binder is ready</h4>Everything about your claim lives here, in this chat.');
- $('hS').textContent='Client · claim binder';$('jS').textContent='Your claim binder';bset('claim','Claim','Roof, wind');bset('when','Cedric\'s inspection',v);bset('carrier','Insurance company','Waiting for your declarations',false,true);bset('number','Claim number','After the inspection',false,true);bopen();notify('Cedric Moore, PA','Your inspection is set and your claim binder is ready.');
+ $('hS').textContent='Client · claim binder';$('jS').textContent='Your claim binder';bset('claim','Claim','Roof, wind');cset('type','Type of claim','Roof, wind');cset('dol','Date of loss','Ask Jane',false,true);cset('when','Your inspection',v);cset('carrier','Insurance company','Waiting for her declarations',false,true);cset('number','Claim number','Not filed yet',false,true);copen();bset('when','Cedric\'s inspection',v);bset('carrier','Insurance company','Waiting for your declarations',false,true);bset('number','Claim number','After the inspection',false,true);bopen();notify('Cedric Moore, PA','Your inspection is set and your claim binder is ready.');
  await says('es','Jane, before Cedric comes, please scan your insurance declarations pages, every page, front and back. That way Cedric can have your claim set up before the insurance adjuster ever shows up.',1100,'j');
  sys('Your assistant asked Jane for her declarations pages.','c');
  nar('<b>Step 4.</b> Now you\'re Jane. On her phone, scan her declarations pages.');
@@ -171,16 +175,22 @@ async function scanDec(){jac.innerHTML='';var pages=['Page 1 · front','Page 1 �
  put(ms,el('pg l',inner));put(jm,el('pg r',inner));
  var ty=typing('so','b');await later(1800);ty.forEach(function(x){x.remove()});
  card('<h4>Sophia read her declarations</h4><div class="rw"><span>Insurance company</span><span>Sample Mutual</span></div><div class="rw"><span>Policy</span><span>HO3 · SM-POL-0000001</span></div><div class="rw"><span>Dwelling (A)</span><span>$385,000</span></div><div class="rw"><span>Hurricane deductible</span><span>2%</span></div><div class="rw"><span>Roof</span><span>Replacement cost</span></div>Claim drafted and ready to file before the adjuster comes.','<h4>Got your pages, thank you</h4>Cedric has what he needs to set up your claim before the insurance adjuster comes.');
- bset('carrier','Insurance company','Sample Mutual');bset('policy','Policy','HO3 · SM-POL-0000001');bset('dwelling','Dwelling (A)','$385,000');bset('ded','Hurricane deductible','2%');bset('roof','Roof','Replacement cost');bopen();
+ bset('carrier','Insurance company','Sample Mutual');cset('dol','Date of loss','Oct 9, 2026 · wind');cset('carrier','Insurance company','Sample Mutual');cset('policy','Policy','HO3 · SM-POL-0000001');cset('dwelling','Dwelling (A)','$385,000');cset('ded','Hurricane deductible','2%');cset('roof','Roof','Replacement cost');copen();bset('policy','Policy','HO3 · SM-POL-0000001');bset('dwelling','Dwelling (A)','$385,000');bset('ded','Hurricane deductible','2%');bset('roof','Roof','Replacement cost');bopen();
  nar('<b>Step 5.</b> Pretend inspection day came and went.','⏩ Inspection done',afterInsp)}
 async function afterInsp(){sys(S.when.split(' · ')[0]+', after the inspection');
- card('<h4>Claim filed</h4><div class="rw"><span>Claim number</span><span>SM-0000001</span></div><div class="rw"><span>Desk adjuster</span><span>Ronaldo Reyes</span></div><div class="rw"><span>Independent adjuster</span><span>Ray Mojica</span></div>',true);
- $('hS').textContent='Client · Roof, wind · SM-0000001';bset('number','Claim number','SM-0000001');bset('desk','Desk adjuster','Ronaldo Reyes');bset('ia','Independent adjuster','Ray Mojica');bopen();
+ card('<h4>Claims filed</h4><div class="rw"><span>Roof</span><span>SM-0000001</span></div><div class="rw"><span>Kitchen</span><span>SM-0000002</span></div><div class="rw"><span>A/C</span><span>SM-0000003</span></div><div class="rw"><span>Desk adjuster</span><span>Ronaldo Reyes</span></div><div class="rw"><span>Independent adjuster</span><span>Ray Mojica</span></div>',true);
+ $('hS').textContent='Client · Roof, wind · SM-0000001';sys('Cedric found two more claims at Jane\'s house: the kitchen and the A/C.');
+ [['kitchen','Kitchen, water','SM-0000002'],['ac','A/C, water','SM-0000003']].forEach(function(x){bset('claim','Claim',x[1],0,0,x[0]);bset('carrier','Insurance company','Sample Mutual',0,0,x[0]);bset('number','Claim number',x[2],0,0,x[0]);bset('desk','Desk adjuster','Ronaldo Reyes',0,0,x[0]);
+  cset('type','Type of claim',x[1],0,0,x[0]);cset('dol','Date of loss','Ask Jane',0,1,x[0]);cset('carrier','Insurance company','Sample Mutual',0,0,x[0]);cset('number','Claim number',x[2],0,0,x[0]);cset('desk','Desk adjuster','Ronaldo Reyes',0,0,x[0]);cset('fwd','Forward emails to','<span>'+FWD+'</span><button type="button" class="cpy" data-v="'+FWD+'">Copy</button>',true,0,x[0])});
+ bset('number','Claim number','SM-0000001');cset('number','Claim number','SM-0000001');cset('desk','Desk adjuster','Ronaldo Reyes');cset('ia','Independent adjuster','Ray Mojica');cset('iae','IA email','<a href="mailto:ray.mojica@coastline.example">ray.mojica@coastline.example</a>');cset('iap','IA phone','<a href="tel:+14075550133">(407) 555-0133</a>');cset('fwd','Forward emails to','<span>'+FWD+'</span><button type="button" class="cpy" data-v="'+FWD+'">Copy</button>',true);copen();bset('desk','Desk adjuster','Ronaldo Reyes');bset('ia','Independent adjuster','Ray Mojica');bopen();
  await later(500);nar('<b>Step 6.</b> Upload your inspection photos with the camera button on Cedric\'s phone.');$('cam').classList.add('glow');pickPhotos=true}
 var pickPhotos=false;
 $('cam').addEventListener('click',function(e){if(!pickPhotos)return;e.preventDefault();pickPhotos=false;$('cam').classList.remove('glow');
  pick('Upload',['Pretend: my 3 inspection photos','Choose from this computer'],function(v){if(v[0]==='C'){$('cf').click();return}uploaded(PH)})});
-$('cf').onchange=function(){var fs=[].slice.call(this.files||[]).slice(0,3);this.value='';if(!fs.length)return;uploaded(fs.map(function(f){return URL.createObjectURL(f)}))};
+$('cf').onchange=function(){var fs=[].slice.call(this.files||[]).slice(0,3);this.value='';if(!fs.length)return;var u=fs.map(function(f){return URL.createObjectURL(f)});
+ if(S.stage==='upload'&&!S.wrote){pickPhotos=false;$('cam').classList.remove('glow');uploaded(u);return}
+ var mk=function(side){var g=el('pg '+side);u.forEach(function(x){var i=document.createElement('img');i.src=x;g.appendChild(i)});return g};put(ms,mk('r'));put(jm,mk('l'));
+ later(900).then(function(){msg('so','Added to Jane\'s binder photos. Tell her what she\'s looking at, if you like.','c')})};
 var UP=[];
 async function uploaded(srcs){UP=srcs;var mk=function(side){var g=el('pg '+side);srcs.forEach(function(s){var i=document.createElement('img');i.src=s;g.appendChild(i)});return g};put(ms,mk('r'));put(jm,mk('l'));
  var ty=typing('so');await later(1800);ty.forEach(function(x){x.remove()});msg('so','I looked at your '+srcs.length+' photo'+(srcs.length>1?'s':'')+'. Let\'s go through them one at a time.');
@@ -189,19 +199,23 @@ var QS=['Missing and lifted shingles here. Cedric, walk Jane through what you\'r
 async function nextPhoto(){if(S.photo>=UP.length){S.stage='writing';return writing()}
  await later(700);pic(UP[S.photo],'so');await says('so',QS[S.photo]||'Tell Jane about this one.',600);
  nar('<b>Step 7.</b> Photo '+(S.photo+1)+' of '+UP.length+'. Dictate or type to Jane about it on Cedric\'s phone.');ci.focus()}
-async function writing(){nar('<b>Step 8.</b> Sophia is writing from your words.');
+async function writing(){if(S.wrote)return;S.wrote=true;nar('<b>Step 8.</b> Sophia is writing from your words.');
  var c=card('<h4>Sophia is writing</h4>One pillar article and three child articles, from your words and photos.<div class="prog"><i id="pb"></i></div>')[0];
  await later(60);$('pb').style.width='100%';await later(2400);
  c.innerHTML='<h4>Ready for your thumb</h4>Your pillar article is ready.<br><button type="button" id="rv0">Review it</button>';$('rv0').onclick=function(){this.disabled=true;review(0)};
  nar('<b>Step 8.</b> Review each article on Cedric\'s phone. Scroll to the bottom to approve. Jane doesn\'t see this part.');}
+function posts(n){var t=ART[n][2];return [['Facebook',t+' A storm hit Jane\'s street, and the tarps went up. Here\'s what Cedric found on her roof, and what it means for yours.'],['Instagram','Tarps on the street? Your roof may be next. '+t+' Link in bio. #roofdamage #publicadjuster #orlando'],['Google Business','New guide from Cedric Moore, PA: '+t+' Read it on his site.']]}
 function review(n){S.art=n;var a=ART[n];$('shT').textContent=a[0]+' · FOR YOUR APPROVAL';var f=$('sf');f.src=a[1];$('sh').classList.add('on');
  f.onload=function(){try{var d=f.contentDocument;var bar=d.createElement('div');bar.setAttribute('style','position:relative;z-index:2147483646;display:flex;gap:8px;padding:16px 12px 28px;background:#111;margin-top:16px');
   bar.innerHTML='<button type="button" id="ctRej" style="flex:1;min-height:40px;border:1px solid #555;background:none;color:#fff;border-radius:20px;font:700 14px Inter,sans-serif;cursor:pointer">Reject</button><button type="button" id="ctApp" style="flex:2;min-height:40px;border:0;background:#16A34A;color:#fff;border-radius:20px;font:800 14px Inter,sans-serif;cursor:pointer">Approve</button>';
-  d.body.appendChild(bar);d.getElementById('ctApp').onclick=approve;d.getElementById('ctRej').onclick=reject}catch(e){}}}
+  var im=(UP[n%UP.length]||PH[n%3]),t=ART[n][2],P=posts(n),box=d.createElement('div');box.setAttribute('style','position:relative;z-index:2147483646;background:#111;color:#fff;padding:14px 12px 4px;margin-top:16px;font-family:Inter,sans-serif');
+  box.innerHTML='<div style="font:800 13px Inter,sans-serif;letter-spacing:.06em;color:#F5A524;margin-bottom:4px">ALSO GOING OUT IN YOUR NAME</div><div style="font-size:13px;color:#cfd6de;margin-bottom:8px">Tap any post to edit it before you approve.</div>'+P.map(function(p,i){return '<div style="display:flex;gap:8px;background:#1b222b;border:1px solid #2a3440;border-radius:10px;padding:8px;margin-bottom:8px"><img src="'+im+'" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none"><div style="flex:1;min-width:0"><div style="font:700 13px Inter,sans-serif;margin-bottom:3px">'+p[0]+'</div><textarea data-i="'+i+'" style="width:100%;min-height:64px;box-sizing:border-box;border:1px solid #2a3440;background:#0F1720;color:#fff;border-radius:8px;padding:6px;font:400 13px/1.4 Inter,sans-serif;resize:vertical">'+esc(p[1])+'</textarea></div></div>'}).join('');
+  bar.style.marginTop='0';d.body.appendChild(box);
+  d.body.appendChild(bar);d.getElementById('ctApp').onclick=function(){S.edited=[].map.call(d.querySelectorAll('textarea[data-i]'),function(x){return x.value});approve()};d.getElementById('ctRej').onclick=reject}catch(e){}}}
 $('shX').onclick=function(){$('sh').classList.remove('on');toast('Still waiting for your thumb.');var c=card('<h4>Waiting for your thumb</h4>'+cap(ART[S.art][0])+'<br><button type="button">Review it</button>')[0];c.querySelector('button').onclick=function(){c.remove();review(S.art)}};
 function reject(){$('sh').classList.remove('on');msg('so','Got it. Tell me what to change on this one and I\'ll rewrite it.','c');var c=card('<h4>Back with Sophia</h4>In this scratch pad, tap to see it again.<br><button type="button">Review it again</button>')[0];c.querySelector('button').onclick=function(){c.remove();review(S.art)}}
-async function approve(){var n=S.art;$('okS').textContent=cap(ART[n][0])+' is on your site.';$('ok').classList.add('on');await later(1500);$('ok').classList.remove('on');$('sh').classList.remove('on');
- card('<h4>&#10003; Live</h4>'+cap(ART[n][0])+' approved and published.');social(n);await later(400);
+async function approve(){var n=S.art;$('okS').textContent=cap(ART[n][0])+' and its 3 posts are out.';$('ok').classList.add('on');await later(1500);$('ok').classList.remove('on');$('sh').classList.remove('on');
+ card('<h4>&#10003; Live</h4>'+cap(ART[n][0])+' is on your site, and its Facebook, Instagram and Google Business posts went out'+(S.edited&&S.edited.join('')!==posts(n).map(function(x){return x[1]}).join('')?' with your edits':'')+'.');
  if(n<3){await later(500);var c=card('<h4>Ready for your thumb</h4>'+cap(ART[n+1][0])+' is ready.<br><button type="button">Review it</button>')[0];c.querySelector('button').onclick=function(){this.disabled=true;review(n+1)}}
  else if(n===3){msg('so','All four are live.','c');enable(false);ac.innerHTML='';
   nar('<b>Step 9.</b> Pretend a few days pass. Jane is in My Clients.','⏩ A few days later',toList)}
@@ -218,7 +232,7 @@ function tab(t){[].forEach.call(document.querySelectorAll('.tabs button'),functi
  $('ls').innerHTML=L[t].map(function(r){return '<button type="button" class="it" data-t="'+t+'"><span class="av">'+r[0]+'</span><span class="t"><b>'+esc(r[1])+(t==='clients'?'<span class="badge">binder</span>':'')+'</b><small>'+esc(r[2])+'</small></span></button>'}).join('');
  [].forEach.call(document.querySelectorAll('.it'),function(b){b.onclick=function(){if(b.dataset.t==='clients')openJane();else toast('In this scratch pad, only Jane Doe opens.')}})}
 [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){tab(b.dataset.t)}});
-function openJane(){$('vL').hidden=true;$('vT').hidden=false;$('hS').textContent='Client · Roof, wind · SM-0000001';S.stage='client';enable(true);ac.innerHTML='';
+function openJane(){$('vL').hidden=true;$('vT').hidden=false;$('hS').textContent='Client · Roof, wind · SM-0000001';S.stage='client';enable(true);chips(ac,clientChips());
  if(!S.opened||S.friday!==S.lastF){sys(S.friday?'Friday, 2:00 PM':'A few days later');S.opened=1;S.lastF=S.friday}
  nar(S.friday?'<b>Friday.</b> Record each moment: you arrived, he pulled up, what happened on the roof. Close with ‹ between if you like. Jane sees it all.':'<b>Step 10.</b> Record a new event. Just type or dictate, like a chat.');ci.focus()}
 $('bk').onclick=function(){if(S.recording)stopRec();toList()};
@@ -238,9 +252,13 @@ async function angle(){if(S.angle)return;S.angle=true;ac.innerHTML='';
  c.querySelector('button').onclick=function(){this.disabled=true;review(4)};nar('<b>Step 12.</b> Sophia found a new angle. Review child article 4.')}
 
 var BO=['claim','loss','when','carrier','policy','dwelling','ded','roof','number','desk','ia','insp'];
-function bset(k,label,val,wide,wait){var L=$('bpL'),r=L.querySelector('[data-k="'+k+'"]');if(!r){r=document.createElement('div');r.dataset.k=k;if(wide)r.className='wd';r.innerHTML='<dt></dt><dd></dd>';
-  var after=null;for(var i=BO.indexOf(k)+1;i<BO.length;i++){after=L.querySelector('[data-k="'+BO[i]+'"]');if(after)break}L.insertBefore(r,after)}
- r.querySelector('dt').textContent=label;var d=r.querySelector('dd');d.textContent=val;d.classList.toggle('wt',!!wait);if(!wait){r.classList.remove('fl');void r.offsetWidth;r.classList.add('fl')}}
+var CL={roof:'Roof',kitchen:'Kitchen',ac:'A/C'},JB={roof:{}},CB={roof:{}},TAB={j:'roof',c:'roof'};
+function rows(L,order,data,link){L.innerHTML='';order.forEach(function(k){var r=data[k];if(!r)return;var d=document.createElement('div');if(r.wide)d.className='wd';d.innerHTML='<dt></dt><dd'+(r.wait?' class="wt"':'')+'></dd>';d.querySelector('dt').textContent=r.label;if(link)d.querySelector('dd').innerHTML=r.val;else d.querySelector('dd').textContent=r.val;if(r.fresh){d.classList.add('fl');r.fresh=false}L.appendChild(d)});
+ [].forEach.call(L.querySelectorAll('.cpy'),function(c){c.onclick=function(){try{navigator.clipboard.writeText(c.dataset.v)}catch(e){}toast('Copied: '+c.dataset.v)}})}
+function tabs(x,store,side){var ks=Object.keys(store),X=$(x);if(ks.length<2){X.innerHTML='';return}X.innerHTML=ks.map(function(k){return '<button type="button" data-c="'+k+'"'+(TAB[side]===k?' class="on"':'')+'>'+CL[k]+'</button>'}).join('');
+ [].forEach.call(X.querySelectorAll('button'),function(b){b.onclick=function(){TAB[side]=b.dataset.c;side==='j'?jr():cr()}})}
+function jr(){tabs('bpX',JB,'j');rows($('bpL'),BO,JB[TAB.j]||{},false)}
+function bset(k,label,val,wide,wait,c){c=c||'roof';JB[c]=JB[c]||{};JB[c][k]={label:label,val:val,wide:wide,wait:wait,fresh:!wait};jr()}
 function bopen(){var b=$('bp');b.hidden=false;b.classList.add('open');$('bpD').classList.add('nw');setTimeout(function(){$('bpD').classList.remove('nw')},3000)}
 $('bpT').onclick=function(){$('bp').classList.toggle('open')};
 
@@ -248,5 +266,20 @@ function social(n){var im=(UP[n%UP.length]||PH[n%3]),t=ART[n][2],P=[['Facebook',
  var c=card('<h4>Also ready from this article</h4><div class="so3">'+P.map(function(p){return '<button type="button"><img src="'+im+'" alt=""><b>'+p[0]+'</b><span>'+esc(p[1])+'</span></button>'}).join('')+'</div><button type="button" class="pa">Post all three</button>')[0];
  [].forEach.call(c.querySelectorAll('.so3 button'),function(b){b.onclick=function(){b.classList.toggle('big')}});
  c.querySelector('.pa').onclick=function(){this.disabled=true;this.textContent='All three posted ✓';[].forEach.call(c.querySelectorAll('.so3 b'),function(x){x.classList.add('done');x.textContent+=' ✓'})}}
+
+var CO=['type','dol','when','carrier','policy','dwelling','ded','roof','number','desk','deske','deskp','ia','iae','iap','insp','fwd'];
+function cr(){tabs('cpX',CB,'c');rows($('cpL'),CO,CB[TAB.c]||{},true)}
+function cset(k,label,html,wide,wait,c){c=c||'roof';CB[c]=CB[c]||{};CB[c][k]={label:label,val:html,wide:wide,wait:wait,fresh:!wait};cr()}
+function copen(){var b=$('cp');b.hidden=false;b.classList.add('open');$('cpD').classList.add('nw');setTimeout(function(){$('cpD').classList.remove('nw')},3000)}
+$('cpT').onclick=function(){$('cp').classList.toggle('open')};
+var FWD='jane-doe-sm0000001@claims.claimtract.com';
+async function fwdEmail(){ac.innerHTML='';pick('Forward an email into this claim',['Pretend: forward Ronaldo Reyes\'s email','What address do I forward to?'],async function(v){
+ if(v[0]==='W'){msg('so','Forward any email about Jane\'s claim to '+FWD+'. It\'s also in her claim binder at the top. I\'ll read it, scrub it, and pull out what matters.','c');cset('fwd','Forward emails to','<span>'+FWD+'</span><button type="button" class="cpy" data-v="'+FWD+'">Copy</button>',true);copen();chips(ac,clientChips());return}
+ card('<h4>Email forwarded</h4><div class="rw"><span>From</span><span>Ronaldo Reyes, Sample Mutual</span></div><div class="rw"><span>Subject</span><span>Claim SM-0000001 · next steps</span></div>');
+ var c=card('<h4>Sophia is reading it</h4>Scrubbing the signature, the disclaimers and the forwarded chain…<div class="prog"><i id="pb3"></i></div>')[0];await later(60);$('pb3').style.width='100%';await later(2400);
+ c.classList.add('gold');c.innerHTML='<h4>The gold in Ronaldo\'s email</h4><ul><li><b>He wants:</b> a recorded statement from Jane, and a sworn proof of loss.</li><li><b>He wrote:</b> "wind damage was observed on the north slope." That helps you.</li><li><b>He hedged:</b> "pending engineering review." An engineer may be coming.</li><li><b>Contact:</b> his email and direct line are now in the claim binder.</li></ul>';
+ cset('deske','Desk adjuster email','<a href="mailto:rreyes@samplemutual.example">rreyes@samplemutual.example</a>');cset('deskp','Desk adjuster phone','<a href="tel:+18135550199">(813) 555-0199</a>');copen();
+ sys('Only you see Sophia\'s email notes. Jane doesn\'t.','c');chips(ac,clientChips())})}
+function clientChips(){var l=[['📧 Forward an email',fwdEmail]];if(S.friday&&S.events>=2&&!S.angle)l.push(['🔎 Ask Sophia to find an angle',angle]);return l}
 start();
 </script></body></html>
