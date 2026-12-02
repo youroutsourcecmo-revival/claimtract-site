@@ -86,7 +86,7 @@
 
   /* partner workspace (sample data, every tab works) */
   var ADJ = [['Maria Lopez', 'Active', 'Paid', '2h ago', 1.4], ['Dan Ortiz', 'Active', 'Paid', '20m ago', 2.85], ['Carla Reyes', 'Active', 'Paid', 'Yesterday', 3], ['Jim Bell', 'Active', 'Paid', '3d ago', 0.9], ['Ana Ruiz', 'Paused', 'Card failed', '9d ago', 0.1]];
-  var WS = 'adj', FIL = 'All', OPEN = -1, MATH = false, MSG = [['me', 'Can we bundle ClaimTract into our CE course?'], ['ez', 'Yes. Tell me how many students per class and I’ll set it up.']];
+  var KL4 = '3f9K', KED = false, WS = 'adj', FIL = 'All', OPEN = -1, MATH = false, MSG = [['me', 'Can we bundle ClaimTract into our CE course?'], ['ez', 'Yes. Tell me how many students per class and I’ll set it up.']];
   function ws() {
     var b = $('wsB'), h = '', pro = ADJ.filter(function (a) { return a[1] === 'Active'; }).length;
     if (WS === 'adj') {
@@ -102,7 +102,7 @@
     } else if (WS === 'brand') {
       h = '<div class="wr"><small>Your sign-up page</small><b>ClaimTract, brought to you by ' + (B.name || 'Your organization') + '</b></div><div class="wr"><small>Your link</small><b>' + $('bU').textContent + '</b></div><button type="button" class="ghost" data-act="copy" style="width:100%;margin-bottom:8px">Copy link</button><button type="button" class="ghost" data-act="editbrand" style="width:100%">Change name or mark</button>';
     } else if (WS === 'key') {
-      h = '<div class="kmsg ' + KM[KEY][0] + '">' + KM[KEY][1] + '</div><div class="wr"><small>Your Gemini key</small><b>AIza&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;3f9K</b></div><button type="button" class="ghost" data-act="test" style="width:100%;margin-bottom:8px">Test key</button><button type="button" class="ghost" data-act="alert" style="width:100%">Send me a test alert</button>';
+      h = '<div class="kmsg ' + KM[KEY][0] + '">' + KM[KEY][1] + '</div><div class="wr"><small>Your Gemini key</small><b>AIza&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;' + KL4 + '</b><small>Only you set or change this key. Ezekiel never touches it.</small></div>' + (KED ? '<div class="wr"><label for="wsK"><small>Paste your new key from Google AI Studio</small></label><input id="wsK" class="inp" type="password" autocomplete="off" spellcheck="false" placeholder="AIza..." style="width:100%;margin:6px 0 8px"><button type="button" class="ghost" data-act="savekey" style="width:100%;margin-bottom:6px">Save my key</button><button type="button" class="ghost" data-act="cancelkey" style="width:100%">Cancel</button></div>' : '<button type="button" class="ghost" data-act="editkey" style="width:100%;margin-bottom:8px">Replace my key</button>') + '<button type="button" class="ghost" data-act="test" style="width:100%;margin-bottom:8px">Test key</button><button type="button" class="ghost" data-act="alert" style="width:100%">Send me a test alert</button>';
     } else if (WS === 'top') {
       h = ADJ.map(function (a, i) { var near = a[4] >= 2.5; return '<div class="wr"><b>' + a[0] + '</b><small>$' + a[4].toFixed(2) + ' of $3</small>' + (near ? '<div style="margin-top:8px"><button type="button" class="ghost" data-act="offer" data-i="' + i + '">Offer $25 top-up</button></div>' : '') + '</div>'; }).join('') + '<div class="wr"><b>Top-ups sold: ' + TP + '</b><small>Profit ' + money(TP * 25 * 2 / 3) + '</small></div>';
     } else if (WS === 'ask') {
@@ -122,6 +122,9 @@
     else if (a === 'editbrand') $('brand').scrollIntoView({ behavior: 'smooth' });
     else if (a === 'test') toast(KEY === 'ok' ? 'Key test passed' : KEY === 'low' ? 'Key works, but it’s running low' : 'Key test failed. Check your Google account');
     else if (a === 'alert') toast('Test alert sent to your phone');
+    else if (a === 'editkey') { KED = true; ws(); var k = $('wsK'); k && k.focus(); }
+    else if (a === 'cancelkey') { KED = false; ws(); }
+    else if (a === 'savekey') { var kv = ($('wsK').value || '').trim(); if (!/^AIza[0-9A-Za-z_\-]{30,}$/.test(kv)) { toast('That doesn’t look like a Gemini key. It starts with AIza.'); return; } KL4 = kv.slice(-4); kv = ''; KED = false; KEY = 'ok'; ws(); toast('Key saved. Only you can see or change it.'); }
     else if (a === 'offer') { var j = +t.dataset.i; ADJ[j][4] = 0.2; TP++; ws(); toast('Top-up offer sent to ' + ADJ[j][0]); }
     else if (a === 'send') { var q = $('wsQ'); if (!q.value.trim()) { q.focus(); return; } MSG.push(['me', q.value.trim()]); MSG.push(['ez', 'Got it. I’ll get back to you today.']); ws(); }
   });
