@@ -168,6 +168,35 @@
   $('fq').innerHTML = FQ.map(function (q, i) { return '<button type="button" class="fc" data-i="' + i + '">' + q[0] + '</button>'; }).join('');
   $('fq').addEventListener('click', function (e) { var c = e.target.closest('.fc'); if (!c) return; var q = FQ[+c.dataset.i], on = c.classList.toggle('on'); c.textContent = on ? q[1] : q[0]; });
 
+  /* course rule tester */
+  (function () {
+    if (!$('gv')) return;
+    var A = 3, D = 1;
+    function draw() {
+      var n = +$('gvN').value, need = Math.max(3, Math.ceil(n / 20)), f = $('gvF').classList.contains('on'), l = $('gvL').classList.contains('on');
+      $('gvNv').textContent = n; $('gvA').textContent = A; $('gvD').textContent = D;
+      var ratio = A + D ? A / (A + D) : 0, miss = [];
+      if (A < need) miss.push((need - A) + ' more agreeing adjuster' + (need - A > 1 ? 's' : '') + ' (needs ' + need + ' in this state)');
+      if (ratio < 2 / 3) miss.push('2 out of 3 agreeing (now ' + A + ' of ' + (A + D) + ')');
+      if (!f) miss.push('backers from different firms');
+      if (!l) miss.push('a check against the law and the policy');
+      var s = $('gvS');
+      if (!A) { s.className = 'gv-s'; s.innerHTML = '<b>Not shown yet</b>Nobody has backed this tip.'; }
+      else if (!miss.length) { s.className = 'gv-s ok'; s.innerHTML = '<b>Lesson</b>It passed all three tests. Esther can teach it and jump adjusters straight to it.'; }
+      else { s.className = 'gv-s note'; s.innerHTML = '<b>Community note \u26a0\ufe0f</b>We don\u2019t have enough data to stand on this yet. This is what the community is saying. Use it with caution and check for yourself.<br><br>Still needs: ' + miss.join('; ') + '.'; }
+    }
+    $('gvN').addEventListener('input', draw);
+    $('gv').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var g = b.dataset.g;
+      if (g === 'a+') A = Math.min(50, A + 1); else if (g === 'a-') A = Math.max(0, A - 1);
+      else if (g === 'd+') D = Math.min(50, D + 1); else if (g === 'd-') D = Math.max(0, D - 1);
+      else if (b.id === 'gvF' || b.id === 'gvL') { var on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on); }
+      draw(); track('course_rule', { n: +$('gvN').value, a: A, d: D });
+    });
+    draw();
+  })();
+
   /* apply / book */
   chipGroup('apT', function (b) { var f = b.dataset.a === 'f'; $('apF').hidden = !f; $('apC').hidden = f; $('apOk').hidden = true; });
   $('apF').onsubmit = function (e) { e.preventDefault(); var d = {}; new FormData(this).forEach(function (v, k) { d[k] = String(v).slice(0, 200); });
