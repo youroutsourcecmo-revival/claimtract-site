@@ -614,12 +614,18 @@ body.lab-free .cr-l li:not(.me) small{display:none}
 @media(min-width:1400px){.w{max-width:min(1440px,94vw)}.wrap,.tg-w,.ctab-v,.cdw,.ctab-solo{max-width:min(1360px,90vw)!important}}
 html,body{overflow-x:clip}
 .dvsw{display:inline-flex;gap:2px;margin-left:14px;vertical-align:middle;background:#2A2A2A;border-radius:99px;padding:2px}.dvsw button{min-height:28px;padding:0 12px;border:0;border-radius:99px;background:none;color:#F5C451;font:800 11px "JetBrains Mono",monospace;letter-spacing:.06em;cursor:pointer}.dvsw button.on{background:#F5C451;color:#111}
-#dvP{position:fixed;top:44px;right:18px;bottom:12px;width:417px;z-index:98;display:none;align-items:center;justify-content:center}
+#dvP{position:fixed;top:44px;right:14px;bottom:8px;width:430px;z-index:98;display:none;flex-direction:column;align-items:center;justify-content:flex-start}
 body.dv-ip #dvP{display:flex}body.dv-ip{padding-right:450px}body.dv-ip #ez.ez.dock{right:650px!important}body.dv-ip #ctxt{right:450px!important}body.dv-ip #ctsFab{right:468px!important}
-.ipf{width:393px;height:min(852px,calc(100vh - 70px));background:#111;border-radius:52px;padding:12px;box-sizing:content-box;box-shadow:0 30px 70px rgba(0,0,0,.35),inset 0 0 0 2px #333;display:flex;flex-direction:column;overflow:hidden}
-.ipf .sb{height:44px;flex:none;background:#fff;border-radius:40px 40px 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font:700 14px Inter,sans-serif;color:#111;position:relative}.ipf .sb i{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:120px;height:32px;background:#111;border-radius:20px}
-.ipf .ab{flex:none;background:#fff;padding:4px 12px 8px}.ipf .ab div{background:#EFEFF1;border-radius:12px;height:36px;display:flex;align-items:center;gap:8px;padding:0 12px;font:500 14px Inter,sans-serif;color:#333}
-.ipf iframe{flex:1;width:393px;border:0;background:#fff;border-radius:0 0 40px 40px}
+.ipw{width:417px;height:876px;transform-origin:top center;flex:none}
+.ipf{width:393px;height:852px;background:#0b0b0c;border-radius:55px;padding:12px;box-sizing:content-box;box-shadow:0 30px 70px rgba(0,0,0,.35),inset 0 0 0 2px #3a3a3c,inset 0 0 0 5px #1c1c1e;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.ipf .scrn{width:393px;height:852px;border-radius:44px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ipf .sb{height:54px;flex:none;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font:600 17px -apple-system,Inter,sans-serif;color:#111;position:relative}.ipf .sb i{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:125px;height:37px;background:#000;border-radius:20px}.ipf .sb b{font:700 12px Inter,sans-serif;letter-spacing:.02em}
+.ipf .ab{flex:none;background:#fff;padding:2px 10px 8px;height:52px;box-sizing:border-box}.ipf .ab div{background:#EEEEF0;border-radius:22px;height:42px;display:flex;align-items:center;justify-content:center;gap:6px;font:500 15px -apple-system,Inter,sans-serif;color:#222}
+.ipf iframe{flex:1;width:393px;border:0;background:#fff;display:block}
+.ipf .tb{flex:none;height:49px;background:#F7F7F8;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;color:#1a73e8;font:400 22px -apple-system,sans-serif}
+.ipf .hi{flex:none;height:34px;background:#F7F7F8;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;box-sizing:border-box}.ipf .hi i{width:134px;height:5px;border-radius:3px;background:#111}
+.dnc{order:-1;margin:0 0 8px;flex:none;display:flex;gap:6px;align-items:center;font:700 12px Inter,sans-serif}.dnc button{min-height:30px;padding:0 12px;border:0;border-radius:99px;cursor:pointer;font:800 12px Inter,sans-serif}.dnc .ok{background:#DCFCE7;color:#166534}.dnc .bad{background:#FEE2E2;color:#991B1B}.dnc .dn-t{background:#111;color:#F5C451}
+.dnl{position:fixed;right:20px;top:90px;width:400px;max-height:50vh;overflow:auto;background:#fff;border:1px solid #ddd;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.25);z-index:100;font:13px/1.4 Inter,sans-serif;padding:12px;display:none}.dnl.on{display:block}.dnl li{margin:0 0 6px;cursor:pointer}.dnl li:hover{text-decoration:underline}
 html.inph .drill-flag{display:none}
 @media(max-width:1100px){.dvsw{display:none}}
 </style></head>
@@ -1647,8 +1653,23 @@ w.querySelectorAll('button').forEach(function(b){b.onclick=function(){set(b.data
 (function(){var w=document.querySelector('.dvsw');if(!w||document.documentElement.classList.contains('inph'))return;var P=document.getElementById('dvP'),fr=null;
 function sync(){if(!fr)return;var best=null,bd=1e9;document.querySelectorAll('section[id]').forEach(function(s){var d=Math.abs(s.getBoundingClientRect().top-60);if(d<bd){bd=d;best=s.id}});try{var e=fr.contentDocument.getElementById(best);if(e&&best!==sync.last){sync.last=best;fr.contentWindow.scrollTo({top:e.getBoundingClientRect().top+fr.contentWindow.scrollY-10,behavior:'smooth'})}}catch(x){}}
 var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(sync,250)},{passive:true});
+function fit(){var w=P.querySelector('.ipw');if(!w)return;var sc=Math.min(1,(innerHeight-44-8-66)/876);w.style.transform='scale('+sc+')';w.style.marginBottom=(-876*(1-sc))+'px';w.style.marginLeft=w.style.marginRight=(-417*(1-sc)/2)+'px'}addEventListener('resize',fit);
+var SHOW=false,dl=document.createElement('div');dl.className='dnl';document.body.appendChild(dl);var dt=null;
+function dens(){if(!fr)return;var d,wn;try{d=fr.contentDocument;wn=fr.contentWindow}catch(x){return}if(!d||!d.body)return;
+ if(!d.getElementById('dnS')){var st=d.createElement('style');st.id='dnS';st.textContent='.dn-x{outline:2px solid #EF4444!important;outline-offset:1px}';d.head.appendChild(st)}
+ d.querySelectorAll('.dn-x').forEach(function(e){e.classList.remove('dn-x')});
+ var vh=wn.innerHeight,probs=[],seen=new Set();
+ function vis(e){var r=e.getBoundingClientRect();if(!r.width||!r.height)return null;var c=wn.getComputedStyle(e);if(c.visibility==='hidden'||+c.opacity===0)return null;return r}
+ d.querySelectorAll('button,a,input,select,textarea,[role=button],summary').forEach(function(e){var r=vis(e);if(!r)return;if(e.type==='checkbox'||e.type==='radio'||e.type==='hidden')return;var inl=e.tagName==='A'&&e.closest('p,li')&&wn.getComputedStyle(e).display==='inline';if(inl)return;if(r.height<39.5){probs.push({e:e,r:r,m:'Tap target '+Math.round(r.height)+'px tall: '+((e.innerText||e.getAttribute('aria-label')||e.placeholder||'').trim().slice(0,40)||e.tagName)})}});
+ d.querySelectorAll('body *').forEach(function(e){if(e.closest('.drill-flag,script,style,svg'))return;var tn=false;for(var k=0;k<e.childNodes.length;k++){var n=e.childNodes[k];if(n.nodeType===3&&n.textContent.trim()){tn=true;break}}if(!tn)return;var r=vis(e);if(!r)return;var f=parseFloat(wn.getComputedStyle(e).fontSize);if(f<13){var key=e.tagName+e.className+f;probs.push({e:e,r:r,m:'Text '+f+'px: '+e.textContent.trim().slice(0,40)})}});
+ var here=probs.filter(function(p){return p.r.bottom>0&&p.r.top<vh});
+ var B=document.getElementById('dnB');if(B){B.className=here.length?'bad':'ok';B.textContent=here.length?'Density: '+here.length+' on this screen \u00b7 '+probs.length+' on page':'Density: this screen passes \u00b7 '+probs.length+' on page'}
+ if(SHOW)probs.forEach(function(p){p.e.classList.add('dn-x')});
+ dl.innerHTML='<b>Density problems inside the iPhone</b><p style="margin:4px 0 8px;color:#666">Rule: no text under 13px, no tap target under 40px. Tap a line to jump to it.</p><ol>'+probs.slice(0,150).map(function(p,i){return '<li data-i="'+i+'">'+p.m.replace(/</g,'&lt;')+'</li>'}).join('')+'</ol>';
+ dl.onclick=function(ev){var li=ev.target.closest('li[data-i]');if(!li)return;var p=probs[+li.dataset.i];try{p.e.scrollIntoView({block:'center',behavior:'smooth'});p.e.classList.add('dn-x');setTimeout(function(){if(!SHOW)p.e.classList.remove('dn-x')},2500)}catch(x){}}}
+setInterval(function(){if(document.body.classList.contains('dv-ip'))dens()},2500);
 function set(d){w.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.d===d)});var ip=d==='ip';document.body.classList.toggle('dv-ip',ip);
- if(ip&&!fr){P.innerHTML='<div class="ipf"><div class="sb"><span>9:41</span><i></i><span>5G</span></div><div class="ab"><div>&#128274; claimtract.com/draft</div></div><iframe title="This page on an iPhone" src="/draft/?inph=1"></iframe></div>';fr=P.querySelector('iframe');fr.onload=function(){sync.last=null;setTimeout(sync,400)}}
+ if(ip&&!fr){P.innerHTML='<div class="ipw"><div class="ipf"><div class="scrn"><div class="sb"><span>9:41</span><i></i><b>5G &#9646;</b></div><div class="ab"><div>&#128274; claimtract.com</div></div><iframe title="This page on an iPhone" src="/draft/?inph=1"></iframe><div class="tb"><span>&#8249;</span><span>&#8250;</span><span>+</span><span>&#9633;</span><span>&#8943;</span></div><div class="hi"><i></i></div></div></div></div><div class="dnc"><button type="button" class="ok" id="dnB">Density check</button><button type="button" class="dn-t" id="dnT">Show problems</button></div>';fr=P.querySelector('iframe');fit();fr.onload=function(){sync.last=null;setTimeout(sync,400);setTimeout(dens,1200)};document.getElementById('dnB').onclick=function(){dl.classList.toggle('on')};document.getElementById('dnT').onclick=function(){SHOW=!SHOW;this.textContent=SHOW?'Hide problems':'Show problems';dens()}}
  try{localStorage.setItem('ct_dv',d)}catch(x){}}
 w.querySelectorAll('button').forEach(function(b){b.onclick=function(){set(b.dataset.d)}});
 var sv='dt';try{sv=localStorage.getItem('ct_dv')||'dt'}catch(x){}if(innerWidth>1100&&sv==='ip')set('ip');})();
