@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Scratch pad: Esther, two brains</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1d2228;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e7eaee;padding:16px 10px}
+h1{font-size:16px;font-weight:700;text-align:center;margin:0 0 4px}p.s{font-size:13px;color:#9aa4ae;text-align:center;margin:0 0 14px}
+.wrap{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.col{width:360px;max-width:100%}.tag{font-size:13px;font-weight:800;letter-spacing:.06em;text-align:center;margin:0 0 6px;color:#F5A524}
+.ph{height:700px;background:#fff;border:10px solid #111;border-radius:40px;overflow:hidden;display:flex;flex-direction:column}
+.ph iframe{flex:1;border:0;width:100%}
+.ch-h{padding:14px 10px 8px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:8px;background:#faf8f4;color:#111}
+.ch-h img{width:32px;height:32px;border-radius:50%;border:2px solid #F5A524;object-fit:cover}.ch-h b{display:block;font-size:14px}.ch-h small{font-size:13px;color:#16A34A}
+.ms{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px;background:#f4f2ee}
+.m{max-width:82%;padding:6px 9px;border-radius:10px;font-size:14px;line-height:1.4;color:#111;white-space:pre-wrap}.a{background:#fff;align-self:flex-start}.u{background:#F5A524;align-self:flex-end}.w{color:#6b7280;font-style:italic;background:none}
+.cm{display:flex;gap:6px;padding:8px}.cm input{flex:1;min-width:0;height:40px;border:1px solid #ddd;border-radius:20px;padding:0 12px;font-size:14px}.cm button{min-width:40px;height:40px;border:0;border-radius:50%;background:#111;color:#fff;cursor:pointer}
+.rs{display:block;margin:8px auto 0;background:none;border:1px solid #3a4049;color:#cfd6de;border-radius:16px;min-height:32px;padding:0 12px;font-size:13px;cursor:pointer}
+</style></head><body>
+<h1>Same Esther instructions, two brains</h1>
+<p class="s">Play the homeowner on both. Say the same things to each, and listen to which one you'd trust.</p>
+<div class="wrap">
+ <div class="col"><p class="tag">TODAY'S BRAIN</p><div class="ph"><iframe id="cur" title="Today's assistant" src="/cedric-moore/card/?embed=1" allow="camera; autoplay; clipboard-write"></iframe></div><button class="rs" type="button" onclick="document.getElementById('cur').src=document.getElementById('cur').src">Start over</button></div>
+ <div class="col"><p class="tag">GEMINI BRAIN</p><div class="ph">
+  <div class="ch-h"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore</b><small>&#9679; AI assistant, online</small></div></div>
+  <div class="ms" id="ms"></div>
+  <form class="cm" id="cm"><input id="ci" placeholder="Type here…" autocomplete="off"><button type="submit" aria-label="Send">&#10148;</button></form>
+ </div><button class="rs" type="button" onclick="reset()">Start over</button></div>
+</div>
+<script>
+var EP='/t/esther-gemini/turn'; // Atlas's test route
+var ms=document.getElementById('ms'),hist=[];
+function say(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d}
+function reset(){ms.innerHTML='';hist=[];var g='Hi, I\'m Cedric\'s AI assistant. What happened at your house?';hist.push({role:'model',text:g});say(g,'a')}
+reset();
+document.getElementById('cm').onsubmit=function(e){e.preventDefault();var i=document.getElementById('ci'),t=i.value.trim();if(!t)return;i.value='';say(t,'u');hist.push({role:'user',text:t});
+ var w=say('typing…','a w');
+ fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){w.remove();var r=(j&&j.reply)||'';hist.push({role:'model',text:r});say(r,'a')}).catch(function(){w.remove();say('The Gemini side isn\'t hooked up yet. It will answer here as soon as it is.','a w');hist.pop()})};
+</script></body></html>
