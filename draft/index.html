@@ -596,7 +596,7 @@ section:not(.hero):not([hidden]){min-height:100vh;min-height:100svh;display:flex
 .pn-h{font-weight:800;font-size:13.5px;margin-top:1px}
 .pn-b{color:#333}
 @media (prefers-reduced-motion:reduce){.pn{transition:none}}
-</style><style id="labsw-css">
+@media(min-width:900px){.nx#lab .grid{grid-template-columns:360px minmax(300px,1fr);justify-content:center}.nx#lab .pc{grid-column:1}.nx#lab .pc.offw{grid-column:2}}</style><style id="labsw-css">
 .labsw{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px auto 0;text-align:center}
 .labsw-c{margin:0;max-width:640px;font-size:14.5px;color:var(--mu)}
 body.lab-free #offer,body.lab-free #ced{display:none!important}
@@ -679,10 +679,7 @@ hero.addEventListener('pointerdown',function(){held=true});addEventListener('poi
   <div class="kick">Widget Lab</div>
   <h2>Be her for 60 seconds.</h2>
   <p class="lead">This is the real conversion widget that sits on every page you publish and rides in every text you send. Tap what happened at "your" house, answer the assistant, and watch your back office light up beside it. What would it be worth to see every homeowner this way?</p>
-  <div class="labsw" id="labsw"><div class="ctab" role="tablist"><button type="button" data-t="free">Freemium</button><button type="button" class="on" data-t="pro">Pro &#128081;</button></div><p class="labsw-c" id="labswC"></p></div><div class="grid">
-   <div class="lab-copy">
-    <p class="lead" style="font-size:15px">She taps the things she remembers. Your assistant asks what happened, what she did about it, and for a picture of the source, then the area, never asking her to climb. Then her name and number come straight to you.</p>
-   </div>
+  <div class="labsw" id="labsw"><div class="ctab" role="tablist"><button type="button" data-t="free">Freemium</button><button type="button" class="on" data-t="pro">Pro &#128081;</button></div></div><div class="grid">
    <div class="pc">
     <span class="badge"><i class="dot"></i>LIVE DEMO · TAP LIKE A HOMEOWNER</span>
     <div class="phone"><div class="scr"><iframe id="w" title="ClaimTract conversion widget demo" src="/cedric-moore/card/?demo=1" allow="camera; autoplay"></iframe></div></div>
@@ -1612,6 +1609,6 @@ addEventListener('message',function(e){var d=e.data;if(!d||!d.ct||d.ev!=='detail
 });})();</script><script>/* one Freemium / Pro switch for both lab phones */
 (function(){var w=document.getElementById('labsw');if(!w)return;var C=document.getElementById('labswC');
 var T={free:'Freemium: you see that someone is on your pages and how warm they are, you get the ping when one turns hot, and every lead that converts lands with name, number, email and city.',pro:'Pro adds who they are and how they found you (the share, the page, the city), Offer to talk and Join now, and the alert that she asked for you.'};
-function set(t){window.__labPro=t==='pro';document.body.classList.toggle('lab-free',t!=='pro');w.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});C.textContent=T[t];if(window.__crDraw)window.__crDraw()}
+function set(t){window.__labPro=t==='pro';document.body.classList.toggle('lab-free',t!=='pro');w.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});if(C)C.textContent=T[t];if(window.__crDraw)window.__crDraw()}
 w.querySelectorAll('button').forEach(function(b){b.onclick=function(){set(b.dataset.t)}});set('pro');})();</script></body>
 </html>
