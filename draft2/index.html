@@ -616,7 +616,26 @@ html,body{overflow-x:clip}
 .dvsw{display:inline-flex;gap:2px;margin-left:14px;vertical-align:middle;background:#2A2A2A;border-radius:99px;padding:2px}.dvsw button{min-height:28px;padding:0 12px;border:0;border-radius:99px;background:none;color:#F5C451;font:800 11px "JetBrains Mono",monospace;letter-spacing:.06em;cursor:pointer}.dvsw button.on{background:#F5C451;color:#111}
 html.inph .drill-flag{display:none}
 @media(max-width:1100px){.dvsw{display:none}}
-</style><style id="binder-1x2">@media(min-width:900px){.nx#binder .wrap{display:flex;align-items:center;gap:56px}.nx#binder .bx-c{flex:1;min-width:0}.nx#binder .wrap>.grid{flex:none;width:380px;margin-top:0}.nx#binder h2{font-size:clamp(30px,3.4vw,42px)}}</style></head>
+</style><style id="binder-1x2">@media(min-width:900px){.nx#binder .wrap{display:flex;align-items:center;gap:56px}.nx#binder .bx-c{flex:1;min-width:0}.nx#binder .wrap>.grid{flex:none;width:380px;margin-top:0}.nx#binder h2{font-size:clamp(30px,3.4vw,42px)}}</style><style id="story-anim">#story .s2-kb{position:absolute;left:0;right:0;bottom:0;background:#D1D4DA;padding:8px 3px 24px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:3}#story .s2-kb.in{transform:none}
+#story .s2-kb .kr{display:flex;justify-content:center;gap:4px;margin:0 0 9px;padding:0}#story .s2-kb .kr.i{padding:0 4.6%}#story .s2-kb .kr.l{margin:0}
+#story .s2-kb .k{display:block;flex:1 1 0;min-width:0;max-width:9.4%;height:31px;border-radius:5px;background:#fff;box-shadow:0 1px 0 #898A8D;font:400 14px/31px -apple-system,Inter,sans-serif;color:#000;text-align:center;transition:background .08s,transform .08s}
+#story .s2-kb .k.w{max-width:12.5%;background:#ABB0BA;font-size:13px}#story .s2-kb .k.n{max-width:23%;background:#ABB0BA;font-size:13px}#story .s2-kb .k.sb{max-width:none;flex:2.6 1 0;font-size:13px}#story .s2-kb .k.go{max-width:23%;background:#0A84FF;color:#fff;font-size:13px;font-weight:600}
+#story .s2-kb .k.on{background:#B4B8C0;transform:translateY(-2px) scale(1.1)}#story .s2-kb .k.go.on{background:#0066d6}
+#story .st-g{position:relative}#story .st-r{opacity:0;transform:translateY(8px);transition:all .35s}#story .st-r.in{opacity:1;transform:none}
+#story .st-swp{position:absolute;right:2px;top:2px;width:150px;pointer-events:none;z-index:4;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s}#story .st-swp.in{opacity:1;transform:none}
+#story .st-swp span{display:block;font:900 15px/1.1 Inter,sans-serif;color:#E11D2E;transform:rotate(-4deg);margin:0 0 -6px 6px}#story .st-swp svg{width:96px;display:block;transform:scaleX(-1) rotate(10deg);margin-left:30px;animation:swpN 1.4s ease-in-out infinite}
+#story .ic{position:absolute;inset:0;z-index:11;color:#fff;opacity:0;transform:scale(1.04);transition:opacity .35s,transform .35s;overflow:hidden;font-family:-apple-system,"SF Pro Display",Inter,sans-serif}#story .ic.in{opacity:1;transform:none}
+#story .ic .ibg{position:absolute;inset:-20px;background:#1c1c1e url(/assets/30dac66bb359e77f634a857fa481e839.jpg) center 40%/cover;filter:blur(18px) brightness(.38)}
+#story .ic .iw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:52px 14px 22px;text-align:center}
+#story .ic .in1{font:400 23px/1.15 -apple-system,Inter,sans-serif}#story .ic .in2{margin-top:3px;font:400 13px -apple-system,Inter,sans-serif;color:rgba(255,255,255,.72)}
+#story .ic .icid{margin-top:9px;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.12);font:500 13px/1.35 -apple-system,Inter,sans-serif}#story .ic .icid b{color:#F5A524}
+#story .ic .isp{flex:1}#story .ic .ism{width:100%;display:flex;justify-content:space-around;margin-bottom:22px}#story .ic .ism span{display:flex;flex-direction:column;align-items:center;gap:4px;font:400 13px -apple-system,Inter,sans-serif;color:rgba(255,255,255,.85)}#story .ic .ism svg{width:18px;height:18px}
+#story .ic .ibt{width:100%;display:flex;justify-content:space-around}#story .ic .ibt span{display:flex;flex-direction:column;align-items:center;gap:6px;font:400 13px -apple-system,Inter,sans-serif}
+#story .ic .ibt i{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center}#story .ic .ibt i svg{width:24px;height:24px;fill:#fff}
+#story .ic .idc{background:#FF3B30}#story .ic .idc svg{transform:rotate(135deg)}#story .ic .iac{background:#34C759;animation:stIac 1.4s ease-out infinite}#story .ic.in .iw{animation:stRing 1.2s ease-in-out infinite}
+@keyframes stIac{0%{box-shadow:0 0 0 0 rgba(52,199,89,.6)}70%{box-shadow:0 0 0 14px rgba(52,199,89,0)}100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}}
+@keyframes stRing{0%,60%,100%{transform:none}65%{transform:translateX(-2px)}70%{transform:translateX(2px)}75%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+@media(prefers-reduced-motion:reduce){#story .ic.in .iw,#story .st-swp svg{animation:none}}</style></head>
 <body><script>if(window.top!==window.self&&/[?&]inph=1/.test(location.search))document.documentElement.classList.add("inph")</script><div class="drill-flag">DRAFT 2 · FREEMIUM FIRST: ONE BUTTON, THE FINISHED CAKE FIRST<span class="dvsw" role="tablist" aria-label="View"><button type="button" class="on" data-d="dt">DESKTOP</button><button type="button" data-d="ip">&#8599; IPHONE WINDOW</button></span></div>
 <script>(function(){if(/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)||/iP(hone|ad|od)/.test(navigator.userAgent))document.documentElement.classList.add('saf')})();</script>
 <section class="hero" id="hero">
@@ -1289,10 +1308,26 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 <script>/* TG 20261202 */
 (function(){
  // story stepper
- var st=document.getElementById('story');if(st){var bs=st.querySelectorAll('.tg-steps button'),sc=st.querySelectorAll('.st-scr'),who=document.getElementById('stWho'),i=0,auto=true,tm;
+ var st=document.getElementById('story');if(st){var bs=st.querySelectorAll('.tg-steps button'),sc=st.querySelectorAll('.st-scr'),who=document.getElementById('stWho'),i=0,run=0,TT=[],seen=false;
+  // Dec 2: the four steps play as one story. Reuses the show's keyboard (ct-show scene 2), the red swoop, and Maria's ringing call.
+  function T(f,ms){TT.push(setTimeout(f,ms))}function stop(){TT.forEach(clearTimeout);TT=[]}
   function go(n){i=n;bs.forEach(function(b,k){b.classList.toggle('on',k===n)});sc.forEach(function(x,k){x.classList.toggle('on',k===n)});who.textContent=n===3?'What you see':'What she sees'}
-  bs.forEach(function(b,k){b.onclick=function(){auto=false;clearInterval(tm);go(k)}});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(tm);if(e.isIntersecting&&auto)tm=setInterval(function(){go((i+1)%4)},3200)})},{threshold:.4});io.observe(st)}
+  var g=sc[1].querySelector('.st-g'),gb=g.querySelector('.st-gb'),Q='water coming through my ceiling insurance',rows=g.querySelectorAll('.st-r');
+  gb.innerHTML='<span class="stx"></span><span class="st-cur"></span>';var tx=gb.querySelector('.stx');
+  var kb=document.createElement('div');kb.className='s2-kb';kb.innerHTML='<div class="kr">'+'qwertyuiop'.split('').map(function(c){return '<b class="k" data-k="'+c+'">'+c+'</b>'}).join('')+'</div><div class="kr i">'+'asdfghjkl'.split('').map(function(c){return '<b class="k" data-k="'+c+'">'+c+'</b>'}).join('')+'</div><div class="kr"><b class="k w">&#8679;</b>'+'zxcvbnm'.split('').map(function(c){return '<b class="k" data-k="'+c+'">'+c+'</b>'}).join('')+'<b class="k w">&#9003;</b></div><div class="kr l"><b class="k n">123</b><b class="k sb" data-k=" ">space</b><b class="k go" data-k="go">go</b></div>';sc[1].appendChild(kb);
+  var sw=document.createElement('div');sw.className='st-swp';sw.innerHTML='<span>That&#39;s you.</span><svg viewBox="0 0 220 150"><path d="M8 18 C 70 8, 150 20, 186 104" fill="none" stroke="#E11D2E" stroke-width="9" stroke-linecap="round"/><path d="M160 92 L190 118 L200 80" fill="none" stroke="#E11D2E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';g.appendChild(sw);
+  var PH='<svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+  var ic=document.createElement('div');ic.className='ic';ic.innerHTML='<div class="ibg"></div><div class="iw"><div class="in1">(407) 555-0182</div><div class="in2">Orlando, FL</div><div class="icid"><b>ClaimTract</b> &middot; Jane<br>Found you on: Water through the ceiling</div><div class="isp"></div><div class="ism"><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.2 1.6M5 4.5 2.8 6.5M19 4.5l2.2 2"/></svg>Remind Me</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/></svg>Message</span></div><div class="ibt"><span><i class="idc">'+PH+'</i>Decline</span><span><i class="iac">'+PH+'</i>Accept</span></div></div>';sc[3].appendChild(ic);
+  function key(c){var k=kb.querySelector('[data-k="'+c+'"]');if(!k)return;k.classList.add('on');setTimeout(function(){k.classList.remove('on')},110)}
+  function reset(){stop();tx.textContent='';kb.classList.remove('in');sw.classList.remove('in');rows.forEach(function(r){r.classList.remove('in')});ic.classList.remove('in')}
+  function s1(at){T(function(){go(1)},at);T(function(){kb.classList.add('in')},at+300);
+   for(var n=0;n<=Q.length;n++)(function(n){T(function(){tx.textContent=Q.slice(0,n);if(n)key(Q.charAt(n-1))},at+550+n*55)})(n);
+   var d=at+550+Q.length*55+250;T(function(){key('go');kb.classList.remove('in')},d);
+   rows.forEach(function(r,k){T(function(){r.classList.add('in')},d+350+k*260)});T(function(){sw.style.top=Math.max(0,rows[0].offsetTop-44)+'px';sw.classList.add('in')},d+1300);return d+3000}
+  function s3(at){T(function(){go(3);ic.classList.add('in')},at);return at+4600}
+  function play(from){reset();var t=0;if(from<=0){T(function(){go(0)},0);t=2600}if(from<=1){t=s1(t)}if(from<=2){T(function(){go(2)},t);t+=3200}t=s3(t);T(function(){if(seen)play(0)},t+600)}
+  bs.forEach(function(b,k){b.onclick=function(){play(k)}});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;if(seen&&!TT.length)play(0);if(!seen)reset()})},{threshold:.4});io.observe(st)}
  // why switch
  var w=document.getElementById('why');if(w){w.querySelectorAll('.sw button').forEach(function(b){b.onclick=function(){var v=b.dataset.w;w.querySelectorAll('.sw button').forEach(function(x){x.classList.toggle('on',x===b)});w.querySelectorAll('.nt-list').forEach(function(l){var on=l.dataset.w===v;l.hidden=!on;if(on)l.querySelectorAll('.st-n').forEach(function(n,k){n.style.animation='none';n.offsetWidth;n.style.animation='';n.style.animationDelay=(k*.15)+'s'})})}})}
  // week slider
