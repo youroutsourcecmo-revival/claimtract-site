@@ -207,6 +207,7 @@
   chipGroup('apT', function (b) { var f = b.dataset.a === 'f'; $('apF').hidden = !f; $('apC').hidden = f; $('apOk').hidden = true; });
   $('apF').onsubmit = function (e) { e.preventDefault(); var d = {}; new FormData(this).forEach(function (v, k) { d[k] = String(v).slice(0, 200); });
     track('partner_apply', d);
+    try { fetch('/api/pages/partner/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), keepalive: true }); } catch (x) {} /* Dec 2: the application is recorded here and checked within minutes */
     var body = Object.keys(d).map(function (k) { return k + ': ' + d[k]; }).join('\n');
     location.href = 'mailto:firms@claimtract.app?subject=' + encodeURIComponent('Partner application: ' + (d.org || '')) + '&body=' + encodeURIComponent(body);
     $('apOk').hidden = false; };
