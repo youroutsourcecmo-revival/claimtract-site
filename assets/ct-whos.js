@@ -1,7 +1,7 @@
 /* Lane C (Dec 2): "Who's looking" in the Back office (free/app), under Live now on Today. Real mode only (signed in). Reads GET /api/app/whos-looking.json.
    Freemium: that someone is there, how warm, how long ago, whether it is a return visit. Pro: who (name and number when she gave them), town, what it is about,
-   her visits, the referral chain, her trail in plain English, an alert switch per person, "She hired me" (alerts about her stop for good) and the Hot buttons.
-   Views are silent. A chime plays only for the alerts the server says ring (a person you turned on, a HOT one, a Hot button match). Sends nothing to anyone. */
+   her visits, the referral chain, her trail in plain English, the row actions (Schedule a new business inspection, Assign claim binder, Alert me about her, Ask to join, Send her something) and the Hot buttons.
+   Views are silent. A chime plays only for the alerts the server says ring (a person you turned on, a HOT one, a Hot button match). Nothing is texted or emailed; what you send goes into her front desk chat. */
 (function () {
   'use strict';
   function real() { try { return !!(window.__ct && window.__ct.api) && !/[?&]demo=/.test(location.search) && window.top === window.self; } catch (e) { return false; } }
@@ -9,7 +9,7 @@
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ago(m) { return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; }
   function upgrade() { try { if (typeof window.__ctUpgrade === 'function') window.__ctUpgrade(); else window.__ct.go('plans'); } catch (e) {} }
-  var D = null, open = null, hotOpen = false, busy = false, msg = '', conf = '', last = 0, timer = null;
+  var D = null, open = null, hotOpen = false, busy = false, msg = '', insp = '', inspAt = '', last = 0, timer = null;
   var css = document.createElement('style');
   css.textContent = '.wlw{margin:0 0 10px}.wlw .wlc{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:10px 11px}' +
     '.wlw .wlh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.wlw .wlh b{font-size:13px}.wlw .wlh small{margin-left:auto;color:var(--mu);font-size:13px}' +
@@ -18,8 +18,8 @@
     '.wlw .wlx{flex:1;min-width:0}.wlw .wlx b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;font-size:13px;white-space:normal;overflow:hidden;overflow-wrap:anywhere}.wlw .wlx small{display:block;font-size:13px;line-height:1.25;color:var(--mu);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}' +
     '.wlw .wlr .wlt{grid-area:t;justify-self:center}.wlw .wlr .wlx{grid-area:x}.wlw time{grid-area:m;justify-self:center;font-size:13px;line-height:1.1;color:var(--mu)}.wlw .wld{padding:2px 0 10px;font-size:13px}.wlw .wld p{margin:3px 0}.wlw .wld .wlk{color:var(--mu)}' +
     '.wlw .wltr{margin:6px 0 0;padding:0;list-style:none;border-left:2px solid var(--ln)}.wlw .wltr li{padding:2px 0 2px 8px;font-size:13px}.wlw .wltr li small{color:var(--mu)}' +
-    '.wlw .wlb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.wlw .wlb button,.wlw .wlb a{border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:9px;padding:8px 10px;font:700 13px Inter,system-ui;cursor:pointer;text-decoration:none}' +
-    '.wlw .wlb .on{background:#F5A524;color:#111;border-color:#F5A524}.wlw .wlb .red{color:#E5484D}' +
+    '.wlw .wlb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.wlw .wlb button,.wlw .wlb a,.wlw .wlb select{min-height:40px;box-sizing:border-box;border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:9px;padding:8px 10px;font:700 13px Inter,system-ui;cursor:pointer;text-decoration:none}.wlw .wlb select{max-width:100%}.wlw .wlb input{min-height:40px;box-sizing:border-box;flex:1 1 180px;min-width:0;border:1px solid var(--ln);border-radius:9px;padding:6px 8px;font:16px Inter,system-ui;background:var(--cd);color:inherit}.wlw .wlr{min-height:40px}' +
+    '.wlw .wlb .on{background:#F5A524;color:#111;border-color:#F5A524}' +
     '.wlw .wln{margin-top:8px;font-size:13px;color:var(--mu)}.wlw .wlm{margin-top:6px;font-size:13px;color:#E58A00}.wlw .wle{font-size:13px;color:var(--mu);padding:2px 0 4px}' +
     '.wlw .wlhot{margin-top:8px;border-top:1px solid var(--ln);padding-top:8px}.wlw .wlhot input{width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:9px;padding:8px;font:16px Inter,system-ui;background:var(--cd);color:inherit;margin-top:6px}';
   document.head.appendChild(css);
@@ -43,9 +43,20 @@
         (p.referral ? '<p><span class="wlk">Came from:</span> ' + esc(p.referral) + '</p>' : '') +
         '<p><span class="wlk">Visits:</span> ' + p.visits + (p.came_back ? ' (a return visit)' : '') + ' · first ' + esc(ago(Math.max(0, Math.round((Date.now() - Date.parse(p.first_at)) / 60e3)))) + '</p>' +
         '<ul class="wltr">' + (p.trail.length ? p.trail.slice(-14).map(function (e) { return '<li>' + esc(e.s) + (e.d ? ': ' + esc(String(e.d).slice(0, 90)) : '') + ' <small>visit ' + e.visit + '</small></li>'; }).join('') : '<li>No taps yet.</li>') + '</ul>' +
-        '<div class="wlb">' + (p.claim ? '<button type="button" class="on" data-wlclaim-open="' + p.claim + '">Open her claim binder</button>' : (p.sid && !p.signed ? '<button type="button" data-wltake="' + p.sid + '" data-wlname="' + esc(p.name || '') + '">Take her claim</button>' : '')) + (p.signed ? '' : '<button type="button" class="' + (p.alert ? 'on' : '') + '" data-wlalert="' + p.key + '" aria-pressed="' + p.alert + '">' + (p.alert ? 'Alert on for her' : 'Alert me about her') + '</button>' +
-        '<button type="button" class="red" data-wlhired="' + p.key + '">' + (conf === p.key ? 'Yes, she hired me. Stop alerts for good' : 'She hired me') + '</button>') + '</div></div>';
+        (p.inspection ? '<p><span class="wlk">Inspection:</span> ' + esc(p.inspection) + '</p>' : '') + actions(p) + '</div>';
     }
+    return h;
+  }
+  function actions(p) {
+    var bind = p.claim ? '<button type="button" class="on" data-wlclaim-open="' + p.claim + '">Open her claim binder</button>' : (p.sid && !p.signed ? '<button type="button" data-wltake="' + p.sid + '" data-wlname="' + esc(p.name || '') + '">Assign claim binder</button>' : '');
+    if (p.signed) return '<div class="wlb">' + bind + '</div>';
+    var h = '<div class="wlb"><button type="button" class="' + (p.inspection ? 'on' : '') + '" data-wlinsp="' + p.key + '">' + (p.inspection ? 'Inspection scheduled' : 'Schedule a new business inspection') + '</button>' + bind +
+      '<button type="button" class="' + (p.alert ? 'on' : '') + '" data-wlalert="' + p.key + '" aria-pressed="' + p.alert + '">' + (p.alert ? 'Alert on for her' : 'Alert me about her') + '</button>';
+    if (p.live && !p.joined && !p.asked) h += p.offered ? '<button type="button" class="on" disabled>Asked to join</button>' : '<button type="button" data-wlask="' + p.sid + '">Ask to join</button>';
+    if (p.live) h += '<select data-wlsend="' + p.key + '" aria-label="Send her something"><option value="">Send her something</option>' + (D.sendable || []).map(function (s) { return '<option value="' + s.id + '">' + esc(s.label) + '</option>'; }).join('') + '</select>';
+    h += '</div>';
+    if (insp === p.key) h += '<div class="wlb"><input type="datetime-local" data-wlwhen aria-label="Inspection day and time" value="' + esc(inspAt) + '"><button type="button" class="on" data-wlinspsave="' + p.key + '">Save</button></div><div class="wln">' + (p.live ? 'She sees the time in her chat.' : 'She is not at the front desk now, so tell her the time yourself.') + '</div>';
+    if (!p.live) h += '<div class="wln">Ask to join and Send her something open while she is at your front desk.</div>';
     return h;
   }
   function hotHtml() {
@@ -71,7 +82,7 @@
   }
   function load(force) {
     if (!real() || busy) return; if (!force && Date.now() - last < 8000) return; busy = true; last = Date.now();
-    api('GET', '/api/app/whos-looking.json').then(function (j) { busy = false; if (!j || !j.ok) return; D = j; if (j.rings) rings(j.rings); paint(); }).catch(function () { busy = false; });
+    api('GET', '/api/app/whos-looking.json').then(function (j) { busy = false; if (!j || !j.ok) return; D = j; if (j.rings) rings(j.rings); var a = document.activeElement; if (!(a && a.closest && a.closest('#wlook') && /^(INPUT|SELECT)$/.test(a.tagName))) paint(); }).catch(function () { busy = false; });
   }
   function place() {
     var ln = document.getElementById('lnow'), host = document.getElementById('wlook');
@@ -80,17 +91,29 @@
   document.addEventListener('click', function (e) {
     var tk = e.target.closest && e.target.closest('#wlook [data-wltake],#wlook [data-wlclaim-open]');
     if (tk) { e.preventDefault(); if (tk.getAttribute('data-wltake')) window.dispatchEvent(new CustomEvent('ct-claim-take', { detail: { sid: tk.getAttribute('data-wltake'), name: tk.getAttribute('data-wlname') } })); else window.dispatchEvent(new CustomEvent('ct-claim-open', { detail: { id: tk.getAttribute('data-wlclaim-open') } })); return; }
-    var t = e.target.closest && e.target.closest('#wlook [data-wl],#wlook [data-wlalert],#wlook [data-wlhired],#wlook [data-wlhottoggle],#wlook [data-wlclaim],#wlook [data-wlwordsave]'); if (!t) return;
+    var t = e.target.closest && e.target.closest('#wlook [data-wl],#wlook [data-wlalert],#wlook [data-wlinsp],#wlook [data-wlinspsave],#wlook [data-wlask],#wlook [data-wlhottoggle],#wlook [data-wlclaim],#wlook [data-wlwordsave]'); if (!t) return;
     e.preventDefault();
     var k;
-    if ((k = t.getAttribute('data-wl'))) { if (k === 'up') return upgrade(); open = open === k ? null : k; conf = ''; msg = ''; return paint(); }
+    if ((k = t.getAttribute('data-wl'))) { if (k === 'up') return upgrade(); open = open === k ? null : k; insp = ''; inspAt = ''; msg = ''; return paint(); }
     if ((k = t.getAttribute('data-wlalert'))) { var cur = (D.people.filter(function (p) { return p.key === k; })[0] || {}).alert; return api('POST', '/api/app/whos-looking/' + k + '/alert', { on: !cur }).then(function (j) { msg = j.ok ? '' : (j.error || 'Could not change that.'); load(true); }); }
-    if ((k = t.getAttribute('data-wlhired'))) { if (conf !== k) { conf = k; return paint(); } return api('POST', '/api/app/whos-looking/' + k + '/hired', {}).then(function (j) { conf = ''; msg = j.ok ? 'Done. No more alerts about her.' : (j.error || 'Could not save that.'); load(true); }); }
+    if ((k = t.getAttribute('data-wlinsp'))) { insp = insp === k ? '' : k; msg = ''; return paint(); }
+    if ((k = t.getAttribute('data-wlinspsave'))) { if (!inspAt) { msg = 'Pick a day and time first.'; return paint(); } return act('/api/app/whos-looking/' + k + '/inspection', { at: inspAt }, function (j) { insp = ''; inspAt = ''; return j.in_her_chat ? 'Saved. It is in her chat.' : 'Saved to her trail.'; }); }
+    if ((k = t.getAttribute('data-wlask'))) return act('/api/app/live-now/' + k + '/offer', {}, function () { return 'Your assistant asks her at the next pause.'; });
     if (t.hasAttribute('data-wlhottoggle')) { hotOpen = !hotOpen; return paint(); }
     var hb = D.hot_buttons;
     if ((k = t.getAttribute('data-wlclaim'))) { var cl = hb.claims.slice(), i = cl.indexOf(k); if (i >= 0) cl.splice(i, 1); else cl.push(k); return api('POST', '/api/app/whos-looking/hot', { claims: cl, words: hb.words }).then(function (j) { if (j.ok) D.hot_buttons = j.hot_buttons; msg = j.ok ? '' : (j.error || ''); paint(); }); }
     if (t.hasAttribute('data-wlwordsave')) { var inp = document.querySelector('#wlook [data-wlwords]'), ws = (inp ? inp.value : '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); return api('POST', '/api/app/whos-looking/hot', { claims: hb.claims, words: ws }).then(function (j) { if (j.ok) D.hot_buttons = j.hot_buttons; msg = j.ok ? 'Saved.' : (j.error || ''); paint(); }); }
   }, true);
+  function act(url, body, done) {
+    var fail = function (j) { msg = (j && (j.why || j.error)) || 'That did not go through. Try again.'; load(true); paint(); };
+    return api('POST', url, body).then(function (j) { if (!j || !j.ok) return fail(j); msg = done(j); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); paint(); last = 0; load(true); }).catch(function (e) { fail(e && (e.body || e)); });
+  }
+  document.addEventListener('change', function (e) {
+    var t = e.target; if (!t || !t.closest || !t.closest('#wlook')) return;
+    var k = t.getAttribute('data-wlsend'), item = t.value;
+    if (k && item) { t.value = ''; act('/api/app/whos-looking/' + k + '/send', { item: item }, function () { return 'Sent. It shows when her chat is open.'; }); }
+  }, true);
+  document.addEventListener('input', function (e) { if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-wlwhen')) inspAt = e.target.value; }, true);
   function boot() { if (!document.body) return setTimeout(boot, 200); new MutationObserver(function () { if (real()) place(); }).observe(document.body, { childList: true, subtree: true }); setInterval(function () { if (real()) { place(); load(false); } }, 10000); if (real()) place(); }
   boot();
 })();

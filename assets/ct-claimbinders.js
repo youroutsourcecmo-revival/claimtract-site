@@ -1,6 +1,6 @@
 /* Lane C (Dec 2): "Claim binders" in the Back office (free/app), Pro. A card on Today under Who's looking: the claims you took, what is new in each, and one claim open in full:
    the binder link to copy and send yourself, her timeline, your message box, "Ask for a photo", the claim facts and "where it stands", her photos and letters.
-   "Take her claim" (from Who's looking) turns one of your widget chats into her claim binder. Real mode only (signed in). Sends nothing to anyone; you send the link. */
+   "Assign claim binder" (from Who's looking) turns one of your widget chats into her claim binder. Real mode only (signed in). Sends nothing to anyone; you send the link. */
 (function () {
   'use strict';
   function real() { try { return !!(window.__ct && window.__ct.api) && !/[?&]demo=/.test(location.search) && window.top === window.self; } catch (e) { return false; } }
@@ -32,7 +32,7 @@
     if (!L) return '';
     var n = L.reduce(function (a, c) { return a + (c.unseen || 0); }, 0);
     var h = '<div class="cbh"><b>Claim binders</b><small>' + (L.length ? L.length + (L.length === 1 ? ' claim' : ' claims') + (n ? ', ' + n + ' new' : '') : 'none yet') + '</small></div>';
-    if (!L.length && !form) h += '<div class="cbe">When you take a claim, her front desk chat becomes her claim binder: your messages, the timeline, her letters and a photo request she answers from under the sink. Open someone in Who\'s looking and tap Take her claim.</div>';
+    if (!L.length && !form) h += '<div class="cbe">When you assign a claim binder, her front desk chat becomes her claim binder: your messages, the timeline, her letters and a photo request she answers from under the sink. Open someone in Who\'s looking and tap Assign claim binder.</div>';
     L.forEach(function (c) {
       h += '<div class="cbr" data-cb="' + c.id + '"><div class="cbx"><b>' + esc(c.name) + ' · ' + esc(c.title) + '</b><small>' + esc(c.last_activity) + '</small></div>' + (c.open_request ? '<span class="cbq">PHOTO ASKED</span>' : '') + (c.unseen ? '<span class="cbn">' + c.unseen + '</span>' : '') + '</div>';
       if (openId === c.id && one) h += detail(one);
@@ -56,9 +56,9 @@
     return h;
   }
   function formHtml() {
-    return '<div class="cbd cbf"><p><b>Take ' + esc(form.name || 'her') + ' claim</b><br><span class="k">Her front desk chat and photos become the start of her binder. You can fill in the rest later.</span></p>' +
+    return '<div class="cbd cbf"><p><b>Claim binder for ' + esc(form.name || 'her') + '</b><br><span class="k">Her front desk chat and photos become the start of her binder. You can fill in the rest later.</span></p>' +
       '<label>What the claim is (e.g. Kitchen water)</label><input data-cbf="title" maxlength="80" value="' + esc(form.title || '') + '"><label>Insurance company</label><input data-cbf="carrier" maxlength="60"><label>Claim number</label><input data-cbf="claim_no" maxlength="40">' +
-      '<div class="cbb"><button type="button" class="pri" data-cbgo>Take the claim</button><button type="button" data-cbno>Not now</button></div></div>';
+      '<div class="cbb"><button type="button" class="pri" data-cbgo>Assign binder</button><button type="button" data-cbno>Not now</button></div></div>';
   }
   function paint() {
     var h = host(); if (!h) return; if (L === null) { h.innerHTML = ''; return; }
@@ -94,7 +94,7 @@
       var body = { sid: form.sid }; [].forEach.call(h.querySelectorAll('[data-cbf]'), function (i) { body[i.getAttribute('data-cbf')] = i.value; });
       return api('POST', '/api/app/claim-binders/take', body).then(function (j) {
         if (j && (j.ok || j.__s === 409)) { form = null; msg = j.ok ? 'Claim taken. Copy her link below and send it to her yourself.' : 'You already took this claim.'; openId = j.id; return api('GET', '/api/app/claim-binders.json').then(function (l) { if (l && l.ok) L = l.claims; return open(j.id, true).then(paint); }); }
-        msg = (j && j.error) || 'Could not take the claim.'; paint();
+        msg = (j && j.error) || 'Could not assign the binder.'; paint();
       });
     }
   }, true);

@@ -286,7 +286,7 @@ Public Adjuster</a>
 <sc-if value="{{it.ced}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:ctIn 0.35s ease both">
 <img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
-<div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-left:3px solid {{cP}};border-radius:14px 14px 14px 4px;padding:5px 11px 7px;font-size:14px;line-height:1.4"><div style="font-size:11px;font-weight:800;color:{{cPd}};margin-bottom:1px">Cedric</div>{{it.t}}</div>
+<div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-left:3px solid {{cP}};border-radius:14px 14px 14px 4px;padding:5px 11px 7px;font-size:14px;line-height:1.4"><div style="font-size:11px;font-weight:800;color:{{cPd}};margin-bottom:1px">Cedric</div>{{it.t}}<sc-if value="{{it.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{it.url}}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:40px;margin:6px 0 2px;border:1.5px solid {{cP}};color:{{cP}};border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">{{it.go}}</a></sc-if><sc-if value="{{it.isAh}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls playsInline preload="metadata" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if><sc-if value="{{it.isPa}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/pa.mp4" poster="/assets/card/pa-poster.jpg" controls playsInline preload="metadata" onPlay="{{vidPlay}}" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if></div>
 </div>
 </sc-if>
 <sc-if value="{{it.pic}}" hint-placeholder-val="{{ false }}">
@@ -440,7 +440,7 @@ function ctShare(via) { /* Dec 2: share buttons work (were dead) */
     if (CT_LIVE.busy || document.hidden) return; CT_LIVE.busy = true;
     fetch('/api/esther/homeowner/cmd?adjuster=' + encodeURIComponent(ADJ) + '&sid=' + encodeURIComponent(ctLiveSid()) + '&after=' + CT_LIVE.after, { cache: 'no-store' })
       .then((r) => r.ok ? r.json() : null).then((j) => { CT_LIVE.busy = false; const a = CT_LIVE.app; if (!j || !j.cmds || !a) return;
-        j.cmds.forEach((c) => { CT_LIVE.after = Math.max(CT_LIVE.after, c.id); try { if (c.cmd === 'offer') a.offerCed(); else if (c.cmd === 'join') a.joinNow(); else if (c.cmd === 'cedric') a.cedSay(String(c.t || '')); } catch (e) {} }); })
+        j.cmds.forEach((c) => { CT_LIVE.after = Math.max(CT_LIVE.after, c.id); try { if (c.cmd === 'offer') a.offerCed(); else if (c.cmd === 'join') a.joinNow(); else if (c.cmd === 'cedric') a.cedSay(String(c.t || '')); else if (c.cmd === 'send') a.cedSend(String(c.t || '')); } catch (e) {} }); })
       .catch(() => { CT_LIVE.busy = false; });
   }
 const CT_DEMO = /[?&]demo=1/.test(location.search);
@@ -796,6 +796,11 @@ class Component extends DCLogic {
     setTimeout(fall, 45000);
   }
   joinNow() { if (this.cedIn) return; this.hush(); this.cedIn = true; this.tk = (this.tk || 0) + 1; this.setState({ flowOpts: [], want: null, flowEnd: null, busy: false, flowTyping: false, thread: (this.state.thread || []).concat([{ sys: true, t: 'Cedric joined the chat' }]) }); ctPost({ ev: 'join', yes: 1 }); }
+  cedSend(raw) { let x = null; try { x = JSON.parse(raw); } catch (e) {} if (!x || !x.text) return; let n = 0;
+    const go = () => { if (this.state.open < 0) { if (++n < 3000) setTimeout(go, 600); return; }
+      const url = /^https:\/\//.test(x.url || '') ? x.url : '', video = x.video === 'ah' || x.video === 'pa' ? x.video : '';
+      this.setState(Object.assign({}, { thread: (this.state.thread || []).concat([{ ced: true, t: x.text, url: url, go: x.go || 'Open', video: video }]) })); };
+    go(); }
   cedSay(t) { if (!this.cedIn || !t) return; this.setState({ thread: (this.state.thread || []).concat([{ ced: true, t: t }]) }); }
   sendTyped() {
     let v = ''; try { const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); v = (el.value || '').trim(); if (v) el.value = ''; } catch (e) {}
@@ -901,7 +906,7 @@ class Component extends DCLogic {
       toggleMute: () => { const m = !this.state.muted; if (m) this.hush(); this.setState({ muted: m }); },
       sallyShow: false,
       flowOn: !!s.flow && s.line != null, noFlow: !(s.flow && s.line != null), flowTyping: !!s.flowTyping,
-      thread: (s.thread || []).map((m) => ({ t: m.t, img: m.img || '', pic: !!m.img, vid: !!m.vid, mine: !!m.me && !m.vid && !m.img, ced: !!m.ced, sys: !!m.sys, hers: !m.me && !m.vid && !m.img && !m.ced && !m.sys })),
+      thread: (s.thread || []).map((m) => ({ t: m.t, img: m.img || '', pic: !!m.img, vid: !!m.vid, url: m.url || '', go: m.go || '', isLink: !!m.url, isAh: m.video === 'ah', isPa: m.video === 'pa', mine: !!m.me && !m.vid && !m.img, ced: !!m.ced, sys: !!m.sys, hers: !m.me && !m.vid && !m.img && !m.ced && !m.sys })),
       flowOpts: (s.flowOpts || []).map((o, k) => ({ label: o[0], d: (k * 0.4) + 's', pick: () => this.choose(o[0], o[1]) })),
       camStroke: s.flowEnd === 'camera' ? THEMES[s.theme || 0][1] : '#5A6470', camPulse: 'none', taH: s.taH || '38px',
       fadeOp: s.fading >= 0 ? '0' : '1',
