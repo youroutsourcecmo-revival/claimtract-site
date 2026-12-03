@@ -27,7 +27,7 @@
     '#cex .cxx{border:0;background:transparent;font-size:22px;line-height:1;padding:4px 8px}' +
     '#cex .cxc{background:var(--cd,#fff);border:1px solid var(--ln,#E6E6E0);border-radius:16px;padding:12px;margin:0 0 10px}#cex .cxc p{margin:0 0 8px}#cex small,#cex .cxm{color:var(--mu,#6B6F78);font-size:12px}' +
     '#cex input[type=text],#cex textarea,#cex select{width:100%;box-sizing:border-box;border:1px solid var(--ln,#E6E6E0);border-radius:10px;padding:10px;font:inherit;background:#fff;color:#111;margin:4px 0 10px}#cex textarea{min-height:90px}' +
-    '#cex .cxrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#cex .cxrow>.grow{flex:1;min-width:0}' +
+    '#cex .cxrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#cex .cxrow>.grow{flex:1;min-width:0}#cex .cxr4{flex-wrap:nowrap;gap:6px}#cex .cxr4 .cxb{flex:1 1 auto;min-width:0;padding:10px 6px;white-space:normal;line-height:1.15}#cex .cxr4 .cxb.y{flex:0 0 auto;padding:10px 12px}' +
     '#cex .cxl{display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--ln,#E6E6E0);cursor:pointer}#cex .cxl:first-child{border-top:0}#cex .cxl b{display:block}' +
     '#cex .cxt{display:flex;gap:6px;margin:0 0 10px}#cex .cxt button{flex:1;border:1px solid var(--ln,#E6E6E0);background:#fff;border-radius:10px;padding:9px 4px;font-weight:700;font-size:12.5px}#cex .cxt button.on{background:#111;color:#fff;border-color:#111}' +
     '#cex .cxg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}#cex .cxg div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#ddd;outline:2px solid transparent}#cex .cxg div.on{outline-color:#F5A524}#cex .cxg img{width:100%;height:100%;object-fit:cover;display:block}#cex .cxg span{position:absolute;left:3px;bottom:3px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;font-size:10px;padding:1px 5px}' +
@@ -129,11 +129,11 @@
     if (S.sendback) h += '<div class="cxc"><label class="cxm">What should Sophia fix? One line is enough.</label><textarea id="cxnote" placeholder="Mention that I always ask for the inspection date in writing."></textarea><div class="cxrow"><button class="cxb r" data-cxsend' + (S.busy ? ' disabled' : '') + '>Send back and redo</button><button class="cxb g" data-cxnosend>Cancel</button></div></div>';
     else if (S.rec && S.rec.kind === 'talk') h += '<div class="cxc cxrec"><span class="dot"></span><b id="cxtime">0:00</b><button class="cxb r" data-cxstop>Stop and work it in</button><button class="cxb g" data-cxcancelrec>Cancel</button></div>';
     else if (!S.editing) {
-      h += '<div class="cxrow">';
+      h += '<div class="cxrow cxr4">';
       if (p.status !== 'approved') h += '<button class="cxb" data-cxapprove' + (S.busy ? ' disabled' : '') + '>' + (p.needs_look ? 'I read it, approve' : 'Approve') + '</button>';
       else h += '<button class="cxb g" data-cxunpub>Take it down</button>';
       h += '<button class="cxb g" data-cxsendback>Send back</button><button class="cxb g" data-cxedit>Edit</button><button class="cxb y" data-cxtalk' + (S.busy ? ' disabled' : '') + '>Talk</button></div>';
-      h += '<p class="cxm" style="margin-top:8px">Talk a minute about your own experience on this and Sophia works it in. Nothing is live until you approve it.' + (p.url ? ' Live at <a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.url.replace('https://', '')) + '</a>' : '') + '</p>';
+      if (p.url) h += '<p class="cxm" style="margin-top:8px">Live at <a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.url.replace('https://', '')) + '</a></p>';
     }
     return h;
   }

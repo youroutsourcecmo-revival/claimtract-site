@@ -13,13 +13,14 @@ button.sec{background:#2A2E36;color:#ECEDEF}
 button.no{background:transparent;color:#FF8A80;border:1px solid #5A2A2A}
 button:disabled{opacity:.5}
 label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;color:#A9AEB7}
-textarea{width:100%;height:80px;border:1px solid #2A2E36;background:#1A1C21;color:inherit;border-radius:10px;padding:8px;font:14px/1.4 Inter,system-ui,sans-serif;resize:none}
+textarea{display:block;width:100%;min-height:80px;height:auto;overflow:hidden;field-sizing:content;border:1px solid #2A2E36;background:#1A1C21;color:inherit;border-radius:10px;padding:8px;font:14px/1.4 Inter,system-ui,sans-serif;resize:none}
 .art p{margin:0 0 8px;font-size:14px}
 .art{background:#1A1C21;border-radius:10px;padding:10px 12px}
 .st{font-size:14px;color:#A9AEB7;margin:8px 0}
 .t{font-size:16px;font-weight:700;color:#F5A524;text-align:center;margin:12px 0}
-a.row{display:block;background:#1A1C21;border-radius:10px;padding:8px 12px;margin:8px 0;color:inherit;text-decoration:none;min-height:40px;max-height:72px;overflow:hidden}
-a.row b{display:block;font-size:14px}a.row small{font-size:13px;color:#A9AEB7}
+a.row{display:block;background:#1A1C21;border-radius:10px;padding:6px 12px;margin:8px 0;color:inherit;text-decoration:none;min-height:40px;overflow:visible;overflow-wrap:anywhere}
+a.row b{display:block;font-size:14px;line-height:1.25}a.row small{display:block;line-height:1.3;font-size:13px;color:#A9AEB7}
+.bar{position:sticky;bottom:0;z-index:5;background:#0F1115;padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin-top:12px;border-top:1px solid #2A2E36;display:flex;align-items:flex-start;gap:8px}.bar button{margin:0;flex:1 1 0;min-width:0}.bar button.pri{flex:1.4 1 0}
 </style></head><body><main id="m"></main>
 <script>
 (function(){
@@ -56,7 +57,11 @@ function review(){api('GET','/api/app/talk/'+RID).then(function(j){
  var s=r.social;
  m.innerHTML=back+'<h1 class="ttl">'+hx(r.title)+'</h1><div class="art" id="ar">'+r.sections.map(function(x){return (x.heading?'<h2>'+hx(x.heading)+'</h2>':'')+md(x.after)}).join('')+'</div>'+
   '<label for="fb">Facebook</label><textarea id="fb">'+hx(s.facebook)+'</textarea><label for="ig">Instagram</label><textarea id="ig">'+hx(s.instagram)+'</textarea><label for="gb">Google</label><textarea id="gb">'+hx(s.gbp)+'</textarea>'+
-  '<button class="pri" id="ap">Approve</button><button class="no" id="rj">Reject</button><p class="st" id="msg"></p>';
+  '<p class="st" id="msg"></p><div class="bar"><button class="pri" id="ap">Approve</button><button class="no" id="rj">Reject</button></div>';
+ function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}
+ var tas=m.querySelectorAll('textarea');function growAll(){for(var i=0;i<tas.length;i++)grow(tas[i])}
+ for(var i=0;i<tas.length;i++)tas[i].addEventListener('input',function(){grow(this)});
+ growAll();window.addEventListener('resize',growAll);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(growAll);
  function act(a){var soc={facebook:document.getElementById('fb').value,instagram:document.getElementById('ig').value,gbp:document.getElementById('gb').value};
   document.getElementById('ap').disabled=true;document.getElementById('rj').disabled=true;
   api('POST','/api/app/talk/'+RID,{action:a,social:soc}).then(function(x){if(!x.ok){document.getElementById('ap').disabled=false;document.getElementById('rj').disabled=false;say(x.error||'Not saved');return}
