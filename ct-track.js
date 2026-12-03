@@ -8,6 +8,7 @@
     if (got) { try { localStorage.setItem(K, JSON.stringify(lead)); } catch (e) {} }
   } catch (e) {}
   var sent = {};
+  window.ctTrack = function (ev, step) { send(ev, step); };
   function send(ev, step, once) {
     if (!lead.lid) return;
     var key = ev + ':' + (step == null ? '' : step);
