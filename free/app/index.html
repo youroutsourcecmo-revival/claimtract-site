@@ -558,7 +558,7 @@ function tkInfo(){var t=(typeof ME!=='undefined'&&ME&&ME.tokens)||null;if(!t)t={
 function tkMeter(){if(plan==='free'||plan==='trial')return '';var t=tkInfo(),p=Math.min(100,Math.round(t.used/t.total*100)),c=p<75?'#22C55E':(p<85?'#EAB308':'#EF4444');return '<i class="tkm" data-tkm aria-label="Assistant tokens: '+p+'% used"><b style="width:'+p+'%;background:'+c+'"></b></i>'}
 function nav(on){return '<div class="nav">'+tkMeter()+NAV.map(function(n){var up=n[0]==='sophia'&&plan==='free',sl=window.__seatsLeft;return '<span data-tab="'+n[0]+'" class="'+(n[0]===on?'on':'')+(up?' nup':'')+'">'+I(n[1],18)+n[2]+(up?'<em>&#128081;</em>':'')+(n[0]==='activity'&&unread?'<i class="bd">'+unread+'</i>':'')+(up&&sl!=null&&sl>0?'<i class="bd sb" aria-label="'+sl+' founder seats left">'+sl+'</i>':'')+'</span>'}).join('')+'</div>'}
 /* Same header + count strip on every screen (Ezekiel 11/29) */
-function hdr(){return '<div class="hd hdc"><img src="/assets/ct-shield.png" alt="ClaimTract"><span class="ver" data-ver="1" role="button" aria-label="What is in this version"><b>ClaimTract</b><small>FL PA Edition v2.0 &rsaquo;</small></span><button class="alx alq" data-alex="home" aria-label="Help">?</button></div>'}
+function hdr(){return '<div class="hd hdc"><img src="/assets/ct-shield.png" alt="ClaimTract"><span class="ver" data-ver="1" role="button" aria-label="What is in this version"><b>ClaimTract</b><small>FL PA Edition v2.0 &rsaquo;</small></span></div>'}
 function top(t){return hdr()+'<div class="sstw">'+(typeof statStrip==='function'?statStrip():'')+'</div><div class="top tsub"><button class="bk" data-back>'+I('back',16)+'</button><h1>'+t+'</h1></div>'}
 
 var ALERTS=[
@@ -1948,7 +1948,6 @@ boot();
  setInterval(paint,1500)})();</script>
 <style>.xpr{width:100%;display:flex;align-items:center;gap:10px;border:1px solid rgba(127,127,127,.25);border-radius:12px;background:transparent;color:inherit;font:600 13px Inter,system-ui,sans-serif;padding:11px 12px;margin:0 0 10px;cursor:pointer;text-align:left}.xpr i{flex:none;width:34px;height:20px;border-radius:99px;background:#555;position:relative;transition:background .2s}.xpr i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}.xpr.on i{background:#F5A524}.xpr.on i::after{transform:translateX(14px)}.xpr b{font-weight:800}</style><!-- CT-XP-FAB -->
 <script src="/assets/ct-esther-clip.js?v=4" defer></script>
-<script src="/assets/ct-alex.js?v=27" defer></script>
 <script src="/assets/ct-wall.js?v=13" defer></script><script src="/assets/ct-genie.js?v=22" defer></script><!-- CT-GENIE -->
 <script src="/assets/ct-laptop-gate.js?v=1" defer></script><!-- 2225 free app is phone-only -->
 <script src="/assets/ct-crew.js?v=1" defer></script><!-- 2030 Pro team logins -->
