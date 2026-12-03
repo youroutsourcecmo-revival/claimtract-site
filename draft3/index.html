@@ -677,6 +677,12 @@ html.inph .drill-flag{display:none}
 .sf-dg .sf-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.sf-dg .sf-chips span{font:700 13px Inter,sans-serif;border:1px solid #F5A524;color:#F5A524;border-radius:14px;padding:5px 10px}
 .sf-dg .sf-lb{font:600 13px Inter,sans-serif;color:#93A1B0}
 #hero.sf-old{display:none!important}
+.sf-tl{background:#F6F5F1;border:1px solid #e4e0d6;border-radius:14px;padding:14px;margin:14px 0}
+.sf-tlh{font:800 13px/1.2 Inter,sans-serif;letter-spacing:.08em;color:#B4570F;margin:0 0 8px;text-transform:uppercase}
+.sf-tl ol{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}.sf-tl li{display:grid;grid-template-columns:96px 1fr;gap:8px;font:400 14px/1.4 Inter,sans-serif;color:#333}.sf-tl li b{font:800 13px/1.4 Inter,sans-serif;color:#111}
+.sf-gs{background:#fff;border:1px solid #e4e0d6;border-radius:12px;padding:10px 12px;margin-bottom:10px}.sf-gq{font:600 14px/1.35 Inter,sans-serif;color:#111;border:1px solid #d6d0c2;border-radius:18px;padding:7px 12px;margin-bottom:8px}
+.sf-gr small{display:block;font:500 13px Inter,sans-serif;color:#0F766E}.sf-gr b{font:600 15px/1.35 Inter,sans-serif;color:#1D4ED8}
+.sf-tlp{font:400 14px/1.5 Inter,sans-serif!important;color:#333;margin:0!important}
 </style>
 </head>
 <body><script>if(window.top!==window.self&&/[?&]inph=1/.test(location.search))document.documentElement.classList.add("inph")</script><div class="drill-flag">DRAFT 3 · STORY FIRST: THEY'RE ALREADY LOOKING FOR HELP<span class="dvsw" role="tablist" aria-label="View"><button type="button" class="on" data-d="dt">DESKTOP</button><button type="button" data-d="ip">&#8599; IPHONE WINDOW</button></span></div>
@@ -693,7 +699,7 @@ html.inph .drill-flag{display:none}
 
 <section class="sf sf-cr" id="sf-punch"><div class="sf-w">
  <div class="sf-tx"><p class="sf-eb">THE HARD TRUTH</p><h2>She's asking Google. She's not asking for you.</h2>
-  <p>You can be the best adjuster in your county and still not be on the page when she types "My insurance company denied my claim." Google hands her a roofer, a lawyer, a plumber and a lead seller. Still, that spot isn't taken for good. Wouldn't you rather be the answer she finds?</p>
+  <p>You can be the best adjuster in your county and still be unfindable when she types "My insurance company denied my claim." Google hands her a roofer, a lawyer, a plumber and a lead seller. Still, that spot isn't taken for good. Wouldn't you rather be the answer she finds?</p>
   <p>Meanwhile you're knocking doors, waiting on referrals, or paying for a lead four other adjusters got the same minute. You do the work, and somebody else controls the introduction. But the homeowner searching right now hasn't been handed to anyone yet. What would it be worth to meet her first?</p></div>
  <div class="sf-fd"><div><b>"Why did my neighbor get a brand-new roof and I didn't?"</b><span>She found a roofer.</span></div><div><b>"Water coming through my ceiling. Do I have to pay for it out of pocket?"</b><span>She found a plumber.</span></div><div><b>"My insurance company denied my claim."</b><span>She found a lawyer.</span></div><div><b>"My water heater leaked. Will insurance cover the floors?"</b><span>She found a lead seller.</span></div></div>
 </div></section>
@@ -707,10 +713,10 @@ html.inph .drill-flag{display:none}
 <section class="sf sf-cr" id="sf-turn"><div class="sf-w">
  <div class="sf-tx"><p class="sf-eb">YOUR FOUNDATION</p><h2>You can't build a house on sand.</h2>
   <p class="sf-sub">Your own 13-page website, built around the questions homeowners actually ask, under your name and license.</p>
-  <p>Referrals dry up and storms move on. But a foundation stays: one pillar article and 12 child articles, and each one also goes out as a Facebook post, an Instagram post and a Google Business post. That's 39 posts you never wrote. What would you build on a foundation that's already poured?</p>
+  <p>Referrals dry up and storms move on. But a foundation stays: one pillar article and your first 12 child articles, and each one also goes out as a Facebook post, an Instagram post and a Google Business post. That's 39 posts you never wrote. What would you build on a foundation that's already poured?</p>
   <p>Generic articles don't make anyone call. Still, making one yours takes a minute: open the article, tap talk, say how you'd handle it, and it rewrites itself to your view. Which one would you talk about first?</p>
   <p>It's freemium, and you can start today. Ready to see yours?</p><a class="sf-go" href="/free/build/?view=preview">See my site &rarr;</a>
-  <p class="sf-fine">Google decides who ranks. Your job is to finally be on the field.</p></div>
+  <p>Nobody can promise you page one for "public adjuster Tampa." Google decides who ranks. But findable is different: when a homeowner searches your name, or a question you've answered, your page is there to come up. You may rank, but you'll definitely become findable. Wouldn't you rather have an address than an empty spot?</p></div>
  <div class="sf-fn" aria-hidden="true"><div class="sf-pl">Pillar article</div><div class="sf-ch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-bs">YOUR NAME &middot; YOUR LICENSE</div><div class="sf-tg3"><span>Facebook</span><span>Instagram</span><span>Google Business</span></div></div>
 </div></section>
 
@@ -808,7 +814,13 @@ hero.addEventListener('pointerdown',function(){held=true});addEventListener('poi
     <label><b>02</b> Your city<input id="bdC" value="" placeholder="Orlando" autocomplete="address-level2"></label>
     <div class="bd-cl"><b>03</b> Your color<span><i data-c="#F5A524" class="on" style="background:#F5A524"></i><i data-c="#0F766E" style="background:#0F766E"></i><i data-c="#1D4ED8" style="background:#1D4ED8"></i><i data-c="#B91C1C" style="background:#B91C1C"></i><i data-c="#111827" style="background:#111827"></i></span></div>
    </div>
-   <p class="tg-q">Nothing goes public until you say go. Want to see the real one?</p>
+   <div class="sf-tl"><p class="sf-tlh">How you become findable</p>
+ <ol><li><b>Today</b><span>You talk into an article and make it yours.</span></li>
+ <li><b>A few days later</b><span>Search its title in quotation marks. Your page comes up. That's the start.</span></li>
+ <li><b>Every article after</b><span>More horsepower. Google gets to know how good you are when you have 100 of these.</span></li></ol>
+ <div class="sf-gs"><div class="sf-gq">&ldquo;Why did my insurance company deny my roof claim?&rdquo;</div><div class="sf-gr"><small>Your site &middot; <span class="sf-gn">Cedric</span>, Licensed Public Adjuster</small><b>Why Did My Insurance Company Deny My Roof Claim?</b></div></div>
+ <p class="sf-tlp">One article doesn't make Google know you. But the quotation-mark search is your first test, and it's one you can run yourself. Searching "public adjuster Tampa" is ranking, and Google decides that. Which article would you make yours first?</p></div>
+<p class="tg-q">Nothing goes public until you say go. Want to see the real one?</p>
    <a class="btn" id="bdGo" data-cta href="/free/build/?view=preview">See my website &rarr;</a>
   </div>
   <div class="tg-v">
@@ -832,6 +844,7 @@ hero.addEventListener('pointerdown',function(){held=true});addEventListener('poi
    <p class="k">Then your claims move in <span class="pro">&#128081; PRO</span></p>
    <h2>One claim becomes your marketing department.</h2><div class="d2-in"><b>A look inside the app</b><span>This is the Claim Engine. It lives inside your back office. Your freemium website comes first; this is how it grows when you're ready.</span></div>
    <p>You stood on the roof, shot a hundred and forty photos, and explained every one at the kitchen table. Tap through and watch one claim turn into pages with your name on them.</p>
+   <p>Every claim already holds the questions homeowners type: a carrier blowing its deadline, an offer below the estimate. Each one becomes a page from your claims, with names and numbers stripped, and a quiet week produces nothing. Over the life of one claim, that's about a dozen more questions you can be found for. You may rank, but you'll definitely become findable. How many claims are you working right now?</p>
    <div class="tg-steps" id="enS">
     <button class="on" data-s="0"><b>1</b><span><strong>Upload and talk</strong>Tap a photo, talk like you're telling the homeowner.</span></button>
     <button data-s="1"><b>2</b><span><strong>Sophia writes</strong>A pillar article and the answer pages around it.</span></button>
@@ -1720,6 +1733,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
  var d=document.getElementById('sfD');if(d){var st=[].slice.call(d.querySelectorAll('.sf-st')),ks=[].slice.call(d.querySelectorAll('.sf-kids span'));
   st.forEach(function(e,i){e.style.transitionDelay=(i<4?i*.35:i<5?1.4:1.6+(i-5)*.35)+'s'});ks.forEach(function(e,i){e.style.transitionDelay=(1.5+i*.06)+'s'});
   var go=function(){d.classList.add('sf-run')};if(red||!('IntersectionObserver' in window))go();else{var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go();o.disconnect()}})},{threshold:.35});o.observe(d)}}
+ var nm=document.getElementById('bdN'),gn=document.querySelector('.sf-gn');if(nm&&gn)nm.addEventListener('input',function(){gn.textContent=nm.value.trim()||'Cedric'});
 })();
 </script>
 </body>
