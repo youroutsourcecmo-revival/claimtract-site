@@ -20,6 +20,7 @@ textarea{display:block;width:100%;min-height:80px;height:auto;overflow:hidden;fi
 .t{font-size:16px;font-weight:700;color:#F5A524;text-align:center;margin:12px 0}
 a.row{display:block;background:#1A1C21;border-radius:10px;padding:6px 12px;margin:8px 0;color:inherit;text-decoration:none;min-height:40px;overflow:visible;overflow-wrap:anywhere}
 a.row b{display:block;font-size:14px;line-height:1.25}a.row small{display:block;line-height:1.3;font-size:13px;color:#A9AEB7}
+.post{white-space:pre-wrap;overflow-wrap:anywhere;background:#1A1C21;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4}
 .bar{position:sticky;bottom:0;z-index:5;background:#0F1115;padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin-top:12px;border-top:1px solid #2A2E36;display:flex;align-items:flex-start;gap:8px}.bar button{margin:0;flex:1 1 0;min-width:0}.bar button.pri{flex:1.4 1 0}
 </style></head><body><main id="m"></main>
 <script>
@@ -32,13 +33,26 @@ function api(meth,p,body,ct){var h={'Accept':'application/json'};if(meth!=='GET'
 var back='<a class="bk" id="bk" href="/free/app/">Back</a>';
 function md(t){return String(t||'').split(/\n{2,}/).map(function(b){return '<p>'+hx(b.replace(/\{\{link:([^}|]+)\|?([^}]*)\}\}/g,function(x,a,c){return c||a}).replace(/\n/g,' ')).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')+'</p>'}).join('')}
 function say(t){var e=document.getElementById('msg');if(e)e.textContent=t||''}
-function queue(){api('GET','/api/app/talk?status=waiting').then(function(j){
+function rows(l,w){return l.map(function(r){return '<a class="row" href="?r='+r.id+'"><b class="ttl">'+hx(r.title)+'</b><small>'+w+'</small></a>'}).join('')}
+function queue(){Promise.all([api('GET','/api/app/talk?status=waiting'),api('GET','/api/app/talk?status=approved')]).then(function(a){var j=a[0],ok=a[1].rewrites||[];
  if(j.__s===401){m.innerHTML=back+'<h1>Sign in</h1>';return}
- m.innerHTML=back+'<h1>Queue</h1>'+((j.rewrites||[]).length?j.rewrites.map(function(r){return '<a class="row" href="?r='+r.id+'"><b class="ttl">'+hx(r.title)+'</b><small>Review</small></a>'}).join(''):'<p class="st">Empty</p>')})}
+ m.innerHTML=back+'<h1>Queue</h1>'+((j.rewrites||[]).length?rows(j.rewrites,'Review'):'<p class="st">Nothing waiting</p>')+(ok.length?'<h2>Approved</h2>'+rows(ok,'Copy posts'):'')})}
+var NETS=[['facebook','Facebook'],['instagram','Instagram'],['gbp','Google']];
+function oldCopy(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){return true},function(){return oldCopy(t)});return Promise.resolve(oldCopy(t))}
+function posts(r){var s=r.social||{};
+ m.innerHTML=back+'<h1 class="ttl">'+hx(r.title)+'</h1><p class="st">Approved</p>'+
+  NETS.map(function(n){return '<h2>'+n[1]+'</h2><div class="post" id="p-'+n[0]+'">'+hx(s[n[0]])+'</div><button class="sec" data-k="'+n[0]+'">Copy</button>'}).join('')+
+  '<a class="bk" href="/free/app/talk/">All posts</a>';
+ window.scrollTo(0,0);
+ [].forEach.call(m.querySelectorAll('button[data-k]'),function(b){var k=b.getAttribute('data-k'),name=b.textContent;
+  b.onclick=function(){copyText(s[k]||'').then(function(ok){b.textContent=ok?'Copied':'Press and hold the text to copy';if(ok)setTimeout(function(){b.textContent=name},2000)})}})}
 function landing(){
  m.innerHTML=back+'<h1 class="ttl">'+hx(TITLE)+'</h1><button class="pri" id="tk">Talk</button><div id="rv"></div><p class="st" id="msg"></p>';
  document.getElementById('tk').onclick=startRec;
- api('GET','/api/app/talk?kind='+encodeURIComponent(K)+'&ref='+encodeURIComponent(REF)).then(function(j){var r=(j.rewrites||[])[0];if(r){document.getElementById('rv').innerHTML='<button class="sec" id="rvb">Review</button>';document.getElementById('rvb').onclick=function(){location.href='?r='+r.id}}})}
+ var q='/api/app/talk?kind='+encodeURIComponent(K)+'&ref='+encodeURIComponent(REF);
+ Promise.all([api('GET',q),api('GET',q+'&status=approved')]).then(function(a){var box=document.getElementById('rv');if(!box)return;
+  [[(a[0].rewrites||[])[0],'Review'],[(a[1].rewrites||[])[0],'Posts']].forEach(function(x){if(!x[0])return;var b=document.createElement('button');b.className='sec';b.textContent=x[1];b.onclick=function(){location.href='?r='+x[0].id};box.appendChild(b)})})}
 var MR=null,CH=[],T0=0,TI=null;
 function startRec(){
  if(!navigator.mediaDevices||!window.MediaRecorder){say('No microphone');return}
@@ -53,7 +67,8 @@ function stopRec(){clearInterval(TI);var r=MR;r.onstop=function(){r.stream.getTr
   location.href='?r='+j.rewrite.id})};r.stop()}
 function review(){api('GET','/api/app/talk/'+RID).then(function(j){
  if(!j.ok){m.innerHTML=back+'<h1>Not found</h1>';return}var r=j.rewrite;
- if(r.status!=='waiting'){m.innerHTML=back+'<h1 class="ttl">'+hx(r.title)+'</h1><p class="st">'+(r.status==='approved'?'Approved':r.status==='rejected'?'Rejected':'Replaced')+'</p>';return}
+ if(r.status==='approved'){posts(r);return}
+ if(r.status!=='waiting'){m.innerHTML=back+'<h1 class="ttl">'+hx(r.title)+'</h1><p class="st">'+(r.status==='rejected'?'Rejected':'Replaced')+'</p>';return}
  var s=r.social;
  m.innerHTML=back+'<h1 class="ttl">'+hx(r.title)+'</h1><div class="art" id="ar">'+r.sections.map(function(x){return (x.heading?'<h2>'+hx(x.heading)+'</h2>':'')+md(x.after)}).join('')+'</div>'+
   '<label for="fb">Facebook</label><textarea id="fb">'+hx(s.facebook)+'</textarea><label for="ig">Instagram</label><textarea id="ig">'+hx(s.instagram)+'</textarea><label for="gb">Google</label><textarea id="gb">'+hx(s.gbp)+'</textarea>'+
@@ -65,7 +80,8 @@ function review(){api('GET','/api/app/talk/'+RID).then(function(j){
  function act(a){var soc={facebook:document.getElementById('fb').value,instagram:document.getElementById('ig').value,gbp:document.getElementById('gb').value};
   document.getElementById('ap').disabled=true;document.getElementById('rj').disabled=true;
   api('POST','/api/app/talk/'+RID,{action:a,social:soc}).then(function(x){if(!x.ok){document.getElementById('ap').disabled=false;document.getElementById('rj').disabled=false;say(x.error||'Not saved');return}
-   m.innerHTML=back+'<h1 class="ttl">'+hx(r.title)+'</h1><p class="st">'+(a==='approve'?'Approved':'Rejected')+'</p>'})}
+   if(a==='approve'){history.replaceState(null,'','?r='+RID);posts({title:r.title,social:{facebook:soc.facebook.trim(),instagram:soc.instagram.trim(),gbp:soc.gbp.trim()}});return}
+   m.innerHTML=back+'<h1 class="ttl">'+hx(r.title)+'</h1><p class="st">Rejected</p>'})}
  document.getElementById('ap').onclick=function(){act('approve')};document.getElementById('rj').onclick=function(){act('reject')}})}
 if(RID)review();else if(K&&REF)landing();else queue();
 })();
