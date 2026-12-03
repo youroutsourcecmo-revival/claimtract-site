@@ -29,9 +29,9 @@ h1{font-size:16px;font-weight:700;text-align:center;margin:0 0 4px}p.s{font-size
 var EP='/t/esther-gemini/turn'; // Atlas's test route
 var ms=document.getElementById('ms'),hist=[];
 function say(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d}
-function reset(){ms.innerHTML='';hist=[];var g='Hi, I\'m Cedric\'s AI assistant. What happened at your house?';hist.push({role:'model',text:g});say(g,'a')}
+function reset(){ms.innerHTML='';hist=[];var g='Hi, I\'m Esther, Cedric Moore\'s assistant. What\'s going on with your home?';hist.push({role:'assistant',text:g});say(g,'a')}
 reset();
 document.getElementById('cm').onsubmit=function(e){e.preventDefault();var i=document.getElementById('ci'),t=i.value.trim();if(!t)return;i.value='';say(t,'u');hist.push({role:'user',text:t});
  var w=say('typing…','a w');
- fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){w.remove();var r=(j&&j.reply)||'';hist.push({role:'model',text:r});say(r,'a')}).catch(function(){w.remove();say('The Gemini side isn\'t hooked up yet. It will answer here as soon as it is.','a w');hist.pop()})};
+ fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})}).then(function(r){if(r.status==401)throw 401;if(!r.ok)throw 0;return r.json()}).then(function(j){w.remove();var r=(j&&j.reply)||'';hist.push({role:'assistant',text:r});say(r,'a')}).catch(function(x){w.remove();say(x==401?'Sign in with your PIN first, then try again.':'The Gemini side didn\'t answer. Try again in a moment.','a w');hist.pop()})};
 </script></body></html>
