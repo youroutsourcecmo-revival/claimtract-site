@@ -23,7 +23,7 @@
   css.textContent = '#cex{position:fixed;inset:0;z-index:2147483000;background:var(--bg,#F6F6F2);color:var(--tx,#111);overflow:auto;-webkit-overflow-scrolling:touch;display:none;font:14px/1.45 Inter,system-ui,sans-serif}' +
     '#cex.on{display:block}#cex .cxw{max-width:640px;margin:0 auto;padding:0 14px calc(40px + env(safe-area-inset-bottom))}' +
     '#cex .cxh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 0 10px;background:var(--bg,#F6F6F2)}#cex .cxh b{flex:1;font-size:16px}' +
-    '#cex button{font:inherit;cursor:pointer}#cex .cxb{border:0;border-radius:11px;padding:10px 14px;background:#111;color:#fff;font-weight:800;font-size:13px}#cex .cxb.g{background:#EEEEEA;color:#111}#cex .cxb.y{background:#F5A524;color:#111}#cex .cxb.r{background:#E5484D;color:#fff}#cex .cxb[disabled]{opacity:.45}' +
+    '#cex button{font:inherit;cursor:pointer}#cex .cxb{border:0;border-radius:11px;min-height:40px;padding:10px 14px;background:#111;color:#fff;font-weight:800;font-size:13px}#cex .cxb.g{background:#EEEEEA;color:#111}#cex .cxb.y{background:#F5A524;color:#111}#cex .cxb.r{background:#E5484D;color:#fff}#cex .cxb[disabled]{opacity:.45}' +
     '#cex .cxx{border:0;background:transparent;font-size:22px;line-height:1;padding:4px 8px}' +
     '#cex .cxc{background:var(--cd,#fff);border:1px solid var(--ln,#E6E6E0);border-radius:16px;padding:12px;margin:0 0 10px}#cex .cxc p{margin:0 0 8px}#cex small,#cex .cxm{color:var(--mu,#6B6F78);font-size:12px}' +
     '#cex input[type=text],#cex textarea,#cex select{width:100%;box-sizing:border-box;border:1px solid var(--ln,#E6E6E0);border-radius:10px;padding:10px;font:inherit;background:#fff;color:#111;margin:4px 0 10px}#cex textarea{min-height:90px}' +
@@ -132,7 +132,7 @@
       h += '<div class="cxrow">';
       if (p.status !== 'approved') h += '<button class="cxb" data-cxapprove' + (S.busy ? ' disabled' : '') + '>' + (p.needs_look ? 'I read it, approve' : 'Approve') + '</button>';
       else h += '<button class="cxb g" data-cxunpub>Take it down</button>';
-      h += '<button class="cxb g" data-cxsendback>Send back</button><button class="cxb g" data-cxedit>Edit</button><button class="cxb y" data-cxtalk' + (S.busy ? ' disabled' : '') + '>Talk a minute</button></div>';
+      h += '<button class="cxb g" data-cxsendback>Send back</button><button class="cxb g" data-cxedit>Edit</button><button class="cxb y" data-cxtalk' + (S.busy ? ' disabled' : '') + '>Talk</button></div>';
       h += '<p class="cxm" style="margin-top:8px">Talk a minute about your own experience on this and Sophia works it in. Nothing is live until you approve it.' + (p.url ? ' Live at <a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.url.replace('https://', '')) + '</a>' : '') + '</p>';
     }
     return h;
@@ -218,7 +218,7 @@
     if ('cxtab' in d) { S.tab = d.cxtab; S.page = null; say(''); return draw(); }
     if ('cxph' in d) { var id = +d.cxph; S.sel = S.sel === id ? null : id; return draw(); }
     if ('cxrec' in d) return startRec('claim');
-    if ('cxtalk' in d) return startRec('talk');
+    if ('cxtalk' in d) { var tp = null; c.pages.forEach(function (x) { if (x.n === S.page) tp = x; }); location.href = '/free/app/talk/?k=claim&ref=' + c.id + '.' + S.page + '&t=' + encodeURIComponent(tp ? tp.title : ''); return; } // Dec 3: Talk now rewrites the whole page, held for his thumb; the live page stays as it is
     if ('cxstop' in d) return finishRec();
     if ('cxcancelrec' in d) { stopRec(true); return draw(); }
     if ('cxaddtext' in d) { var tx = (document.getElementById('cxtext').value || '').trim(); if (tx.length < 3) { say('Type something first.', 1); return draw(); } S.busy = 'Stripping and saving...'; draw(); return call('POST', '/api/app/claims/' + c.id + '/note', { text: tx, photo_id: S.sel }).then(function (j) { S.busy = ''; if (j.ok) { say('Added. Names and numbers were stripped.'); document.getElementById('cxtext') && (document.getElementById('cxtext').value = ''); return loadClaim(c.id, true); } say(j.error || 'That did not work.', 1); draw(); }); }
