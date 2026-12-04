@@ -841,10 +841,10 @@ function ctIntroGate(next){var o=document.getElementById('igate');if(o)o.remove(
 window.ctIntroOk=ctIntroOk;window.ctIntroGate=ctIntroGate;
 /* Card videos: one ingestion point for the intro video and the five message-card videos, each with its script. Free: intro only, card videos crowned. */
 var CV=[['late','Running late',"Hi, it's {n}. I'm running a little behind, and I'm sorry about that. While you wait, grab your policy or declarations page, your claim number if you have one, and any photos of the damage from before cleanup. I'll be there shortly."],
- ['meet','Thanks for meeting',"Thanks for having me out today. Here's what happens next: your insurance company's adjuster will reach out to me to schedule their inspection, and I'll let you know the date. If someone you care about has damage too, share this with them. I'd be glad to help."],
+ ['meet','Thanks for meeting',"Thanks for having me out today. Here's what happens next: your insurance company's adjuster will reach out to me to schedule their inspection, and I'll let you know the date. Please share this with every homeowner you know. Most people have damage they've never noticed, and I'd be glad to take a look."],
  ['remind','Inspection reminder',"Hi, it's {n}. This is a reminder that I'll see you soon. Please have your policy, your claim number if you have one, and your photos handy. If you can't be home, make sure someone 18 or older is there to let us in."],
  ['check','Checking in',"Hi, it's {n}, checking in on your claim. There's nothing you need to do right now. I'm on it, and I'll reach out the moment I hear back. If anything changes at the house, call or text me."],
- ['ref','Ask for a referral',"Hi, it's {n}. Now that your claim is wrapped up, thank you for trusting me with it. If you know someone dealing with damage, a neighbor, family or a friend, please pass my card along. I'll take care of them the way I took care of you."]];
+ ['ref','Ask for a referral',"Hi, it's {n}. Now that your claim is wrapped up, thank you for trusting me with it. Please pass my card along to every homeowner you know: neighbors, family, friends. Most people have damage they've never noticed. I'll take care of them the way I took care of you."]];
 function ctCardVideos(){if(document.getElementById('cvs'))return;var free=(plan==='free'||plan==='trial'),P=(typeof ME!=='undefined'&&ME&&ME.profile)||{},V2=P.card_videos||{},n='';try{n=(typeof fullN==='function'&&fullN())||''}catch(e){}if(!n)n='[your name]';
  var yt=/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/;
  var o=document.createElement('div');o.id='cvs';o.innerHTML='<div class="cvs-s" role="dialog" aria-label="Your videos"><div class="cvs-h"><b>Your message videos</b><button class="cvs-x" aria-label="Close">&times;</button></div><div class="cvs-b">'+
@@ -877,7 +877,7 @@ window.ctCardVideos=ctCardVideos;document.addEventListener('click',function(e){i
   late:'Hi, this is '+fn+'. I\'m running a few minutes late, but I\'m on my way. Thanks for your patience.',
   remind:'Hi, this is '+fn+'. Just a reminder about our inspection tomorrow. If you can, have your policy, any letters from your insurance company and photos of the damage ready. My website has a checklist: '+u,
   check:'Hi, this is '+fn+', checking in on your claim. Anything new from your insurance company? You can also send me letters and questions right from my website: '+u,
-  ref:'Hi, this is '+fn+'. I was glad to help with your claim. If you know anyone dealing with property damage, I\'d be grateful if you passed along my website: '+u};return T[k]||T.meet}
+  ref:'Hi, this is '+fn+'. I was glad to help with your claim. Please pass my website along to every homeowner you know. Most people have damage they\'ve never noticed: '+u};return T[k]||T.meet}
  function b64(t){try{return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){return ''}}
  function clean(t){return t.replace(/https?:\/\/\S+/g,'').replace(/[ \t]+\n/g,'\n').replace(/:\s*$/gm,'.').replace(/\n{3,}/g,'\n\n').trim()}
  function hosted(d,k,t,to){var u=(d.url||(location.origin+'/cedric-moore/'));return u+(u.indexOf('?')<0?'?':'&')+'m='+k+(to?'&to='+encodeURIComponent(to):'')+'&t='+b64(clean(t))}
@@ -1298,7 +1298,7 @@ function msgFor(k){var fn=firstN(),u=shareUrl(k==='ref'?'referral':'text'),T={
  late:'Hi, this is '+fn+'. I\'m running a few minutes late, but I\'m on my way. Thanks for your patience.',
  remind:'Hi, this is '+fn+'. Just a reminder about our inspection tomorrow. If you can, have your policy, any letters from your insurance company and photos of the damage ready. My website has a checklist: '+u,
  check:'Hi, this is '+fn+', checking in on your claim. Anything new from your insurance company? You can also send me letters and questions right from my website: '+u,
- ref:'Hi, this is '+fn+'. I was glad to help with your claim. If you know anyone dealing with property damage, I\'d be grateful if you passed along my website: '+u};return T[k]||T.meet}
+ ref:'Hi, this is '+fn+'. I was glad to help with your claim. Please pass my website along to every homeowner you know. Most people have damage they\'ve never noticed: '+u};return T[k]||T.meet}
 function smsLink(t){return 'sms:?&body='+encodeURIComponent(t)}
 function copyTxt(t,btn){var done=function(){if(btn){btn.textContent='Copied';btn.classList.add('ok')}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy this:',t)});else{prompt('Copy this:',t)}}
 var R_SCR={
