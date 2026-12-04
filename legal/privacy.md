@@ -348,7 +348,7 @@ Those providers may process information according to their own applicable contra
 
 We seek to use providers and configurations appropriate for the service being delivered.
 
-Our main AI provider is used on paid business terms under which it does not use the information we send to train its models. Before homeowner messages are sent for AI processing, we remove details such as phone numbers, email addresses, and street addresses where we can. Automated removal is not perfect, and we do not promise that every identifying detail is removed.
+Homeowner information is processed by our AI provider only on paid business terms under which the provider does not use it to train its models. Our sales conversations with adjusters on our own marketing pages may be processed under the provider's standard terms; do not share homeowner details in those conversations. Before homeowner messages are sent for AI processing, we remove details such as phone numbers, email addresses, and street addresses where we can. Automated removal is not perfect, and we do not promise that every identifying detail is removed.
 
 We will identify material providers and relevant processing arrangements through our service disclosures and applicable provider documentation.
 

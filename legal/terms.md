@@ -395,7 +395,7 @@ We may use third-party artificial intelligence providers to process submitted in
 
 Those providers may process information under their applicable service agreements, privacy policies, and data-processing arrangements.
 
-We use these providers on paid business terms under which they do not use the information we send to train their models. We will describe relevant categories of third-party processing in our Privacy Policy.
+Homeowner information is sent to these providers only on paid business terms under which they do not use it to train their models. We will describe relevant categories of third-party processing in our Privacy Policy.
 
 You should not submit confidential or sensitive information unless you have authority to do so and understand the applicable processing arrangements.
 
