@@ -36,6 +36,7 @@
     '#cex .cxrec{display:flex;align-items:center;gap:10px}#cex .cxrec .dot{width:10px;height:10px;border-radius:50%;background:#E5484D;animation:cxp 1s infinite}@keyframes cxp{50%{opacity:.25}}' +
     '#cex .cxart h2{font-size:18px;margin:2px 0 8px}#cex .cxart p{margin:0 0 10px;font:15.5px/1.6 Georgia,serif}#cex .cxart h3{font:700 15px Inter,system-ui;margin:14px 0 4px}' +
     '#cex .cxwarn{background:#FFF4DB;border:1px solid #F5D58A;border-radius:12px;padding:9px 11px;margin:0 0 10px;font-size:12.5px}#cex .cxok{background:#E6F6EC;border:1px solid #AEDDBF;border-radius:12px;padding:9px 11px;margin:0 0 10px;font-size:12.5px}' +
+    '#cex .cxh .cxx{min-width:40px;height:40px;font-size:15px;padding:0}#cex .cxt button{height:40px;padding:0 4px;font-size:13px;line-height:1.1}#cex .cxb{height:40px;padding:0 12px}#cex small,#cex .cxm{font-size:13px}#cex .cxs{font:800 13px/1 Inter,system-ui;letter-spacing:normal;text-transform:none}' +
     '#cex .cxsoc textarea{min-height:110px}.cxcard{display:flex;align-items:center;gap:10px;cursor:pointer}.cxcard b{display:block;font-size:13px}.cxcard small{display:block;color:var(--mu);font-size:11px}.cxcard .cxcr{flex:none;font:800 8.5px/1 Inter,system-ui;letter-spacing:.06em;padding:4px 6px;border-radius:6px;background:#F5A524;color:#111}';
   document.head.appendChild(css);
 
@@ -118,7 +119,7 @@
   }
   function paras(b) { return String(b).split(/\n\s*\n/).map(function (x) { x = x.trim(); if (!x) return ''; if (/^##\s+/.test(x)) return '<h3>' + esc(x.replace(/^##\s+/, '')) + '</h3>'; return '<p>' + esc(x).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') + '</p>'; }).join(''); }
   function reader(c, p) {
-    var h = '<div class="cxrow" style="margin-bottom:8px"><button class="cxb g" data-cxlist>&#8592; All pages</button><span style="flex:1"></span>' + stat(p) + '</div>';
+    var h = '<div class="cxrow" style="margin-bottom:8px"><button class="cxb g" data-cxlist>All pages</button><span style="flex:1"></span>' + stat(p) + '</div>';
     if (p.needs_look) h += '<div class="cxwarn"><b>Read this one closely.</b> The last check took something out of it (a name, a number or an address). Fix any gap below if you want, then approve.</div>';
     if (p.status === 'sent_back' && p.note) h += '<div class="cxwarn"><b>You sent it back:</b> ' + esc(p.note) + '</div>';
     if (p.status === 'hidden_by_request') h += '<div class="cxwarn">Someone asked for this page to come down, so it is down. Read it again; approve it only if you are sure it is fine.</div>';
@@ -133,6 +134,7 @@
       if (p.status !== 'approved') h += '<button class="cxb" data-cxapprove' + (S.busy ? ' disabled' : '') + '>' + (p.needs_look ? 'I read it, approve' : 'Approve') + '</button>';
       else h += '<button class="cxb g" data-cxunpub>Take it down</button>';
       h += '<button class="cxb g" data-cxsendback>Send back</button><button class="cxb g" data-cxedit>Edit</button><button class="cxb y" data-cxtalk' + (S.busy ? ' disabled' : '') + '>Talk</button></div>';
+      if (p.publish_locked) h += '<button class="cxb g" data-cxlock disabled style="display:block;width:100%;margin-top:8px">Publishes after your pillar</button>';
       if (p.url) h += '<p class="cxm" style="margin-top:8px">Live at <a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.url.replace('https://', '')) + '</a></p>';
     }
     return h;
@@ -262,3 +264,4 @@
   document.addEventListener('click', function (e) { var c = e.target.closest ? e.target.closest('[data-cxcard]') : null; if (!c) return; if (!real()) return; if (isPro()) open(); else upgrade(); });
   window.__ctClaimEngine = { open: open };
 })();
+/* pillar-first */

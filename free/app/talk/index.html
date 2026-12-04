@@ -41,7 +41,7 @@ var NETS=[['facebook','Facebook'],['instagram','Instagram'],['gbp','Google']];
 function oldCopy(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok}
 function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){return true},function(){return oldCopy(t)});return Promise.resolve(oldCopy(t))}
 function posts(r){var s=r.social||{};
- m.innerHTML=back+'<h1 class="ttl">'+hx(r.title)+'</h1><p class="st">Approved</p>'+
+ m.innerHTML=back+'<h1 class="ttl">'+hx(r.title)+'</h1><p class="st">Approved</p>'+(r.publish_locked?'<button class="sec" id="plk" disabled>Publishes after your pillar</button>':'')+
   NETS.map(function(n){return '<h2>'+n[1]+'</h2><div class="post" id="p-'+n[0]+'">'+hx(s[n[0]])+'</div><button class="sec" data-k="'+n[0]+'">Copy</button>'}).join('')+
   '<a class="bk" href="/free/app/talk/">All posts</a>';
  window.scrollTo(0,0);
@@ -72,7 +72,7 @@ function review(){api('GET','/api/app/talk/'+RID).then(function(j){
  var s=r.social;
  m.innerHTML=back+'<h1 class="ttl">'+hx(r.title)+'</h1><div class="art" id="ar">'+r.sections.map(function(x){return (x.heading?'<h2>'+hx(x.heading)+'</h2>':'')+md(x.after)}).join('')+'</div>'+
   '<label for="fb">Facebook</label><textarea id="fb">'+hx(s.facebook)+'</textarea><label for="ig">Instagram</label><textarea id="ig">'+hx(s.instagram)+'</textarea><label for="gb">Google</label><textarea id="gb">'+hx(s.gbp)+'</textarea>'+
-  '<p class="st" id="msg"></p><div class="bar"><button class="pri" id="ap">Approve</button><button class="no" id="rj">Reject</button></div>';
+  (r.publish_locked?'<button class="sec" id="plk" disabled>Publishes after your pillar</button>':'')+'<p class="st" id="msg"></p><div class="bar"><button class="pri" id="ap">Approve</button><button class="no" id="rj">Reject</button></div>';
  function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}
  var tas=m.querySelectorAll('textarea');function growAll(){for(var i=0;i<tas.length;i++)grow(tas[i])}
  for(var i=0;i<tas.length;i++)tas[i].addEventListener('input',function(){grow(this)});
@@ -80,9 +80,10 @@ function review(){api('GET','/api/app/talk/'+RID).then(function(j){
  function act(a){var soc={facebook:document.getElementById('fb').value,instagram:document.getElementById('ig').value,gbp:document.getElementById('gb').value};
   document.getElementById('ap').disabled=true;document.getElementById('rj').disabled=true;
   api('POST','/api/app/talk/'+RID,{action:a,social:soc}).then(function(x){if(!x.ok){document.getElementById('ap').disabled=false;document.getElementById('rj').disabled=false;say(x.error||'Not saved');return}
-   if(a==='approve'){history.replaceState(null,'','?r='+RID);posts({title:r.title,social:{facebook:soc.facebook.trim(),instagram:soc.instagram.trim(),gbp:soc.gbp.trim()}});return}
+   if(a==='approve'){history.replaceState(null,'','?r='+RID);posts({title:r.title,publish_locked:x.publish_locked,social:{facebook:soc.facebook.trim(),instagram:soc.instagram.trim(),gbp:soc.gbp.trim()}});return}
    m.innerHTML=back+'<h1 class="ttl">'+hx(r.title)+'</h1><p class="st">Rejected</p>'})}
  document.getElementById('ap').onclick=function(){act('approve')};document.getElementById('rj').onclick=function(){act('reject')}})}
 if(RID)review();else if(K&&REF)landing();else queue();
 })();
 </script></body></html>
+<!-- pillar-first -->
