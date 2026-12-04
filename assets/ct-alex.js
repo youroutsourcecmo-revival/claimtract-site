@@ -172,3 +172,5 @@ function close(){VO.stop();if(box){save();box.remove();box=null}document.documen
 window.ctAlex=open;
 document.addEventListener('click',function(e){var t=e.target.closest('[data-alex]');if(!t)return;e.preventDefault();e.stopPropagation();open(t.dataset.alex)},true);
 })();
+
+(function(){if(window.CTThumbs)return;var t=document.createElement('script');t.src='/assets/ct-thumbs.js?v=1';document.body?document.body.appendChild(t):document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(t)})})();

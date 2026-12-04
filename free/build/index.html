@@ -423,6 +423,7 @@ try{var qv=new URLSearchParams(location.search);if(qv.get('view')==='preview'){S
  var gen=!qv.get('fn');var dflt={fn:gen?'Cedric':'',ln:gen?'Moore':'',ci:'Orlando',st:'FL',lic:'W000000',ph:'4075550142',lsy:''};if(!gen){dflt.fn='Cedric';dflt.ln='Moore'}
  if(!qv.get('fn')){dflt.lsy='2012';S.head={url:'/assets/cedric-headshot.jpg'}}
  if(qv.get('c')){dflt={st:'FL'};S.head=null}
+ if(/^(roof|water)$/.test(qv.get('set'))&&(qv.get('fn')||qv.get('c'))){dflt={st:'FL'};S.head=null}
  Object.keys(dflt).forEach(function(k){if(!$(k).value&&dflt[k])$(k).value=dflt[k]});
  if(qv.get('city'))$('ci').value=qv.get('city').slice(0,80);
  document.body.classList.add('pvmode');render();
@@ -451,6 +452,7 @@ try{var qv=new URLSearchParams(location.search);if(qv.get('view')==='preview'){S
 </script>
 
 <script>window.CTArticle&&CTArticle.bind()</script>
+<script src="/assets/ct-sets.js?v=1"></script>
 <script>(function(){var ua=navigator.userAgent,os=/iPhone|iPad|iPod/.test(ua)?'ios':(/Android/.test(ua)?'android':'desk');document.querySelectorAll('#pwaStep [data-os]').forEach(function(e){e.style.display=e.dataset.os===os?'':'none'});
  function qr(){var b=document.getElementById('pwaQr'),a=document.getElementById('openApp');if(!b||!window.qrcode||b.dataset.done)return;var u=new URL(a.getAttribute('href'),location.href).href,q=qrcode(0,'M');q.addData(u);q.make();b.innerHTML=q.createSvgTag({cellSize:4,margin:0});var sv=b.querySelector('svg');if(sv){sv.style.width='100%';sv.style.height='100%'}b.dataset.done=1}
  new MutationObserver(function(){var d=document.getElementById('done');if(d&&d.style.display!=='none'){document.getElementById('pwaQr')&&(document.getElementById('pwaQr').dataset.done='');qr()}}).observe(document.getElementById('done'),{attributes:true,attributeFilter:['style']});setTimeout(qr,1500)})();</script>

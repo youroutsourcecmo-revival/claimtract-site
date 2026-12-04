@@ -32,12 +32,19 @@
     if (top > seen) { chime(); try { localStorage.setItem('ct_wl_ring', String(top)); } catch (e) {} }
   }
   function who(p) { return p.name || ('Someone' + (p.town ? ' in ' + p.town : '')); }
-  function head() { var n = D.live; return '<div class="wlh"><b>Who\'s looking</b><small>' + (n ? n + (n === 1 ? ' person' : ' people') + ' at your front desk now' : 'nobody at your front desk right now') + '</small></div>'; }
+  var M = function () { return window.CTMine && window.CTMine.ready() ? window.CTMine : null; };
+  function mineTab() { return !!M() && M().mode() === 'mine'; }
+  function head() { if (mineTab()) return '<div class="wlh"><b>' + (M().title ? M().title() : 'My people') /* binder-story */ + '</b></div>'; var n = M() ? (D.people || []).filter(function (p) { return p.live && !M().engaged(p); }).length : D.live; return '<div class="wlh"><b>Who\'s looking</b><small>' + (n ? n + (n === 1 ? ' person' : ' people') + ' at your front desk now' : 'nobody at your front desk right now') + '</small></div>'; }
   function row(p) {
     var t = p.tag ? '<span class="wlt h' + p.heat + '">' + p.tag + '</span>' : '<span class="wlt">SEEN</span>';
     if (!D.pro) return '<div class="wlr" data-wl="up">' + t + '<div class="wlx"><b>Someone ' + (p.live ? 'walked up to your front desk' : 'was at your front desk') + (p.came_back ? ' (came back)' : '') + '</b><small>Pro shows who it is</small></div><time>' + ago(p.mins) + '</time></div>';
     var sub = [p.topic, p.visits > 1 ? p.visits + ' visits' : '', p.photos ? p.photos + (p.photos === 1 ? ' photo' : ' photos') : ''].filter(Boolean).join(' · ');
     var h = '<div class="wlr" data-wl="' + p.key + '">' + t + '<div class="wlx"><b>' + esc(who(p)) + (p.alert ? ' &#128276;' : '') + (p.signed ? ' (hired you)' : '') + '</b><small>' + esc(sub || 'At your front desk now') + '</small></div><time>' + ago(p.mins) + '</time></div>';
+    if (mineTab()) {
+      h = '<div class="wlr" data-wl="' + p.key + '">' + (p.claimOnly ? '<span class="wlt">BINDER</span>' : t) + '<div class="wlx"><b>' + esc(who(p)) + '</b><small>' + esc(p.topic || 'No concern yet') + '</small><small style="color:#E58A00">' + esc(M().next(p)) + '</small></div><time>' + ago(p.mins) + '</time></div>';
+      if (open === p.key) h += '<div class="wld">' + (p.phone ? '<p><span class="wlk">Number:</span> <a href="tel:' + esc(p.phone.replace(/\D/g, '')) + '">' + esc(p.phone) + '</a></p>' : '') + M().thread(p) + (p.claimOnly ? '' : (p.inspection ? '<p><span class="wlk">Inspection:</span> ' + esc(p.inspection) + '</p>' : '') + actions(p)) + '</div>';
+      return h;
+    }
     if (open === p.key) {
       h += '<div class="wld">' + (p.phone ? '<p><span class="wlk">Number:</span> <a href="tel:' + esc(p.phone.replace(/\D/g, '')) + '">' + esc(p.phone) + '</a></p>' : '') +
         (p.referral ? '<p><span class="wlk">Came from:</span> ' + esc(p.referral) + '</p>' : '') +
@@ -73,7 +80,9 @@
     var host = document.getElementById('wlook'); if (!host) return;
     if (!D || !D.ok) { host.innerHTML = ''; return; }
     var h = '<div class="wlc">' + head(), list = D.people || [];
-    h += list.length ? list.slice(0, D.pro ? 12 : 5).map(row).join('') : '<div class="wle">No one yet. When a homeowner walks up to your front desk she shows up here, with how warm she is.</div>';
+    if (M()) list = mineTab() ? M().mine() : list.filter(function (p) { return !M().engaged(p); });
+    h += list.length ? list.slice(0, mineTab() ? 100 : D.pro ? 12 : 5).map(row).join('') : mineTab() ? '<div class="wle">Nobody here yet.</div>' : '<div class="wle">No one yet. When a homeowner walks up to your front desk she shows up here, with how warm she is.</div>';
+    if (mineTab()) { host.innerHTML = h + (msg ? '<div class="wlm">' + esc(msg) + '</div>' : '') + '</div>'; return; }
     if (D.pro) h += hotHtml();
     else h += '<div class="wlp"><div class="wln">Freemium shows that someone is there. <a href="#" data-wl="up" style="color:#F5A524;font-weight:700">Pro shows who it is</a>, their trail, return visits and who sent them.</div></div>';
     h += '<div class="wln">Views are silent. You hear only the people you turn an alert on for, anyone who goes HOT, a Hot button, and anyone asking for you' + (D.pro && D.quiet ? '. Quiet hours (' + esc(D.quiet.label) + ') hold everything but a Hot button.' : '.') + '</div>';
@@ -114,6 +123,11 @@
     if (k && item) { t.value = ''; act('/api/app/whos-looking/' + k + '/send', { item: item }, function () { return 'Sent. It shows when her chat is open.'; }); }
   }, true);
   document.addEventListener('input', function (e) { if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-wlwhen')) inspAt = e.target.value; }, true);
+  window.__ctMineOpen = function () { return open; };
+  window.addEventListener('ct-mine', function (e) {
+    var k = e.detail && e.detail.open; if (k) { open = k; insp = ''; msg = ''; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); last = 0; load(true); }
+    var a = document.activeElement; if (D && !(a && a.closest && a.closest('#wlook') && /^(INPUT|SELECT)$/.test(a.tagName))) paint();
+  });
   function boot() { if (!document.body) return setTimeout(boot, 200); new MutationObserver(function () { if (real()) place(); }).observe(document.body, { childList: true, subtree: true }); setInterval(function () { if (real()) { place(); load(false); } }, 10000); if (real()) place(); }
   boot();
 })();

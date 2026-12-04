@@ -55,7 +55,8 @@
   }
   function draw() {
     var el = document.getElementById('lnow'); if (!el || !LN) return;
-    var pro = !!LN.pro, live = LN.live || [], leads = LN.leads || [];
+    var pro = !!LN.pro, M = window.CTMine, hers = function (x) { return !!M && M.mineSid(x.sid); };
+    var live = (LN.live || []).filter(function (x) { return !hers(x); }), leads = (LN.leads || []).filter(function (x) { return !hers(x); });
     var h = '<div class="lnc"><div class="lnh"><span class="lnd' + (live.length ? '' : ' off') + '"></span><b>Live now</b><small>' + (live.length ? live.length + ' at your front desk now' : 'Last ' + LN.window_minutes + ' min') + '</small></div>';
     h += live.length ? live.slice(0, 6).map(function (r) { return rowHtml(r, pro); }).join('') : '<div class="lne">Waiting for someone to walk up to your front desk.</div>';
     if (leads.length) h += leads.slice(0, 3).map(function (l) { return '<div class="lnl"><b>' + esc(l.who || 'New lead') + '</b><span style="color:var(--mu)">' + esc(l.phone) + ' · ' + ago(l.mins) + '</span><a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, '')) + '">Call</a></div>' + (l.came_from ? '<div class="lncf" title="came from: ' + esc(l.came_from) + '">came from: ' + esc(cf(l.came_from)) + '</div>' : ''); }).join('');
@@ -137,6 +138,7 @@
   setInterval(shield, 700);
   // Today is re-rendered often: fill #lnow as soon as it appears, from the last answer, and ask the server again every 8 seconds.
   var seen = null;
+  window.addEventListener('ct-mine', draw);
   setInterval(function () { var el = document.getElementById('lnow'); if (el && el !== seen) { seen = el; if (LN) draw(); load(); } }, 500);
   timer = setInterval(function () { if (!document.hidden) load(); }, 8000);
 })();
