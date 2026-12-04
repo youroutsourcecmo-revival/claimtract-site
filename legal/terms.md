@@ -444,9 +444,7 @@ We cannot guarantee that any website, article, business listing, or other materi
 
 ### 9.4 Removal requests
 
-You may request that we remove material from destinations we directly control.
-
-We will make commercially reasonable efforts to process valid requests.
+You may request that we remove material from destinations we directly control. Removal from ClaimTract's own pages follows Section 6.4B and our Removal Requests page.
 
 We cannot guarantee removal from independent websites, search-engine caches, archives, screenshots, downloads, or copies made by other parties.
 
