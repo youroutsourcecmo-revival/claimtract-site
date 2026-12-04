@@ -686,6 +686,14 @@ html.inph .drill-flag{display:none}
 .sf-gr small{display:block;font:500 13px Inter,sans-serif;color:#0F766E}.sf-gr b{font:600 15px/1.35 Inter,sans-serif;color:#1D4ED8}
 .sf-tlp{font:400 14px/1.5 Inter,sans-serif!important;color:#333;margin:0!important}
 </style>
+<style id="sf-lock-css">
+.sf-lock{margin:22px 0 18px;max-width:380px;border-radius:28px;padding:18px 12px 14px;background:linear-gradient(160deg,#3A4A63,#1A2230);box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.sf-lk-t{color:#fff;text-align:center;font:300 44px/1.1 Inter,sans-serif;margin-bottom:10px}
+.sf-nt{display:flex;gap:10px;background:rgba(255,255,255,.92);border-radius:16px;padding:10px 12px;margin-top:8px;text-align:left}
+.sf-nt .sf-ap{width:36px;height:36px;border-radius:9px;background:#F5A524;color:#1A1205;flex:none;display:grid;place-items:center;font:900 14px Inter,sans-serif}
+.sf-nt b{font-size:14px;color:#141414}.sf-nt p{margin:2px 0 0!important;font-size:14px!important;line-height:1.35!important;color:#222!important}
+.sf-ago{float:right;font-size:13px;color:#666}.sf-red{color:#C62828}
+</style>
 </head>
 <body><script>if(window.top!==window.self&&/[?&]inph=1/.test(location.search))document.documentElement.classList.add("inph")</script><div class="drill-flag">DRAFT · STORY PAGE WITH EZEKIEL'S VIDEO AND ALEX'S CARD<span class="dvsw" role="tablist" aria-label="View"><button type="button" class="on" data-d="dt">DESKTOP</button><button type="button" data-d="ip">&#8599; IPHONE WINDOW</button></span></div>
 <script>(function(){if(/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)||/iP(hone|ad|od)/.test(navigator.userAgent))document.documentElement.classList.add('saf')})();</script>
@@ -731,6 +739,10 @@ html.inph .drill-flag{display:none}
   <p>Generic articles don't make anyone call. Still, making one yours takes a minute: open the article, tap talk, say how you'd handle it, and it rewrites itself to your view. Which one would you talk about first?</p>
   <p>It's freemium, and you can start today.</p>
   <p>Nobody searches for a public adjuster. They search "my water heater leaked." Those questions are what you can rank for, and Google decides who ranks. But findable comes first: when a homeowner searches your name, or a question you've answered, your page is there to come up. You may rank, but you'll definitely become findable. Wouldn't you rather have an address than an empty spot?</p>
+  <div class="sf-lock" aria-label="Your phone lights up with a new lead and a client message"><div class="sf-lk-t">2:46</div>
+   <div class="sf-nt"><b class="sf-ap">CT</b><div><span class="sf-ago">now</span><b><span class="sf-red">New lead</span> &middot; Mike Alvarez</b><p>Hey <span class="sf-fn1">Cedric</span>, can you call me? There's a stain by the air handler closet I never noticed.</p></div></div>
+   <div class="sf-nt"><b class="sf-ap">CT</b><div><span class="sf-ago">30m ago</span><b>Client &middot; Sally Johnson</b><p>Friday works. Do I need to be home?</p></div></div>
+  </div>
   <p><b>Your site is already built,</b> with your name and license number on it. Want to see it?</p><a class="sf-go" href="/free/bridge/">See my site &rarr;</a></div>
  <div class="sf-fn" aria-hidden="true"><div class="sf-pl">Pillar article</div><div class="sf-ch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-bs">YOUR NAME &middot; YOUR LICENSE</div><div class="sf-tg3"><span>Facebook</span><span>Instagram</span><span>Google Business</span></div></div>
 </div></section>
@@ -1838,5 +1850,6 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
  if(/[?&]alex=1/.test(location.search))setTimeout(open,600);
 })();
 </script>
+<script id="sf-lock-js">(function(){var q=new URLSearchParams(location.search),l={};try{l=JSON.parse(localStorage.getItem('ct_lead')||'{}')||{}}catch(e){}var f=(q.get('fn')||l.fn||'').toString().slice(0,30);if(f)[].forEach.call(document.querySelectorAll('.sf-fn1'),function(e){e.textContent=f})})();</script>
 </body>
 </html>
