@@ -38,7 +38,7 @@ var S=[
  {i:'&#128167;',h:'She panics',p:'Water through the ceiling at 11 at night. She grabs her phone.',q:'Who does she call first?',v:'/assets/how/panic.mp4',fb:'panic'},
  {i:'&#128269;',h:'She Googles her pain',p:'Not "public adjuster." She types what\'s happening to her house.',q:'Whose name comes up?',v:'/assets/how/google.mp4',fb:'type'},
  {i:'&#128100;',h:'She finds you',p:'Your page answers her exact question, with your face, your video and your License Verified badge.',q:'Who would she trust, you or a stranger with no page?',ph:'find'},
- {i:'&#128222;',h:'Your phone rings',p:'She taps call. Or she leaves her question while you\'re up on a roof, and ClaimTract makes sure you see it the moment you're down.',q:'How many calls like that are you missing right now?',ph:'call'}];
+ {i:'&#128222;',h:'Your phone rings',p:'She taps call. Or she leaves her question while you\'re up on a roof, and ClaimTract follows up for you.',q:'How many calls like that are you missing right now?',ph:'call'}];
 
 var m=document.createElement('div');m.className='hw';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','See how it works');
 m.innerHTML='<div class="hw-b"><p class="hw-k"></p><button class="hw-m" type="button" aria-label="Sound">&#128263;</button><button class="hw-x" type="button" aria-label="Close">&#10005;</button>'+
