@@ -9,6 +9,9 @@ ga4:'G-6L59QG1S8T',      /* Google Analytics 4, e.g. G-XXXXXXXXXX */
 };
 var P=location.pathname,Q=new URLSearchParams(location.search);
 if(/^\/free\/app/.test(P))return;
+/* Homeowner pages (adjuster sites, sample sites, binder, homeowner guide): no third-party trackers at all (legal reviews Dec 4). Only ClaimTract's own adjuster-facing marketing pages load them. */
+var MKT=/^\/($|index\.html$|free\/?$|free\/(walk|build|bridge)(\/|$)|next(\/|$)|join\/|draft(\/|$)|draft\/story-alex|welcome(\/|$)|firms(\/|$)|partners-draft(\/|$)|engine\.html$)/;
+if(!MKT.test(P))return;
 try{if(localStorage.getItem('ct_owner')==='1')return}catch(e){}
 function js(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s);return s}
 if(ID.ga4||ID.gads){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
