@@ -2,8 +2,8 @@
 
 **ClaimTract, a service of Ezekiel Enterprises LLC**
 
-Effective Date: November 24, 2026  
-Last Updated: November 24, 2026
+Effective Date: December 4, 2026  
+Last Updated: December 4, 2026
 
 **PLEASE READ THESE TERMS CAREFULLY.** These Terms of Use govern your access to and use of ClaimTract, including its websites, mobile-accessible applications, publishing tools, artificial intelligence features, content-generation services, directory, hosting services, and related products.
 
@@ -29,7 +29,15 @@ ClaimTract is a software, website, and publishing service. It is not a public ad
 
 ## 2. ELIGIBILITY AND ACCOUNT RESPONSIBILITY
 
-ClaimTract is primarily intended for licensed public insurance adjusters and businesses legally authorized to advertise public adjusting services.
+ClaimTract is only for licensed public insurance adjusters and public adjusting firms. You must hold a current public adjuster license (in Florida, a 3-20 license) and be the person named on the license record you give us. All-lines, independent and company adjuster licenses (for example, a Florida 6-20 license) are not accepted. ClaimTract does not currently accept customers located in Maryland or California.
+
+### 2.1 License verification
+
+Before any page carrying your name goes live, we confirm that you are the person on the license record. We send a verification code to the email address listed for you on the state license record, and your pages stay unpublished until the code is entered. If we cannot match you to the record, we may ask for a photo of your license or refuse the account.
+
+You must tell us within three (3) days if your license lapses, expires, or is suspended, restricted, or revoked. We may unpublish your pages and suspend your account until the license is active again.
+
+A license badge on your pages means only that the license appeared on the state record on the date shown. It is not a guarantee of identity, conduct, or continuing eligibility, and it never uses a state seal.
 
 You represent and warrant that:
 
@@ -66,7 +74,7 @@ We do not promise that every feature will remain available indefinitely if circu
 
 ### 4.1 Standard pricing
 
-The standard advertised ClaimTract Pro subscription price is currently $499 per month.
+The regular ClaimTract Pro subscription price is $299 per month. ClaimTract may also offer additional packages at other prices. Every price, billing interval, and package is shown before you authorize payment, and the price shown at checkout is the price you pay.
 
 The applicable price, billing interval, and any promotional terms will be displayed before you authorize payment.
 
@@ -74,7 +82,7 @@ The applicable price, billing interval, and any promotional terms will be displa
 
 ClaimTract may offer a limited Founders Lab program to the first 40 qualifying participants.
 
-Unless otherwise stated in the specific written founder offer, qualifying founders receive access to the applicable ClaimTract Pro service for $99 per month for as long as they maintain their qualifying, uninterrupted paid subscription.
+Unless otherwise stated in the specific written founder offer, qualifying founders receive access to the applicable ClaimTract Pro service for $99 per month for as long as they maintain their qualifying, uninterrupted paid subscription. "For life" in any founder offer means for as long as that uninterrupted subscription continues. Founders may instead prepay one year for $799.
 
 The founder price is a promotional membership benefit and is not transferable.
 
@@ -82,9 +90,13 @@ The founder price applies only to the qualifying account and subscription identi
 
 If you voluntarily cancel, allow the qualifying subscription to lapse, or otherwise lose eligibility under the disclosed founder offer, you lose the promotional price. If you later subscribe again, the then-current applicable public price will apply unless we agree otherwise in writing.
 
-A temporary payment failure will be handled according to the applicable billing provider's retry and grace-period procedures.
+If a founder payment fails, your pages keep working for seven (7) days while we retry the card. On day eight (8) your account moves to the free plan. Your founder seat is held for thirty (30) days and is restored only after every missed payment is made. After thirty (30) days the seat is released.
 
 The founder price does not mean that additional services, third-party charges, or separately priced products are included unless expressly stated.
+
+### 4.2A $1 trial
+
+ClaimTract may offer a 14-day trial of ClaimTract Pro for $1. We remind you by email on day eleven (11). Unless you cancel before the trial ends, your subscription renews at the price shown at checkout when you started the trial. You can cancel inside the app at any time.
 
 ### 4.3 Recurring payments
 
@@ -112,7 +124,11 @@ You are responsible for applicable taxes, duties, or governmental charges associ
 
 ### 4.6 Refunds
 
-Unless required by law or expressly stated in a written promotional offer, subscription payments are nonrefundable once a billing period begins.
+Subscription payments, monthly and annual, are nonrefundable once a billing period begins, unless required by law. Annual plans run to the end of the paid year. This policy is shown at checkout, and every charge comes with a receipt. Charges appear on your statement as CLAIMTRACT.
+
+### 4.7 Cancellation
+
+You can cancel inside the app. Cancelling stops future renewals. ClaimTract Pro continues until the end of the period you paid for, and then your account moves to the free plan. A founder who cancels gives up the founder seat and price.
 
 We may issue refunds or credits at our discretion.
 
@@ -208,14 +224,26 @@ You are not represented as the article's individual author. ClaimTract retains c
 
 The phrase "for the benefit of" describes why the article was created. It does not by itself establish ownership, transfer any rights, or waive any of your rights. Ownership, license, attribution, and contact permissions are each stated separately in these Terms.
 
+### 6.3A Nothing publishes without your approval
+
+No page, article, or post goes public under your name until you approve it. Starter pages and pre-filled sample pages stay private and are marked noindex until you approve them. A sample page built before you sign up is shown only to you, is labeled as a sample, is never presented as your approved website, and is deleted if you do not claim it within thirty (30) days.
+
 ### 6.4A Four separate permissions
 
 By using ClaimTract you grant four separate permissions:
 
 1. **Contribution permission.** ClaimTract may use your photographs, explanations, voice notes, and professional knowledge to create articles.
-2. **Publication permission.** Articles you approve may be published on ClaimTract permanently.
+2. **Publication permission.** Articles you approve may be published on ClaimTract permanently, subject to the removal rights in Section 6.4B.
 3. **Attribution permission.** ClaimTract may identify you as the contributing professional on articles you approved, using the attribution in Section 6.4 or a similar format, including after your account ends.
 4. **Contact permission.** ClaimTract may display your name, credentials, profile, photograph, telephone number, and other contact details in a contact panel alongside your articles, so a reader who wants a public insurance adjuster can reach you. Contact permission lasts only while you have an active account or Keep-Alive subscription, as described below.
+
+### 6.4B Removal requests
+
+**Homeowners.** Every article carries an "Is this your home? Request removal" link. When a homeowner uses it, the article comes down automatically, generally within one hour. It returns only if it is rewritten without identifying details and you approve it again.
+
+**You.** You may ask us to remove your name, attribution, and contact panel from any article at any time. We do this within one (1) business day. We will also take down any article that you tell us is inaccurate, identifies a person without permission, or would put your license at risk, within one (1) business day.
+
+**Legal requests.** We remove or restrict content when the law, a valid court order, or a valid copyright notice requires it.
 
 ### 6.5 ClaimTract controls publication
 
@@ -300,6 +328,18 @@ If we discover material that appears to contain improperly disclosed sensitive i
 
 Nothing in this section makes you or ClaimTract the owner of a homeowner's information.
 
+### 7.1 Homeowner consent
+
+Homeowners who send information through your pages see a short notice first: they are talking with an AI assistant, not a person; it is not legal or insurance advice; and what they send is shared with you. Sending a claim binder or photos and allowing a story to be used in marketing are two separate choices. Both boxes start unchecked, and a homeowner can send her information to you without agreeing to marketing use. You may not use a homeowner's story, photos, or words in marketing unless she checked the marketing box.
+
+### 7.2 Access to homeowner records
+
+A homeowner's claim binder can be opened only by the homeowner, her adjuster, and team members the adjuster assigns. ClaimTract staff see account activity only. If staff ever open a record, the access is logged with a reason. When ClaimTract staff sign in to your account to help you, it is logged and shown to you, and staff cannot approve, send, or publish anything in your name.
+
+### 7.3 Quick-answer photos
+
+Photos a homeowner sends through "Get a quick answer" are deleted twenty-four (24) hours after they are sent.
+
 ## 8. ARTIFICIAL INTELLIGENCE AND GENERATED CONTENT
 
 ClaimTract uses artificial intelligence and automated processing tools to assist with content creation, organization, formatting, and publishing.
@@ -345,13 +385,17 @@ We do not guarantee that AI-generated content is unique or eligible for copyrigh
 
 You are responsible for identifying any third-party material or claims that require additional permission or verification.
 
+### 8.3A What the AI assistants will not do
+
+ClaimTract's AI assistants are set never to say what a policy covers, value a claim, give a claim deadline, give legal advice, claim to be a person, or urge anyone to hire an adjuster. Coverage questions are passed to you. You agree not to instruct or configure an assistant to do any of these things.
+
 ### 8.4 AI service providers
 
 We may use third-party artificial intelligence providers to process submitted information and generate requested content.
 
 Those providers may process information under their applicable service agreements, privacy policies, and data-processing arrangements.
 
-We will describe relevant categories of third-party processing in our Privacy Policy.
+We use these providers on paid business terms under which they do not use the information we send to train their models. We will describe relevant categories of third-party processing in our Privacy Policy.
 
 You should not submit confidential or sensitive information unless you have authority to do so and understand the applicable processing arrangements.
 
@@ -526,6 +570,10 @@ You may not use ClaimTract to:
 
 You may not use ClaimTract to facilitate unlawful solicitation, unauthorized insurance adjusting, or the unauthorized practice of law.
 
+## 14A. REVIEWS AND TESTIMONIALS
+
+ClaimTract does not write, buy, or invent reviews or testimonials, and it does not hide or suppress honest negative reviews. Reviews and testimonials are handled under our Reviews and Testimonials Policy.
+
 ## 15. SUSPENSION AND TERMINATION
 
 You may cancel your paid subscription at any time through the Back office, where available, or by contacting us.
@@ -671,6 +719,8 @@ Certain ClaimTract communications may be delivered by email, text message, or te
 Marketing and automated text or telephone communications are governed by the separate consent and disclosure you accept when signing up for those communications.
 
 You may withdraw applicable marketing consent using the instructions provided, including replying STOP to a text message where supported.
+
+ClaimTract texts adjusters only about their own account: sign-up verification codes, alerts about activity on their account, and replies to questions they ask. Text consent is optional and is never required to use or buy ClaimTract. Texts follow our Text Messaging Policy. We do not record telephone calls without telling everyone on the call first.
 
 Transactional communications concerning account security, billing, service operation, or legal notices may continue where legally permitted and necessary to administer your account.
 

@@ -1,12 +1,12 @@
 """Builds the legal pages from legal/*.md. Edit the .md, run this, push."""
 import re, html, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCS = [('terms','Terms of Use'),('privacy','Privacy Policy'),('data-processing','Data Processing Addendum'),('content-distribution','Content Distribution Authorization'),('keep-alive','Keep-Alive Service')]
+DOCS = [('terms','Terms of Use'),('privacy','Privacy Policy'),('data-processing','Data Processing Addendum'),('content-distribution','Content Distribution Authorization'),('keep-alive','Keep-Alive Service'),('homeowner-notice','Homeowner Notice'),('text-messaging','Text Messaging Policy'),('removal-requests','Removal Requests'),('reviews-policy','Reviews Policy')]
 CSS='body{margin:0;background:#0A0B0D;color:#F4F4F5;font:16px/1.65 Inter,sans-serif}.w{max-width:760px;margin:0 auto;padding:40px 22px 90px}h1{font-size:34px;margin:0 0 6px;letter-spacing:-.01em;line-height:1.15}h2{font-size:20px;margin:34px 0 8px;color:#F5A524}h3{font-size:16px;margin:22px 0 6px;color:#F4F4F5}p,li{color:#B8BCC4;margin:0 0 10px}ul,ol{padding-left:22px;margin:0 0 12px}a{color:#F5A524}strong{color:#F4F4F5}.nav{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:0 0 26px}.nav a{text-decoration:none}'
 def inline(t):
     t=html.escape(t,quote=False)
     t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)
-    t=re.sub(r'(Ezekiel@blogscoreboard\.com)',r'<a href="mailto:\1">\1</a>',t)
+    t=re.sub(r'(Ezekiel@blogscoreboard\.com|ezekiel@claimtract\.app)',r'<a href="mailto:\1">\1</a>',t)
     t=re.sub(r'(https://claimtract\.app)\b',r'<a href="\1">\1</a>',t)
     return t
 def title(s):

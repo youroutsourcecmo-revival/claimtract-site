@@ -2,8 +2,8 @@
 
 **Ezekiel Enterprises LLC — ClaimTract**
 
-Effective Date: November 24, 2026  
-Last Updated: November 24, 2026
+Effective Date: December 4, 2026  
+Last Updated: December 4, 2026
 
 ## 1. INTRODUCTION
 
@@ -102,6 +102,20 @@ ClaimTract does not require customers to submit unnecessary sensitive personal i
 Customers should redact Social Security numbers, financial account numbers, payment card information, medical information, passwords, and other highly sensitive details unless their submission is specifically necessary, lawful, and authorized.
 
 We do not intentionally request such information as a routine requirement for operating a public-facing adjuster website.
+
+### 3.3A Homeowners who use an adjuster's pages
+
+A homeowner may contact an adjuster through that adjuster's ClaimTract pages, for example by chatting, sending photos, asking a quick question, or opening a claim binder. Before the first message, the homeowner sees a short notice: she is talking with an AI assistant, not a person; it is not legal or insurance advice; and what she sends is shared with the adjuster who owns the page.
+
+We collect what she chooses to send, such as her name, contact details, messages, photos, documents, and claim details, and we show it to that adjuster so the adjuster can help her. We do not collect what she types until she presses send.
+
+Sending information to the adjuster and allowing her story to be used in marketing are two separate choices. Both boxes start unchecked. Her information is never used in marketing unless she checked the marketing box, and she can withdraw that permission at any time.
+
+The adjuster may see that someone is viewing the adjuster's pages, which pages are being read, and when a visitor returns.
+
+### 3.3B Homeowner removal requests
+
+Every article carries an "Is this your home? Request removal" link. A removal request takes the article down automatically, generally within one hour.
 
 ### 3.4 Payment information
 
@@ -229,6 +243,8 @@ We do not sell personal information as a standalone commercial product.
 
 We do not authorize the sale of customer-submitted homeowner claim information.
 
+**Text messaging.** Mobile phone numbers and text message opt-in consent are never sold, rented or shared with third parties or affiliates for their marketing or promotional purposes. Text messaging originator opt-in data and consent are not shared with any third parties, except service providers that deliver our messages. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help, or email ezekiel@claimtract.app.
+
 We may disclose information in the following circumstances.
 
 ### 5.1 Service providers
@@ -332,7 +348,7 @@ Those providers may process information according to their own applicable contra
 
 We seek to use providers and configurations appropriate for the service being delivered.
 
-However, we cannot make a blanket promise that every third-party provider uses identical retention, deletion, or model-training practices.
+Our main AI provider is used on paid business terms under which it does not use the information we send to train its models. Before homeowner messages are sent for AI processing, we remove details such as phone numbers, email addresses, and street addresses where we can. Automated removal is not perfect, and we do not promise that every identifying detail is removed.
 
 We will identify material providers and relevant processing arrangements through our service disclosures and applicable provider documentation.
 
@@ -361,7 +377,11 @@ You can control certain cookies through your browser settings.
 
 Disabling necessary cookies may affect the operation of the service.
 
-If we introduce advertising or third-party tracking technologies, we will update this policy and provide any required notices or choices.
+On our public pages (not inside the ClaimTract app), we record how visitors use the pages: taps, scrolling, which videos play and for how long, and which page sent them. We use an anonymous visitor ID and do not store IP addresses with this data. We may also use Google Analytics, Google Ads, the Meta Pixel and Microsoft Clarity. These measure visits, help us improve the pages, and may show our ads to people who visited before. Microsoft Clarity may record how a visit moves through the page (taps, scrolling, mouse movement); it masks text typed into forms.
+
+These advertising and analytics tools are never loaded on pages where a homeowner chats, uploads photos or documents, or opens a claim binder, and they are never used to send claim documents, financial information, or claim messages to anyone.
+
+You can opt out of Google Analytics at tools.google.com/dlpage/gaoptout, manage ad settings at adssettings.google.com and in your Facebook ad preferences, and block or delete cookies in your browser.
 
 ## 10. DATA RETENTION
 
@@ -393,6 +413,17 @@ We do not promise immediate deletion from every system or external destination.
 
 We will retain information only as permitted by applicable law and legitimate business needs.
 
+### 10.1 Retention schedule
+
+- Photos sent through "Get a quick answer": deleted twenty-four (24) hours after sending.
+- Homeowner chats, messages, and claim binders: kept while the adjuster's account is active, and deleted within one (1) year after the last activity, or sooner on a verified deletion request.
+- Sample pages built before an adjuster signs up: deleted if not claimed within thirty (30) days.
+- Adjuster account information: kept while the account is open and deleted within thirty (30) days after the account closes, except records we must keep by law.
+- Billing and tax records: kept as long as the law requires.
+- Security logs: kept for up to one (1) year.
+
+Verified deletion requests are completed within thirty (30) days.
+
 ## 11. DATA SECURITY
 
 We use reasonable administrative, technical, and organizational measures intended to protect information against unauthorized access, disclosure, alteration, and destruction.
@@ -414,7 +445,7 @@ You are responsible for safeguarding your login credentials and using appropriat
 
 You should notify us promptly if you believe your account has been compromised.
 
-We will investigate suspected security incidents and provide notices required by applicable law.
+We will investigate suspected security incidents and provide notices required by applicable law. If an incident affects an adjuster's homeowner records, we will tell that adjuster within seventy-two (72) hours of confirming it. We will notify affected individuals as Florida law requires, within thirty (30) days.
 
 ## 12. YOUR PRIVACY RIGHTS
 

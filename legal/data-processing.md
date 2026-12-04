@@ -2,7 +2,7 @@
 
 **Ezekiel Enterprises LLC**
 
-Effective Date: November 24, 2026
+Effective Date: December 4, 2026
 
 This Data Processing Addendum ("DPA") supplements the ClaimTract Terms of Use and Privacy Policy.
 
@@ -98,7 +98,7 @@ The customer is responsible for protecting account credentials and limiting acce
 
 ## 8. SECURITY INCIDENTS
 
-If ClaimTract becomes aware of a security incident involving Customer Data that requires notification under applicable law or this Addendum, we will investigate and provide notice as required.
+If ClaimTract confirms a security incident involving Customer Data, we will notify the affected customer within seventy-two (72) hours of confirming it, investigate, and provide any further notice the law requires.
 
 Where reasonably practicable, information provided may include:
 

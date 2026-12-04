@@ -1,8 +1,8 @@
 # ClaimTract Partner Program Terms
 
-Draft under attorney review. Last updated: December 2, 2026.
+Effective Date: December 4, 2026
 
-These terms describe how the ClaimTract partner program works. They are working drafts and will be replaced by the final versions once our attorneys finish their review.
+These terms describe how the ClaimTract partner program works.
 
 ## Part 1: Reseller Agreement (ClaimTract and partner)
 
