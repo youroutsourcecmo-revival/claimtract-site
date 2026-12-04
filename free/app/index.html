@@ -1276,7 +1276,7 @@ document.addEventListener('click',function(e){if(!R)return;var t=e.target.closes
  if(x==='fsave'){var v=document.getElementById('rfv').value.trim(),pr={};pr[FIELD]=FIELD==='memberships'?v.split(',').map(function(s){return s.trim()}).filter(Boolean):v;var mm=document.getElementById('rfm');mm.textContent='Saving...';
   api('PUT','/api/app/me',{profile:pr}).then(function(j){if(j.ok){hydrate(j);toast('Saved','It\'s on your website now.');back()}else mm.textContent=j.error||'Not saved. Try again.'});return}
  if(x==='lic'){var u2=document.getElementById('rlu').value.trim(),lm=document.getElementById('rlm');lm.textContent='Checking with the Florida DFS...';
-  api('POST','/api/app/license',{url:u2}).then(function(j){if(j.ok){lm.textContent='Verified. Your Trust card is live.';refresh(function(){toast('License verified',(j.license&&j.license.holder_name)||'You\'re all set.');render('license')})}else lm.textContent=j.error||'That didn\'t work. Try again.'});return}
+  api('POST','/api/app/license',{url:u2}).then(function(j){if(j.ok){if(j.needs_code){location.href='/api/app/license/code';return}lm.textContent='Verified. Your Trust card is live.';refresh(function(){toast('License verified',(j.license&&j.license.holder_name)||'You\'re all set.');render('license')})}else lm.textContent=j.error||'That didn\'t work. Try again.'});return}
  if(x==='signout'){api('POST','/api/app/signout').then(function(){ME=null;stack=[];render('signin');startGsi()});return}
 },true);
 
