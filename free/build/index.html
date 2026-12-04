@@ -97,8 +97,8 @@
 
   <section class="step" id="s4">
     <h2>Two quick agreements</h2>
-    <p class="sub">Both are required. Neither is ticked for you.</p>
-    <div class="consent"><label><input type="checkbox" id="c1"><span>I agree to receive texts and calls from ClaimTract at the number I gave, about my free page and about ClaimTract. Messages and calls may be automated or AI-assisted. Message and data rates may apply. Reply STOP to opt out at any time. Agreeing is not required to buy anything.</span></label></div>
+    <p class="sub">The first is optional. The second is required. Neither is ticked for you.</p>
+    <div class="consent"><label><input type="checkbox" id="c1"><span>Optional: text me my sign-up code and alerts about my ClaimTract account at the number I gave. Msg &amp; data rates may apply. Message frequency varies. Reply STOP to opt out, HELP for help. Consent is not required to use or buy ClaimTract. <a href="/text-messaging/" target="_blank" rel="noopener">Text policy</a></span></label></div>
     <div class="consent"><label><input type="checkbox" id="c2"><span>I agree to the <a href="/terms/" target="_blank" rel="noopener">terms of use</a>, <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>, <a href="/data-processing/" target="_blank" rel="noopener">data processing addendum</a> and <a href="/content-distribution/" target="_blank" rel="noopener">content distribution authorization</a>.</span></label></div>
     <div class="err" id="e3"></div>
     <div class="nav"><button class="btn ghost" data-go="3">Back</button><button class="btn" data-go="5">See my page</button></div>
@@ -257,7 +257,7 @@ function val2(){var m=[];['fn','ln','ph','em','ci','st','lic'].forEach(function(
  var lk=linkList();if(lk.bad){e.textContent='Each link needs a short name and a web address that starts with https. Fix or clear the row.';return false}
  var sc=socials();if(sc.bad){e.textContent='That '+sc.bad.n+' link does not look right. Paste the full web address from your browser, or clear the box.';return false}
  e.textContent='';return true}
-function val3(){var e=$('e3');if(!$('c1').checked||!$('c2').checked){e.textContent='Please tick both boxes to continue.';return false}e.textContent='';return true}
+function val3(){var e=$('e3');if(!$('c2').checked){e.textContent='Please tick the second box to continue.';return false}e.textContent='';return true}
 document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var n=+b.dataset.go,cur=document.querySelector('section.step.on').id.slice(1);
  if(n>+cur){if(+cur===3&&!val2())return;if(+cur===4&&!val3())return}
  go(n)}});
@@ -386,7 +386,7 @@ $('approve').onclick=function(){
  ids.forEach(function(id){var el=$(id);if(el&&el.value&&el.value.trim())F[id]=el.value.trim()});
  if(S.lid)F.call_id=S.lid;if(S.ref)F.referred_by=S.ref;try{F.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
  var langs=[].slice.call(document.querySelectorAll('#lgs input:checked')).map(function(x){return x.value});
- var consent={c1:$('c1').checked,c2:$('c2').checked,consent_time:new Date().toISOString(),consent_version:'2026-11-19-page-v1',consent_text:$('c1').nextElementSibling.textContent.trim()};
+ var consent={c1:$('c1').checked,c2:$('c2').checked,consent_time:new Date().toISOString(),consent_version:'2026-12-04-page-v2',consent_text:$('c1').nextElementSibling.textContent.trim()};
  var body={fields:F,tpl:S.tpl,voice:S.voice||'thorough',bgv:S.bgv||undefined,specs:S.spec||[],langs:langs,consent:consent};if(S.acc)body.acc=S.acc;if(TEST)body.test=true;
  var tok,res;
  api('/api/pages/draft',body).then(function(j){
