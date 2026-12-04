@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Messages and Live mockup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#E9E7E1;font-family:Inter,system-ui,-apple-system,sans-serif;color:#141414}
+.wrap{display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:24px;flex-wrap:wrap}
+.lab{font:800 14px Inter,sans-serif;text-align:center;margin:0 0 8px;color:#555}
+.ph{width:390px;height:844px;background:#fff;border-radius:44px;border:10px solid #111;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.st{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:700 14px Inter,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 6px}
+.top h1{margin:0;font:800 26px Inter,sans-serif}.top .ic{width:40px;height:40px;border-radius:50%;background:#F4F3EF;display:grid;place-items:center;font-size:17px}
+.srch{margin:4px 16px 8px;height:40px;border-radius:12px;background:#F4F3EF;display:flex;align-items:center;padding:0 12px;color:#888;font-size:15px;gap:8px}
+.chips{display:flex;gap:6px;padding:0 16px 8px}.chips a{min-height:40px;padding:0 14px;border-radius:20px;display:flex;align-items:center;gap:6px;font:700 14px Inter,sans-serif;background:#F4F3EF;color:#333}.chips a.on{background:#141414;color:#fff}
+.chips i{font-style:normal;min-width:20px;height:20px;border-radius:10px;background:#E5484D;color:#fff;font-size:13px;display:grid;place-items:center;padding:0 5px}
+.chips a.cl i{background:#E8A400}
+.row{display:flex;gap:10px;padding:10px 16px 10px 8px;border-bottom:1px solid #F0EEE8;align-items:flex-start}
+.dotc{width:58px;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:6px}
+.dot{width:12px;height:12px;border-radius:50%}.dot.r{background:#E5484D}.dot.y{background:#E8A400}.dot.g{background:#2E9E5B}
+.dotc small{font:700 13px Inter,sans-serif;color:#E5484D}.dotc small.y{color:#A67500}.dotc small.g{color:#2E7D32}
+.bd{flex:1;min-width:0}.l1{display:flex;justify-content:space-between;gap:8px}.l1 b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l1 span{font-size:13px;color:#888;flex:none}
+.pv{font-size:14px;color:#555;line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.unr .l1 b{font-weight:800}.unr .pv{color:#222}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:78px;border-top:1px solid #eee;background:#fff;display:flex;padding-bottom:20px}
+.tabs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 13px Inter,sans-serif;color:#888;position:relative;gap:2px}.tabs div span{font-size:20px}
+.tabs div.on{color:#141414}.tabs em{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#E5484D;color:#fff;font:700 13px/18px Inter,sans-serif;text-align:center;font-style:normal;padding:0 4px}
+.tabs em.g{background:#2E9E5B}
+.livehd{padding:0 16px 8px;font-size:13px;color:#666}
+.typing{font-size:13px;color:#2E7D32;font-weight:700}
+.lock{background:linear-gradient(160deg,#3A4A63,#1A2230)}
+.lock .time{color:#fff;text-align:center;font:300 72px Inter,sans-serif;margin-top:40px}.lock .date{color:#dfe6f0;text-align:center;font:600 16px Inter,sans-serif}
+.nt{margin:12px 12px 0;background:rgba(255,255,255,.88);border-radius:18px;padding:10px 12px;display:flex;gap:10px}
+.nt .ap{width:38px;height:38px;border-radius:9px;background:#F5A524;flex:none;display:grid;place-items:center;font:900 15px Inter,sans-serif}
+.nt b{font-size:14px}.nt p{margin:2px 0 0;font-size:14px;line-height:1.3;color:#222}.nt .tg{font-size:13px;color:#666;float:right}
+.nt .red{color:#C62828;font-weight:800}
+.note{max-width:1260px;margin:0 auto 30px;font-size:15px;line-height:1.5;color:#333;padding:0 24px}
+</style></head><body>
+<div class="wrap">
+
+ <div><p class="lab">Messages (All): red = lead, yellow = client</p>
+ <div class="ph">
+  <div class="st"><span>2:46</span><span>●●● 5G</span></div>
+  <div class="top"><h1>Messages</h1><div class="ic">✎</div></div>
+  <div class="srch">🔍 Search every conversation</div>
+  <div class="chips"><a class="on">All</a><a>My People <i>2</i></a><a class="cl">Clients <i>1</i></a></div>
+  <div class="row unr"><div class="dotc"><div class="dot r"></div><small>Lead</small></div><div class="bd"><div class="l1"><b>Mike Alvarez</b><span>2:41 PM</span></div><div class="pv">Hey Cedric, can you call me? There's a stain by the air handler closet I never noticed.</div></div></div>
+  <div class="row unr"><div class="dotc"><div class="dot r"></div><small>Lead</small></div><div class="bd"><div class="l1"><b>Dana Whitfield</b><span>1:58 PM</span></div><div class="pv">Sent 3 photos · Is this something you'd look at?</div></div></div>
+  <div class="row unr"><div class="dotc"><div class="dot y"></div><small class="y">Client</small></div><div class="bd"><div class="l1"><b>Sally Johnson</b><span>2:16 PM</span></div><div class="pv">Friday works. Do I need to be home?</div></div></div>
+  <div class="row"><div class="dotc"></div><div class="bd"><div class="l1"><b>Robert King</b><span>Yesterday</span></div><div class="pv">Thanks, I scanned the letter into my binder.</div></div></div>
+  <div class="row"><div class="dotc"></div><div class="bd"><div class="l1"><b>Maria Lopez</b><span>Wednesday</span></div><div class="pv">Esther: I've let Cedric know. He'll see this when he's back.</div></div></div>
+  <div class="row"><div class="dotc"></div><div class="bd"><div class="l1"><b>Tom Becker</b><span>11/27/26</span></div><div class="pv">Got it, see you then.</div></div></div>
+  <div class="tabs"><div><span>●</span>Live<em class="g">2</em></div><div class="on"><span>💬</span>Messages<em>3</em></div><div><span>📅</span>Schedule</div><div><span>🧰</span>Tools</div></div>
+ </div></div>
+
+ <div><p class="lab">Live: Esther talking with someone right now</p>
+ <div class="ph">
+  <div class="st"><span>2:46</span><span>●●● 5G</span></div>
+  <div class="top"><h1>Live</h1><div class="ic">⚙</div></div>
+  <div class="livehd">People on your pages right now. Esther is talking with them.</div>
+  <div class="row unr"><div class="dotc"><div class="dot g"></div><small class="g">Now</small></div><div class="bd"><div class="l1"><b>Visitor in Orlando</b><span>3 min</span></div><div class="pv">On "Water damage on my ceiling" · asked about a stain that came back after cleaning</div><div class="typing">Esther is replying…</div></div></div>
+  <div class="row unr"><div class="dotc"><div class="dot g"></div><small class="g">Now</small></div><div class="bd"><div class="l1"><b>Linda (left her name)</b><span>7 min</span></div><div class="pv">On "A pipe burst in my house" · sent 2 photos</div></div></div>
+  <div class="row"><div class="dotc"></div><div class="bd"><div class="l1"><b>Visitor in Kissimmee</b><span>left 12 min ago</span></div><div class="pv">Read "Roof damaged in a storm" · didn't chat</div></div></div>
+  <div class="tabs"><div class="on"><span>●</span>Live<em class="g">2</em></div><div><span>💬</span>Messages<em>3</em></div><div><span>📅</span>Schedule</div><div><span>🧰</span>Tools</div></div>
+ </div></div>
+
+ <div><p class="lab">Phone locked: a lead says the adjuster's name</p>
+ <div class="ph lock">
+  <div class="st" style="color:#fff"><span></span><span>●●● 5G</span></div>
+  <div class="time">2:46</div><div class="date">Friday, December 4</div>
+  <div class="nt"><div class="ap">CT</div><div style="flex:1"><span class="tg">now</span><b><span class="red">New lead</span> · Mike Alvarez</b><p>Hey Cedric, can you call me? There's a stain by the air handler closet I never noticed.</p></div></div>
+  <div class="nt"><div class="ap">CT</div><div style="flex:1"><span class="tg">30m ago</span><b>Client · Sally Johnson</b><p>Friday works. Do I need to be home?</p></div></div>
+ </div></div>
+
+</div>
+<p class="note">Draft mockup for review. My People and Clients are filters inside Messages, not separate tabs. Red rows sort to the top, then yellow, then everyone else by time. The bottom tabs shown (Live, Messages, Schedule, Tools) are placeholders for this picture.</p>
+</body></html>
