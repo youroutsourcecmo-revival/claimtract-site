@@ -694,11 +694,23 @@ html.inph .drill-flag{display:none}
 .sf-nt b{font-size:14px;color:#141414}.sf-nt p{margin:2px 0 0!important;font-size:14px!important;line-height:1.35!important;color:#222!important}
 .sf-ago{float:right;font-size:13px;color:#666}.sf-red{color:#C62828}
 </style>
+<style id="sf-bgv-css">
+.sf-bgv{position:relative;overflow:hidden}.sf-bgv>.sf-w{position:relative;z-index:1}
+.sf-bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#sf-hero .sf-bgvid{filter:brightness(.42)}
+.sf-door{min-height:100svh;display:flex;align-items:center;background:#111}
+.sf-door .sf-bgvid{object-position:50% 30%;filter:brightness(.5)}
+.sf-dw{display:flex!important;flex-direction:column;align-items:center;text-align:center;max-width:460px!important;margin:0 auto}
+.sf-door p{color:#fff!important;font-size:17px!important;line-height:1.45!important}
+.sf-door .sf-nt p{color:#222!important;font-size:14px!important}
+.sf-door .sf-dw{padding-right:0!important;width:min(460px,100%)}
+.sf-door .sf-lock{width:100%;background:rgba(20,28,40,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+</style>
 </head>
 <body><script>if(window.top!==window.self&&/[?&]inph=1/.test(location.search))document.documentElement.classList.add("inph")</script><div class="drill-flag">DRAFT · STORY PAGE WITH EZEKIEL'S VIDEO AND ALEX'S CARD<span class="dvsw" role="tablist" aria-label="View"><button type="button" class="on" data-d="dt">DESKTOP</button><button type="button" data-d="ip">&#8599; IPHONE WINDOW</button></span></div>
 <script>(function(){if(/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)||/iP(hone|ad|od)/.test(navigator.userAgent))document.documentElement.classList.add('saf')})();</script>
 
-<section class="sf sf-dk" id="sf-hero"><div class="sf-w">
+<section class="sf sf-dk sf-bgv" id="sf-hero"><video class="sf-bgvid" autoplay muted loop playsinline preload="auto" poster="/assets/bg-ceiling.jpg"><source src="/assets/bg-ceiling.webm" type="video/webm"><source src="/assets/bg-ceiling.mp4" type="video/mp4"></video><div class="sf-w">
  <div class="sf-tx"><p class="sf-eb">FOR FLORIDA PUBLIC ADJUSTERS</p>
   <h1>They're already looking for help. They're just not looking for you.</h1>
   <p class="sf-sub">When a homeowner has a claim problem, she doesn't search for a public adjuster. She searches for the problem she's staring at, and she finds everyone but you.</p>
@@ -739,12 +751,15 @@ html.inph .drill-flag{display:none}
   <p>Generic articles don't make anyone call. Still, making one yours takes a minute: open the article, tap talk, say how you'd handle it, and it rewrites itself to your view. Which one would you talk about first?</p>
   <p>It's freemium, and you can start today.</p>
   <p>Nobody searches for a public adjuster. They search "my water heater leaked." Those questions are what you can rank for, and Google decides who ranks. But findable comes first: when a homeowner searches your name, or a question you've answered, your page is there to come up. You may rank, but you'll definitely become findable. Wouldn't you rather have an address than an empty spot?</p>
+</div>
+ <div class="sf-fn" aria-hidden="true"><div class="sf-pl">Pillar article</div><div class="sf-ch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-bs">YOUR NAME &middot; YOUR LICENSE</div><div class="sf-tg3"><span>Facebook</span><span>Instagram</span><span>Google Business</span></div></div>
+</div></section>
+<section class="sf sf-bgv sf-door" id="sf-door"><video class="sf-bgvid" autoplay muted loop playsinline preload="metadata" poster="/assets/story-door.jpg"><source src="/assets/story-door.mp4" type="video/mp4"></video><div class="sf-w sf-dw">
   <div class="sf-lock" aria-label="Your phone lights up with a new lead and a client message"><div class="sf-lk-t">2:46</div>
    <div class="sf-nt"><b class="sf-ap">CT</b><div><span class="sf-ago">now</span><b><span class="sf-red">New lead</span> &middot; Mike Alvarez</b><p>Hey <span class="sf-fn1">Cedric</span>, can you call me? There's a stain by the air handler closet I never noticed.</p></div></div>
    <div class="sf-nt"><b class="sf-ap">CT</b><div><span class="sf-ago">30m ago</span><b>Client &middot; Sally Johnson</b><p>Friday works. Do I need to be home?</p></div></div>
   </div>
-  <p><b>Your site is already built,</b> with your name and license number on it. Want to see it?</p><a class="sf-go" href="/free/bridge/">See my site &rarr;</a></div>
- <div class="sf-fn" aria-hidden="true"><div class="sf-pl">Pillar article</div><div class="sf-ch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-bs">YOUR NAME &middot; YOUR LICENSE</div><div class="sf-tg3"><span>Facebook</span><span>Instagram</span><span>Google Business</span></div></div>
+  <p><b>Your site is already built,</b> with your name and license number on it. Want to see it?</p>  <a class="sf-go" href="/free/bridge/">See my site &rarr;</a>
 </div></section>
 <div id="sf-end"><p>ClaimTract &middot; Built for Florida public adjusters</p></div>
 <section class="hero sf-old" id="hero">
