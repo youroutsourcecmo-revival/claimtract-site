@@ -92,7 +92,7 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#0F
 .ctWide .ctRoot{max-width:none!important;min-height:0!important}.ctId{display:none}@media(min-width:760px){.ctWide .ctHdRow{display:none!important}.ctWide .ctDock{display:grid!important;grid-template-columns:minmax(220px,280px) 1fr;column-gap:32px;row-gap:0!important;align-items:center;background:#17212B;padding:26px 28px 0!important}.ctWide .ctId{display:block}.ctWide:not(.ctShow) .ctDock{padding-bottom:26px!important}.ctWide .ctDock>.ctBelow{grid-column:1/-1;margin:24px -28px 0!important}.ctWide .ctDock .ctVid{max-width:none!important}.ctWide .ctHead{gap:10px!important;padding:34px 24px 26px!important}.ctWide .ctEye{font-size:14px!important;letter-spacing:.18em!important}.ctWide .ctH1{font-size:38px!important;font-weight:800!important;line-height:1.15!important;letter-spacing:-.01em}.ctWide .ctSub{font-size:19px!important;line-height:1.5!important;max-width:680px;color:#3F4954!important}.ctWide .ctDr button[role=checkbox]{min-height:46px!important}.ctWide .ctDr button[role=checkbox] span:last-child{font-size:15.5px!important}.ctWide .ctDock>div:has(> .ctVid){border-radius:12px;overflow:hidden}}.ctWide button[aria-label="Share"]{display:none!important}.ctWide:not(.ctShow) .ctBelow{display:none!important}.ctWide.ctShow .ctBelow{animation:ctFade .8s ease both}
 @media(min-width:760px){.ctWide .ctVid{max-width:640px;margin:0 auto}.ctWide div:has(> .ctVid){background:#17212B}.ctWide .ctList{display:grid!important;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start;padding:14px 22px!important}.ctWide .ctList>*:not(.ctDr){grid-column:1/-1}}
 @media(min-width:1000px){.ctWide .ctList{grid-template-columns:1fr 1fr 1fr}}
-@keyframes ctIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ctNtDown{to{opacity:0;transform:translateY(14px)}}@keyframes ctIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </helmet>
 <div class="ctRoot" data-chat="{{chatOn}}" style="width:100%;max-width:480px;margin:0 auto;min-height:100vh;box-sizing:border-box;background:{{pageBg}};transition:background 0.5s ease;font-family:Inter,system-ui,sans-serif;color:#17212B;display:flex;flex-direction:column">
@@ -347,7 +347,7 @@ Public Adjuster</a>
 </button>
 </div>
 <sc-if value="{{ntOn}}" hint-placeholder-val="{{ true }}">
-<div style="font-size:13px;line-height:16px;color:#8B939C;text-align:center;padding:0 2px;margin-top:-2px">AI, not a person. Not legal or insurance advice. Shared with Cedric. Sending means you agree. <button onClick="{{ntTog}}" aria-expanded="{{ntExp}}" style="border:0;background:transparent;color:#5A6470;font:inherit;font-size:13px;text-decoration:underline;padding:12px 6px;margin:-12px 0;cursor:pointer">Details</button></div>
+<div style="font-size:13px;line-height:16px;color:#8B939C;text-align:center;padding:0 2px;margin-top:-2px;animation:ctNtDown .45s ease 2.55s forwards">AI with a human in the loop. Not legal or insurance advice. Shared with Cedric. Sending means you agree. <button onClick="{{ntTog}}" aria-expanded="{{ntExp}}" style="border:0;background:transparent;color:#5A6470;font:inherit;font-size:13px;text-decoration:underline;padding:12px 6px;margin:-12px 0;cursor:pointer">Details</button></div>
 <sc-if value="{{ntOpen}}" hint-placeholder-val="{{ false }}">
 <div style="font-size:13px;line-height:18px;color:#3F4852;background:#F4F6F5;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px">
 <div><b>Who sees your chat:</b> Cedric and his firm.</div>
@@ -913,7 +913,7 @@ class Component extends DCLogic {
       anim: s.soft ? 'ctIn 0.35s ease both' : 'none',
       askD: s.soft ? '1.3s' : '0s',
       otherD: s.soft ? (2.8 + 6 * 1.5) + 's' : '0s',
-      ntOn: !GUIDE && !(s.thread || []).some((m) => m && m.me), ntOpen: !!s.ntOpen, ntExp: s.ntOpen ? 'true' : 'false', ntTog: () => this.setState({ ntOpen: !this.state.ntOpen }), optOut: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), optTog: () => { try { const on = localStorage.getItem('ct_noimprove') !== '1'; localStorage.setItem('ct_noimprove', on ? '1' : '0'); } catch (e) {} this.setState({ optT: Date.now() }); }, typing: !!s.typing, notTyping: !s.typing, busy: !!s.busy, ready: !s.busy, barOp: s.busy ? '0.45' : '1',
+      ntOn: (this._ntT || (this._ntT = setTimeout(() => { if (!this.state.ntOpen) this.setState({ ntGone: true }); }, 3000)), !GUIDE && !s.ntGone && !(s.thread || []).some((m) => m && m.me)), ntOpen: !!s.ntOpen, ntExp: s.ntOpen ? 'true' : 'false', ntTog: () => this.setState({ ntOpen: !this.state.ntOpen }), optOut: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), optTog: () => { try { const on = localStorage.getItem('ct_noimprove') !== '1'; localStorage.setItem('ct_noimprove', on ? '1' : '0'); } catch (e) {} this.setState({ optT: Date.now() }); }, typing: !!s.typing, notTyping: !s.typing, busy: !!s.busy, ready: !s.busy, barOp: s.busy ? '0.45' : '1',
       setSoft: () => this.setState({ soft: true }),
       setSnap: () => this.setState({ soft: false }),
       softBd: s.soft ? '#0F766E' : '#D5D9DD', softBg: s.soft ? '#E6F2F0' : '#FFFFFF',
