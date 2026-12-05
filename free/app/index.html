@@ -1307,13 +1307,7 @@ document.addEventListener('click',function(e){if(!R)return;var t=e.target.closes
  if(a==='plan'){e.stopPropagation();e.preventDefault();var p=t.dataset.p,u=p==='plus'?(window.CT_PRO_LINK||''):STRIPE_CT;track('upgrade_tap',{badge:'plan_'+p});
   if(!u){toast('One moment','Pro checkout is being switched on. Try again shortly, or start with ClaimTract for $1.');return}
   var fu=u+(u.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(ME.adjuster.id)+(ME.adjuster.email?'&prefilled_email='+encodeURIComponent(ME.adjuster.email):'');
-  if(p==='plus'){window.open(fu,'_blank');return}
-  /* founder: the server holds the 40-seat count (row 15); old direct link only if the route isn't live yet */
-  var fw=window.open('about:blank','_blank'),off=t.dataset.yr?'founder-yearly':'founder',gu='/api/app/upgrade/go?offer='+off;
-  fetch(gu,{credentials:'include',redirect:'manual'}).then(function(r){
-   if(r.type==='opaqueredirect'||r.status===302||r.status===303){if(fw)fw.location=gu;else location.href=gu;return}
-   if(r.status===409){if(fw)fw.close();r.json().catch(function(){return {}}).then(function(j){toast(j&&j.error==='founder_full'?'The 40 founder seats are taken':'Founder seat not available',j&&j.error==='founder_full'?'Pro is still open, with everything Founders get.':'Your account already used its founder seat. Pro is open to you.');go('plans')});return}
-   if(fw)fw.location=fu;else location.href=fu}).catch(function(){if(fw)fw.location=fu;else location.href=fu});return}
+  window.open(fu,'_blank');return}
   if(cur&&cur.dataset.v==='asst'){clearTimeout(window.__asT);window.__asT=setTimeout(function(){api('PUT','/api/app/me',{settings:{assistant_name:String(asst.n||'').slice(0,40),assistant_look:String(asst.a==null?'':asst.a).slice(0,40)}})},600)}
  if(x==='avail'){var nv=!(ME.settings&&ME.settings.available_now);api('PUT','/api/app/me',{settings:{available_now:nv}}).then(function(j){if(j.ok){hydrate(j);render('home');toast(nv?'You\'re showing as available':'Badge off',nv?'Homeowners see the green badge on your website.':'The badge is hidden on your website.')}else toast('Not saved',j.error||'Try again.')});return}
  if(x==='retry'){boot();return}
