@@ -1681,7 +1681,7 @@ w.querySelectorAll('button').forEach(function(b){b.onclick=function(){set(b.data
 var cur=null;function sec(){var best=null,bd=1e9;document.querySelectorAll('section[id]').forEach(function(s){if(s.hidden)return;var d=Math.abs(s.getBoundingClientRect().top-50);if(d<bd){bd=d;best=s.id}});return best}
 function send(){var id=sec();if(id&&id!==cur){cur=id;try{bc&&bc.postMessage({sec:id,path:location.pathname})}catch(x){}}}
 var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(send,200)},{passive:true});setInterval(function(){cur=null;send()},4000);
-var win=null;w.querySelector('[data-d=ip]').onclick=function(){win=window.open('/draft/phone/','ctPhone','popup=yes,width=470,height=980');if(win)try{win.focus()}catch(x){}setTimeout(function(){cur=null;send()},1500)};
+var win=null;w.querySelector('[data-d=ip]').onclick=function(){win=window.open('/draft/phone/?src='+encodeURIComponent(location.pathname)+'&q='+encodeURIComponent(location.search.replace(/^\?/,'')),'ctPhone','popup=yes,width=470,height=980');if(win)try{win.focus()}catch(x){}setTimeout(function(){cur=null;send()},1500)};
 w.querySelector('[data-d=dt]').onclick=function(){try{win&&win.close()}catch(x){}};})();
 </script><style id="d2css">.d2-in{display:flex;flex-direction:column;gap:4px;max-width:560px;margin:10px 0 14px;padding:12px 14px;border-left:4px solid #F5A524;background:rgba(245,165,36,.10);border-radius:10px}
 .d2-in b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B4570F}.d2-in span{font-size:15px;line-height:1.5;color:inherit}
