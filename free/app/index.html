@@ -1559,6 +1559,7 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==='
   var k=b.dataset.go?'go:'+b.dataset.go:b.dataset.act?'act:'+b.dataset.act:b.dataset.tog?'toggle:'+b.dataset.tog:'';lg('tap',(k?k+' ':'')+(b.getAttribute('aria-label')||b.textContent||'').replace(/\s+/g,' ').trim().slice(0,40))},true);
 
  function isF(){return !R||!!(ME&&(ME.plan==='founder'||ME.founder||ME.plan_founder||(ME.settings&&ME.settings.founder)))}
+ window.isF=isF; /* the cancel block below is a separate closure and calls this */
  function device(){var n=navigator,c=n.connection||{};return {screen:(cur&&cur.dataset?cur.dataset.v:'')||'',stack:stack.slice(-5),ua:n.userAgent,size:innerWidth+'x'+innerHeight,theme:THEME+(tog.lt?'/light':'/dark'),online:n.onLine,net:c.effectiveType||'',lang:n.language,plan:(ME&&ME.plan)||'free',demo:!R,when:new Date().toISOString()}}
  function packet(kind,msg){return {kind:kind,founder:isF(),message:String(msg||'').trim().slice(0,2000),log:{device:device(),events:LOG.slice()}}}
 

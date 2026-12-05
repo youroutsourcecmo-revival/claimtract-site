@@ -21,7 +21,7 @@
       var l = j.lesson, h = '<div class="card">' + H.head('Lesson', 'less', 'Read it, or tap Listen. Tap Done when you have finished.') + H.row(l.title, '') +
         '<p class="mu" data-user>' + l.minutes + ' min' + (l.draft ? ', draft' : '') + (l.published ? '' : ', hidden') + '</p>' + (l.video_url ? embed(l.video_url) : '') +
         l.body.split(/\n\s*\n/).map(function (p) { return '<p data-user>' + esc(p) + '</p>'; }).join('') +
-        '<div class="row2"><button data-sx="c-listen">' + (C.speaking ? 'Stop' : 'Listen') + '</button><button class="' + (l.done ? '' : 'go') + '" data-sx="c-done">' + (l.done ? 'Done, undo' : 'Done') + '</button><button data-sx="c-back">Lessons</button>' + (j.owner ? '<button data-sx="c-edit">' + (C.editing ? 'Close edit' : 'Edit') + '</button>' : '') + '</div></div>';
+        '<div class="row2"><button class="' + (l.done ? '' : 'go') + '" data-sx="c-done">' + (l.done ? 'Done, undo' : 'Done') + '</button><button data-sx="c-back">Lessons</button>' + (j.owner ? '<button data-sx="c-edit">' + (C.editing ? 'Close edit' : 'Edit') + '</button>' : '') + '</div></div>';
       if (j.owner && C.editing) {
         h += '<div class="card">' + H.head('Edit lesson', 'edl', 'Changes save when you tap Save. Hidden lessons are not shown to adjusters.') +
           '<input data-sx-f="c_title" aria-label="Title" maxlength="120" value="' + esc(val('c_title', l.title)) + '">' +
