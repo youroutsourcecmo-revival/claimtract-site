@@ -1,0 +1,165 @@
+/* ClaimTract Set up: the one place the adjuster sets everything up (Ezekiel 12/5).
+   Photo, name and license, logo, hours, service area, his four videos (each script flips open,
+   he records it on camera, hits Send, and it attaches), Get found kit, Google account, assistant.
+   Real mode posts to /api/app/me/photo and /api/app/me/video/<slot>; the sample keeps it on this device. */
+(function () {
+  'use strict';
+  var C = window.__ct; if (!C || !C.reg) return;
+  function st() { try { return C.state() || {}; } catch (e) { return {}; } }
+  function real() { var s = st(); return !!(s.R && s.ME) && !/[?&]demo=/.test(location.search); }
+  function me() { return st().ME || null; }
+  function first() { var m = me(), n = m && m.profile && (m.profile.first_name || (m.profile.name || '').split(' ')[0]); return n || 'Cedric'; }
+  function full() { var m = me(), p = m && m.profile; return (p && (p.name || ((p.first_name || '') + ' ' + (p.last_name || '')).trim())) || 'Cedric Moore'; }
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function toast(t, m) { var el = document.getElementById('sutoast'); if (!el) { el = document.createElement('div'); el.id = 'sutoast'; (document.getElementById('app') || document.body).appendChild(el); } el.innerHTML = '<b>' + esc(t) + '</b><span>' + esc(m || '') + '</span>'; el.className = 'on'; clearTimeout(el._t); el._t = setTimeout(function () { el.className = ''; }, 2600); }
+
+  var SLOTS = [
+    { k: 'intro', t: 'Before the visit', where: 'Plays on your before-the-visit card and at the top of your website', len: '30 seconds',
+      s: function () { return 'Hi, I\'m ' + full() + ', a Florida licensed public adjuster. I work for you, not the insurance company. The inspection is free, there\'s no obligation, and nothing comes out of your pocket. I\'ll see you soon.'; } },
+    { k: 'thanks', t: 'After the visit', where: 'Plays on your thank-you card after every appointment', len: '15 seconds',
+      s: function () { return 'Thank you for having me today. Please share this with every homeowner you know.'; } },
+    { k: 'testimonial', t: 'Ask for a testimonial', where: 'You send it to a client\'s binder when the claim goes well', len: '20 seconds',
+      s: function () { return 'Thank you for trusting me with your claim. Would you record a short video on your phone and say how it went? Just tap the button under this video.'; } },
+    { k: 'welcome', t: 'Welcome to my website', where: 'Sits on your website for anyone reading your pages', len: '45 seconds',
+      s: function () { return 'I\'m a Florida licensed public insurance adjuster. I specialize in helping homeowners get what they actually deserve when they\'re dealing with an insurance loss. Look around, read the answers, and if something here sounds like your house, send me a photo.'; } }
+  ];
+  function vidDone(k) { var m = me(); if (m && m.videos && m.videos[k]) return true; return ls('ct_su_vid_' + k) === '1'; }
+  function photoSrc() { var m = me(); return (m && m.profile && m.profile.photo_url) || window.__suPhoto || ls('ct_su_photo') || '/assets/cedric-headshot.jpg'; }
+  function hasPhoto() { var m = me(); return !!((m && m.profile && m.profile.photo_url) || window.__suPhoto || ls('ct_su_photo') || !real()); }
+  function gfDone() { try { var v = JSON.parse(ls(real() ? 'ct_gfk_' + me().adjuster.id : 'ct_gfk_demo') || 'null'); if (Array.isArray(v)) return v.filter(Boolean).length; } catch (e) {} return real() ? 0 : 2; }
+
+  function items() {
+    var m = me(), lic = m && m.license, logo = !!window.__logo || !!(m && m.profile && m.profile.logo_url);
+    var vids = SLOTS.filter(function (x) { return vidDone(x.k); }).length;
+    return [
+      { id: 'photo', t: 'Your photo', d: hasPhoto() ? 'On your website, cards and QR' : 'Homeowners want to see who is coming', ok: hasPhoto() },
+      { id: 'lic', t: 'Name and license', d: lic && lic.number ? full() + ' · ' + lic.number + ' · verified' : (real() ? 'Not verified yet' : full() + ' · W123456 · verified'), ok: real() ? !!(lic && lic.verified_at) : true, go: 'edit' },
+      { id: 'logo', t: 'Your logo', d: logo ? 'Added' : 'Optional · your initials show until you add one', ok: logo, go: 'logo' },
+      { id: 'hours', t: 'Working hours', d: (m && m.profile && m.profile.hours) || 'Mon to Fri, 9 AM to 5 PM', ok: real() ? !!(m && m.profile && m.profile.hours) : true, go: 'hours' },
+      { id: 'area', t: 'Service area', d: (m && m.profile && (m.profile.service_area || m.profile.city)) || (real() ? 'Add the counties you work' : 'Duval, St. Johns, Clay'), ok: real() ? !!(m && m.profile && (m.profile.service_area || m.profile.city)) : true, go: 'edit' },
+      { id: 'vids', t: 'Your videos', d: vids + ' of 4 recorded · you talk, it attaches', ok: vids === 4 },
+      { id: 'found', t: 'Get found on Google', d: gfDone() + ' of 5 steps', ok: gfDone() >= 5, go: 'found' },
+      { id: 'google', t: 'Google account', d: 'Your Meet links and calendar', ok: real() ? !!(m && m.google) : true, go: 'edit' },
+      { id: 'asst', t: 'Your assistant', d: 'Pick her look and name', ok: true, go: 'asst' }
+    ];
+  }
+  var open = null, rec = null;
+
+  function slotHtml(x) {
+    var on = open === 'v:' + x.k, done = vidDone(x.k);
+    var h = '<div class="sui' + (on ? ' on' : '') + '"><div class="suh" data-su="v:' + x.k + '"><i class="suk' + (done ? ' ok' : '') + '">' + (done ? '&#10003;' : '') + '</i><div><b>' + x.t + '</b><small>' + (done ? 'Recorded · ' : '') + x.where + '</small></div><span class="suc">&#8250;</span></div>';
+    if (on) {
+      h += '<div class="sub"><p class="sus">Say this, or say it your way. About ' + x.len + '.</p><div class="sutp">' + esc(x.s()) + '</div>' +
+        '<div class="suv" id="suv-' + x.k + '" hidden><video playsinline muted></video><div class="sutl"></div></div>' +
+        '<div class="sua" id="sua-' + x.k + '"><button class="cta" data-surec="' + x.k + '">&#9679; ' + (done ? 'Record it again' : 'Record it') + '</button></div></div>';
+    }
+    return h + '</div>';
+  }
+  function view() {
+    var L = items(), n = L.filter(function (i) { return i.ok; }).length;
+    var h = '<div class="card" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">' + (n === L.length ? 'You\'re all set, ' : 'Let\'s finish, ') + esc(first()) + '</b><span style="font-size:11px;color:var(--mu)">' + n + ' of ' + L.length + ' done</span></div><div class="subar"><i style="width:' + Math.round(n / L.length * 100) + '%"></i></div><small style="display:block;margin-top:6px;color:var(--mu);font-size:10.5px">Everything you set up lives here. Change anything, any time.</small></div>';
+    h += '<div class="card su" style="margin-top:10px">';
+    L.forEach(function (i) {
+      var isOpen = open === i.id || (i.id === 'vids' && open && open.indexOf('v:') === 0);
+      h += '<div class="sui' + (isOpen ? ' on' : '') + '"><div class="suh" ' + (i.go ? 'data-go="' + i.go + '"' : 'data-su="' + i.id + '"') + '><i class="suk' + (i.ok ? ' ok' : '') + '">' + (i.ok ? '&#10003;' : '') + '</i><div><b>' + i.t + '</b><small>' + esc(i.d) + '</small></div><span class="suc">' + (i.go ? '&#8250;' : (isOpen ? '&#8963;' : '&#8964;')) + '</span></div>';
+      if (isOpen && i.id === 'photo') {
+        h += '<div class="sub"><div style="display:flex;gap:12px;align-items:center"><img class="suph" src="' + esc(photoSrc()) + '" alt=""><div style="flex:1"><small style="color:var(--mu);font-size:10.5px;line-height:1.4;display:block">A clear, friendly head-and-shoulders photo. It shows on your website, your cards, your QR code and your printed handout.</small></div></div><button class="cta" data-suphoto style="margin-top:10px">Upload a photo</button></div>';
+      }
+      if (isOpen && i.id === 'vids') {
+        h += '<div class="sub" style="padding:0"><p class="sus" style="padding:10px 12px 0">Four short videos. Open one, read the script on camera, hit Send. It attaches where it belongs.</p>' + SLOTS.map(slotHtml).join('') + '</div>';
+      }
+      h += '</div>';
+    });
+    return h + '</div>';
+  }
+  function refresh() { var el = document.getElementById('tnpv'); if (el && C.cur && C.cur() === 'setup') el.innerHTML = view(); }
+  C.reg('setup', 'Set up', view);
+  window.__ctSetup = { items: items, open: function (id) { open = id; C.go('setup'); } };
+
+  /* camera */
+  function stopRec() { if (rec) { try { rec.mr && rec.mr.state === 'recording' && rec.mr.stop(); } catch (e) {} (rec.st || { getTracks: function () { return []; } }).getTracks().forEach(function (t) { t.stop(); }); clearInterval(rec.tick); } }
+  function startRec(k) {
+    stopRec(); rec = { k: k };
+    var box = document.getElementById('suv-' + k), act = document.getElementById('sua-' + k);
+    var MD = navigator.mediaDevices;
+    if (!MD || !MD.getUserMedia || !window.MediaRecorder) { act.innerHTML = '<p class="sus">This browser can\'t record video. Try Chrome or Safari.</p>'; return; }
+    act.innerHTML = '<p class="sus">Opening your camera...</p>';
+    MD.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 1280 } }, audio: { echoCancellation: true, noiseSuppression: true } }).then(function (s) {
+      rec.st = s; box.hidden = false; var v = box.querySelector('video'); v.srcObject = s; v.muted = true; v.play().catch(function () {});
+      act.innerHTML = '<button class="cta" data-sugo="' + k + '">&#9679; Start</button>';
+    }).catch(function () { act.innerHTML = '<p class="sus">Your camera or microphone is blocked. Allow them for this site in your browser settings, then try again.</p><button class="ghost" data-surec="' + k + '">Try again</button>'; });
+  }
+  function go(k) {
+    if (!rec || !rec.st) return;
+    var mime = ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].filter(function (m) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); })[0] || '';
+    var chunks = []; try { rec.mr = new MediaRecorder(rec.st, mime ? { mimeType: mime, videoBitsPerSecond: 1500000 } : {}); } catch (e) { return; }
+    rec.mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.mr.onstop = function () { rec.blob = new Blob(chunks, { type: (rec.mr.mimeType || 'video/webm').split(';')[0] }); review(k); };
+    rec.mr.start(1000); rec.secs = 0;
+    var tl = document.querySelector('#suv-' + k + ' .sutl'); tl.textContent = '0:00';
+    rec.tick = setInterval(function () { rec.secs++; tl.textContent = Math.floor(rec.secs / 60) + ':' + ('0' + rec.secs % 60).slice(-2); if (rec.secs >= 180) stopNow(); }, 1000);
+    document.getElementById('sua-' + k).innerHTML = '<button class="cta sustop" data-sustop="' + k + '">&#9632; Stop</button>';
+  }
+  function stopNow() { if (rec && rec.mr && rec.mr.state === 'recording') { clearInterval(rec.tick); rec.mr.stop(); rec.st.getTracks().forEach(function (t) { t.stop(); }); } }
+  function review(k) {
+    var box = document.getElementById('suv-' + k), v = box.querySelector('video');
+    v.srcObject = null; v.src = URL.createObjectURL(rec.blob); v.muted = false; v.controls = true; v.play().catch(function () {});
+    box.querySelector('.sutl').textContent = '';
+    document.getElementById('sua-' + k).innerHTML = '<div style="display:flex;gap:8px"><button class="ghost" data-surec="' + k + '" style="flex:1">Redo</button><button class="cta" data-susend="' + k + '" style="flex:2">Send</button></div>';
+  }
+  function send(k) {
+    var x = SLOTS.filter(function (s) { return s.k === k; })[0], b = document.querySelector('[data-susend="' + k + '"]');
+    var done = function () { ls('ct_su_vid_' + k, '1'); toast('Attached', x.where + '.'); rec = null; open = 'vids'; refresh(); };
+    if (!real()) return done();
+    if (b) { b.disabled = true; b.textContent = 'Sending...'; }
+    var fd = new FormData(); fd.append('video', rec.blob, k + (rec.blob.type.indexOf('mp4') >= 0 ? '.mp4' : '.webm'));
+    var r = new XMLHttpRequest(); r.open('POST', '/api/app/me/video/' + k); r.withCredentials = true;
+    r.onload = function () { if (r.status >= 200 && r.status < 300) { var m = me(); if (m) { m.videos = m.videos || {}; m.videos[k] = { at: Date.now() }; } done(); } else { if (b) { b.disabled = false; b.textContent = 'Send'; } toast('Not sent', 'Check your connection and tap Send again.'); } };
+    r.onerror = function () { if (b) { b.disabled = false; b.textContent = 'Send'; } toast('Not sent', 'Check your connection and tap Send again.'); };
+    r.send(fd);
+  }
+  function pickPhoto() {
+    var i = document.createElement('input'); i.type = 'file'; i.accept = 'image/png,image/jpeg,image/webp';
+    i.onchange = function () {
+      var f = i.files && i.files[0]; if (!f) return; if (f.size > 5e6) { toast('Too big', 'Your photo must be under 5 MB.'); return; }
+      var fr = new FileReader(); fr.onload = function () {
+        window.__suPhoto = fr.result;
+        if (!real()) { toast('Photo added', 'It now shows on your website and cards.'); refresh(); return; }
+        toast('Uploading', 'Adding your photo...');
+        C.api('POST', '/api/app/me/photo', f).then(function (j) { if (j && j.ok) { var m = me(); if (m && m.profile && j.photo_url) m.profile.photo_url = j.photo_url; toast('Photo added', 'It now shows on your website and cards.'); } else toast('Not added', (j && j.error) || 'Try again.'); refresh(); });
+      }; fr.readAsDataURL(f);
+    }; i.click();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-su],[data-surec],[data-sugo],[data-sustop],[data-susend],[data-suphoto]'); if (!t) return;
+    e.stopPropagation(); e.preventDefault();
+    if (t.dataset.su != null) { var id = t.dataset.su; if (id.indexOf('v:') === 0) { stopRec(); rec = null; open = open === id ? 'vids' : id; } else open = open === id ? null : id; refresh(); return; }
+    if (t.dataset.surec != null) return startRec(t.dataset.surec);
+    if (t.dataset.sugo != null) return go(t.dataset.sugo);
+    if (t.dataset.sustop != null) return stopNow();
+    if (t.dataset.susend != null) return send(t.dataset.susend);
+    if (t.dataset.suphoto != null) return pickPhoto();
+  }, true);
+  var css = document.createElement('style');
+  css.textContent = '.su .sui{border-top:1px solid var(--ln)}.su>.sui:first-child{border-top:0}.suh{display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer}.suh b{font-size:12.5px;display:block}.suh small{font-size:10px;color:var(--mu);display:block;margin-top:1px;line-height:1.35}.suh>div{flex:1;min-width:0}' +
+    '.suk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ln);display:grid;place-items:center;font-style:normal;font-size:11px;flex:none;color:#111}.suk.ok{background:var(--go);border-color:var(--go)}.suc{color:var(--mu);font-size:16px}' +
+    '.sub{padding:2px 12px 12px}.sub .sui{margin:0 -12px;padding:0 12px}.sub .sui .suh{padding:10px 0}.sus{font-size:10.5px;color:var(--mu);margin:0 0 8px;line-height:1.4}' +
+    '.sutp{background:var(--cd2);border-radius:12px;padding:12px;font-size:13px;line-height:1.5;font-weight:500;margin-bottom:10px}' +
+    '.suv{position:relative;border-radius:14px;overflow:hidden;background:#000;margin-bottom:10px;aspect-ratio:3/4}.suv video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.suv video[controls]{transform:none}.sutl{position:absolute;top:8px;right:10px;background:rgba(220,40,40,.9);color:#fff;font:700 11px Inter;padding:2px 8px;border-radius:99px}.sutl:empty{display:none}' +
+    '.sustop{background:#D93636!important;color:#fff!important}.subar{height:6px;border-radius:9px;background:var(--cd2);margin-top:8px;overflow:hidden}.subar i{display:block;height:100%;background:var(--go);border-radius:9px}' +
+    '.suph{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}' +
+    '#sutoast{position:absolute;left:12px;right:12px;bottom:84px;z-index:60;background:#16181C;color:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:11px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}#sutoast b{font-size:12px}#sutoast.on{opacity:1;transform:none}';
+  document.head.appendChild(css);
+})();
+/* Home: a "Finish your setup" card at the top until everything is done */
+(function () {
+  var C = window.__ct; if (!C || !C.V || !C.V.home || !window.__ctSetup) return;
+  var _home = C.V.home;
+  C.V.home = function () {
+    var h = _home.apply(this, arguments), L = window.__ctSetup.items(), n = L.filter(function (i) { return i.ok; }).length;
+    if (n >= L.length) return h;
+    var card = '<div class="card row" data-go="setup" style="margin:0 0 8px;border-radius:16px;border-color:var(--gd)"><span class="ic" style="margin:0;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--gd);color:var(--go);font-weight:800;font-size:11px">' + n + '/' + L.length + '</span><div><b>Finish your setup</b><small>Photo, videos, hours, Google. One place.</small></div><span style="color:var(--mu)">&#8250;</span></div>';
+    return h.replace('<div class="scr">', '<div class="scr">' + card);
+  };
+})();
