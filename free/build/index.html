@@ -62,7 +62,7 @@
       <label class="smsok" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-size:13px;line-height:1.45;color:#55585F;cursor:pointer"><input type="checkbox" id="smsok" style="margin-top:3px;width:18px;height:18px;flex:none;accent-color:#F5A524"><span>Yes, text me my sign-up code and alerts about my ClaimTract account. Msg &amp; data rates may apply. Message frequency varies. Reply STOP to opt out, HELP for help. Consent is not required to use ClaimTract. <a href="/text-messaging/" target="_blank" rel="noopener" style="color:#8F5400">Text policy</a> &middot; <a href="/privacy/" target="_blank" rel="noopener" style="color:#8F5400">Privacy</a> &middot; <a href="/terms/" target="_blank" rel="noopener" style="color:#8F5400">Terms</a></span></label>
       <div class="f"><label for="em">Email</label><input type="email" id="em" autocomplete="email"></div>
       <div class="f"><label for="ci">City or county you serve</label><input type="text" id="ci"></div>
-      <div class="f"><label for="st">State</label><input type="text" id="st" maxlength="2" placeholder="FL" style="text-transform:uppercase"></div>
+      <div class="f"><label for="st">State</label><input type="text" id="st" maxlength="2" value="FL" placeholder="FL" style="text-transform:uppercase"></div>
       <div class="f"><label for="lt">License type</label><select id="lt"><option>Public adjuster</option><option>Public adjuster apprentice</option><option>Other</option></select></div>
       <div class="f"><label for="lic">License number</label><input type="text" id="lic"><small>Shown on your page. Homeowners trust a number they can check.</small></div>
       <div class="f"><label for="lsy">Licensed since (year)</label><input type="text" id="lsy" inputmode="numeric" maxlength="4" placeholder="2009"><small>Optional. Shows as a badge. It must match your state record.</small></div>
@@ -248,7 +248,7 @@ $('fGal').onchange=function(){S.gal=[];var g=$('gal');g.innerHTML='';Array.proto
 var labels=document.querySelectorAll('#steps div');
 function go(n){n=+n;[1,2,3,4,5].forEach(function(i){$('s'+i).classList.toggle('on',i===n)});labels.forEach(function(l,i){l.className=i+1<n?'done':(i+1===n?'on':'')});window.scrollTo({top:0,behavior:'smooth'});track('free_step',String(n));if(n===5)render();if(n===2)esPlay('voice')}
 function val2(){var m=[];['fn','ln','ph','em','ci','st','lic'].forEach(function(k){if(!$(k).value.trim())m.push(k)});
- var e=$('e2');if(m.length){e.textContent='Please fill in your name, phone, email, city, state and license number.';return false}
+ var e=$('e2');['fn','ln','ph','em','ci','st','lic'].forEach(function(k){$(k).style.borderColor=m.indexOf(k)>-1?'#E11D2E':''});if(m.length){var N={fn:'first name',ln:'last name',ph:'phone',em:'email',ci:'city or county',st:'state',lic:'license number'};e.textContent='Still needed: '+m.map(function(k){return N[k]}).join(', ')+'.';try{$(m[0]).scrollIntoView({block:'center',behavior:'smooth'});$(m[0]).focus()}catch(x){}return false}
  if(($('ph').value.replace(/\D/g,'')).length<10){e.textContent='That phone number looks short. Please include the area code.';return false}
  if(!/^\S+@\S+\.\S+$/.test($('em').value)){e.textContent='That email address does not look right.';return false}
  if(words()<40){e.textContent='Add a bit more about you, even 40 words, or use Talk instead. You can polish it later.';return false}
