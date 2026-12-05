@@ -789,7 +789,7 @@ function tab(n){if(n==='sophia'&&plan==='free'){openSx();return}if(typeof closeS
  if(!sched.dset)sched.dset=[1,2,3,4,5];
  var TIMES=[];for(var h=5;h<=22;h++){[0,30].forEach(function(m){var hh=h%12||12;TIMES.push(hh+':'+(m?'30':'00')+' '+(h<12?'AM':'PM'))})}
  function dayStr(){var d=sched.dset.slice().sort();var k=d.join('');if(k==='12345')return 'Mon to Fri';if(k==='123456')return 'Mon to Sat';if(d.length===7)return 'Every day';if(!d.length)return 'No days set';return d.map(function(i){return DN[i]}).join(', ')}
- function opts(sel){return TIMES.map(function(t){return '<option'+(t===sel?' selected':'')+'>'+t+'</option>'}).join('')}
+ function opts(sel){return (TIMES.indexOf(sel)<0?[sel].concat(TIMES):TIMES).map(function(t){return '<option'+(t===sel?' selected':'')+'>'+t+'</option>'}).join('')}
  V.callwin=function(){sched.days=dayStr();return top('When you take calls')+'<div class="scr sch"><p class="s" style="margin-bottom:6px">Set it once. Your "taking calls" badge and live chat turn on and off by themselves.</p>'+
   '<p class="lb">Days</p><div class="dys">'+DL.map(function(l,i){return '<span data-sd="'+i+'" class="'+(sched.dset.indexOf(i)>=0?'on':'')+'" title="'+DN[i]+'">'+l+'</span>'}).join('')+'</div>'+
   '<p class="lb">Hours</p><div class="tm"><label><small>FROM</small><select data-st="from">'+opts(sched.from)+'</select></label><label><small>TO</small><select data-st="to">'+opts(sched.to)+'</select></label></div>'+
@@ -1010,7 +1010,7 @@ app.addEventListener('click',function(e){
   if(a==='am'){var m=t.dataset.m;if(m==='off'){avail=false;sched.on=false;render('home')}else if(m==='now'){avail=true;render('home')}else{avail=false;go('callwin')}return}
   if(a==='tw'){sched[t.dataset.k]=t.dataset.t;var sc3=cur.querySelector('.scr').scrollTop;render('callwin');cur.querySelector('.scr').scrollTop=sc3;return}
   if(a==='td'){sched.days=t.dataset.d;var sc4=cur.querySelector('.scr').scrollTop;render('callwin');cur.querySelector('.scr').scrollTop=sc4;return}
-  if(a==='tsave'){sched.on=true;avail=false;stack=[];render('home');toast('Schedule saved','Taking calls '+sched.from+' to '+sched.to+', '+sched.days);return}
+  if(a==='tsave'){if(R&&ME){ctSaveHours(t);return}sched.on=true;avail=false;stack=[];render('home');toast('Schedule saved','Taking calls '+sched.from+' to '+sched.to+', '+sched.days);return}
   if(a==='pick'){asst.a=+t.dataset.i;var sc2=cur.querySelector('.scr').scrollTop;render('asst');cur.querySelector('.scr').scrollTop=sc2;return}
   if(a==='plan'){plan=t.dataset.p;stack=[];render('sophia');toast('Welcome, Florida Founder','Sample: checkout would open here first.');return}
   if(a==='sent'){toast('Ready to send','Opens in your own app. Nothing extra to pay.');return}}
@@ -1196,8 +1196,8 @@ var R_HOME=function(){var p=ME.page,h=new Date().getHours(),g=h<12?'Good morning
  var pickTxt=PAGES.free[0].st==='mine'?('V'+pickedV+' is yours · '+(ME.personalized_pct||0)+'% personalized'):'Pick your version · 1 main article, 12 answers';
  var pg=p?'<div class="card pg" data-go="mypage"><div class="av"'+(ph?' style="background:url(&quot;'+hx(ph)+'&quot;) center/cover"></div>':' style="background:#1d2a3a;display:grid;place-items:center;color:#F5A524;font:800 14px Inter">'+hx(inits())+'</div>')+'<div class="t"><b>Your website</b><span>'+hx(pageHost())+'</span><span class="live"'+(p.status==='live'?'':' style="background:#3a3320;color:#F5A524"')+'>'+hx(p.status==='live'?'Live':p.status==='missing'?'Not found':(p.status||'Pending'))+'</span></div></div>'
   :'<a class="card row" href="/free/build/" target="_top" style="text-decoration:none;color:inherit;border-radius:16px">'+ic('house')+'<div><b>Build your freemium website</b><small>About ten minutes. Your license fills most of it in.</small></div>'+CH+'</a>';
- return '<div class="hd hdc">'+(window.__logo?'<img src="'+hx(window.__logo)+'" alt="Your logo" style="border-radius:8px">':'<img src="/assets/ct-shield.png" alt="ClaimTract">')+'</div><div class="scr">'+'<div id="lnow" class="lnw"></div>'+
- (ME.settings&&('available_now' in ME.settings)?'<div class="card" style="padding:10px 12px;margin-bottom:8px"><div class="avl '+(ME.settings.available_now?'on':'')+'" style="padding:0;margin:0"><span class="d"></span><div style="flex:1"><b>'+(ME.settings.available_now?'Available now':'Not showing as available')+'</b><small>'+(ME.settings.available_now?'Your website shows a green "Available now" badge':'Turn it on when you can take calls')+'</small></div><button class="tg '+(ME.settings.available_now?'on':'')+'" data-rx="avail" aria-label="Available now"></button></div></div>':'')+(ME.license_required?'<div class="card row" data-go="license" style="border-color:#5A4512;border-radius:16px;margin-bottom:8px">'+ic('shield')+'<div><b>Verify your license</b><small>Your Trust card and page go live after one check with the state</small></div>'+CH+'</div>':'')+
+ return '<div class="hd hdc">'+(window.__logo?'<img src="'+hx(window.__logo)+'" alt="Your logo" style="border-radius:8px">':'<img src="/assets/ct-shield.png" alt="ClaimTract">')+'</div><div class="scr">'+'<div id="lnow" class="lnw"></div>'+ctCallsCard()+ctTodayBtn()+
+ (!ctCallsSaved()&&ME.settings&&('available_now' in ME.settings)?'<div class="card" style="padding:10px 12px;margin-bottom:8px"><div class="avl '+(ME.settings.available_now?'on':'')+'" style="padding:0;margin:0"><span class="d"></span><div style="flex:1"><b>'+(ME.settings.available_now?'Available now':'Not showing as available')+'</b><small>'+(ME.settings.available_now?'Your website shows a green "Available now" badge':'Turn it on when you can take calls')+'</small></div><button class="tg '+(ME.settings.available_now?'on':'')+'" data-rx="avail" aria-label="Available now"></button></div></div>':'')+(ME.license_required?'<div class="card row" data-go="license" style="border-color:#5A4512;border-radius:16px;margin-bottom:8px">'+ic('shield')+'<div><b>Verify your license</b><small>Your Trust card and page go live after one check with the state</small></div>'+CH+'</div>':'')+
  pg+'<div style="margin-top:9px"><button class="cta pulse" data-go="share">'+I('share',16)+'Share my website</button></div>'+crmCard()+
  '<div class="card row" data-act="pages" style="margin-top:8px;border-radius:16px">'+ic('book')+'<div><b>Your freemium website</b><small>'+pickTxt+'</small></div>'+CH+'</div>'+
  '<p class="lb">Right now <a data-tab="activity">See all</a></p><div class="card">'+(rows.length?rows.slice(0,2).map(alertRow).join(''):EMPTY_AL)+'</div>'+
@@ -1306,6 +1306,49 @@ if(!can)state='none';else if(Notification.permission==='denied')state='blocked';
 else if(Notification.permission==='granted')sub().then(function(x){if(x.s)set('on')}).catch(function(){});
 })();
 if(R){var _V={home:V.home,activity:V.activity,edit:V.edit};V.home=function(){return ME?R_HOME():_V.home()};V.activity=function(){return ME?R_ACT():_V.activity()};V.edit=function(){return ME?R_EDIT(_V.edit):_V.edit()}}
+/* ct-callhours: "When you take calls" reads and saves his hours on the server */
+function ctCallsSaved(){var l=ME&&ME.light;return !!(l&&l.source&&l.source!=='none')}
+function ctCallsCard(){var s=ctCallsSaved(),l=(ME&&ME.light)||{};return '<div class="ct-calls card" data-go="callwin" role="button" style="border-radius:16px;margin-bottom:8px;padding:10px 12px;min-height:44px;cursor:pointer"><b style="display:block;font-size:14px">'+(s?(l.taking_calls?'Taking calls':'Not taking calls'):'Call hours')+'</b>'+(s?'<small style="display:block;font-size:13px;color:var(--mu)">'+hx(String(l.why).replace(/ \(.*\)$/,''))+'</small>':'')+'</div>'}
+function ct12(v){var p=String(v).split(':'),h=+p[0];return (h%12||12)+':'+p[1]+' '+(h<12?'AM':'PM')}
+function ct24(v){var m=String(v).match(/(\d+):(\d+)\s*(AM|PM)/i),h=+m[1]%12+(/PM/i.test(m[3])?12:0);return (h<10?'0':'')+h+':'+m[2]}
+var CTH={n:0,state:'load'};
+function ctHoursLoad(){var n=++CTH.n;CTH.state='load';api('GET','/api/app/schedule').then(function(j){if(n!==CTH.n)return;
+ if(j.ok&&j.schedule){var c=j.schedule.calls;sched.dset=c?c.days.slice():[1,2,3,4,5];sched.from=c?ct12(c.from):'9:00 AM';sched.to=c?ct12(c.to):'5:00 PM';CTH.state='ok'}else CTH.state='fail';
+ if(cur&&cur.dataset.v==='callwin')render('callwin')})}
+(function(){var demo=V.callwin;V.callwin=function(){if(!R||!ME)return demo();
+ if(!cur||cur.dataset.v!=='callwin')ctHoursLoad();
+ if(CTH.state==='ok')return demo();
+ return top('When you take calls')+'<div class="scr"><p class="s" style="font-size:14px">'+(CTH.state==='load'?'Loading':'Hours not loaded')+'</p>'+(CTH.state==='fail'?'<button class="ct-retry cta" data-ct-hours-retry style="min-height:44px">Try again</button>':'')+'</div>'}})();
+document.addEventListener('click',function(e){if(!(R&&ME&&e.target.closest&&e.target.closest('[data-ct-hours-retry]')))return;ctHoursLoad();render('callwin')});
+function ctSaveHours(btn){var from=ct24(sched.from),to=ct24(sched.to);
+ if(to<=from){toast('Not saved','The end time has to be after the start time.');return}
+ if(btn.disabled)return;btn.disabled=true;
+ api('PUT','/api/app/schedule',{calls:{days:sched.dset.slice().sort(),from:from,to:to}}).then(function(j){btn.disabled=false;
+  if(!(j.ok&&j.light)){toast('Not saved',j.__s===401?'Sign in again, then save.':'Your hours were not saved. Try again.');return}
+  ME.light=j.light;stack=[];render('home');toast('Schedule saved',j.light.label+' right now.')})}
+/* ct-today: "Just for today" on the signed-in Home */
+function ctTodayOn(){return !!(ME&&ME.light&&ME.light.source==='override')}
+function ctTodayBtn(){var on=ctTodayOn();return '<button type="button" class="ct-today" data-ct-today="'+(on?'clear':'open')+'">'+(on?'My schedule':'Just today')+'</button>'}
+function ctTodaySend(body,btn,sheet){if(btn.disabled)return;btn.disabled=true;
+ api('POST','/api/app/schedule/today',body).then(function(j){btn.disabled=false;
+  if(!(j.ok&&j.light)){toast('Not saved',j.__s===401?'Sign in again first.':'Nothing changed. Try again.');return}
+  ME.light=j.light;if(sheet)sheet.remove();render('home');toast(j.light.label==='Not set'?'Override cleared':j.light.label,body.mode==='clear'?'Back to your schedule.':'Ends at midnight.')})}
+function ctTodayOpts(sel){var s='';for(var h=5;h<=22;h++)['00','30'].forEach(function(m){var v=(h<10?'0':'')+h+':'+m;s+='<option value="'+v+'"'+(v===sel?' selected':'')+'>'+ct12(v)+'</option>'});return s}
+function ctTodaySheet(){var o=document.createElement('div');o.className='avsh ct-today-sh';
+ o.innerHTML='<div class="b"><i class="g"></i><b class="t">Just today</b><small>Ends at midnight.</small>'+
+ '<button type="button" data-ctov="off"><span class="d r"></span>Off today</button><button type="button" data-ctov="all_day"><span class="d"></span>All day</button>'+
+ '<div class="ct-tm"><label>From<select data-ctt="from">'+ctTodayOpts('10:00')+'</select></label><label>To<select data-ctt="to">'+ctTodayOpts('14:00')+'</select></label></div>'+
+ '<button type="button" data-ctov="hours"><span class="d"></span>Set hours</button><button type="button" data-ctov="x" class="x">Cancel</button></div>';
+ (document.getElementById('app')||document.body).appendChild(o);
+ o.addEventListener('change',function(e){e.stopPropagation()});
+ o.addEventListener('click',function(e){e.stopPropagation();var b=e.target.closest('[data-ctov]');if(!b){if(e.target===o)o.remove();return}
+  var k=b.getAttribute('data-ctov');if(k==='x'){o.remove();return}
+  var body={mode:k};if(k==='hours'){body.from=o.querySelector('[data-ctt="from"]').value;body.to=o.querySelector('[data-ctt="to"]').value;
+   if(body.to<=body.from){toast('Not saved','The end time has to be after the start time.');return}}
+  ctTodaySend(body,b,o)})}
+document.addEventListener('click',function(e){var t=R&&ME&&e.target.closest&&e.target.closest('[data-ct-today]');if(!t)return;
+ if(t.getAttribute('data-ct-today')==='clear')ctTodaySend({mode:'clear'},t);else ctTodaySheet()});
+(function(){var st=document.createElement('style');st.textContent='.ct-today{display:block;width:100%;height:40px;padding:0;margin-bottom:8px;border:1px solid var(--ln,#2A2E36);border-radius:12px;background:transparent;color:inherit;font:600 14px Inter,system-ui;cursor:pointer}.ct-today-sh small{font-size:13px}.ct-today-sh button{height:40px;padding:0 12px;font-size:14px}.ct-today-sh .ct-tm{display:flex;gap:8px;margin-top:6px}.ct-today-sh label{flex:1;font:600 13px Inter,system-ui}.ct-today-sh select{display:block;width:100%;height:40px;font:16px Inter,system-ui}';document.head.appendChild(st)})();
 function boot(){if(DEMO){render('home');ctRoute(CT_H0);return}render('loading');
  api('GET','/api/app/me').then(function(j){if(j.ok){hydrate(j);loadAlerts(function(){stack=[];render('home');ctRoute(CT_H0);CT_H0=''});setInterval(function(){if(ME&&!document.hidden)loadAlerts(function(){if(cur&&(cur.dataset.v==='home'||cur.dataset.v==='activity')&&!art.classList.contains('on'))render(cur.dataset.v)})},60000)}
   else if(j.__s===401){render('signin');startGsi()}else render('offline')})}
@@ -1668,7 +1711,7 @@ V.crm=function(){if(!R||!crmOn())setTimeout(crmExplain,500);
   if(a==='keep'){if(typeof lg==='function')lg('cancel','kept');return close()}
   if(a==='go'){var tv=bx.querySelector('#cxt');if(!tv||tv.value.trim().toUpperCase().replace(/[\u2018\u2019`]/g,"'").replace(/\s+/g,' ')!=="CANCEL MY FOUNDER'S SEAT")return;b.disabled=true;b.textContent='One moment';if(typeof lg==='function')lg('cancel','confirmed');
    api('POST','/api/app/plan/cancel').then(function(j){
-    if(j&&j.ok){done('<b>Your founder seat is cancelled.</b><p>Your website, articles and Back office stay yours on the freemium plan.</p>');if(typeof refresh==='function')refresh(function(){})}
+    if(j&&j.ok){done('<b>Your founder seat is cancelled.</b><p>Your website, articles and Back office stay yours on the freemium plan.</p>');/* ct-cancel-end-date */if(j.billing_note)bx.querySelector('.ok p').textContent=j.billing_note;if(typeof refresh==='function')refresh(function(){})}
     else{var n=(ME&&ME.adjuster&&(ME.adjuster.name||ME.adjuster.email))||'';var u='mailto:'+CX_MAIL+'?subject='+encodeURIComponent('Cancel my founder seat')+'&body='+encodeURIComponent('Please cancel my ClaimTract founder seat.\n\n'+n);
      done('<b>One last step</b><p>Send this email and your seat is cancelled within one business day.</p><a class="keep" style="display:block;text-decoration:none;margin-top:10px" href="'+u+'">Send the cancel email</a>')}})}});
  var _VG=V.google;V.google=function(){var h=_VG.apply(this,arguments);if(!R||!ME||!isF())return h;
@@ -2010,5 +2053,6 @@ boot();
 <script src="/assets/ct-ownerstrip.js?v=2" defer></script><script src="/assets/ct-gloc.js?v=1" defer></script><!-- 0550: Google lock meter on Home, Add photos under a page --><!-- 0400: owner-access strip for test / act-as sessions -->
 <script src="/assets/ct-asstui.js?v=1" defer></script><!-- His own AI: headshot and name (Dec 2 05:45) -->
 <script src="/assets/ct-rate.js" defer></script>
-<p style="font:14px system-ui,sans-serif;display:flex;gap:16px;justify-content:center;margin:0;padding:4px 8px"><a style="padding:10px 4px;min-height:40px" href="/api/app/g3/screen/leads">Leads</a><a style="padding:10px 4px;min-height:40px" href="/api/app/g3/screen/posts">Posts</a><a style="padding:10px 4px;min-height:40px" href="/api/app/g3/screen/firm">Firm</a><a style="padding:10px 4px;min-height:40px" href="/api/app/g3/screen/plans">Plans</a></p></body></html>
+<p style="font:14px system-ui,sans-serif;display:flex;gap:16px;justify-content:center;margin:0;padding:4px 8px"><a style="padding:10px 4px;min-height:40px" href="/api/app/g3/screen/leads">Leads</a><a style="padding:10px 4px;min-height:40px" href="/api/app/g3/screen/posts">Posts</a><a style="padding:10px 4px;min-height:40px" href="/api/app/g3/screen/firm">Firm</a><a style="padding:10px 4px;min-height:40px" href="/api/app/g3/screen/plans">Plans</a></p><style>/* ct-size-law */#sxx{font-size:15px!important}#shX,#arX,#sxx{width:40px!important;height:40px!important}#arL,#arLo,#arR,#arO,#rsx,#rsg,#sxs,#sxn,.sst button,.ct-buzz>button{min-height:40px!important}#arLo,.hd span.ver{display:inline-flex!important;align-items:center;min-height:40px}.sb span,#rsc>span,.sxt small,.note span,.nav span{font-size:13px!important}.sht .gp{margin-top:4px}.sht .hd2{padding-top:0;padding-bottom:0}#sx .sxt{padding-top:6px;padding-bottom:6px}</style>
+</body></html>
 <!-- pillar-first -->

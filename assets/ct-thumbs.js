@@ -40,3 +40,5 @@
   new MutationObserver(sweep).observe(document.body, { childList: true, subtree: true });
   sweep();
 })();
+
+;(function(){var z=document.createElement("style");z.textContent="/* ct-size-law */.ctth button{width:40px!important;height:40px!important}.ctth{gap:0!important}";document.head.appendChild(z)})();

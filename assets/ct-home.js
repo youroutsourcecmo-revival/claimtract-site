@@ -454,3 +454,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){if(!window.__ctOne){var sc=document.createElement('script');sc.src='/assets/ct-one.js?v=2';document.head.appendChild(sc)}})();
 
 (function(){var t=document.createElement('script');t.src='/api/pages/ct-followup.js';(document.body||document.documentElement).appendChild(t)})();
+
+;(function(){var z=document.createElement("style");z.textContent="/* ct-size-law */.cth-q{width:40px!important;height:40px!important}.cth-t{min-height:40px!important}.cs-ck{min-height:40px!important}.cth.cth-cs .cth-sh{padding-top:2px;padding-bottom:2px}.cth.cth-cs .cs-f{margin-bottom:0}";document.head.appendChild(z)})();
