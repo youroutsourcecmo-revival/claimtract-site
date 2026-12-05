@@ -104,7 +104,7 @@
   }
 
   /* ---------- 94 library ---------- */
-  var SHORT = { 'first-call': 'First call', deadlines: 'Deadlines', photos: 'Photos', 'denial-letter': 'Denial letter', 'carrier-adjuster': 'Their adjuster', depreciation: 'Depreciation', matching: 'Matching', 'door-hanger': 'Door hanger', 'three-am': 'Night pages', 'say-no': 'Saying no', reminders: 'Reminders', 'first-year': 'First year' };
+  var SHORT = { 'first-call': 'First call', deadlines: 'Deadlines', photos: 'Photos', 'denial-letter': 'Denial letter', 'carrier-adjuster': 'Their adjuster', depreciation: 'Depreciation', matching: 'Matching', 'door-hanger': 'Marketing code', 'three-am': 'Night pages', 'say-no': 'Saying no', reminders: 'Reminders', 'first-year': 'First year' };
   function openLib() {
     shell('lib', '', '<p class="s">Loading</p>');
     api('GET', '/api/app/library').then(function (j) {
@@ -144,7 +144,7 @@
       else h += '<p class="lb">Reminders</p>' + j.items.map(function (r) {
         return '<div class="c"><b>' + hx(r.name) + '</b><small>' + hx(SH[r.kind] || r.kind) + ' &middot; ' + hx(day(r.remind_at)) + ' &middot; ' + (r.status === 'due' ? '<span style="color:#F5A524">Due</span>' : hx(r.status === 'out' ? 'Stopped' : r.status === 'waiting' ? 'Waiting' : r.status)) + '</small>' + (r.status === 'due' || r.status === 'waiting' ? '<div class="r">' + (r.text_link ? '<a class="b g" href="' + hx(r.text_link) + '" data-tdone="' + r.id + '">Text</a>' : '') + (r.mail_link ? '<a class="b" href="' + hx(r.mail_link) + '" data-tdone="' + r.id + '">Email</a>' : '') + '<button class="b" data-tmark="' + r.id + '">Done</button></div>' : '') + '</div>';
       }).join('');
-      shell('rem', 'She chooses the reminder on your page: the day before an inspection, an appointment, a deadline or a check-in. You see who opted in and what is due, and text or email her with one tap. Put your link in a text, on a door hanger, or under your video.', h);
+      shell('rem', 'She chooses the reminder on your page: the day before an inspection, an appointment, a deadline or a check-in. You see who opted in and what is due, and text or email her with one tap. Put your link in a text, on a marketing code, or under your video.', h);
     });
   }
 
