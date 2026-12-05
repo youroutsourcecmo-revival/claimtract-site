@@ -135,11 +135,11 @@
 <script src="/assets/ct-article.js?v=1124b"></script>
 <script src="/assets/ct-footer.js"></script>
 <script src="/assets/ct-page.js?v=1204s"></script>
-<script src="/assets/ct-home.js?v=1204s" data-slug="preview" data-first="your adjuster" data-sample="1" defer></script>
+<script src="/assets/ct-home.js?v=1205s" data-slug="preview" data-first="your adjuster" data-sample="1" defer></script>
 <script src="/ct-track.js"></script>
 <script src="/vendor/qrcode.js"></script>
 <script src="/assets/ct-esther.js?v=1125a"></script>
-<script src="/assets/ct-owner.js?v=1204s" defer></script><script src="/assets/ct-ready.js" defer></script>
+<script src="/assets/ct-owner.js?v=1205s" defer></script><script src="/assets/ct-ready.js" defer></script>
 <script>
 (function(){
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='yt'){var v=e.target.value.trim();document.getElementById('yte').textContent=v&&!ytId()?'That doesn\'t look like a YouTube link. On YouTube, tap Share, then Copy link.':''}});
@@ -453,6 +453,7 @@ try{var qv=new URLSearchParams(location.search);if(qv.get('view')==='preview'){S
 
 <script>window.CTArticle&&CTArticle.bind()</script>
 <script src="/assets/ct-sets.js?v=1"></script>
+<script src="/assets/ct-carousel.js?v=1"></script>
 <script>(function(){var ua=navigator.userAgent,os=/iPhone|iPad|iPod/.test(ua)?'ios':(/Android/.test(ua)?'android':'desk');document.querySelectorAll('#pwaStep [data-os]').forEach(function(e){e.style.display=e.dataset.os===os?'':'none'});
  function qr(){var b=document.getElementById('pwaQr'),a=document.getElementById('openApp');if(!b||!window.qrcode||b.dataset.done)return;var u=new URL(a.getAttribute('href'),location.href).href,q=qrcode(0,'M');q.addData(u);q.make();b.innerHTML=q.createSvgTag({cellSize:4,margin:0});var sv=b.querySelector('svg');if(sv){sv.style.width='100%';sv.style.height='100%'}b.dataset.done=1}
  new MutationObserver(function(){var d=document.getElementById('done');if(d&&d.style.display!=='none'){document.getElementById('pwaQr')&&(document.getElementById('pwaQr').dataset.done='');qr()}}).observe(document.getElementById('done'),{attributes:true,attributeFilter:['style']});setTimeout(qr,1500)})();</script>
