@@ -20,11 +20,12 @@
     { id: 'm5', name: 'Tom and Rita Vance', city: 'Mandarin', at: 'Nov 28', kind: 'client', unread: 0, live: 0, last: 'You: The supplement went in today.',
       msgs: [['c', 'The supplement went in today.']] }
   ];
-  var list = null, loading = false, filt = 'all', q = '', open = null;
+  function raw(m, u, b) { var h = { 'X-CT-App': '1' }; if (b) h['Content-Type'] = 'application/json'; return fetch(u, { method: m, credentials: 'include', headers: h, body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j = j || {}; j._s = r.status; return j; }); }); }
+  var list = null, loading = false, filt = 'all', q = '', open = null, pro = true, note = '';
   function load() {
     if (!real()) { list = SAMPLE; return; }
     if (loading || list) return; loading = true;
-    C.api('GET', '/api/app/messages').then(function (j) { list = (j && j.ok && j.threads) || []; loading = false; refresh(); }, function () { list = []; loading = false; refresh(); });
+    raw('GET', '/api/app/messages').then(function (j) { if (j._s === 403) pro = false; list = (j && j.ok && j.threads) || []; loading = false; refresh(); }, function () { list = []; loading = false; refresh(); });
   }
   function ini(n) { return n.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
   function rows() {
@@ -40,6 +41,7 @@
     h += '<div class="msl" data-go="livechat"><span class="mslive"></span><b>Live now</b><span>' + (live.length ? live.map(function (t) { return esc(t.name.split(' ')[0]); }).join(', ') + ' talking with your assistant' : 'Nobody on your website this minute') + '</span><i>&#8250;</i></div>';
     h += '<div class="seg msf">' + [['all', 'All'], ['people', 'My People' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]].map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
     var R = rows();
+    if (!pro) return h.replace(/<div class="seg msf">[\s\S]*$/, '') + '<div class="card" style="padding:14px;text-align:center"><b style="font-size:13px">See every homeowner by name</b><p style="font-size:11px;color:var(--mu);margin:6px 0 10px;line-height:1.45">On freemium you see that someone is talking with your assistant. Pro shows who, the whole conversation, and lets you answer from here.</p><button class="cta" data-go="plans">See Pro</button></div>';
     if (list === null) h += '<p class="mse">Loading...</p>';
     else if (!R.length) h += '<p class="mse">' + (q ? 'Nothing matches "' + esc(q) + '".' : filt === 'clients' ? 'Clients show here once you mark a signed letter of representation.' : 'When a homeowner talks to your assistant, the conversation lands here.') + '</p>';
     else h += '<div class="card msr">' + R.map(function (t) {
@@ -50,12 +52,14 @@
   function tview() {
     var t = (list || []).filter(function (x) { return x.id === open; })[0]; if (!t) return '<p class="mse">This conversation is gone.</p>';
     t.unread = 0;
+    if (real() && !t._full) { t._full = 1; raw('GET', '/api/app/messages/' + encodeURIComponent(t.id)).then(function (j) { if (j && j.ok) { t.msgs = (j.msgs || []).map(function (m) { return [m[0], m[3] ? '[photo]' : m[1]]; }); } refresh(); }); }
     var h = '<div class="mth"><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + '</span><div><b>' + esc(t.name) + '</b><small>' + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'My People') + '</small></div></div>';
     h += '<div class="mtc">' + (t.msgs || []).map(function (m) {
       var who = m[0], txt = m[1] === '[photo]' ? '<span class="mtp">Photo</span>' : esc(m[1]);
       return '<div class="mtm ' + who + '">' + (who === 'a' ? '<small>Your assistant</small>' : '') + '<p>' + txt + '</p></div>';
     }).join('') + '</div>';
     if (t.kind === 'lead') h += '<button class="ghost" data-msclient="' + esc(t.id) + '" style="margin-top:6px">Signed letter of representation · move to Clients</button>';
+    if (note) h += '<p class="mse" style="padding:8px 4px;color:#C4473A">' + esc(note) + '</p>';
     h += '<div class="mti"><input id="mti" placeholder="Message ' + esc(t.name.split(' ')[0]) + '" autocomplete="off"><button class="cta" data-mssend="' + esc(t.id) + '">Send</button></div>';
     return h;
   }
@@ -69,14 +73,18 @@
     if (t.dataset.msopen) { open = t.dataset.msopen; return C.go('thread'); }
     if (t.dataset.msclient) {
       var x = list.filter(function (y) { return y.id === t.dataset.msclient; })[0]; if (!x) return;
-      x.kind = 'client'; if (real()) C.api('POST', '/api/app/messages/' + encodeURIComponent(x.id) + '/client', { signed: true });
-      return refresh();
+      if (!real()) { x.kind = 'client'; return refresh(); }
+      raw('POST', '/api/app/messages/' + encodeURIComponent(x.id) + '/client', { signed: true }).then(function (j) { if (j.ok) { x.kind = 'client'; note = ''; } else note = j._s === 403 ? 'Moving people to Clients is part of Pro.' : 'That didn\'t save. Try again.'; refresh(); });
+      return;
     }
     if (t.dataset.mssend) {
       var inp = document.getElementById('mti'), v = inp && inp.value.trim(); if (!v) return;
-      var th = list.filter(function (y) { return y.id === t.dataset.mssend; })[0]; th.msgs = th.msgs || []; th.msgs.push(['c', v]); th.last = 'You: ' + v; th.at = 'Now';
-      if (real()) C.api('POST', '/api/app/messages/' + encodeURIComponent(th.id), { text: v });
-      return refresh();
+      var th = list.filter(function (y) { return y.id === t.dataset.mssend; })[0];
+      var add = function () { th.msgs = th.msgs || []; th.msgs.push(['c', v]); th.last = 'You: ' + v; th.at = 'Now'; note = ''; refresh(); };
+      if (!real()) return add();
+      t.disabled = true;
+      raw('POST', '/api/app/messages/' + encodeURIComponent(th.id), { text: v }).then(function (j) { if (j.ok) return add(); t.disabled = false; note = j._s === 409 ? (th.name.split(' ')[0] + ' left the chat and has no claim binder yet' + (j.phone ? '. Call ' + j.phone + '.' : '.')) : j._s === 403 ? 'Answering from here is part of Pro.' : 'Not sent. Check your connection and try again.'; refresh(); });
+      return;
     }
   }, true);
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 'msq') { q = e.target.value; var el = document.getElementById('tnpv'), pos = e.target.selectionStart; if (el && C.cur() === 'messages') { el.innerHTML = view(); var n = document.getElementById('msq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } });

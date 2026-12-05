@@ -12,6 +12,8 @@
   function full() { var m = me(), p = m && m.profile; return (p && (p.name || ((p.first_name || '') + ' ' + (p.last_name || '')).trim())) || 'Cedric Moore'; }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function raw(m, u, b, ct) { var h = { 'X-CT-App': '1' }; if (ct) h['Content-Type'] = ct; return fetch(u, { method: m, credentials: 'include', headers: h, body: b }).then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Try again.' }; }); }); }
+  var VS = null; function loadVids() { if (!real() || VS) return; VS = {}; raw('GET', '/api/app/me/videos').then(function (j) { if (j && j.ok) { VS = j.status_by_slot || {}; Object.keys(j.videos || {}).forEach(function (k) { if (j.videos[k]) VS[k] = VS[k] || 'ready'; }); refresh(); } }); }
   function toast(t, m) { var el = document.getElementById('sutoast'); if (!el) { el = document.createElement('div'); el.id = 'sutoast'; (document.getElementById('app') || document.body).appendChild(el); } el.innerHTML = '<b>' + esc(t) + '</b><span>' + esc(m || '') + '</span>'; el.className = 'on'; clearTimeout(el._t); el._t = setTimeout(function () { el.className = ''; }, 2600); }
 
   var SLOTS = [
@@ -24,13 +26,13 @@
     { k: 'welcome', t: 'Welcome to my website', where: 'Sits on your website for anyone reading your pages', len: '45 seconds',
       s: function () { return 'I\'m a Florida licensed public insurance adjuster. I specialize in helping homeowners get what they actually deserve when they\'re dealing with an insurance loss. Look around, read the answers, and if something here sounds like your house, send me a photo.'; } }
   ];
-  function vidDone(k) { var m = me(); if (m && m.videos && m.videos[k]) return true; return ls('ct_su_vid_' + k) === '1'; }
+  function vidDone(k) { if (real()) { loadVids(); return !!(VS && (VS[k] === 'ready' || VS[k] === 'processing')); } return ls('ct_su_vid_' + k) === '1'; }
   function photoSrc() { var m = me(); return (m && m.profile && m.profile.photo_url) || window.__suPhoto || ls('ct_su_photo') || '/assets/cedric-headshot.jpg'; }
   function hasPhoto() { var m = me(); return !!((m && m.profile && m.profile.photo_url) || window.__suPhoto || ls('ct_su_photo') || !real()); }
   function gfDone() { try { var v = JSON.parse(ls(real() ? 'ct_gfk_' + me().adjuster.id : 'ct_gfk_demo') || 'null'); if (Array.isArray(v)) return v.filter(Boolean).length; } catch (e) {} return real() ? 0 : 2; }
 
   function items() {
-    var m = me(), lic = m && m.license, logo = !!window.__logo || !!(m && m.profile && m.profile.logo_url);
+    var m = me(), lic = m && m.license, logo = !!window.__logo || !!(m && (m.logo || (m.profile && (m.profile.logo || m.profile.logo_url))));
     var vids = SLOTS.filter(function (x) { return vidDone(x.k); }).length;
     return [
       { id: 'google', t: 'Google account', d: (real() && !(m && m.google)) ? 'Sign in with Google: your laptop login, Meet links and calendar' : 'Signed in · your laptop login, Meet links and calendar', ok: real() ? !!(m && m.google) : true, go: 'edit' },
@@ -114,8 +116,8 @@
     if (!real()) return done();
     if (b) { b.disabled = true; b.textContent = 'Sending...'; }
     var fd = new FormData(); fd.append('video', rec.blob, k + (rec.blob.type.indexOf('mp4') >= 0 ? '.mp4' : '.webm'));
-    var r = new XMLHttpRequest(); r.open('POST', '/api/app/me/video/' + k); r.withCredentials = true;
-    r.onload = function () { if (r.status >= 200 && r.status < 300) { var m = me(); if (m) { m.videos = m.videos || {}; m.videos[k] = { at: Date.now() }; } done(); } else { if (b) { b.disabled = false; b.textContent = 'Send'; } toast('Not sent', 'Check your connection and tap Send again.'); } };
+    var r = new XMLHttpRequest(); r.open('POST', '/api/app/me/video/' + k); r.withCredentials = true; r.setRequestHeader('X-CT-App', '1');
+    r.onload = function () { if (r.status >= 200 && r.status < 300) { VS = VS || {}; VS[k] = 'processing'; done(); } else if (r.status === 413) { if (b) { b.disabled = false; b.textContent = 'Send'; } toast('Too long', 'Keep it under 3 minutes, then send again.'); } else { if (b) { b.disabled = false; b.textContent = 'Send'; } toast('Not sent', 'Check your connection and tap Send again.'); } };
     r.onerror = function () { if (b) { b.disabled = false; b.textContent = 'Send'; } toast('Not sent', 'Check your connection and tap Send again.'); };
     r.send(fd);
   }
@@ -127,7 +129,7 @@
         window.__suPhoto = fr.result;
         if (!real()) { toast('Photo added', 'It now shows on your website and cards.'); refresh(); return; }
         toast('Uploading', 'Adding your photo...');
-        C.api('POST', '/api/app/me/photo', f).then(function (j) { if (j && j.ok) { var m = me(); if (m && m.profile && j.photo_url) m.profile.photo_url = j.photo_url; toast('Photo added', 'It now shows on your website and cards.'); } else toast('Not added', (j && j.error) || 'Try again.'); refresh(); });
+        raw('POST', '/api/app/me/photo', f, f.type).then(function (j) { if (j && j.ok) { var m = me(); if (m && m.profile && j.photo_url) m.profile.photo_url = j.photo_url; toast('Photo saved', 'Your new photo is on your account.'); } else toast('Not added', (j && j.error) || 'Try again.'); refresh(); });
       }; fr.readAsDataURL(f);
     }; i.click();
   }
