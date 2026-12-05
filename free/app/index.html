@@ -1764,6 +1764,7 @@ V.crm=function(){if(!R||!crmOn())setTimeout(crmExplain,500);
      done('<b>One last step</b><p>Send this email and your seat is cancelled within one business day.</p><a class="keep" style="display:block;text-decoration:none;margin-top:10px" href="'+u+'">Send the cancel email</a>')}})}});
  var _VG=V.google;V.google=function(){var h=_VG.apply(this,arguments);if(!R||!ME)return h;var f=isF(),paid=f||(typeof plan!=='undefined'&&plan&&plan!=='free');if(!paid)return h;
   return h.replace('<button class="ghost" data-rx="signout"','<button class="ghost" data-cxopen style="width:100%;margin-top:10px">'+(f?'Cancel my founder seat':(plan==='trial'?'Cancel my $1 trial':'Cancel my Pro plan'))+'</button><button class="ghost" data-rx="signout"')};
+ var _VP=V.plans;V.plans=function(){var h=_VP.apply(this,arguments);if(!R||!ME)return h;var f=isF(),paid=f||(typeof plan!=='undefined'&&plan&&plan!=='free');if(!paid)return h;var i=h.lastIndexOf('</div>');return h.slice(0,i)+'<button class="ghost" data-cxopen style="width:100%;margin-top:14px">'+(f?'Cancel my founder seat':(plan==='trial'?'Cancel my $1 trial':'Cancel my Pro plan'))+'</button>'+h.slice(i)};
  document.addEventListener('click',function(e){if(e.target.closest('[data-cxopen]')){e.preventDefault();open()}},true);
 })();
 /* ===== Snap and post (Nov 22): their photo, their words, their thumb. We write nothing. ===== */
