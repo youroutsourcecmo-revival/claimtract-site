@@ -1,6 +1,6 @@
 /* 2 Dec 2026, "nothing aspirational": the Back office side of the tools the sales page promised.
    Home gets a compact "Your toolbox" card (Leads pipeline, Knowledge library, Homeowner reminders, Your other websites); each opens a native Back office
-   screen (V.tnp, with the app's own top bar and back button). Door-ticket batch counts show under the batch chips. The two Founders Lab buttons that were
+   screen (V.tnp, with the app's own top bar and back button). Marketing code batch counts show under the batch chips. The two Founders Lab buttons that were
    stubs (Talk to Ezekiel: text, voice note, video; I'm in for the next lab) open here too.
    Server: ct-pages lib/tnp.js (/api/app/library, /reminders, /ticket-batches, /embed), lib/lab.js, hleads (/api/app/leads). Nothing here sends a message to anyone.
    Density law: labels two words, helper sentences behind a ?, sentence case, short dates. */
@@ -239,7 +239,7 @@
   }, true);
   document.addEventListener('change', function (e) { var f = e.target; if (f && f.id === 'tvid' && f.files && f.files[0]) { var file = f.files[0]; if (file.size > 60 * 1048576) { say('Over 60 MB, try shorter'); return; } sendMedia('video', file, file.name || 'video.mp4'); } }, true);
 
-  /* ---------- 93 door-ticket batch counts (Tools > Door tickets) ---------- */
+  /* ---------- 93 marketing code batch counts (Tools > Marketing codes) ---------- */
   var bTimer = 0;
   function batchCounts() {
     if (!real()) return; var chips = document.querySelector('.tkcs'); if (!chips) return; var card = chips.parentNode; if (card.querySelector('.tnbc')) return;
