@@ -15,9 +15,9 @@
       msgs: [['h', 'Sally sent me. My water heater leaked into the garage.'], ['a', 'Thanks for reaching out, Jane. When did you first notice the water?'], ['h', 'Saturday morning.']] },
     { id: 'm3', name: 'Mike Brennan', city: 'Neptune Beach', at: 'Yesterday', kind: 'lead', unread: 0, live: 0, last: 'You: Thursday at 10 works. See you then.',
       msgs: [['h', 'A few shingles came off after the storm. Here\'s the roof from the yard.'], ['h', '[photo]'], ['c', 'Thanks Mike. I can come out Thursday at 10 for a free inspection. Does that work?'], ['h', 'Yes.'], ['c', 'Thursday at 10 works. See you then.']] },
-    { id: 'm4', name: 'Sally Grant', city: 'Atlantic Beach', at: 'Mon', kind: 'client', unread: 1, live: 0, last: 'The insurance adjuster is coming Friday at 1.',
+    { id: 'm4', bin: { claim: 'Roof and ceiling, wind', carrier: 'Citizens', no: 'CL-0417-22', steps: [['Contract signed', 1], ['Declarations scanned', 1], ['Insurance adjuster visit Fri 1:00 PM', 0], ['Estimate sent', 0]], calls: [['Mon', 'Claims line', 'Adjuster assigned, visit Friday at 1']], docs: ['Declarations, 6 pages', 'Roof photos, 24'] }, name: 'Sally Grant', city: 'Atlantic Beach', at: 'Mon', kind: 'client', unread: 1, live: 0, last: 'The insurance adjuster is coming Friday at 1.',
       msgs: [['c', 'Sally, your claim binder is ready. Scan every page of your declarations, front and back.'], ['h', 'Done. The insurance adjuster is coming Friday at 1.']] },
-    { id: 'm5', name: 'Tom and Rita Vance', city: 'Mandarin', at: 'Nov 28', kind: 'client', unread: 0, live: 0, last: 'You: The supplement went in today.',
+    { id: 'm5', bin: { claim: 'Water, kitchen and hall', carrier: 'Universal', no: 'UP-88213', steps: [['Contract signed', 1], ['Estimate sent', 1], ['First payment received', 1], ['Supplement sent', 1], ['Supplement paid', 0]], calls: [['Nov 28', 'Desk adjuster', 'Supplement received, review 10 to 14 days']], docs: ['Estimate', 'Supplement', 'Payment letter'] }, name: 'Tom and Rita Vance', city: 'Mandarin', at: 'Nov 28', kind: 'client', unread: 0, live: 0, last: 'You: The supplement went in today.',
       msgs: [['c', 'The supplement went in today.']] }
   ];
   function raw(m, u, b) { var h = { 'X-CT-App': '1' }; if (b) h['Content-Type'] = 'application/json'; return fetch(u, { method: m, credentials: 'include', headers: h, body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j = j || {}; j._s = r.status; return j; }); }); }
@@ -49,11 +49,32 @@
     }).join('') + '</div>';
     return h;
   }
+  var bOpen = false, rb = null;
+  function binHtml(t) {
+    var b = t.bin;
+    if (real()) {
+      if (rb === null) { rb = 'loading'; raw('GET', '/api/app/binders').then(function (j) { rb = (j && j.binders) || []; refresh(); }, function () { rb = []; refresh(); }); }
+      if (rb === 'loading') return '<p class="mse">Loading the claim binder...</p>';
+      var k = t.name.toLowerCase(), m = rb.filter(function (x) { return x.contact && String(x.contact.name || '').toLowerCase() === k; })[0];
+      if (!m) return '<p class="mse">' + esc(t.name.split(' ')[0]) + ' has no claim binder yet.</p>';
+      var qs = m.questions || [], op = qs.filter(function (q) { return !q.answer; }).length, c = m.contact || {};
+      return '<div class="mbg">' + [c.phone, c.email, c.address].filter(Boolean).map(esc).join(' · ') + '</div>' +
+        (qs.length ? '<p class="mbl">Questions' + (op ? ' · ' + op + ' waiting' : '') + '</p>' + qs.map(function (q) { return '<div class="mbr"><span>' + esc(q.text) + '</span><i>' + (q.answer ? '&#10003;' : '') + '</i></div>'; }).join('') : '') +
+        ((m.calls || []).length ? '<p class="mbl">Call log</p>' + m.calls.map(function (x) { return '<div class="mbr"><span><b>' + esc(x.who || 'Call') + '</b> ' + esc(x.note || '') + '</span></div>'; }).join('') : '') +
+        ((m.letters || []).length ? '<p class="mbl">Letters</p>' + m.letters.map(function (l) { return '<div class="mbr"><a href="' + esc(l.url) + '" target="_blank">' + esc(l.label) + '</a></div>'; }).join('') : '') +
+        '<button class="ghost" data-go="binders" style="margin-top:8px">Open all claim binders</button>';
+    }
+    if (!b) return '<p class="mse">' + esc(t.name.split(' ')[0]) + ' has no claim binder yet.</p>';
+    return '<div class="mbg">' + esc(b.claim) + ' · ' + esc(b.carrier) + ' · Claim ' + esc(b.no) + '</div>' +
+      '<p class="mbl">Where it stands</p>' + b.steps.map(function (x) { return '<div class="mbr' + (x[1] ? ' d' : '') + '"><span>' + esc(x[0]) + '</span><i>' + (x[1] ? '&#10003;' : '') + '</i></div>'; }).join('') +
+      '<p class="mbl">Call log</p>' + b.calls.map(function (x) { return '<div class="mbr"><span><b>' + esc(x[0]) + ', ' + esc(x[1]) + '</b> ' + esc(x[2]) + '</span></div>'; }).join('') +
+      '<p class="mbl">Documents</p>' + b.docs.map(function (x) { return '<div class="mbr"><span>' + esc(x) + '</span></div>'; }).join('');
+  }
   function tview() {
     var t = (list || []).filter(function (x) { return x.id === open; })[0]; if (!t) return '<p class="mse">This conversation is gone.</p>';
     t.unread = 0;
     if (real() && !t._full) { t._full = 1; raw('GET', '/api/app/messages/' + encodeURIComponent(t.id)).then(function (j) { if (j && j.ok) { t.msgs = (j.msgs || []).map(function (m) { return [m[0], m[3] ? '[photo]' : m[1]]; }); } refresh(); }); }
-    var h = '<div class="mth"><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + '</span><div><b>' + esc(t.name) + '</b><small>' + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'My People') + '</small></div></div>';
+    var h = (t.kind === 'client' ? '<div class="mbp' + (bOpen ? ' on' : '') + '" id="mbp"><div class="mbt"><b>' + esc(t.name) + '\'s claim binder</b></div>' + binHtml(t) + '<div class="mbx" data-mbx="1">Push up to close</div></div><div class="mbh" data-mbo="1">&#8964; Pull down for the claim binder</div>' : '') + '<div class="mth"><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + '</span><div><b>' + esc(t.name) + '</b><small>' + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'My People') + '</small></div></div>';
     h += '<div class="mtc">' + (t.msgs || []).map(function (m) {
       var who = m[0], txt = m[1] === '[photo]' ? '<span class="mtp">Photo</span>' : esc(m[1]);
       return '<div class="mtm ' + who + '">' + (who === 'a' ? '<small>Your assistant</small>' : '') + '<p>' + txt + '</p></div>';
@@ -67,10 +88,11 @@
   C.reg('messages', 'Messages', view);
   C.reg('thread', 'Conversation', tview);
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-msf],[data-msopen],[data-msclient],[data-mssend]'); if (!t) return;
+    var t = e.target.closest && e.target.closest('[data-msf],[data-msopen],[data-msclient],[data-mssend],[data-mbo],[data-mbx]'); if (!t) return;
+    if (t.dataset.mbo || t.dataset.mbx) { e.stopPropagation(); bOpen = !!t.dataset.mbo; var p = document.getElementById('mbp'); if (p) p.classList.toggle('on', bOpen); return; }
     e.stopPropagation();
     if (t.dataset.msf) { filt = t.dataset.msf; return refresh(); }
-    if (t.dataset.msopen) { open = t.dataset.msopen; return C.go('thread'); }
+    if (t.dataset.msopen) { open = t.dataset.msopen; bOpen = false; return C.go('thread'); }
     if (t.dataset.msclient) {
       var x = list.filter(function (y) { return y.id === t.dataset.msclient; })[0]; if (!x) return;
       if (!real()) { x.kind = 'client'; return refresh(); }
@@ -88,6 +110,14 @@
     }
   }, true);
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 'msq') { q = e.target.value; var el = document.getElementById('tnpv'), pos = e.target.selectionStart; if (el && C.cur() === 'messages') { el.innerHTML = view(); var n = document.getElementById('msq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } });
+  var y0 = null, yEl = null;
+  document.addEventListener('touchstart', function (e) { if (!C.cur || C.cur() !== 'thread') return; var p = document.getElementById('mbp'); if (!p) return; var inP = p.contains(e.target), c = document.querySelector('.view[data-v=thread] .mtc');
+    if (inP) { if (p.scrollTop <= 0 || e.target.closest('.mbx')) { y0 = e.touches[0].clientY; yEl = 'up'; } }
+    else if (!c || c.scrollTop <= 0 || e.target.closest('.mth,.mbh')) { y0 = e.touches[0].clientY; yEl = 'down'; } }, { passive: true });
+  document.addEventListener('touchmove', function (e) { if (y0 === null) return; var dy = e.touches[0].clientY - y0, p = document.getElementById('mbp'); if (!p) return;
+    if (yEl === 'down' && dy > 60) { bOpen = true; p.classList.add('on'); y0 = null; }
+    else if (yEl === 'up' && dy < -60) { bOpen = false; p.classList.remove('on'); y0 = null; } }, { passive: true });
+  document.addEventListener('touchend', function () { y0 = null; }, { passive: true });
   document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'mti') { var b = document.querySelector('[data-mssend]'); if (b) b.click(); } });
   window.__ctMsg = { search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, filter: function (f) { filt = f; q = ''; C.go('messages'); } };
   var css = document.createElement('style');
@@ -98,7 +128,7 @@
     '.msb{flex:1;min-width:0}.msb>div{display:flex;justify-content:space-between;gap:6px}.msb b{font-size:12.5px}.msb small{font-size:9.5px;color:var(--mu)}.msb p{margin:2px 0;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msd{width:10px;height:10px;border-radius:50%;flex:none}.msd.r{background:#E5484D}.msd.y{background:#D9A400}.mse{text-align:center;color:var(--mu);font-size:11px;padding:24px 10px}' +
     '.mth{display:flex;gap:10px;align-items:center;margin-bottom:10px}.mth b{font-size:13px;display:block}.mth small{font-size:10px;color:var(--mu)}.mtc{display:flex;flex-direction:column;gap:6px;max-height:430px;overflow:auto;padding:2px}' +
     '.mtm{max-width:82%}.mtm p{margin:0;padding:8px 11px;border-radius:16px;font-size:12px;line-height:1.4;background:var(--cd);border:1px solid var(--ln)}.mtm small{font-size:9px;color:var(--mu);margin-left:8px}.mtm.a p{background:var(--cd2)}.mtm.c{align-self:flex-end}.mtm.c p{background:var(--go);color:#111;border-color:transparent}.mtp{font-weight:700}' +
-    '.app.thr #gnav{display:none}.view[data-v=thread] .scr{padding-bottom:78px}.view[data-v=thread] .mtc{max-height:none}.view[data-v=thread] .mti{position:absolute;left:0;right:0;bottom:0;margin:0;z-index:5;background:#000;padding:10px 12px max(12px,env(safe-area-inset-bottom))}.view[data-v=thread] .mti input{background:#1C1F24;border-color:#2A2E35;color:#fff}' +
+    '.app.thr #gnav{display:none}.mbh{text-align:center;font:600 10px Inter;color:var(--mu);padding:2px 0 8px;cursor:pointer}.mbp{position:absolute;left:0;right:0;top:0;z-index:20;max-height:82%;overflow:auto;background:var(--bg);border-radius:0 0 18px 18px;box-shadow:0 12px 30px rgba(0,0,0,.35);padding:14px 14px 0;transform:translateY(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}.mbp.on{transform:none}.mbt b{font-size:14px}.mbg{font-size:10.5px;color:var(--mu);margin:4px 0 6px}.mbl{font:700 9.5px Inter;letter-spacing:.6px;text-transform:uppercase;color:var(--go);margin:10px 0 4px}.mbr{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:6px 0;border-top:1px solid var(--ln)}.mbr.d span{color:var(--mu)}.mbr i{font-style:normal;color:var(--gr)}.mbr a{color:inherit}.mbx{text-align:center;font:600 10px Inter;color:var(--mu);padding:12px 0 10px;cursor:pointer;position:sticky;bottom:0;background:var(--bg)}.view[data-v=thread] .scr{padding-bottom:78px}.view[data-v=thread] .mtc{max-height:none}.view[data-v=thread] .mti{position:absolute;left:0;right:0;bottom:0;margin:0;z-index:5;background:#000;padding:10px 12px max(12px,env(safe-area-inset-bottom))}.view[data-v=thread] .mti input{background:#1C1F24;border-color:#2A2E35;color:#fff}' +
     '.mti{display:flex;gap:8px;margin-top:10px}.mti input{flex:1;border:1px solid var(--ln);background:var(--cd);border-radius:20px;padding:9px 12px;font:500 12px Inter;color:inherit;outline:none}.mti .cta{width:auto;padding:9px 16px;border-radius:20px}';
   document.head.appendChild(css);
 })();
