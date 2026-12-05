@@ -4,7 +4,7 @@
    Phone = touch AND a narrow screen (shortest side 600px or less). Wide screen, or a mouse with no touch = laptop. Rechecked on resize.
    Paid plans, the sample app (?demo=1 or inside the /free phone frame) and the public website are untouched. Not airtight, on purpose. */
 (function(){
-  var APP_URL = 'https://claimtract.app/free/app/', el = null, upg = false;
+  var APP_URL = 'https://claimtract.com/free/app/', el = null, upg = false;
   function st(){ try { return window.__ct && window.__ct.state ? window.__ct.state() : null; } catch (e) { return null; } }
   function touch(){ try { return (navigator.maxTouchPoints || 0) > 0 || 'ontouchstart' in window || matchMedia('(any-pointer:coarse)').matches; } catch (e) { return false; } }
   function laptop(){ var w = window.innerWidth || 0, h = window.innerHeight || 0; return !touch() || Math.min(w, h) > 600; }
@@ -22,7 +22,7 @@
       '#ctlg .u{display:block;font:600 13px Inter,system-ui,sans-serif;color:#A9AEB7;margin:10px 0 22px;letter-spacing:.02em}#ctlg .l{border-top:1px solid #2A2D33;padding-top:18px}' +
       '#ctlg .l b{display:block;font:700 15px/1.4 Inter,system-ui,sans-serif;color:#fff;margin-bottom:12px}#ctlg button{min-height:40px;max-height:40px;padding:0 22px;border:0;border-radius:12px;background:#F5A524;color:#111;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}</style>' +
       '<div class="c"><img src="/assets/ct-shield.png" alt="ClaimTract"><h1>Your ClaimTract app lives on your phone</h1><p>Scan this with your phone\'s camera to open it there.</p>' +
-      '<div class="q">' + qr() + '</div><span class="u">claimtract.app/free/app</span>' +
+      '<div class="q">' + qr() + '</div><span class="u">claimtract.com/free/app</span>' +
       '<div class="l"><b>Want it on your laptop too? That comes with ClaimTract.</b><button type="button" id="ctlgu">Upgrade</button></div></div>';
     el.querySelector('#ctlgu').onclick = function(){
       try { if (typeof window.__ctUpgrade === 'function') { upg = true; el.style.display = 'none'; window.__ctUpgrade(); return; } } catch (e) { /* fall through */ }
