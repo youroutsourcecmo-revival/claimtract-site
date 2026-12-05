@@ -656,7 +656,8 @@ html.inph .drill-flag{display:none}
 .sf-rs div.sf-on{opacity:1;transform:none}
 .sf-rs div{position:relative}.sf-rs div.sf-on:not(.sf-em){background:rgba(20,30,42,.38);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);border:1px solid rgba(255,255,255,.18);color:#E8EEF4}
 .sf-rs div.sf-fl{animation:sfFl .7s ease-out}@keyframes sfFl{0%{background:#F5A524;color:#111;box-shadow:0 0 0 0 rgba(245,165,36,.7)}60%{box-shadow:0 0 0 10px rgba(245,165,36,0)}100%{}}
-.sf-rs div.sf-cur::after{content:'\2190';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#E11D2E;font:900 24px/1 Inter,sans-serif;animation:sfAr .6s ease-in-out infinite alternate}@keyframes sfAr{from{right:12px}to{right:22px}}.sf-rs div.sf-em{background:none;border:1.5px dashed #F5A524;color:#F5A524}
+.sf-rs div.sf-cur::after{content:'\2190';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#E11D2E;font:900 24px/1 Inter,sans-serif;animation:sfAr .6s ease-in-out infinite alternate}@keyframes sfAr{from{right:12px}to{right:22px}}
+.sf-rs div.sf-on:not(.sf-em):not(.sf-fl){animation:sfBr 2.6s ease-in-out infinite}.sf-rs div:nth-child(2).sf-on{animation-delay:.3s}.sf-rs div:nth-child(3).sf-on{animation-delay:.6s}.sf-rs div:nth-child(4).sf-on{animation-delay:.9s}@keyframes sfBr{0%,100%{box-shadow:0 0 0 0 rgba(245,165,36,0);border-color:rgba(255,255,255,.18)}50%{box-shadow:0 0 18px 2px rgba(245,165,36,.45);border-color:rgba(245,165,36,.75)}}.sf-rs div.sf-em{background:none;border:1.5px dashed #F5A524;color:#F5A524}
 /* found list */
 .sf-fd{display:grid;gap:8px}.sf-fd div{background:#fff;border:1px solid #e4e0d6;border-radius:12px;padding:10px 12px}.sf-fd b{display:block;font:600 15px/1.35 Inter,sans-serif;color:#111}.sf-fd span{font:500 13px Inter,sans-serif;color:#6b7280}
 /* two columns */
