@@ -43,6 +43,7 @@
     if (a && a.href.indexOf(STD) !== 0) { var q = ''; try { q = new URL(a.href).search; } catch (x) {} a.href = STD + q; }
   }, true);
   function load() {
+    return; /* Ezekiel 12/5: no automatic seat gates; he changes the offer in Stripe himself */
     try {
       fetch('/api/founder-seats', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
         if (j && typeof j.open === 'boolean') { st = j; apply(); }

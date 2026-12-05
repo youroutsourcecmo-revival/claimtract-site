@@ -146,7 +146,7 @@ function done(){if(DONE)return;DONE=true;ss(KD,'1');ss(KP,'0');lg('watched_all')
 (function(){var u=(Q.get('uid')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,64);if(!u)return;[$('buy'),$('pin')].forEach(function(a){a.href='https://buy.stripe.com/fZuaEQ5bU38Y7Yh5Q75EY00?client_reference_id='+u});$('buyY').href='https://buy.stripe.com/cNicMY5bU4d2batemD5EY03?client_reference_id='+u})();
 $('pin').href=$('buy').href;$('pin').onclick=function(){lg('buy_tap_pin')};
 function pin(){var p=$('pin');if(!p)return;p.style.display=(DONE&&!(SEATS&&SEATS.open===false))?'block':'none'}
-try{fetch('/api/founder-seats',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||typeof j.open!=='boolean')return;SEATS=j;var left=Math.max(0,(j.cap||40)-(j.taken||0));if(j.open)$('buys').textContent='Founders Lab · '+left+' of '+(j.cap||40)+' seats left · 14 days for $1, then $99 a month';pin()}).catch(function(){})}catch(e){}
+try{if(1)throw 0;/* no automatic seat gates (Ezekiel 12/5) */fetch('/api/founder-seats',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||typeof j.open!=='boolean')return;SEATS=j;var left=Math.max(0,(j.cap||40)-(j.taken||0));if(j.open)$('buys').textContent='Founders Lab · '+left+' of '+(j.cap||40)+' seats left · 14 days for $1, then $99 a month';pin()}).catch(function(){})}catch(e){}
 pin();
 /* ---------- scenes ---------- */
 var S=[];

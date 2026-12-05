@@ -2025,7 +2025,7 @@ V.doors=function(){var pro=(typeof plan!=='undefined'&&plan!=='free'&&plan!=='tr
  /* Nov 25: every upgrade button opens Sophia (the walkthrough), never a second checkout */
  openSx=function(){if(document.getElementById('wlk'))return;try{track('upgrade_tap',{badge:'sophia'})}catch(_){}tab('sophia')};
  document.addEventListener('click',function(e){if(plan!=='free')return;var g=e.target.closest&&e.target.closest('[data-go="plans"]');if(!g)return;e.preventDefault();e.stopPropagation();openSx()},true);
- try{fetch('/api/founder-seats',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||typeof j.open!=='boolean')return;window.__seatsLeft=j.open?Math.max(0,(j.cap||40)-(j.taken||0)):0})}catch(_){}
+ try{if(1)throw 0;/* no automatic seat gates (Ezekiel 12/5) */fetch('/api/founder-seats',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||typeof j.open!=='boolean')return;window.__seatsLeft=j.open?Math.max(0,(j.cap||40)-(j.taken||0)):0})}catch(_){}
 })();
 
 /* ===== 2225 "Your pages" review (real mode). Paid: every claim from /api/app/review with NEEDS YOUR OK; the reader has Approve and
