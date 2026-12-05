@@ -33,6 +33,7 @@
     var m = me(), lic = m && m.license, logo = !!window.__logo || !!(m && m.profile && m.profile.logo_url);
     var vids = SLOTS.filter(function (x) { return vidDone(x.k); }).length;
     return [
+      { id: 'google', t: 'Google account', d: (real() && !(m && m.google)) ? 'Sign in with Google: your laptop login, Meet links and calendar' : 'Signed in · your laptop login, Meet links and calendar', ok: real() ? !!(m && m.google) : true, go: 'edit' },
       { id: 'photo', t: 'Your photo', d: hasPhoto() ? 'On your website, cards and QR' : 'Homeowners want to see who is coming', ok: hasPhoto() },
       { id: 'lic', t: 'Name and license', d: lic && lic.number ? full() + ' · ' + lic.number + ' · verified' : (real() ? 'Not verified yet' : full() + ' · W123456 · verified'), ok: real() ? !!(lic && lic.verified_at) : true, go: 'edit' },
       { id: 'logo', t: 'Your logo', d: logo ? 'Added' : 'Optional · your initials show until you add one', ok: logo, go: 'logo' },
@@ -40,7 +41,6 @@
       { id: 'area', t: 'Service area', d: (m && m.profile && (m.profile.service_area || m.profile.city)) || (real() ? 'Add the counties you work' : 'Duval, St. Johns, Clay'), ok: real() ? !!(m && m.profile && (m.profile.service_area || m.profile.city)) : true, go: 'edit' },
       { id: 'vids', t: 'Your videos', d: vids + ' of 4 recorded · you talk, it attaches', ok: vids === 4 },
       { id: 'found', t: 'Get found on Google', d: gfDone() + ' of 5 steps', ok: gfDone() >= 5, go: 'found' },
-      { id: 'google', t: 'Google account', d: 'Your Meet links and calendar', ok: real() ? !!(m && m.google) : true, go: 'edit' },
       { id: 'asst', t: 'Your assistant', d: 'Pick her look and name', ok: true, go: 'asst' }
     ];
   }
@@ -162,4 +162,19 @@
     var card = '<div class="card row" data-go="setup" style="margin:0 0 8px;border-radius:16px;border-color:var(--gd)"><span class="ic" style="margin:0;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--gd);color:var(--go);font-weight:800;font-size:11px">' + n + '/' + L.length + '</span><div><b>Finish your setup</b><small>Photo, videos, hours, Google. One place.</small></div><span style="color:var(--mu)">&#8250;</span></div>';
     return h.replace('<div class="scr">', '<div class="scr">' + card);
   };
+})();
+
+/* First thing after he signs in with Google: Set up opens on its own, once, until it's finished (Ezekiel 12/5) */
+(function () {
+  var C = window.__ct; if (!C || !window.__ctSetup) return;
+  var n = 0, iv = setInterval(function () {
+    n++; if (n > 40) return clearInterval(iv);
+    var s = {}; try { s = C.state() || {}; } catch (e) {}
+    if (!(s.R && s.ME) || /[?&]demo=/.test(location.search)) return;
+    clearInterval(iv);
+    var id = (s.ME.adjuster && s.ME.adjuster.id) || 'me', k = 'ct_su_first_' + id;
+    var L = window.__ctSetup.items(), done = L.filter(function (i) { return i.ok; }).length;
+    try { if (localStorage.getItem(k) || done >= L.length) return; localStorage.setItem(k, '1'); } catch (e) { return; }
+    if (!C.cur || C.cur() === 'home') C.go('setup');
+  }, 500);
 })();
