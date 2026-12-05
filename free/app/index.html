@@ -78,7 +78,7 @@ svg{display:block}
 .row .ic{margin:0;flex:none}
 .row div{flex:1;min-width:0}.row b{font-size:12px;display:block}.row small{font-size:9.5px;color:var(--mu);display:block;line-height:1.35;margin-top:1px}
 .chev{color:#5A5F69;flex:none}
-.nav{display:flex;justify-content:space-around;border-top:1px solid var(--ln);background:#14161A;padding:7px 2px 12px}
+.nav{display:flex;justify-content:space-around;border-top:1px solid var(--ln);background:#14161A;padding:10px 2px 12px}.nav span{min-width:36px;min-height:30px;justify-content:center}
 .nav span{font:600 9px Inter;color:var(--mu);text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
 .nav .on{color:var(--go)}
 .nav .nup em{font:800 7px Inter;font-style:normal;letter-spacing:.6px;color:#F5A524;text-transform:uppercase;margin-top:-2px}.nav .bd.sb{background:#F5A524;color:#111}
@@ -588,7 +588,7 @@ function dueCards(){var pro=!(plan==='free'||plan==='trial');if(!pro)return '<di
 (function(){var st=document.createElement('style');st.textContent='.due{border-radius:14px;margin-top:6px}.due b{font-size:13.5px}.due-b{flex:none;height:34px;padding:0 16px;border:0;border-radius:17px;background:#F5A524;color:#111;font:700 13px Inter,system-ui;cursor:pointer}.due-f{display:flex;gap:6px;align-items:center;margin:4px 0 6px;padding:8px 11px;border-radius:12px;background:#FFF6D6;color:#5a4410;font:600 12px Inter,system-ui;cursor:pointer}';document.head.appendChild(st)})();
 function tkInfo(){var t=(typeof ME!=='undefined'&&ME&&ME.tokens)||null;if(!t)t={used:8700,total:10000};var n=new Date(),r=new Date(n.getFullYear(),n.getMonth()+1,1);return {topup:+t.topup||20000,used:+t.used||0,total:+t.total||10000,refill:t.refill?new Date(t.refill):r,now:n}}
 function tkMeter(){if(plan==='free'||plan==='trial')return '';var t=tkInfo(),p=Math.min(100,Math.round(t.used/t.total*100)),c=p<75?'#22C55E':(p<85?'#EAB308':'#EF4444');return '<i class="tkm" data-tkm aria-label="Assistant tokens: '+p+'% used"><b style="width:'+p+'%;background:'+c+'"></b></i>'}
-function nav(on){return '<div class="nav">'+tkMeter()+NAV.map(function(n){var up=n[0]==='sophia'&&plan==='free',sl=window.__seatsLeft;return '<span data-tab="'+n[0]+'" class="'+(n[0]===on?'on':'')+(up?' nup':'')+'">'+I(n[1],18)+n[2]+(up?'<em>&#128081;</em>':'')+(n[0]==='activity'&&unread?'<i class="bd">'+unread+'</i>':'')+(up&&sl!=null&&sl>0?'<i class="bd sb" aria-label="'+sl+' founder seats left">'+sl+'</i>':'')+'</span>'}).join('')+'</div>'}
+function nav(on){return '<div class="nav">'+tkMeter()+NAV.map(function(n){var up=n[0]==='sophia'&&plan==='free',sl=window.__seatsLeft;return '<span data-tab="'+n[0]+'" aria-label="'+n[2]+'" title="'+n[2]+'" class="'+(n[0]===on?'on':'')+(up?' nup':'')+'">'+I(n[1],22)+(up?'<em>&#128081;</em>':'')+(n[0]==='activity'&&unread?'<i class="bd">'+unread+'</i>':'')+(up&&sl!=null&&sl>0?'<i class="bd sb" aria-label="'+sl+' founder seats left">'+sl+'</i>':'')+'</span>'}).join('')+'</div>'}
 /* Same header + count strip on every screen (Ezekiel 11/29) */
 function hdr(){return '<div class="hd hdc"><img src="/assets/ct-shield.png" alt="ClaimTract"><span class="ver" data-ver="1" role="button" aria-label="What is in this version"><b>ClaimTract</b><small>FL PA Edition v2.0 &rsaquo;</small></span></div>'}
 function top(t){return hdr()+'<div class="sstw">'+(typeof statStrip==='function'?statStrip():'')+'</div><div class="top tsub"><button class="bk" data-back>'+I('back',16)+'</button><h1>'+t+'</h1></div>'}
