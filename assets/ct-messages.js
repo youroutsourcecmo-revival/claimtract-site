@@ -1,5 +1,5 @@
 /* ClaimTract Messages: Live + My People + Clients in one place, like iPhone Messages (ruling Dec 4).
-   Red dot = new lead (My People), yellow = signed client. One evergreen chat per homeowner, the assistant's lines included.
+   Red dot = new lead (My People), yellow = client. One evergreen chat per homeowner, the assistant's lines included.
    Real mode reads /api/app/messages (Atlas); the sample shows made-up homeowners. */
 (function () {
   'use strict';
@@ -43,7 +43,7 @@
     var R = rows();
     if (!pro) return h.replace(/<div class="seg msf">[\s\S]*$/, '') + '<div class="card" style="padding:14px;text-align:center"><b style="font-size:13px">See every homeowner by name</b><p style="font-size:11px;color:var(--mu);margin:6px 0 10px;line-height:1.45">On freemium you see that someone is talking with your assistant. Pro shows who, the whole conversation, and lets you answer from here.</p><button class="cta" data-go="plans">See Pro</button></div>';
     if (list === null) h += '<p class="mse">Loading...</p>';
-    else if (!R.length) h += '<p class="mse">' + (q ? 'Nothing matches "' + esc(q) + '".' : filt === 'clients' ? 'Clients show here once you mark a signed letter of representation.' : 'When a homeowner talks to your assistant, the conversation lands here.') + '</p>';
+    else if (!R.length) h += '<p class="mse">' + (q ? 'Nothing matches "' + esc(q) + '".' : filt === 'clients' ? 'Tap Move to Clients inside any conversation and that person shows here.' : 'When a homeowner talks to your assistant, the conversation lands here.') + '</p>';
     else h += '<div class="card msr">' + R.map(function (t) {
       return '<div class="msi" data-msopen="' + esc(t.id) + '"><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + (t.live ? '<i class="mslive"></i>' : '') + '</span><div class="msb"><div><b>' + esc(t.name) + '</b><small>' + esc(t.at) + '</small></div><p>' + esc(t.last) + '</p><small>' + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'My People') + '</small></div>' + (t.unread ? '<span class="msd ' + (t.kind === 'client' ? 'y' : 'r') + '"></span>' : '') + '</div>';
     }).join('') + '</div>';
@@ -58,7 +58,7 @@
       var who = m[0], txt = m[1] === '[photo]' ? '<span class="mtp">Photo</span>' : esc(m[1]);
       return '<div class="mtm ' + who + '">' + (who === 'a' ? '<small>Your assistant</small>' : '') + '<p>' + txt + '</p></div>';
     }).join('') + '</div>';
-    if (t.kind === 'lead') h += '<button class="ghost" data-msclient="' + esc(t.id) + '" style="margin-top:6px">Signed letter of representation · move to Clients</button>';
+    if (t.kind === 'lead') h += '<button class="ghost" data-msclient="' + esc(t.id) + '" style="margin-top:6px">Move to Clients</button>';
     if (note) h += '<p class="mse" style="padding:8px 4px;color:#C4473A">' + esc(note) + '</p>';
     h += '<div class="mti"><input id="mti" placeholder="Message ' + esc(t.name.split(' ')[0]) + '" autocomplete="off"><button class="cta" data-mssend="' + esc(t.id) + '">Send</button></div>';
     return h;
