@@ -496,7 +496,7 @@ function ssOpen(k){var o=document.createElement('div');o.className='ssh';var h;
  if(SSX[k]){var x=SSX[k];h='<b class="t">'+x[0]+'</b><div class="big">'+x[1]+'</div><p>'+x[2]+'</p><button class="go" data-ssgo="'+x[3]+'">'+x[4]+' &rsaquo;</button>'}
  else{var y=SSP[k],pro=typeof plan!=='undefined'&&plan!=='free'&&plan!=='trial';
   h='<b class="t">'+y[0]+' <span class="cr">&#128081; PRO</span></b><p>'+y[1]+'</p>'+SS4+''+
-  (pro?'':'<div class="fm"><b>$99 a month, for life. 40 seats.</b><button class="go" data-act="plan" data-p="pro">Start my $1 trial</button></div>')+'<div class="two"><button class="go2" data-ssgo="insights">See this week</button><button class="go2 sx" data-sophia="1">See what else is included</button></div>'}
+  (pro?'':'<div class="fm"><b>$99 a month, for life.</b><button class="go" data-act="plan" data-p="pro">Start my $1 trial</button></div>')+'<div class="two"><button class="go2" data-ssgo="insights">See this week</button><button class="go2 sx" data-sophia="1">See what else is included</button></div>'}
  o.innerHTML='<div class="b"><i class="g"></i>'+h+'</div>';(document.getElementById('app')||document.body).appendChild(o);requestAnimationFrame(function(){o.classList.add('in')});if(!SSX[k])founderClip(o);
  function cl(){o.classList.remove('in');setTimeout(function(){o.remove()},250)}
  o.addEventListener('click',function(e){if(e.target===o)return cl();var g=e.target.closest('[data-ssgo]');if(g){cl();var d=g.dataset.ssgo;if(d[0]==='@'){var tb=document.querySelector('[data-tab="'+d.slice(1)+'"]');tb&&tb.click()}else go(d)}else if(e.target.closest('[data-sophia]')){cl();setTimeout(function(){var tb=document.querySelector('[data-tab="sophia"]');tb&&tb.click()},260)}else if(e.target.closest('[data-act]'))cl()})}
@@ -504,10 +504,10 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 /* Lab tab (Ezekiel 11/29): flask icon in the bottom bar opens a half sheet about the Founders Lab (Pro), with a hot link to the roadmap */
 function labOpen(){var o=document.createElement('div');o.className='ssh';var pro=typeof plan!=='undefined'&&plan!=='free'&&plan!=='trial';
  o.innerHTML='<div class="b"><i class="g"></i><b class="t">The Founders Lab <span class="cr">&#128081; PRO</span></b>'+
- '<p>40 adjusters shaping the first tool built to get us found.</p>'+
+ '<p>Founding adjusters shaping the first tool built to get us found.</p>'+
  '<button class="go2 rm" data-labgo="roadmap">See the roadmap &rsaquo;</button>'+
  (pro?'<button class="go2 rm" data-labgo="idea" style="background:#111;color:#fff;border-color:#111;margin-top:8px">Ezekiel, I have an idea</button><div class="two"><button class="go2 sx" data-labgo="talk">Talk to Ezekiel</button><button class="go2" data-labgo="in">I\'m in for the next lab</button></div>':
- '<div class="fm"><b>$99 a month, for life. 40 seats.</b><button class="go" data-act="plan" data-p="pro">Start my $1 trial</button></div>')+'</div>';
+ '<div class="fm"><b>$99 a month, for life.</b><button class="go" data-act="plan" data-p="pro">Start my $1 trial</button></div>')+'</div>';
  (document.getElementById('app')||document.body).appendChild(o);requestAnimationFrame(function(){o.classList.add('in')});founderClip(o,1);
  function cl(){o.classList.remove('in');setTimeout(function(){o.remove()},250)}
  o.addEventListener('click',function(e){if(e.target===o)return cl();var g=e.target.closest('[data-labgo]');if(g){cl();if(g.dataset.labgo==='roadmap')go('roadmap');else if(g.dataset.labgo==='idea'){setTimeout(function(){window.ctIdea&&window.ctIdea()},260)}else toast('Founders Lab','Coming with your founder seat.')}else if(e.target.closest('[data-act]'))cl()});
