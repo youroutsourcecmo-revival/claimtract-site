@@ -28,7 +28,7 @@
 .lip div{max-width:452px;margin:0 auto;display:flex;justify-content:space-between;gap:8px}
 .lip button{flex:1;height:44px;border-radius:12px;border:1px solid #2A2E35;background:#1A1D21;color:#F5B700;display:grid;place-items:center;cursor:pointer}
 .lip button.on{background:#E5484D;border-color:#E5484D;color:#fff}
-.sb{display:flex;gap:8px;align-items:flex-end;margin:14px 0 4px}.sb p{margin:0;background:#1F2C34;border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:13px;line-height:1.45}.sa{width:28px;height:28px;font-size:11px;background:#F5B700;color:#111}.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1F2C34;color:#E9EDEF;font-size:12.5px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.sb{display:flex;gap:8px;align-items:flex-end;margin:14px 0 4px}.sb p{margin:0;background:#1F2C34;border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:13px;line-height:1.45}.sa{width:28px;height:28px;font-size:11px;background:#F5B700;color:#111}.es{position:fixed;right:10px;bottom:76px;z-index:9;max-width:330px;display:flex;gap:8px;align-items:flex-end;animation:esin .4s ease}.es img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #F5B700}.esb{background:#F4F1EA;color:#111;border-radius:16px 16px 4px 16px;padding:11px 13px;font-size:12.5px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.5)}.esb b{display:block;font-size:13px;margin-bottom:4px}.esb p{margin:4px 0}.esb em{font-style:normal;font-weight:700}.esb button{margin-top:8px;width:100%;border:0;border-radius:10px;background:#111;color:#F5B700;font:700 12.5px Inter;padding:8px;cursor:pointer}.es.off{display:none}@keyframes esin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1F2C34;color:#E9EDEF;font-size:12.5px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 </style></head><body>
 <div class="app">
@@ -56,6 +56,7 @@
   <button data-t="mic" id="mic" aria-label="Voice note to Cedric"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></button>
  </div></div>
 </div>
+<div class="es" id="es"><img src="/assets/esther-face.png" alt="Esther"><div class="esb"><b>Hi, I&#8217;m Esther, Cedric&#8217;s concierge.</b><p><em>Who:</em> Cedric Moore, a public adjuster, is referring you a job.</p><p><em>What:</em> Sally Grant&#8217;s roof, wind damage, in Atlantic Beach.</p><p><em>When:</em> the insurance inspection is Friday at 1:00 PM.</p><p><em>How:</em> Sophia, Cedric&#8217;s assistant, lists what he needs. Tap the buttons at the bottom to send it. No app, no account.</p><p><em>Why it matters:</em> everything you send helps Cedric get Sally&#8217;s roof paid, and adjusters who get roofs paid keep sending jobs.</p><button id="esx">Got it</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
@@ -86,6 +87,8 @@ document.querySelector('.lip').addEventListener('click',function(e){var b=e.targ
  }
 });
 paint();
+try{if(localStorage.getItem('ct_c_es')==='1')$('es').classList.add('off')}catch(x){}
+$('esx').onclick=function(){$('es').classList.add('off');try{localStorage.setItem('ct_c_es','1')}catch(x){}};
 })();
 </script>
 </body></html>
