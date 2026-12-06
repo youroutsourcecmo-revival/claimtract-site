@@ -71,7 +71,7 @@
     var cl = function (nm, role, ph) { return '<div class="mbr"><span><b>' + esc(nm) + '</b> ' + esc(role) + '<br><small style="color:var(--mu)">' + esc(ph) + '</small></span><button class="mbdl" data-mbdial="' + esc(nm + '|' + role + '|' + ph) + '" aria-label="Call ' + esc(nm) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button></div>'; };
     var dl = function (d) { return d.length ? d.map(function (x) { return '<div class="mbr" data-mbdoc="' + esc(x) + '" style="cursor:pointer"><span>' + esc(x) + '</span><span>&#8250;</span></div>'; }).join('') : '<div class="mbr d"><span>Nothing yet</span></div>'; };
     if (b.tabs) {
-      if (binTab > b.tabs.length) binTab = 0, docOpen = null;
+      if (binTab > b.tabs.length) binTab = 0;
       var bar = '<div class="mbtabs">' + ['Master'].concat(b.tabs.map(function (x) { return x.k; })).map(function (n, i) { return '<button data-mbtab="' + i + '"' + (i === binTab ? ' class="on"' : '') + '>' + esc(n) + '</button>'; }).join('') + '</div>';
       if (!binTab) return bar + '<p class="mbl">Carrier</p>' + cl(b.carrier, 'claims line', b.claimsLine || '') + (b.policy ? rw('Policy', esc(b.policy)) : '') +
         (b.desk ? '<p class="mbl">Desk adjuster · all claims</p>' + cl(b.desk[0], 'desk adjuster', b.desk[2]) : '') +
@@ -90,7 +90,7 @@
       '<p class="mbl">Call log</p>' + b.calls.map(function (x) { return '<div class="mbr"><span><b>' + esc(x[0]) + ', ' + esc(x[1]) + '</b> ' + esc(x[2]) + '</span></div>'; }).join('') +
       '<p class="mbl">Documents</p>' + b.docs.map(function (x) { return '<div class="mbr"><span>' + esc(x) + '</span></div>'; }).join('');
   }
-  var rec = null, recT = 0, recChunks = [], pendVN = null, binTab = 0;
+  var rec = null, recT = 0, recChunks = [], pendVN = null, binTab = 0, docOpen = null;
   function curT() { return (list || []).filter(function (x) { return x.id === open; })[0]; }
   function curDocs(t) { var b = t.bin; return (b.tabs && binTab > 0 && b.tabs[binTab - 1]) ? b.tabs[binTab - 1].docs : b.docs; }
   function addDoc(label, sh) { var t = curT(); if (!t) return; if (sh) { label += ' · private'; pendVN = sh; } t.bin = t.bin || { claim: '', carrier: '', no: '', steps: [], calls: [], docs: [] }; curDocs(t).unshift(label); bOpen = true; refresh(); }
