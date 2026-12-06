@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta name="robots" content="noindex"><script>/* black strip test copy (Dec 6): switches stop one Home-screen trigger at a time */
 (function(){var F={};try{F=JSON.parse(localStorage.getItem('ctT')||'{}')}catch(e){}window.__ctT=F;
+if(F.siv){Element.prototype.scrollIntoView=function(){};window.scrollTo=function(){};}
 if(F.url){var r=history.replaceState,p=history.pushState;history.replaceState=function(){};history.pushState=function(){};}
 if(F.push&&window.Notification){try{Notification.requestPermission=function(){return Promise.resolve('default')}}catch(e){}}
 if(F.vid){var pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){return Promise.reject(new Error('test: videos off'))};}
 if(F.snd){var pl2=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){this.muted=true;return pl2.apply(this,arguments)};}
 document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.style.cssText='position:fixed;left:6px;top:46%;z-index:99999;background:#111;color:#fff;font:12px Arial;border-radius:10px;padding:6px 8px;opacity:.92;max-width:170px';
-var L=[['toast','No Mary banner'],['url','No URL rewrite'],['push','No push prompt'],['vid','No videos at all'],['snd','Videos muted']];
+var L=[['siv','No scroll jump'],['toast','No Mary banner'],['url','No URL rewrite'],['push','No push prompt'],['vid','No videos at all'],['snd','Videos muted']];
 b.innerHTML='<b style="display:block;margin-bottom:4px">Strip test</b>'+L.map(function(x){return '<label style="display:block;margin:3px 0"><input type="checkbox" data-k="'+x[0]+'"'+(F[x[0]]?' checked':'')+'> '+x[1]+'</label>'}).join('')+'<button style="margin-top:4px;width:100%">Apply and reload</button>';
 b.querySelector('button').onclick=function(){var o={};b.querySelectorAll('input').forEach(function(i){if(i.checked)o[i.dataset.k]=1});localStorage.setItem('ctT',JSON.stringify(o));location.reload()};
-document.body.appendChild(b)});})();</script>
+var rd=document.createElement('div');rd.style.cssText='margin-top:5px;font:10px/1.3 monospace;color:#9f9';b.appendChild(rd);setInterval(function(){var v=window.visualViewport;rd.textContent='win '+innerHeight+' vv '+(v?Math.round(v.height):'-')+' scr '+screen.height+' y '+Math.round(scrollY)+' doc '+document.documentElement.scrollHeight},700);document.body.appendChild(b)});})();</script>
 <script src="/assets/ct-one.js?v=2"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="/free/apptest/manifest.json"><script>/* demo install: home-screen icon opens the Cedric demo (Ezekiel 11/27) */if(/[?&]demo=1/.test(location.search)){document.querySelector('link[rel=manifest]').href='/free/app/manifest-demo.json';var _t=document.querySelector('meta[name=apple-mobile-web-app-title]');if(_t)_t.content='ClaimTract'}</script><meta name="theme-color" content="#0F1115"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CT Test"><link rel="apple-touch-icon" href="/assets/app-192.png">
 <title>ClaimTract app (sample)</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
