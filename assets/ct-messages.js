@@ -123,7 +123,7 @@
       navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
         recChunks = []; rec = new MediaRecorder(st); recT = Date.now();
         rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) recChunks.push(ev.data); };
-        rec.onstop = function () { st.getTracks().forEach(function (x) { x.stop(); }); var sec = Math.max(1, Math.round((Date.now() - recT) / 1000)); rec = null; var b = document.getElementById('mbmic'); if (b) b.classList.remove('on'); var d = Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); addDoc('Voice note to Sophia, ' + d, { txt: '\uD83C\uDFA4 Voice note, ' + d, last: 'Voice note' }); };
+        rec.onstop = function () { st.getTracks().forEach(function (x) { x.stop(); }); var sec = Math.max(1, Math.round((Date.now() - recT) / 1000)); rec = null; var b = document.getElementById('mbmic'); if (b) b.classList.remove('on'); var d = Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); addDoc('Voice note to Sophia, ' + d + ' · written down, recording removed', { txt: '\uD83C\uDFA4 Voice note, ' + d + ' · plays once, then only the written version stays', last: 'Voice note' }); };
         rec.start(); var b = document.getElementById('mbmic'); if (b) b.classList.add('on');
       }, function () { note = 'Allow the microphone, then tap again.'; refresh(); });
       return;
