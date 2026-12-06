@@ -4,6 +4,24 @@
    then the add-to-home-screen sheet (ct-install.js) walks him through saving it.
    Installed (opened from the home screen): nothing shows. Dec 6, 2026. */
 (function () {
+  function api(m, u, b) { var h = { 'X-CT-App': '1' }; if (b) h['Content-Type'] = 'application/json'; return fetch(u, { method: m, credentials: 'include', headers: h, body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j = j || {}; j._s = r.status; return j; }); }); }
+  /* One-time sign-in: the desktop QR carries ?qr=<code>; the phone trades it for its own session, once. */
+  var qm = location.search.match(/[?&]qr=([^&]+)/);
+  if (qm) {
+    var clean = location.pathname + location.search.replace(/([?&])qr=[^&]+&?/, '$1').replace(/[?&]$/, '') + location.hash;
+    api('POST', '/api/app/qr-signin', { code: decodeURIComponent(qm[1]) }).then(function (j) {
+      if (j.ok) { location.replace(clean); return; }
+      var sc = function () {
+        var d = document.createElement('div');
+        d.style.cssText = 'position:fixed;inset:0;z-index:10000;background:#0F1115;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:15px/1.4 Inter,-apple-system,Arial,sans-serif';
+        d.innerHTML = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#F5B700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg><b style="font-size:18px">This code expired</b><span style="color:#aab">Scan a fresh one from your computer.</span><button type="button" style="margin-top:6px;padding:10px 18px;border:0;border-radius:999px;background:#F5B700;color:#111;font-weight:700">Open the app</button>';
+        d.querySelector('button').onclick = function () { location.replace(clean); };
+        document.body.appendChild(d);
+      };
+      if (document.body) sc(); else document.addEventListener('DOMContentLoaded', sc);
+    });
+    return;
+  }
   function standalone() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone; } catch (e) { return false; } }
   if (standalone()) return;
   var qs = location.search, popped = /[?&]app=1\b/.test(qs);
@@ -29,11 +47,21 @@
     }
     if (window.innerWidth < 1000 || typeof qrcode !== 'function') return;
     try { if (sessionStorage.getItem('dlv_qr_x') === '1') return; } catch (e) {}
-    var q = qrcode(0, 'M'); q.addData(target); q.make();
-    var box = document.createElement('div');
+    var box = document.createElement('div'), timer;
     box.className = 'dlv-qr';
-    box.innerHTML = '<button type="button" aria-label="Close">&times;</button><b>Put it on your phone</b><img alt="Scan to open ClaimTract on your phone" src="' + q.createDataURL(5, 2) + '"><small>Point your phone camera here</small>';
-    box.querySelector('button').onclick = function () { box.remove(); try { sessionStorage.setItem('dlv_qr_x', '1'); } catch (e) {} };
-    document.body.appendChild(box);
+    function draw(url, signed) {
+      var q = qrcode(0, 'M'); q.addData(url); q.make();
+      box.innerHTML = '<button type="button" aria-label="Close">&times;</button><b>Put it on your phone</b><img alt="Scan to open ClaimTract on your phone" src="' + q.createDataURL(5, 2) + '"><small>' + (signed ? 'Point your phone camera here. It signs you in.' : 'Point your phone camera here') + '</small>';
+      box.querySelector('button').onclick = function () { clearTimeout(timer); box.remove(); try { sessionStorage.setItem('dlv_qr_x', '1'); } catch (e) {} };
+      if (!box.parentNode) document.body.appendChild(box);
+    }
+    function fresh() {
+      if (/[?&]demo=1\b/.test(qs)) { draw(target, false); return; }
+      api('POST', '/api/app/qr-code').then(function (j) {
+        if (j.ok && j.url) { draw(j.url, true); timer = setTimeout(fresh, Math.max(60, (j.expires_in || 600) - 60) * 1000); }
+        else draw(target, false);
+      }, function () { draw(target, false); });
+    }
+    fresh();
   });
 })();
