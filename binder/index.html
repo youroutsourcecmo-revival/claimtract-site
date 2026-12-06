@@ -63,7 +63,7 @@ a.it{min-height:32px;align-items:center;color:#0F766E;font-weight:700;text-decor
 #perm input{width:24px;height:24px;flex:none;accent-color:#0F766E}
 #kinds,#lip{flex:none;display:flex;gap:4px;padding:4px 8px;background:#fff}
 #kinds button{flex:1;min-width:0;padding:0 2px;font-size:13px;white-space:nowrap}
-#lip button{flex:1 1 auto;min-width:0;height:40px;padding:0 2px;white-space:nowrap;font-size:13px}
+#lip button{flex:1 1 0;min-width:0;height:40px;padding:0;display:grid;place-items:center}
 #lip button.on{background:#B91C1C;color:#fff}
 #push{flex:none;width:100%;height:24px;border-radius:0 0 14px 14px;background:#fff;touch-action:none}
 #push i{display:block;width:44px;height:4px;border-radius:2px;background:#8A9794;margin:0 auto}
@@ -104,7 +104,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
    <div class="st" id="note" role="status" hidden></div>
    <div id="perm" hidden><label><input type="checkbox" id="share"><span id="line"></span></label><a href="/api/binder/story/terms" target="_blank" rel="noopener">Terms</a></div>
    <div id="kinds" hidden><button type="button" data-doc="dec_front">Policy front</button><button type="button" data-doc="dec_back">Policy back</button><button type="button" data-doc="carrier_letter">Insurer letter</button><button type="button" data-doc="other">Other</button></div>
-   <nav id="lip" aria-label="Add to binder"><button type="button" id="cam">Camera</button><button type="button" id="scan" aria-expanded="false">Scan</button><button type="button" id="mic">Story</button><button type="button" id="shr">Share</button><button type="button" id="ask">Ask Esther</button></nav>
+   <nav id="lip" aria-label="Add to binder"><button type="button" id="cam" aria-label="Photo or video"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" id="scan" aria-expanded="false" aria-label="Scan a document"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button><button type="button" id="clip" aria-label="Add a file"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button><button type="button" id="mic" aria-label="Tell your story"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></button><button type="button" id="shr" aria-label="Share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg></button><button type="button" id="ask" aria-label="Ask Esther"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 2.2M12 14.5h.01"/></svg></button></nav>
    <button type="button" id="push" aria-label="Close"><i></i></button>
   </section>
  </div>
@@ -187,8 +187,9 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  function pick(accept,capture,done){var i=document.createElement('input');i.type='file';i.accept=accept;if(capture)i.setAttribute('capture',capture);i.hidden=true;document.body.appendChild(i);i.onchange=function(){if(i.files&&i.files[0])done(i.files[0]);i.remove()};i.click()}
  function sent(p,ok){status('Sending');return p.then(function(j){status(j.ok?ok:j.error||'Not sent. Try again.');return load()})}
  function upload(url,fields,file,ok){var fd=new FormData();fd.append('c',C);fd.append('k',K);Object.keys(fields).forEach(function(n){fd.append(n,fields[n])});fd.append('photo',file,file.name||'photo.jpg');sent(api(url,{method:'POST',body:fd}),ok)}
- function photo(){pick('image/*','environment',function(f){upload('/api/binder/claim/photo',{kind:'photo'},f,'Photo added.')})}
+ function photo(){pick('image/*,video/*','environment',function(f){var v=/^video/.test(f.type||'');upload('/api/binder/claim/photo',{kind:v?'video':'photo'},f,v?'Video added.':'Photo added.')})}
  $('cam').onclick=photo;
+ $('clip').onclick=function(){pick('*/*','',function(f){upload('/api/binder/claim/photo',{kind:'file'},f,'File added.')})};
  $('scan').onclick=function(){var k=$('kinds');k.hidden=!k.hidden;this.setAttribute('aria-expanded',String(!k.hidden));size()};
  $('kinds').addEventListener('click',function(e){var b=e.target.closest('[data-doc]');if(!b)return;var doc=b.getAttribute('data-doc');$('kinds').hidden=true;$('scan').setAttribute('aria-expanded','false');size();pick('image/*','environment',function(f){upload('/api/binder/story/scan',{doc:doc},f,'Scan added.')})});
 
@@ -196,7 +197,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  function raw(url,blob,ok){sent(api(url,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:blob}),ok)}
  function story(blob){raw('/api/binder/story/record?'+QS+(shared()?'':'&share=0'),blob,'Story saved.')}
  function voice(blob){raw('/api/binder/story/voice?'+QS,blob,'')}
- function buttons(){var m=rec&&rec.btn;$('mic').classList.toggle('on',m==='mic');$('mic').textContent=m==='mic'?'Stop':'Story';$('voice').classList.toggle('on',m==='voice');$('voice').setAttribute('aria-label',m==='voice'?'Send':'Voice message');$('vcancel').hidden=m!=='voice';$('send').hidden=m==='voice'}
+ function buttons(){var m=rec&&rec.btn;$('mic').classList.toggle('on',m==='mic');$('mic').setAttribute('aria-label',m==='mic'?'Stop':'Tell your story');$('voice').classList.toggle('on',m==='voice');$('voice').setAttribute('aria-label',m==='voice'?'Send':'Voice message');$('vcancel').hidden=m!=='voice';$('send').hidden=m==='voice'}
  function record(btn,done){
   if(rec){if(rec.btn===btn&&rec.m)rec.m.stop();return}
   /* phones that cannot record in the page use their own recorder */
