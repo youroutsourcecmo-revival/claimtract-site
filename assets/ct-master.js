@@ -17,13 +17,27 @@
   function inject(){if(!OWN)return;var bx=document.querySelector('#wrs .bx');if(!bx||bx.querySelector('.ct-own'))return;
     var d=document.createElement('div');d.className='ct-own';d.style.cssText='display:flex;flex-direction:column;gap:8px;margin:0 0 12px';
     d.innerHTML='<button type="button" data-own="dash" class="xpr" style="margin:0;justify-content:center;background:#F5A524;color:#111;border-color:#F5A524;font-weight:800">Open ClaimTract dashboard</button>'+
-      (PK_OK&&OWN.passkey_prompt?'<button type="button" data-own="fid" class="xpr" style="margin:0;justify-content:center">Turn on Face ID for this phone</button>':'');
+      '<button type="button" data-own="ref" class="xpr" style="margin:0;justify-content:center">Refunds</button><div class="ct-ref" style="display:none"></div>'+(PK_OK&&OWN.passkey_prompt?'<button type="button" data-own="fid" class="xpr" style="margin:0;justify-content:center">Turn on Face ID for this phone</button>':'');
     var h=bx.querySelector('h2');if(h&&h.nextSibling)bx.insertBefore(d,h.nextSibling);else bx.insertBefore(d,bx.firstChild)}
   function watch(){var bx=document.querySelector('#wrs .bx');if(!bx){setTimeout(watch,800);return}new MutationObserver(function(){if(OWN)inject()}).observe(bx,{childList:true})}
   watch();
 
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-own]');if(!b||busy)return;e.preventDefault();e.stopPropagation();
-    if(b.dataset.own==='dash')openDash(b);else if(b.dataset.own==='fid')enrol(b)},true);
+    var o=b.dataset.own;if(o==='dash')openDash(b);else if(o==='fid')enrol(b);else if(o==='ref')refunds(b);else if(o==='rf1')askRefund(b);else if(o==='rf2')doRefund(b);else if(o==='rf0')refunds(document.querySelector('[data-own=ref]'),1)},true);
+
+  /* K153 + K238: owner refunds list. Two taps to refund; the server keeps refunds switched off until Ezekiel turns them on. */
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+  function refunds(b,keep){var box=document.querySelector('#wrs .ct-ref');if(!box)return;if(box.style.display==='block'&&!keep){box.style.display='none';return}
+    box.style.display='block';box.innerHTML='<p style="font-size:12px;margin:6px 2px">Loading...</p>';
+    fetch('/api/app/owner/refunds',{credentials:'same-origin',headers:{'X-CT-App':'1'}}).then(function(r){return r.status===200?r.json():null}).then(function(j){
+      if(!j){box.innerHTML='<p style="font-size:12px;margin:6px 2px">Refunds aren\'t ready yet.</p>';return}
+      var rows=[];(j.cases||[]).forEach(function(c){rows.push({k:'case_id',id:c.id||c.case_id,who:c.who||c.email||c.name||'',amt:c.amount_text||c.amount||'',why:c.why||c.reason||'Money taken, nothing turned on'})});
+      (j.payments||[]).forEach(function(p){rows.push({k:'receipt_id',id:p.id||p.receipt_id,who:p.who||p.email||p.name||'',amt:p.amount_text||p.amount||'',why:p.date||'',done:p.refunded})});
+      var head=j.refunds_on?'':'<p style="font-size:11px;margin:4px 2px 8px;opacity:.8">Refunds are switched off. You can still see every case here.</p>';
+      box.innerHTML=head+(rows.length?rows.map(function(r){return '<div style="display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid rgba(127,127,127,.25);font-size:13px"><div style="flex:1;min-width:0"><b>'+esc(r.amt)+'</b> '+esc(r.who)+'<div style="font-size:11px;opacity:.75">'+esc(r.why)+'</div></div>'+(r.done?'<span style="font-size:11px;opacity:.7">Refunded</span>':'<button type="button" data-own="rf1" data-k="'+esc(r.k)+'" data-id="'+esc(r.id)+'" data-amt="'+esc(r.amt)+'" style="border:1px solid #F5A524;background:transparent;color:inherit;border-radius:99px;padding:6px 12px;font:700 12px Inter,system-ui;cursor:pointer"'+(j.refunds_on?'':' disabled')+'>Refund</button>')+'</div>'}).join(''):'<p style="font-size:12px;margin:6px 2px">Nothing to refund.</p>')}).catch(function(){box.innerHTML='<p style="font-size:12px;margin:6px 2px">Couldn\'t load refunds. Try again.</p>'})}
+  function askRefund(b){b.dataset.own='rf2';b.textContent='Yes, refund '+(b.dataset.amt||'');b.style.background='#F5A524';b.style.color='#111'}
+  function doRefund(b){busy=true;b.disabled=true;b.textContent='Refunding...';var body={};body[b.dataset.k]=b.dataset.id;
+    post('/api/app/owner/refund',body).then(function(j){busy=false;if(j.__s===200&&j.ok!==false){say('Refunded','The money is on its way back.');refunds(null,1)}else{b.disabled=false;b.dataset.own='rf1';b.textContent='Refund';say('Not refunded',j.__s===503?'Refunds are switched off.':(j.__s===409?'This one was already refunded.':(j.error||'Try again.')))}}).catch(function(){busy=false;b.disabled=false;b.dataset.own='rf1';b.textContent='Refund';say('Not refunded','Check your connection and try again.')})}
 
   function openDash(b){busy=true;b.textContent='Opening your dashboard...';
     post('/api/app/owner/dashboard-ticket',{}).then(function(j){if(!j.ticket)throw 0;return post('/api/owner/app-bridge',{ticket:j.ticket},{'x-captain-device':devId()})}).then(function(j){if(!j||!j.signed_in)throw 0;location.href='/dashboard'}).catch(function(){busy=false;b.textContent='Open ClaimTract dashboard';say('Dashboard didn\'t open','Try again in a moment.')})}
