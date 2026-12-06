@@ -6,7 +6,7 @@ if(F.push&&window.Notification){try{Notification.requestPermission=function(){re
 if(F.vid){var pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){return Promise.reject(new Error('test: videos off'))};}
 if(F.snd){var pl2=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){this.muted=true;return pl2.apply(this,arguments)};}
 document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.style.cssText='position:fixed;left:6px;top:46%;z-index:99999;background:#111;color:#fff;font:12px Arial;border-radius:10px;padding:6px 8px;opacity:.92;max-width:170px';
-var L=[['url','No URL rewrite'],['push','No push prompt'],['vid','No videos at all'],['snd','Videos muted']];
+var L=[['toast','No Mary banner'],['url','No URL rewrite'],['push','No push prompt'],['vid','No videos at all'],['snd','Videos muted']];
 b.innerHTML='<b style="display:block;margin-bottom:4px">Strip test</b>'+L.map(function(x){return '<label style="display:block;margin:3px 0"><input type="checkbox" data-k="'+x[0]+'"'+(F[x[0]]?' checked':'')+'> '+x[1]+'</label>'}).join('')+'<button style="margin-top:4px;width:100%">Apply and reload</button>';
 b.querySelector('button').onclick=function(){var o={};b.querySelectorAll('input').forEach(function(i){if(i.checked)o[i.dataset.k]=1});localStorage.setItem('ctT',JSON.stringify(o));location.reload()};
 document.body.appendChild(b)});})();</script>
@@ -1171,7 +1171,7 @@ function chime(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)
  var b=AC.createOscillator(),bg=AC.createGain();b.type='sine';b.frequency.setValueAtTime(70,t+1.75);b.frequency.exponentialRampToValueAtTime(38,t+3.2);bg.gain.setValueAtTime(0,t+1.74);bg.gain.linearRampToValueAtTime(.7,t+1.78);bg.gain.exponentialRampToValueAtTime(.001,t+3.4);b.connect(bg);bg.connect(m);b.start(t+1.7);b.stop(t+3.5);
  [[880,.18],[1318.5,.13],[1760,.1],[2637,.06]].forEach(function(f,k){var o=AC.createOscillator(),g=AC.createGain();o.type=k?'sine':'triangle';o.frequency.value=f[0];o.detune.value=(k%2?4:-4);var st=t+1.8+k*.035;g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(f[1],st+.02);g.gain.exponentialRampToValueAtTime(.0008,st+2.6);o.connect(g);g.connect(m);o.start(st);o.stop(st+2.7)});
  return true}catch(e){return false}}
-function greet(){if(greeted||TAPHOLD)return;greeted=true;setTimeout(function(){toast('Mary opened your website','Reading now · earliest you can reach out: 8:00 AM')},900)}
+function greet(){if(greeted||TAPHOLD||(window.__ctT&&window.__ctT.toast))return;greeted=true;setTimeout(function(){toast('Mary opened your website','Reading now · earliest you can reach out: 8:00 AM')},900)}
 function playSplash(withSound){spl.classList.remove('off','tap');try{sv.currentTime=0}catch(e){}var p=sv.play();if(p&&p.catch)p.catch(function(){end()});if(TAPHOLD)return;var ok=chime();if(!ok&&!withSound){spl.classList.add('tap');window.__ctHold=1;spl.style.zIndex='500';spl.style.setProperty('bottom','0','important');return} /* sound blocked until a touch: hold on the logo, the tap plays sound + animation (Ezekiel 11/27) */clearTimeout(spl._t);spl._t=setTimeout(end,3400)}
 function end(){if((TAPHOLD||window.__ctHold)&&!window.__ctTapped)return;spl.classList.add('off');try{localStorage.setItem('ct_spl_done',String(Date.now()))}catch(e){}greet()}window.ctSplashEnd=end;
 /* tap on the held logo: play the logo sound effect + animation, then hand off (Ezekiel 11/27) */
