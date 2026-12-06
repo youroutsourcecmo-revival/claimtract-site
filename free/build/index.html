@@ -267,7 +267,6 @@ function val2(){var m=[];['fn','ln','ph','em','ci','st','lic'].forEach(function(
  var e=$('e2');['fn','ln','ph','em','ci','st','lic'].forEach(function(k){$(k).style.borderColor=m.indexOf(k)>-1?'#E11D2E':''});if(m.length){var N={fn:'first name',ln:'last name',ph:'phone',em:'email',ci:'city or county',st:'state',lic:'license number'};e.textContent='Still needed: '+m.map(function(k){return N[k]}).join(', ')+'.';try{$(m[0]).scrollIntoView({block:'center',behavior:'smooth'});$(m[0]).focus()}catch(x){}return false}
  if(($('ph').value.replace(/\D/g,'')).length<10){e.textContent='That phone number looks short. Please include the area code.';return false}
  if(!/^\S+@\S+\.\S+$/.test($('em').value)){e.textContent='That email address does not look right.';return false}
- if(words()<40){e.textContent='Add a bit more about you, even 40 words, or use Talk instead. You can polish it later.';return false}
  var yr=$('lsy').value.trim();if(yr&&(!/^\d{4}$/.test(yr)||+yr<1950||+yr>new Date().getFullYear())){e.textContent='"Licensed since" should be a four-digit year, like 2009, or leave it blank.';return false}
  var di=dfsId();if(di===null){e.textContent='That license link does not look right. Paste the address of your record from licenseesearch.fldfs.com, or clear the box.';return false}
  var lk=linkList();if(lk.bad){e.textContent='Each link needs a short name and a web address that starts with https. Fix or clear the row.';return false}
