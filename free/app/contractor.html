@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#000">
+<title>Roof · Sally Grant (sample)</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#E9EDEF;font:14px/1.4 Inter,-apple-system,"Segoe UI",Arial,sans-serif}
+.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.hd{position:sticky;top:0;z-index:5;background:#0B0B0D;border-bottom:1px solid #1F2226;padding:max(14px,env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;background:#1F2226;display:grid;place-items:center;font:700 12px Inter;color:#F5B700;flex:none}
+.hd b{display:block;font-size:14.5px}.hd small{display:block;font-size:11px;color:#8696A0}
+.smp{margin-left:auto;font:700 9px Inter;letter-spacing:.8px;color:#E5484D;border:1px solid #E5484D;border-radius:6px;padding:2px 5px}
+.sc{flex:1;padding:12px 14px 96px}
+.note{display:flex;gap:8px;align-items:flex-start;background:#111417;border:1px solid #1F2226;border-radius:12px;padding:9px 11px;font-size:12px;color:#C9D1D6;margin-bottom:12px}
+.note svg{flex:none;color:#F5B700;margin-top:1px}
+.lb{font:700 9.5px Inter;letter-spacing:.7px;text-transform:uppercase;color:#F5B700;margin:14px 0 6px}
+.r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #1A1D21;font-size:13px}
+.r span+span{color:#8696A0;text-align:right;white-space:nowrap}
+.ask{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #1A1D21;font-size:13px}
+.ck{width:20px;height:20px;border-radius:6px;border:1.5px solid #3A3F45;flex:none;display:grid;place-items:center;font-size:12px;color:#111}
+.ask.ok .ck{background:#25D366;border-color:#25D366}.ask.ok span{color:#8696A0;text-decoration:line-through}
+.ask em{margin-left:auto;font-style:normal;font-size:11px;color:#8696A0;white-space:nowrap}
+.it{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #1A1D21;font-size:13px}
+.it i{width:30px;height:30px;border-radius:8px;background:#1F2226;display:grid;place-items:center;color:#F5B700;flex:none;font-style:normal}
+.it small{display:block;font-size:10.5px;color:#8696A0}
+.empty{font-size:12px;color:#8696A0;padding:8px 0;border-top:1px solid #1A1D21}
+.lip{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#0B0B0D;border-top:1px solid #1F2226;padding:8px 14px max(10px,env(safe-area-inset-bottom))}
+.lip div{max-width:452px;margin:0 auto;display:flex;justify-content:space-between;gap:8px}
+.lip button{flex:1;height:44px;border-radius:12px;border:1px solid #2A2E35;background:#1A1D21;color:#F5B700;display:grid;place-items:center;cursor:pointer}
+.lip button.on{background:#E5484D;border-color:#E5484D;color:#fff}
+.sb{display:flex;gap:8px;align-items:flex-end;margin:14px 0 4px}.sb p{margin:0;background:#1F2C34;border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:13px;line-height:1.45}.sa{width:28px;height:28px;font-size:11px;background:#F5B700;color:#111}.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1F2C34;color:#E9EDEF;font-size:12.5px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+</style></head><body>
+<div class="app">
+ <div class="hd"><span class="av">CM</span><div><b>Sally Grant · Roof</b><small>Shared with you by Cedric Moore, public adjuster</small></div><span class="smp">SAMPLE</span></div>
+ <div class="sc">
+  <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Everything you add goes straight to Cedric. Only Cedric sees it.</span></div>
+
+  <p class="lb">The job</p>
+  <div class="r"><span>Property</span><span>Atlantic Beach, FL</span></div>
+  <div class="r"><span>Loss</span><span>Roof and ceiling, wind</span></div>
+  <div class="r"><span>Insurance inspection</span><span>Fri, 1:00 PM</span></div>
+
+  <div class="sb"><span class="av sa">S</span><p>Hi, I&#8217;m Sophia, Cedric&#8217;s assistant. Here&#8217;s what Cedric needs for Sally&#8217;s roof before Friday&#8217;s inspection. Tap a button below and I&#8217;ll check it off.</p></div>
+  <p class="lb">What I need</p>
+  <div id="asks"></div>
+
+  <div id="done"></div>
+  <p class="lb">What you've sent</p>
+  <div id="items"><div class="empty">Nothing yet. Use the buttons below.</div></div>
+ </div>
+ <div class="lip"><div>
+  <button data-t="cam" aria-label="Photo or video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  <button data-t="scan" aria-label="Scan a document"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button>
+  <button data-t="clip" aria-label="Add a file"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+  <button data-t="mic" id="mic" aria-label="Voice note to Cedric"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></button>
+ </div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var asks=[['Photos of the back slope','photo',0],['Roof measurements','file',0],['Your repair estimate','file',0],['Decking and underlayment notes','voice',0]];
+var items=[],rec=null,chunks=[],t0=0;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function now(){var d=new Date(),h=d.getHours();return((h+11)%12+1)+':'+('0'+d.getMinutes()).slice(-2)+(h<12?' AM':' PM')}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+function paint(){
+ $('asks').innerHTML=asks.map(function(a){return '<div class="ask'+(a[2]?' ok':'')+'"><span class="ck">'+(a[2]?'&#10003;':'')+'</span><span>'+esc(a[0])+'</span>'+(a[2]?'<em>Sent</em>':'')+'</div>'}).join('');
+ $('done').innerHTML=asks.every(function(a){return a[2]})?'<div class="sb"><span class="av sa">S</span><p>That&#8217;s everything Cedric asked for. Thank you! He&#8217;ll reach out if he needs more.</p></div>':'';
+ $('items').innerHTML=items.length?items.map(function(x){return '<div class="it"><i>'+x.ic+'</i><div>'+esc(x.l)+'<small>'+esc(x.t)+' · to Cedric</small></div></div>'}).join(''):'<div class="empty">Nothing yet. Use the buttons below.</div>';
+}
+function add(kind,label,ic){items.unshift({l:label,t:now(),ic:ic});for(var i=0;i<asks.length;i++){if(!asks[i][2]&&asks[i][1]===kind){asks[i][2]=1;break}}paint();toast('Got it. Sent to Cedric.')}
+function pick(accept,cap,done){var i=document.createElement('input');i.type='file';i.accept=accept;i.multiple=true;if(cap)i.setAttribute('capture','environment');i.onchange=function(){if(i.files&&i.files.length)done(i.files)};i.click()}
+document.querySelector('.lip').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.t;
+ if(k==='cam')return pick('image/*,video/*',1,function(f){var v=/^video/.test(f[0].type||'');add('photo',(v?'Video':'Photo')+(f.length>1?'s, '+f.length:''),'&#128247;')});
+ if(k==='scan')return pick('image/*,application/pdf',1,function(f){add('file','Scanned page'+(f.length>1?'s, '+f.length:''),'&#128196;')});
+ if(k==='clip')return pick('*/*',0,function(f){add('file',f.length>1?f.length+' files':(f[0].name||'File'),'&#128206;')});
+ if(k==='mic'){
+  if(rec){try{rec.stop()}catch(x){}return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast('This phone can\'t record here');return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];rec=new MediaRecorder(st);t0=Date.now();
+   rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data)};
+   rec.onstop=function(){st.getTracks().forEach(function(x){x.stop()});var s=Math.max(1,Math.round((Date.now()-t0)/1000));rec=null;$('mic').classList.remove('on');add('voice','Voice note, '+Math.floor(s/60)+':'+('0'+s%60).slice(-2),'&#127908;')};
+   rec.start();$('mic').classList.add('on')},function(){toast('Allow the microphone, then tap again')});
+ }
+});
+paint();
+})();
+</script>
+</body></html>
