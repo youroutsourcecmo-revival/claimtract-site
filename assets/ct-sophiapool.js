@@ -3,7 +3,7 @@
 (function(){
   'use strict';
   if(typeof V==='undefined'||typeof api!=='function')return;
-  var S={tab:'course',q:'',res:null,lesson:null,carriers:null,carrier:null,status:null,ideas:null,claims:[],msg:'',corr:false};
+  var S={own:null,tab:'course',q:'',res:null,lesson:null,carriers:null,carrier:null,status:null,ideas:null,claims:[],msg:'',corr:false};
   var B='/api/app/sophia/';
   function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
   function say(t,d){if(typeof toast==='function')toast(t,d||'')}
@@ -18,7 +18,7 @@
   function paint(){if(typeof cur!=='undefined'&&cur&&cur.dataset.v==='svcourse'){var s=cur.querySelector('.crs');if(s)s.innerHTML=body()}}
   function deny(j){return j&&(j.__s===403||j.__s===402)?(j.error||'This is for licensed adjusters.'):null}
 
-  function body(){var t=S.tab,h='<div class="seg">'+[['course','Course'],['carriers','Carrier records'],['outcome','Record a result'],['ideas','My page ideas']].map(function(x){return '<span data-cst="'+x[0]+'" class="'+(t===x[0]?'on':'')+'">'+x[1]+'</span>'}).join('')+'</div>';
+  function body(){var t=S.tab,h='<div class="seg">'+[['course','Course'],['carriers','Carrier records'],['outcome','Record a result'],['ideas','My page ideas']].concat(S.own?[['owner','Your review']]:[]).map(function(x){return '<span data-cst="'+x[0]+'" class="'+(t===x[0]?'on':'')+'">'+x[1]+'</span>'}).join('')+'</div>';
     if(t==='course'){if(S.lesson)return h+lessonHtml();
       h+='<input data-csq placeholder="Search the course (proof of loss, matching, mold...)" value="'+esc(S.q)+'" enterkeyhint="search"><button type="button" class="bt go" data-css>Search</button>';
       if(S.res){var d=deny(S.res);h+=d?'<p class="nt">'+esc(d)+'</p>':'<div class="card" style="padding:0;margin-top:10px">'+((S.res.results||[]).map(function(r){return '<div class="r" data-csl="'+r.id+'"><b>'+esc(r.title)+'</b> '+(r.draft?'<span class="tg">Draft</span>':'')+'<small>'+esc(r.module||'')+(r.receipts?' · '+r.receipts+' receipt'+(r.receipts>1?'s':''):'')+'</small><small>'+esc(r.snippet||'')+'</small></div>'}).join('')||'<div class="r" style="cursor:default"><small>'+esc(S.res.none||'Nothing yet.')+'</small></div>')+'</div>'}
@@ -30,6 +30,8 @@
       if(!S.carriers)return h+'<p class="nt">Loading...</p>';var d2=deny(S.carriers);if(d2)return h+'<p class="nt">'+esc(d2)+'</p>';
       return h+'<div class="card" style="padding:0">'+((S.carriers.carriers||[]).map(function(c){return '<div class="r" data-csc="'+esc(c.name||c.key)+'"><b>'+esc(c.name||c.key)+'</b><small>'+(c.enough?c.adjusters+' adjusters recorded results':'Not enough adjusters yet to show everyone\'s results')+'</small></div>'}).join('')||'<div class="r" style="cursor:default"><small>'+esc(S.carriers.note||'No carriers recorded yet.')+'</small></div>')+'</div><p class="nt">Recorded results from licensed adjusters. Facts, never a prediction. A carrier shows everyone\'s results once 3 adjusters have recorded them.</p>'}
     if(t==='outcome'){var hp=(S.status&&S.status.how_paid)||{};return h+'<div class="card" style="padding:12px"><b>How did this claim get paid?</b><select data-coc><option value="">Pick the claim</option>'+S.claims.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name||c.title||c.id)+'</option>'}).join('')+'</select><input data-cocar placeholder="Insurance company (name only)" maxlength="60"><select data-colt>'+['roof','hail','wind','water','fire','other'].map(function(x){return '<option>'+x+'</option>'}).join('')+'</select><select data-cohp>'+Object.keys(hp).map(function(k){return '<option value="'+k+'">'+esc(hp[k])+'</option>'}).join('')+'</select><input data-coday inputmode="numeric" placeholder="Days from filing to payment (optional)"><button type="button" class="bt go" data-cosave>Record it</button><p class="nt">Only the company, the kind of loss and how it was paid are shared, never the homeowner, the address or the claim number.</p></div>'}
+    if(t==='owner'&&S.own){var o=S.own;return h+'<p class="nt">Scripts ready for a video (you pick the format)</p><div class="card" style="padding:0">'+((o.scripts||[]).map(function(x){return '<div class="r" data-csscr="'+x.id+'"><b>'+esc(x.topic)+'</b><small>'+esc(x.start||'')+'…</small></div>'}).join('')||'<div class="r" style="cursor:default"><small>No scripts yet. One arrives when a topic has enough notes and a source.</small></div>')+'</div>'+(S.script?'<div class="card" style="padding:12px;margin-top:8px;white-space:pre-wrap;font-size:13px">'+esc(S.script)+'</div>':'')+
+      '<p class="nt">Flags from adjusters (you review before any lesson changes)</p><div class="card" style="padding:0">'+((o.flags||[]).map(function(f){return '<div class="r" style="cursor:default"><b>Lesson '+f.lesson_id+'</b><small>'+esc(f.verdict)+' · '+f.n+' adjusters in '+esc(f.state)+'</small></div>'}).join('')||'<div class="r" style="cursor:default"><small>No flags.</small></div>')+'</div>'}
     if(t==='ideas'){if(!S.ideas)return h+'<p class="nt">Loading...</p>';return h+'<div class="card" style="padding:0">'+((S.ideas.ideas||[]).map(function(i){return '<div class="r" style="cursor:default"><b>'+esc(i.title)+'</b><small>'+esc(i.body)+'</small></div>'}).join('')||'<div class="r" style="cursor:default"><small>Page ideas show up here from your voice notes, in homeowner words. Only you see them.</small></div>')+'</div>'}
     return h}
   function lessonHtml(){var l=S.lesson,d=deny(l);if(d)return '<p class="nt">'+esc(d)+'</p>';var L=l.lesson||l;
@@ -39,7 +41,7 @@
     h+=S.corr?'<div style="margin-top:12px"><select data-cov><option value="wrong">The lesson is wrong</option><option value="outdated">The lesson is out of date</option><option value="incomplete">The lesson leaves something out</option></select><input data-cou placeholder="https:// link to the law or source" inputmode="url"><button type="button" class="bt go" data-cocorr="'+esc(L.id||'')+'">Send the correction</button></div>':'<button type="button" class="bt" data-coopen>Something wrong? Send a correction</button>';
     return h+'</div>'}
 
-  V.svcourse=function(){if(!S.status)api('GET',B+'status').then(function(j){S.status=j&&j.__s===200?j:null;paint()});
+  V.svcourse=function(){if(S.own===null){S.own=false;api('GET',B+'owner/review').then(function(j){if(j&&j.__s===200){S.own=j;paint()}})}if(!S.status)api('GET',B+'status').then(function(j){S.status=j&&j.__s===200?j:null;paint()});
     api('GET','/api/app/claim-binders.json').then(function(j){if(j&&j.ok){S.claims=j.claims||[];paint()}});
     return top('Course and carriers')+'<div class="scr"><div class="crs">'+body()+'</div></div>'};
   function wrapTools(){var o=V.tools;if(!o||o.__svc)return;V.tools=function(){var h=o.apply(this,arguments);return h.replace('<div class="scr">','<div class="scr"><div class="card" data-go="svcourse" role="button" style="display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:10px;cursor:pointer"><b style="flex:1;font-size:14px">Course and carrier records</b><small style="color:var(--mu)">What got paid, with receipts</small><span style="color:var(--mu)">›</span></div>')};V.tools.__svc=1}
@@ -47,9 +49,10 @@
 
   function search(){var q=(document.querySelector('.crs [data-csq]')||{}).value||'';S.q=q.trim();if(!S.q)return;api('GET',B+'course/search?q='+encodeURIComponent(S.q)).then(function(j){S.res=j;paint()})}
   document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches&&e.target.matches('.crs [data-csq]'))search()});
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.crs [data-cst],.crs [data-css],.crs [data-csl],.crs [data-csback],.crs [data-csc],.crs [data-cosave],.crs [data-coopen],.crs [data-cocorr]');if(!t)return;var d=t.dataset;
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.crs [data-cst],.crs [data-csscr],.crs [data-css],.crs [data-csl],.crs [data-csback],.crs [data-csc],.crs [data-cosave],.crs [data-coopen],.crs [data-cocorr]');if(!t)return;var d=t.dataset;
     if(d.cst){S.tab=d.cst;S.lesson=null;S.carrier=null;if(d.cst==='carriers'&&!S.carriers)api('GET',B+'carriers').then(function(j){S.carriers=j;paint()});if(d.cst==='ideas')api('GET',B+'ideas').then(function(j){S.ideas=j;paint()});paint();return}
     if(t.hasAttribute('data-css')){search();return}
+    if(d.csscr){api('GET',B+'owner/scripts/'+d.csscr).then(function(j){S.script=j&&j.script?j.script.body:'';paint()});return}
     if(d.csl){S.corr=false;api('GET',B+'course/lessons/'+d.csl).then(function(j){S.lesson=j;paint()});return}
     if(t.hasAttribute('data-csback')){S.lesson=null;S.carrier=null;paint();return}
     if(d.csc){api('GET',B+'carriers/'+encodeURIComponent(d.csc)).then(function(j){S.carrier=j;paint()});return}
