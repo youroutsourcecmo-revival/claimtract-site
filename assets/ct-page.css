@@ -277,13 +277,7 @@ a.btn{display:inline-block;text-decoration:none}
 body.pvmode{background:#F4F4F1}body.pvmode>*:not(#pv):not(.pvbar):not(.mimtab):not(.ttip):not(.cto):not(.vm):not(.cth-rail):not(.cth):not(script){display:none!important}
 body.pvmode #pv .own{display:none!important}body.pvmode #pv{border:0!important;border-radius:0!important;margin:0!important;max-width:none!important;box-shadow:none!important}
 .pvbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#111;color:#fff;padding:10px 18px;font:700 14px Inter,sans-serif}.pvbar a{background:#F5A524;color:#111;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:800;white-space:nowrap}
-.pv .hsw{position:relative;height:0;z-index:4}
-.pv .hsc{position:absolute;right:max(26px,calc((100% - 1040px)/2));top:-100px;width:200px;height:200px;border-radius:50%;background:var(--p-card) center/cover;border:6px solid #F4F4F1;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;text-decoration:none}
-.pv.storm .hsc{border-color:#0F1115}
-.pv .hsci{background:linear-gradient(135deg,var(--p-ac),#FCE3B4)}.pv .hsci span{font:800 60px Inter,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.2)}
-.pv .addhc{outline:2px dashed #111;outline-offset:-14px}.pv .addhc em{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#111;color:#fff;font:700 12px Inter,sans-serif;font-style:normal;padding:6px 10px;border-radius:99px}
-@media(min-width:900px){.pv .team h2,.pv .team .by,.pv .team .tk{max-width:calc(100% - 240px)}}
-@media(max-width:700px){.pv .hsc{width:120px;height:120px;top:-60px;border-width:4px}.pv .hsci span{font-size:38px}.pv .addhc em{font-size:10px;bottom:14px}}
+.pv .addhc{outline:2px dashed #111;outline-offset:-14px}.pv .addhc em{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#111;color:#fff;font:700 12px Inter,sans-serif;font-style:normal;padding:6px 10px;border-radius:99px}
 @media(min-width:900px){.pv .addv{max-width:calc(100% - 240px);aspect-ratio:auto;padding:28px}}
 .pv .cta .wv{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);color:#fff;font:700 16px Inter,sans-serif;padding:12px 18px;border-radius:var(--p-r);cursor:pointer;text-decoration:none}
 .pv .cta .addvp{border-style:dashed;border-color:var(--p-ac);color:var(--p-ac)}
@@ -352,7 +346,6 @@ body.pvmode #pv .own{display:none!important}body.pvmode #pv{border:0!important;b
 .pv .pab-ok img{width:18px;height:18px}
 @media(max-width:520px){.pv .pab-top .pab-ph{width:68px;height:68px}.pv .pab-nm{font-size:18px}.pv .pab-call{width:46px;height:46px}}
 .pv .sec.svc h2{margin:0 0 12px}
-.pv .hsw{display:none}
 .pv .sec.trs{padding-top:34px}
 .pv .hero2.hasv{min-height:max(460px,calc(100svh - 205px))}
 @media(max-width:700px){.pv .sec.trs{padding-top:24px}.pv .hero2.hasv{min-height:max(440px,calc(100svh - 190px))}}
@@ -416,3 +409,14 @@ body.pvmode #pv .own{display:none!important}body.pvmode #pv{border:0!important;b
 /* Density check fixes (Nov 29): labels at 11px, banner link a real tap target */
 .pab-g i,.pab-x i,.rl{font-size:11px!important}
 .smp a{display:inline-block;padding:5px 2px;margin:-5px 0}
+/* Dec 7: the adjuster's round headshot rides the hero's bottom-right edge, half over the hero, half over the article below. Tap = trust card. */
+.pv .hsw{position:relative;height:0;z-index:4}
+.pv .hsc{position:absolute;right:max(40px,calc((100% - 1040px)/2));top:-66px;width:132px;height:132px;box-sizing:border-box;border-radius:50%;background:#E9A53F center/cover;border:4px solid #F4F4F1;box-shadow:0 10px 26px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv .hsc:focus-visible{outline:3px solid #E9A53F;outline-offset:3px}
+.pv.storm .hsc{border-color:#0F1115}
+.pv .hsci{background:#E9A53F}.pv .hsci span,.pv .hsc .ctp-ini{font:800 44px Inter,sans-serif!important;color:#1A1205!important;letter-spacing:.5px}
+.pv .hsc .ctp-ini{background:none;border-radius:50%}
+.pv .team .tk,.pv .team .vt{padding-right:160px}
+.pv .hsw+.sec.trs{padding-top:86px}
+@media(min-width:701px){.pv .team.cta-art .vsel{max-width:calc(100% - 160px)}.pv .hsw+.sec.team{padding-top:60px}}
+@media(max-width:700px){.pv .hsc{right:16px;top:-46px;width:92px;height:92px}.pv .hsci span,.pv .hsc .ctp-ini{font-size:31px!important}.pv .addhc{outline-offset:-8px}.pv .addhc em{font-size:10px;bottom:-10px;padding:4px 8px}.pv .team .tk,.pv .team .vt{padding-right:104px}.pv .hsw+.sec.trs{padding-top:64px}.pv .hsw+.sec.team{padding-top:56px}.pv .hsw+.sec.team .tk{padding-right:0}.pv .hero2 .cta>.wv{max-width:calc(100% - 104px)}}

@@ -22,6 +22,13 @@ function all(){[].forEach.call(document.querySelectorAll('.hero2.hasv'),run)}
 function fresh(){[].forEach.call(document.querySelectorAll('.hero2.hasv'),function(h){if(h._cthv)h._cthv.stop()});all()}
 function init(){if(lite())return;fetch(LIB+'index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(m){man=m;all();
  var away=false;document.addEventListener('visibilitychange',function(){if(document.hidden){away=true}else if(away){away=false;fresh()}})}).catch(function(){})}
-window.CTHero={init:init,fresh:fresh};
+/* Dec 7: the round headshot on the hero's edge opens the trust (license) card. A builder "+ Add your photo" link keeps its own job. */
+function hsc(){[].forEach.call(document.querySelectorAll('.hsc'),function(e){if(e.tagName==='A'||e._cth)return;e._cth=1;var t=document.getElementById('trust');if(!t)return;
+ e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',(e.getAttribute('aria-label')||'Adjuster')+': see license card');
+ function go(ev){if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();var t=document.getElementById('trust');if(!t)return;
+  t.scrollIntoView({behavior:'smooth',block:'center'})}
+ e.addEventListener('click',go);e.addEventListener('keydown',go)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hsc);else hsc();
+window.CTHero={init:init,fresh:fresh,hsc:hsc};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
