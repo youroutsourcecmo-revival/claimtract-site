@@ -18,7 +18,7 @@
     }
     function val(k, d) { return C.f[k] != null ? C.f[k] : (d == null ? '' : d); }
     function lessonView(j) {
-      var l = j.lesson, h = '<div class="card">' + H.head('Lesson', 'less', 'Read it, or tap Listen. Tap Done when you have finished.') + H.row(l.title, '') +
+      var l = j.lesson, h = '<div class="card">' + H.head('Lesson', 'less', 'Read it. Tap Done when you have finished.') + H.row(l.title, '') +
         '<p class="mu" data-user>' + l.minutes + ' min' + (l.draft ? ', draft' : '') + (l.published ? '' : ', hidden') + '</p>' + (l.video_url ? embed(l.video_url) : '') +
         l.body.split(/\n\s*\n/).map(function (p) { return '<p data-user>' + esc(p) + '</p>'; }).join('') +
         '<div class="row2"><button class="' + (l.done ? '' : 'go') + '" data-sx="c-done">' + (l.done ? 'Done, undo' : 'Done') + '</button><button data-sx="c-back">Lessons</button>' + (j.owner ? '<button data-sx="c-edit">' + (C.editing ? 'Close edit' : 'Edit') + '</button>' : '') + '</div></div>';
@@ -56,12 +56,7 @@
       function fail(j) { C.msg = (j && j.error) || 'Could not save'; x.paint(); }
       if (cmd === 'c-open') { C.lesson = +p[1]; C.editing = false; C.f = {}; stopSpeech(); delete s.data.course; x.paint(); return x.load('course', true).then(x.paint), true; }
       if (cmd === 'c-back') { C.lesson = null; C.editing = false; C.f = {}; stopSpeech(); delete s.data.course; x.paint(); return x.load('course', true).then(x.paint), true; }
-      if (cmd === 'c-listen') {
-        if (C.speaking) { stopSpeech(); x.paint(); return true; }
-        if (!window.speechSynthesis || !cur) { C.msg = 'This phone cannot read aloud.'; x.paint(); return true; }
-        var u = new window.SpeechSynthesisUtterance(cur.title + '. ' + cur.body); u.onend = u.onerror = function () { C.speaking = false; x.paint(); };
-        C.speaking = true; window.speechSynthesis.speak(u); x.paint(); return true;
-      }
+      /* K178: no browser robot voice; lessons get Sophia's real voice when the audio renders land (K62/K149) */
       if (cmd === 'c-done' && cur) { post('course/lessons/' + cur.id + '/done', { done: !cur.done }).then(reload); return true; }
       if (cmd === 'c-edit') { C.editing = !C.editing; C.f = {}; x.paint(); return true; }
       if (cmd === 'c-save' && cur) { post('course/lessons/' + cur.id, { title: val('c_title', cur.title), body: val('c_body', cur.body), video_url: val('c_video', cur.video_url || '') }).then(function (j) { if (j && j.ok) { C.f = {}; reload(); } else fail(j); }); return true; }
