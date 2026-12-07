@@ -58,7 +58,7 @@
     <div class="grid">
       <div class="f"><label for="fn">First name</label><input type="text" id="fn" autocomplete="given-name"></div>
       <div class="f"><label for="ln">Last name</label><input type="text" id="ln" autocomplete="family-name"></div>
-      <div class="f"><label for="ph">Phone homeowners should call</label><input type="tel" id="ph" autocomplete="tel" placeholder="(555) 555-5555"></div>
+      <div class="f"><label for="ph">Your mobile number</label><input type="tel" id="ph" autocomplete="tel" placeholder="(555) 555-5555"><small>We require a mobile number. Homeowners call it, and we text your sign-up code to it.</small></div>
       <label class="smsok" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-size:13px;line-height:1.45;color:#55585F;cursor:pointer"><input type="checkbox" id="smsok" style="margin-top:3px;width:18px;height:18px;flex:none;accent-color:#F5A524"><span>Yes, text me my sign-up code and alerts about my ClaimTract account. Msg &amp; data rates may apply. Message frequency varies. Reply STOP to opt out, HELP for help. Consent is not required to use ClaimTract. <a href="/text-messaging/" target="_blank" rel="noopener" style="color:#8F5400">Text policy</a> &middot; <a href="/privacy/" target="_blank" rel="noopener" style="color:#8F5400">Privacy</a> &middot; <a href="/terms/" target="_blank" rel="noopener" style="color:#8F5400">Terms</a></span></label>
       <div class="f"><label for="em">Email</label><input type="email" id="em" autocomplete="email"></div>
       <div class="f"><label for="ci">City or county you serve</label><input type="text" id="ci"></div>
@@ -203,7 +203,7 @@ function vSheet(kind,cb){var base='/api/pages/verify/'+kind+'/',o,sent=0,tm;
  send(true)}
 /* L6 (Dec 7): "Make it mine" is confirm-only. His details already came from the email link: show them, one "Yes, that's me", a pencil per line, ask only for what's missing. */
 function mineCard(){if($('mine'))return;var s3=$('s3'),g=s3&&s3.querySelector('.grid');if(!g)return;
- var L=[['Name',['fn','ln']],['License',['lic']],['City',['ci']],['Phone',['ph']],['Email',['em']]];
+ var L=[['Name',['fn','ln']],['License',['lic']],['City',['ci']],['Mobile',['ph']],['Email',['em']]];
  function val(ids){return ids.map(function(i){return ($(i)&&$(i).value||'').trim()}).join(' ').trim()}
  function wrap(i){var e=$(i);return e&&e.closest('.f')}
  var c=document.createElement('div');c.id='mine';c.style.cssText='border:1px solid #E6E1D6;border-radius:14px;padding:12px 14px;margin:0 0 14px;background:#FFFBF0';
@@ -314,7 +314,7 @@ $('fGal').onchange=function(){S.gal=[];var g=$('gal');g.innerHTML='';Array.proto
 var labels=document.querySelectorAll('#steps div');
 function go(n){n=+n;[1,2,3,4,5].forEach(function(i){$('s'+i).classList.toggle('on',i===n)});labels.forEach(function(l,i){l.className=i+1<n?'done':(i+1===n?'on':'')});window.scrollTo({top:0,behavior:'smooth'});track('free_step',String(n));if(n===5)render();if(n===2)esPlay('voice')}
 function val2(){var m=[];['fn','ln','ph','em','ci','st','lic'].forEach(function(k){if(!$(k).value.trim())m.push(k)});
- var e=$('e2');['fn','ln','ph','em','ci','st','lic'].forEach(function(k){$(k).style.borderColor=m.indexOf(k)>-1?'#E11D2E':''});if(m.length){var N={fn:'first name',ln:'last name',ph:'phone',em:'email',ci:'city or county',st:'state',lic:'license number'};e.textContent='Still needed: '+m.map(function(k){return N[k]}).join(', ')+'.';try{$(m[0]).scrollIntoView({block:'center',behavior:'smooth'});$(m[0]).focus()}catch(x){}return false}
+ var e=$('e2');['fn','ln','ph','em','ci','st','lic'].forEach(function(k){$(k).style.borderColor=m.indexOf(k)>-1?'#E11D2E':''});if(m.length){var N={fn:'first name',ln:'last name',ph:'mobile number',em:'email',ci:'city or county',st:'state',lic:'license number'};e.textContent='Still needed: '+m.map(function(k){return N[k]}).join(', ')+'.';try{$(m[0]).scrollIntoView({block:'center',behavior:'smooth'});$(m[0]).focus()}catch(x){}return false}
  if(($('ph').value.replace(/\D/g,'')).length<10){e.textContent='That phone number looks short. Please include the area code.';return false}
  if(!/^\S+@\S+\.\S+$/.test($('em').value)){e.textContent='That email address does not look right.';return false}
  var yr=$('lsy').value.trim();if(yr&&(!/^\d{4}$/.test(yr)||+yr<1950||+yr>new Date().getFullYear())){e.textContent='"Licensed since" should be a four-digit year, like 2009, or leave it blank.';return false}
