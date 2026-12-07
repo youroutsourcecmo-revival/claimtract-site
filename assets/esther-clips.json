@@ -1,0 +1,152 @@
+{
+ "cb_tabs": {
+  "words": "One tab for the policy and the carrier, and one for each loss: wind, kitchen, air conditioning. Files sort themselves, and when Sophia isn't sure, she asks you. Picture opening a claim six months from now and finding every page in one tap.",
+  "caption": "Claim tabs",
+  "video": "/assets/esther/cb_tabs.mp4"
+ },
+ "cb_docs": {
+  "words": "Every file is a card. Tap it to open it, share it with your client, or drop it into the chat. Nothing gets lost in your email again.",
+  "caption": "Documents",
+  "video": "/assets/esther/cb_docs.mp4"
+ },
+ "cb_private": {
+  "words": "Tick Keep private and only you and Sophia see it. Whatever the policyholder sends always reaches you. Two cans on one string.",
+  "caption": "Keep private",
+  "video": "/assets/esther/cb_private.mp4"
+ },
+ "cb_hand": {
+  "words": "Up on a roof, or sitting in an exam under oath? One tap and Sophia answers the family from the claim file. You get a reminder in an hour.",
+  "caption": "Sophia, take this",
+  "video": "/assets/esther/cb_hand.mp4"
+ },
+ "cb_mail": {
+  "words": "Copy this once into the carrier thread. Every reply-all lands in this claim, private to you. No more digging through your inbox for a supplement request.",
+  "caption": "Claim file address",
+  "video": "/assets/esther/cb_mail.mp4"
+ },
+ "cb_file": {
+  "words": "Photos, video, letters, any file. The household can send them to you too, right here in the claim.",
+  "caption": "Send a file",
+  "video": "/assets/esther/cb_file.mp4"
+ },
+ "crew": {
+  "words": "Each crew member works the claims you hand them. You see every chat and every binder, and at signing they bring you in by video. Imagine five people working your files under your license, and you still see everything.",
+  "caption": "Your crew",
+  "video": "/assets/esther/crew.mp4"
+ },
+ "sophia": {
+  "words": "Sophia turns your claims into articles and posts with your name on them, while you're up on a roof. You approve every one. Imagine waking up to pages and posts you never had to write.",
+  "caption": "Sophia",
+  "video": "/assets/esther/sophia.mp4"
+ },
+ "ho_intro": {
+  "words": "Hi, I'm Esther. This is your claim binder. Everything you add here goes straight to your public adjuster, in one place, in order. You don't have to remember who said what to whom. It's all written down here.",
+  "caption": "Your claim binder",
+  "video": "/assets/esther/ho_intro.mp4"
+ },
+ "ho_sophia": {
+  "words": "When your public adjuster is out on an inspection or after hours, Sophia answers from your claim file and makes sure your message gets seen. The green light shows who's with you. Solid means the adjuster on your claim is on. A slow glow means your adjuster's assistant is covering.",
+  "caption": "Meet Sophia",
+  "video": "/assets/esther/ho_sophia.mp4"
+ },
+ "ho_call": {
+  "words": "Calls your public adjuster from your phone.",
+  "caption": "Call",
+  "video": "/assets/esther/ho_call.mp4"
+ },
+ "ho_callback": {
+  "words": "Too busy to talk now? Tap this and the adjuster on your claim calls you when you're free.",
+  "caption": "Call back",
+  "video": "/assets/esther/ho_callback.mp4"
+ },
+ "ho_video": {
+  "words": "Show the damage live on a video call, without anyone driving out first.",
+  "caption": "Video",
+  "video": "/assets/esther/ho_video.mp4"
+ },
+ "ho_photo": {
+  "words": "Take it now or pick one you have. Dark spots that came back after you cleaned them, or paint that bubbled, are worth a picture.",
+  "caption": "Photo or video",
+  "video": "/assets/esther/ho_photo.mp4"
+ },
+ "ho_file": {
+  "words": "Letters, estimates, receipts, anything. It lands in your binder and with the person handling your claim.",
+  "caption": "Add a file",
+  "video": "/assets/esther/ho_file.mp4"
+ },
+ "ho_scan": {
+  "words": "Your policy or a letter from the insurance company. Lay it flat, and it's filed for you.",
+  "caption": "Scan a document",
+  "video": "/assets/esther/ho_scan.mp4"
+ },
+ "ho_story": {
+  "words": "Say what happened in your own words. It helps your adjuster see what you've been through.",
+  "caption": "Tell your story",
+  "video": "/assets/esther/ho_story.mp4"
+ },
+ "ho_voice": {
+  "words": "Talk instead of typing. The expert in your corner hears it once, and the words stay written in your binder.",
+  "caption": "Voice message",
+  "video": "/assets/esther/ho_voice.mp4"
+ },
+ "ho_ask": {
+  "words": "Questions about how your binder works. For questions about your claim, your licensed adjuster is the one to ask.",
+  "caption": "Ask Esther",
+  "video": "/assets/esther/ho_ask.mp4"
+ },
+ "ho_binder": {
+  "words": "Every call, every letter and every photo, in order.",
+  "caption": "Claim binder",
+  "video": "/assets/esther/ho_binder.mp4"
+ },
+ "ho_share": {
+  "words": "Send your claim professional's page to every homeowner you know. Most damage is the kind nobody can see yet.",
+  "caption": "Share",
+  "video": "/assets/esther/ho_share.mp4"
+ },
+ "crown_articles": {
+  "words": "Your foundation gives you your main article and 12 indexable answer pages. Pro adds a new cluster of articles, social media posts and direct signals to Google from every claim you work. That's one page working for you tonight. Now imagine two hundred of them, each one designed so a homeowner finds you. What would your phone sound like? Tap Sophia, lower right, and try it for just $1.",
+  "caption": "Articles",
+  "video": "/assets/esther/crown_articles.mp4"
+ },
+ "crown_activity": {
+  "words": "The plan you're on shows you the moment someone opens your website. Pro adds who it was: the lead you made that link for. Picture knowing exactly who to call back first, every morning, from every link you've ever shared. How many of those calls would turn into contracts? Tap Sophia, lower right, and start your $1 trial.",
+  "caption": "Who opened your website",
+  "video": "/assets/esther/crown_activity.mp4"
+ },
+ "crown_cards": {
+  "words": "Everything you have now sends your cards out with your photo, license and share buttons. Pro adds your own face saying the words on every card. Imagine the homeowner hearing your voice before you ever knock, on every card you send this year. How warm would that first handshake be? Tap Sophia, lower right; your trial is just $1.",
+  "caption": "Share cards",
+  "video": "/assets/esther/crown_cards.mp4"
+ },
+ "crown_message": {
+  "words": "What's already yours sends a polished card, ready to go. Pro adds your own words, like a note about their son's favorite toy. Picture every homeowner who reached out feeling remembered, not marketed to. Who do you think they'd call when the neighbor's roof leaks? Tap Sophia, lower right, and see it for yourself for just $1.",
+  "caption": "Your message",
+  "video": "/assets/esther/crown_message.mp4"
+ },
+ "crown_calendar": {
+  "words": "The base puts the visit on your Google Calendar. Pro adds the Claim Engine: it books the visit and sends the reminders for you. Imagine a week where the system that brings you clients booked every visit while you were out on inspections. What would you do with the hours you got back? Tap Sophia, lower right, and take it for a spin for just $1.",
+  "caption": "Claim Engine",
+  "video": "/assets/esther/crown_calendar.mp4"
+ },
+ "crown_batches": {
+  "words": "Your starter plan lets you print your design as often as you like, and every scan pings you. Pro adds up to 5 batches, one per street or teammate. Picture every street turning into a client magnet, pulling the next call toward you, and sending your crew where it's pulling hardest. How fast would your best street fill up? Tap Sophia, lower right, and find out for just $1.",
+  "caption": "Door ticket batches",
+  "video": "/assets/esther/crown_batches.mp4"
+ },
+ "crown_doorvideo": {
+  "words": "Freemium has every caller who scans reach you by phone or text right after the video. Pro adds more: they tap what happened and tell their story first, and the follow-up runs while you're in the middle of an inspection. Imagine coming down off a ladder to three stories already waiting. Which one do you call first? Tap Sophia, lower right, and start your trial for just $1.",
+  "caption": "Door ticket video",
+  "video": "/assets/esther/crown_doorvideo.mp4"
+ },
+ "setup_workspace": {
+  "words": "Your claim files go into your own Google Drive, one folder per claim, so they're always yours. A plain Gmail account works fine. Here's an idea: a Google Workspace account with your own business email adds the Meet button with written-down calls, more storage, and an address your next client trusts at first glance. It's your call, and you can switch any time.",
+  "caption": "Google Workspace, optional",
+  "video": "/assets/esther/setup_workspace.mp4"
+ },
+ "build_confirm": {
+  "words": "Everything here came from your state license, and Sophia already wrote you a starter bio. Tap Yes, that's me, and walk around your site. You can change any line later, inside the app.",
+  "caption": "Is this you?",
+  "video": "/assets/esther/build_confirm.mp4"
+ }
+}
