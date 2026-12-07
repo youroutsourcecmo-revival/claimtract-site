@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/ct-page.css?v=1129c">
-<style>body:not(.pvmode){--bg:#F6F5F1;--card:#FFFFFF;--line:#E2DFD6;--tx:#14161A;--mut:#555B66;--dim:#8A8F98}body:not(.pvmode) .tpl[aria-pressed=true]{border-color:#F5A524;box-shadow:0 8px 22px rgba(245,165,36,.18)}body:not(.pvmode) input,body:not(.pvmode) textarea,body:not(.pvmode) select{background:#fff;color:#14161A;border-color:#D8D4C9}#bgsF,#swF{display:none!important}body:not(.pvmode) .cth,body:not(.pvmode) .cth-rail{display:none!important}
+<style>[hidden]{display:none!important}body:not(.pvmode){--bg:#F6F5F1;--card:#FFFFFF;--line:#E2DFD6;--tx:#14161A;--mut:#555B66;--dim:#8A8F98}body:not(.pvmode) .tpl[aria-pressed=true]{border-color:#F5A524;box-shadow:0 8px 22px rgba(245,165,36,.18)}body:not(.pvmode) input,body:not(.pvmode) textarea,body:not(.pvmode) select{background:#fff;color:#14161A;border-color:#D8D4C9}#bgsF,#swF{display:none!important}body:not(.pvmode) .cth,body:not(.pvmode) .cth-rail{display:none!important}
 .exp-tg{display:inline-flex;align-items:center;gap:6px;margin-left:12px;color:#fff;font:700 12px Inter,sans-serif;cursor:pointer;white-space:nowrap}.exp-tg input{appearance:none;width:34px;height:20px;border-radius:99px;background:#555;position:relative;cursor:pointer;transition:background .2s;margin:0}.exp-tg input::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}.exp-tg input:checked{background:#F5A524}.exp-tg input:checked::after{transform:translateX(14px)}@media(max-width:600px){.exp-tg span{display:none}}
 .ctlogo{display:flex;align-items:center;gap:10px;text-decoration:none}.ctl-s{height:38px;width:auto}.ctl-w{height:20px;width:auto}
 .lpv{margin:22px 0 6px;border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:background .35s,color .35s,box-shadow .35s;box-shadow:0 14px 34px rgba(0,0,0,.08)}
@@ -65,12 +65,12 @@
       <div class="f"><label for="st">State</label><input type="text" id="st" maxlength="2" value="FL" placeholder="FL" style="text-transform:uppercase"></div>
       <div class="f"><label for="lt">License type</label><select id="lt"><option>Public adjuster</option><option>Public adjuster apprentice</option><option>Other</option></select></div>
       <div class="f"><label for="lic">License number</label><input type="text" id="lic"><small>Shown on your page. Homeowners trust a number they can check.</small></div>
-      <div class="f"><label for="lsy">Licensed since (year)</label><input type="text" id="lsy" inputmode="numeric" maxlength="4" placeholder="2009"><small>Optional. Shows as a badge. It must match your state record.</small></div>
-      <div class="f"><label for="dfs">Your license record link (Florida, optional)</label><input type="text" id="dfs" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://licenseesearch.fldfs.com/Licensee/..."><small>Step 1: open the <a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener">Florida licensee search</a> and pull up your own license. Step 2: copy the full web address from the top of your browser and paste it here. It becomes a "Verify my license" button on your page.</small></div>
+      <div class="f" hidden><label for="lsy">Licensed since (year)</label><input type="text" id="lsy" inputmode="numeric" maxlength="4" placeholder="2009"><small>Optional. Shows as a badge. It must match your state record.</small></div>
+      <div class="f" hidden><label for="dfs">Your license record link (Florida, optional)</label><input type="text" id="dfs" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://licenseesearch.fldfs.com/Licensee/..."><small>Step 1: open the <a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener">Florida licensee search</a> and pull up your own license. Step 2: copy the full web address from the top of your browser and paste it here. It becomes a "Verify my license" button on your page.</small></div>
     </div>
-    <div class="f"><label>What do you specialize in?</label><div class="chips" id="spec"></div></div>
-    <div class="f"><label for="ar">Areas you serve</label><input type="text" id="ar" placeholder="Osceola County, Kissimmee, St. Cloud"><small>Cities or counties, separated by commas. Up to 10.</small></div>
-    <div class="f">
+    <div class="f" hidden><label>What do you specialize in?</label><div class="chips" id="spec"></div></div>
+    <div class="f" hidden><label for="ar">Areas you serve</label><input type="text" id="ar" placeholder="Osceola County, Kissimmee, St. Cloud"><small>Cities or counties, separated by commas. Up to 10.</small></div>
+    <div class="f" hidden>
       <div class="row2"><label for="ab" style="margin:0">About you (about 250 words)</label><button type="button" class="btn ghost sm" id="mic">Talk instead</button></div>
       <textarea id="ab" maxlength="2600" placeholder="How long you've done this. What kind of claims you take. Why you do it. What a homeowner can expect when they call you."></textarea>
       <div class="row2" style="margin-top:6px"><small style="color:var(--dim)">Tip: write it the way you'd explain yourself to a homeowner at her kitchen table.</small><span class="cnt" id="cnt">0 words</span></div>
@@ -81,19 +81,19 @@
      <div style="display:flex;gap:6px;margin-top:8px"><button type="button" class="btn ghost" id="vrecC" style="flex:1;font-size:13px">&#127909; Card clip (5 sec)</button><button type="button" class="btn ghost" id="vrecD" style="flex:1;font-size:13px">&#127909; Door ticket intro</button></div>
      <small id="vstX">Two more, one take each: a 5-second hello that closes every card you send, and a 30-second intro for anyone who scans your door ticket.</small></div>
     <div class="f" hidden><input type="text" id="bk" value=""></div>
-    <div class="f"><label>Languages you speak</label><div class="lgs" id="lgs"><label><input type="checkbox" value="English" checked> English</label><label><input type="checkbox" value="Spanish"> Spanish</label><label><input type="checkbox" value="Haitian Creole"> Haitian Creole</label><label><input type="checkbox" value="Portuguese"> Portuguese</label></div></div>
-    <div class="grid">
+    <div class="f" hidden><label>Languages you speak</label><div class="lgs" id="lgs"><label><input type="checkbox" value="English" checked> English</label><label><input type="checkbox" value="Spanish"> Spanish</label><label><input type="checkbox" value="Haitian Creole"> Haitian Creole</label><label><input type="checkbox" value="Portuguese"> Portuguese</label></div></div>
+    <div class="grid" hidden>
       <div class="f"><label for="hrs">Office hours (optional)</label><input type="text" id="hrs" maxlength="60" placeholder="Mon to Sat, 8 AM to 7 PM"></div>
       <div class="f"><label for="rpl">How fast you reply</label><select id="rpl"><option value="">Don't show</option><option>Usually replies within an hour</option><option>Usually replies the same day</option><option>Answers 24/7 after a storm</option></select></div>
     </div>
-    <div class="f"><label for="oad">Office address (optional)</label><input type="text" id="oad" maxlength="120" placeholder="123 Main St, Orlando, FL 32801"><small>Becomes a "Directions to my office" button that opens Google Maps. Leave it blank if you work from home.</small></div>
-    <div class="grid">
+    <div class="f" hidden><label for="oad">Office address (optional)</label><input type="text" id="oad" maxlength="120" placeholder="123 Main St, Orlando, FL 32801"><small>Becomes a "Directions to my office" button that opens Google Maps. Leave it blank if you work from home.</small></div>
+    <div class="grid" hidden>
       <div class="f"><label>Your headshot</label><div class="drop" id="dHead"><span><b>Tap to add</b><br>A clear photo of you</span><input type="file" accept="image/*" id="fHead"></div></div>
       <div class="f"><label>Cover photo</label><div class="drop" id="dCover"><span><b>Tap to add</b><br>You, your truck, your team, or a storm skyline</span><input type="file" accept="image/*" id="fCover"></div></div>
     </div>
-    <div class="f"><label>More photos (up to 5)</label><div class="drop"><span><b>Tap to add up to 5</b><br>Photos of you and your work. Please don't include homeowners, their faces or their addresses.</span><input type="file" accept="image/*" multiple id="fGal"></div><div class="gal" id="gal"></div></div>
-    <div class="f"><label>Your social links (optional)</label><small style="margin:0 0 12px">Add the ones you use. They show as small icons on your page. Skip any you don't have; you can add them later in your Back office.</small><div class="sgrid" id="socf"></div></div>
-    <div class="f"><label>Your links (optional, up to 5)</label><small style="margin:0 0 12px">Add a button for anything you want people to tap: your reviews page, a guide, a booking page, a video. Give each one a short name.</small><div id="lkf"></div></div>
+    <div class="f" hidden><label>More photos (up to 5)</label><div class="drop"><span><b>Tap to add up to 5</b><br>Photos of you and your work. Please don't include homeowners, their faces or their addresses.</span><input type="file" accept="image/*" multiple id="fGal"></div><div class="gal" id="gal"></div></div>
+    <div class="f" hidden><label>Your social links (optional)</label><small style="margin:0 0 12px">Add the ones you use. They show as small icons on your page. Skip any you don't have; you can add them later in your Back office.</small><div class="sgrid" id="socf"></div></div>
+    <div class="f" hidden><label>Your links (optional, up to 5)</label><small style="margin:0 0 12px">Add a button for anything you want people to tap: your reviews page, a guide, a booking page, a video. Give each one a short name.</small><div id="lkf"></div></div>
     <div class="err" id="e2"></div>
     <div class="nav"><button class="btn ghost" data-go="1">Back</button><button class="btn" data-go="4">Continue</button></div>
   </section>
