@@ -19,6 +19,8 @@
     };
   }
   var items = null, sel = null, editing = false, note = '';
+  /* a real account has no queue of its own yet: these are samples (tagged, nothing saved) */
+  function smp() { return !!(window.ctSample && ctSample.realAcct() && ctSample.want(true)); }
   function init() { if (items) return; items = P.map(function (p, n) { var tx = texts(p[1]); return { k: p[0], t: p[1], img: IMG[n % IMG.length], txt: tx, ok: {}, at: {} }; }); }
   var DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function dayLabel(off) { if (off === 0) return 'Today'; if (off === 1) return 'Tomorrow'; var d = new Date(); d.setDate(d.getDate() + off); return DN[d.getDay()] + ' ' + MN[d.getMonth()] + ' ' + d.getDate(); }
@@ -29,9 +31,10 @@
     init();
     var total = items.length, okA = items.filter(function (x) { return x.ok.a; }).length;
     var h = '<div class="card pqh"><span class="so"><span>S</span></span><div><b>' + total + ' pages ready</b><small>1 main article, ' + (total - 1) + ' answers · ' + okA + ' approved</small><small class="pqr">One article, one Facebook, one Instagram and one Google post go out a day. The rest wait their turn.</small></div></div>';
+    var S = smp(); if (S) h += ctSample.what();
     h += '<div class="card pql">' + items.map(function (x, n) {
       var dates = ['a', 'f', 'g', 'i'].filter(function (c) { return x.ok[c]; }).map(function (c) { return CH[c][0] + ' ' + dayLabel(x.at[c]); });
-      return '<div class="pqi"><div class="pqt" data-pq="' + n + ':a"><small>' + esc(x.k.toUpperCase()) + (x.ok.a ? ' · <em>&#10003; ' + esc(dayLabel(x.at.a)) + '</em>' : '') + '</small><b>' + esc(x.t) + '</b>' + (dates.length ? '<span class="pqd">' + esc(dates.join(' · ')) + '</span>' : '') + '</div><div class="pqs">' + chip(x, n, 'f') + chip(x, n, 'g') + chip(x, n, 'i') + '</div></div>';
+      return '<div class="pqi"><div class="pqt" data-pq="' + n + ':a"><small>' + (S ? ctSample.tag : '') + esc(x.k.toUpperCase()) + (x.ok.a ? ' · <em>&#10003; ' + esc(dayLabel(x.at.a)) + '</em>' : '') + '</small><b>' + esc(x.t) + '</b>' + (dates.length ? '<span class="pqd">' + esc(dates.join(' · ')) + '</span>' : '') + '</div><div class="pqs">' + chip(x, n, 'f') + chip(x, n, 'g') + chip(x, n, 'i') + '</div></div>';
     }).join('') + '</div>';
     var sched = {};
     items.forEach(function (x) { ['a', 'f', 'g', 'i'].forEach(function (c) { if (x.ok[c]) (sched[x.at[c]] = sched[x.at[c]] || []).push([c, x.t]); }); });
@@ -62,6 +65,7 @@
     e.stopPropagation();
     if (t.dataset.pq) { var p = t.dataset.pq.split(':'); sel = { n: +p[0], c: p[1] }; editing = false; note = ''; return refresh(); }
     if (t.dataset.pqx) { sel = null; editing = false; return refresh(); }
+    if (smp() && (t.dataset.pqall || t.dataset.pqact === 'save' || t.dataset.pqact === 'ok')) { if (t.dataset.pqact === 'save') { editing = false; refresh(); } ctSample.toast(); return; }
     if (t.dataset.pqall) { items.forEach(function (x) { ['a', 'f', 'g', 'i'].forEach(function (c) { approve(x, c); }); }); note = ''; return refresh(); }
     var x = sel && items[sel.n]; if (!x) return;
     var a = t.dataset.pqact;

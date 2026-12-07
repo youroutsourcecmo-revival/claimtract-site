@@ -1,0 +1,81 @@
+/* ClaimTract: samples in a new real account (owner-approved Dec 7).
+   Empty sections show the demo samples, each tagged SAMPLE. Nothing done with a sample is sent or saved.
+   Esther explains it once (localStorage ct_samples_seen); "What's SAMPLE?" reopens her line. */
+(function () {
+  'use strict';
+  if (window.ctSample) return;
+  var SEEN = 'ct_samples_seen', MP3 = '/assets/esther/samples-intro.mp3';
+  var LINE = 'Welcome to your back office. Right now it\'s filled with sample clients, messages and articles, so you can see what it looks like when it\'s busy. Anything tagged SAMPLE steps aside as your own come in. Tap around all you like. Nothing you do with the samples goes anywhere.';
+  var st = document.createElement('style');
+  st.textContent = '.ctsmp{display:inline-block;flex:none;border:1px solid #F5A524;color:#F5A524;background:transparent;border-radius:999px;font:800 9px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;padding:2px 5px;margin:0 4px;vertical-align:middle;white-space:nowrap}' +
+    '.ctsmq{display:inline-block;border:0;background:none;padding:4px 2px;margin:0 0 4px;color:#F5A524;font:700 11px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:2px}' +
+    '#ctsmi{position:absolute;inset:0;z-index:430;background:rgba(10,11,13,.86);display:flex;align-items:flex-end}#ctsmi .b{width:100%;max-height:92%;overflow:auto;background:#16181c;color:#fff;border-radius:20px 20px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;box-sizing:border-box}' +
+    '#ctsmi .h{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}#ctsmi img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;background:#2a2d33}#ctsmi b{display:block;font-size:13px;color:#F5A524;margin:2px 0 4px}#ctsmi p{margin:0;color:#E6E8EB;font-size:14px;line-height:1.5}' +
+    '#ctsmi .r{display:flex;gap:8px}#ctsmi button{flex:1;min-height:44px;border:0;border-radius:12px;font:800 14px Inter,sans-serif;cursor:pointer}#ctsmi .y{background:#F5A524;color:#111}#ctsmi .n{background:#2a2d33;color:#fff}';
+  document.head.appendChild(st);
+
+  function seen() { try { return !!localStorage.getItem(SEEN); } catch (e) { return true; } }
+  function mark() { try { localStorage.setItem(SEEN, String(Date.now())); } catch (e) {} }
+  function state() { try { return (window.__ct && window.__ct.state()) || {}; } catch (e) { return {}; } }
+  /* a signed-in account, not the demo */
+  function realAcct() { var s = state(); return !!(s.R && s.ME) && !/[?&]demo=/.test(location.search); }
+  /* sample rows show when ME.samples is true or the section's own list is empty; ME.samples===false turns them off */
+  function want(empty) { var s = state(), f = s.ME && s.ME.samples; if (f === false) return false; return f === true || !!empty; }
+
+  function intro(force) {
+    if (!force && seen()) return;
+    var o = document.getElementById('ctsmi'); if (o) o.remove();
+    o = document.createElement('div'); o.id = 'ctsmi'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'What SAMPLE means');
+    o.innerHTML = '<div class="b"><div class="h"><img src="/assets/esther-face.png" alt="Esther"><div><b>Esther</b><p>' + LINE + '</p></div></div><div class="r"><button class="n" data-smp="1" style="display:none">&#9654; Play</button><button class="y" data-smx="1">Got it</button></div></div>';
+    (document.getElementById('app') || document.body).appendChild(o);
+    mark();
+    var au = new Audio(), pb = o.querySelector('[data-smp]');
+    au.preload = 'auto';
+    au.addEventListener('canplay', function () { pb.style.display = ''; });
+    au.addEventListener('ended', function () { pb.innerHTML = '&#9654; Play'; });
+    au.addEventListener('error', function () { pb.style.display = 'none'; });
+    au.src = MP3;
+    /* never a layer that can stay up: backdrop tap, Got it, Escape, going back, or 90 seconds closes it */
+    var fs = setTimeout(close, 90000);
+    function close() { clearTimeout(fs); try { au.pause(); au.removeAttribute('src'); } catch (x) {} if (o.parentNode) o.remove(); document.removeEventListener('keydown', key, true); window.removeEventListener('popstate', close); }
+    function key(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', key, true); window.addEventListener('popstate', close);
+    o.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (e.target.closest('[data-smp]')) { if (au.paused) { au.currentTime = 0; au.play().catch(function () {}); pb.innerHTML = '&#10073;&#10073; Pause'; } else { au.pause(); pb.innerHTML = '&#9654; Play'; } return; }
+      if (e.target.closest('[data-smx]') || !e.target.closest('.b')) close();
+    });
+  }
+  /* the app's own toast bar (#toast); its toast() isn't global */
+  function toastS() {
+    var T = document.getElementById('toast'), a = document.getElementById('tt'), b = document.getElementById('ts');
+    if (!T || !a || !b) return;
+    a.textContent = 'This is a sample.'; b.textContent = 'Yours will show here.';
+    T.classList.add('on'); clearTimeout(T._t); T._t = setTimeout(function () { T.classList.remove('on'); }, 3600);
+  }
+
+  window.ctSample = {
+    realAcct: realAcct, want: want, intro: intro, toast: toastS,
+    tag: '<span class="ctsmp">SAMPLE</span>',
+    what: function () { return '<button type="button" class="ctsmq" data-ctsmq="1">What\'s SAMPLE?</button>'; }
+  };
+  document.addEventListener('click', function (e) { var q = e.target.closest && e.target.closest('[data-ctsmq]'); if (!q) return; e.preventDefault(); e.stopPropagation(); intro(true); }, true);
+
+  /* another sheet or pop-up is up (token meter, explainer, intro gate...): wait, never stack on top of it */
+  function busy() {
+    if (document.querySelector('#igate,#ctsmi,#wlk,.tks,#fns.on,.hbx.on,#art.on')) return true;
+    try { var el = document.elementFromPoint(innerWidth / 2, innerHeight * 0.3); return !!(el && !el.closest('.view')); } catch (e) { return false; }
+  }
+  /* first visit to Home in a real account: Esther once, when nothing else is on screen */
+  var tries = 0, iv;
+  function wait() { tries = 0; clearInterval(iv); iv = setInterval(tick, 1500); }
+  function tick() {
+    if (++tries > 90 || seen()) { clearInterval(iv); return; }
+    if (!realAcct() || !want(true)) return;
+    var c = window.__ct && window.__ct.cur && window.__ct.cur(); if (c !== 'home' && c !== 'setup') return;
+    var spl = document.getElementById('spl'); if (spl && !spl.classList.contains('off')) return;
+    if (busy()) return;
+    clearInterval(iv); setTimeout(function () { if (!seen() && !busy()) intro(false); else if (!seen()) wait(); }, 1200);
+  }
+  wait();
+})();

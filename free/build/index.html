@@ -509,7 +509,7 @@ $('approve').onclick=function(){
   else if(j.status==='held')msg='Thanks! Your website is built. One more look on our side before it goes live, because that license already has a page. We\'ll notify you as soon as it\'s up.';
   else msg='Only people you send the link to can see it for now. It stays off Google until you make it yours in the app, and then it goes public.';window.__ctPageUrl=url;
   if(skipped)msg+=' '+(skipped>1?skipped+' photos':'One photo')+' didn\'t make it over your connection. You can add '+(skipped>1?'them':'it')+' later in your Back office.';window.__ctTok=null;
-  $('doneMsg').textContent=msg;if((S.vid||Object.keys(S.vx||{}).length)&&!j.test){var vp=document.createElement('p');vp.id='vup';vp.style.cssText='font-weight:600;margin:8px 0 0';vp.textContent='Your video is uploading...';$('doneMsg').parentNode.insertBefore(vp,$('doneMsg').nextSibling);vUpload(tok)}try{if(S.lead&&$('openApp'))$('openApp').href='/free/app/?c='+encodeURIComponent(S.lead)}catch(_){}
+  $('doneMsg').textContent=msg;if((S.vid||Object.keys(S.vx||{}).length)&&!j.test){var vp=document.createElement('p');vp.id='vup';vp.style.cssText='font-weight:600;margin:8px 0 0';vp.textContent='Your video is uploading...';$('doneMsg').parentNode.insertBefore(vp,$('doneMsg').nextSibling);vUpload(tok)}try{if(S.lead&&$('openApp'))$('openApp').href='/free/app/?c='+encodeURIComponent(S.lead)}catch(_){}try{var oa=$('openApp');if(oa&&j.app_token&&/^[A-Za-z0-9_.-]{8,200}$/.test(j.app_token)){var oh=oa.getAttribute('href')||'/free/app/';oa.href=oh+(oh.indexOf('?')<0?'?':'&')+'t='+encodeURIComponent(j.app_token)}}catch(_){}
   window.__ctPageUrl=window.__ctPageUrl||url;window.scrollTo({top:0,behavior:'smooth'});
  }).catch(function(e){fail(e&&e.m,e&&e.f)});
 };
