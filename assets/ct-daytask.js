@@ -1,6 +1,6 @@
 /* One task a day half sheet (Ezekiel, Dec 7): opened from the daily notification (/free/app/?task=<key>) or window.ctDayTask(key).
    Esther's line on top (Play only if /assets/esther/task-<key>.mp3 loads), that one task's fields, Save. Never chains into the next task.
-   Saves: PUT /api/app/me {profile:{...builder keys}}, POST /api/app/me/photo, POST /api/app/me/video/<slot>. A 404 keeps it on this phone. */
+   Saves: PUT /api/app/me {profile:{...builder keys}}, POST /api/app/me/photo, the website/door intro videos open ctIntroPieces. A 404 keeps it on this phone. */
 (function(){
  'use strict';
  var LINE={
@@ -11,8 +11,7 @@
   social:'Your social links turn on your social icons, so homeowners can follow you.',
   links:'',license:'',photos:'',
   video_intro:'Your 5-second hello turns on card sharing. Your face closes every card you send.',
-  video_site:'Your website video plays at the top of your site.',
-  video_door:'Your door ticket video plays when a homeowner scans your door ticket.'};
+  video_site:'',video_door:''};
  var KEYS=['headshot','about','areas','office','social','links','license','photos','video_intro','video_site','video_door'];
  /* social list + cleanUrl copied from the builder (free/build/index.html) */
  var SOC=[
@@ -36,12 +35,6 @@
   if(u.protocol!=='https:'&&u.protocol!=='http:')return null;var hn=u.hostname.replace(/^www\./,'').replace(/^m\./,'');
   if(s.host.length&&!s.host.some(function(x){return hn===x||hn.endsWith('.'+x)}))return null;return u.href}
  var SPECS=['Roof','Wind and hurricane','Water','Fire','Hail','Mold','Theft and vandalism','Commercial'],LANGS=['English','Spanish','Haitian Creole','Portuguese'];
- var VS={site:[
-  {t:'Who I am',words:"Hi, I'm {first}. I'm a licensed public adjuster here in {city}, and I work for you, not the insurance company. Think back over the last year or two. A drip under the sink. A spot on the ceiling after a hard rain. A pan that got away from you on the stove. Those little moments can matter more than people think. Look around this page, and when you're ready, tap Call or Text. I'll tell you straight what I see. I'm glad you found me."},
-  {t:'What to expect',words:"Hi, I'm {first}. Most people I meet didn't know a public adjuster existed until they needed one. Here's how it works with me. I come to your home, I look at everything, and I write up what I find. Then I deal with the insurance company for you. A lot of the time, it starts with something small, like a toilet that overflowed once, a window that leaked during a storm, or a scorch mark by the stove. If anything like that comes to mind, tap Call or Text, and let's talk."},
-  {t:'Short and direct',words:"Hi, I'm {first}, a public adjuster in {city}. I work for the homeowner, not the insurance company. The washing machine hose that let go. The storm that rattled the roof. The water heater that dripped for a while. If something like that ever happened at your home, even a while back, tap Call or Text, tell me what's on your mind, and I'll tell you honestly what I see."}],
-  door:[{t:'Door ticket intro',words:"Hi, my name is {first} {last}. I'm the public insurance adjuster, licensed by the Florida Department of Financial Services, who left that at your door. Thank you very much for responding. I represent only the interests of homeowners. I'm fully licensed and bonded, and absolutely nothing I do costs you any money out of pocket. I come out and do a free, no-obligation inspection, where I help you uncover the things you may be entitled to money for and are presently unaware of."}]};
-
  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function me(){try{return (typeof ME!=='undefined'&&ME)||null}catch(e){return null}}
  function real(){try{return typeof R!=='undefined'&&!!R&&!!me()}catch(e){return false}}
@@ -55,9 +48,7 @@
  function res(r){return r.json().catch(function(){return {}}).then(function(j){j=j||{};j._s=r.status;if(r.ok&&j.ok==null)j.ok=true;return j})}
  function put(o){if(!real())return Promise.resolve({_s:404});return fetch('/api/app/me',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json','X-CT-App':'1'},body:JSON.stringify({profile:o})}).then(res).catch(function(){return {_s:0}})}
  function post(url,body,ct){if(!real())return Promise.resolve({_s:404});var h={'X-CT-App':'1'};if(ct)h['Content-Type']=ct;return fetch(url,{method:'POST',credentials:'include',headers:h,body:body}).then(res).catch(function(){return {_s:0}})}
- function idb(key,blob){try{var q=indexedDB.open('ct_daytask',1);q.onupgradeneeded=function(){q.result.createObjectStore('v')};q.onsuccess=function(){try{q.result.transaction('v','readwrite').objectStore('v').put(blob,key)}catch(e){}}}catch(e){}}
  function shrink(f){return new Promise(function(ok){try{if(!f||!/^image\//.test(f.type)||f.size<350000)return ok(f);var u=URL.createObjectURL(f),im=new Image();im.onload=function(){try{var M=1600,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){ok(b&&b.size<f.size?b:f)},'image/jpeg',.85)}catch(e){ok(f)}};im.onerror=function(){URL.revokeObjectURL(u);ok(f)};im.src=u}catch(e){ok(f)}})}
- function prompter(fn){if(window.ctPrompter)return fn();var sc=document.createElement('script');sc.src='/assets/ct-prompter.js?v=4';sc.onload=fn;document.head.appendChild(sc)}
 
  var CSS='#dtk{position:absolute;inset:0;z-index:430;background:rgba(10,11,13,.86);display:flex;align-items:flex-end}#dtk .b{width:100%;box-sizing:border-box;max-height:92%;overflow:auto;background:#16181c;color:#fff;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif}'+
   '#dtk .es{display:flex;gap:9px;align-items:flex-start;margin:0 0 10px}#dtk .es img{width:34px;height:34px;border-radius:50%;flex:none;object-fit:cover;background:#2a2d33}#dtk .es p{flex:1;min-width:0;margin:0;color:#E6E8EB;font-size:13.5px;line-height:1.45}#dtk .es .pl{flex:none;min-height:30px;padding:0 11px;border:0;border-radius:15px;background:#2a2d33;color:#fff;font:700 12px Inter,sans-serif;cursor:pointer}#dtk .xx{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#9aa0a8;font-size:20px;line-height:1;cursor:pointer}'+
@@ -72,6 +63,8 @@
 
  window.ctDayTask=function(key){
   if(KEYS.indexOf(key)<0)return;var old=document.getElementById('dtk');if(old)old.remove();
+  /* the website and door intro videos are one introduction now, recorded in 6 short pieces */
+  if(key==='video_site'||key==='video_door'){var go=function(){try{if(typeof track==='function')track('daytask_open',{task:key})}catch(_){}window.ctIntroPieces.open()};if(window.ctIntroPieces)return go();var sc=document.createElement('script');sc.src='/assets/ct-intro-pieces.js?v=1';sc.onload=go;document.head.appendChild(sc);return}
   var o=document.createElement('div');o.id='dtk';var S={soc:0,socv:{},head:null,cover:null,gal:[],vid:null,spec:[]};
   var first=name().split(' ')[0]||'',last=name().split(' ').slice(1).join(' '),city=String(pv('city')||pv('area')||'');
   o.innerHTML='<style>'+CSS+'</style><div class="b"><div class="es"><img src="/assets/esther-face.png" alt="Esther"><p>'+esc(LINE[key])+'</p><button type="button" class="pl" hidden>&#9654; Play</button><button type="button" class="xx" aria-label="Close">&times;</button></div><div class="f"></div><div class="m"></div><div class="r"><button type="button" class="y">Save</button></div></div>';
@@ -142,12 +135,6 @@
     q.reduce(function(p,x){return p.then(function(){return shrink(x[1]).then(function(b){return post('/api/app/me/photo?kind='+x[0],b,b.type||'image/jpeg')}).then(function(r){if(!r.ok){miss++;last=r}})})},Promise.resolve()).then(function(){done(miss?last:{ok:true})})}}
 
   else if(key==='video_intro'){Y.textContent='Record my 5 seconds';save=function(){close();if(typeof window.ctIntroGate==='function')window.ctIntroGate(function(){});else say('Saved on this phone for now','')}}
-
-  else{var slot=key==='video_site'?'site':'door',lab=slot==='site'?'&#127909; Record my video':'&#127909; Door ticket intro';
-   F.innerHTML='<button type="button" class="gh" data-rec style="width:100%;justify-content:center">'+lab+'</button><small data-vs></small>';Y.disabled=true;
-   $('[data-rec]').onclick=function(){prompter(function(){window.ctPrompter.open({scripts:VS[slot].map(function(s){return {t:s.t,words:s.words.replace(/\{last\}/g,last)}}),first:first,city:city,onDone:function(b,m){S.vid={blob:b,mime:m};$('[data-vs]').innerHTML='&#10003; Your video is ready ('+(b.size/1048576).toFixed(1)+' MB).';$('[data-rec]').textContent='Record again';Y.disabled=false}})})};
-   save=function(){if(!S.vid)return;busy();var fd=new FormData();fd.append('video',S.vid.blob,slot+(/mp4/.test(S.vid.mime)?'.mp4':'.webm'));
-    post('/api/app/me/video/'+slot,fd).then(function(r){if(!r.ok&&(r._s===404||r._s===405))idb(slot,S.vid.blob);if(!r.ok&&r._s===413){Y.disabled=false;Y.textContent='Save';M.textContent='Keep it under 3 minutes, then send again.';return}done(r)})}}
 
   function pick(multi,cb){var i=document.createElement('input');i.type='file';i.accept='image/png,image/jpeg,image/webp';if(multi)i.multiple=true;i.onchange=function(){var fs=[].slice.call(i.files||[]);if(fs.length)cb(multi?fs:fs[0])};i.click()}
   Y.onclick=function(){if(!Y.disabled&&save)save()};
