@@ -202,7 +202,13 @@ function vSheet(kind,cb){var base='/api/pages/verify/'+kind+'/',o,sent=0,tm;
    post('check',{code:v}).then(function(d){if(d&&d.ok&&d.verified){S.vtok=d.vtoken||S.vtok||'';track('verify_ok',kind);clearInterval(tm);o.remove();cb()}else throw 'bad'}).catch(function(){er.textContent='That code didn’t match. Check the email and try again.';i.value='';track('verify_bad',kind)}).then(function(){busy=0;i.disabled=false;if(document.body.contains(o))i.focus()})}}}
  send(true)}
 /* L6 (Dec 7): "Make it mine" is confirm-only. His details already came from the email link: show them, one "Yes, that's me", a pencil per line, ask only for what's missing. */
-function mineCard(){if($('mine'))return;var s3=$('s3'),g=s3&&s3.querySelector('.grid');if(!g)return;
+function lpvSync(){var l=$('lpv');if(!l)return;var fn=($('fn')&&$('fn').value||'').trim(),ln=($('ln')&&$('ln').value||'').trim(),ci=($('ci')&&$('ci').value||'').trim();if(!fn)return;
+ var b=l.querySelector('.lpv-h b'),sp=l.querySelector('.lpv-h span'),cb=l.querySelector('.lpv-btns span');if(b)b.textContent=(fn+' '+ln).trim();if(sp)sp.textContent='Licensed Public Adjuster'+(ci?' · '+ci:'');if(cb)cb.textContent='Call '+fn;
+ var im=l.querySelector('.lpv-h img'),av=l.querySelector('.lpv-h .lpv-ini');var src=S.headUrl||null;
+ if(src){if(av)av.remove();if(im){im.src=src;im.style.display=''}}else{if(im)im.style.display='none';if(!av){av=document.createElement('span');av.className='lpv-ini';av.style.cssText='width:42px;height:42px;border-radius:50%;background:#E9A53F;color:#111;display:grid;place-items:center;font:800 15px Inter,sans-serif;flex:none';l.querySelector('.lpv-h').insertBefore(av,l.querySelector('.lpv-h div'))}av.textContent=(fn.charAt(0)+(ln.charAt(0)||'')).toUpperCase()}}
+['fn','ln','ci'].forEach(function(k){var e=$(k);if(e)e.addEventListener('input',lpvSync)});
+(function(){var f=$('fHead');if(f)f.addEventListener('change',function(){if(f.files&&f.files[0]){try{S.headUrl=URL.createObjectURL(f.files[0])}catch(_){}lpvSync()}})})();
+function mineCard(){try{lpvSync()}catch(_){}if($('mine'))return;var s3=$('s3'),g=s3&&s3.querySelector('.grid');if(!g)return;
  var L=[['Name',['fn','ln']],['License',['lic']],['Type',['lt']],['City',['ci']],['State',['st']],['Mobile',['ph']],['Email',['em']]];
  function val(ids){return ids.map(function(i){return ($(i)&&$(i).value||'').trim()}).join(' ').trim()}
  function wrap(i){var e=$(i);return e&&e.closest('.f')}
