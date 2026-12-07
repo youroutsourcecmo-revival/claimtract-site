@@ -1,0 +1,50 @@
+/* Items 16, 16b, 30b on the adjuster's open claim binder: letter of representation.
+   Upload his letter once, Sophia pre-fills from the declarations, finger signature face to face with the story checkbox,
+   signed copy locked forever, carrier copy saved as a draft only (nothing is sent). */
+(function(){
+  'use strict';
+  var H={'X-CT-App':'1','Content-Type':'application/json'},L={},stamp={},busy=false;
+  var STORY="It's okay to use my story, without my name or address, to help other homeowners.";
+  function get(u){return fetch(u,{credentials:'same-origin',headers:{'X-CT-App':'1'}}).then(function(r){return r.status===200?r.json():null}).catch(function(){return null})}
+  function post(u,b){return fetch(u,{method:'POST',credentials:'same-origin',headers:H,body:JSON.stringify(b||{})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j.__s=r.status;return j})})}
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+  function say(t,d){if(typeof window.toast==='function')window.toast(t,d||'')}
+  var css=document.createElement('style');css.textContent='.clr{margin:12px 0}.clr h4{font:800 13px Inter,system-ui;margin:0 0 6px}.clr p{margin:4px 0;font-size:13px}.clr .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.clr button{min-height:36px;border-radius:10px;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit;font:700 13px Inter,system-ui;padding:0 12px;cursor:pointer}.clr .go{background:#F5A524;color:#111;border-color:#F5A524}'+
+   '.cls{position:fixed;inset:0;z-index:310;background:#fff;color:#111;display:flex;flex-direction:column;font:15px Inter,system-ui}.cls .hd{padding:14px 16px;font:800 17px Inter,system-ui;border-bottom:1px solid #eee}.cls .bd{flex:1;overflow:auto;padding:12px 16px}.cls input[type=text]{width:100%;height:42px;border:1px solid #ccc;border-radius:10px;padding:0 10px;font:16px Inter,system-ui}.cls canvas{width:100%;height:180px;border:2px dashed #bbb;border-radius:12px;touch-action:none;background:#fafafa;margin-top:8px}.cls label{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:14px}.cls .ft{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #eee}.cls .ft button{flex:1;min-height:46px;border-radius:12px;border:1px solid #ccc;background:#fff;font:800 15px Inter,system-ui}.cls .ft .go{background:#F5A524;border-color:#F5A524}';
+  document.head.appendChild(css);
+  function idOf(d){var r=d.previousElementSibling;return r&&r.dataset&&r.dataset.cb}
+  function base(id){return '/api/app/claim-binders/'+encodeURIComponent(id)}
+  function load(id,force){if(!force&&stamp[id]&&Date.now()-stamp[id]<20000)return Promise.resolve(L[id]);stamp[id]=Date.now();return get(base(id)+'/lor.json').then(function(j){if(j)L[id]=j;return L[id]})}
+  function render(d,id){var j=L[id];if(!j)return;var box=d.querySelector('.clr');if(!box){box=document.createElement('div');box.className='clr';d.appendChild(box)}box.dataset.claim=id;
+    var signed=j.signed||(j.lor&&j.lor.signed),miss=(j.missing||[]).map(function(m){return m.label||m}).filter(Boolean);
+    var h='<h4>Letter of representation</h4>';
+    if(signed){h+='<p>Signed'+(j.signed&&j.signed.signed_at?' '+esc(new Date(j.signed.signed_at).toLocaleDateString()):'')+'. Locked forever; she has her copy.</p>'+((j.drafts||[]).length?'<p>Carrier copy saved as a draft. It goes only when you send it yourself.</p>':'')+'<div class="bt"><button type="button" data-lrdraft>'+((j.drafts||[]).length?'Make another carrier draft':'Make the carrier draft')+'</button></div>'}
+    else if(!j.template){h+='<p>Upload your own letter once. Sophia fills it in for every claim after that.</p><div class="bt"><button type="button" class="go" data-lrup>Upload my letter</button><input type="file" data-lrfile hidden accept=".txt,.pdf,.doc,.docx"></div>'}
+    else{h+='<p>'+(miss.length?'Still missing: '+esc(miss.join(', '))+'.':'Ready to sign.')+'</p><div class="bt"><button type="button" data-lrpre>Fill in from her declarations page</button><button type="button" class="go" data-lrsign>Sign with her now</button></div>'}
+    box.innerHTML=h}
+  function signSheet(id){var j=L[id]||{};var s=document.createElement('div');s.className='cls';
+    s.innerHTML='<div class="hd">Letter of representation</div><div class="bd"><p style="margin:0 0 8px;font-size:13px;color:#555">Hand her the phone. She types her name and signs with her finger.</p><input type="text" data-lrname placeholder="Her full name" autocomplete="name"><canvas data-lrpad></canvas><button type="button" data-lrclear style="margin-top:6px;border:0;background:none;color:#555;font:600 13px Inter,system-ui">Clear signature</button><label><input type="checkbox" data-lrstory> <span>'+esc(STORY)+'</span></label><label><input type="checkbox" data-lrface> <span>I am with her in person.</span></label></div><div class="ft"><button type="button" data-lrx>Cancel</button><button type="button" class="go" data-lrdo>Sign</button></div>';
+    document.body.appendChild(s);var c=s.querySelector('canvas'),ctx,draw=false,inked=false;
+    function size(){var r=c.getBoundingClientRect(),k=window.devicePixelRatio||1;c.width=r.width*k;c.height=r.height*k;ctx=c.getContext('2d');ctx.scale(k,k);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.strokeStyle='#111'}size();
+    function pt(e){var r=c.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+    c.addEventListener('pointerdown',function(e){draw=true;inked=true;var p=pt(e);ctx.beginPath();ctx.moveTo(p[0],p[1]);c.setPointerCapture(e.pointerId)});
+    c.addEventListener('pointermove',function(e){if(!draw)return;var p=pt(e);ctx.lineTo(p[0],p[1]);ctx.stroke()});
+    c.addEventListener('pointerup',function(){draw=false});
+    s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+      if(b.hasAttribute('data-lrx')){s.remove();return}
+      if(b.hasAttribute('data-lrclear')){ctx.clearRect(0,0,c.width,c.height);inked=false;return}
+      if(b.hasAttribute('data-lrdo')){var nm=s.querySelector('[data-lrname]').value.trim(),face=s.querySelector('[data-lrface]').checked;
+        if(!nm||!inked||!face){say('Almost there','Her name, her signature, and the "in person" box.');return}
+        if(busy)return;busy=true;b.textContent='Signing…';
+        post(base(id)+'/lor/sign',{signature:c.toDataURL('image/png'),signer_name:nm,face_to_face:true,story_ok:s.querySelector('[data-lrstory]').checked}).then(function(r){busy=false;if(r.__s===200&&r.ok!==false){s.remove();say('Signed and locked','She has her copy in her binder.');load(id,true).then(function(){var d=document.querySelector('[data-cbd]');if(d)render(d,id)})}else{b.textContent='Sign';say('Not signed',r.error||'Try again.')}})}})}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.clr button');if(!b)return;var box=b.closest('.clr'),id=box.dataset.claim,d=box.closest('[data-cbd]');
+    if(b.hasAttribute('data-lrup')){box.querySelector('[data-lrfile]').click();return}
+    if(b.hasAttribute('data-lrsign')){signSheet(id);return}
+    if(busy)return;busy=true;var t=b.textContent;b.textContent='Working…';
+    var p=b.hasAttribute('data-lrpre')?post(base(id)+'/lor/prefill',{}):post(base(id)+'/lor/carrier-draft',{});
+    p.then(function(r){busy=false;b.textContent=t;if(r.__s===200&&r.ok!==false){say(b.hasAttribute('data-lrpre')?'Filled in':'Draft saved',b.hasAttribute('data-lrpre')?((r.missing&&r.missing.length)?'Still missing: '+r.missing.map(function(m){return m.label||m}).join(', '):'Ready to sign.'):'It goes to the carrier only when you send it.');load(id,true).then(function(){render(d,id)})}else say('Not done',r.error||'Try again.')})});
+  document.addEventListener('change',function(e){var i=e.target;if(!i.matches||!i.matches('.clr [data-lrfile]')||!i.files||!i.files[0])return;var f=i.files[0],box=i.closest('.clr'),id=box.dataset.claim;
+    fetch('/api/app/lor/template',{method:'POST',credentials:'same-origin',headers:{'X-CT-App':'1','Content-Type':f.type||'application/octet-stream','x-file-name':f.name},body:f}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j.__s=r.status;return j})}).then(function(j){if(j.__s===200&&j.ok!==false){say('Your letter is saved','Sophia fills it in from now on.');load(id,true).then(function(){render(box.closest('[data-cbd]'),id)})}else say('Not saved',j.error||'Try again.')})});
+  setInterval(function(){var d=document.querySelector('[data-cbd]');if(!d)return;var id=idOf(d);if(!id)return;var box=d.querySelector('.clr');if(document.querySelector('.cls'))return;
+    if(box&&box.dataset.claim===id&&stamp[id]&&Date.now()-stamp[id]<20000)return;load(id).then(function(){if(document.body.contains(d))render(d,id)})},1900);
+})();
