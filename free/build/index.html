@@ -75,9 +75,10 @@
       <textarea id="ab" maxlength="2600" placeholder="How long you've done this. What kind of claims you take. Why you do it. What a homeowner can expect when they call you."></textarea>
       <div class="row2" style="margin-top:6px"><small style="color:var(--dim)">Tip: write it the way you'd explain yourself to a homeowner at her kitchen table.</small><span class="cnt" id="cnt">0 words</span></div>
     </div>
-    <div class="f"><label for="yt">Your video (YouTube link, optional)</label><input type="text" id="yt" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://youtu.be/..."><small>Get on camera for a minute: who you are and what you do. Put it on YouTube, tap Share, copy the link, and paste it here. It plays at the top of your page, so homeowners see who they're dealing with. We don't host it. It plays from YouTube.</small><small id="yte" style="color:#C0392B"></small></div>
-    <div class="f"><label for="ytt">Video title (shows next to the play button)</label><input type="text" id="ytt" maxlength="70" autocomplete="off" placeholder="Watch how I inspect a roof"></div>
-    <div class="f"><label for="bk">Your booking link (optional)</label><input type="text" id="bk" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://calendar.app.google/..."><small>Use Google Calendar? Make an appointment schedule in Google Calendar, open its booking page, and copy that link. It becomes a "Book a time with me" button, and homeowners pick a time right on your calendar.</small></div>
+    <div class="f" id="vidf"><label>Your video (optional, about 30 seconds)</label><button type="button" class="btn" id="vrec" style="width:100%">&#127909; Record my video</button><small id="vst">Pick a short script and read it right under your camera, so you look the homeowner in the eye. It plays at the top of your page.</small>
+     <details style="margin-top:6px"><summary style="font-size:13px;cursor:pointer">I already have a YouTube video</summary><input type="text" id="yt" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://youtu.be/..." style="margin-top:6px"><small id="yte" style="color:#C0392B"></small></details>
+     <input type="hidden" id="ytt" value=""></div>
+    <div class="f" hidden><input type="text" id="bk" value=""></div>
     <div class="f"><label>Languages you speak</label><div class="lgs" id="lgs"><label><input type="checkbox" value="English" checked> English</label><label><input type="checkbox" value="Spanish"> Spanish</label><label><input type="checkbox" value="Haitian Creole"> Haitian Creole</label><label><input type="checkbox" value="Portuguese"> Portuguese</label></div></div>
     <div class="grid">
       <div class="f"><label for="hrs">Office hours (optional)</label><input type="text" id="hrs" maxlength="60" placeholder="Mon to Sat, 8 AM to 7 PM"></div>
@@ -89,7 +90,7 @@
       <div class="f"><label>Cover photo</label><div class="drop" id="dCover"><span><b>Tap to add</b><br>You, your truck, your team, or a storm skyline</span><input type="file" accept="image/*" id="fCover"></div></div>
     </div>
     <div class="f"><label>More photos (up to 5)</label><div class="drop"><span><b>Tap to add up to 5</b><br>Photos of you and your work. Please don't include homeowners, their faces or their addresses.</span><input type="file" accept="image/*" multiple id="fGal"></div><div class="gal" id="gal"></div></div>
-    <div class="f"><label>Your social links (optional)</label><small style="margin:0 0 12px">Paste the web address of each page you use. They show as small icons on your page. Leave blank any you don't have.</small><div class="sgrid" id="socf"></div></div>
+    <div class="f"><label>Your social links (optional)</label><small style="margin:0 0 12px">Add the ones you use. They show as small icons on your page. Skip any you don't have; you can add them later in your Back office.</small><div class="sgrid" id="socf"></div></div>
     <div class="f"><label>Your links (optional, up to 5)</label><small style="margin:0 0 12px">Add a button for anything you want people to tap: your reviews page, a guide, a booking page, a video. Give each one a short name.</small><div id="lkf"></div></div>
     <div class="err" id="e2"></div>
     <div class="nav"><button class="btn ghost" data-go="2">Back</button><button class="btn" data-go="4">Continue</button></div>
@@ -189,25 +190,29 @@ var swe=$('sw');ACC.forEach(function(a){var b=document.createElement('button');b
 /* social links */
 var G=function(t){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+t+'</svg>'};
 var SOC=[
- {k:'facebook',n:'Facebook',host:['facebook.com','fb.com','fb.me'],hint:'Open your Facebook page in a browser and copy the address from the top bar.',ic:G('<text x="12" y="18" text-anchor="middle">f</text>')},
- {k:'instagram',n:'Instagram',host:['instagram.com'],hint:'Open your profile on instagram.com in a browser and copy the address.',ic:G('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/>')},
- {k:'youtube',n:'YouTube',host:['youtube.com','youtu.be'],hint:'Open your channel in a browser and copy the address.',ic:G('<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>')},
- {k:'linkedin',n:'LinkedIn',host:['linkedin.com'],hint:'Open your profile, tap your photo, then copy the address at the top.',ic:G('<text x="12" y="17" text-anchor="middle">in</text>')},
- {k:'tiktok',n:'TikTok',host:['tiktok.com'],hint:'Open your profile on tiktok.com in a browser and copy the address.',ic:G('<path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.4 1.9 3.9 4.5 4.2"/>')},
- {k:'x',n:'X (Twitter)',host:['x.com','twitter.com'],hint:'Open your profile in a browser and copy the address.',ic:G('<path d="M5 5l14 14M19 5L5 19"/>')},
- {k:'google',n:'Google Business Profile',host:['google.com','g.page','goo.gl','maps.app.goo.gl'],hint:'Search your business on Google, tap Share, and paste the link.',ic:G('<text x="12" y="18" text-anchor="middle">G</text>')},
- {k:'threads',n:'Threads',host:['threads.net','threads.com'],hint:'Open your Threads profile and copy the address.',ic:G('<text x="12" y="17" text-anchor="middle">@</text>')},
- {k:'nextdoor',n:'Nextdoor',host:['nextdoor.com'],hint:'Open your Nextdoor business page and copy the address.',ic:G('<text x="12" y="17" text-anchor="middle">n</text>')},
- {k:'pinterest',n:'Pinterest',host:['pinterest.com','pin.it'],hint:'Open your Pinterest profile and copy the address.',ic:G('<text x="12" y="17" text-anchor="middle">P</text>')},
- {k:'yelp',n:'Yelp',host:['yelp.com'],hint:'Open your Yelp business page and copy the address.',ic:G('<text x="12" y="17" text-anchor="middle">y</text>')},
- {k:'bbb',n:'Better Business Bureau',host:['bbb.org'],hint:'Open your BBB profile and copy the address.',ic:G('<text x="12" y="16" text-anchor="middle" font-size="8">BBB</text>')},
+ {k:'facebook',find:'https://www.facebook.com/me',n:'Facebook',host:['facebook.com','fb.com','fb.me'],hint:'Open your Facebook page in a browser and copy the address from the top bar.',ic:G('<text x="12" y="18" text-anchor="middle">f</text>')},
+ {k:'instagram',h:'https://www.instagram.com/{u}/',n:'Instagram',host:['instagram.com'],hint:'Open your profile on instagram.com in a browser and copy the address.',ic:G('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/>')},
+ {k:'youtube',h:'https://www.youtube.com/@{u}',n:'YouTube',host:['youtube.com','youtu.be'],hint:'Open your channel in a browser and copy the address.',ic:G('<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>')},
+ {k:'linkedin',find:'https://www.linkedin.com/in/me/',n:'LinkedIn',host:['linkedin.com'],hint:'Open your profile, tap your photo, then copy the address at the top.',ic:G('<text x="12" y="17" text-anchor="middle">in</text>')},
+ {k:'tiktok',h:'https://www.tiktok.com/@{u}',n:'TikTok',host:['tiktok.com'],hint:'Open your profile on tiktok.com in a browser and copy the address.',ic:G('<path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.4 1.9 3.9 4.5 4.2"/>')},
+ {k:'x',h:'https://x.com/{u}',n:'X (Twitter)',host:['x.com','twitter.com'],hint:'Open your profile in a browser and copy the address.',ic:G('<path d="M5 5l14 14M19 5L5 19"/>')},
+ {k:'google',find:'https://business.google.com/',n:'Google Business Profile',host:['google.com','g.page','goo.gl','maps.app.goo.gl'],hint:'Search your business on Google, tap Share, and paste the link.',ic:G('<text x="12" y="18" text-anchor="middle">G</text>')},
+ {k:'threads',h:'https://www.threads.net/@{u}',n:'Threads',host:['threads.net','threads.com'],hint:'Open your Threads profile and copy the address.',ic:G('<text x="12" y="17" text-anchor="middle">@</text>')},
+ {k:'nextdoor',find:'https://business.nextdoor.com/',n:'Nextdoor',host:['nextdoor.com'],hint:'Open your Nextdoor business page and copy the address.',ic:G('<text x="12" y="17" text-anchor="middle">n</text>')},
+ {k:'pinterest',h:'https://www.pinterest.com/{u}/',n:'Pinterest',host:['pinterest.com','pin.it'],hint:'Open your Pinterest profile and copy the address.',ic:G('<text x="12" y="17" text-anchor="middle">P</text>')},
+ {k:'yelp',find:'https://biz.yelp.com/',n:'Yelp',host:['yelp.com'],hint:'Open your Yelp business page and copy the address.',ic:G('<text x="12" y="17" text-anchor="middle">y</text>')},
+ {k:'bbb',find:'https://www.bbb.org/search',n:'Better Business Bureau',host:['bbb.org'],hint:'Open your BBB profile and copy the address.',ic:G('<text x="12" y="16" text-anchor="middle" font-size="8">BBB</text>')},
  {k:'whatsapp',n:'WhatsApp',host:['wa.me','whatsapp.com'],hint:'Use your WhatsApp link, like wa.me/14075551234.',ic:G('<text x="12" y="17" text-anchor="middle">W</text>')},
- {k:'telegram',n:'Telegram',host:['t.me','telegram.me'],hint:'Your Telegram link, like t.me/yourname.',ic:G('<path d="M4 12l15-7-3 15-4-5-4 2z"/>')},
- {k:'snapchat',n:'Snapchat',host:['snapchat.com'],hint:'Your Snapchat profile link.',ic:G('<text x="12" y="17" text-anchor="middle">S</text>')},
+ {k:'telegram',h:'https://t.me/{u}',n:'Telegram',host:['t.me','telegram.me'],hint:'Your Telegram link, like t.me/yourname.',ic:G('<path d="M4 12l15-7-3 15-4-5-4 2z"/>')},
+ {k:'snapchat',h:'https://www.snapchat.com/add/{u}',n:'Snapchat',host:['snapchat.com'],hint:'Your Snapchat profile link.',ic:G('<text x="12" y="17" text-anchor="middle">S</text>')},
  {k:'web',n:'Another website',host:[],hint:'Any other site you want to show.',ic:G('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>')}
 ];
-var sf=$('socf');SOC.forEach(function(s){var d=document.createElement('div');d.innerHTML='<label for="so_'+s.k+'">'+s.n+'</label><input type="text" id="so_'+s.k+'" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://"><small>'+s.hint+'</small>';sf.appendChild(d)});
-function cleanUrl(v,s){v=(v||'').trim();if(!v)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;var u;try{u=new URL(v)}catch(e){return null}
+var sf=$('socf');SOC.forEach(function(s){var d=document.createElement('div'),ph=s.h?'@yourname':(s.k==='whatsapp'?'Your mobile number':'https://'),hint=s.h?'Just your handle, like @yourname. We make the link.':(s.find?'Tap Find mine, then Share and Copy link, come back and tap Paste.':s.hint);
+ d.innerHTML='<label for="so_'+s.k+'">'+s.n+'</label><div style="display:flex;gap:6px"><input type="text" id="so_'+s.k+'" style="flex:1;min-width:0" inputmode="'+(s.k==='whatsapp'?'tel':'url')+'" autocapitalize="off" autocomplete="off" placeholder="'+ph+'">'+(s.find?'<a class="btn ghost" href="'+s.find+'" target="_blank" rel="noopener" style="flex:none;padding:0 10px;min-height:40px;display:flex;align-items:center;font-size:13px">Find mine</a>':'')+(s.h?'':'<button type="button" class="btn ghost" data-paste="so_'+s.k+'" style="flex:none;padding:0 10px;min-height:40px;font-size:13px">Paste</button>')+'</div><small>'+hint+'</small>';sf.appendChild(d)});
+sf.addEventListener('click',function(e){var b=e.target.closest('[data-paste]');if(!b)return;var f=$(b.getAttribute('data-paste'));if(!navigator.clipboard||!navigator.clipboard.readText){f.focus();return}navigator.clipboard.readText().then(function(t){if(t){f.value=t.trim();f.dispatchEvent(new Event('input',{bubbles:true}))}else f.focus()}).catch(function(){f.focus()})});
+var _sfFirst=null;document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&_sfFirst){var b=document.querySelector('[data-paste="'+_sfFirst+'"]');_sfFirst=null;if(b){b.style.outline='2px solid #F5A524';setTimeout(function(){b.style.outline=''},4000)}}});
+sf.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var i=a.parentNode.querySelector('input');if(i)_sfFirst=i.id},true);
+function cleanUrl(v,s){v=(v||'').trim();if(!v)return '';if(s.h&&/^@?[A-Za-z0-9._-]{1,60}$/.test(v)&&!/\.(com|net|org|me|be|it)$/i.test(v))return s.h.replace('{u}',v.replace(/^@/,''));if(s.k==='whatsapp'&&/^[+\d][\d\s().-]{6,}$/.test(v)){var dg=v.replace(/\D/g,'');if(dg.length===10)dg='1'+dg;return 'https://wa.me/'+dg}if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;var u;try{u=new URL(v)}catch(e){return null}
  if(u.protocol!=='https:'&&u.protocol!=='http:')return null;var hn=u.hostname.replace(/^www\./,'').replace(/^m\./,'');
  if(s.host.length&&!s.host.some(function(x){return hn===x||hn.endsWith('.'+x)}))return null;return u.href}
 function socials(){var out=[],bad=null;SOC.forEach(function(s){var raw=$('so_'+s.k).value,c=cleanUrl(raw,s);if(c===null){if(!bad)bad=s}else if(c)out.push({s:s,u:c})});return{list:out,bad:bad}}
@@ -390,6 +395,19 @@ function ctLive(url,go){var t=document.getElementById('ctToast');
  function msg(){if(!t){t=document.createElement('div');t.id='ctToast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;max-width:340px;width:calc(100% - 32px);background:#111;color:#fff;border:1px solid #F5A524;border-radius:14px;padding:14px 16px;font:500 14px/1.45 Inter,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.4)';document.body.appendChild(t)}
   t.innerHTML='<b style="color:#F5A524">Your page isn\'t live yet.</b><br>Approve it, save your Back office to your home screen and turn on notifications, and we\'ll tell you the moment it\'s ready to share.';t.style.display='block';clearTimeout(t.__h);t.__h=setTimeout(function(){t.style.display='none'},5000)}
  try{var u=new URL(url,location.href);if(u.origin!==location.origin){go();return}fetch(u.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){r.ok?go():msg()}).catch(msg)}catch(e){msg()}}
+/* Record with teleprompter (Dec 7): replaces the YouTube step */
+var VSCRIPTS=[
+ {t:'Who I am',words:"Hi, I'm {first}. I'm a licensed public adjuster here in {city}. That means I work for you, not the insurance company. If your home has damage and you're not sure it's covered, or the insurance company's offer doesn't feel right, I'll look at it with you and tell you straight. Look around this page, and when you're ready, tap Call or Text. I'm glad you found me."},
+ {t:'What to expect',words:"Hi, I'm {first}. Most people I meet didn't know a public adjuster existed until they needed one. Here's how it works with me. I come to your home, I look at everything, and I write up what I find. Then I deal with the insurance company for you, so you don't have to fight that fight alone. If something happened to your home, tap Call or Text, and let's talk about it."},
+ {t:'Short and direct',words:"Hi, I'm {first}, a public adjuster in {city}. If you're on this page, something probably happened to your home. You don't have to figure this out by yourself. I work for the homeowner, not the insurance company. Tap Call or Text, tell me what happened, and I'll tell you honestly what I see."}];
+function vOpen(){function go(){window.ctPrompter.open({scripts:VSCRIPTS,first:($('fn').value||'').trim(),city:($('ci').value||'').trim(),onDone:function(b,m,t){S.vid={blob:b,mime:m,title:t};$('ytt').value='Meet '+(($('fn').value||'').trim()||'your adjuster');
+  var mb=(b.size/1048576).toFixed(1);$('vst').innerHTML='&#10003; Your video is ready ('+mb+' MB). It uploads after your site goes live.';$('vrec').textContent='Record again';track('video_recorded',t)}})}
+ if(window.ctPrompter)go();else{var sc=document.createElement('script');sc.src='/assets/ct-prompter.js?v=1';sc.onload=go;document.head.appendChild(sc)}}
+$('vrec').onclick=vOpen;
+function vUpload(tok,cb){if(!S.vid||!tok)return cb&&cb(false);var x=new XMLHttpRequest();x.open('POST','/api/pages/draft/'+tok+'/video');x.setRequestHeader('Content-Type',S.vid.mime.split(';')[0]||'video/mp4');
+ x.upload.onprogress=function(e){if(e.lengthComputable&&$('vup'))$('vup').textContent='Your video is uploading: '+Math.round(e.loaded/e.total*100)+'%'};
+ x.onload=function(){var ok=x.status>=200&&x.status<300;if($('vup'))$('vup').textContent=ok?'✓ Your video is on your site.':'Your video didn\'t upload. You can record it again in your Back office.';track(ok?'video_up':'video_up_fail',String(x.status));cb&&cb(ok)};
+ x.onerror=function(){if($('vup'))$('vup').textContent='Your video didn\'t upload over this connection. You can add it later in your Back office.';track('video_up_fail','net');cb&&cb(false)};x.send(S.vid.blob)}
 /* approve */
 $('approve').onclick=function(){
  if($('hp').value)return;var b=this,TEST=/[?&]test=1\b/.test(location.search);b.disabled=true;b.textContent='Building your website...';
@@ -435,7 +453,7 @@ $('approve').onclick=function(){
   else if(j.status==='held')msg='Thanks! Your website is built. One more look on our side before it goes live, because that license already has a page. We\'ll notify you as soon as it\'s up.';
   else msg='Your website is live at '+url.replace(/^https?:\/\//,'').replace(/\/$/,'')+'. Save it to your home screen and turn on notifications below, so we can reach you there.';
   if(skipped)msg+=' '+(skipped>1?skipped+' photos':'One photo')+' didn\'t make it over your connection. You can add '+(skipped>1?'them':'it')+' later in your Back office.';window.__ctTok=null;
-  $('doneMsg').textContent=msg;try{if(S.lead&&$('openApp'))$('openApp').href='/free/app/?c='+encodeURIComponent(S.lead)}catch(_){}
+  $('doneMsg').textContent=msg;if(S.vid&&!j.test){var vp=document.createElement('p');vp.id='vup';vp.style.cssText='font-weight:600;margin:8px 0 0';vp.textContent='Your video is uploading...';$('doneMsg').parentNode.insertBefore(vp,$('doneMsg').nextSibling);vUpload(tok)}try{if(S.lead&&$('openApp'))$('openApp').href='/free/app/?c='+encodeURIComponent(S.lead)}catch(_){}
   window.scrollTo({top:0,behavior:'smooth'});
  }).catch(function(e){fail(e&&e.m,e&&e.f)});
 };

@@ -1,0 +1,54 @@
+/* Record-with-teleprompter (Ezekiel, Dec 7): pick a script, front camera full screen,
+   the words scroll in a light band right under the lens so the adjuster looks the homeowner in the eye.
+   ctPrompter.open({scripts:[{t,words}], first, city, onDone:function(blob,mime,scriptTitle){}}) */
+(function(){
+ var CSS='#ctp{position:fixed;inset:0;z-index:9999;background:#0b0b0c;color:#fff;font:15px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column}'+
+ '#ctp .top{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}#ctp .top b{flex:1;font-size:16px}'+
+ '#ctp button{font:700 15px Inter,system-ui;border:0;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}'+
+ '#ctp .x{background:rgba(255,255,255,.12);color:#fff;min-width:44px;padding:0}'+
+ '#ctp .pick{flex:1;overflow:auto;padding:4px 14px 20px}#ctp .card{background:#18181b;border:1px solid #2a2a2e;border-radius:14px;padding:12px 14px;margin:0 0 10px;cursor:pointer}'+
+ '#ctp .card h4{margin:0 0 4px;font-size:15px;color:#F5A524}#ctp .card p{margin:0;font-size:14px;color:#d4d4d8}'+
+ '#ctp .stage{position:relative;flex:1;overflow:hidden;background:#000}#ctp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#ctp video.me{transform:scaleX(-1)}'+
+ '#ctp .band{position:absolute;left:0;right:0;top:0;height:30%;background:rgba(245,245,245,.78);color:#111;overflow:hidden;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}'+
+ '#ctp .band .tx{padding:14px 18px 60vh;font:600 22px/1.4 Inter,system-ui;will-change:transform}'+
+ '#ctp .cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 90px Inter;text-shadow:0 4px 20px rgba(0,0,0,.6);pointer-events:none}'+
+ '#ctp .bar{display:flex;gap:10px;justify-content:center;align-items:center;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}'+
+ '#ctp .rec{background:#e11d48;color:#fff}#ctp .go{background:#F5A524;color:#111}#ctp .gh{background:rgba(255,255,255,.12);color:#fff}#ctp .tm{font:700 14px Inter;min-width:52px;text-align:center;color:#fca5a5}'+
+ '#ctp .note{padding:0 16px 10px;color:#a1a1aa;font-size:13px}';
+ function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
+ function fill(t,o){return t.replace(/\{first\}/g,o.first||'your adjuster').replace(/\{city\}/g,o.city||'your area')}
+ window.ctPrompter={open:function(o){
+  if(!document.getElementById('ctpcss')){var st=document.createElement('style');st.id='ctpcss';st.textContent=CSS;document.head.appendChild(st)}
+  var root=el('<div id="ctp" role="dialog" aria-label="Record your video"></div>');document.body.appendChild(root);document.documentElement.style.overflow='hidden';
+  var stream=null,rec=null,chunks=[],raf=null,timer=null,blob=null,mime='',script=null;
+  function stopCam(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+  function close(){stopCam();if(raf)cancelAnimationFrame(raf);clearInterval(timer);root.remove();document.documentElement.style.overflow=''}
+  function pick(){root.innerHTML='<div class="top"><b>Pick what you\'ll say</b><button class="x" aria-label="Close">&times;</button></div><div class="note">About 30 seconds. The words scroll right under your camera, so you look the homeowner in the eye.</div><div class="pick"></div>';
+   root.querySelector('.x').onclick=close;var pk=root.querySelector('.pick');
+   o.scripts.forEach(function(s,i){var c=el('<div class="card" role="button" tabindex="0"><h4></h4><p></p></div>');c.querySelector('h4').textContent=s.t;c.querySelector('p').textContent=fill(s.words,o);c.onclick=function(){script=s;cam()};pk.appendChild(c)})}
+  function cam(){root.innerHTML='<div class="top"><b>'+'Get ready'+'</b><button class="x" aria-label="Close">&times;</button></div><div class="stage"><video class="me" playsinline autoplay muted></video><div class="band"><div class="tx"></div></div></div><div class="bar"><button class="gh" data-a="back">Scripts</button><button class="rec" data-a="rec">&#9679; Record</button></div>';
+   root.querySelector('.x').onclick=close;var v=root.querySelector('video'),tx=root.querySelector('.tx');tx.textContent=fill(script.words,o);
+   root.querySelector('[data-a=back]').onclick=function(){stopCam();pick()};root.querySelector('[data-a=rec]').onclick=function(){count(v,tx)};
+   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){tx.textContent='This browser can\'t open the camera. Try Safari or Chrome on your phone.';return}
+   navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:true}).then(function(s){stream=s;v.srcObject=s}).catch(function(){tx.textContent='We need your camera and microphone. Allow them in your browser settings, then tap Scripts and try again.'})}
+  function count(v,tx){if(!stream)return;var st=root.querySelector('.stage'),c=el('<div class="cnt">3</div>');st.appendChild(c);root.querySelector('.bar').style.visibility='hidden';var n=3;
+   var t=setInterval(function(){n--;if(n>0){c.textContent=n}else{clearInterval(t);c.remove();go(v,tx)}},800)}
+  function go(v,tx){var bar=root.querySelector('.bar');bar.style.visibility='visible';bar.innerHTML='<button class="gh" data-a="pause">Pause words</button><span class="tm">0:00</span><button class="rec" data-a="stop">&#9632; Stop</button>';
+   root.querySelector('.top b').textContent='Recording';
+   var types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'];mime='';for(var i=0;i<types.length;i++){if(window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(types[i])){mime=types[i];break}}
+   chunks=[];try{rec=mime?new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:1500000}):new MediaRecorder(stream)}catch(e){rec=new MediaRecorder(stream)}mime=rec.mimeType||mime||'video/mp4';
+   rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=function(){blob=new Blob(chunks,{type:mime.split(';')[0]});review()};rec.start(1000);
+   var words=fill(script.words,o).split(/\s+/).length,band=root.querySelector('.band'),dist=Math.max(0,tx.scrollHeight-band.clientHeight*0.55),secs=Math.max(12,words/2.4),t0=performance.now(),paused=false,pausedAt=0,off=0;
+   function step(now){if(!paused){var p=Math.min(1,(now-t0-off)/1000/secs);tx.style.transform='translateY('+(-dist*p)+'px)'}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);
+   var s0=Date.now(),tm=root.querySelector('.tm');timer=setInterval(function(){var s=Math.floor((Date.now()-s0)/1000);tm.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);if(s>=90)stop()},250);
+   root.querySelector('[data-a=pause]').onclick=function(){paused=!paused;if(paused)pausedAt=performance.now();else off+=performance.now()-pausedAt;this.textContent=paused?'Resume words':'Pause words'};
+   band.onclick=function(){root.querySelector('[data-a=pause]').click()};
+   function stop(){clearInterval(timer);if(raf)cancelAnimationFrame(raf);if(rec&&rec.state!=='inactive')rec.stop();stopCam()}
+   root.querySelector('[data-a=stop]').onclick=stop}
+  function review(){var u=URL.createObjectURL(blob);root.innerHTML='<div class="top"><b>How does it look?</b><button class="x" aria-label="Close">&times;</button></div><div class="stage"><video playsinline controls></video></div><div class="bar"><button class="gh" data-a="again">Record again</button><button class="go" data-a="use">Use this</button></div>';
+   root.querySelector('.x').onclick=close;var v=root.querySelector('video');v.src=u;
+   root.querySelector('[data-a=again]').onclick=function(){URL.revokeObjectURL(u);cam()};
+   root.querySelector('[data-a=use]').onclick=function(){var b=blob,m=mime,t=script.t;close();o.onDone&&o.onDone(b,m,t)}}
+  pick();
+ }};
+})();
