@@ -101,7 +101,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   <div id="scrim" hidden></div>
   <section id="binder" aria-label="Claim binder">
    <nav id="tabs" aria-label="Claims" hidden></nav>
-   <div id="inside"></div>
+   <div id="inside"></div><div id="ctrc" style="padding:0 16px"></div>
    <div class="st" id="note" role="status" hidden></div>
    <div id="perm" hidden><label><input type="checkbox" id="share"><span id="line"></span></label><a href="/api/binder/story/terms" target="_blank" rel="noopener">Terms</a></div>
    <div id="kinds" hidden><button type="button" data-doc="dec_front">Policy front</button><button type="button" data-doc="dec_back">Policy back</button><button type="button" data-doc="carrier_letter">Insurer letter</button><button type="button" data-doc="other">Other</button></div>
@@ -177,11 +177,18 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   D.timeline.forEach(function(m){var d=day(m.at);if(d!==last){h+='<div class="day">'+esc(d)+'</div>';last=d}h+=(m.kind==='voice_note'?vbubble(m):bubble(m,reqs))});
   h=h||'<div class="day">No messages</div>';if(h===drawn)return;var p=$('talk'),end=!drawn||p.scrollHeight-p.scrollTop-p.clientHeight<80;drawn=h;p.innerHTML=h;if(end)p.scrollTop=p.scrollHeight}
 
- var first=true;
+ function ctrLoad(){fetch('/api/binder/contractors?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)).then(function(r){return r.json()}).then(function(j){var el=document.getElementById('ctrc');if(!el||!j||!j.ok)return;var e=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
+ var h='<div style="font:800 13px Inter;margin:12px 0 4px">Contractors'+(j.trade?' for '+e(j.trade):'')+'</div><p style="font-size:13px;margin:0 0 8px;opacity:.75">'+e(j.words||'You choose.')+'</p>';
+ h+=(j.cards||[]).map(function(c){return '<div style="border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:10px;margin-bottom:8px"><b>'+e(c.name)+'</b><div style="font-size:13px;opacity:.75">'+e([c.trade,c.city].filter(Boolean).join(' · '))+(c.label?' · '+e(c.label):'')+'</div>'+(c.tapped?'<div style="font-size:13px;margin-top:6px">'+(c.phone?'<a href="tel:'+e(c.phone)+'">'+e(c.phone)+'</a> ':'')+(c.email?'<a href="mailto:'+e(c.email)+'">'+e(c.email)+'</a>':'')+'</div>':'<div style="display:flex;gap:6px;margin-top:8px"><button type="button" data-ctrpick="'+e(c.ref)+'">I pick this one</button><button type="button" data-ctrpass="'+e(c.ref)+'">Not this one</button></div>')+'</div>'}).join('');
+ h+='<details style="margin-top:4px"><summary style="font-size:13px;cursor:pointer">I have my own contractor</summary><input id="ctrown" placeholder="Name or company" style="width:100%;margin-top:6px"><button type="button" data-ctrown style="margin-top:6px">Save</button></details>';el.innerHTML=h})}
+ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ctrpick],[data-ctrpass],[data-ctrown]');if(!b)return;var body={c:C,k:K},u;
+ if(b.dataset.ctrpick){u='pick';body.ref=b.dataset.ctrpick}else if(b.dataset.ctrpass){u='pass';body.ref=b.dataset.ctrpass}else{u='own';body.name=(document.getElementById('ctrown')||{}).value||'';if(!body.name.trim())return}
+ fetch('/api/binder/contractors/'+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(){ctrLoad()})});
+  var first=true;
  function load(){return Promise.all([api('/api/binder/claim?'+QS),api('/api/binder/story?'+QS)]).then(function(a){
   if(!a[0].ok){if(!D)$('talk').innerHTML='<div class="err">'+(a[0].__s===404?'Link not valid':'Not loaded')+'</div>';return}
   D=a[0];if(a[1].ok)S=a[1];$('nm').textContent=D.adjuster.first;$('sub').textContent=D.claim.title||'';(function(){var g=D.green_light,el=$('gl');if(!el)return;if(!g){el.style.display='none';return}el.style.display='inline-block';el.className=g.mode==='breathing'?'br':'';el.title=(g.label||'')+(g.back_label?' · '+g.back_label:'');if(g.mode==='breathing'&&g.back_label)$('sub').textContent=g.label+' · '+g.back_label})();paintTalk();paintTabs();if(isOpen)paintBinder();
-  if(first){first=false;if(Q.get('open')==='1')show(true)}})}
+  if(first){first=false;try{ctrLoad()}catch(x){}if(Q.get('open')==='1')show(true)}})}
 
  /* ---------- permission: checked from the day the binder is issued; her uncheck holds on this phone even if saving it failed */
  function shared(){return !off&&!(S&&!S.permission.on)}
