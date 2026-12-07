@@ -456,3 +456,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){var t=document.createElement('script');t.src='/api/pages/ct-followup.js';(document.body||document.documentElement).appendChild(t)})();
 
 ;(function(){var z=document.createElement("style");z.textContent="/* ct-size-law */.cth-q{width:40px!important;height:40px!important}.cth-t{min-height:40px!important}.cs-ck{min-height:40px!important}.cth.cth-cs .cth-sh{padding-top:2px;padding-bottom:2px}.cth.cth-cs .cs-f{margin-bottom:0}";document.head.appendChild(z)})();
+
+/* card snapshots: stills from the hero video on the "Questions homeowners ask me" cards */
+;(function(){if(window.__ctSnaps||document.querySelector('script[src*="ct-snaps.js"]'))return;var s=document.createElement('script');s.src='/assets/ct-snaps.js?v=1207b';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
