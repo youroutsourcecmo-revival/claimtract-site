@@ -65,35 +65,35 @@
       <div class="f"><label for="st">State</label><input type="text" id="st" maxlength="2" value="FL" placeholder="FL" style="text-transform:uppercase"></div>
       <div class="f"><label for="lt">License type</label><select id="lt"><option>Public adjuster</option><option>Public adjuster apprentice</option><option>Other</option></select></div>
       <div class="f"><label for="lic">License number</label><input type="text" id="lic"><small>Shown on your page. Homeowners trust a number they can check.</small></div>
-      <div class="f" hidden><label for="lsy">Licensed since (year)</label><input type="text" id="lsy" inputmode="numeric" maxlength="4" placeholder="2009"><small>Optional. Shows as a badge. It must match your state record.</small></div>
-      <div class="f" hidden><label for="dfs">Your license record link (Florida, optional)</label><input type="text" id="dfs" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://licenseesearch.fldfs.com/Licensee/..."><small>Step 1: open the <a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener">Florida licensee search</a> and pull up your own license. Step 2: copy the full web address from the top of your browser and paste it here. It becomes a "Verify my license" button on your page.</small></div>
+      <div class="f" data-later hidden><label for="lsy">Licensed since (year)</label><input type="text" id="lsy" inputmode="numeric" maxlength="4" placeholder="2009"><small>Optional. Shows as a badge. It must match your state record.</small></div>
+      <div class="f" data-later hidden><label for="dfs">Your license record link (Florida, optional)</label><input type="text" id="dfs" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://licenseesearch.fldfs.com/Licensee/..."><small>Step 1: open the <a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener">Florida licensee search</a> and pull up your own license. Step 2: copy the full web address from the top of your browser and paste it here. It becomes a "Verify my license" button on your page.</small></div>
     </div>
-    <div class="f" hidden><label>What do you specialize in?</label><div class="chips" id="spec"></div></div>
-    <div class="f" hidden><label for="ar">Areas you serve</label><input type="text" id="ar" placeholder="Osceola County, Kissimmee, St. Cloud"><small>Cities or counties, separated by commas. Up to 10.</small></div>
-    <div class="f" hidden>
+    <div class="f" data-later hidden><label>What do you specialize in?</label><div class="chips" id="spec"></div></div>
+    <div class="f" data-later hidden><label for="ar">Areas you serve</label><input type="text" id="ar" placeholder="Osceola County, Kissimmee, St. Cloud"><small>Cities or counties, separated by commas. Up to 10.</small></div>
+    <div class="f" data-later hidden>
       <div class="row2"><label for="ab" style="margin:0">About you (about 250 words)</label><button type="button" class="btn ghost sm" id="mic">Talk instead</button></div>
       <textarea id="ab" maxlength="2600" placeholder="How long you've done this. What kind of claims you take. Why you do it. What a homeowner can expect when they call you."></textarea>
       <div class="row2" style="margin-top:6px"><small style="color:var(--dim)">Tip: write it the way you'd explain yourself to a homeowner at her kitchen table.</small><span class="cnt" id="cnt">0 words</span></div>
     </div>
-    <div class="f" id="vidf" hidden><label>Your video (optional, about 30 seconds)</label><button type="button" class="btn" id="vrec" style="width:100%">&#127909; Record my video</button><small id="vst">Pick a short script and read it right under your camera, so you look the homeowner in the eye. It plays at the top of your page.</small>
+    <div class="f" id="vidf" data-later hidden><label>Your video (optional, about 30 seconds)</label><button type="button" class="btn" id="vrec" style="width:100%">&#127909; Record my video</button><small id="vst">Pick a short script and read it right under your camera, so you look the homeowner in the eye. It plays at the top of your page.</small>
      <details style="margin-top:6px"><summary style="font-size:13px;cursor:pointer">I already have a YouTube video</summary><input type="text" id="yt" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://youtu.be/..." style="margin-top:6px"><small id="yte" style="color:#C0392B"></small></details>
      <input type="hidden" id="ytt" value="">
      <div style="display:flex;gap:6px;margin-top:8px"><button type="button" class="btn ghost" id="vrecC" style="flex:1;font-size:13px">&#127909; Card clip (5 sec)</button><button type="button" class="btn ghost" id="vrecD" style="flex:1;font-size:13px">&#127909; Door ticket intro</button></div>
      <small id="vstX">Two more, one take each: a 5-second hello that closes every card you send, and a 30-second intro for anyone who scans your door ticket.</small></div>
     <div class="f" hidden><input type="text" id="bk" value=""></div>
-    <div class="f" hidden><label>Languages you speak</label><div class="lgs" id="lgs"><label><input type="checkbox" value="English" checked> English</label><label><input type="checkbox" value="Spanish"> Spanish</label><label><input type="checkbox" value="Haitian Creole"> Haitian Creole</label><label><input type="checkbox" value="Portuguese"> Portuguese</label></div></div>
-    <div class="grid" hidden>
+    <div class="f" data-later hidden><label>Languages you speak</label><div class="lgs" id="lgs"><label><input type="checkbox" value="English" checked> English</label><label><input type="checkbox" value="Spanish"> Spanish</label><label><input type="checkbox" value="Haitian Creole"> Haitian Creole</label><label><input type="checkbox" value="Portuguese"> Portuguese</label></div></div>
+    <div class="grid" data-later hidden>
       <div class="f"><label for="hrs">Office hours (optional)</label><input type="text" id="hrs" maxlength="60" placeholder="Mon to Sat, 8 AM to 7 PM"></div>
       <div class="f"><label for="rpl">How fast you reply</label><select id="rpl"><option value="">Don't show</option><option>Usually replies within an hour</option><option>Usually replies the same day</option><option>Answers 24/7 after a storm</option></select></div>
     </div>
-    <div class="f" hidden><label for="oad">Office address (optional)</label><input type="text" id="oad" maxlength="120" placeholder="123 Main St, Orlando, FL 32801"><small>Becomes a "Directions to my office" button that opens Google Maps. Leave it blank if you work from home.</small></div>
-    <div class="grid" hidden>
+    <div class="f" data-later hidden><label for="oad">Office address (optional)</label><input type="text" id="oad" maxlength="120" placeholder="123 Main St, Orlando, FL 32801"><small>Becomes a "Directions to my office" button that opens Google Maps. Leave it blank if you work from home.</small></div>
+    <div class="grid" data-later hidden>
       <div class="f"><label>Your headshot</label><div class="drop" id="dHead"><span><b>Tap to add</b><br>A clear photo of you</span><input type="file" accept="image/*" id="fHead"></div></div>
       <div class="f"><label>Cover photo</label><div class="drop" id="dCover"><span><b>Tap to add</b><br>You, your truck, your team, or a storm skyline</span><input type="file" accept="image/*" id="fCover"></div></div>
     </div>
-    <div class="f" hidden><label>More photos (up to 5)</label><div class="drop"><span><b>Tap to add up to 5</b><br>Photos of you and your work. Please don't include homeowners, their faces or their addresses.</span><input type="file" accept="image/*" multiple id="fGal"></div><div class="gal" id="gal"></div></div>
-    <div class="f" hidden><label>Your social links (optional)</label><small style="margin:0 0 12px">Add the ones you use. They show as small icons on your page. Skip any you don't have; you can add them later in your Back office.</small><div class="sgrid" id="socf"></div></div>
-    <div class="f" hidden><label>Your links (optional, up to 5)</label><small style="margin:0 0 12px">Add a button for anything you want people to tap: your reviews page, a guide, a booking page, a video. Give each one a short name.</small><div id="lkf"></div></div>
+    <div class="f" data-later hidden><label>More photos (up to 5)</label><div class="drop"><span><b>Tap to add up to 5</b><br>Photos of you and your work. Please don't include homeowners, their faces or their addresses.</span><input type="file" accept="image/*" multiple id="fGal"></div><div class="gal" id="gal"></div></div>
+    <div class="f" data-later hidden><label>Your social links (optional)</label><small style="margin:0 0 12px">Add the ones you use. They show as small icons on your page. Skip any you don't have; you can add them later in your Back office.</small><div class="sgrid" id="socf"></div></div>
+    <div class="f" data-later hidden><label>Your links (optional, up to 5)</label><small style="margin:0 0 12px">Add a button for anything you want people to tap: your reviews page, a guide, a booking page, a video. Give each one a short name.</small><div id="lkf"></div></div>
     <div class="err" id="e2"></div>
     <div class="nav"><button class="btn ghost" data-go="1">Back</button><button class="btn" data-go="4">Continue</button></div>
   </section>
@@ -165,6 +165,21 @@ try{var q=new URLSearchParams(location.search);
   fetch('/api/pages/lead/'+encodeURIComponent(LC)+'/confirm').then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(c){var sb=c&&(c.starter_bio||'');if(sb&&$('ab')&&!$('ab').value.trim())$('ab').value=String(sb).slice(0,2600);try{mineCard()}catch(_){}});
   if(document.body.classList.contains('pvmode')||S.pvmode)try{render()}catch(_){} }).catch(function(){})}
 }catch(e){}
+
+/* Dec 7 (Ezekiel): after "that's me", the rest is optional. Each item says what it turns on. Save for later = one a day in the app. */
+var LATER=[['Your photo','puts your face on your page and on every card you send, in place of your initials.'],['About you','turns on the “About me” section of your page.'],['Areas you serve','turns on your “Areas I serve” section, so homeowners in those towns know you cover them.'],['Office hours and address','turns on your hours and a “Directions to my office” button.'],['Your social links','turns on your social icons, so homeowners can follow you.'],['Your 5-second hello','turns on card sharing. Your face closes every card you send.'],['Your website video','plays at the top of your site.'],['Your door ticket video','plays when a homeowner scans your door ticket.']];
+var LATER_ES="Your page is ready. Everything on this list turns something on for you, and none of it holds your page back. Add them now if you like, or tap Save for later, and I’ll bring you one a day.";
+function laterSheet(){if($('ltr'))return;track('later_sheet');var o=document.createElement('div');o.id='ltr';
+ o.innerHTML='<style>#ltr{position:fixed;inset:0;z-index:900;background:rgba(20,18,14,.55);display:flex;align-items:flex-end;justify-content:center}#ltr .b{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#FFFDF8;border-radius:20px 20px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;color:#1F1D1A}#ltr h3{margin:0 0 4px;font-size:19px}#ltr .es{display:flex;gap:10px;align-items:flex-start;background:#F6F1E6;border-radius:12px;padding:10px;margin:8px 0 12px;font-size:13.5px;line-height:1.45}#ltr .es img{width:34px;height:34px;border-radius:50%;flex:none}#ltr .es button{border:0;background:#1F1D1A;color:#fff;border-radius:99px;font:700 12px Inter;padding:5px 10px;margin-top:6px;cursor:pointer}#ltr p.l{margin:0 0 8px;font-size:14px;color:#4B4840}#ltr ul{list-style:none;margin:0 0 14px;padding:0}#ltr li{padding:8px 0;border-top:1px solid #EFE9DC;font-size:14px;line-height:1.4}#ltr li b{display:block}#ltr li span{color:#6B675E}#ltr .r{display:flex;flex-direction:column;gap:8px}#ltr .r button{min-height:48px;border-radius:12px;font:800 15px Inter;cursor:pointer}#ltr .y{background:#E9A53F;border:0;color:#111}#ltr .n{background:#fff;border:1.5px solid #E0DACD;color:#1F1D1A}</style>'+
+ '<div class="b" role="dialog" aria-label="Your page is ready"><h3>That’s you. Your page is ready.</h3><div class="es"><img src="/assets/esther-face.png" alt=""><div><span></span><br><button type="button" class="ep" hidden>&#9654; Play</button></div></div><p class="l">Each of these turns something on. Add them now, or save them for later and we’ll bring you one a day in the app.</p><ul>'+LATER.map(function(r){return '<li><b>'+r[0]+'</b><span>'+r[1].charAt(0).toUpperCase()+r[1].slice(1)+'</span></li>'}).join('')+'</ul><div class="r"><button type="button" class="y">Save for later</button><button type="button" class="n">Add them now</button></div></div>';
+ document.body.appendChild(o);o.querySelector('.es span').textContent=LATER_ES;
+ var au=new Audio('/assets/esther/build-later.mp3'),ep=o.querySelector('.ep');au.addEventListener('canplay',function(){ep.hidden=false},{once:true});
+ ep.onclick=function(){if(!au.paused){au.pause();ep.innerHTML='&#9654; Play';return}au.currentTime=0;au.play().catch(function(){});ep.innerHTML='&#10074;&#10074; Pause'};au.onended=function(){ep.innerHTML='&#9654; Play'};
+ if(!document.querySelector('.ctx-e:not(.out),#ctes.on')){au.play().then(function(){ep.innerHTML='&#10074;&#10074; Pause'}).catch(function(){})}
+ function close(){try{au.pause()}catch(_){}o.remove()}
+ o.querySelector('.y').onclick=function(){S.later='later';track('later_save');close();go(4)};
+ o.querySelector('.n').onclick=function(){S.later='now';track('later_now');close();var f=null;document.querySelectorAll('#s3 [data-later]').forEach(function(el){el.hidden=false;if(!f)f=el});if(f)setTimeout(function(){f.scrollIntoView({block:'start',behavior:'smooth'})},120)};
+ o.addEventListener('click',function(e){if(e.target===o)close()})}
 /* L6 (Dec 7): "Make it mine" is confirm-only. His details already came from the email link: show them, one "Yes, that's me", a pencil per line, ask only for what's missing. */
 function mineCard(){if($('mine'))return;var s3=$('s3'),g=s3&&s3.querySelector('.grid');if(!g)return;
  var L=[['Name',['fn','ln']],['License',['lic']],['City',['ci']],['Phone',['ph']],['Email',['em']]];
@@ -180,7 +195,7 @@ function mineCard(){if($('mine'))return;var s3=$('s3'),g=s3&&s3.querySelector('.
  c.innerHTML=h;g.parentNode.insertBefore(c,g);
  c.querySelectorAll('[data-mk]').forEach(function(b){b.onclick=function(){var ids=L[+b.dataset.mk][1];ids.forEach(function(i){var w=wrap(i);if(w)w.hidden=false});$(ids[0]).focus()}});
  $('minePhB').onclick=function(){var f=$('fHead');if(f)f.click()};(function(){var f=$('fHead');if(f)f.addEventListener('change',function(){if(f.files&&f.files[0]){$('minePh').textContent='Added';$('minePh').style.color='#2f7d32';$('minePhB').textContent='Change'}})})();
- $('mineOk').onclick=function(){S.mineOk=1;track('lead_confirm',S.lead||'');var b=this;b.textContent='✓ Confirmed';b.disabled=true;b.style.opacity='.75'};
+ $('mineOk').onclick=function(){S.mineOk=1;track('lead_confirm',S.lead||'');var b=this;b.textContent='✓ Confirmed';b.disabled=true;b.style.opacity='.75';if(val2()&&!S.later)laterSheet()};
  (function(){var e=document.createElement('div');e.id='mineEs';e.style.cssText='display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;font-size:13px;color:#4B4840';c.insertBefore(e,c.children[1]||null);fetch('/assets/esther-clips.json').then(function(r){return r.json()}).then(function(j){var b=j.build_confirm;if(!b)return;e.innerHTML='<img src="/assets/esther-face.png" alt="" style="width:28px;height:28px;border-radius:50%;flex:none"><span></span>';e.lastChild.textContent=b.words;return fetch('/assets/esther-hb.json').then(function(r){return r.json()}).then(function(h){var id=h.build_confirm;if(!id)return;return fetch('https://humanchat.net/campaign/pub/'+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(c){c=c.campaign||c;var m=c.media||{};if(!m.filename||!m.userId)return;var f=String(m.filename),u='https://humanchat.net/uploads/media/'+m.userId+'/'+f.slice(0,2)+'/'+f.slice(2,4)+'/'+f;function show(){var s3=document.getElementById('s3');if(!s3||!s3.classList.contains('on')||document.querySelector('.ctx-e:not(.out),#ctes.on')){if(!show.__w){show.__w=1;var mo=new MutationObserver(function(){if(s3&&s3.classList.contains('on')&&!document.querySelector('.ctx-e:not(.out),#ctes.on')){mo.disconnect();show.__w=0;setTimeout(show,400)}});mo.observe(document.body,{attributes:true,subtree:true,childList:true,attributeFilter:['class']})}return}if(show.__done)return;show.__done=1;var f=document.getElementById('estL');if(f)f.remove();f=document.createElement('div');f.id='estL';f.style.cssText='position:fixed;left:6px;bottom:0;z-index:300;width:34vw;max-width:190px;transition:opacity .4s,transform .4s;opacity:0;transform:translateY(12px)';document.body.appendChild(f);requestAnimationFrame(function(){f.style.opacity='1';f.style.transform='none'});window.ctHbAlpha(u,f,{height:'38vh',onEnd:function(){f.style.opacity='0';f.style.transform='translateY(12px)';setTimeout(function(){f.remove()},450)}})}if(window.ctHbAlpha)show();else{var sc=document.createElement('script');sc.src='/assets/ct-hbalpha.js?v=1';sc.onload=show;document.head.appendChild(sc)}})}).catch(function(){})}).catch(function(){e.remove()})})();
  track('lead_confirm_card',miss?'missing:'+miss:'complete')}
 /* chips */
@@ -286,7 +301,7 @@ function val2(){var m=[];['fn','ln','ph','em','ci','st','lic'].forEach(function(
  e.textContent='';return true}
 function val3(){var e=$('e3');if(!$('c2').checked){e.textContent='Please tick the second box to continue.';return false}e.textContent='';return true}
 document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var n=+b.dataset.go,cur=document.querySelector('section.step.on').id.slice(1);
- if(n>+cur){if(+cur===3&&!val2())return;if(+cur===4&&!val3())return}
+ if(n>+cur){if(+cur===3&&!val2())return;if(+cur===3&&!S.later){laterSheet();return}if(+cur===4&&!val3())return}
  go(n)}});
 /* preview */
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
@@ -439,7 +454,7 @@ $('approve').onclick=function(){
  ['facebook','instagram','youtube','linkedin','tiktok','x','google','threads','nextdoor','pinterest','yelp','bbb','whatsapp','telegram','snapchat','web'].forEach(function(k){ids.push('so_'+k)});
  for(var i=0;i<5;i++){ids.push('ll'+i,'lu'+i)}
  ids.forEach(function(id){var el=$(id);if(el&&el.value&&el.value.trim())F[id]=el.value.trim()});
- if(S.lid)F.call_id=S.lid;if(S.ref)F.referred_by=S.ref;try{F.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+ if(S.lid)F.call_id=S.lid;if(S.later)F.setup_choice=S.later;if(S.ref)F.referred_by=S.ref;try{F.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
  var langs=[].slice.call(document.querySelectorAll('#lgs input:checked')).map(function(x){return x.value});
  var consent={c1:$('c1').checked,c2:$('c2').checked,consent_time:new Date().toISOString(),consent_version:'2026-12-04-page-v2',consent_text:$('c1').nextElementSibling.textContent.trim()};
  var body={fields:F,tpl:S.tpl,voice:S.voice||'thorough',bgv:S.bgv||undefined,specs:S.spec||[],langs:langs,consent:consent};if(S.acc)body.acc=S.acc;if(TEST)body.test=true;
