@@ -82,11 +82,12 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 #say{background:rgba(251,146,60,.16);color:#FDBA74}
 #scrim{background:rgba(0,0,0,.6)}
 #binder{color:#17212B;color-scheme:light}
+#gl{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22C55E;margin-right:7px;vertical-align:middle;box-shadow:0 0 6px rgba(34,197,94,.7)}#gl.br{animation:glb 3.2s ease-in-out infinite}@keyframes glb{0%,100%{opacity:1}50%{opacity:.25}}@media (prefers-reduced-motion:reduce){#gl.br{animation:none;opacity:.6}}
 </style>
 </head>
 <body>
 <div class="app">
- <header class="hd"><div class="who"><b id="nm">Your binder</b><small id="sub" data-user></small></div><button type="button" id="cbk">Call back</button><button type="button" id="call">Call</button><button type="button" id="vcall">Video</button></header>
+ <header class="hd"><div class="who"><b><span id="gl" aria-hidden="true" style="display:none"></span><span id="nm">Your binder</span></b><small id="sub" data-user></small></div><button type="button" id="cbk">Call back</button><button type="button" id="call">Call</button><button type="button" id="vcall">Video</button></header>
  <button type="button" id="grab" aria-expanded="false" aria-controls="binder">Claim binder</button>
  <div class="stage" id="stage">
   <main id="talk" aria-live="polite"></main>
@@ -175,7 +176,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  var first=true;
  function load(){return Promise.all([api('/api/binder/claim?'+QS),api('/api/binder/story?'+QS)]).then(function(a){
   if(!a[0].ok){if(!D)$('talk').innerHTML='<div class="err">'+(a[0].__s===404?'Link not valid':'Not loaded')+'</div>';return}
-  D=a[0];if(a[1].ok)S=a[1];$('nm').textContent=D.adjuster.first;$('sub').textContent=D.claim.title||'';paintTalk();paintTabs();if(isOpen)paintBinder();
+  D=a[0];if(a[1].ok)S=a[1];$('nm').textContent=D.adjuster.first;$('sub').textContent=D.claim.title||'';(function(){var g=D.green_light,el=$('gl');if(!el)return;if(!g){el.style.display='none';return}el.style.display='inline-block';el.className=g.mode==='breathing'?'br':'';el.title=(g.label||'')+(g.back_label?' · '+g.back_label:'');if(g.mode==='breathing'&&g.back_label)$('sub').textContent=g.label+' · '+g.back_label})();paintTalk();paintTabs();if(isOpen)paintBinder();
   if(first){first=false;if(Q.get('open')==='1')show(true)}})}
 
  /* ---------- permission: checked from the day the binder is issued; her uncheck holds on this phone even if saving it failed */
