@@ -203,7 +203,7 @@ function vSheet(kind,cb){var base='/api/pages/verify/'+kind+'/',o,sent=0,tm;
  send(true)}
 /* L6 (Dec 7): "Make it mine" is confirm-only. His details already came from the email link: show them, one "Yes, that's me", a pencil per line, ask only for what's missing. */
 function mineCard(){if($('mine'))return;var s3=$('s3'),g=s3&&s3.querySelector('.grid');if(!g)return;
- var L=[['Name',['fn','ln']],['License',['lic']],['City',['ci']],['Mobile',['ph']],['Email',['em']]];
+ var L=[['Name',['fn','ln']],['License',['lic']],['Type',['lt']],['City',['ci']],['State',['st']],['Mobile',['ph']],['Email',['em']]];
  function val(ids){return ids.map(function(i){return ($(i)&&$(i).value||'').trim()}).join(' ').trim()}
  function wrap(i){var e=$(i);return e&&e.closest('.f')}
  var c=document.createElement('div');c.id='mine';c.style.cssText='border:1px solid #E6E1D6;border-radius:14px;padding:12px 14px;margin:0 0 14px;background:#FFFBF0';
