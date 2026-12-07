@@ -28,35 +28,38 @@ video{display:none}
 <video id="v1" playsinline preload="auto"></video>
 <video id="v2" playsinline preload="auto" src="/assets/toon/card-placeholder.mp4"></video>
 <video id="vg" playsinline preload="auto" muted loop src="/assets/toon/cards/greenloop-tall.mp4"></video>
+<video id="vgl" playsinline preload="auto" muted src="/assets/toon/cards/glance.mp4"></video>
+<video id="vw" playsinline preload="auto" muted src="/assets/toon/cards/walkright.mp4"></video>
 <video id="v3" playsinline preload="auto" src="/assets/toon/cards/c99-closer-tall.mp4"></video>
 <script>
 (function(){
 var cv=document.getElementById('cv'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
-var v1=document.getElementById('v1'),v2=document.getElementById('v2'),vg=document.getElementById('vg'),v3=document.getElementById('v3');
+var v1=document.getElementById('v1'),v2=document.getElementById('v2'),vg=document.getElementById('vg'),v3=document.getElementById('v3'),vgl=document.getElementById('vgl'),vw=document.getElementById('vw'),mid='loop';
 var st=document.getElementById('st'),go=document.getElementById('go'),op=document.getElementById('op');
 var ko=document.createElement('canvas'),kx=ko.getContext('2d',{willReadFrequently:true});
 var phase=0,raf=0;
 function setOpener(){v1.src='/assets/toon/cards/'+op.value+'-tall.mp4';v1.load()}
 setOpener();
 function cover(v){var vw=v.videoWidth,vh=v.videoHeight;if(!vw)return;var s=Math.max(W/vw,H/vh),dw=vw*s,dh=vh*s;x.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh)}
-function keyed(){var vw=vg.videoWidth,vh=vg.videoHeight;if(!vw)return;var kw=270,kh=Math.round(kw*vh/vw);if(ko.width!==kw){ko.width=kw;ko.height=kh}
- kx.clearRect(0,0,kw,kh);kx.drawImage(vg,0,0,kw,kh);
- var d=kx.getImageData(0,0,kw,kh),p=d.data;for(var i=0;i<p.length;i+=4){var r=p[i],g=p[i+1],b=p[i+2];var mx=Math.max(r,b);if(g>70&&g>mx*1.18){p[i+3]=0}else if(g>mx){var sp=g-mx;p[i+1]=mx;if(sp>18)p[i+3]=Math.max(0,255-sp*6)}}
- kx.putImageData(d,0,0);
- var dh=H*0.6,dw=dh*kw/kh,x0=-dw*0.22,yb=0;var left=(v2.duration||99)-v2.currentTime;if(left<1.8){var t=Math.min(1,(1.8-left)/1.8),e=t*t*(3-2*t);x0=x0+(W+dw*0.3-x0)*e;yb=Math.abs(Math.sin(t*Math.PI*6))*6}x.drawImage(ko,x0,H-dh-yb,dw,dh)}
+function keyTo(v,cropX,cropW){var vw0=v.videoWidth,vh0=v.videoHeight;if(!vw0)return null;var sx=Math.round(vw0*cropX),sw=Math.round(vw0*cropW);var kw=Math.min(300,sw),kh=Math.round(kw*vh0/sw);if(ko.width!==kw||ko.height!==kh){ko.width=kw;ko.height=kh}kx.clearRect(0,0,kw,kh);kx.drawImage(v,sx,0,sw,vh0,0,0,kw,kh);var d=kx.getImageData(0,0,kw,kh),p=d.data;for(var i=0;i<p.length;i+=4){var r=p[i],g=p[i+1],b=p[i+2],mx=Math.max(r,b);if(g>70&&g>mx*1.18){p[i+3]=0}else if(g>mx){var sp=g-mx;p[i+1]=mx;if(sp>18)p[i+3]=Math.max(0,255-sp*6)}}kx.putImageData(d,0,0);return ko}
+function keyed(){var dh=H*0.6;
+ if(mid==='walk'){var c=keyTo(vw,0,1);if(!c)return;var dw=dh*c.width/c.height;x.drawImage(c,(W-dw)/2,H-dh,dw,dh);return}
+ if(mid==='glance'){var c2=keyTo(vgl,0.25,0.5);if(!c2)return;var dw2=dh*c2.width/c2.height;x.drawImage(c2,-dw2*0.18,H-dh,dw2,dh);return}
+ var c3=keyTo(vg,0,1);if(!c3)return;var dw3=dh*c3.width/c3.height;x.drawImage(c3,-dw3*0.22,H-dh,dw3,dh)}
+function midTick(){if(phase!==2)return;var left=(v2.duration||99)-v2.currentTime;if(mid!=='walk'&&left<=5.1){mid='walk';vw.currentTime=0;vw.play().catch(function(){});vg.pause()}}
 function lower(){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,H-46,W,46);x.fillStyle='#fff';x.font='700 17px Inter,sans-serif';x.textAlign='left';x.fillText('Your adjuster',16,H-18)}
 var shr=document.getElementById('shr'),shDone=false;function pulse(){shr.classList.remove('on');void shr.offsetWidth;shr.classList.add('on')}
 shr.onclick=function(){if(navigator.share){navigator.share({title:'A note from your adjuster',url:location.href}).catch(function(){})}};
 var shr=document.getElementById('shr'),pz={};function pulse(k){if(pz[k])return;pz[k]=1;shr.classList.remove('pulse');void shr.offsetWidth;shr.classList.add('pulse')}
 function cues(){if(phase===1&&op.value==='c07-referral'&&v1.duration&&v1.duration-v1.currentTime<3.2)pulse('a');if(phase===3){if(v3.currentTime>0.9)pulse('b');if(v3.duration&&v3.duration-v3.currentTime<1.2)pulse('c')}}
-function draw(){cues();if(phase===3&&!shDone&&v3.currentTime>0.6){shDone=true;pulse()}x.fillStyle='#000';x.fillRect(0,0,W,H);
+function draw(){midTick();cues();if(phase===3&&!shDone&&v3.currentTime>0.6){shDone=true;pulse()}x.fillStyle='#000';x.fillRect(0,0,W,H);
  if(phase===1)cover(v1);else if(phase===2){cover(v2);keyed();lower()}else if(phase===3)cover(v3);
  raf=requestAnimationFrame(draw)}
 function play(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){st.textContent='Tap the card to allow sound.'});}
 function start(){cancelAnimationFrame(raf);[v1,v2,v3].forEach(function(v){try{v.pause()}catch(e){}});
  phase=1;shDone=false;st.textContent='1 of 3: Esther opens';play(v1);draw()}
-v1.onended=function(){phase=2;st.textContent='2 of 3: the adjuster (stand-in), Esther beside';vg.currentTime=0;vg.play().catch(function(){});play(v2)};
-v2.onended=function(){phase=3;st.textContent='3 of 3: Esther closes';vg.pause();play(v3)};
+v1.onended=function(){phase=2;st.textContent='2 of 3: the adjuster (stand-in), Esther beside';mid='glance';vgl.currentTime=0;vgl.play().catch(function(){});vgl.onended=function(){if(mid==='glance'){mid='loop';vg.currentTime=0;vg.play().catch(function(){})}};play(v2)};
+v2.onended=function(){phase=3;st.textContent='3 of 3: Esther closes';vg.pause();vw.pause();vgl.pause();play(v3)};
 v3.onended=function(){phase=0;st.textContent='Done.';cancelAnimationFrame(raf);go.style.display='flex';go.innerHTML='&#8635;&nbsp; Play again'};
 shr.onclick=function(){if(navigator.share){navigator.share({title:'ClaimTract',url:location.href}).catch(function(){})}};
 go.onclick=function(){go.style.display='none';start()};
