@@ -36,10 +36,10 @@ function setOpener(){v1.src='/assets/toon/cards/'+op.value+'-tall.mp4';v1.load()
 setOpener();
 function cover(v){var vw=v.videoWidth,vh=v.videoHeight;if(!vw)return;var s=Math.max(W/vw,H/vh),dw=vw*s,dh=vh*s;x.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh)}
 function keyed(){var vw=vg.videoWidth,vh=vg.videoHeight;if(!vw)return;var kw=270,kh=Math.round(kw*vh/vw);if(ko.width!==kw){ko.width=kw;ko.height=kh}
- kx.save();kx.setTransform(-1,0,0,1,kw,0);kx.drawImage(vg,0,0,kw,kh);kx.restore();
- var d=kx.getImageData(0,0,kw,kh),p=d.data;for(var i=0;i<p.length;i+=4){var r=p[i],g=p[i+1],b=p[i+2];if(g>90&&g>r*1.35&&g>b*1.35){p[i+3]=0}else if(g>r&&g>b){var m=(r+b)/2;p[i+1]=Math.min(g,m+12)}}
+ kx.clearRect(0,0,kw,kh);kx.drawImage(vg,0,0,kw,kh);
+ var d=kx.getImageData(0,0,kw,kh),p=d.data;for(var i=0;i<p.length;i+=4){var r=p[i],g=p[i+1],b=p[i+2];var mx=Math.max(r,b);if(g>70&&g>mx*1.18){p[i+3]=0}else if(g>mx){var sp=g-mx;p[i+1]=mx;if(sp>18)p[i+3]=Math.max(0,255-sp*6)}}
  kx.putImageData(d,0,0);
- var dh=H*0.66,dw=dh*kw/kh;x.drawImage(ko,W-dw*0.82,H-dh,dw,dh)}
+ var dh=H*0.6,dw=dh*kw/kh;x.drawImage(ko,-dw*0.22,H-dh,dw,dh)}
 function lower(){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,H-46,W,46);x.fillStyle='#fff';x.font='700 17px Inter,sans-serif';x.textAlign='left';x.fillText('Your adjuster',16,H-18)}
 function draw(){x.fillStyle='#000';x.fillRect(0,0,W,H);
  if(phase===1)cover(v1);else if(phase===2){cover(v2);keyed();lower()}else if(phase===3)cover(v3);
