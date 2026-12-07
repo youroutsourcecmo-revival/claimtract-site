@@ -421,7 +421,16 @@ function vOne(tok,kind,V,cb){var x=new XMLHttpRequest();x.open('POST','/api/page
 $('approve').onclick=function(){
  if($('hp').value)return;var b=this,TEST=/[?&]test=1\b/.test(location.search);b.disabled=true;b.textContent='Building your website...';
  var er=$('apErr');if(!er){er=document.createElement('p');er.id='apErr';er.style.cssText='color:#c0392b;font-weight:600;margin:10px 0 0';b.parentNode.insertBefore(er,b.nextSibling)}er.textContent='';
- function fail(msg,field){track('free_approve_fail');if(field)window.__ctTok=null;b.disabled=false;b.textContent='Approve and go live';er.textContent=msg||'That didn\'t go through. Check your connection and tap Approve and go live again.';if(field&&$(field)){try{$(field).focus();$(field).scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}}
+ function fail(msg,field){track('free_approve_fail');b.disabled=false;b.textContent='Approve and go live';
+  var M={phone:'ph',ph:'ph',first_name:'fn',fn:'fn',last_name:'ln',ln:'ln',city:'ci',ci:'ci',state:'st',st:'st',license:'lic',license_number:'lic',lic:'lic',license_type:'lt',lt:'lt',email:'em',year:'lsy',license_year:'lsy'};
+  var id=field&&(M[field]||field);if(!id&&msg){var t=msg.toLowerCase();id=/phone/.test(t)?'ph':/license/.test(t)?'lic':/first name/.test(t)?'fn':/last name/.test(t)?'ln':/city/.test(t)?'ci':/state/.test(t)?'st':/email/.test(t)?'em':null}
+  var el=id&&$(id),sec=el&&el.closest('section.step');
+  if(!el||!sec){er.textContent=msg||'That didn\'t go through. Check your connection and tap Approve and go live again.';return}
+  window.__ctTok=null;er.textContent='';go(+sec.id.slice(1));
+  var old=document.getElementById('fixMsg');if(old)old.remove();var fm=document.createElement('div');fm.id='fixMsg';fm.style.cssText='color:#B0402F;font-weight:700;font-size:14px;margin:6px 0 0';fm.textContent=msg||'Please fix this, then continue.';
+  (el.closest('.f')||el.parentNode).appendChild(fm);el.style.borderColor='#B0402F';el.style.boxShadow='0 0 0 3px rgba(176,64,47,.18)';
+  var clr=function(){fm.remove();el.style.borderColor='';el.style.boxShadow='';el.removeEventListener('input',clr)};el.addEventListener('input',clr);
+  setTimeout(function(){try{el.scrollIntoView({block:'center',behavior:'smooth'});el.focus()}catch(e){}},250)}
  function api(path,body,raw){return fetch(path,{method:'POST',headers:raw?{'Content-Type':raw}:{'Content-Type':'application/json'},body:raw?body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {ok:false,error:'Server error ('+r.status+')'}}).then(function(j){j._s=r.status;return j})})}
  // collect fields by element id
  var F={},ids=['fn','ln','ph','em','ci','st','lt','lic','lsy','dfs','ar','ab','yt','ytt','bk','hrs','rpl','oad'];
