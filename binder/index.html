@@ -169,8 +169,12 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   if(m.kind==='request'){var r=reqs[m.ref]||{},open=D.request&&D.request.id===m.ref;return '<div class="b rq" data-r="'+Number(m.ref)+'"><span data-user>'+esc(m.text)+'</span>'+(open?'<button type="button" data-act="snap">Photo</button><button type="button" data-act="later">Not now</button>':'<small>'+(r.status==='sent'?'Sent':'Later')+'</small>')+'</div>'}
   return '<div class="'+cls+'"><span data-user>'+esc(m.text)+'</span>'+t+'</div>'}
  var drawn='';
+ function vbubble(m){var v=(D.voice_notes||[]).filter(function(x){return String(x.id)===String(m.ref)})[0]||{};var mine=m.who==='homeowner';
+  var body=v.can_play&&v.url?'<button type="button" data-vplay="'+esc(v.url)+'" style="border:1px solid rgba(255,255,255,.4);background:transparent;color:inherit;border-radius:99px;padding:6px 12px;font:700 13px Inter,system-ui">\u25B6 Play once</button>':(v.words?'\u201c'+esc(v.words)+'\u201d':(mine?'Voice note sent':(v.state==='played'?'Voice note played. The words will show here.':'Voice note')));
+  return '<div class="b'+(mine?' me':'')+'">'+body+'</div>'}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-vplay]');if(!b)return;var a=new Audio();a.preload='none';a.src=b.getAttribute('data-vplay');b.disabled=true;b.textContent='Playing\u2026';a.play().catch(function(){b.textContent='Could not play'});a.onended=function(){load()}});
  function paintTalk(){var reqs={},last='',h='';D.requests.forEach(function(r){reqs[r.id]=r});
-  D.timeline.forEach(function(m){var d=day(m.at);if(d!==last){h+='<div class="day">'+esc(d)+'</div>';last=d}h+=bubble(m,reqs)});
+  D.timeline.forEach(function(m){var d=day(m.at);if(d!==last){h+='<div class="day">'+esc(d)+'</div>';last=d}h+=(m.kind==='voice_note'?vbubble(m):bubble(m,reqs))});
   h=h||'<div class="day">No messages</div>';if(h===drawn)return;var p=$('talk'),end=!drawn||p.scrollHeight-p.scrollTop-p.clientHeight<80;drawn=h;p.innerHTML=h;if(end)p.scrollTop=p.scrollHeight}
 
  var first=true;
