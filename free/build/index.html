@@ -77,7 +77,9 @@
     </div>
     <div class="f" id="vidf"><label>Your video (optional, about 30 seconds)</label><button type="button" class="btn" id="vrec" style="width:100%">&#127909; Record my video</button><small id="vst">Pick a short script and read it right under your camera, so you look the homeowner in the eye. It plays at the top of your page.</small>
      <details style="margin-top:6px"><summary style="font-size:13px;cursor:pointer">I already have a YouTube video</summary><input type="text" id="yt" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://youtu.be/..." style="margin-top:6px"><small id="yte" style="color:#C0392B"></small></details>
-     <input type="hidden" id="ytt" value=""></div>
+     <input type="hidden" id="ytt" value="">
+     <div style="display:flex;gap:6px;margin-top:8px"><button type="button" class="btn ghost" id="vrecC" style="flex:1;font-size:13px">&#127909; Card clip (5 sec)</button><button type="button" class="btn ghost" id="vrecD" style="flex:1;font-size:13px">&#127909; Door ticket intro</button></div>
+     <small id="vstX">Two more, one take each: a 5-second hello that closes every card you send, and a 30-second intro for anyone who scans your door ticket.</small></div>
     <div class="f" hidden><input type="text" id="bk" value=""></div>
     <div class="f"><label>Languages you speak</label><div class="lgs" id="lgs"><label><input type="checkbox" value="English" checked> English</label><label><input type="checkbox" value="Spanish"> Spanish</label><label><input type="checkbox" value="Haitian Creole"> Haitian Creole</label><label><input type="checkbox" value="Portuguese"> Portuguese</label></div></div>
     <div class="grid">
@@ -404,10 +406,15 @@ function vOpen(){function go(){window.ctPrompter.open({scripts:VSCRIPTS,first:($
   var mb=(b.size/1048576).toFixed(1);$('vst').innerHTML='&#10003; Your video is ready ('+mb+' MB). It uploads after your site goes live.';$('vrec').textContent='Record again';track('video_recorded',t)}})}
  if(window.ctPrompter)go();else{var sc=document.createElement('script');sc.src='/assets/ct-prompter.js?v=1';sc.onload=go;document.head.appendChild(sc)}}
 $('vrec').onclick=vOpen;
-function vUpload(tok,cb){if(!S.vid||!tok)return cb&&cb(false);var x=new XMLHttpRequest();x.open('POST','/api/pages/draft/'+tok+'/video');x.setRequestHeader('Content-Type',S.vid.mime.split(';')[0]||'video/mp4');
+var VEXTRA={card:{t:'Card clip',words:"Hi, I'm {first}, your public adjuster. I'm looking forward to helping you."},door:{t:'Door ticket intro',words:"Hi, my name is {first} {last}. I'm the public insurance adjuster, licensed by the Florida Department of Financial Services, who left that at your door. Thank you very much for responding. I represent only the interests of homeowners. I'm fully licensed and bonded, and absolutely nothing I do costs you any money out of pocket. I come out and do a free, no-obligation inspection, where I help you uncover the things you may be entitled to money for and are presently unaware of."}};
+S.vx={};function vExtra(k,btn){function go(){var sc=VEXTRA[k],w=sc.words.replace(/\{last\}/g,($('ln').value||'').trim());window.ctPrompter.open({scripts:[{t:sc.t,words:w}],first:($('fn').value||'').trim(),city:($('ci').value||'').trim(),onDone:function(b,m){S.vx[k]={blob:b,mime:m};btn.innerHTML='&#10003; '+sc.t+' ready';track('video_recorded_'+k,'')}})}
+ if(window.ctPrompter)go();else{var sc=document.createElement('script');sc.src='/assets/ct-prompter.js?v=1';sc.onload=go;document.head.appendChild(sc)}}
+$('vrecC').onclick=function(){vExtra('card',this)};$('vrecD').onclick=function(){vExtra('door',this)};
+function vUpload(tok,cb){var q=[];if(S.vid)q.push(['site',S.vid]);Object.keys(S.vx||{}).forEach(function(k){q.push([k,S.vx[k]])});if(!q.length||!tok)return cb&&cb(false);var ok=0;(function nx(i){if(i>=q.length)return cb&&cb(ok===q.length);vOne(tok,q[i][0],q[i][1],function(r){if(r)ok++;nx(i+1)})})(0)}
+function vOne(tok,kind,V,cb){var x=new XMLHttpRequest();x.open('POST','/api/pages/draft/'+tok+'/video'+(kind==='site'?'':'?kind='+kind));x.setRequestHeader('Content-Type',V.mime.split(';')[0]||'video/mp4');
  x.upload.onprogress=function(e){if(e.lengthComputable&&$('vup'))$('vup').textContent='Your video is uploading: '+Math.round(e.loaded/e.total*100)+'%'};
  x.onload=function(){var ok=x.status>=200&&x.status<300;if($('vup'))$('vup').textContent=ok?'✓ Your video is on your site.':'Your video didn\'t upload. You can record it again in your Back office.';track(ok?'video_up':'video_up_fail',String(x.status));cb&&cb(ok)};
- x.onerror=function(){if($('vup'))$('vup').textContent='Your video didn\'t upload over this connection. You can add it later in your Back office.';track('video_up_fail','net');cb&&cb(false)};x.send(S.vid.blob)}
+ x.onerror=function(){if($('vup'))$('vup').textContent='Your video didn\'t upload over this connection. You can add it later in your Back office.';track('video_up_fail','net');cb&&cb(false)};x.send(V.blob)}
 /* approve */
 $('approve').onclick=function(){
  if($('hp').value)return;var b=this,TEST=/[?&]test=1\b/.test(location.search);b.disabled=true;b.textContent='Building your website...';
@@ -453,7 +460,7 @@ $('approve').onclick=function(){
   else if(j.status==='held')msg='Thanks! Your website is built. One more look on our side before it goes live, because that license already has a page. We\'ll notify you as soon as it\'s up.';
   else msg='Your website is live at '+url.replace(/^https?:\/\//,'').replace(/\/$/,'')+'. Save it to your home screen and turn on notifications below, so we can reach you there.';
   if(skipped)msg+=' '+(skipped>1?skipped+' photos':'One photo')+' didn\'t make it over your connection. You can add '+(skipped>1?'them':'it')+' later in your Back office.';window.__ctTok=null;
-  $('doneMsg').textContent=msg;if(S.vid&&!j.test){var vp=document.createElement('p');vp.id='vup';vp.style.cssText='font-weight:600;margin:8px 0 0';vp.textContent='Your video is uploading...';$('doneMsg').parentNode.insertBefore(vp,$('doneMsg').nextSibling);vUpload(tok)}try{if(S.lead&&$('openApp'))$('openApp').href='/free/app/?c='+encodeURIComponent(S.lead)}catch(_){}
+  $('doneMsg').textContent=msg;if((S.vid||Object.keys(S.vx||{}).length)&&!j.test){var vp=document.createElement('p');vp.id='vup';vp.style.cssText='font-weight:600;margin:8px 0 0';vp.textContent='Your video is uploading...';$('doneMsg').parentNode.insertBefore(vp,$('doneMsg').nextSibling);vUpload(tok)}try{if(S.lead&&$('openApp'))$('openApp').href='/free/app/?c='+encodeURIComponent(S.lead)}catch(_){}
   window.scrollTo({top:0,behavior:'smooth'});
  }).catch(function(e){fail(e&&e.m,e&&e.f)});
 };
