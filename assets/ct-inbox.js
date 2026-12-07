@@ -3,7 +3,7 @@
 (function(){
   'use strict';
   if(typeof V==='undefined'||typeof api!=='function')return;
-  var IB={items:[],replies:[],loaded:0,open:null,edit:null},FA=null,TR=null;
+  var IB={items:[],replies:[],loaded:0,open:null,edit:null},FA=null,TR=null,ES=null,ESO=false;
   function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
   function say(t,d){if(typeof toast==='function')toast(t,d||'')}
   function ago(h){h=+h||0;return h<1?'just now':h<24?Math.round(h)+'h':Math.round(h/24)+'d'}
@@ -20,13 +20,14 @@
   document.head.appendChild(css);
 
   function load(force){if(!force&&Date.now()-IB.loaded<20000)return Promise.resolve();IB.loaded=Date.now();
-    return Promise.all([api('GET','/api/app/inbox'),api('GET','/api/app/followup-auto'),api('GET','/api/app/team-routing')]).then(function(a){
+    return Promise.all([api('GET','/api/app/inbox'),api('GET','/api/app/followup-auto'),api('GET','/api/app/team-routing'),api('GET','/api/app/esther-contact')]).then(function(a){ES=a[3]&&a[3].__s===200?a[3]:null;
       if(a[0]&&a[0].__s===200){IB.items=a[0].items||[];IB.replies=a[0].replies||[]}
       FA=a[1]&&a[1].__s===200?a[1]:null;TR=a[2]&&a[2].__s===200?a[2]:null;repaint()})}
   function repaint(){if(typeof cur!=='undefined'&&cur&&cur.dataset.v==='inbox'){var s=cur.querySelector('.ibx');if(s)s.innerHTML=body()}}
   function newCount(){return IB.items.filter(function(i){return i.untouched}).length}
 
   function body(){var h='<div class="grid"><div>';
+    if(ES&&ES.contact){var c=ES.contact;h+='<div class="card" style="padding:0;margin-bottom:10px"><div class="it" data-ibes style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#F5A524;color:#111;display:grid;place-items:center;font:800 15px Inter;flex:none">E</span><div style="flex:1;min-width:0"><b>'+esc(c.name||'Esther')+'</b><div class="m">'+esc(c.preview||'')+'</div></div>'+(c.unread?'<span class="tg r">'+c.unread+'</span>':'')+'</div>'+(ESO?esBody():'')+'</div>'}
     h+='<div class="card" style="padding:0">'+(IB.items.length?IB.items.map(function(i){var on=IB.open===i.key;
       return '<div class="it'+(on?' on':'')+'" data-ibo="'+esc(i.key)+'"><b>'+esc(i.name||'Homeowner')+'</b><div class="m"><span>'+esc(KIND[i.kind]||'Message')+'</span><span>· '+ago(i.age_hours)+'</span>'+(i.untouched?'<span class="tg r">New</span>':'')+(i.role==='helper'?'<span class="tg">Helping '+esc(i.owner_name||'')+'</span>':'')+'</div><p>'+esc(i.text||'')+'</p>'+
         (on?'<div class="rp">'+(IB.replies.length?IB.replies.map(function(r){return '<button type="button" data-ibf="'+esc(r.id)+'" data-ibk="'+esc(i.key)+'">'+esc(r.title)+'</button>'}).join(''):'<small style="color:var(--mu)">No saved replies yet. Add one below.</small>')+'</div>':'')+'</div>'}).join(''):'<div class="it" style="cursor:default"><p style="color:var(--mu)">No messages yet. Every text, email and website message from homeowners lands here.</p></div>')+'</div>';
@@ -37,6 +38,8 @@
     if(TR&&TR.modes){var L={owner:'All leads come to me',round_robin:'Take turns across my crew',broadcast:'Everyone sees it; first to claim gets it'};
       h+='<h3>Crew lead sharing</h3><div class="card" style="padding:10px 12px"><select data-ibmode>'+TR.modes.map(function(m){var k=m.key||m;return '<option value="'+esc(k)+'"'+(k===TR.mode?' selected':'')+'>'+esc(L[k]||m.label||k)+'</option>'}).join('')+'</select>'+(TR.seat_price?'<small style="display:block;margin-top:8px;color:var(--mu);font-size:11px">Pro is one seat. Each extra crew seat is $'+(TR.seat_price.extra_seat_cents/100).toFixed(2)+' a month.</small>':'')+'</div>'}
     return h+'</div></div>'}
+  function esBody(){var h='<div style="padding:4px 12px 12px">'+(ES.lines||[]).slice(-12).map(function(l){return '<p style="margin:8px 0;font-size:13px;line-height:1.45'+(l.unread?';font-weight:700':'')+'">'+esc(l.text)+'</p>'}).join('')+(ES.weekly&&ES.weekly.text?'<div style="border:1px solid var(--ln,#2A2E36);border-radius:10px;padding:8px 10px;font-size:13px;white-space:pre-wrap;margin:8px 0">'+esc(ES.weekly.text)+'</div>':'');
+    var m=ES.mode||'on';h+='<div class="rp"><button type="button" class="bt'+(m==='on'?' go':'')+'" data-ibmu="on">Voice on</button><button type="button" class="bt'+(m==='muted'?' go':'')+'" data-ibmu="muted">Mute (captions stay)</button><button type="button" class="bt'+(m==='off'?' go':'')+'" data-ibmu="off">Turn off'+(ES.can_turn_off?'':' (Pro)')+'</button></div></div>';return h}
   function form(r){return '<div style="padding:6px 0;border-top:1px solid var(--ln,#2A2E36)"><input data-ibt maxlength="40" placeholder="Name it (On a roof)" value="'+esc(r.title)+'"><textarea data-ibb rows="3" maxlength="600" placeholder="The words">'+esc(r.body)+'</textarea><div class="rp"><button type="button" class="bt go" data-ibs="'+esc(r.id)+'">Save</button><button type="button" class="bt" data-ibx>Cancel</button>'+(r.id!=='new'?'<button type="button" class="bt" data-ibr="'+esc(r.id)+'">Remove</button>':'')+'</div></div>'}
 
   V.inbox=function(){load();return top('Inbox')+'<div class="scr"><div class="ibx">'+body()+'</div></div>'};
@@ -59,6 +62,9 @@
       api('POST',u2,{title:ti,body:bo}).then(function(j){if(j.__s===200){IB.edit=null;say('Saved','');load(true)}else say('Not saved',j.error||'Try again.')});return}
     if(t.hasAttribute('data-ibauto')){var on=!(FA&&FA.auto);api('POST','/api/app/followup-auto',{auto:on}).then(function(j){if(j.__s===200){FA=Object.assign(FA||{},j.auto!==undefined?j:{auto:on});load(true)}else say('Not changed',j.error||'Try again.')})}
   });
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.ibx [data-ibes],.ibx [data-ibmu]');if(!t)return;
+    if(t.hasAttribute('data-ibes')){ESO=!ESO;repaint();if(ESO&&ES&&ES.contact&&ES.contact.unread)api('POST','/api/app/esther-contact/read',{}).then(function(){load(true)});return}
+    var mode=t.dataset.ibmu;api('POST','/api/app/esther-contact/mute',{mode:mode}).then(function(j){if(j.__s===403){say('Turning Esther off is Pro','Freemium can mute her; captions stay.');return}if(j.__s===200){ES.mode=mode;repaint();say(mode==='muted'?'Esther is muted':mode==='off'?'Esther is off':'Esther\'s voice is on','')}else say('Not changed',j.error||'Try again.')})});
   document.addEventListener('change',function(e){var s=e.target.closest&&e.target.closest('.ibx [data-ibmode]');if(!s)return;
     api('POST','/api/app/team-routing',{mode:s.value}).then(function(j){say(j.__s===200?'Lead sharing saved':'Not saved',j.__s===200?'':(j.error||'Try again.'));load(true)})});
 })();
