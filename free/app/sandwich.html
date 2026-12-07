@@ -9,7 +9,7 @@ canvas{height:min(86vh,calc(100vw*16/9));aspect-ratio:9/16;max-width:100vw;borde
 .bar{display:flex;gap:8px;align-items:center;font-size:12px;color:#aab}
 .bar button{border:0;border-radius:99px;padding:8px 14px;background:#F5A524;color:#111;font:800 13px Inter,sans-serif;cursor:pointer}
 .bar select{border-radius:10px;padding:6px;background:#1b1d22;color:#fff;border:1px solid #333;font-size:13px}
-.st{min-height:16px;font-size:12px;color:#F5A524}
+.st{min-height:16px;font-size:12px;color:#F5A524}.shr{display:flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:12px 22px;background:#F5A524;color:#111;font:800 16px Inter,sans-serif;cursor:pointer;transition:transform .2s}.shr.pulse{animation:pl .9s ease-in-out 3}@keyframes pl{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(245,165,36,.7)}50%{transform:scale(1.12);box-shadow:0 0 0 14px rgba(245,165,36,0)}}
 .go{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font:800 18px Inter,sans-serif;cursor:pointer}
 .stage{position:relative}
 video{display:none}
@@ -20,6 +20,7 @@ video{display:none}
  <div class="stage"><canvas id="cv" width="540" height="960"></canvas><div class="go" id="go">&#9654;&nbsp; Tap to play the card</div></div>
  <button id="shr" type="button" style="border:0;border-radius:99px;padding:12px 26px;background:#1b1d22;color:#fff;font:800 15px Inter,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Share</button>
  <div class="st" id="st"></div>
+ <button class="shr" id="shr" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Share</button>
  <div class="bar"><label>Opener <select id="op">
   <option value="c01-confirm">Visit confirmed</option><option value="c02-reminder">Reminder</option><option value="c03-late">Running late</option><option value="c04-missed">Missed you</option><option value="c05-thanks">Thanks</option><option value="c07-referral">Thank you, share</option><option value="c08-shared">Someone sent you this</option></select></label>
   <button id="again" type="button">Play again</button></div>
@@ -46,7 +47,9 @@ function keyed(){var vw=vg.videoWidth,vh=vg.videoHeight;if(!vw)return;var kw=270
 function lower(){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,H-46,W,46);x.fillStyle='#fff';x.font='700 17px Inter,sans-serif';x.textAlign='left';x.fillText('Your adjuster',16,H-18)}
 var shr=document.getElementById('shr'),shDone=false;function pulse(){shr.classList.remove('on');void shr.offsetWidth;shr.classList.add('on')}
 shr.onclick=function(){if(navigator.share){navigator.share({title:'A note from your adjuster',url:location.href}).catch(function(){})}};
-function draw(){if(phase===3&&!shDone&&v3.currentTime>0.6){shDone=true;pulse()}x.fillStyle='#000';x.fillRect(0,0,W,H);
+var shr=document.getElementById('shr'),pz={};function pulse(k){if(pz[k])return;pz[k]=1;shr.classList.remove('pulse');void shr.offsetWidth;shr.classList.add('pulse')}
+function cues(){if(phase===1&&op.value==='c07-referral'&&v1.duration&&v1.duration-v1.currentTime<3.2)pulse('a');if(phase===3){if(v3.currentTime>0.9)pulse('b');if(v3.duration&&v3.duration-v3.currentTime<1.2)pulse('c')}}
+function draw(){cues();if(phase===3&&!shDone&&v3.currentTime>0.6){shDone=true;pulse()}x.fillStyle='#000';x.fillRect(0,0,W,H);
  if(phase===1)cover(v1);else if(phase===2){cover(v2);keyed();lower()}else if(phase===3)cover(v3);
  raf=requestAnimationFrame(draw)}
 function play(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){st.textContent='Tap the card to allow sound.'});}
@@ -55,6 +58,7 @@ function start(){cancelAnimationFrame(raf);[v1,v2,v3].forEach(function(v){try{v.
 v1.onended=function(){phase=2;st.textContent='2 of 3: the adjuster (stand-in), Esther beside';vg.currentTime=0;vg.play().catch(function(){});play(v2)};
 v2.onended=function(){phase=3;st.textContent='3 of 3: Esther closes';vg.pause();play(v3)};
 v3.onended=function(){phase=0;st.textContent='Done.';cancelAnimationFrame(raf);go.style.display='flex';go.innerHTML='&#8635;&nbsp; Play again'};
+shr.onclick=function(){if(navigator.share){navigator.share({title:'ClaimTract',url:location.href}).catch(function(){})}};
 go.onclick=function(){go.style.display='none';start()};
 document.getElementById('again').onclick=function(){go.style.display='none';start()};
 op.onchange=function(){setOpener();go.style.display='flex';go.innerHTML='&#9654;&nbsp; Tap to play the card';cancelAnimationFrame(raf);[v1,v2,v3,vg].forEach(function(v){try{v.pause()}catch(e){}});phase=0;x.fillStyle='#000';x.fillRect(0,0,W,H)};
