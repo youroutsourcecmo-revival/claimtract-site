@@ -15,11 +15,12 @@
    var el=document.createElement('div');el.id='hoe';el.setAttribute('role','dialog');el.setAttribute('aria-label','Esther: '+c.caption);
    el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:60;width:min(360px,calc(100vw - 24px));background:#111827;color:#fff;border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.4 Inter,system-ui';
    el.innerHTML='<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><img src="/assets/esther-face.png" alt="" style="width:32px;height:32px;border-radius:50%"><b style="flex:1">'+esc(c.caption)+'</b><button type="button" data-x aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;min-width:40px;min-height:40px;cursor:pointer">&times;</button></div>'+
-    (v?'<video src="'+esc(v)+'" playsinline autoplay controls style="width:100%;border-radius:10px;max-height:46vh;background:#000"></video>':'<p style="margin:0">'+esc(c.words)+'</p>');
+    (v?'<div data-v></div>':'<p style="margin:0">'+esc(c.words)+'</p>');
    document.body.appendChild(el);
    function close(){el.remove();done()}
    el.querySelector('[data-x]').onclick=close;
-   var vid=el.querySelector('video');if(vid)vid.onended=function(){setTimeout(close,600)};
+   var slot=el.querySelector('[data-v]'),pl=null;if(slot){var start=function(){pl=window.ctHbAlpha(v,slot,{height:'40vh',onEnd:function(){setTimeout(close,600)}})};if(window.ctHbAlpha)start();else{var sc=document.createElement('script');sc.src='/assets/ct-hbalpha.js?v=1';sc.onload=start;document.head.appendChild(sc)}}
+   var cl0=close;close=function(){if(pl)pl.stop();cl0()};el.querySelector('[data-x]').onclick=close;
   })})})
  }
  function run(){if(busy||!queue.length)return;busy=true;var k=queue.shift();card(k).then(function(){busy=false;run()})}
