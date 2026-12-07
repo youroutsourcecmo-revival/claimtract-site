@@ -394,7 +394,7 @@ function ctLive(url,go){var t=document.getElementById('ctToast');
 $('approve').onclick=function(){
  if($('hp').value)return;var b=this,TEST=/[?&]test=1\b/.test(location.search);b.disabled=true;b.textContent='Building your website...';
  var er=$('apErr');if(!er){er=document.createElement('p');er.id='apErr';er.style.cssText='color:#c0392b;font-weight:600;margin:10px 0 0';b.parentNode.insertBefore(er,b.nextSibling)}er.textContent='';
- function fail(msg,field){track('free_approve_fail');b.disabled=false;b.textContent='Approve and go live';er.textContent=msg||'That didn\'t go through. Check your connection and tap Approve and go live again.';if(field&&$(field)){try{$(field).focus();$(field).scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}}
+ function fail(msg,field){track('free_approve_fail');if(field)window.__ctTok=null;b.disabled=false;b.textContent='Approve and go live';er.textContent=msg||'That didn\'t go through. Check your connection and tap Approve and go live again.';if(field&&$(field)){try{$(field).focus();$(field).scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}}
  function api(path,body,raw){return fetch(path,{method:'POST',headers:raw?{'Content-Type':raw}:{'Content-Type':'application/json'},body:raw?body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {ok:false,error:'Server error ('+r.status+')'}}).then(function(j){j._s=r.status;return j})})}
  // collect fields by element id
  var F={},ids=['fn','ln','ph','em','ci','st','lt','lic','lsy','dfs','ar','ab','yt','ytt','bk','hrs','rpl','oad'];
@@ -405,11 +405,14 @@ $('approve').onclick=function(){
  var langs=[].slice.call(document.querySelectorAll('#lgs input:checked')).map(function(x){return x.value});
  var consent={c1:$('c1').checked,c2:$('c2').checked,consent_time:new Date().toISOString(),consent_version:'2026-12-04-page-v2',consent_text:$('c1').nextElementSibling.textContent.trim()};
  var body={fields:F,tpl:S.tpl,voice:S.voice||'thorough',bgv:S.bgv||undefined,specs:S.spec||[],langs:langs,consent:consent};if(S.acc)body.acc=S.acc;if(TEST)body.test=true;
- var tok,res;
- api('/api/pages/draft',body).then(function(j){
-  if(!j.ok)throw {m:j.error,f:j.field};tok=j.token;
+ var tok=window.__ctTok||null,res,skipped=0;
+ function shrink(f){return new Promise(function(ok){try{if(!f||!/^image\//.test(f.type)||f.size<350000)return ok(f);var u=URL.createObjectURL(f),im=new Image();im.onload=function(){try{var M=1600,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){ok(b&&b.size<f.size?b:f)},'image/jpeg',.85)}catch(e){ok(f)}};im.onerror=function(){URL.revokeObjectURL(u);ok(f)};im.src=u}catch(e){ok(f)}})}
+ function upOne(kind,f,n){return shrink(f).then(function(bl){return api('/api/pages/draft/'+tok+'/photo?kind='+kind,bl,bl.type||'image/jpeg')}).then(function(r){if(!r.ok)throw {m:'One of your photos didn\'t upload: '+(r.error||'please try a different photo')+'.',hard:1}},function(e){if(n<2)return new Promise(function(w){setTimeout(w,1500)}).then(function(){return upOne(kind,f,n+1)});skipped++})}
+ (tok?Promise.resolve({ok:true,token:tok}):api('/api/pages/draft',body)).then(function(j){
+  if(!j.ok)throw {m:j.error,f:j.field};tok=j.token;window.__ctTok=tok;
   var ups=[];if(S.head&&S.head.file)ups.push(['head',S.head.file]);if(S.cover&&S.cover.file)ups.push(['cover',S.cover.file]);(S.gal||[]).forEach(function(g){if(g.file)ups.push(['gallery',g.file])});
-  return ups.reduce(function(p,u){return p.then(function(){return api('/api/pages/draft/'+tok+'/photo?kind='+u[0],u[1],u[1].type||'image/jpeg').then(function(r){if(!r.ok)throw {m:'One of your photos didn\'t upload: '+(r.error||'please try a different photo')+'.'}})})},Promise.resolve());
+  if(ups.length)b.textContent='Sending your photos...';
+  return ups.reduce(function(p,u){return p.then(function(){return upOne(u[0],u[1],0)})},Promise.resolve()).then(function(){b.textContent='Building your website...'});
  }).then(function(){
   var card;try{var cv=$('hshCv');if(cv&&cv.width===1080&&cv.height===1350)card=cv.toDataURL('image/png')}catch(e){}
   return api('/api/pages/draft/'+tok+'/approve',card?{card:card}:{});
@@ -431,6 +434,7 @@ $('approve').onclick=function(){
   if(j.test)msg='TEST MODE: nothing was published. The server says this page would be "'+((j.would&&j.would.status)||'live')+'" at '+url+(j.would&&j.would.reason?' ('+j.would.reason+')':'')+'.';
   else if(j.status==='held')msg='Thanks! Your website is built. One more look on our side before it goes live, because that license already has a page. We\'ll notify you as soon as it\'s up.';
   else msg='Your website is live at '+url.replace(/^https?:\/\//,'').replace(/\/$/,'')+'. Save it to your home screen and turn on notifications below, so we can reach you there.';
+  if(skipped)msg+=' '+(skipped>1?skipped+' photos':'One photo')+' didn\'t make it over your connection. You can add '+(skipped>1?'them':'it')+' later in your Back office.';window.__ctTok=null;
   $('doneMsg').textContent=msg;try{if(S.lead&&$('openApp'))$('openApp').href='/free/app/?c='+encodeURIComponent(S.lead)}catch(_){}
   window.scrollTo({top:0,behavior:'smooth'});
  }).catch(function(e){fail(e&&e.m,e&&e.f)});
