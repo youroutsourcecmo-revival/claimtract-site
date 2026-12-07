@@ -180,6 +180,27 @@ function laterSheet(){if($('ltr'))return;track('later_sheet');var o=document.cre
  o.querySelector('.y').onclick=function(){S.later='later';track('later_save');close();go(4)};
  o.querySelector('.n').onclick=function(){S.later='now';track('later_now');close();var f=null;document.querySelectorAll('#s3 [data-later]').forEach(function(el){el.hidden=false;if(!f)f=el});if(f)setTimeout(function(){f.scrollIntoView({block:'start',behavior:'smooth'})},120)};
  o.addEventListener('click',function(e){if(e.target===o)close()})}
+/* Dec 7: license code gate. "That's me" -> 6-digit code to his email -> laterSheet(). Never strands: if the route is missing or fails, skip straight on. Phone step only when the server says phone_gate:true. */
+var VPHONE=false;
+function vGate(cb){if(S.vtok)return cb();if(S.vbusy)return;S.vbusy=1;vSheet('email',function(){S.vbusy=0;if(VPHONE)vSheet('phone',cb);else cb()})}
+function vSheet(kind,cb){var base='/api/pages/verify/'+kind+'/',o,sent=0,tm;
+ function body(x){x.lead=S.lead||'';return JSON.stringify(x)}
+ function post(p,x){return fetch(base+p,{method:'POST',headers:{'Content-Type':'application/json'},body:body(x)}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+ function skip(w){track(w,kind);if(o)o.remove();S.vbusy=0;cb()}
+ function send(first){var x=kind==='email'?{email:$('em').value.trim()}:{phone:$('ph').value.trim()};
+  return post('send',x).then(function(d){if(!d||!d.ok)throw 'nok';if(kind==='email'&&d.phone_gate===true)VPHONE=true;sent=Date.now();if(first)show(d.sent_to||x.email||'');else cool();track('verify_send',kind)}).catch(function(e){if(first)skip(e===404?'verify_skip_noroute':'verify_skip_err')})}
+ function cool(){var a=o&&o.querySelector('.ag');if(!a)return;a.disabled=true;clearInterval(tm);tm=setInterval(function(){var s=30-Math.floor((Date.now()-sent)/1000);if(s<=0){clearInterval(tm);a.disabled=false;a.textContent='Send it again'}else a.textContent='Send it again ('+s+')'},500)}
+ function show(to){o=document.createElement('div');o.id='vcode';
+  o.innerHTML='<style>#vcode{position:fixed;inset:0;z-index:900;background:rgba(20,18,14,.55);display:flex;align-items:flex-end;justify-content:center}#vcode .b{width:100%;max-width:560px;background:#FFFDF8;border-radius:20px 20px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;color:#1F1D1A}#vcode h3{margin:0 0 4px;font-size:19px}#vcode .es{display:flex;gap:10px;align-items:flex-start;background:#F6F1E6;border-radius:12px;padding:10px;margin:8px 0 12px;font-size:13.5px;line-height:1.45}#vcode .es img{width:34px;height:34px;border-radius:50%;flex:none}#vcode input{display:block;width:100%;box-sizing:border-box;min-height:56px;border:1.5px solid #E0DACD;border-radius:12px;background:#fff;text-align:center;font:800 28px Inter,system-ui,sans-serif;letter-spacing:.35em;padding:0 0 0 .35em;color:#1F1D1A}#vcode input:focus{outline:0;border-color:#E9A53F}#vcode .er{min-height:18px;margin:6px 0 2px;font-size:13px;color:#C0392B;text-align:center}#vcode .ag{display:block;margin:4px auto 0;border:0;background:none;color:#B26F0C;font:700 14px Inter;text-decoration:underline;cursor:pointer;padding:8px}#vcode .ag:disabled{color:#9A958A;text-decoration:none;cursor:default}</style>'+
+  '<div class="b" role="dialog" aria-label="Code check"><h3>One quick check that it’s really you.</h3><div class="es"><img src="/assets/esther-face.png" alt=""><span></span></div><input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" aria-label="6-digit code"><div class="er" aria-live="polite"></div><button type="button" class="ag">Send it again</button></div>';
+  document.body.appendChild(o);
+  o.querySelector('.es span').textContent=kind==='email'?'Your page goes out under your license, so we sent a 6-digit code to '+to+'. Type it here.':'Last step. We texted a 6-digit code to your mobile. Type it here.';
+  o.addEventListener('click',function(e){if(e.target===o){clearInterval(tm);o.remove();S.vbusy=0;track('verify_close',kind)}});
+  var i=o.querySelector('input'),er=o.querySelector('.er'),busy=0;cool();setTimeout(function(){i.focus()},150);
+  o.querySelector('.ag').onclick=function(){er.textContent='';send(false)};
+  i.oninput=function(){var v=i.value.replace(/\D/g,'').slice(0,6);if(i.value!==v)i.value=v;er.textContent='';if(v.length===6&&!busy){busy=1;i.disabled=true;
+   post('check',{code:v}).then(function(d){if(d&&d.ok&&d.verified){S.vtok=d.vtoken||S.vtok||'';track('verify_ok',kind);clearInterval(tm);o.remove();cb()}else throw 'bad'}).catch(function(){er.textContent='That code didn’t match. Check the email and try again.';i.value='';track('verify_bad',kind)}).then(function(){busy=0;i.disabled=false;if(document.body.contains(o))i.focus()})}}}
+ send(true)}
 /* L6 (Dec 7): "Make it mine" is confirm-only. His details already came from the email link: show them, one "Yes, that's me", a pencil per line, ask only for what's missing. */
 function mineCard(){if($('mine'))return;var s3=$('s3'),g=s3&&s3.querySelector('.grid');if(!g)return;
  var L=[['Name',['fn','ln']],['License',['lic']],['City',['ci']],['Phone',['ph']],['Email',['em']]];
@@ -195,7 +216,7 @@ function mineCard(){if($('mine'))return;var s3=$('s3'),g=s3&&s3.querySelector('.
  c.innerHTML=h;g.parentNode.insertBefore(c,g);
  c.querySelectorAll('[data-mk]').forEach(function(b){b.onclick=function(){var ids=L[+b.dataset.mk][1];ids.forEach(function(i){var w=wrap(i);if(w)w.hidden=false});$(ids[0]).focus()}});
  $('minePhB').onclick=function(){var f=$('fHead');if(f)f.click()};(function(){var f=$('fHead');if(f)f.addEventListener('change',function(){if(f.files&&f.files[0]){$('minePh').textContent='Added';$('minePh').style.color='#2f7d32';$('minePhB').textContent='Change'}})})();
- $('mineOk').onclick=function(){S.mineOk=1;track('lead_confirm',S.lead||'');var b=this;b.textContent='✓ Confirmed';b.disabled=true;b.style.opacity='.75';if(val2()&&!S.later)laterSheet()};
+ $('mineOk').onclick=function(){S.mineOk=1;track('lead_confirm',S.lead||'');var b=this;b.textContent='✓ Confirmed';b.disabled=true;b.style.opacity='.75';if(val2()&&!S.later)vGate(laterSheet)};
  (function(){var e=document.createElement('div');e.id='mineEs';e.style.cssText='display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;font-size:13px;color:#4B4840';c.insertBefore(e,c.children[1]||null);fetch('/assets/esther-clips.json').then(function(r){return r.json()}).then(function(j){var b=j.build_confirm;if(!b)return;e.innerHTML='<img src="/assets/esther-face.png" alt="" style="width:28px;height:28px;border-radius:50%;flex:none"><span></span>';e.lastChild.textContent=b.words;return fetch('/assets/esther-hb.json').then(function(r){return r.json()}).then(function(h){var id=h.build_confirm;if(!id)return;return fetch('https://humanchat.net/campaign/pub/'+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(c){c=c.campaign||c;var m=c.media||{};if(!m.filename||!m.userId)return;var f=String(m.filename),u='https://humanchat.net/uploads/media/'+m.userId+'/'+f.slice(0,2)+'/'+f.slice(2,4)+'/'+f;function show(){var s3=document.getElementById('s3');if(!s3||!s3.classList.contains('on')||document.querySelector('.ctx-e:not(.out),#ctes.on')){if(!show.__w){show.__w=1;var mo=new MutationObserver(function(){if(s3&&s3.classList.contains('on')&&!document.querySelector('.ctx-e:not(.out),#ctes.on')){mo.disconnect();show.__w=0;setTimeout(show,400)}});mo.observe(document.body,{attributes:true,subtree:true,childList:true,attributeFilter:['class']})}return}if(show.__done)return;show.__done=1;var f=document.getElementById('estL');if(f)f.remove();f=document.createElement('div');f.id='estL';f.style.cssText='position:fixed;left:6px;bottom:0;z-index:300;width:34vw;max-width:190px;transition:opacity .4s,transform .4s;opacity:0;transform:translateY(12px)';document.body.appendChild(f);requestAnimationFrame(function(){f.style.opacity='1';f.style.transform='none'});window.ctHbAlpha(u,f,{height:'38vh',onEnd:function(){f.style.opacity='0';f.style.transform='translateY(12px)';setTimeout(function(){f.remove()},450)}})}if(window.ctHbAlpha)show();else{var sc=document.createElement('script');sc.src='/assets/ct-hbalpha.js?v=1';sc.onload=show;document.head.appendChild(sc)}})}).catch(function(){})}).catch(function(){e.remove()})})();
  track('lead_confirm_card',miss?'missing:'+miss:'complete')}
 /* chips */
@@ -301,7 +322,7 @@ function val2(){var m=[];['fn','ln','ph','em','ci','st','lic'].forEach(function(
  e.textContent='';return true}
 function val3(){var e=$('e3');if(!$('c2').checked){e.textContent='Please tick the second box to continue.';return false}e.textContent='';return true}
 document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var n=+b.dataset.go,cur=document.querySelector('section.step.on').id.slice(1);
- if(n>+cur){if(+cur===3&&!val2())return;if(+cur===3&&!S.later){laterSheet();return}if(+cur===4&&!val3())return}
+ if(n>+cur){if(+cur===3&&!val2())return;if(+cur===3&&!S.later){vGate(laterSheet);return}if(+cur===4&&!val3())return}
  go(n)}});
 /* preview */
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
@@ -454,7 +475,7 @@ $('approve').onclick=function(){
  ['facebook','instagram','youtube','linkedin','tiktok','x','google','threads','nextdoor','pinterest','yelp','bbb','whatsapp','telegram','snapchat','web'].forEach(function(k){ids.push('so_'+k)});
  for(var i=0;i<5;i++){ids.push('ll'+i,'lu'+i)}
  ids.forEach(function(id){var el=$(id);if(el&&el.value&&el.value.trim())F[id]=el.value.trim()});if(F.ph){var pd=F.ph.replace(/\D/g,'');if(pd.length===11&&pd.charAt(0)==='1')pd=pd.slice(1);F.ph=pd}
- if(S.lid)F.call_id=S.lid;if(S.later)F.setup_choice=S.later;if(S.ref)F.referred_by=S.ref;try{F.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+ if(S.lid)F.call_id=S.lid;if(S.later)F.setup_choice=S.later;if(S.vtok)F.verify_token=S.vtok;if(S.ref)F.referred_by=S.ref;try{F.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
  var langs=[].slice.call(document.querySelectorAll('#lgs input:checked')).map(function(x){return x.value});
  var consent={c1:$('c1').checked,c2:$('c2').checked,consent_time:new Date().toISOString(),consent_version:'2026-12-04-page-v2',consent_text:$('c1').nextElementSibling.textContent.trim()};
  var body={fields:F,tpl:S.tpl,voice:S.voice||'thorough',bgv:S.bgv||undefined,specs:S.spec||[],langs:langs,consent:consent};if(S.acc)body.acc=S.acc;if(TEST)body.test=true;
