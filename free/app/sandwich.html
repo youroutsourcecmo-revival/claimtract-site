@@ -46,7 +46,7 @@ function keyed(){var dh=H*0.6;
  if(mid==='walk'){var c=keyTo(vw,0,1);if(!c)return;var dw=dh*c.width/c.height;x.drawImage(c,(W-dw)/2,H-dh,dw,dh);return}
  if(mid==='glance'){var c2=keyTo(vgl,0.25,0.5);if(!c2)return;var dw2=dh*c2.width/c2.height;x.drawImage(c2,-dw2*0.18,H-dh,dw2,dh);return}
  var c3=keyTo(vg,0,1);if(!c3)return;var dw3=dh*c3.width/c3.height;x.drawImage(c3,-dw3*0.22,H-dh,dw3,dh)}
-function midTick(){if(phase!==2)return;var left=(v2.duration||99)-v2.currentTime;if(mid!=='walk'&&left<=5.1){mid='walk';vw.currentTime=0;vw.play().catch(function(){});vg.pause()}}
+function midTick(){if(phase!==2)return;var left=(v2.duration||99)-v2.currentTime;}
 function lower(){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,H-46,W,46);x.fillStyle='#fff';x.font='700 17px Inter,sans-serif';x.textAlign='left';x.fillText('Your adjuster',16,H-18)}
 var shr=document.getElementById('shr'),shDone=false;function pulse(){shr.classList.remove('on');void shr.offsetWidth;shr.classList.add('on')}
 shr.onclick=function(){if(navigator.share){navigator.share({title:'A note from your adjuster',url:location.href}).catch(function(){})}};
