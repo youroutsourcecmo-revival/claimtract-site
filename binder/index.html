@@ -202,7 +202,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  /* ---------- one recorder: her story (the lip) or a voice message (the chat) */
  function raw(url,blob,ok){sent(api(url,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:blob}),ok)}
  function story(blob){raw('/api/binder/story/record?'+QS+(shared()?'':'&share=0'),blob,'Story saved.')}
- function voice(blob){raw('/api/binder/story/voice?'+QS,blob,'')}
+ function voice(blob){var ty=(blob.type||'audio/webm').split(';')[0];sent(api('/api/binder/claim/file?'+QS+'&voice=1&name=voice.'+(/mp4|m4a|aac/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm'),{method:'POST',headers:{'Content-Type':ty},body:blob}),'')}
  function buttons(){var m=rec&&rec.btn;$('mic').classList.toggle('on',m==='mic');$('mic').setAttribute('aria-label',m==='mic'?'Stop':'Tell your story');$('voice').classList.toggle('on',m==='voice');$('voice').setAttribute('aria-label',m==='voice'?'Send':'Voice message');$('vcancel').hidden=m!=='voice';$('send').hidden=m==='voice'}
  function record(btn,done){
   if(rec){if(rec.btn===btn&&rec.m)rec.m.stop();return}
