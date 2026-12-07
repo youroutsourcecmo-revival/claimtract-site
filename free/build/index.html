@@ -30,7 +30,7 @@
 <div class="wrap">
   <header class="top"><a class="logo ctlogo" href="/" aria-label="ClaimTract home"><img src="/assets/ct-shield.png" alt="" class="ctl-s"><img src="/assets/ct-wordmark.png" alt="ClaimTract" class="ctl-w"></a><span class="free-tag">Free for adjusters</span></header>
   <span id="build"></span>
-  <div class="steps" id="steps"><div class="on">1 Light or dark</div><div>2 Your voice</div><div>3 Your details</div><div>4 Consent</div><div>5 Preview and approve</div></div>
+  <div class="steps" id="steps"><div class="on">1 Light or dark</div><div style="display:none">Your voice</div><div>2 Your details</div><div>3 Consent</div><div>4 Preview and approve</div></div>
 
   <section class="step on" id="s1">
     <h2>Light or dark?</h2>
@@ -42,7 +42,7 @@
     <div class="lpv" id="lpv" data-t="paper" aria-live="polite"><div class="lpv-h"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore</b><span>Licensed Public Adjuster · Orlando</span></div><i class="lpv-ph">&#128222;</i></div><div class="lpv-b"><small>HOMEOWNER GUIDE</small><h3>Four people work for your insurance company. Who works for you?</h3><p>The moment you get a claim number, the carrier puts a whole team on your file. You only ever meet one of them.</p><div class="lpv-btns"><span>Call Cedric</span><span>Find my answer</span></div><div class="lpv-cards"><div><em>&#128193;</em>Claim binder</div><div><em>&#128424;</em>Handout</div><div><em>&#9989;</em>Verify license</div></div></div><p class="lpv-cap">Live preview: this is how homeowners will see your page.</p></div>
     <div class="f" id="swF" style="margin-top:22px"><label>Your color</label><div class="sw" id="sw"></div><small>It colors your buttons and highlights. Pick the one that feels like you.</small></div>
     <div class="f" id="bgsF"><label>Background video</label><div class="bgs" id="bgs"><button type="button" data-b="roof-table" aria-pressed="true"><img src="/assets/bg/bg-roof-table.jpg" alt=""><span>Kitchen table</span></button><button type="button" data-b="roof-yard" aria-pressed="false"><img src="/assets/bg/bg-roof-yard.jpg" alt=""><span>In the yard</span></button></div><small>Plays quietly behind your headline. Your words sit on a dark band on the left so they're easy to read.</small></div>
-    <div class="nav"><span></span><button class="btn" data-go="2">Continue</button></div>
+    <div class="nav"><span></span><button class="btn" data-go="3">Continue</button></div>
   </section>
 
   <section class="step" id="s2">
@@ -95,7 +95,7 @@
     <div class="f"><label>Your social links (optional)</label><small style="margin:0 0 12px">Add the ones you use. They show as small icons on your page. Skip any you don't have; you can add them later in your Back office.</small><div class="sgrid" id="socf"></div></div>
     <div class="f"><label>Your links (optional, up to 5)</label><small style="margin:0 0 12px">Add a button for anything you want people to tap: your reviews page, a guide, a booking page, a video. Give each one a short name.</small><div id="lkf"></div></div>
     <div class="err" id="e2"></div>
-    <div class="nav"><button class="btn ghost" data-go="2">Back</button><button class="btn" data-go="4">Continue</button></div>
+    <div class="nav"><button class="btn ghost" data-go="1">Back</button><button class="btn" data-go="4">Continue</button></div>
   </section>
 
   <section class="step" id="s4">
@@ -185,7 +185,7 @@ var sp=$('spec');SPECS.forEach(function(n){var b=document.createElement('button'
 var tp=$('tpls');tp.querySelectorAll('.tpl').forEach(function(b){b.onclick=function(){tp.querySelectorAll('.tpl').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');S.tpl=b.dataset.t;var l=$('lpv');if(l){l.dataset.t=S.tpl;l.classList.remove('lpv-pop');void l.offsetWidth;l.classList.add('lpv-pop')}try{track('free_theme',S.tpl)}catch(_){}}});
 $('vcs').querySelectorAll('.vc').forEach(function(b){b.onclick=function(){$('vcs').querySelectorAll('.vc').forEach(function(x){x.setAttribute('aria-pressed','false');x.querySelector('.vpk').textContent='Pick this voice'});b.setAttribute('aria-pressed','true');b.querySelector('.vpk').textContent='Selected';S.voice=b.dataset.v;try{track('free_voice',S.voice)}catch(_){}}});
 /* Esther explainers on the builder steps */
-var ES_IDS=/*BUILDER_ESTHER*/{theme:'Z87BzNxKPNfS',voice:'Jp5uBPvFMHzb'};function esPlay(k){try{if(!window.CTEsther||!ES_IDS[k]||S.pvmode)return;CTEsther.init(ES_IDS);CTEsther.play(k)}catch(_){}}
+var ES_IDS=/*BUILDER_ESTHER*/{theme:'Z87BzNxKPNfS'};function esPlay(k){try{if(!window.CTEsther||!ES_IDS[k]||S.pvmode)return;CTEsther.init(ES_IDS);CTEsther.play(k)}catch(_){}}
 setTimeout(function(){if(document.getElementById('s1').classList.contains('on'))esPlay('theme')},600);
 var ACC=[['Look default',null],['Amber','#F5A524'],['Teal','#0E7C86'],['Navy','#1F3A6E'],['Crimson','#B3261E'],['Forest','#2E6B3F'],['Violet','#6B3FA0']];
 var swe=$('sw');ACC.forEach(function(a){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',a[0]);b.title=a[0];b.setAttribute('aria-pressed',String(a[1]===S.acc));b.style.background=a[1]||'conic-gradient(#F5A524,#0E7C86,#1F3A6E,#B3261E,#F5A524)';b.onclick=function(){S.acc=a[1];swe.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')};swe.appendChild(b)});
