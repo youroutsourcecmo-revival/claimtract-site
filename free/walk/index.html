@@ -17,7 +17,7 @@ html,body{height:100%;background:#0B0D10;color:#E9ECF1;font:15px Inter,system-ui
 #sheet video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 #sheet.gone{transform:translateY(105%)}
 #start{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,#1b2230,#0B0D10);text-align:center;padding:24px}
-#start img{width:96px}#start h1{font-size:21px}#start p{color:#A9AEB7;font-size:14px;max-width:300px;line-height:1.45}
+#start img{width:96px}#start .ctg{margin-top:-10px;font:500 12px Inter,system-ui,sans-serif;color:#8A8F99}#start h1{font-size:21px}#start p{color:#A9AEB7;font-size:14px;max-width:300px;line-height:1.45}
 .go{border:0;border-radius:14px;background:#F5A524;color:#14171C;font:800 16px Inter,system-ui;padding:15px 22px;cursor:pointer}
 .el{position:absolute;transition:all .55s cubic-bezier(.3,.7,.3,1)}
 .card{background:#171A20;border:1px solid #262A31;border-radius:14px;padding:12px}
@@ -95,7 +95,7 @@ html.emb #x,html.emb #pin,html.emb #buy,html.emb #buyY,html.emb #full{display:no
  <div id="sheet"><video id="hero" src="/assets/sophia-full.mp4" playsinline preload="auto"></video></div>
  <div id="fin"><video id="fv" src="/assets/sophia-full.mp4" playsinline preload="auto"></video><video id="fv2" playsinline preload="none"></video></div>
  <a id="buy" class="go" href="https://buy.stripe.com/fZuaEQ5bU38Y7Yh5Q75EY00" target="_top">Take my founder seat<small id="buys">Founders Lab · 14 days for $1, then $99 a month</small></a><a id="buyY" href="https://buy.stripe.com/cNicMY5bU4d2batemD5EY03" target="_top">Or pay a year ahead: $799, save $389</a><a id="pin" href="#" target="_top">Take my founder seat</a><div id="full"><b>The Founders Lab is full.</b>We'll tell you the day the doors reopen.</div>
- <div id="start"><img src="/assets/ct-shield.png" alt="ClaimTract"><h1>Sophia will walk you through it</h1><p>About seven minutes. Turn your sound on.</p><button class="go" id="go">Start</button></div>
+ <div id="start"><img src="/assets/ct-shield.png" alt="ClaimTract"><small class="ctg">Turns claims into content.</small><h1>Sophia will walk you through it</h1><p>About seven minutes. Turn your sound on.</p><button class="go" id="go">Start</button></div>
 </div>
 <script>
 (function(){
