@@ -42,7 +42,7 @@
     api('GET', url).then(function (j) {
       if (!j || !j.ok) return;
       var rows = (j.timeline || []).map(function (m) {
-        if (p.claim) return { who: m.who === 'homeowner' ? who(p) : m.who === 'adjuster' ? 'You' : m.who === 'system' ? '' : 'Assistant', t: m.kind === 'photo' ? '[a photo or letter]' : m.text };
+        if (p.claim) return { who: m.who === 'homeowner' ? who(p) : m.who === 'adjuster' ? 'You' : m.who === 'system' ? '' : 'Assistant', t: m.kind === 'photo' ? '[a photo or letter]' : m.text, a: window.CTBecame ? window.CTBecame.attr(m) : '' };
         return { who: '', t: m.s + (m.d ? ': ' + m.d : '') };
       });
       var next_ = { claim: p.claim || null, sid: p.sid || null, rows: rows, row: j.row || null }, was = JSON.stringify(threads[p.key] || null);
@@ -53,7 +53,7 @@
   function thread(p) {
     var t = threads[p.key];
     if (!t || t.claim !== (p.claim || null)) { loadThread(p); return '<div class="mpth"><div>Loading…</div></div>'; }
-    var h = '<div class="mpth">' + (t.rows.length ? t.rows.slice(-30).map(function (m) { return '<div>' + (m.who ? '<b>' + esc(m.who) + ':</b> ' : '') + esc(m.t) + '</div>'; }).join('') : '<div>Nothing said yet.</div>') + '</div>';
+    var h = '<div class="mpth">' + (t.rows.length ? t.rows.slice(-30).map(function (m) { return '<div' + (m.a || '') + '>' + (m.who ? '<b>' + esc(m.who) + ':</b> ' : '') + esc(m.t) + '</div>'; }).join('') : '<div>Nothing said yet.</div>') + '</div>';
     var r = t.row;
     if (p.claim || (r && r.joined && p.live)) h += '<div class="mpsay"><input type="text" data-mpin="' + p.key + '" maxlength="600" placeholder="Type to her…" aria-label="Type to her" value="' + esc(draft[p.key] || '') + '"><button type="button" data-mpsend="' + p.key + '">Send</button></div>';
     else if (r && p.live && (r.asked || r.answer === 'yes')) h += '<div class="mpsay"><button type="button" data-mpjoin="' + p.key + '">Join now</button></div>';
