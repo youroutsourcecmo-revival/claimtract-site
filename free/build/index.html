@@ -453,7 +453,7 @@ $('approve').onclick=function(){
  var F={},ids=['fn','ln','ph','em','ci','st','lt','lic','lsy','dfs','ar','ab','yt','ytt','bk','hrs','rpl','oad'];
  ['facebook','instagram','youtube','linkedin','tiktok','x','google','threads','nextdoor','pinterest','yelp','bbb','whatsapp','telegram','snapchat','web'].forEach(function(k){ids.push('so_'+k)});
  for(var i=0;i<5;i++){ids.push('ll'+i,'lu'+i)}
- ids.forEach(function(id){var el=$(id);if(el&&el.value&&el.value.trim())F[id]=el.value.trim()});
+ ids.forEach(function(id){var el=$(id);if(el&&el.value&&el.value.trim())F[id]=el.value.trim()});if(F.ph){var pd=F.ph.replace(/\D/g,'');if(pd.length===11&&pd.charAt(0)==='1')pd=pd.slice(1);F.ph=pd}
  if(S.lid)F.call_id=S.lid;if(S.later)F.setup_choice=S.later;if(S.ref)F.referred_by=S.ref;try{F.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
  var langs=[].slice.call(document.querySelectorAll('#lgs input:checked')).map(function(x){return x.value});
  var consent={c1:$('c1').checked,c2:$('c2').checked,consent_time:new Date().toISOString(),consent_version:'2026-12-04-page-v2',consent_text:$('c1').nextElementSibling.textContent.trim()};
