@@ -49,6 +49,9 @@
     h += '<div class="cbb"><button type="button" data-cbcopy>Copy link</button><a href="' + esc(d.link) + '" target="_blank" rel="noopener">See it as she does</a></div>';
     h += '<div class="cbt" data-cbt>' + d.timeline.slice(-40).map(function (m) { var who = m.who === 'homeowner' ? (d.name || 'She') : m.who === 'adjuster' ? 'You' : m.who === 'system' ? '' : 'Assistant'; return '<div>' + (who ? '<b>' + esc(who) + ':</b> ' : '') + esc(m.kind === 'photo' ? '[a photo or letter]' : m.text) + ' <small>' + ago(m.at) + '</small></div>'; }).join('') + '</div>';
     if (d.photos.length || d.letters.length) h += '<div class="cbp">' + d.photos.concat(d.letters).slice(-12).map(function (p) { return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener"><img src="' + esc(p.url) + '" alt="Her photo or letter" loading="lazy"></a>'; }).join('') + '</div>';
+    if (d.binder_email) h += '<p><span class="k">Binder email (CC it once on the carrier thread; replies land here, your eyes only):</span><br><input type="text" readonly value="' + esc(d.binder_email) + '" data-cbmail aria-label="Binder email"></p><div class="cbb"><button type="button" data-cbmailcopy>Copy binder email</button></div>';
+    if (d.files && d.files.length) h += '<div class="cbt">' + d.files.slice(-12).map(function (f) { return '<div><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a> <small>' + (f.who === 'adjuster' ? 'You' : esc(d.name || 'She')) + ' · ' + Math.max(1, Math.round((f.bytes || 0) / 1024)) + ' KB · ' + ago(f.at) + '</small></div>'; }).join('') + '</div>';
+    h += '<div class="cbb"><button type="button" data-cbfile>Send a file</button><input type="file" data-cbfilein hidden></div>';
     h += '<textarea rows="2" data-cbsay placeholder="Write to her (she sees it in her binder)" maxlength="1000" aria-label="Your message"></textarea>';
     h += '<div class="cbb"><button type="button" class="pri" data-cbsend>Send</button><button type="button" data-cbask>' + (d.request ? 'Ask again for a photo' : 'Ask for a photo') + '</button></div>';
     h += '<input type="text" data-cbreq value="' + esc(DEFAULT_REQ) + '" maxlength="300" aria-label="What to photograph">';
@@ -101,4 +104,19 @@
   }, true);
   function boot() { if (!document.body) return setTimeout(boot, 200); new MutationObserver(function () { if (real()) place(); }).observe(document.body, { childList: true, subtree: true }); setInterval(function () { if (real()) { place(); load(false); } }, 10000); if (real()) place(); }
   boot();
+
+  /* Batch 13: binder email copy and Send a file (any file; the server refuses programs and web pages) */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest && t.closest('[data-cbmailcopy]')) { var i = document.querySelector('[data-cbmail]'); if (!i) return; try { navigator.clipboard.writeText(i.value).then(function () { t.textContent = 'Copied'; setTimeout(function () { t.textContent = 'Copy binder email'; }, 1600); }); } catch (x) { i.select(); try { document.execCommand('copy'); } catch (y) {} } return; }
+    if (t.closest && t.closest('[data-cbfile]')) { var f = document.querySelector('[data-cbfilein]'); if (f) f.click(); }
+  });
+  document.addEventListener('change', function (e) {
+    var inp = e.target; if (!inp.matches || !inp.matches('[data-cbfilein]') || !inp.files || !inp.files[0] || !openId) return;
+    var file = inp.files[0], btn = document.querySelector('[data-cbfile]'); if (btn) { btn.textContent = 'Sending...'; btn.disabled = true; }
+    fetch('/api/app/claim-binders/' + encodeURIComponent(openId) + '/file?name=' + encodeURIComponent(file.name), { method: 'POST', credentials: 'same-origin', headers: { 'X-CT-App': '1', 'Content-Type': file.type || 'application/octet-stream' }, body: file })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.__s = r.status; return j; }); })
+      .then(function (j) { msg = j.ok ? 'File sent. She sees it in her binder.' : (j.error || (j.__s === 413 ? 'That file is too big.' : 'Not sent. Try again.')); open(openId); })
+      .catch(function () { msg = 'Not sent. Check your connection.'; paint(); });
+  });
 })();

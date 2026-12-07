@@ -187,9 +187,10 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  function pick(accept,capture,done){var i=document.createElement('input');i.type='file';i.accept=accept;if(capture)i.setAttribute('capture',capture);i.hidden=true;document.body.appendChild(i);i.onchange=function(){if(i.files&&i.files[0])done(i.files[0]);i.remove()};i.click()}
  function sent(p,ok){status('Sending');return p.then(function(j){status(j.ok?ok:j.error||'Not sent. Try again.');return load()})}
  function upload(url,fields,file,ok){var fd=new FormData();fd.append('c',C);fd.append('k',K);Object.keys(fields).forEach(function(n){fd.append(n,fields[n])});fd.append('photo',file,file.name||'photo.jpg');sent(api(url,{method:'POST',body:fd}),ok)}
- function photo(){pick('image/*,video/*','environment',function(f){var v=/^video/.test(f.type||'');upload('/api/binder/claim/photo',{kind:v?'video':'photo'},f,v?'Video added.':'Photo added.')})}
+ function sendFile(file,ok){var fd=new FormData();fd.append('c',C);fd.append('k',K);fd.append('file',file,file.name||'file');sent(api('/api/binder/claim/file',{method:'POST',body:fd}),ok)}
+ function photo(){pick('image/*,video/*','environment',function(f){var v=/^video/.test(f.type||'');if(v)sendFile(f,'Video added.');else upload('/api/binder/claim/photo',{kind:'photo'},f,'Photo added.')})}
  $('cam').onclick=photo;
- $('clip').onclick=function(){pick('*/*','',function(f){upload('/api/binder/claim/photo',{kind:'file'},f,'File added.')})};
+ $('clip').onclick=function(){pick('*/*','',function(f){sendFile(f,'File added.')})};
  $('scan').onclick=function(){var k=$('kinds');k.hidden=!k.hidden;this.setAttribute('aria-expanded',String(!k.hidden));size()};
  $('kinds').addEventListener('click',function(e){var b=e.target.closest('[data-doc]');if(!b)return;var doc=b.getAttribute('data-doc');$('kinds').hidden=true;$('scan').setAttribute('aria-expanded','false');size();pick('image/*','environment',function(f){upload('/api/binder/story/scan',{doc:doc},f,'Scan added.')})});
 
