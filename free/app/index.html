@@ -1024,7 +1024,7 @@ function hbPlay(clip){if(hbv.src!==clip.url){hbv.src=clip.url;hbCrop=null}try{hb
  if(pr&&pr.catch)pr.catch(function(){document.addEventListener('click',function once(){document.removeEventListener('click',once,false);if(hbWant&&hbv.paused){hbv.muted=false;hbv.play().catch(function(){})}},false)})}
 var hbForce=false;function hbExplain(id){if(!tog.xp&&!hbForce)return 0;hbForce=false;var c=HB_CLIPS[id];if(c){hbPlay(c);return c.dur}hbResolve(id,function(r){if(r&&hbWant)hbPlay(r)});return 20}
 var hbKey=null;
-function help(k){if(!HELP[k])return;if(hbWant&&hbs.classList.contains('on')){hbStop();return}hbKey=k;hbWant=true;hbForce=true;hbExplain(HB_IDS[k]||HB_EXPLAINER)}
+function help(k){if(!HELP[k])return;if(!HB_IDS[k]){var d=document.createElement('div');d.innerHTML=HELP[k][1];toast(HELP[k][0],d.textContent);return}if(hbWant&&hbs.classList.contains('on')){hbStop();return}hbKey=k;hbWant=true;hbForce=true;hbExplain(HB_IDS[k]||HB_EXPLAINER)}
 var sx=document.getElementById('sx'),sxv=document.getElementById('sxv'),sxs=document.getElementById('sxs');
 function sxPlace(){var ar=app.getBoundingClientRect(),hd=app.querySelector('.view .hd, .view .top'),nv=app.querySelector('.view .nav');sx.style.setProperty('--sxt',((hd?hd.getBoundingClientRect().bottom-ar.top:92)+4)+'px');sx.style.setProperty('--sxb',((nv?ar.bottom-nv.getBoundingClientRect().top:64))+'px')}
 function openSx(){sxPlace();sx.classList.add('on');sxv.muted=false;sxv.loop=false;sxs.innerHTML='&#128263; Mute';try{sxv.currentTime=0}catch(e){}var p=sxv.play();if(p&&p.catch)p.catch(function(){sxv.muted=true;sxv.loop=true;sxs.innerHTML='&#128264; Tap to hear Sophia';sxv.play().catch(function(){})})}
