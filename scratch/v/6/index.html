@@ -244,6 +244,31 @@ html.xs .fq button{min-height:40px;padding:4px 10px;font-size:14px}
 .dvsw button{min-height:40px;padding:0 14px;border-radius:99px;color:#F5C451;font:800 13px/1 Inter,sans-serif;letter-spacing:.04em}
 .dvsw button.on{background:#F5C451;color:#111}
 html.inph .dvsw{display:none}@media (max-width:1099px){.dvsw{display:none}}
+/* ---------- journey end: foundation, choice, reveal ---------- */
+.stk{width:300px;height:420px;position:relative}
+.stk .pg{position:absolute;left:0;right:0;height:300px;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:14px;opacity:0;transform:translateY(30px);transition:all .5s cubic-bezier(.2,.8,.3,1.1)}
+.stk .pg.on{opacity:1;transform:none}
+.stk .pg b{display:block;font-size:13px;font-weight:800;color:#9A5300;letter-spacing:.05em}
+.stk .pg h5{font-size:16px;line-height:1.25;margin:6px 0 8px;color:#111}
+.stk .pg i{display:block;height:7px;border-radius:4px;background:#ECE8E0;margin-top:7px}
+.stk .cnt{position:absolute;right:-6px;bottom:0;background:#111;color:#F5A524;font:900 30px/1 Inter;padding:14px 16px;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.3);opacity:0;transform:scale(.6);transition:all .45s cubic-bezier(.2,.8,.3,1.4)}
+.stk .cnt small{display:block;font:800 13px/1.2 Inter;color:#fff;margin-top:4px}
+.stk .cnt.on{opacity:1;transform:none}
+.choose .copy{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;max-width:720px;margin:0 auto;width:100%}
+.cards{display:grid;gap:10px;margin:12px 0 6px}
+.card{display:flex;align-items:center;gap:14px;min-height:96px;padding:14px;border-radius:18px;background:#fff;border:2px solid #E6E1D7;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.06);transition:transform .15s,border-color .2s}
+.card:active{transform:scale(.98)}
+.card.sel{border-color:#9A5300;background:#FFF9ED}
+.card .ic{flex:none;width:64px;height:64px;border-radius:14px;background:#ddd center/cover}
+.card b{display:block;font-size:18px;font-weight:800;color:#111;line-height:1.2}
+.card small{display:block;font-size:14px;color:#5B6472;margin-top:3px}
+.card em{margin-left:auto;font-style:normal;font-weight:900;color:#9A5300;font-size:20px}
+html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:52px}
+@media (min-width:900px){.choose{justify-content:center}.choose .copy{flex:0 1 auto}.cards{grid-template-columns:1fr 1fr}.card{min-height:120px}}
+.rv .sh2{margin-top:4px}
+.rv .tagu{display:inline-block;margin:8px 12px 0;padding:4px 10px;border-radius:999px;background:#FFF1D4;color:#8B5000;font-weight:800;font-size:13px}
+.rv .sl{max-height:300px;overflow:hidden}
+.rv .sl li{opacity:1;transform:none}
 /* ---------- Ezekiel dock ---------- */
 #ez{position:fixed;right:calc(var(--vh) * -.1);bottom:calc(2px + env(safe-area-inset-bottom,0px));height:calc(var(--vh) * .64);width:calc(var(--vh) * .64 * .618);z-index:50;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #ez video,#ez canvas,#ez img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
@@ -523,6 +548,56 @@ html.inph .dvsw{display:none}@media (max-width:1099px){.dvsw{display:none}}
  </div>
 </section>
 
+
+<!-- 15 FOUNDATION -->
+<section class="s lt" id="foundation" data-anim="found">
+ <div class="vis"><div class="stage" data-w="300" data-h="420" role="img" aria-label="Thirteen pages stack up, each answering a question homeowners ask.">
+  <div class="stk" aria-hidden="true">
+   <div class="pg" style="top:0;transform-origin:center;rotate:-4deg"><b>PAGE 1</b><h5 class="t1"></h5><i></i><i style="width:80%"></i><i style="width:90%"></i></div>
+   <div class="pg" style="top:50px;rotate:2deg"><b>PAGE 2</b><h5 class="t2"></h5><i></i><i style="width:70%"></i><i style="width:85%"></i></div>
+   <div class="pg" style="top:100px;rotate:-1deg"><b>PAGE 3</b><h5 class="t3"></h5><i></i><i style="width:88%"></i><i style="width:76%"></i></div>
+   <div class="cnt">13<small>pages ready</small></div>
+  </div>
+ </div></div>
+ <div class="copy">
+  <p class="eb">Your foundation</p>
+  <h2>Your foundation is already built.</h2>
+  <p>Thirteen pages are waiting, built around the questions homeowners ask when something goes wrong, with your name and license on every one.</p>
+  <p style="font-weight:800;color:#111">What kind of claims do you want your site to speak to?</p>
+  <a class="go" href="#choose" data-go="choose">Pick my starter set →</a>
+ </div>
+</section>
+
+<!-- 16 CHOICE -->
+<section class="s lt choose" id="choose" data-anim="choose">
+ <div class="copy">
+  <p class="eb">Your starter set</p>
+  <h2>What sounds like your week?</h2>
+  <div class="cards">
+   <button type="button" class="card" data-set="roof"><span class="ic" style="background-image:url(/assets/claimphotos/roof3.jpg)"></span><span><b>Roof and storm</b><small>13 pages</small></span><em>→</em></button>
+   <button type="button" class="card" data-set="water"><span class="ic" style="background-image:url(/assets/claimphotos/ceiling.jpg)"></span><span><b>Water inside the home</b><small>13 pages</small></span><em>→</em></button>
+  </div>
+ </div>
+</section>
+
+<!-- 17 REVEAL -->
+<section class="s lt rv flip" id="reveal" data-anim="reveal">
+ <div class="vis"><div class="stage persp" data-w="270" data-h="530" role="img" aria-label="Your site: your name, license and city, with your 13 starter pages.">
+  <div class="ph tilt" aria-hidden="true"><div class="sc"><div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div>
+   <div class="sh2"><small>YOUR SITE</small><b data-k="full">Your name</b><span>Public Adjuster · <span data-k="city">your city</span></span><span>Lic. <span data-k="lic">on file</span></span></div>
+   <span class="tagu">Only you see this</span>
+   <ul class="sl rvl"></ul>
+  </div></div>
+ </div></div>
+ <div class="copy">
+  <p class="eb">Your site · <span class="setn">Roof and storm</span></p>
+  <h2>This is your site<span class="fnc"></span>.</h2>
+  <p style="font-weight:800;color:#111">Ready to build your free site?</p>
+  <a class="go js-build" href="/free/build/">Build my free site →</a>
+  <p class="ff">Free 13-page site. Free forever.</p>
+ </div>
+</section>
+
 <!-- Ezekiel -->
 <div id="ez" role="button" tabindex="0" aria-label="Play Ezekiel's video: why I built this">
  <video id="ezV" muted loop playsinline autoplay preload="auto"></video>
@@ -578,6 +653,8 @@ var ANIM={
  video:function(s){var v=s.querySelector("video");if(v.dataset.src&&!v.src)v.src=v.dataset.src;var p=v.play();p&&p.catch&&p.catch(function(){})},
  site:function(s,L){on(s.querySelectorAll(".sl li"),"on",260,L,300)},
  door:function(s,L){on(s.querySelectorAll(".nt"),"on",700,L,500)},
+ found:function(s,L){on(s.querySelectorAll('.stk .pg'),'on',350,L,200);L(function(){s.querySelector('.cnt').classList.add('on')},1400)},
+ choose:function(){},reveal:function(){},
  who:function(){},faq:function(){}
 };
 function srch(s,L){var ty=s.querySelector(".ty"),li=s.querySelectorAll(".res li"),you=s.querySelector(".you"),mk=s.querySelector(".mk"),sp=mk.querySelector("span");
@@ -627,6 +704,28 @@ var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(send,200
 var win=null,bt=w.querySelectorAll('button');function mark(d){bt.forEach(function(b){b.classList.toggle('on',b.dataset.d===d)})}
 w.querySelector('[data-d=ip]').onclick=function(){win=window.open('/draft/phone/?src='+encodeURIComponent(location.pathname)+'&q='+encodeURIComponent(location.search.replace(/^\?/,'')),'ctPhone','popup=yes,width=470,height=980');if(win)try{win.focus()}catch(x){}mark('ip');setTimeout(function(){cur=null;send()},1500)};
 w.querySelector('[data-d=dt]').onclick=function(){try{win&&win.close()}catch(x){}mark('dt')};})();
+</script>
+<script>
+(function(){
+var ROOF=["How does a hail and wind roof insurance claim work in [City]?","Roof damaged in a storm: should I tarp it before the adjuster comes in [City]?","Hail damage to siding and roof: what will insurance cover in [City]?","How do I file a hurricane damage claim after the storm in [City]?","How can I tell if my roof, siding or windows have hail damage in [City]?","Storm damaged my AC unit: is it covered in [City]?","A tree fell on my house: how do I file an insurance claim in [City]?","Storm damaged my electrical system: will insurance cover repairs in [City]?","When does insurance pay recoverable depreciation on a roof claim in [City]?","How do I protect my hurricane insurance claim from being lowballed in [City]?","How do I keep my wind damage claim from being denied in [City]?","ACV vs RCV on a roof claim: what's the difference in [City]?","My roof is leaking right now: what do I do in [City]?"];
+var WATER=["Water damage in my house: what should I do first in [City]?","Mold after water damage in [City]: how do I stop it spreading?","What water damage does homeowners insurance not cover in [City]?","How fast do I need to act after water damage in [City]?","Carpet smells after water damage in [City]: can it be saved?","Water damage insurance claim in [City]: how do I get it approved?","Water damage on my ceiling in [City]: who do I call first?","A pipe burst in my house in [City]: what should I do first?","How do I document water damage for an insurance claim in [City]?","My air conditioner leaked and caused water damage in [City]: what do I do?","A supply line leak caused water damage in [City]: what should I do?","Water-damaged kitchen cabinets in [City]: dry them or replace them?","Burst pipe claim in [City]: what will the insurance adjuster look for?"];
+var PH=["ceiling.jpg","roof4.jpg","attic.jpg","roof3.jpg","roof1.jpg","ceiling2.jpg","roof2.jpg","house.jpg","ceiling3.jpg","roof6.jpg","attic2.jpg","roof7.jpg","roof1.jpg"];
+var Q=new URLSearchParams(location.search),lead={};try{lead=JSON.parse(localStorage.getItem("ct_lead")||"{}")||{}}catch(e){}
+function g(k){return (Q.get(k)||lead[k]||"").toString().slice(0,80).trim()}
+var city=g("city")||"your city",fn=g("fn");
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function T(t){return t.replace(/\[City\]/g,city)}
+var set="roof";try{set=sessionStorage.getItem("ct_set")||Q.get("set")||"roof"}catch(e){}
+if(set!=="water")set="roof";var picked=false;try{picked=!!sessionStorage.getItem("ct_set")}catch(e){}
+var f=document.getElementById("foundation");["t1","t2","t3"].forEach(function(c,i){f.querySelector("."+c).textContent=T((set==="water"?WATER:ROOF)[i])});
+if(fn)document.querySelector("#reveal .fnc").textContent=", "+fn;
+function build(){var p=new URLSearchParams(location.search);p.delete("view");["lid","fn","ln","lic","city","st","c"].forEach(function(k){if(!p.get(k)&&lead[k])p.set(k,lead[k])});p.set("set",set);document.querySelectorAll(".js-build").forEach(function(a){a.href="/free/build/?"+p.toString()})}
+function render(){var L=set==="water"?WATER:ROOF;document.querySelector("#reveal .rvl").innerHTML=L.slice(0,7).map(function(t,i){return '<li><i style="background-image:url(/assets/claimphotos/'+PH[i]+')"></i>'+esc(T(t))+'</li>'}).join("")+'<li class="mo">+ '+(L.length-7)+' more pages</li>';document.querySelector("#reveal .setn").textContent=set==="water"?"Water inside the home":"Roof and storm";document.querySelectorAll(".card").forEach(function(c){c.classList.toggle("sel",picked&&c.dataset.set===set)});build()}
+render();
+function go(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}
+document.querySelectorAll(".card").forEach(function(c){c.addEventListener("click",function(){set=c.dataset.set;picked=true;try{sessionStorage.setItem("ct_set",set)}catch(e){}render();if(window.ctTrack)ctTrack("bridge_pick",set);setTimeout(function(){go("reveal")},220)})});
+document.querySelectorAll(".js-go,[data-go]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();go(a.dataset.go||"foundation")})});
+})();
 </script>
 </body>
 </html>
