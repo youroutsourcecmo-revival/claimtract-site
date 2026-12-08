@@ -201,7 +201,7 @@
         '</div>' +
       '</div>' +
       '<div class="ctl-toast">Sample. In your app, this goes out with one tap.</div>' +
-      '<button type="button" class="ctl-lip2"><span>The free app that controls it all</span><i aria-hidden="true">&#8593;</i></button>';
+      '<button type="button" class="ctl-lip2"><span>You talk. The free app writes it all. See how.</span><i aria-hidden="true">&#8593;</i></button>';
 
     var trk = sheet.querySelector('.ctl-trk'), tabs = sheet.querySelectorAll('.ctl-tabs button'), dots = sheet.querySelectorAll('.ctl-dots i'), cur = 0;
     function go(i) { i = Math.max(0, Math.min(2, i)); trk.scrollTo({ left: i * (trk.clientWidth + 10), behavior: RM ? 'auto' : 'smooth' }); mark(i); }
