@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--vh:100svh;--navy:#0E1726;--navy2:#16233A;--paper:#F5F3EE;--ink:#111;--gold:#F5A524;--org:#B4570F;--mut:#5B6472;--ez:calc(min(31vw,150px) - 14px);--pad:16px}
+:root{--vh:100svh;--navy:#0E1726;--navy2:#16233A;--paper:#F5F3EE;--ink:#111;--gold:#F5A524;--org:#B4570F;--mut:#5B6472;--ez:27%;--pad:16px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%;background:var(--navy)}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%;background:var(--navy)}
 body{font:400 15px/1.45 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);overflow-x:hidden}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- section frame: exactly one visible screen ---------- */
-.s{position:relative;height:var(--vh);min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad) 12px;scroll-snap-align:start;isolation:isolate}
+.s{position:relative;height:var(--vh);min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad) 12px;scroll-snap-align:start;scroll-snap-stop:always;isolation:isolate}
 .s.lt{background:var(--paper);color:var(--ink)}
 .s.dk{background:var(--navy);color:#fff}
 .s+.s::before{content:"";position:absolute;left:0;right:0;top:0;height:28px;z-index:1;pointer-events:none}
@@ -245,7 +245,7 @@ html.xs .fq button{min-height:40px;padding:4px 10px;font-size:14px}
 .dvsw button.on{background:#F5C451;color:#111}
 html.inph .dvsw{display:none}@media (max-width:1099px){.dvsw{display:none}}
 /* ---------- Ezekiel dock ---------- */
-#ez{position:fixed;right:max(2px,env(safe-area-inset-right,0px));bottom:calc(2px + env(safe-area-inset-bottom,0px));width:min(31vw,150px);height:calc(min(31vw,150px) * 1.62);z-index:50;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ez{position:fixed;right:calc(var(--vh) * -.075);bottom:calc(2px + env(safe-area-inset-bottom,0px));height:calc(var(--vh) * .5);width:calc(var(--vh) * .5 * .618);z-index:50;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #ez video,#ez canvas,#ez img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 #ez canvas,#ez img{display:none}
 #ez.pk canvas{display:block}#ez.pk video{opacity:0}
