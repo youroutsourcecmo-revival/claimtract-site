@@ -29,18 +29,18 @@
   function draw(){
     var o = document.getElementById('crw'); if (!o || !T) return;
     if (T.login && !T.logins) { // team member
-      o.innerHTML = '<div class="hd"><h2>Your leads</h2><button class="x" data-x aria-label="Close">&times;</button></div><p class="s">Every scan of your code and every homeowner who comes through it lands here and on your phone.</p>' +
+      o.innerHTML = '<div class="hd"><h2>Leads assigned to you</h2><button class="x" data-x aria-label="Close">&times;</button></div><p class="s">Every scan of your code and every homeowner who comes through it lands here and on your phone.</p>' +
         '<div class="c"><b>' + hx(T.login.name) + '</b><small>' + T.scans + ' scan' + (T.scans === 1 ? '' : 's') + ' · ' + T.leads.length + ' lead' + (T.leads.length === 1 ? '' : 's') + '</small><div class="q"><img alt="Your QR code" src="/api/app/share/qr.svg"><a href="' + hx(T.login.short_url) + '" target="_blank" rel="noopener">' + hx(T.login.short_url.replace('https://', '')) + '</a></div></div>' +
         '<p class="lb">Your inbox</p><div class="lg">' + (T.leads.length ? T.leads.map(function(x){ return leadRow(x, null); }).join('') : '<p class="s">Nothing yet. Hand out your QR code.</p>') + '</div>';
       return;
     }
     var act = T.logins.filter(function(l){ return l.state !== 'removed'; }), people = T.filters.people, left = T.limit - act.length;
-    o.innerHTML = '<div class="hd"><h2>Your crew</h2><button class="x" data-x aria-label="Close">&times;</button></div><p class="s">' + T.included + ' logins included. Each one gets his own QR code, his own leads and his own follow-up.</p>' +
+    o.innerHTML = '<div class="hd"><h2>Your crew</h2><button class="x" data-x aria-label="Close">&times;</button></div><p class="s">Add crew for $49 a month per seat, up to 9. Each seat gets its own login and QR code. Every lead and page stays yours.</p>' +
       '<div class="lg">' + T.logins.slice().sort(function(a, b){ return (a.state === 'removed') - (b.state === 'removed'); }).map(function(l){ return '<div class="c"><b>' + hx(l.name) + '</b><small>' + (l.role === 'owner' ? 'Owner' : l.state === 'invited' ? 'Invited, not signed in yet' : l.state === 'removed' ? 'Removed' : 'Team member') + (l.area ? ' · ' + hx(l.area) : '') + '</small>' +
         (l.state === 'removed' ? '' : '<small>' + l.scans + ' scan' + (l.scans === 1 ? '' : 's') + ' · ' + l.leads + ' lead' + (l.leads === 1 ? '' : 's') + (l.open ? ' · ' + l.open + ' open' : '') + '</small><div class="r"><button class="b" data-qr="' + l.id + '">QR code</button>' +
         (l.join_url ? '<button class="b" data-cp="' + hx(l.join_url) + '">Copy invite link</button>' : '') + (l.role === 'member' ? '<button class="b" data-rm="' + l.id + '" data-nm="' + hx(l.name) + '">Remove</button>' : '') + '</div><div class="q" data-qv="' + l.id + '" hidden></div>') + '</div>'; }).join('') + '</div>' +
-      (left > 0 ? '<p class="lb">Add a login (' + left + ' left)</p><div class="c iv"><input id="crn" placeholder="His name" maxlength="80"><input id="cre" type="email" placeholder="The Google email he signs in with" maxlength="160"><input id="cra" placeholder="Neighborhood (optional)" maxlength="60"><button class="b g" id="cri">Make his invite link</button></div>'
-        : '<p class="s" style="margin-top:12px">All ' + T.limit + ' logins are in use. Extra logins are $49 a month each.</p>') +
+      (left > 0 ? '<p class="lb">Add a seat, $49 a month (' + left + ' left)</p><div class="c iv"><input id="crn" placeholder="Name" maxlength="80"><input id="cre" type="email" placeholder="The Google email they sign in with" maxlength="160"><input id="cra" placeholder="Neighborhood (optional)" maxlength="60"><button class="b g" id="cri">Make the invite link</button></div>'
+        : '<p class="s" style="margin-top:12px">All ' + T.limit + ' seats are in use. Need 10 or more? That\'s a firm. Contact Ezekiel.</p>') +
       '<p class="lb">Every lead</p><div class="f"><select data-f="login"><option value="">Everyone</option>' + people.map(function(p){ return '<option value="' + p.id + '"' + (String(F.login) === String(p.id) ? ' selected' : '') + '>' + hx(p.name) + '</option>'; }).join('') + '</select>' +
       '<select data-f="area"><option value="">Any area</option>' + T.filters.areas.map(function(a){ return '<option' + (F.area === a ? ' selected' : '') + '>' + hx(a) + '</option>'; }).join('') + '</select>' +
       '<select data-f="video"><option value="">Any video</option>' + T.filters.videos.map(function(a){ return '<option' + (F.video === a ? ' selected' : '') + '>' + hx(a) + '</option>'; }).join('') + '</select></div>' +
@@ -52,10 +52,10 @@
     o.addEventListener('click', function(e){ var t = e.target;
       if (t.closest('[data-x]')) { o.remove(); return; }
       if (t.dataset.qr) { var v = o.querySelector('[data-qv="' + t.dataset.qr + '"]'), l = T.logins.filter(function(x){ return String(x.id) === t.dataset.qr; })[0]; if (v.hidden) v.innerHTML = '<img alt="QR code for ' + hx(l.name) + '" src="/api/app/team/qr/' + l.id + '.svg"><a href="' + hx(l.short_url) + '" target="_blank" rel="noopener">' + hx(l.short_url.replace('https://', '')) + '</a>'; v.hidden = !v.hidden; return; }
-      if (t.dataset.cp) { try { navigator.clipboard.writeText(t.dataset.cp).then(function(){ say('Invite link copied. Send it to him.'); }); } catch (x) { prompt('Copy this invite link', t.dataset.cp); } return; }
-      if (t.dataset.rm) { if (!confirm('Remove ' + t.dataset.nm + '? His open leads come back to you.')) return; api('POST', '/api/app/team/logins/' + t.dataset.rm + '/remove', {}).then(function(j){ if (!j.ok) { say(j.error || 'Not removed.'); return; } say(t.dataset.nm + ' removed. ' + j.returned + ' open lead' + (j.returned === 1 ? '' : 's') + ' came back to you.'); load(); }); return; }
+      if (t.dataset.cp) { try { navigator.clipboard.writeText(t.dataset.cp).then(function(){ say('Invite link copied. Send it over.'); }); } catch (x) { prompt('Copy this invite link', t.dataset.cp); } return; }
+      if (t.dataset.rm) { if (!confirm('Remove ' + t.dataset.nm + '? Their open leads come back to you.')) return; api('POST', '/api/app/team/logins/' + t.dataset.rm + '/remove', {}).then(function(j){ if (!j.ok) { say(j.error || 'Not removed.'); return; } say(t.dataset.nm + ' removed. ' + j.returned + ' open lead' + (j.returned === 1 ? '' : 's') + ' came back to you.'); load(); }); return; }
       if (t.id === 'cri') { var n = o.querySelector('#crn').value.trim(), em = o.querySelector('#cre').value.trim(), ar = o.querySelector('#cra').value.trim(); t.disabled = true;
-        api('POST', '/api/app/team/invite', { name: n, email: em, area: ar }).then(function(j){ t.disabled = false; if (!j.ok) { say(j.error || 'Not added.'); return; } say('Invite link ready. Tap Copy invite link and send it to him.'); load(); }); }
+        api('POST', '/api/app/team/invite', { name: n, email: em, area: ar }).then(function(j){ t.disabled = false; if (!j.ok) { say(j.error || 'Not added.'); return; } say('Invite link ready. Tap Copy invite link and send it over.'); load(); }); }
     });
     o.addEventListener('change', function(e){ var t = e.target;
       if (t.dataset.f) { F[t.dataset.f] = t.value; load(); return; }
