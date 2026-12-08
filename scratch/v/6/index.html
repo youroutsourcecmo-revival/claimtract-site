@@ -240,6 +240,10 @@ html.xs .fq button{min-height:40px;padding:4px 10px;font-size:14px}
 @media (min-width:900px){.faq{justify-content:center}.faq .copy{flex:0 1 auto;max-height:100%}}
 /* door */
 .door .copy{text-align:left}
+.dvsw{position:fixed;left:12px;top:12px;z-index:60;display:inline-flex;gap:2px;background:rgba(17,17,17,.88);border-radius:99px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.dvsw button{min-height:40px;padding:0 14px;border-radius:99px;color:#F5C451;font:800 13px/1 Inter,sans-serif;letter-spacing:.04em}
+.dvsw button.on{background:#F5C451;color:#111}
+html.inph .dvsw{display:none}@media (max-width:1099px){.dvsw{display:none}}
 /* ---------- Ezekiel dock ---------- */
 #ez{position:fixed;right:max(2px,env(safe-area-inset-right,0px));bottom:calc(2px + env(safe-area-inset-bottom,0px));width:84px;height:172px;z-index:50;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #ez video,#ez canvas,#ez img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
@@ -259,6 +263,8 @@ html.xs .fq button{min-height:40px;padding:4px 10px;font-size:14px}
 </style>
 </head>
 <body>
+<script>if(window.top!==window.self&&/[?&]inph=1/.test(location.search))document.documentElement.classList.add("inph")</script>
+<div class="dvsw" role="tablist" aria-label="View"><button type="button" class="on" data-d="dt">DESKTOP</button><button type="button" data-d="ip">&#8599; IPHONE WINDOW</button></div>
 
 <!-- 1 HERO -->
 <section class="s dk c1" id="hero" data-anim="hero">
@@ -612,6 +618,15 @@ function toggle(){if(!talking){talking=true;ez.classList.add("talk");v.src=SRC.i
 v.addEventListener("ended",function(){if(talking)toggle()});
 ez.addEventListener("click",toggle);ez.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
 })();
+</script>
+<script>/* iPhone companion window: same page, follows the section you're on */
+(function(){var w=document.querySelector('.dvsw');if(!w||document.documentElement.classList.contains('inph'))return;var bc=null;try{bc=new BroadcastChannel('ct-draft')}catch(x){}
+var cur=null;function sec(){var best=null,bd=1e9;document.querySelectorAll('section[id]').forEach(function(s){var d=Math.abs(s.getBoundingClientRect().top-50);if(d<bd){bd=d;best=s.id}});return best}
+function send(){var id=sec();if(id&&id!==cur){cur=id;try{bc&&bc.postMessage({sec:id,path:location.pathname})}catch(x){}}}
+var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(send,200)},{passive:true});
+var win=null,bt=w.querySelectorAll('button');function mark(d){bt.forEach(function(b){b.classList.toggle('on',b.dataset.d===d)})}
+w.querySelector('[data-d=ip]').onclick=function(){win=window.open('/draft/phone/?src='+encodeURIComponent(location.pathname)+'&q='+encodeURIComponent(location.search.replace(/^\?/,'')),'ctPhone','popup=yes,width=470,height=980');if(win)try{win.focus()}catch(x){}mark('ip');setTimeout(function(){cur=null;send()},1500)};
+w.querySelector('[data-d=dt]').onclick=function(){try{win&&win.close()}catch(x){}mark('dt')};})();
 </script>
 </body>
 </html>
