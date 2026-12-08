@@ -20,7 +20,7 @@
   css.id = 'ctsoon-css';
   css.textContent = 'body.ctsoon-on>*:not(#ctsoon):not(script):not(style):not(link){display:none!important}' +
     '#ctsoon{min-height:100vh;background:var(--bg,#0F1115);color:var(--tx,#E8EAED);font:14px/1.4 Inter,system-ui,-apple-system,sans-serif}' +
-    '#ctsoon *{box-sizing:border-box}#ctsoon .sw{max-width:560px;margin:0 auto;padding:10px 12px 40px}' +
+    '#ctsoon *{box-sizing:border-box}#ctsoon .sw{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 40px calc(12px + env(safe-area-inset-left,0px))}' +
     '#ctsoon .sh{display:flex;align-items:center;gap:8px;margin:0 0 8px}#ctsoon h1{font:800 18px/1.2 Inter,system-ui,sans-serif;margin:0;flex:1}' +
     '#ctsoon button,#ctsoon .bt{font:700 14px/1.2 Inter,system-ui,sans-serif;min-height:34px;max-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--ln,#2A2E36);background:var(--cd,#1A1C21);color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}' +
     '#ctsoon .go{background:var(--go,#F5A524);border-color:var(--go,#F5A524);color:#111}#ctsoon .q{min-width:28px;min-height:28px;padding:0;border-radius:99px;font-size:14px}' +
