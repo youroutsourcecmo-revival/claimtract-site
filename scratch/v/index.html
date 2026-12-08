@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scratch versions</title>
+<style>
+body{margin:0;font:15px/1.45 Inter,system-ui,sans-serif;background:#0b1830;color:#eef2f8}
+main{max-width:620px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}p.s{margin:0 0 18px;color:#9fb0c8;font-size:13px}
+a.v{display:block;background:#13254a;border-radius:12px;padding:12px 14px;margin:0 0 10px;color:inherit;text-decoration:none}
+a.v:hover{background:#1a3160}a.v b{display:block;font-size:16px}a.v span{color:#9fb0c8;font-size:13px}
+a.v.now{outline:2px solid #e2b04a}
+</style></head><body><main>
+<h1>Scratch versions</h1>
+<p class="s">Each version is frozen. Say its name and I'll make it the working scratch page.</p>
+<div id="L"></div>
+</main><script>
+var q=location.search||"?fn=Alberto&ln=Salini&city=Aventura&st=FL&lic=P047458";
+var V=[
+["/scratch/","Live scratch","What we're working on now.","now"],
+["/scratch/v/5/","Version 5 · Everything","All of today: Tonight in Aventura as a 4-part production, the free-website drawer, the Sally video, phones that pop big, snapping."],
+["/scratch/v/4/","Version 4 · Power line","Lips on sections 1 and 2, FAQ, ringing phone, and 'Your app feeds your website. Your website feeds you.' No Sally video, no drawer website."],
+["/scratch/v/3/","Version 3 · Before the lips","Zigzag sections, Step 1-3 animations, ringing phone, FAQ, founder section. Only the first pull-up sheet, no lips on section 2."],
+["/scratch/v/2/","Version 2 · Clean story","Hero, AC-leak story, steps, founder. No lips, sheets or drawers at all."],
+["/scratch/v/1/","Version 1 · First draft","The original nine one-step sections, personalized by name, city and license."]];
+document.getElementById("L").innerHTML=V.map(function(v){return '<a class="v'+(v[3]?' now':'')+'" href="'+v[0]+q+'"><b>'+v[1]+'</b><span>'+v[2]+'</span></a>';}).join("");
+</script></body></html>
