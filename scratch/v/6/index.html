@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1726">
+<title>ClaimTract · Turn your claims into content.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--vh:100svh;--navy:#0E1726;--navy2:#16233A;--paper:#F5F3EE;--ink:#111;--gold:#F5A524;--org:#B4570F;--mut:#5B6472;--ez:58px;--pad:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%;background:var(--navy)}
+body{font:400 15px/1.45 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* ---------- section frame: exactly one visible screen ---------- */
+.s{position:relative;height:var(--vh);min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad) 12px;scroll-snap-align:start;isolation:isolate}
+.s.lt{background:var(--paper);color:var(--ink)}
+.s.dk{background:var(--navy);color:#fff}
+.s+.s::before{content:"";position:absolute;left:0;right:0;top:0;height:28px;z-index:1;pointer-events:none}
+.s.lt+.s.lt::before,.s.dk+.s.dk::before{display:none}
+.s.lt+.s.dk::before{background:linear-gradient(var(--paper),transparent)}
+.s.dk+.s.lt::before{background:linear-gradient(var(--navy),transparent)}
+.bg{position:absolute;inset:0;z-index:-1}
+.bg video,.bg img{width:100%;height:100%;object-fit:cover;display:block}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,23,38,.72),rgba(14,23,38,.86) 55%,rgba(14,23,38,.95))}
+.vis{flex:1 1 auto;min-height:96px;position:relative}
+.stage{position:absolute;left:50%;top:50%;transform-origin:50% 50%;transform:translate(-50%,-50%) scale(var(--k,1))}
+.copy{flex:0 0 auto;padding-right:var(--ez);position:relative;z-index:2}
+.eb{font:800 13px/1.2 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--org);margin:0 0 6px}
+.dk .eb{color:var(--gold)}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:0 0 8px}
+h1{font-size:25px}
+h2{font-size:22px}
+.copy p{margin:0 0 6px;color:#2B3038}
+.dk .copy p{color:#D6DCE5}
+.gl{font-weight:800!important;color:var(--gold)!important;font-size:16px}
+.lt .gl{color:#9A5300!important}
+.ff{font-weight:700!important;color:#9A5300!important;font-size:14px}
+.dk .ff{color:#F5C451!important}
+.big{font-weight:800!important;font-size:20px!important;line-height:1.18!important;color:#fff!important;letter-spacing:-.01em;margin-top:6px!important}
+.lt .big{color:var(--ink)!important}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--gold);color:#111;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(245,165,36,.35);margin:4px 0 4px}
+.go:active{transform:scale(.97)}
+.fade{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.in .fade{opacity:1;transform:none}
+/* ---------- desktop / tablet landscape: zigzag ---------- */
+@media (min-width:900px){
+ :root{--ez:0px;--pad:6vw}
+ .s{flex-direction:row;align-items:center;gap:5vw;padding-top:24px;padding-bottom:24px}
+ .s .vis{flex:1 1 50%;height:100%;min-height:0}
+ .s .copy{flex:1 1 50%;max-width:560px;padding-right:0}
+ .s.flip{flex-direction:row-reverse}
+ .s .copy.c-first{order:0}
+ h1{font-size:clamp(30px,2.6vw + 10px,52px)}
+ h2{font-size:clamp(26px,1.6vw + 12px,42px)}
+ body{font-size:17px}
+ .big{font-size:clamp(22px,1.2vw + 10px,32px)!important}
+ .eb{font-size:14px}
+}
+/* phone heights */
+html.sh .copy p{font-size:14px;line-height:1.38;margin-bottom:4px}
+html.sh h2{font-size:20px;margin-bottom:6px}
+html.sh h1{font-size:23px}
+html.sh .big{font-size:18px!important}
+html.xs .s{padding-top:8px;padding-bottom:8px}
+html.xs h2{font-size:19px}
+html.xs h1{font-size:21px}
+html.xs .copy p{font-size:13.5px;line-height:1.34}
+@media (max-width:899px){
+ .s.c1 .copy{order:-1}
+}
+/* ---------- phone mockup ---------- */
+.ph{width:250px;height:510px;border-radius:40px;background:#0B0B0D;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #3A3A3C}
+.ph .sc{position:relative;width:100%;height:100%;border-radius:31px;background:#fff;overflow:hidden;color:#111;font-size:13px}
+.ph .isl{position:absolute;top:9px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000;z-index:5}
+.ph .st{display:flex;justify-content:space-between;padding:12px 22px 0 26px;height:40px;font-weight:700;font-size:13px}
+.tilt{transform:rotateY(-12deg) rotateZ(2deg);transform-style:preserve-3d}
+.persp{perspective:1100px}
+.sbar{margin:6px 12px 0;padding:10px 12px;border-radius:22px;box-shadow:0 1px 6px rgba(32,33,36,.25);display:flex;gap:8px;align-items:flex-start;min-height:44px;font-size:14px;line-height:1.3;color:#202124}
+.sbar svg{flex:none;margin-top:2px}
+.car{display:inline-block;width:1.5px;height:15px;background:#1a73e8;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.tabs{display:flex;gap:16px;margin:10px 16px 0;padding-bottom:6px;border-bottom:1px solid #E8EAED;font-size:13px;color:#5f6368}
+.tabs b{color:#1a73e8;box-shadow:0 6px 0 -4px #1a73e8}
+.res{list-style:none;margin:0 12px}
+.res li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid #F1F3F4;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.res li.on{opacity:1;transform:none}
+.fv{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+.rt{min-width:0}
+.rt b{display:block;font-weight:600;font-size:14px;color:#1a0dab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt span{display:block;font-size:13px;color:#5f6368;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt em{font-style:normal;font-weight:700;padding:0 6px;border-radius:6px;background:#FCE8E6;color:#B3261E;margin-right:4px}
+.res li.you{border:1.5px dashed #c8ccd2;border-radius:12px;padding:8px;margin-top:6px;transition:opacity .35s,transform .35s,filter 1s,background 1s}
+.res li.you.lit{filter:none;background:#E8F5E9;border-color:#34A853}
+.res li.you.gray{filter:grayscale(1) opacity(.55);background:#fff}
+.res li.you .fv{background:#34A853}
+.res li.you.gray .fv{background:#9AA0A6}
+.mk{position:absolute;left:18px;right:18px;bottom:26px;font:900 30px/1 Inter,sans-serif;color:#E11D2E;opacity:0;transform:rotate(-5deg) scale(.8);transition:opacity .4s,transform .4s;z-index:6}
+.mk.on{opacity:1;transform:rotate(-5deg) scale(1)}
+.mk svg{display:block;width:120px;height:auto;margin:0 0 4px 60px}
+/* hero search card */
+.hcard{width:320px;background:rgba(255,255,255,.97);border-radius:18px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.4);color:#111}
+.hcard .sbar{margin:0 0 6px}
+.hl{list-style:none}
+.hl li{display:flex;justify-content:space-between;align-items:center;min-height:36px;padding:0 12px;margin-top:6px;border-radius:10px;background:#F1F3F4;font-weight:700;font-size:14px;opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .35s}
+.hl li.on{opacity:1;transform:none}
+.hl li.nu{background:#fff;border:1.5px dashed #b9bec6;color:#80868B;font-weight:600}
+.hl li.nu i{font-style:normal;color:#E11D2E;font-weight:900}
+.badge{position:absolute;width:86px;left:-6px;bottom:-30px;transform:rotate(-10deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));transition:transform .3s}
+.badge:hover{transform:rotate(-4deg) scale(1.08)}
+.logo{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.logo img.sh{width:36px;height:auto}
+.logo .wm{display:flex;flex-direction:column;gap:2px}
+.logo .wm img{width:150px;height:auto}
+.logo .wm span{font:700 13px/1 Inter,sans-serif;color:#E9D9B8}
+/* upload grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px}
+.grid i{position:relative;display:block;aspect-ratio:1;background:#ddd center/cover no-repeat}
+.grid i::after{content:"";position:absolute;right:5px;bottom:5px;width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:background .2s}
+.grid i.ck::after{background:#34A853 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/12px no-repeat}
+.grid i b{position:absolute;left:0;bottom:0;height:4px;width:0;background:#34A853}
+.grid i.up b{width:100%;transition:width .9s ease}
+.upb{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px 18px;background:#fff;border-top:1px solid #eee;font-weight:700;font-size:14px}
+.upb span{color:#34A853}
+.upb em{font-style:normal;background:#34A853;color:#fff;border-radius:999px;padding:7px 16px}
+/* voice */
+.vph{margin:8px 12px 0;height:190px;border-radius:14px;background:#ccc center/cover no-repeat;transition:background-image .3s}
+.vrow{display:flex;justify-content:space-between;align-items:center;margin:10px 14px 0;font-weight:700;font-size:14px}
+.wave{display:flex;gap:3px;align-items:center;height:28px;margin:6px 14px 0}
+.wave i{display:block;width:3px;border-radius:2px;background:#E11D2E;height:30%;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{height:100%}}
+.vtx{margin:10px 14px 0;min-height:76px;padding:10px;border-radius:12px;background:#F1F3F4;font-size:13px;line-height:1.4}
+.rec{position:absolute;left:50%;bottom:22px;margin-left:-28px;width:56px;height:56px;border-radius:50%;background:#E11D2E;box-shadow:0 0 0 8px rgba(225,29,46,.15);display:grid;place-items:center}
+.rec::after{content:"";width:18px;height:18px;border-radius:4px;background:#fff}
+/* monitor */
+.mon{width:440px}
+.mon .scr{height:280px;border-radius:14px 14px 4px 4px;background:#fff;border:10px solid #1D1F23;overflow:hidden;position:relative;color:#111;font-size:13px}
+.mon .neck{width:90px;height:34px;margin:0 auto;background:linear-gradient(#C9CDD3,#AEB3BA)}
+.mon .foot{width:180px;height:8px;margin:0 auto;border-radius:6px;background:#9EA3AA}
+.url{display:flex;justify-content:space-between;padding:6px 10px;background:#F1F3F4;font-size:13px;color:#5f6368}
+.url b{color:#1a73e8}
+.art{padding:10px 14px}
+.art h4{font-size:17px;line-height:1.2;margin:0 0 4px;font-weight:800}
+.art .by{font-size:13px;color:#5f6368;margin-bottom:8px}
+.art .ph3{display:flex;gap:6px}
+.art .ph3 i{flex:1;height:64px;border-radius:6px;background:#ddd center/cover;opacity:0;transform:scale(.9);transition:all .4s}
+.art .ph3 i.on{opacity:1;transform:none}
+.art .ln{height:7px;border-radius:4px;background:#E8EAED;margin-top:7px;transform-origin:left;transform:scaleX(0);transition:transform .5s}
+.art .ln.on{transform:none}
+.post{position:absolute;width:200px;border-radius:12px;background:#fff;box-shadow:0 14px 32px rgba(0,0,0,.25);padding:10px;color:#111;font-size:13px;opacity:0;transform:translateY(20px) scale(.9);transition:all .5s cubic-bezier(.2,.8,.3,1.2)}
+.post.on{opacity:1;transform:none}
+.post b{display:flex;align-items:center;gap:6px;font-size:13px}
+.post b i{width:20px;height:20px;border-radius:50%;display:inline-block}
+.post p{margin:6px 0 0;font-size:13px;line-height:1.3;color:#333}
+.post .pi{height:60px;border-radius:8px;margin-top:6px;background:#ddd center/cover}
+/* tree */
+.tree{position:relative;width:420px;height:420px}
+.tree svg{position:absolute;inset:0}
+.tree svg path{stroke:#F5A524;stroke-width:2;fill:none;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset .6s}
+.tree svg path.on{stroke-dashoffset:0}
+.pil{position:absolute;left:50%;top:50%;width:220px;margin:-48px 0 0 -110px;border-radius:14px;background:#16233A;border:1px solid rgba(245,165,36,.5);padding:10px;display:flex;gap:10px;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.pil i{flex:none;width:52px;height:52px;border-radius:10px;background:url(/assets/claimphotos/ceiling.jpg) center/cover}
+.pil small{display:block;font:800 13px/1.2 Inter;color:#F5A524;letter-spacing:.04em}
+.pil b{display:block;font-size:13px;line-height:1.25;margin-top:2px}
+.kid{position:absolute;width:170px;border-radius:10px;background:#fff;color:#1a0dab;padding:8px 10px;font-size:13px;line-height:1.25;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;transform:scale(.7);transition:all .4s cubic-bezier(.2,.8,.3,1.3)}
+.kid.on{opacity:1;transform:none}
+/* approve */
+.dr{padding:4px 14px}
+.dr .tag{display:inline-block;background:#FFF4E0;color:#9A5300;font-weight:800;font-size:13px;border-radius:8px;padding:4px 8px;margin:4px 0 8px}
+.dr h4{font-size:16px;line-height:1.25;font-weight:800}
+.dr .by{font-size:13px;color:#5f6368;margin:4px 0 8px}
+.dr .im{height:120px;border-radius:10px;background:url(/assets/claimphotos/ceiling2.jpg) center/cover;margin-bottom:8px}
+.dr p{font-size:13px;line-height:1.4;color:#333}
+.dr p mark{background:transparent;transition:background .4s}
+.dr p mark.on{background:#FFF3B0}
+.abar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 14px 20px;background:#fff;border-top:1px solid #eee}
+.abar span{flex:1;min-height:42px;border-radius:999px;display:grid;place-items:center;font-weight:800;font-size:14px;background:#F1F3F4}
+.abar span.ap{background:#34A853;color:#fff;transition:transform .2s}
+.abar span.ap.tap{transform:scale(.9)}
+.live{position:absolute;inset:0;display:grid;place-items:center;background:rgba(52,168,83,.92);color:#fff;font:900 34px/1 Inter;opacity:0;transition:opacity .4s;z-index:7}
+.live.on{opacity:1}
+/* lock screen */
+.lk{background:linear-gradient(160deg,#1E2A44,#3A2B4E 60%,#6B3A3A);color:#fff}
+.lk .date{text-align:center;margin-top:14px;font-size:14px;font-weight:600;opacity:.85}
+.lk .clock{text-align:center;font:300 64px/1 Inter;letter-spacing:-.02em;margin-top:2px}
+.nt{margin:8px 10px 0;padding:9px 10px;border-radius:16px;background:rgba(255,255,255,.88);color:#111;font-size:13px;line-height:1.3;display:flex;gap:8px;opacity:0;transform:translateY(-14px) scale(.96);transition:all .4s cubic-bezier(.2,.8,.3,1.2)}
+.nt.on{opacity:1;transform:none}
+.nt i{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff;font-size:13px}
+.nt b{display:block;font-size:13px}
+.nt.call{background:rgba(30,30,32,.92);color:#fff;align-items:center}
+.nt.call .bt{margin-left:auto;display:flex;gap:6px}
+.nt.call .bt u{width:30px;height:30px;border-radius:50%;display:block}
+.buzz{animation:bz .12s linear 8}
+@keyframes bz{25%{transform:rotate(-14deg) translateX(-3px)}75%{transform:rotate(-6deg) translateX(3px)}}
+.ring{transition:transform .8s cubic-bezier(.2,.8,.3,1)}
+.ring.tiltd{transform:rotate(-10deg)}
+/* site list */
+.sh2{margin:6px 12px 0;padding:12px;border-radius:14px;background:#111;color:#fff}
+.sh2 small{display:block;font:800 13px/1 Inter;color:#F5A524;letter-spacing:.05em}
+.sh2 b{display:block;font-size:17px;margin-top:4px}
+.sh2 span{display:block;font-size:13px;color:#cbd2da;margin-top:2px}
+.okp{display:inline-block;margin:8px 12px 2px;padding:4px 10px;border-radius:999px;background:#DCFCE7;color:#166534;font-weight:800;font-size:13px}
+.sl{list-style:none;margin:0 12px}
+.sl li{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:13px;font-weight:600;line-height:1.25;color:#1a0dab;opacity:0;transform:translateX(10px);transition:all .35s}
+.sl li.on{opacity:1;transform:none}
+.sl li i{flex:none;width:30px;height:30px;border-radius:7px;background:#ddd center/cover}
+.sl li.mo{justify-content:center;color:#9A5300;font-weight:800;border:0}
+/* story video */
+.s.vid{padding:0;background:#000}
+.s.vid .blur{position:absolute;inset:-30px;background:url(/assets/bg/sally-finds-cedric.jpg) center/cover;filter:blur(24px) brightness(.55)}
+.s.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.s.vid .cap{position:absolute;left:16px;right:calc(var(--ez) + 16px);top:calc(16px + env(safe-area-inset-top,0px));color:#fff;font-weight:800;font-size:16px;text-shadow:0 2px 10px rgba(0,0,0,.6);z-index:2}
+@media (min-width:900px){.s.vid video{object-fit:cover}.s.vid .cap{font-size:24px;left:6vw;top:40px}}
+/* founder tabs */
+.who .copy{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;max-width:720px;margin:0 auto;width:100%}
+.ttabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 10px}
+.ttabs button{min-height:42px;border-radius:12px;background:#fff;border:1.5px solid #E2DED5;font-weight:700;font-size:14px;text-align:left;padding:0 12px;color:#333}
+.ttabs button[aria-selected=true]{background:#111;color:#fff;border-color:#111}
+.tpanel{flex:1 1 auto;min-height:0;overflow:auto;font-size:16px;line-height:1.5;color:#2B3038}
+.tpanel b{color:#111}
+html.sh .tpanel{font-size:15px}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#D5D0C5}
+.dots i.on{background:var(--org)}
+@media (min-width:900px){.who{justify-content:center}.who .copy{max-width:760px;flex:0 1 auto}.ttabs{grid-template-columns:repeat(4,1fr)}}
+/* FAQ */
+.faq .copy{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;max-width:720px;margin:0 auto;width:100%}
+.fqs{flex:1 1 auto;min-height:0;overflow:auto;margin:2px 0 6px;overscroll-behavior:contain}
+.fq{border-radius:12px;background:#fff;margin-bottom:5px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.fq button{width:100%;min-height:40px;display:flex;align-items:center;gap:10px;padding:6px 12px;text-align:left;font-weight:700;font-size:14.5px;color:#111}
+.fq button::before{content:"+";flex:none;width:22px;height:22px;border-radius:50%;background:#FFF1DC;color:#B4570F;display:grid;place-items:center;font-weight:800;transition:transform .25s}
+.fq.op button::before{transform:rotate(45deg)}
+.fq .a{display:none;padding:0 12px 10px 44px;font-size:14px;color:#3A4049;line-height:1.45}
+.fq.op .a{display:block}
+html.xs .fq button{min-height:40px;padding:4px 10px;font-size:14px}
+.fend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media (min-width:900px){.faq{justify-content:center}.faq .copy{flex:0 1 auto;max-height:100%}}
+/* door */
+.door .copy{text-align:left}
+/* ---------- Ezekiel dock ---------- */
+#ez{position:fixed;right:max(4px,env(safe-area-inset-right,0px));bottom:calc(4px + env(safe-area-inset-bottom,0px));width:60px;height:118px;z-index:50;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ez video,#ez canvas,#ez img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+#ez canvas,#ez img{display:none}
+#ez.pk canvas{display:block}#ez.pk video{opacity:0}
+#ez.still img{display:block}#ez.still video,#ez.still canvas{display:none}
+#ez .em{position:absolute;left:50%;top:38%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(245,165,36,.7);animation:pu 2s infinite;display:grid;place-items:center}
+#ez .em::after{content:"";margin-left:3px;border-left:9px solid #111;border-top:6px solid transparent;border-bottom:6px solid transparent}
+#ez.talk .em::after{margin:0;border:0;width:9px;height:10px;background:linear-gradient(90deg,#111 0 3px,transparent 3px 6px,#111 6px)}
+#ez.talk .em{animation:none}
+@keyframes pu{70%{box-shadow:0 0 0 10px rgba(245,165,36,0)}100%{box-shadow:0 0 0 0 rgba(245,165,36,0)}}
+#ez::after{content:"";position:absolute;inset:-10px -4px -4px -10px}
+@media (min-width:900px){#ez{width:150px;height:300px;right:16px}#ez .em{width:34px;height:34px;margin-left:-17px}}
+@media (min-width:900px) and (max-width:1199px){#ez{width:110px;height:220px}}
+@media (min-width:900px){.s .copy{margin-right:min(150px,8vw)}.s.flip .copy{margin-right:0}.s.flip .vis{margin-right:min(150px,8vw)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1 HERO -->
+<section class="s dk c1" id="hero" data-anim="hero">
+ <div class="bg"><video autoplay muted loop playsinline preload="metadata" poster="/assets/bg-ceiling.jpg"><source src="/assets/bg-ceiling.webm" type="video/webm"><source src="/assets/bg-ceiling.mp4" type="video/mp4"></video></div>
+ <div class="copy">
+  <div class="logo" role="img" aria-label="ClaimTract. Turn your claims into content."><img class="sh" src="/assets/ct-shield.png" alt=""><div class="wm"><img src="/assets/ct-wordmark.png" alt=""><span>Turn your claims into content.</span></div></div>
+  <p class="eb">For <span data-k="stateName">Florida</span> public adjusters</p>
+  <h1><span data-k="firstC"></span>they're already looking for help in <span data-k="city">your city</span>. They're just not looking for you.</h1>
+  <p class="sub">When a <span data-k="cityST">Florida</span> homeowner has a problem, she doesn't search for <span data-k="full">you</span> or “public adjuster near me.” She searches for the problem she's staring at, and she finds everyone but you.</p>
+ </div>
+ <div class="vis"><div class="stage" data-w="330" data-h="300" role="img" aria-label="A homeowner searches her problem and finds a roofer, an attorney and a plumber. Not you.">
+  <div class="hcard" aria-hidden="true" style="position:relative">
+   <div class="sbar"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#5f6368" stroke-width="2.4" fill="none"/><path d="M15 15l6 6" stroke="#5f6368" stroke-width="2.4"/></svg><span class="ty" data-q="My insurance company denied my claim."></span><i class="car"></i></div>
+   <ul class="hl"><li>Roofer</li><li>Attorney</li><li>Plumber</li><li class="nu"><span><span data-k="full">You</span>, Licensed Public Adjuster</span><i>Not you.</i></li></ul>
+   <img class="badge" src="/assets/ct-badge-anim.webp" alt="Free forever: 13-page website, companion app, no credit card">
+  </div>
+ </div></div>
+</section>
+
+<!-- 2 TONIGHT -->
+<section class="s lt" id="tonight" data-anim="search1">
+ <div class="vis"><div class="stage persp" data-w="270" data-h="530" role="img" aria-label="A homeowner searches: AC leaked, hallway floor buckling, bedroom carpet smells musty. She finds an AC company, a flooring company, a restoration company and a lawyer. Not you.">
+  <div class="ph tilt" aria-hidden="true"><div class="sc"><div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div>
+   <div class="sbar"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#5f6368" stroke-width="2.4" fill="none"/><path d="M15 15l6 6" stroke="#5f6368" stroke-width="2.4"/></svg><span class="ty" data-q="AC leaked, hallway floor buckling, bedroom carpet smells musty"></span><i class="car"></i></div>
+   <div class="tabs"><b>All</b><span>Maps</span><span>News</span><span>Images</span></div>
+   <ul class="res">
+    <li><span class="fv" style="background:#1a73e8">A</span><span class="rt"><b>AC Repair 24/7</b><span><em>AC</em>4.8 · Open now</span></span></li>
+    <li><span class="fv" style="background:#7c3aed">F</span><span class="rt"><b>Floor Pros Installers</b><span><em>Flooring</em>4.7 · Open now</span></span></li>
+    <li><span class="fv" style="background:#0f766e">W</span><span class="rt"><b>Water Restoration Co.</b><span><em>Restoration</em>4.6</span></span></li>
+    <li><span class="fv" style="background:#b45309">L</span><span class="rt"><b>Property Claim Law Group</b><span><em>Lawyer</em>4.9</span></span></li>
+    <li class="you"><span class="fv">✓</span><span class="rt"><b style="color:#111"><span data-k="full">You</span></b><span>Licensed Public Adjuster</span></span></li>
+   </ul>
+   <div class="mk" data-a="She finds you." data-b="Next time."><svg viewBox="0 0 120 50"><path d="M4 44 C 40 50, 80 40, 110 8" stroke="#E11D2E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M96 6 L112 6 L110 22" stroke="#E11D2E" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span></span></div>
+  </div></div>
+ </div></div>
+ <div class="copy">
+  <p class="eb">Tonight in <span data-k="city">your city</span></p>
+  <h2>Tonight a homeowner in <span data-k="cityState">your city</span> will find an AC company, a flooring company and a lawyer. Not you.</h2>
+  <p>She'll type, "AC leaked, hallway floor buckling, bedroom carpet smells musty." Nobody she finds will tell her it may be a claim. If she found you first, wouldn't her night go differently?</p>
+  <p class="ff">Free 13-page site. Free forever.</p>
+ </div>
+</section>
+
+<!-- 3 PIVOT -->
+<section class="s dk flip" id="pivot" data-anim="search2">
+ <div class="bg"><video muted loop playsinline preload="none" data-src="/assets/bg/kitchen-night.mp4" poster="/assets/bg/kitchen-night.jpg"></video></div>
+ <div class="vis"><div class="stage persp" data-w="270" data-h="530" role="img" aria-label="A homeowner searches: My insurance company denied my claim. She finds four lawyers. Your name is not showing up yet. Soon.">
+  <div class="ph tilt" aria-hidden="true" style="transform:rotateY(12deg) rotateZ(-2deg)"><div class="sc"><div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div>
+   <div class="sbar"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#5f6368" stroke-width="2.4" fill="none"/><path d="M15 15l6 6" stroke="#5f6368" stroke-width="2.4"/></svg><span class="ty" data-q="My insurance company denied my claim."></span><i class="car"></i></div>
+   <div class="tabs"><b>All</b><span>Maps</span><span>News</span><span>Images</span></div>
+   <ul class="res">
+    <li><span class="fv" style="background:#1a73e8">C</span><span class="rt"><b>Claim Denial Lawyers</b><span><em>Lawyer</em>4.8 · Open now</span></span></li>
+    <li><span class="fv" style="background:#7c3aed">I</span><span class="rt"><b>Insurance Dispute Attorney</b><span><em>Lawyer</em>4.9 · Open now</span></span></li>
+    <li><span class="fv" style="background:#0f766e">P</span><span class="rt"><b>Property Claim Law Group</b><span><em>Lawyer</em>4.7</span></span></li>
+    <li><span class="fv" style="background:#b45309">B</span><span class="rt"><b>Bay Coast Legal</b><span><em>Lawyer</em>4.6</span></span></li>
+    <li class="you"><span class="fv">✓</span><span class="rt"><b style="color:#111"><span data-k="full">You</span>, Licensed Public Adjuster</b><span>Not showing up yet</span></span></li>
+   </ul>
+   <div class="mk" data-a="You'll appear here." data-b="Soon."><svg viewBox="0 0 120 50"><path d="M4 44 C 40 50, 80 40, 110 8" stroke="#E11D2E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M96 6 L112 6 L110 22" stroke="#E11D2E" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span></span></div>
+  </div></div>
+ </div></div>
+ <div class="copy">
+  <p class="eb">You already know the answer</p>
+  <h2>You don't have to become a marketer.</h2>
+  <p>The people who beat you to her didn't know more than you. They were just there when she searched, while you were up on a roof. You don't have time to learn how Google thinks, and you shouldn't have to. You already know what you'd tell her. Isn't that what you do on every doorstep?</p>
+  <p class="big fade">Because you already do the hard part. ClaimTract does the rest.</p>
+ </div>
+</section>
+
+<!-- 4 STEP 1 -->
+<section class="s lt" id="step1" data-anim="upload">
+ <div class="vis"><div class="stage persp" data-w="270" data-h="530" role="img" aria-label="Claim photos from the camera roll are picked one by one, then 8 photos upload.">
+  <div class="ph tilt" aria-hidden="true"><div class="sc"><div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div>
+   <div style="display:flex;justify-content:space-between;padding:4px 14px 6px;font-weight:800;font-size:14px"><span>Recents</span><span style="color:#1a73e8">Select</span></div>
+   <div class="grid"><i style="background-image:url(/assets/claimphotos/ceiling.jpg)"><b></b></i><i style="background-image:url(/assets/claimphotos/roof1.jpg)"><b></b></i><i style="background-image:url(/assets/claimphotos/attic.jpg)"><b></b></i><i style="background-image:url(/assets/claimphotos/ceiling2.jpg)"><b></b></i><i style="background-image:url(/assets/claimphotos/roof2.jpg)"><b></b></i><i style="background-image:url(/assets/claimphotos/house.jpg)"><b></b></i><i style="background-image:url(/assets/claimphotos/roof3.jpg)"><b></b></i><i style="background-image:url(/assets/claimphotos/ceiling3.jpg)"><b></b></i><i style="background-image:url(/assets/claimphotos/roof4.jpg)"><b></b></i><i style="background-image:url(/assets/claimphotos/roof6.jpg)"><b></b></i><i style="background-image:url(/assets/claimphotos/attic2.jpg)"><b></b></i><i style="background-image:url(/assets/claimphotos/roof7.jpg)"><b></b></i></div>
+   <div class="upb"><span class="ul">0 selected</span><em>Upload</em></div>
+  </div></div>
+ </div></div>
+ <div class="copy">
+  <p class="eb">Step 1</p>
+  <h2>Upload your claim photos.</h2>
+  <p>Pick photos from a current or past claim. The ones already on your phone will do. How many claims are sitting in your camera roll right now?</p>
+ </div>
+</section>
+
+<!-- 5 STEP 2 -->
+<section class="s dk flip" id="step2" data-anim="voice">
+ <div class="bg"><video muted loop playsinline preload="none" data-src="/assets/bg/truck-photos.mp4" poster="/assets/bg/truck-photos.jpg"></video></div>
+ <div class="vis"><div class="stage persp" data-w="270" data-h="530" role="img" aria-label="Three claim photos, one at a time, each with a short voice note typed in as it is spoken.">
+  <div class="ph tilt" aria-hidden="true" style="transform:rotateY(12deg) rotateZ(-2deg)"><div class="sc"><div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div>
+   <div class="vph"></div>
+   <div class="vrow"><span class="vn">Photo 1 of 3</span><span class="vt" style="color:#E11D2E">0:00</span></div>
+   <div class="wave"><i></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.35s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.12s"></i><i style="animation-delay:.32s"></i><i style="animation-delay:.22s"></i><i style="animation-delay:.42s"></i><i style="animation-delay:.08s"></i><i style="animation-delay:.28s"></i><i style="animation-delay:.38s"></i><i style="animation-delay:.18s"></i><i style="animation-delay:.48s"></i></div>
+   <div class="vtx"><span class="vty"></span><i class="car"></i></div>
+   <div class="rec"></div>
+  </div></div>
+ </div></div>
+ <div class="copy">
+  <p class="eb">Step 2</p>
+  <h2>Talk about each photo.</h2>
+  <p>Dictate a short voice note about what you're seeing in each photo, the way you'd explain it to the homeowner. About a minute each. Could you do that from the truck?</p>
+  <p class="gl">Your app feeds your website.</p>
+ </div>
+</section>
+
+<!-- 6 STEP 3 -->
+<section class="s lt" id="step3" data-anim="article">
+ <div class="vis"><div class="stage" data-w="460" data-h="420" role="img" aria-label="A 2,000-word article assembles with your name, license and three claim photos, then a Facebook post, an Instagram post and a Google Business post pop out.">
+  <div aria-hidden="true" style="position:relative;width:460px;height:420px">
+   <div class="mon" style="position:absolute;left:10px;top:40px"><div class="scr"><div class="url"><span>yoursite.com/answers/ceiling-stain</span><b class="wc">0 words</b></div>
+    <div class="art"><h4>Why does a ceiling stain keep coming back after you paint over it?</h4><div class="by">By <span data-k="full">You</span> · Licensed Public Adjuster</div>
+     <div class="ph3"><i style="background-image:url(/assets/claimphotos/ceiling.jpg)"></i><i style="background-image:url(/assets/claimphotos/attic.jpg)"></i><i style="background-image:url(/assets/claimphotos/roof3.jpg)"></i></div>
+     <div class="ln"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:96%"></div><div class="ln" style="width:70%"></div></div></div>
+    <div class="neck"></div><div class="foot"></div></div>
+   <div class="post" style="left:0;top:0"><b><i style="background:#1877F2"></i>Facebook</b><p>Ceiling stain back after you painted? Here's why.</p></div>
+   <div class="post" style="right:0;top:110px"><b><i style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"></i>Instagram</b><div class="pi" style="background-image:url(/assets/claimphotos/ceiling2.jpg)"></div></div>
+   <div class="post" style="left:30px;bottom:0"><b><i style="background:#34A853"></i>Google Business</b><p>New answer from <span data-k="full">your office</span>.</p></div>
+  </div>
+ </div></div>
+ <div class="copy">
+  <p class="eb">Step 3</p>
+  <h2>Your words become the page.</h2>
+  <p>A voice note isn't a web page, and nobody has time to write one. But your notes go into the app, and out comes a full article of at least 2,000 words, written in the words homeowners actually type, plus a Facebook post, an Instagram post and a Google Business post, all with your name on them. What would one of those every week do for you?</p>
+  <p class="gl fade">One claim. A dozen ways to be found. Next month, next year, years from now. Keep talking, and your free app keeps publishing.</p>
+ </div>
+</section>
+
+<!-- 7 STEP 4 -->
+<section class="s dk flip" id="step4" data-anim="tree">
+ <div class="bg"><video muted loop playsinline preload="none" data-src="/assets/bg/couch-reading.mp4" poster="/assets/bg/couch-reading.jpg"></video></div>
+ <div class="vis"><div class="stage" data-w="420" data-h="420" role="img" aria-label="Your pillar article in the center, with child articles branching off it one by one.">
+  <div class="tree" aria-hidden="true">
+   <svg viewBox="0 0 420 420"><path d="M210 210 L95 45"/><path d="M210 210 L325 45"/><path d="M210 210 L60 210"/><path d="M210 210 L360 210"/><path d="M210 210 L95 375"/><path d="M210 210 L325 375"/></svg>
+   <div class="pil"><i></i><div><small>PILLAR · 2,000 WORDS</small><b>Why does a ceiling stain keep coming back?</b></div></div>
+   <div class="kid" style="left:10px;top:10px">Can the carrier call it old damage?</div>
+   <div class="kid" style="right:10px;top:10px">What a vent boot leak looks like from the attic</div>
+   <div class="kid" style="left:0;top:170px;width:130px">Should you paint over a stain before you file?</div>
+   <div class="kid" style="right:0;top:170px;width:130px">Granule loss: wear and tear or storm?</div>
+   <div class="kid" style="left:10px;bottom:10px">How long do you have to report a leak?</div>
+   <div class="kid" style="right:10px;bottom:10px">What a reinspection is and when to ask</div>
+  </div>
+ </div></div>
+ <div class="copy">
+  <p class="eb">Step 4</p>
+  <h2>One claim. Endless answers.</h2>
+  <p>Every claim has more than one side: the leak, the denial, the reinspection, the repair. Each facet becomes a child article hanging off your pillar, and there's no limit to how many. How many sides did your last claim have?</p>
+ </div>
+</section>
+
+<!-- 8 STEP 5 -->
+<section class="s lt" id="step5" data-anim="approve">
+ <div class="vis"><div class="stage persp" data-w="270" data-h="530" role="img" aria-label="A draft article with your name and license waits for your OK. One line gets edited, you tap Approve, and it goes live.">
+  <div class="ph tilt" aria-hidden="true"><div class="sc"><div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div>
+   <div class="dr"><span class="tag">Draft · waiting for your OK</span><h4>Why does a ceiling stain keep coming back after you paint over it?</h4><div class="by"><span data-k="full">You</span> · Licensed Public Adjuster · Lic. <span data-k="lic">on file</span></div><div class="im"></div><p>A stain that keeps coming back after it's painted over <mark>usually means water is still getting in</mark> somewhere above it.</p></div>
+   <div class="abar"><span>Edit</span><span class="ap">Approve</span></div>
+   <div class="live">Live ✓</div>
+  </div></div>
+ </div></div>
+ <div class="copy">
+  <p class="eb">Step 5 · Your name, your say</p>
+  <h2>Nothing goes live until you say yes.</h2>
+  <p>Your name and license go on every page, and that's not something you hand to anyone blind. So every article waits for you. Read it, change a line, add what you know, then tap approve. Only then does it go live with your name and license on it. Shouldn't the last word be yours?</p>
+ </div>
+</section>
+
+<!-- 9 CALL -->
+<section class="s lt flip" id="call" data-anim="call">
+ <div class="vis"><div class="stage" data-w="270" data-h="530" role="img" aria-label="Your phone rings with a homeowner calling, while messages stack up from your website, Facebook, Instagram, a referral and Google.">
+  <div class="ring tiltd" aria-hidden="true"><div class="ph"><div class="sc lk"><div class="isl"></div><div class="st"><span>9:41</span><span>5G</span></div>
+   <div class="date">Tuesday</div><div class="clock">9:41</div>
+   <div class="nt call"><i style="background:#34A853">☎</i><div><b>Incoming call</b>Homeowner · <span data-k="city">your city</span></div><span class="bt"><u style="background:#E11D2E"></u><u style="background:#34A853"></u></span></div>
+   <div class="nt"><i style="background:#B4570F">CT</i><div><b>Website chat</b>Is this the adjuster who wrote the ceiling stain page?</div></div>
+   <div class="nt"><i style="background:#1877F2">f</i><div><b>Facebook</b>Saw your post. Can you look at my roof?</div></div>
+   <div class="nt"><i style="background:linear-gradient(45deg,#F58529,#DD2A7B)">IG</i><div><b>Instagram</b>Do you handle water claims?</div></div>
+   <div class="nt"><i style="background:#0f766e">✉</i><div><b>Messages</b>A neighbor shared your page with me.</div></div>
+   <div class="nt"><i style="background:#4285F4">G</i><div><b>Google Business</b>New message about a leak.</div></div>
+  </div></div></div>
+ </div></div>
+ <div class="copy">
+  <p class="eb">The next time she searches</p>
+  <h2>The next homeowner who asks can find your answer.</h2>
+  <p>Nobody can promise you a spot on Google, and we won't. But a homeowner typing her exact problem is looking for exactly what you just approved: a plain answer from a licensed <span data-k="stateName">Florida</span> adjuster, with a name and a number on it. When she finds it, she calls the one who already helped her. If she read your answer at midnight, who do you think she calls in the morning?</p>
+  <p class="gl">Your website feeds you.</p>
+ </div>
+</section>
+
+<!-- 10 STORY VIDEO -->
+<section class="s vid" id="story" data-anim="video">
+ <div class="blur" aria-hidden="true"></div>
+ <video muted loop playsinline preload="none" data-src="/assets/bg/sally-finds-cedric.mp4" poster="/assets/bg/sally-finds-cedric.jpg" aria-label="A homeowner with water coming through her ceiling finds a public adjuster."></video>
+ <p class="cap">She has water coming through her ceiling.</p>
+</section>
+
+<!-- 11 FOUNDER -->
+<section class="s lt who" id="who" data-anim="who">
+ <div class="copy">
+  <p class="eb">Built by one of you</p>
+  <h2>I literally wrote the book on getting found.</h2>
+  <div class="ttabs" role="tablist">
+   <button role="tab" aria-selected="true" data-t="0">Who I am</button>
+   <button role="tab" aria-selected="false" data-t="1">What I noticed</button>
+   <button role="tab" aria-selected="false" data-t="2">Why it matters</button>
+   <button role="tab" aria-selected="false" data-t="3">Why I built this</button>
+  </div>
+  <div class="tpanel" role="tabpanel" aria-live="polite"></div>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+ </div>
+</section>
+
+<!-- 12 YOUR SITE -->
+<section class="s lt" id="site" data-anim="site">
+ <div class="vis"><div class="stage persp" data-w="270" data-h="530" role="img" aria-label="Your personalized site: your name, Public Adjuster, your city, 13 pages ready.">
+  <div class="ph tilt" aria-hidden="true"><div class="sc"><div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div>
+   <div class="sh2"><small>YOUR SITE</small><b data-k="full">Your name</b><span>Public Adjuster · <span data-k="city">your city</span></span></div>
+   <span class="okp">✓ 13 pages ready</span>
+   <ul class="sl">
+    <li><i style="background-image:url(/assets/claimphotos/ceiling.jpg)"></i>Why does a ceiling stain keep coming back after you paint over it?</li>
+    <li><i style="background-image:url(/assets/claimphotos/roof4.jpg)"></i>Can the carrier call a roof leak old damage?</li>
+    <li><i style="background-image:url(/assets/claimphotos/attic.jpg)"></i>What a vent boot leak looks like from the attic</li>
+    <li><i style="background-image:url(/assets/claimphotos/roof3.jpg)"></i>Granule loss: wear and tear or storm?</li>
+    <li><i style="background-image:url(/assets/claimphotos/roof1.jpg)"></i>What a reinspection is and when to ask</li>
+    <li class="mo">+ 8 more pages</li>
+   </ul>
+  </div></div>
+ </div></div>
+ <div class="copy">
+  <p class="big" style="margin-top:0!important">Your app feeds your website. Your website feeds you.</p>
+  <p style="font-weight:700;color:#111">Your first 13 pages are free. Want to see yours?</p>
+  <p style="font-size:14px">On Amazon: <a href="https://a.co/d/0exnVJpZ" target="_blank" rel="noopener" style="color:#9A5300;font-weight:700">Cracking the Matrix</a> · <a href="https://amzn.asia/d/0friLOjP" target="_blank" rel="noopener" style="color:#9A5300;font-weight:700">Sick of Winning</a></p>
+  <a class="go js-go" href="/free/bridge/">See my site →</a>
+  <p class="ff">Free 13-page site. Free forever.</p>
+ </div>
+</section>
+
+<!-- 13 FAQ -->
+<section class="s lt faq" id="faq" data-anim="faq">
+ <div class="copy">
+  <p class="eb">Questions adjusters ask</p>
+  <div class="fqs"></div>
+  <div class="fend"><a class="go js-go" href="/free/bridge/">See my site →</a><p class="ff" style="margin:0">Free 13-page site. Free forever.</p></div>
+ </div>
+</section>
+
+<!-- 14 DOOR -->
+<section class="s dk door flip" id="door" data-anim="door">
+ <div class="bg"><video muted loop playsinline preload="none" data-src="/assets/story-door.mp4" poster="/assets/story-door.jpg"></video></div>
+ <div class="vis"><div class="stage" data-w="270" data-h="530" role="img" aria-label="Your phone lights up with a new lead and a client message.">
+  <div class="ph" aria-hidden="true"><div class="sc lk"><div class="isl"></div><div class="st"><span>2:46</span><span>5G</span></div>
+   <div class="date">Wednesday</div><div class="clock">2:46</div>
+   <div class="nt"><i style="background:#B4570F">CT</i><div><b>New lead · Mike Alvarez</b>Hey <span data-k="first">there</span>, can you call me? There's a stain by the air handler closet I never noticed.</div></div>
+   <div class="nt"><i style="background:#B4570F">CT</i><div><b>Client · Johnson</b>Friday works. Do I need to be home?</div></div>
+  </div></div>
+ </div></div>
+ <div class="copy">
+  <h2>Your site is already built, with your name and license number on it. Want to see it?</h2>
+  <a class="go js-go" href="/free/bridge/">See my site →</a>
+ </div>
+</section>
+
+<!-- Ezekiel -->
+<div id="ez" role="button" tabindex="0" aria-label="Play Ezekiel's video: why I built this">
+ <video id="ezV" muted loop playsinline autoplay preload="auto"></video>
+ <canvas></canvas>
+ <img src="/assets/ezekiel-black.webp" alt="">
+ <span class="em" aria-hidden="true"></span>
+</div>
+
+<script>
+(function(){
+"use strict";
+var A="";
+/* ---------- personalization ---------- */
+var Q=new URLSearchParams(location.search);
+function g(k){return (Q.get(k)||"").trim()}
+var ST={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+var fn=g("fn"),ln=g("ln"),city=g("city"),st=g("st").toUpperCase(),lic=g("lic");
+var stateName=ST[st]||"Florida",stAb=ST[st]?st:"FL";
+var full=(fn+" "+ln).trim();
+var V={first:fn||"there",firstC:fn?fn+", ":"",city:city||"your city",cityST:city?city+", "+stAb:stateName,cityState:city?city+", "+stateName:"your city",full:full||"you",stateName:stateName,lic:lic||"on file"};
+document.querySelectorAll("[data-k]").forEach(function(e){var k=e.getAttribute("data-k");if(V[k]!=null)e.textContent=V[k]});
+var h1=document.querySelector("#hero h1");if(h1&&!fn){var f=h1.firstChild&&h1.querySelector('[data-k="firstC"]');var t=h1.textContent.replace(/^\s*they're/,"They're");h1.textContent=t}
+if(!full){document.querySelectorAll('#hero .sub').forEach(function(p){p.innerHTML=p.innerHTML.replace("search for <span data-k=\"full\">you</span> or","search for your name or")})}
+var keep=["fn","ln","city","st","lic"],qp=[];keep.forEach(function(k){if(g(k))qp.push(k+"="+encodeURIComponent(g(k)))});
+document.querySelectorAll(".js-go").forEach(function(a){a.href="/free/bridge/"+(qp.length?"?"+qp.join("&"):"")});
+
+/* ---------- visible height + fit ---------- */
+var root=document.documentElement,probe=document.createElement("div");
+probe.style.cssText="position:fixed;left:0;top:0;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none";document.body.appendChild(probe);
+function visH(){var a=probe.getBoundingClientRect().height||innerHeight;var b=window.visualViewport?visualViewport.height:innerHeight;return Math.round(Math.min(a,innerHeight,b+2)||a)}
+var lastW=0,lastH=0;
+function size(force){var h=visH(),w=innerWidth;if(!force&&w===lastW&&Math.abs(h-lastH)<60&&h<=lastH)return;lastW=w;lastH=h;root.style.setProperty("--vh",h+"px");root.classList.toggle("sh",w<900&&h<=700);root.classList.toggle("xs",w<900&&h<=600);fitAll()}
+function fitAll(){document.querySelectorAll(".stage").forEach(function(s){var box=s.parentElement,w=+s.dataset.w,h=+s.dataset.h;var bw=box.clientWidth,bh=box.clientHeight;if(!bw||!bh)return;var k=Math.min(bw/w,bh/h);k=Math.min(k,innerWidth>=900?1.35:1.1);s.style.setProperty("--k",Math.max(.2,k).toFixed(3));s.style.width=w+"px";s.style.height=h+"px"})}
+size(true);addEventListener("resize",function(){size(false)});addEventListener("orientationchange",function(){setTimeout(function(){size(true)},250)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitAll()});addEventListener("load",function(){size(true)});
+
+/* ---------- helpers ---------- */
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function T(sec){var t=[];sec._t=t;return function(f,ms){t.push(setTimeout(f,RM?0:ms))}}
+function clear(sec){(sec._t||[]).forEach(clearTimeout);sec._t=[]}
+function type(el,txt,ms,later,done){el.textContent="";var i=0;(function n(){if(i>txt.length){done&&done();return}el.textContent=txt.slice(0,i++);later(n,ms)})()}
+function on(list,cls,gap,later,start){[].forEach.call(list,function(e,i){later(function(){e.classList.add(cls||"on")},(start||0)+i*(gap||300))})}
+function reset(sec){sec.querySelectorAll(".on,.ck,.up,.lit,.gray,.tap,.buzz").forEach(function(e){e.classList.remove("on","ck","up","lit","gray","tap","buzz")})}
+
+var ANIM={
+ hero:function(s,L){var ty=s.querySelector(".ty");type(ty,ty.dataset.q,45,L,function(){on(s.querySelectorAll(".hl li"),"on",380,L,200)})},
+ search1:function(s,L){srch(s,L)},search2:function(s,L){srch(s,L)},
+ upload:function(s,L){var c=s.querySelectorAll(".grid i"),pick=[0,1,2,3,4,6,8,10],n=0,u=s.querySelector(".ul");pick.forEach(function(i,j){L(function(){c[i].classList.add("ck");u.textContent=(++n)+" selected"},300+j*260)});L(function(){pick.forEach(function(i,j){L(function(){c[i].classList.add("up")},j*120)});u.textContent="Uploading…"},300+pick.length*260+300);L(function(){u.textContent="8 photos uploaded ✓"},300+pick.length*260+300+pick.length*120+900)},
+ voice:function(s,L){var P=[["ceiling.jpg","Stain on the bedroom ceiling, right under the AC closet. It's been painted over once and it came back."],["attic.jpg","From the attic you can see daylight around the vent boot. That's where the water's getting in."],["roof3.jpg","Lifted shingles on the north slope, and the granules are gone right where they lifted."]],ph=s.querySelector(".vph"),vn=s.querySelector(".vn"),vt=s.querySelector(".vt"),tx=s.querySelector(".vty");var i=0;(function nx(){var p=P[i%3];ph.style.backgroundImage="url("+A+"/assets/claimphotos/"+p[0]+")";vn.textContent="Photo "+(i%3+1)+" of 3";var sec=0;var tm=setInterval(function(){vt.textContent="0:"+String(++sec).padStart(2,"0")},1000);s._t.push(tm);type(tx,p[1],38,L,function(){clearInterval(tm);i++;if(i<6)L(nx,1300)})})()},
+ article:function(s,L){var wc=s.querySelector(".wc"),n=0;var tm=setInterval(function(){n=Math.min(2000,n+47);wc.textContent=n.toLocaleString()+" words";if(n>=2000)clearInterval(tm)},40);s._t.push(tm);on(s.querySelectorAll(".ph3 i"),"on",300,L,300);on(s.querySelectorAll(".art .ln"),"on",250,L,900);on(s.querySelectorAll(".post"),"on",450,L,2200);L(function(){s.classList.add("in")},3600)},
+ tree:function(s,L){on(s.querySelectorAll(".tree path"),"on",280,L,300);on(s.querySelectorAll(".kid"),"on",280,L,500)},
+ approve:function(s,L){L(function(){s.querySelector("mark").classList.add("on")},900);L(function(){s.querySelector(".ap").classList.add("tap")},2300);L(function(){s.querySelector(".ap").classList.remove("tap");s.querySelector(".live").classList.add("on")},2600)},
+ call:function(s,L){var r=s.querySelector(".ring");r.classList.add("tiltd");L(function(){r.classList.add("buzz")},300);L(function(){r.classList.remove("tiltd")},1400);on(s.querySelectorAll(".nt"),"on",420,L,1800)},
+ video:function(s){var v=s.querySelector("video");if(v.dataset.src&&!v.src)v.src=v.dataset.src;var p=v.play();p&&p.catch&&p.catch(function(){})},
+ site:function(s,L){on(s.querySelectorAll(".sl li"),"on",260,L,300)},
+ door:function(s,L){on(s.querySelectorAll(".nt"),"on",700,L,500)},
+ who:function(){},faq:function(){}
+};
+function srch(s,L){var ty=s.querySelector(".ty"),li=s.querySelectorAll(".res li"),you=s.querySelector(".you"),mk=s.querySelector(".mk"),sp=mk.querySelector("span");
+ type(ty,ty.dataset.q,40,L,function(){var base=[].slice.call(li,0,li.length-1);on(base,"on",350,L,250);var t0=250+base.length*350+400;
+  L(function(){you.classList.add("on","lit");sp.textContent=mk.dataset.a;mk.classList.add("on")},t0);
+  L(function(){you.classList.remove("lit");you.classList.add("gray");mk.classList.remove("on")},t0+1900);
+  L(function(){sp.textContent=mk.dataset.b;mk.classList.add("on")},t0+2400);
+  L(function(){s.classList.add("in")},t0+2600)})}
+
+/* ---------- run animations when a section is on screen ---------- */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var s=e.target;if(e.isIntersecting&&e.intersectionRatio>=.5){if(s._on)return;s._on=1;clear(s);reset(s);s.classList.remove("in");var bv=s.querySelector(".bg video");if(bv){if(bv.dataset.src&&!bv.src)bv.src=bv.dataset.src;var p=bv.play();p&&p.catch&&p.catch(function(){})}var f=ANIM[s.dataset.anim];var L=T(s);f&&f(s,L);if(!/hero|search|article/.test(s.dataset.anim))L(function(){s.classList.add("in")},600)}else if(!e.isIntersecting||e.intersectionRatio<.15){if(!s._on)return;s._on=0;clear(s);var bv2=s.querySelector(".bg video");bv2&&bv2.pause&&s.id!=="hero"&&bv2.pause();if(s.id==="story"){var vv=s.querySelector("video");vv.pause()}}})},{threshold:[0,.15,.5]});
+document.querySelectorAll(".s").forEach(function(s){io.observe(s)});
+
+/* ---------- founder tabs ---------- */
+var W=[["Who I am.","I spent 17 years as a Florida public adjuster. I've been building weapons of mass production since 1988, so leads were never my problem, and neither was finding homeowners with claims."],["What I noticed.","Most public adjusters aren't marketers. They have no clue how to get found, so they end up doing what they have to do to get leads."],["Why it matters.","Then the carriers started putting a cover page in every homeowner's yearly declarations, saying they'd never need a public adjuster. That's how hard our profession gets buried. I think it's unfair, and this is my small piece of bringing fairness back."],["Why I built this.","I wrote two books on getting found, and they're on Amazon. But books don't get you found. So I built you an app that makes it stupidly simple to get found on Google, even when the people who need you have no idea what you are."]];
+var tp=document.querySelector(".tpanel"),tb=document.querySelectorAll(".ttabs button"),dots=document.querySelectorAll(".dots i");
+function show(i){tb.forEach(function(b,j){b.setAttribute("aria-selected",j===i?"true":"false")});dots.forEach(function(d,j){d.classList.toggle("on",j===i)});tp.innerHTML="<b>"+W[i][0]+"</b> "+W[i][1]}
+tb.forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.t)})});show(0);
+var sx=null;tp.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});tp.addEventListener("touchend",function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;var cur=[].findIndex.call(tb,function(b){return b.getAttribute("aria-selected")==="true"});if(Math.abs(dx)>40)show(Math.max(0,Math.min(3,cur+(dx<0?1:-1))));sx=null},{passive:true});
+
+/* ---------- FAQ ---------- */
+var F=[["Is it really free?","Yes. Your 13-page starter site is freemium, free forever, with no credit card. Why not see yours first?"],["Do I have to write anything?","No. You talk over your claim photos for a few seconds each, and the app writes the pages. Can you talk for 30 seconds?"],["Will my homeowner's name show up online?","Never. Names and addresses stay out of every page, and nothing goes live until you approve it. Wouldn't you want that control?"],["Do I have to give up referrals?","No. Keep what works; just stop depending on it. Your site gives homeowners a second road to you that runs while you work. What if your phone rang anyway?"],["Will anyone tell me how to run my claims?","Never. ClaimTract only helps you get found. Your claims, your analysis and your calls stay yours. Isn't that how it should be?"],["Will this get me found on Google?","Nobody can promise a ranking. What we can promise is this: every page answers one question homeowners have been searching for years. Once Google indexes it, Google knows you have the answer and starts showing your page to the people asking. Want to be the answer?"],["How fast is it?","Your site is built from your state license record in about ten minutes. Why not share it today?"],["What if I don't like something?","Edit anything, any time. Nothing goes live without your yes. Want to look first?"],["Does it work on my phone?","It's a website and an app on your phone at the same time. Want to see it on yours?"]];
+var fq=document.querySelector(".fqs");fq.innerHTML=F.map(function(x,i){return '<div class="fq"><button type="button" aria-expanded="false" aria-controls="fa'+i+'">'+x[0]+'</button><div class="a" id="fa'+i+'">'+x[1]+'</div></div>'}).join("");
+fq.querySelectorAll(".fq button").forEach(function(b){b.addEventListener("click",function(){var it=b.parentElement,op=it.classList.contains("op");fq.querySelectorAll(".fq").forEach(function(o){o.classList.remove("op");o.querySelector("button").setAttribute("aria-expanded","false")});if(!op){it.classList.add("op");b.setAttribute("aria-expanded","true");setTimeout(function(){it.scrollIntoView({block:"nearest",behavior:"smooth"})},30)}})});
+
+/* ---------- Ezekiel ---------- */
+var ez=document.getElementById("ez"),v=document.getElementById("ezV"),cv=ez.querySelector("canvas");
+var UA=navigator.userAgent,saf=/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(UA)||/iP(hone|ad|od)/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+var SRC=saf?{loop:A+"/assets/ezekiel-loop-packed.mp4",intro:A+"/assets/ezekiel-intro-packed.mp4"}:{loop:A+"/assets/ezekiel-loop.webm",intro:A+"/assets/ezekiel-intro.webm"};
+v.crossOrigin="anonymous";v.src=SRC.loop;var pp=v.play();pp&&pp.catch&&pp.catch(function(){});
+if(saf){var cx=cv.getContext("2d"),oc=document.createElement("canvas"),ox=oc.getContext("2d",{willReadFrequently:true}),bad=0;
+ ez.classList.add("pk");
+ (function draw(){requestAnimationFrame(draw);if(v.readyState<2||!v.videoWidth)return;var W2=v.videoWidth,H2=v.videoHeight>>1,k=Math.min(1,260/W2),w=Math.round(W2*k),h=Math.round(H2*k);if(cv.width!==w){cv.width=w;cv.height=h;oc.width=w;oc.height=h*2}
+  try{ox.drawImage(v,0,0,w,h*2);var a=ox.getImageData(0,0,w,h),b=ox.getImageData(0,h,w,h),p=a.data,q=b.data;for(var i=0;i<p.length;i+=4)p[i+3]=q[i];cx.putImageData(a,0,0)}catch(e){if(++bad>3){ez.classList.remove("pk");ez.classList.add("still")}}})()}
+v.addEventListener("error",function(){ez.classList.add("still")});
+var talking=false;
+function toggle(){if(!talking){talking=true;ez.classList.add("talk");v.src=SRC.intro;v.loop=false;v.muted=false;var p=v.play();p&&p.catch&&p.catch(function(){v.muted=true;v.play()})}else{talking=false;ez.classList.remove("talk");v.muted=true;v.loop=true;v.src=SRC.loop;v.play()}}
+v.addEventListener("ended",function(){if(talking)toggle()});
+ez.addEventListener("click",toggle);ez.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
+})();
+</script>
+</body>
+</html>
