@@ -29,7 +29,7 @@
     function bar(c) {
       if (document.getElementById('ct_cb_banner')) return;
       var d = document.createElement('a'); d.id = 'ct_cb_banner'; d.href = c.url; d.textContent = 'Your adjuster took your claim. Open your claim binder';
-      d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:99999;background:#0F766E;color:#fff;font:700 15px Inter,system-ui,sans-serif;text-align:center;padding:14px 12px;border-radius:14px;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.3)';
+      d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:99999;background:#17212B;color:#fff;font:700 15px Inter,system-ui,sans-serif;text-align:center;padding:14px 12px;border-radius:14px;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.3)';
       document.body.appendChild(d);
     }
     function check(first) {
@@ -41,6 +41,26 @@
       }).catch(function () {});
     }
     check(true); setInterval(function () { if (!seen && !document.hidden) check(false); }, 20000);
+  } catch (e) {}
+})();
+</script>
+<script>
+/* Missing adjuster photo (Dec 8): a round headshot that fails to load shows the adjuster's initials on a gold circle instead of broken-image text. */
+(function () {
+  try {
+    var done = {};
+    function nm() { var a = document.querySelectorAll('img[alt]'); for (var k = 0; k < a.length; k++) { var t = (a[k].getAttribute('alt') || '').trim(); if (t && !/verified|claimtract|assistant/i.test(t)) return t } return (document.title || '').split(/[-|·:]/)[0] }
+    function ini(t) { var w = String(t || '').replace(/,.*$/, '').replace(/\b(PA|Jr\.?|Sr\.?|III|II)\b/g, '').trim().split(/\s+/).filter(Boolean); return ((w[0] || '?').charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : '')).toUpperCase() }
+    function svg(t) { var i = ini(t); if (!done[i]) done[i] = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#F5A524"/><text x="50" y="50" dy=".35em" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="' + (i.length > 1 ? 40 : 46) + '" fill="#111111">' + i + '</text></svg>'); return done[i] }
+    function fix(i) {
+      if (!i || i.tagName !== 'IMG' || /^data:/.test(i.src) || /assistant|ct-shield|poster|\/card\//.test(i.getAttribute('src') || '')) return;
+      var r = parseFloat(getComputedStyle(i).borderTopLeftRadius) || 0, w = i.getBoundingClientRect().width || parseFloat(i.style.width) || 0;
+      if (!(r > 0 && (w === 0 || r >= w * 0.4)) && !/headshot/.test(i.getAttribute('src') || '')) return;
+      i.src = svg(i.getAttribute('alt') || nm());
+    }
+    document.addEventListener('error', function (e) { fix(e.target) }, true);
+    function scan() { [].forEach.call(document.images, function (i) { if (i.complete && i.naturalWidth === 0 && i.getAttribute('src')) fix(i) }) }
+    document.addEventListener('DOMContentLoaded', scan); addEventListener('load', scan);
   } catch (e) {}
 })();
 </script>
@@ -76,9 +96,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F6F5F1}
-a{color:#0F766E}a:hover{color:#0B5A54}
+a{color:#17212B}a:hover{color:#000}
 button{font-family:inherit}
-textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#0F766E!important;box-shadow:0 0 0 2px rgba(15,118,110,.15)}
+textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#17212B!important;box-shadow:0 0 0 2px rgba(245,165,36,.35)}
 @keyframes ctDot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 @keyframes ctPulse{0%,100%{box-shadow:0 0 0 0 rgba(20,184,166,.55)}50%{box-shadow:0 0 0 8px rgba(20,184,166,0)}}
 @keyframes ctBar{from{width:0}to{width:100%}}
@@ -287,7 +307,7 @@ Public Adjuster</a>
 <div style="align-self:flex-end;max-width:88%;background:{{cP}};color:#FFFFFF;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:14px;animation:ctIn 0.35s ease both">{{it.t}}</div>
 </sc-if>
 <sc-if value="{{it.sys}}" hint-placeholder-val="{{ false }}">
-<div style="align-self:center;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:{{cPd}};background:#E6F2F0;border-radius:12px;padding:3px 10px 3px 3px;animation:ctIn 0.35s ease both"><img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:20px;height:20px;border-radius:10px;object-fit:cover;display:block">{{it.t}}</div>
+<div style="align-self:center;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:{{cPd}};background:{{cT}};border-radius:12px;padding:3px 10px 3px 3px;animation:ctIn 0.35s ease both"><img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:20px;height:20px;border-radius:10px;object-fit:cover;display:block">{{it.t}}</div>
 </sc-if>
 <sc-if value="{{it.ced}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:ctIn 0.35s ease both">
@@ -382,7 +402,7 @@ Public Adjuster</a>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
-const THEMES = [["Teal", "#0F766E", "#14B8A6", "#06201D", "#5EEAD4", "#0F5F59", "#0F2E2B", "#E6F2F0"], ["Blue", "#1D4ED8", "#60A5FA", "#0B1B3A", "#93C5FD", "#1E3A8A", "#0F1E3D", "#E7EEFD"], ["Green", "#15803D", "#4ADE80", "#052E16", "#86EFAC", "#166534", "#0D2B18", "#E7F6EC"], ["Red", "#B91C1C", "#F87171", "#3B0A0A", "#FCA5A5", "#991B1B", "#3A1212", "#FDECEC"], ["Purple", "#6D28D9", "#A78BFA", "#1E0B47", "#C4B5FD", "#5B21B6", "#24133F", "#F0EBFD"], ["Orange", "#C2410C", "#FB923C", "#3B1604", "#FDBA74", "#9A3412", "#3A1A0B", "#FDF0E7"], ["Gold", "#1F2937", "#F59E0B", "#1F1300", "#FCD34D", "#111827", "#2A2410", "#F3F4F6"]];
+const THEMES = [["Brand", "#17212B", "#F5A524", "#111111", "#F5A524", "#17212B", "#0F161D", "#FBF3E2"], ["Teal", "#0F766E", "#14B8A6", "#06201D", "#5EEAD4", "#0F5F59", "#0F2E2B", "#E6F2F0"], ["Blue", "#1D4ED8", "#60A5FA", "#0B1B3A", "#93C5FD", "#1E3A8A", "#0F1E3D", "#E7EEFD"], ["Green", "#15803D", "#4ADE80", "#052E16", "#86EFAC", "#166534", "#0D2B18", "#E7F6EC"], ["Red", "#B91C1C", "#F87171", "#3B0A0A", "#FCA5A5", "#991B1B", "#3A1212", "#FDECEC"], ["Purple", "#6D28D9", "#A78BFA", "#1E0B47", "#C4B5FD", "#5B21B6", "#24133F", "#F0EBFD"], ["Orange", "#C2410C", "#FB923C", "#3B1604", "#FDBA74", "#9A3412", "#3A1A0B", "#FDF0E7"], ["Gold", "#1F2937", "#F59E0B", "#1F1300", "#FCD34D", "#111827", "#2A2410", "#F3F4F6"]];
 const ROT_MS = 12000;
 const AI_URL = "/api/esther/homeowner";
 const AI_SPEAK = "/api/esther/homeowner/speak";
@@ -718,7 +738,7 @@ class Component extends DCLogic {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.pickFile(); return; }
     navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then((stream) => {
       const btn = 'flex:1;min-height:44px;border:0;border-radius:10px;font:700 15px Inter,sans-serif;cursor:pointer';
-      const d = this.camPanel('<video autoplay playsinline muted style="width:100%;border-radius:10px;background:#000;display:block;aspect-ratio:4/3;object-fit:cover"></video><div style="display:flex;gap:8px;margin-top:10px"><button data-c="x" style="' + btn + ';background:#F4F6F5;color:#17212B">Cancel</button><button data-c="snap" style="' + btn + ';background:#0F766E;color:#FFFFFF">Take picture</button></div>');
+      const d = this.camPanel('<video autoplay playsinline muted style="width:100%;border-radius:10px;background:#000;display:block;aspect-ratio:4/3;object-fit:cover"></video><div style="display:flex;gap:8px;margin-top:10px"><button data-c="x" style="' + btn + ';background:#F4F6F5;color:#17212B">Cancel</button><button data-c="snap" style="' + btn + ';background:#17212B;color:#FFFFFF">Take picture</button></div>');
       const v = d.querySelector('video'); v.srcObject = stream;
       const stop = () => { try { stream.getTracks().forEach((t) => t.stop()); } catch (e) {} d.remove(); };
       d.addEventListener('click', (e) => { const c = e.target.closest('[data-c]'); if (!c) return;
@@ -941,8 +961,8 @@ class Component extends DCLogic {
       ntOn: (this._ntT || (this._ntT = setTimeout(() => { if (!this.state.ntOpen) this.setState({ ntGone: true }); }, 3000)), !GUIDE && !s.ntGone && !(s.thread || []).some((m) => m && m.me)), ntOpen: !!s.ntOpen, ntExp: s.ntOpen ? 'true' : 'false', ntTog: () => this.setState({ ntOpen: !this.state.ntOpen }), optOut: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), optTog: () => { try { const on = localStorage.getItem('ct_noimprove') !== '1'; localStorage.setItem('ct_noimprove', on ? '1' : '0'); } catch (e) {} this.setState({ optT: Date.now() }); }, typing: !!s.typing, notTyping: !s.typing, busy: !!s.busy, ready: !s.busy, barOp: s.busy ? '0.45' : '1',
       setSoft: () => this.setState({ soft: true }),
       setSnap: () => this.setState({ soft: false }),
-      softBd: s.soft ? '#0F766E' : '#D5D9DD', softBg: s.soft ? '#E6F2F0' : '#FFFFFF',
-      snapBd: s.soft ? '#D5D9DD' : '#0F766E', snapBg: s.soft ? '#FFFFFF' : '#E6F2F0',
+      softBd: s.soft ? '#17212B' : '#D5D9DD', softBg: s.soft ? '#FBF3E2' : '#FFFFFF',
+      snapBd: s.soft ? '#D5D9DD' : '#17212B', snapBg: s.soft ? '#FFFFFF' : '#FBF3E2',
       hdPad: CH ? 'calc(4px + env(safe-area-inset-top,0px)) 10px 4px' : 'calc(12px + env(safe-area-inset-top,0px)) 14px 12px',
       photo: CH ? '34px' : '64px',
       hdGap: CH ? '9px' : '12px',
@@ -980,9 +1000,9 @@ class Component extends DCLogic {
         };
       }),
       shares: ([
-        { label: 'Text', bg: '#34C759', d: 'M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.2A8 8 0 1 1 21 12zM8 11h8M8 14h5' },
-        { label: 'WhatsApp', bg: '#25D366', d: 'M16 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3a2 2 0 0 1-2-2v-1M3 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8l-4 3v-3H5a2 2 0 0 1-2-2z' },
-        { label: 'Facebook', bg: '#1877F2', d: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M15 14.5a6 6 0 0 1 6 5.5' },
+        { label: 'Text', d: 'M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.2A8 8 0 1 1 21 12zM8 11h8M8 14h5' },
+        { label: 'WhatsApp', d: 'M16 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3a2 2 0 0 1-2-2v-1M3 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8l-4 3v-3H5a2 2 0 0 1-2-2z' },
+        { label: 'Facebook', d: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M15 14.5a6 6 0 0 1 6 5.5' },
         { label: 'Email', d: 'M3 6h18v12H3zM3 7l9 6 9-6' },
         { label: 'Copy link', d: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1' }
       ]).map((x) => ({ label: x.label, d: x.d, bg: x.bg || THEMES[s.theme || 0][1], go: () => ctShare(x.label) }))
@@ -998,7 +1018,7 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);}cat
 </script>
 <style>.ctGuide button[aria-label="Share"],.ctGuide button[aria-label*="ideo"],.ctGuide .ctPopBtn{display:none!important}</style>
 <script>/* guide header */(function(){try{var gg=new URLSearchParams(location.search).get("guide");if(gg!=="build"&&gg!=="sales")return;var go=function(){var f=function(n){if(n.nodeType===3){if(n.nodeValue.indexOf("Cedric Moore, PA")>=0)n.nodeValue=n.nodeValue.replace("Cedric Moore, PA","ClaimTract")}else if(n.nodeType===1){for(var i=0;i<n.childNodes.length;i++)f(n.childNodes[i])}};f(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(f);if(m.type==="characterData")f(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true})};if(document.body)go();else document.addEventListener("DOMContentLoaded",go)}catch(e){}})();</script>
-<style id="ct-fb-css">.ctfb{display:flex;gap:0;align-self:flex-start;margin:-3px 0 0 32px}.ctfb button{width:40px;height:40px;border:0;background:none;color:#7C8894;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}.ctfb button svg{width:15px;height:15px;pointer-events:none}.ctfb button.on{color:#B45309}.ctfb button.on svg{fill:currentColor}.ctfb button:focus-visible{outline:2px solid #0F766E;outline-offset:-4px}</style>
+<style id="ct-fb-css">.ctfb{display:flex;gap:0;align-self:flex-start;margin:-3px 0 0 32px}.ctfb button{width:40px;height:40px;border:0;background:none;color:#7C8894;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}.ctfb button svg{width:15px;height:15px;pointer-events:none}.ctfb button.on{color:#B45309}.ctfb button.on svg{fill:currentColor}.ctfb button:focus-visible{outline:2px solid #17212B;outline-offset:-4px}</style>
 <script>/* Dec 2 (North Star 21.12, note 20261202-2000): under every assistant reply a tiny row: copy, play out loud on tap only, thumbs up, thumbs down. A thumb rates the reply it sits under (21.11). */
 (function () {
   var Q = new URLSearchParams(location.search); if (Q.get('guide') === 'build' || Q.get('guide') === 'sales') return;
