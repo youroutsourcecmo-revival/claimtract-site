@@ -3,7 +3,7 @@
    "Talk" is the phone's own speech recognition; the button is not drawn where the phone has none. */
 (function () {
   'use strict';
-  var CSS = '#ct-rate{position:fixed;inset:auto 0 0 0;z-index:2147483000;max-height:100%;overflow:auto;background:#fff;color:#111;border-top:1px solid #ddd;border-radius:16px 16px 0 0;padding:12px 16px;box-shadow:0 -8px 30px rgba(0,0,0,.2);font:14px/1.4 system-ui}' +
+  var CSS = '#ct-rate{position:fixed;inset:auto 0 0 0;z-index:2147483000;max-height:calc(100% - env(safe-area-inset-top,0px));overflow:auto;background:#fff;color:#111;border-top:1px solid #ddd;border-radius:16px 16px 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.2);font:14px/1.4 system-ui}' +
     '#ct-rate h3{margin:0 0 8px;font-size:16px}#ct-rate p{margin:8px 0;font-size:14px}#ct-rate .r{display:flex;gap:8px;align-items:center}' +
     '#ct-rate button{height:40px;min-width:44px;padding:0 12px;border:1px solid #bbb;border-radius:10px;background:#fff;color:#111;font:600 14px system-ui}' +
     '#ct-rate button[aria-pressed=true]{background:#F5A524;border-color:#F5A524}#ct-rate .st{font-size:16px}' +

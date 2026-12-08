@@ -100,7 +100,7 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#0F
 <div aria-hidden="true" style="position:fixed;left:50%;top:44px;width:100%;max-width:480px;transform:translateX(-50%);z-index:40;pointer-events:none"><img src="/assets/card/ah-poster.jpg" alt="" style="width:100%;display:block;transform-origin:calc(100% - 60px) -26px;animation:ctGenie 0.75s cubic-bezier(.55,0,.75,.2) forwards"></div>
 </sc-if>
 <sc-if value="{{credOn}}" hint-placeholder-val="{{ false }}">
-<div style="position:fixed;inset:0;z-index:60;background:rgba(6,10,14,0.7);display:flex;align-items:flex-start;justify-content:center;padding:50px 10px 10px;animation:ctFade 0.2s ease both">
+<div style="position:fixed;inset:0;z-index:60;background:rgba(6,10,14,0.7);display:flex;align-items:flex-start;justify-content:center;padding:max(50px,calc(env(safe-area-inset-top,0px) + 10px)) 10px 10px;animation:ctFade 0.2s ease both">
 <div role="dialog" aria-label="Who sent this" style="width:100%;max-width:400px;background:#FFFFFF;border-radius:14px;padding:12px;box-sizing:border-box;animation:ctIn 0.25s ease both;color:#17212B">
 <div style="display:flex;align-items:center;gap:10px">
 <img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid {{cP}};flex:none">
@@ -115,9 +115,9 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#0F
 </div>
 </sc-if>
 <sc-if value="{{vmOn}}" hint-placeholder-val="{{ false }}">
-<div style="position:fixed;inset:0;z-index:60;background:rgba(6,10,14,0.82);display:flex;align-items:flex-start;justify-content:center;padding:56px 0 12px;animation:ctFade 0.2s ease both">
+<div style="position:fixed;inset:0;z-index:60;background:rgba(6,10,14,0.82);display:flex;align-items:flex-start;justify-content:center;padding:max(56px,calc(env(safe-area-inset-top,0px) + 10px)) 0 12px;animation:ctFade 0.2s ease both">
 <div role="dialog" aria-label="Videos" style="width:100%;max-width:480px;background:#17212B;overflow:hidden;transform-origin:calc(100% - 60px) -40px;animation:{{vmAnim}}">
-<div style="display:flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;color:#FFFFFF"><div style="flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{vmTitle}}</div><button onClick="{{vmClose}}" aria-label="Close" style="flex:none;width:36px;height:36px;border:0;background:transparent;color:#FFFFFF;font-size:20px;cursor:pointer">&#x2715;</button></div>
+<div style="display:flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;color:#FFFFFF"><div style="flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{vmTitle}}</div><button onClick="{{vmClose}}" aria-label="Close" style="flex:none;width:40px;height:40px;border:0;background:transparent;color:#FFFFFF;font-size:20px;cursor:pointer">&#x2715;</button></div>
 <sc-if value="{{vmAh}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls autoPlay playsInline onPlay="{{vidPlay}}" style="width:100%;aspect-ratio:16/9;display:block;background:#000"></video></sc-if>
 <sc-if value="{{vmPa}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/pa.mp4" poster="/assets/card/pa-poster.jpg" controls autoPlay playsInline onPlay="{{vidPlay}}" style="width:100%;aspect-ratio:16/9;display:block;background:#000"></video></sc-if>
 <button onClick="{{vmSwap}}" style="width:100%;min-height:40px;border:0;background:{{cL}};color:{{cLt}};font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="{{cLt}}" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>{{vmOther}}</button>
@@ -943,7 +943,7 @@ class Component extends DCLogic {
       setSnap: () => this.setState({ soft: false }),
       softBd: s.soft ? '#0F766E' : '#D5D9DD', softBg: s.soft ? '#E6F2F0' : '#FFFFFF',
       snapBd: s.soft ? '#D5D9DD' : '#0F766E', snapBg: s.soft ? '#FFFFFF' : '#E6F2F0',
-      hdPad: CH ? '4px 10px' : '12px 14px',
+      hdPad: CH ? 'calc(4px + env(safe-area-inset-top,0px)) 10px 4px' : 'calc(12px + env(safe-area-inset-top,0px)) 14px 12px',
       photo: CH ? '34px' : '64px',
       hdGap: CH ? '9px' : '12px',
       nmGap: CH ? '0px' : '3px',
