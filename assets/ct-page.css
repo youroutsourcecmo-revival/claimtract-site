@@ -420,3 +420,6 @@ body.pvmode #pv .own{display:none!important}body.pvmode #pv{border:0!important;b
 .pv .hsw+.sec.trs{padding-top:86px}
 @media(min-width:701px){.pv .team.cta-art .vsel{max-width:calc(100% - 160px)}.pv .hsw+.sec.team{padding-top:60px}}
 @media(max-width:700px){.pv .hsc{right:16px;top:-46px;width:92px;height:92px}.pv .hsci span,.pv .hsc .ctp-ini{font-size:31px!important}.pv .addhc{outline-offset:-8px}.pv .addhc em{font-size:10px;bottom:-10px;padding:4px 8px}.pv .team .tk,.pv .team .vt{padding-right:104px}.pv .hsw+.sec.trs{padding-top:64px}.pv .hsw+.sec.team{padding-top:56px}.pv .hsw+.sec.team .tk{padding-right:0}.pv .hero2 .cta>.wv{max-width:calc(100% - 104px)}}
+/* Density pass (Dec 8): phone text at least 13px, controls at most 40px, page headings not oversized */
+@media(max-width:700px){.free-tag{font-size:13px;letter-spacing:.06em;padding:6px 10px}.steps div{font-size:13px;letter-spacing:.04em;padding:8px 10px}section.step>h2{font-size:22px}section.step .btn{font-size:15px;padding:0 22px;min-height:40px;height:40px;box-shadow:none}.pv .tk,.ans-lb,.ans-sa>b{font-size:13px!important;letter-spacing:.08em!important}.lpv-cap{font-size:13px}}
+@media(max-width:360px){header.top .ct-tagline{display:none}header.top .free-tag{flex:0 1 auto;min-width:0;letter-spacing:0;padding:5px 7px;text-align:center;line-height:1.15}}

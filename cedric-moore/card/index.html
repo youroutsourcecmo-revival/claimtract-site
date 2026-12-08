@@ -148,13 +148,13 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#17
 <div style="position:sticky;top:0;z-index:6;background:{{pageBg}};box-shadow:{{dockShadow}}">
 <div style="background:#17212B;color:#FFFFFF;padding:{{hdPad}};display:flex;flex-direction:column;gap:8px;transition:padding 0.55s cubic-bezier(.4,0,.2,1)">
 <sc-if value="{{sallyShow}}" hint-placeholder-val="{{ true }}">
-<div style="font-size:12px;color:#C9D1D9">Sally shared this with you</div>
+<div style="font-size:13px;color:#C9D1D9">Sally shared this with you</div>
 </sc-if>
 <sc-if value="{{preChat}}" hint-placeholder-val="{{ true }}">
 <div class="ctHdRow" style="display:flex;gap:{{hdGap}};align-items:center">
 <img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:{{photo}};height:{{photo}};border-radius:50%;object-fit:cover;border:2px solid {{cA}};flex:none;transition:width 0.55s cubic-bezier(.4,0,.2,1),height 0.55s cubic-bezier(.4,0,.2,1)">
 <div style="display:flex;flex-direction:column;gap:{{nmGap}};min-width:0">
-<div style="display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0"><span style="font-size:{{nmSize}};font-weight:700">Cedric Moore</span><span style="font-size:11px;color:#9FB0BC;overflow:hidden;text-overflow:ellipsis">FL Lic. #{{lic}}</span></div>
+<div style="display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0"><span style="font-size:{{nmSize}};font-weight:700">Cedric Moore</span><span style="font-size:13px;color:#9FB0BC;overflow:hidden;text-overflow:ellipsis">FL Lic. #{{lic}}</span></div>
 <a href="#verify" onClick="{{credOpenA}}" style="display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:{{cBd}};border:1px solid {{cA}};color:{{cA}};border-radius:14px;padding:{{bdPad}};font-size:{{bdSize}};font-weight:600;text-decoration:none;white-space:nowrap">
 <img src="/assets/ct-shield.png" alt="ClaimTract verified" style="width:19px;height:21px;display:block;flex:none">
 Public Adjuster</a>
@@ -181,9 +181,9 @@ Public Adjuster</a>
 <div class="ctBelow" style="position:relative;margin-top:0px;display:flex;align-items:stretch;background:{{cL}};border-radius:{{lipRadius}};overflow:hidden;box-shadow:{{lipShadow}}">
 <sc-if value="{{barEven}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:absolute;left:0;top:0;height:1px;background:{{cLt}};animation:ctBar {{rotSecs}} linear both"></div></sc-if>
 <sc-if value="{{barOdd}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position:absolute;left:0;top:0;height:1px;background:{{cLt}};animation:ctBar {{rotSecs}} linear both"></div></sc-if>
-<button onClick="{{swap}}" style="flex:1;min-width:0;min-height:30px;border:0;background:transparent;color:{{cLt}};font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;padding:0 4px">
+<button onClick="{{swap}}" style="flex:1;min-width:0;min-height:36px;border:0;background:transparent;color:{{cLt}};font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;padding:0 4px">
 <svg width="12" height="12" viewBox="0 0 24 24" fill="{{cLt}}" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg><sc-if value="{{lblEven}}" hint-placeholder-val="{{ true }}"><span style="animation:ctFade 0.5s ease both;overflow:hidden;text-overflow:ellipsis">{{swapLabel}}</span></sc-if><sc-if value="{{lblOdd}}" hint-placeholder-val="{{ false }}"><span style="animation:ctFade 0.5s ease both;overflow:hidden;text-overflow:ellipsis">{{swapLabel}}</span></sc-if></button>
-<button onClick="{{toggleVideo}}" aria-label="{{caretLabel}}" style="width:40px;min-height:30px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center">
+<button onClick="{{toggleVideo}}" aria-label="{{caretLabel}}" style="width:40px;min-height:36px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{cLt}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{caretTurn}};transition:transform 0.3s"><path d="M6 15l6-6 6 6"></path></svg>
 </button>
 </div>
@@ -229,9 +229,9 @@ Public Adjuster</a>
 <div class="ctBelow" style="position:relative;margin-top:{{lipTop}};display:flex;align-items:stretch;background:{{cL}};border-radius:{{lipRadius}};overflow:hidden;box-shadow:{{lipShadow}}">
 <sc-if value="{{barEven}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:absolute;left:0;top:0;height:1px;background:{{cLt}};animation:ctBar {{rotSecs}} linear both"></div></sc-if>
 <sc-if value="{{barOdd}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position:absolute;left:0;top:0;height:1px;background:{{cLt}};animation:ctBar {{rotSecs}} linear both"></div></sc-if>
-<button onClick="{{swap}}" style="flex:1;min-width:0;min-height:30px;border:0;background:transparent;color:{{cLt}};font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;padding:0 4px">
+<button onClick="{{swap}}" style="flex:1;min-width:0;min-height:36px;border:0;background:transparent;color:{{cLt}};font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;padding:0 4px">
 <svg width="12" height="12" viewBox="0 0 24 24" fill="{{cLt}}" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg><sc-if value="{{lblEven}}" hint-placeholder-val="{{ true }}"><span style="animation:ctFade 0.5s ease both;overflow:hidden;text-overflow:ellipsis">{{swapLabel}}</span></sc-if><sc-if value="{{lblOdd}}" hint-placeholder-val="{{ false }}"><span style="animation:ctFade 0.5s ease both;overflow:hidden;text-overflow:ellipsis">{{swapLabel}}</span></sc-if></button>
-<button onClick="{{toggleVideo}}" aria-label="{{caretLabel}}" style="width:40px;min-height:30px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center">
+<button onClick="{{toggleVideo}}" aria-label="{{caretLabel}}" style="width:40px;min-height:36px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{cLt}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{caretTurn}};transition:transform 0.3s"><path d="M6 15l6-6 6 6"></path></svg>
 </button>
 </div>
@@ -243,14 +243,14 @@ Public Adjuster</a>
 <sc-if value="{{noneOpen}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{rotEven}}" hint-placeholder-val="{{ true }}">
 <div class="ctHead" style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:4px 6px 6px;opacity:{{fadeOp}};transition:opacity 0.4s ease;animation:ctFade 0.6s ease both">
-<div class="ctEye" style="font-size:11px;font-weight:700;letter-spacing:0.12em;color:#B45309">{{rotEye}}</div>
+<div class="ctEye" style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#B45309">{{rotEye}}</div>
 <div class="ctH1" style="font-size:21px;font-weight:700;line-height:1.25">{{rotHead}}</div>
 <div class="ctSub" style="font-size:14px;color:#5A6470;line-height:1.45">{{rotSub}}</div>
 </div>
 </sc-if>
 <sc-if value="{{rotOdd}}" hint-placeholder-val="{{ true }}">
 <div class="ctHead" style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:4px 6px 6px;opacity:{{fadeOp}};transition:opacity 0.4s ease;animation:ctFade 0.6s ease both">
-<div class="ctEye" style="font-size:11px;font-weight:700;letter-spacing:0.12em;color:#B45309">{{rotEye}}</div>
+<div class="ctEye" style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#B45309">{{rotEye}}</div>
 <div class="ctH1" style="font-size:21px;font-weight:700;line-height:1.25">{{rotHead}}</div>
 <div class="ctSub" style="font-size:14px;color:#5A6470;line-height:1.45">{{rotSub}}</div>
 </div>
@@ -307,12 +307,12 @@ Public Adjuster</a>
 <div style="align-self:flex-end;max-width:88%;background:{{cP}};color:#FFFFFF;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:14px;animation:ctIn 0.35s ease both">{{it.t}}</div>
 </sc-if>
 <sc-if value="{{it.sys}}" hint-placeholder-val="{{ false }}">
-<div style="align-self:center;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:{{cPd}};background:{{cT}};border-radius:12px;padding:3px 10px 3px 3px;animation:ctIn 0.35s ease both"><img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:20px;height:20px;border-radius:10px;object-fit:cover;display:block">{{it.t}}</div>
+<div style="align-self:center;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:{{cPd}};background:{{cT}};border-radius:12px;padding:3px 10px 3px 3px;animation:ctIn 0.35s ease both"><img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:20px;height:20px;border-radius:10px;object-fit:cover;display:block">{{it.t}}</div>
 </sc-if>
 <sc-if value="{{it.ced}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:ctIn 0.35s ease both">
 <img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
-<div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-left:3px solid {{cP}};border-radius:14px 14px 14px 4px;padding:5px 11px 7px;font-size:14px;line-height:1.4"><div style="font-size:11px;font-weight:800;color:{{cPd}};margin-bottom:1px">Cedric</div>{{it.t}}<sc-if value="{{it.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{it.url}}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:40px;margin:6px 0 2px;border:1.5px solid {{cP}};color:{{cP}};border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">{{it.go}}</a></sc-if><sc-if value="{{it.isAh}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls playsInline preload="metadata" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if><sc-if value="{{it.isPa}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/pa.mp4" poster="/assets/card/pa-poster.jpg" controls playsInline preload="metadata" onPlay="{{vidPlay}}" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if></div>
+<div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-left:3px solid {{cP}};border-radius:14px 14px 14px 4px;padding:5px 11px 7px;font-size:14px;line-height:1.4"><div style="font-size:13px;font-weight:800;color:{{cPd}};margin-bottom:1px">Cedric</div>{{it.t}}<sc-if value="{{it.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{it.url}}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:40px;margin:6px 0 2px;border:1.5px solid {{cP}};color:{{cP}};border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">{{it.go}}</a></sc-if><sc-if value="{{it.isAh}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls playsInline preload="metadata" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if><sc-if value="{{it.isPa}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/pa.mp4" poster="/assets/card/pa-poster.jpg" controls playsInline preload="metadata" onPlay="{{vidPlay}}" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if></div>
 </div>
 </sc-if>
 <sc-if value="{{it.pic}}" hint-placeholder-val="{{ false }}">
@@ -968,9 +968,9 @@ class Component extends DCLogic {
       hdGap: CH ? '9px' : '12px',
       nmGap: CH ? '0px' : '3px',
       nmSize: CH ? '14px' : '19px',
-      ttSize: CH ? '11px' : '13px',
+      ttSize: '13px',
       bdPad: CH ? '4px 8px 4px 6px' : '3px 10px 3px 7px',
-      bdSize: CH ? '11px' : '12px',
+      bdSize: '13px',
       call: '28px',
       picked: s.open >= 0 && s.flowEnd !== 'share',
       notPicked: s.open < 0 || s.flowEnd === 'share',
