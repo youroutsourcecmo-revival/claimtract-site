@@ -1,0 +1,307 @@
+/* ct-lip.js: "let the sample page be the show" (Ezekiel Dec 8).
+   Sample site only (ct-home.js data-sample="1"). On the first scroll movement a slim lip peeks up and stays out for the visit:
+   "Every page comes with 3 free posts. See them". Tap = half sheet with Esther on the left and a swipeable carousel of the
+   Facebook, Instagram and Google Business posts written from the page being viewed. A second lip on the sheet,
+   "The free app that controls it all": on phones it goes to the real app at its own address (install sheet included);
+   on larger screens the app (demo mode) takes over the screen, with "Two ways in" beside it (QR + Build my freemium site). Inside the builder preview (an iframe) everything draws in the
+   builder page itself, so the sheet and the app take the whole screen. */
+(function () {
+  'use strict';
+  if (window.__ctLip) return; window.__ctLip = 1;
+  var Q; try { Q = new URLSearchParams(location.search); } catch (e) { return; }
+  if (/(^|&)client=1(&|$)/.test(location.search.slice(1)) || window.name === 'ct-client') return;
+  if (/^\/free\//.test(location.pathname)) return;
+
+  /* where to draw: the builder page when we are its preview iframe, else this page */
+  var W = window, D = document, INFRAME = false;
+  try { if (window.parent !== window && window.parent.document && /^\/free\/build/.test(window.parent.location.pathname)) { W = window.parent; D = W.document; INFRAME = true; } } catch (e) {}
+
+  var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ESTHER_LINE = 'Every page on your site comes with three more: a Facebook post, an Instagram post and a Google Business post, written from the same claim and ready to go. Swipe to see them.';
+  var APP_URL = '/free/app/?demo=1';
+
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function txt(sel) { var e = document.querySelector(sel); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function sentences(s) { return (s.match(/[^.!?]+[.!?]+(\s|$)/g) || [s]).map(function (x) { return x.trim(); }).filter(Boolean); }
+
+  /* ---------- the page being viewed ---------- */
+  function pageData() {
+    var sc = document.querySelector('script[src*="ct-home.js"]');
+    var name = txt('.nv .nm') || (sc && sc.dataset.name) || 'Your Name';
+    var city = (Q.get('city') || '').trim() || 'Orlando';
+    var st = (Q.get('st') || 'FL').trim().toUpperCase();
+    var h1 = txt('.ans-h h1') || txt('.hero2 h1') || txt('h1');
+    var title = (document.title.split(' | ')[0] || h1).trim();
+    var home = !document.querySelector('.ans-sa');
+    var src = txt('.ans-sa p');
+    if (!src) { var md = document.querySelector('meta[name="description"]'); src = md ? md.getAttribute('content') : ''; }
+    var ss = sentences(src).filter(function (x) { return !/\blicense\s+[A-Z]?\d/i.test(x) && !/\?$/.test(x); });
+    var moldOk = /mold/i.test(title);
+    if (!moldOk) ss = ss.filter(function (x) { return !/mold/i.test(x); });
+    var one = ss[0] || '', two = ss[1] || '';
+    if (one.length > 190) two = '';
+    var img = '';
+    var vs = document.querySelectorAll('video[poster]');
+    for (var i = 0; i < vs.length; i++) { var p = vs[i].getAttribute('poster'); if (p && !/dog|headshot/.test(p)) { img = p; break; } }
+    if (!img) img = '/assets/bg/bg-roof-yard.jpg';
+    if (home) { title = h1 && h1.length < 90 ? h1 : (name + ', public adjuster in ' + city); }
+    return { name: name, city: city, st: st, title: title, one: one, two: two, img: img, home: home,
+      handle: name.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.pa', ini: name.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase() };
+  }
+
+  function posts(d) {
+    var tag = '#' + d.city.replace(/[^A-Za-z0-9]/g, '');
+    var fb = (d.home ? 'Have a question about your property claim, ' + d.city + '?' : d.title) + '\n\n' + (d.one + (d.two ? ' ' + d.two : '')).trim() +
+      '\n\n' + (d.home ? 'Here is who I am and how I work, in plain words.' : 'I answered it in plain words for homeowners in ' + d.city + '. Read the whole page:');
+    var ig = d.title + '\n' + d.one + '\nLink in bio.\n' + [tag, '#PublicAdjuster', '#InsuranceClaim', '#Homeowners', d.st === 'FL' ? '#FloridaHomeowners' : '#HomeownerTips'].join(' ');
+    var g = (d.home ? '' : 'New answer page: ') + d.title + ' ' + d.one;
+    if (g.length > 230) g = g.slice(0, 227).replace(/\s+\S*$/, '') + '...';
+    return { fb: fb, ig: ig, g: g };
+  }
+
+  /* ---------- styles (drawn into D) ---------- */
+  function css() {
+    if (D.getElementById('ctl-css')) return;
+    var s = D.createElement('style'); s.id = 'ctl-css';
+    s.textContent =
+      '.ctl-lip,.ctl-back,.ctl-sheet,.ctl-take{font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;box-sizing:border-box}' +
+      '.ctl-lip *,.ctl-sheet *,.ctl-take *{box-sizing:border-box}' +
+      /* lip */
+      '.ctl-lip{position:fixed;left:50%;bottom:0;z-index:2147482500;transform:translate(-50%,110%);display:flex;align-items:center;gap:8px;max-width:calc(100vw - 16px);height:40px;padding:0 16px calc(env(safe-area-inset-bottom,0px));padding-bottom:0;margin-bottom:env(safe-area-inset-bottom,0px);border:1px solid rgba(245,165,36,.55);border-bottom:0;border-radius:14px 14px 0 0;background:#17212B;color:#F5A524;font-weight:700;font-size:13px;line-height:1.2;white-space:nowrap;cursor:pointer;box-shadow:0 -6px 22px rgba(0,0,0,.28);transition:transform .38s cubic-bezier(.2,.9,.3,1.2)}' +
+      '.ctl-lip.on{transform:translate(-50%,0)}.ctl-lip:before{content:"";position:absolute;top:5px;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:2px;background:rgba(245,165,36,.45)}' +
+      '.ctl-lip span{overflow:hidden;text-overflow:ellipsis}.ctl-lip i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#F5A524;color:#17212B;font-size:13px;flex:none}' +
+      '@media (max-width:360px){.ctl-tabs .gb{display:none}}' +
+      '@media (max-width:370px){.ctl-lip{white-space:normal;padding:0 10px;line-height:1.15;text-align:center;width:calc(100vw - 16px);justify-content:center}}' +
+      '.ctl-lip:focus-visible{outline:2px solid #F5A524;outline-offset:2px}' +
+      /* backdrop + sheet */
+      '.ctl-back{position:fixed;inset:0;z-index:2147482600;background:rgba(8,10,14,.55);opacity:0;transition:opacity .3s}.ctl-back.on{opacity:1}' +
+      '.ctl-sheet{position:fixed;left:50%;bottom:0;z-index:2147482700;width:100%;max-width:820px;height:min(68vh,640px);height:min(68dvh,640px);transform:translate(-50%,100%);display:flex;flex-direction:column;background:#17212B;color:#E8EAED;border-radius:18px 18px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:0;box-shadow:0 -14px 44px rgba(0,0,0,.45);transition:transform .4s cubic-bezier(.2,.9,.25,1)}' +
+      '.ctl-sheet.on{transform:translate(-50%,0)}' +
+      '.ctl-hd{display:flex;align-items:center;gap:8px;padding:10px 10px 4px 14px}.ctl-hd b{flex:1;font-size:14px;color:#fff}.ctl-hd b em{font-style:normal;color:#F5A524}' +
+      '.ctl-x{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;flex:none}' +
+      '.ctl-body{flex:1;min-height:0;display:flex;gap:12px;padding:4px 12px 8px;overflow:hidden}' +
+      /* Esther, always on the left */
+      '.ctl-es{flex:0 0 200px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}' +
+      '.ctl-es img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #F5A524;flex:none;background:#222}' +
+      '.ctl-bub{position:relative;background:#fff;color:#14161A;border-radius:4px 14px 14px 14px;padding:8px 10px;font-size:13px;line-height:1.4;min-height:40px}' +
+      '.ctl-bub .cur{display:inline-block;width:6px;height:13px;margin-left:1px;background:#F5A524;vertical-align:-2px;animation:ctlb 1s steps(1) infinite}@keyframes ctlb{50%{opacity:0}}' +
+      '.ctl-ls{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1px solid rgba(245,165,36,.6);background:transparent;color:#F5A524;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}' +
+      /* carousel */
+      '.ctl-car{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}' +
+      '.ctl-tabs{display:flex;gap:6px;margin:0 0 6px}.ctl-tabs button{height:30px;padding:0 10px;border-radius:15px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#cfd3da;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}' +
+      '.ctl-tabs button[aria-selected="true"]{background:#F5A524;border-color:#F5A524;color:#17212B}' +
+      '.ctl-trk{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:10px}.ctl-trk::-webkit-scrollbar{display:none}' +
+      '.ctl-sl{flex:0 0 100%;scroll-snap-align:start;min-width:0;overflow-y:auto;scrollbar-width:thin}' +
+      '.ctl-nav{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:6px}.ctl-nav button.ar{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font-size:15px;cursor:pointer}' +
+      '.ctl-dots{display:flex;gap:6px}.ctl-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}.ctl-dots i.on{background:#F5A524}' +
+      /* post cards: plain lookalikes */
+      '.ctl-p{background:#fff;color:#1c1e21;border-radius:10px;overflow:hidden;font-size:13px;line-height:1.38;max-width:460px;margin:0 auto}' +
+      '.ctl-pk{display:flex;align-items:center;gap:6px;padding:6px 10px;font-size:13px;font-weight:700;color:#65676b;background:#f0f2f5}.ctl-pk .gl{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;color:#fff;font-size:12px;font-weight:800}' +
+      '.ctl-pw{display:flex;align-items:center;gap:8px;padding:8px 10px}.ctl-av{width:36px;height:36px;border-radius:50%;background:#17212B;color:#F5C66B;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}' +
+      '.ctl-pw b{display:block;font-size:13px}.ctl-pw small{display:block;font-size:13px;color:#65676b}' +
+      '.ctl-tx{padding:0 10px 8px;white-space:pre-line;overflow-wrap:anywhere}' +
+      '.ctl-lk{border-top:1px solid #e4e6eb;background:#f0f2f5}.ctl-lk img{display:block;width:100%;aspect-ratio:1.91/1;object-fit:cover}.ctl-lk div{padding:6px 10px}.ctl-lk small{display:block;font-size:13px;color:#65676b;text-transform:uppercase}.ctl-lk b{display:block;font-size:13px}' +
+      '.ctl-bar{display:flex;border-top:1px solid #e4e6eb;margin:0 6px}.ctl-bar button{flex:1;height:36px;border:0;background:transparent;color:#65676b;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;border-radius:6px}.ctl-bar button.on{color:#1877F2}' +
+      '.ctl-ig .ctl-sq{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}.ctl-ig .ctl-av{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff}' +
+      '.ctl-igb{display:flex;gap:4px;padding:4px 6px}.ctl-igb button{width:36px;height:36px;border:0;background:transparent;font-size:19px;cursor:pointer;color:#262626}.ctl-igb button.on{color:#ED4956}.ctl-igb .sp{flex:1}' +
+      '.ctl-ig .ctl-tx b{margin-right:4px}.ctl-ig .tg{color:#00376b}' +
+      '.ctl-g .ctl-pw .ctl-av{background:#34A853;color:#fff}.ctl-gimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.ctl-gup{display:inline-block;margin:0 10px 6px;padding:2px 8px;border-radius:10px;background:#e8f0fe;color:#1a73e8;font-weight:700;font-size:13px}' +
+      '.ctl-gbtn{display:flex;justify-content:flex-start;padding:4px 10px 10px}.ctl-gbtn button{height:36px;padding:0 16px;border-radius:18px;border:1px solid #dadce0;background:#fff;color:#1a73e8;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}' +
+      '.ctl-toast{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);background:#0d1117;color:#fff;border:1px solid rgba(245,165,36,.5);padding:6px 12px;border-radius:14px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}.ctl-toast.on{opacity:1}' +
+      /* second lip, on the sheet bottom */
+      '.ctl-lip2{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:calc(42px + env(safe-area-inset-bottom,0px));margin:0;border:0;border-top:1px solid rgba(245,165,36,.35);border-radius:0;background:#0f161d;color:#F5A524;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;padding:0 0 env(safe-area-inset-bottom,0px);box-sizing:border-box}' +
+      '.ctl-lip2 i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#F5A524;color:#17212B;font-size:13px}' +
+      /* takeover */
+      '.ctl-take{position:fixed;inset:0;z-index:2147483000;background:#0d1117;display:flex;flex-direction:column;opacity:0;transition:opacity .3s}.ctl-take.on{opacity:1}' +
+      '.ctl-tb{flex:none;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top,0px)) 8px 6px;background:#17212B;border-bottom:1px solid rgba(255,255,255,.06)}' +
+      '.ctl-tb .ctl-x{background:rgba(255,255,255,.1)}.ctl-tb span{flex:1;min-width:0;color:#cfd3da;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.ctl-go{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border-radius:12px;background:#F5A524;color:#17212B;font:800 13px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;border:0;cursor:pointer}' +
+      '.ctl-stage{flex:1;min-height:0;display:flex}.ctl-app{flex:1;min-width:0;border:0;width:100%;height:100%;background:#0d1117}' +
+      '.ctl-ways{display:none}' +
+      '@media (min-width:900px){' +
+        '.ctl-tb{display:none}.ctl-stage{align-items:center;justify-content:center;gap:40px;padding:24px}' +
+        '.ctl-app{flex:0 0 400px;height:min(860px,calc(100vh - 48px));border-radius:28px;border:6px solid #2a3440;box-shadow:0 24px 70px rgba(0,0,0,.55)}' +
+        '.ctl-ways{display:block;width:300px;color:#E8EAED}.ctl-ways h2{margin:0 0 14px;font-size:24px;color:#fff}.ctl-way{background:#17212B;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;margin-bottom:12px}' +
+        '.ctl-way b{display:block;font-size:14px;color:#F5A524;margin-bottom:4px}.ctl-way p{margin:0 0 10px;font-size:13px;line-height:1.45;color:#cfd3da}.ctl-qr{width:150px;height:150px;background:#fff;padding:8px;border-radius:10px}.ctl-qr svg{display:block;width:100%;height:100%}' +
+        '.ctl-way .ctl-go{width:100%}' +
+        '.ctl-tx2{position:absolute;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}' +
+      '}' +
+      '@media (max-width:899px){.ctl-tx2{display:none}}' +
+      '@media (max-width:640px){.ctl-sheet{height:72vh;height:72dvh}.ctl-body{flex-direction:column;gap:6px}.ctl-es{flex:none;flex-direction:row;align-items:flex-start;width:100%}.ctl-es img{width:40px;height:40px}.ctl-es .ctl-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.ctl-bub{font-size:13px;padding:6px 9px}.ctl-ls{height:28px}.ctl-nav .ar{display:none}}' +
+      '@media (min-width:641px){.ctl-es .ctl-col{display:flex;flex-direction:column;gap:8px;align-items:flex-start}}' +
+      '@media (hover:hover) and (pointer:fine){.ctl-lip,.ctl-lip2,.ctl-tabs button,.ctl-nav .ar,.ctl-x,.ctl-ls,.ctl-go,.ctl-bar button,.ctl-igb button,.ctl-gbtn button{transition:translate .15s,box-shadow .15s,filter .15s,background-color .15s,color .15s}.ctl-lip:hover{box-shadow:0 -8px 26px rgba(0,0,0,.32),0 0 0 2px rgba(245,165,36,.7);filter:brightness(1.12)}.ctl-lip2:hover{box-shadow:inset 0 0 0 2px rgba(245,165,36,.55);filter:brightness(1.15)}.ctl-tabs button:hover,.ctl-nav .ar:hover,.ctl-x:hover,.ctl-ls:hover,.ctl-go:hover,.ctl-gbtn button:hover{translate:0 -1px;box-shadow:0 6px 16px rgba(0,0,0,.25),0 0 0 2px rgba(245,165,36,.6)}.ctl-bar button:hover,.ctl-igb button:hover{background:rgba(0,0,0,.05)}}' +
+      '@media (prefers-reduced-motion:reduce){.ctl-tabs button:hover,.ctl-nav .ar:hover,.ctl-x:hover,.ctl-ls:hover,.ctl-go:hover,.ctl-gbtn button:hover{translate:none!important}.ctl-lip,.ctl-back,.ctl-sheet,.ctl-take,.ctl-toast{transition:none!important}.ctl-bub .cur{animation:none}}';
+    D.head.appendChild(s);
+  }
+
+  function mk(tag, cls, html) { var n = D.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+  function show(n, disp) { n.style.setProperty('display', disp || 'block', 'important'); }
+  var nodes = [];
+  function put(n) { D.body.appendChild(n); nodes.push(n); return n; }
+
+  /* ---------- build target and QR link ---------- */
+  function buildHref() {
+    if (INFRAME) { var a = D.querySelector('.pvbar a'); if (a) return a.getAttribute('href'); var s = W.location.search.replace(/[?&]view=preview/, '').replace(/^[?&]+/, ''); return '/free/build/' + (s ? '?' + s : ''); }
+    var keep = new URLSearchParams(); ['c', 'set', 'fn', 'ln', 'ph', 'city', 'st', 'lic'].forEach(function (k) { if (Q.get(k)) keep.set(k, Q.get(k)); });
+    var s2 = keep.toString(); return '/free/build/' + (s2 ? '?' + s2 : '');
+  }
+  function qrHref() { return W.location.href; }
+  function loadQR(cb) {
+    if (W.qrcode) return cb();
+    var s = D.createElement('script'); s.src = '/vendor/qrcode.js'; s.onload = cb; s.onerror = function () {}; D.head.appendChild(s);
+  }
+
+  /* ---------- lip ---------- */
+  var lip, back, sheet, take, toastT, spoke;
+  function makeLip() {
+    css();
+    lip = put(mk('button', 'ctl-lip', '<span>Every page comes with 3 free posts. See them</span><i aria-hidden="true">&#8593;</i>'));
+    lip.type = 'button'; lip.setAttribute('aria-label', 'Every page comes with 3 free posts. See them'); show(lip, 'flex');
+    lip.addEventListener('click', openSheet);
+  }
+  function lipOn(on) { if (!lip) return; if (on) { lip.style.setProperty('display', 'flex', 'important'); requestAnimationFrame(function () { requestAnimationFrame(function () { lip.classList.add('on'); }); }); } else { lip.classList.remove('on'); } }
+
+  /* ---------- sheet ---------- */
+  function openSheet() {
+    if (sheet) { sheet.style.setProperty('display', 'flex', 'important'); back.style.setProperty('display', 'block', 'important'); requestAnimationFrame(function () { back.classList.add('on'); sheet.classList.add('on'); }); lipOn(false); lock(true); return; }
+    var d = pageData(), p = posts(d);
+    back = put(mk('div', 'ctl-back')); show(back);
+    back.addEventListener('click', closeSheet);
+    sheet = put(mk('div', 'ctl-sheet')); sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Your 3 free posts for this page'); show(sheet, 'flex');
+    var fbT = esc(p.fb), igT = esc(p.ig).replace(/(#\w+)/g, '<span class="tg">$1</span>');
+    var domain = 'claimtract.app';
+    sheet.innerHTML =
+      '<div class="ctl-hd"><b>This page comes with <em>3 free posts</em></b><button type="button" class="ctl-x" aria-label="Close">&times;</button></div>' +
+      '<div class="ctl-body">' +
+        '<div class="ctl-es"><img src="/assets/toon/esther-head.jpg" alt="Esther"><div class="ctl-col"><div class="ctl-bub" aria-live="polite"><span class="t"></span><span class="cur"></span></div><button type="button" class="ctl-ls">&#9654; Listen</button></div></div>' +
+        '<div class="ctl-car">' +
+          '<div class="ctl-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-i="0">Facebook</button><button type="button" role="tab" aria-selected="false" data-i="1">Instagram</button><button type="button" role="tab" aria-selected="false" data-i="2">Google<span class="gb"> Business</span></button></div>' +
+          '<div class="ctl-trk">' +
+            /* Facebook */
+            '<div class="ctl-sl" data-k="fb"><div class="ctl-p ctl-fb"><div class="ctl-pk"><span class="gl" style="background:#1877F2">f</span>Facebook post, ready to go</div>' +
+              '<div class="ctl-pw"><span class="ctl-av">' + esc(d.ini) + '</span><div><b>' + esc(d.name) + '</b><small>Just now &middot; &#127760;</small></div></div>' +
+              '<div class="ctl-tx">' + fbT + '</div>' +
+              '<div class="ctl-lk"><img src="' + esc(d.img) + '" alt=""><div><small>' + domain + '</small><b>' + esc(d.title) + '</b></div></div>' +
+              '<div class="ctl-bar"><button type="button" data-t="like">&#128077; Like</button><button type="button" data-t="toast">&#128172; Comment</button><button type="button" data-t="toast">&#8599; Share</button></div></div></div>' +
+            /* Instagram */
+            '<div class="ctl-sl" data-k="ig"><div class="ctl-p ctl-ig"><div class="ctl-pk"><span class="gl" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)">ig</span>Instagram post, ready to go</div>' +
+              '<div class="ctl-pw"><span class="ctl-av">' + esc(d.ini) + '</span><div><b>' + esc(d.handle) + '</b><small>' + esc(d.city) + ', ' + esc(d.st) + '</small></div></div>' +
+              '<img class="ctl-sq" src="' + esc(d.img) + '" alt="">' +
+              '<div class="ctl-igb"><button type="button" data-t="heart" aria-label="Like">&#9825;</button><button type="button" data-t="toast" aria-label="Comment">&#128172;</button><button type="button" data-t="toast" aria-label="Send">&#10148;</button><span class="sp"></span></div>' +
+              '<div class="ctl-tx"><b>' + esc(d.handle) + '</b>' + igT + '</div></div></div>' +
+            /* Google Business Profile */
+            '<div class="ctl-sl" data-k="g"><div class="ctl-p ctl-g"><div class="ctl-pk"><span class="gl" style="background:#34A853">G</span>Google Business post, ready to go</div>' +
+              '<div class="ctl-pw"><span class="ctl-av">' + esc(d.ini) + '</span><div><b>' + esc(d.name) + ', Public Adjuster</b><small>' + esc(d.city) + ', ' + esc(d.st) + ' &middot; Just now</small></div></div>' +
+              '<span class="ctl-gup">Update</span>' +
+              '<img class="ctl-gimg" src="' + esc(d.img) + '" alt="">' +
+              '<div class="ctl-tx" style="padding-top:8px">' + esc(p.g) + '</div>' +
+              '<div class="ctl-gbtn"><button type="button" data-t="learn">Learn more</button></div></div></div>' +
+          '</div>' +
+          '<div class="ctl-nav"><button type="button" class="ar" data-d="-1" aria-label="Previous post">&#8249;</button><div class="ctl-dots"><i class="on"></i><i></i><i></i></div><button type="button" class="ar" data-d="1" aria-label="Next post">&#8250;</button></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ctl-toast">Sample. In your app, this goes out with one tap.</div>' +
+      '<button type="button" class="ctl-lip2"><span>The free app that controls it all</span><i aria-hidden="true">&#8593;</i></button>';
+
+    var trk = sheet.querySelector('.ctl-trk'), tabs = sheet.querySelectorAll('.ctl-tabs button'), dots = sheet.querySelectorAll('.ctl-dots i'), cur = 0;
+    function go(i) { i = Math.max(0, Math.min(2, i)); trk.scrollTo({ left: i * (trk.clientWidth + 10), behavior: RM ? 'auto' : 'smooth' }); mark(i); }
+    function mark(i) { cur = i; for (var k = 0; k < 3; k++) { tabs[k].setAttribute('aria-selected', String(k === i)); dots[k].className = k === i ? 'on' : ''; } sheet.setAttribute('data-cur', ['fb', 'ig', 'g'][i]); }
+    trk.addEventListener('scroll', function () { var i = Math.round(trk.scrollLeft / (trk.clientWidth + 10)); if (i !== cur) mark(i); }, { passive: true });
+    tabs.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.i); }); });
+    sheet.querySelectorAll('.ctl-nav .ar').forEach(function (b) { b.addEventListener('click', function () { go(cur + (+b.dataset.d)); }); });
+    mark(0);
+    sheet.querySelector('.ctl-x').addEventListener('click', closeSheet);
+    sheet.querySelector('.ctl-lip2').addEventListener('click', openTake);
+    var toast = sheet.querySelector('.ctl-toast');
+    sheet.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-t]'); if (!b) return;
+      var t = b.dataset.t;
+      if (t === 'like') { b.classList.toggle('on'); return; }
+      if (t === 'heart') { b.classList.toggle('on'); b.innerHTML = b.classList.contains('on') ? '&#9829;' : '&#9825;'; return; }
+      if (t === 'learn') { closeSheet(); try { window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); } catch (x) {} return; }
+      toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove('on'); }, 1800);
+    });
+    var ls = sheet.querySelector('.ctl-ls');
+    ls.addEventListener('click', function () {
+      var ss = W.speechSynthesis; if (!ss) return;
+      if (ss.speaking) { ss.cancel(); ls.innerHTML = '&#9654; Listen'; return; }
+      var u = new W.SpeechSynthesisUtterance(ESTHER_LINE); u.rate = 1; u.onend = u.onerror = function () { ls.innerHTML = '&#9654; Listen'; };
+      ls.innerHTML = '&#9632; Stop'; ss.speak(u);
+    });
+    D.addEventListener('keydown', onKey);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { back.classList.add('on'); sheet.classList.add('on'); }); });
+    lipOn(false); lock(true);
+    typeLine(sheet.querySelector('.ctl-bub .t'), sheet.querySelector('.ctl-bub .cur'));
+  }
+  function typeLine(el, cur) {
+    if (spoke) { el.textContent = ESTHER_LINE; cur.style.display = 'none'; return; }
+    spoke = 1;
+    if (RM) { el.textContent = ESTHER_LINE; cur.style.display = 'none'; return; }
+    var i = 0; (function step() { i += 2; el.textContent = ESTHER_LINE.slice(0, i); if (i < ESTHER_LINE.length) setTimeout(step, 22); else cur.style.display = 'none'; })();
+  }
+  function closeSheet() {
+    if (!sheet) return;
+    back.classList.remove('on'); sheet.classList.remove('on');
+    try { W.speechSynthesis && W.speechSynthesis.cancel(); } catch (e) {}
+    setTimeout(function () { if (!sheet.classList.contains('on')) { sheet.style.setProperty('display', 'none', 'important'); back.style.setProperty('display', 'none', 'important'); } }, RM ? 0 : 400);
+    lock(false); lipOn(true);
+  }
+  function onKey(e) { if (e.key !== 'Escape') return; if (take) closeTake(); else if (sheet && sheet.classList.contains('on')) closeSheet(); }
+  var was = null;
+  function lock(on) { var h = D.documentElement; if (on) { if (was === null) was = h.style.overflow; h.style.overflow = 'hidden'; } else if (was !== null && !take) { h.style.overflow = was; was = null; } }
+
+  /* ---------- takeover: the real app, full screen ---------- */
+  /* phones go into the real app at its own address (Ezekiel Dec 8): app=1 makes the app's own delivery script
+     (ct-deliver.js) open its add-to-home-screen sheet (ct-install.js), so a save gives them the app, not this sample page.
+     demo=1 + c= is the app's explore mode with their own details; browser back returns here. */
+  function isPhone() { try { return Math.min(W.screen.width, W.screen.height) < 760 && ('ontouchstart' in W || W.navigator.maxTouchPoints > 0); } catch (e) { return false; } }
+  function appHref() {
+    var t = new URLSearchParams(), top = new URLSearchParams(W.location.search);
+    t.set('app', '1'); t.set('demo', '1');
+    ['c', 'set', 'fn', 'ln', 'ph', 'city', 'st', 'lic', 'ref', 'src'].forEach(function (k) { var v = top.get(k) || Q.get(k); if (v) t.set(k, v); });
+    return '/free/app/?' + t.toString();
+  }
+  function deskApp() { var c = new URLSearchParams(W.location.search).get('c') || Q.get('c'); return APP_URL + (c && /^[A-Za-z0-9_-]{6,40}$/.test(c) ? '&c=' + encodeURIComponent(c) : ''); }
+  function openTake() {
+    if (take) return;
+    if (isPhone()) { try { W.location.href = appHref(); } catch (e) { location.href = appHref(); } return; }
+    var phone = W.innerWidth < 900, href = buildHref();
+    take = put(mk('div', 'ctl-take')); take.setAttribute('role', 'dialog'); take.setAttribute('aria-modal', 'true'); take.setAttribute('aria-label', 'The ClaimTract app'); show(take, 'flex');
+    take.innerHTML =
+      '<div class="ctl-tb"><button type="button" class="ctl-x" aria-label="Close the app">&times;</button><span>The free app that controls it all</span><a class="ctl-go" href="' + esc(href) + '" target="_top">Build my freemium site</a></div>' +
+      '<div class="ctl-stage"><iframe class="ctl-app" src="' + esc(deskApp()) + '" title="The ClaimTract app" allow="autoplay; microphone; clipboard-write; fullscreen"></iframe>' +
+        '<div class="ctl-ways"><h2>Two ways in</h2>' +
+          '<div class="ctl-way"><b>1. Put the app on your phone</b><p>Scan this with your phone camera. Your site and the app open there, and you finish setting up your site on your phone.</p><div class="ctl-qr" aria-label="QR code that opens this on your phone"></div></div>' +
+          '<div class="ctl-way"><b>2. Keep going right here</b><p>Build your freemium site now, on this screen.</p><a class="ctl-go" href="' + esc(href) + '" target="_top">Build my freemium site</a></div>' +
+        '</div></div>' +
+      '<button type="button" class="ctl-tx2" aria-label="Close the app">&times;</button>';
+    take.querySelectorAll('.ctl-x,.ctl-tx2').forEach(function (b) { b.addEventListener('click', closeTake); });
+    if (!phone) loadQR(function () { try { var q = W.qrcode(0, 'M'); q.addData(qrHref()); q.make(); var box = take && take.querySelector('.ctl-qr'); if (box) box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0 }); } catch (e) {} });
+    if (lip) lip.style.setProperty('display', 'none', 'important');
+    if (sheet) sheet.style.setProperty('visibility', 'hidden');
+    D.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { requestAnimationFrame(function () { take && take.classList.add('on'); }); });
+  }
+  function closeTake() {
+    if (!take) return;
+    var t = take; take = null; t.classList.remove('on');
+    setTimeout(function () { t.remove(); }, RM ? 0 : 300);
+    if (sheet) sheet.style.removeProperty('visibility');
+    if (lip) lip.style.setProperty('display', 'flex', 'important');
+    if (!(sheet && sheet.classList.contains('on'))) lock(false);
+  }
+
+  /* ---------- trigger: the first scroll movement, any amount (Ezekiel Dec 8); then it stays out for the rest of the visit ---------- */
+  function start() {
+    if (!document.querySelector('.nv .nm')) return; /* sample site pages only */
+    var fired = false, K = 'ct_lip_out';
+    function fire() { if (fired) return; fired = true; window.removeEventListener('scroll', fire); window.removeEventListener('wheel', fire); window.removeEventListener('touchmove', fire); try { sessionStorage.setItem(K, '1'); } catch (e) {} if (!lip) makeLip(); lipOn(true); }
+    var out = false; try { out = sessionStorage.getItem(K) === '1'; } catch (e) {}
+    if (out || window.scrollY > 0) return fire();
+    window.addEventListener('scroll', fire, { passive: true }); window.addEventListener('wheel', fire, { passive: true }); window.addEventListener('touchmove', fire, { passive: true });
+  }
+  /* leaving this page (the preview iframe moving to another article) takes our pieces off the builder page */
+  window.addEventListener('pagehide', function () { if (!INFRAME) return; nodes.forEach(function (n) { try { n.remove(); } catch (e) {} }); try { D.removeEventListener('keydown', onKey); D.documentElement.style.overflow = ''; } catch (e) {} });
+  window.CTLip = { open: function () { if (!lip) makeLip(); openSheet(); }, app: openTake, close: function () { closeTake(); closeSheet(); } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

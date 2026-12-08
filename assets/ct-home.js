@@ -459,3 +459,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* card snapshots: stills from the hero video on the "Questions homeowners ask me" cards */
 ;(function(){if(window.__ctSnaps||document.querySelector('script[src*="ct-snaps.js"]'))return;var s=document.createElement('script');s.src='/assets/ct-snaps.js?v=1207b';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
+
+/* sample site only: the "3 free posts" lip, its sheet and the app takeover (Ezekiel Dec 8) */
+;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1208b';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
+
+/* desktop mouse-over law (Ezekiel Dec 8): every tap target lifts a little, gets a soft shadow and a gold ring; prose links get a gold underline. Mouse only, so phones never stick; reduced motion = color only. */
+;(function(){if(document.getElementById('ct-hover-law')||/^\/free\//.test(location.pathname))return;var z=document.createElement('style');z.id='ct-hover-law';z.textContent='@media (hover:hover) and (pointer:fine){'+
+'a[href],button:not([disabled]),[role="button"],[role="tab"],summary,label[for],select,.ctl-lip,.ctl-lip2{cursor:pointer;transition:translate .15s ease,box-shadow .15s ease,filter .15s ease,color .15s ease,background-color .15s ease,border-color .15s ease,text-decoration-color .15s ease}'+
+'a[href]:hover,button:not([disabled]):hover,[role="button"]:hover,[role="tab"]:hover,summary:hover,label[for]:hover{translate:0 -1px;filter:brightness(1.07);box-shadow:0 6px 16px rgba(0,0,0,.16),0 0 0 2px rgba(245,165,36,.6)}'+
+'p a[href]:hover,li>a[href]:only-child:not([class]):hover,footer a[href]:hover,.lead a[href]:hover,nav a[href]:not([class]):hover,small a[href]:hover{translate:none;box-shadow:none;filter:none;color:#F5A524;text-decoration:underline;text-decoration-color:#F5A524;text-underline-offset:3px}'+
+'summary:hover{translate:none;box-shadow:none;color:#F5A524}'+
+'.ctl-lip:hover{box-shadow:0 -8px 26px rgba(0,0,0,.32),0 0 0 2px rgba(245,165,36,.7);filter:brightness(1.12)}.ctl-lip2:hover{translate:none;box-shadow:inset 0 0 0 2px rgba(245,165,36,.55);filter:brightness(1.15)}'+
+'a[href]:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #F5A524;outline-offset:2px}'+
+'}@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){a[href]:hover,button:hover,[role="button"]:hover,[role="tab"]:hover,summary:hover,label[for]:hover,.ctl-lip:hover{translate:none!important;transition:none!important}}';document.head.appendChild(z)})();
