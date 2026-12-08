@@ -2034,5 +2034,5 @@ function enter(){if(vis)return;vis=true;inT=Date.now();if(shown){if(!sh.classLis
 function leave(){if(!vis)return;vis=false;clearTimeout(timer);lip.classList.remove("on");send(Date.now()-inT)}
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.55)enter();else if(e.intersectionRatio<.35)leave()})},{threshold:[0,.35,.55,.8,1]}).observe(sec);
 document.addEventListener("visibilitychange",function(){if(document.hidden&&vis){send(Date.now()-inT);inT=Date.now()}});
-if(Q.has("ofl0"))TH=1500})();</script></body>
+if(Q.has("ofl0"))TH=1500})();</script><style id="touchsnap-css">@media(max-width:760px) and (pointer:coarse){html.snapx{scroll-snap-type:y proximity!important}html.snapx section.sf.lipx{scroll-snap-align:start!important;scroll-snap-stop:always!important;height:100svh!important;min-height:0!important;max-height:100svh!important}}@media(max-width:760px){html.snapx section.lipx>.lip .lip-t,html.snapx section.lipx>.lip b{font-size:16px!important;line-height:1.25!important}}</style></body>
 </html>
