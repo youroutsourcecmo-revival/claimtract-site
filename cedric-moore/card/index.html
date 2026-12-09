@@ -318,6 +318,30 @@ Public Adjuster</a>
 <sc-if value="{{it.pic}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-end;max-width:62%;border-radius:14px 14px 4px 14px;overflow:hidden;border:2px solid {{cP}};animation:ctIn 0.35s ease both"><img src="{{it.img}}" alt="Your photo" style="display:block;width:100%;max-height:220px;object-fit:cover"></div>
 </sc-if>
+<sc-if value="{{it.note}}" hint-placeholder-val="{{ false }}">
+<div style="align-self:center;font-size:13px;font-weight:600;color:#3F4852;background:#EEF1F0;border-radius:12px;padding:4px 12px;animation:ctIn 0.35s ease both">{{it.t}}</div>
+</sc-if>
+<sc-if value="{{it.ho}}" hint-placeholder-val="{{ false }}">
+<div class="ctHo" style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:ctIn 0.35s ease both">
+<span aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;background:url(/assets/assistant.webp) center/cover;display:block"></span>
+<div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14px;line-height:1.4;color:#17212B">
+<sc-if value="{{it.hoDone}}" hint-placeholder-val="{{ false }}">
+<div data-ho="done" style="font-weight:700">Your chat is now on your phone ✓</div>
+</sc-if>
+<sc-if value="{{it.hoLoad}}" hint-placeholder-val="{{ false }}">
+<div data-ho="load" style="color:#5A6470">Getting your phone link ready…</div>
+</sc-if>
+<sc-if value="{{it.hoQrOn}}" hint-placeholder-val="{{ true }}">
+<div data-ho="qr">Scan this with your phone's camera. Your chat moves to your phone so you can take the photo right there.</div>
+<sc-if value="{{it.hoQrImg}}" hint-placeholder-val="{{ true }}">
+<img src="{{it.hoQr}}" alt="QR code that opens this chat on your phone" width="180" height="180" style="display:block;width:180px;height:180px;margin:10px auto 6px;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:8px;image-rendering:pixelated">
+</sc-if>
+<div style="font-size:13px;color:#5A6470;word-break:break-all;user-select:all;text-align:center">{{it.hoUrl}}</div>
+<div style="display:flex;justify-content:center"><button onClick="{{it.hoNo}}" style="min-height:40px;min-width:88px;border:0;background:transparent;color:#5A6470;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;padding:0 12px">Not now</button></div>
+</sc-if>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{it.vid}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;width:88%;border-radius:14px;overflow:hidden;border:1px solid #E1E6E4;background:#17212B;animation:ctIn 0.35s ease both">
 <div style="position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#17212B">
@@ -328,8 +352,18 @@ Public Adjuster</a>
 </div>
 </sc-if>
 </sc-for>
+<sc-if value="{{photoRow}}" hint-placeholder-val="{{ false }}">
+<div style="align-self:flex-start;margin-left:32px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
 <sc-if value="{{camChip}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{openCamera}}" aria-label="Take a photo" style="align-self:flex-start;margin-left:32px;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 8px;border:0;border-radius:20px;background:{{cP}};color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer;animation:ctIn 0.35s ease both,ctPulse 1.6s 0.4s 3"><span style="width:28px;height:28px;border-radius:14px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span>Take or choose a photo</button>
+<button onClick="{{openCamera}}" aria-label="Take a photo" style="display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 8px;border:0;border-radius:20px;background:{{cP}};color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer;animation:ctIn 0.35s ease both,ctPulse 1.6s 0.4s 3"><span style="width:28px;height:28px;border-radius:14px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span>{{camLabel}}</button>
+</sc-if>
+<sc-if value="{{libChip}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{openLib}}" style="min-height:40px;padding:6px 14px;border:1.5px solid {{cP}};border-radius:20px;background:#FFFFFF;color:{{cPd}};font-size:14px;font-weight:700;cursor:pointer;animation:ctIn 0.35s ease both">Choose from library</button>
+</sc-if>
+<sc-if value="{{hoChip}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{hoGo}}" data-ho="chip" style="display:flex;align-items:center;gap:7px;min-height:40px;padding:6px 14px 6px 10px;border:1.5px solid {{cP}};border-radius:20px;background:#FFFFFF;color:{{cPd}};font-size:14px;font-weight:700;cursor:pointer;animation:ctIn 0.35s ease both"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg>Continue on my phone</button>
+</sc-if>
+</div>
 </sc-if>
 <sc-if value="{{flowTyping}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;animation:ctIn 0.35s ease both">
@@ -362,6 +396,9 @@ Public Adjuster</a>
 <button onClick="{{cam}}" aria-label="Take or send a photo" style="opacity:{{barOp}};transition:opacity 0.3s;width:34px;height:38px;flex:none;border:0;background:transparent;padding:0;animation:{{camPulse}};display:flex;align-items:center;justify-content:center;cursor:pointer">
 <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="{{camStroke}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
 </button>
+<sc-if value="{{hoBar}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{hoGo}}" aria-label="Continue on my phone" title="Continue on my phone" style="opacity:{{barOp}};transition:opacity 0.3s;width:40px;height:40px;flex:none;border:0;background:transparent;padding:0;color:#5A6470;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg></button>
+</sc-if>
 <sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
 <textarea rows="1" aria-label="Message Cedric's assistant" placeholder="{{ph}}" style="flex:1;min-width:0;height:{{taH}};resize:none;overflow-y:auto;box-sizing:border-box;border:1px solid #C9D3D1;border-radius:18px;padding:8px 12px;font:inherit;font-size:16px;line-height:20px;background:#FFFFFF;color:#17212B;display:block"></textarea>
 </sc-if>
@@ -471,6 +508,10 @@ function ctShare(via) { /* Dec 2: share buttons work (were dead) */
   }
 const CT_DEMO = /[?&]demo=1/.test(location.search);
 const CT_EMBED = /[?&]embed=1/.test(location.search);
+/* Dec 11 "continue this chat on your phone": phone = a mobile user agent (iPads included), or a coarse pointer on a small screen. Sent with every AI request; a QR code only ever shows on desktop. */
+const CT_DEVICE = (() => { try { const ua = navigator.userAgent || ''; if (/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|BlackBerry|Opera Mini|IEMobile/i.test(ua)) return 'phone'; if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return 'phone'; const coarse = matchMedia('(pointer: coarse)').matches; const small = Math.min(screen.width || 9999, screen.height || 9999) <= 1024; return coarse && small ? 'phone' : 'desktop'; } catch (e) { return 'desktop'; } })();
+const CT_HO = (() => { try { const q = new URLSearchParams(location.search); const t = (q.get('handoff') || '').trim(); if (!t || !/^[A-Za-z0-9_.-]{1,200}$/.test(t)) return null; return { t: t, sid: (q.get('sid') || '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 80) }; } catch (e) { return null; } })();
+let CT_QR = null; function ctQrLib() { if (window.qrcode) return Promise.resolve(window.qrcode); if (!CT_QR) CT_QR = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/assets/qrcode-gen.js'; s.onload = () => window.qrcode ? ok(window.qrcode) : no(); s.onerror = () => { CT_QR = null; no(); }; document.head.appendChild(s); }); return CT_QR; }
 if (CT_EMBED) { try { document.documentElement.classList.add('ctWide'); } catch (e) {} }
 if (/[?&]pop=1/.test(location.search)) { try { document.documentElement.classList.add('ctPop'); } catch (e) {} }
 if (/[?&]float=1/.test(location.search)) { try { document.documentElement.classList.add('ctFloat'); } catch (e) {} }
@@ -656,7 +697,7 @@ class Component extends DCLogic {
       const inp = node.input;
       if (inp === 'pills') this.setState({ busy: false, flowOpts: node.options.map((o) => [o.label, o.next]) });
       else if (inp === 'text' || inp === 'contact') this.setState({ busy: false, want: inp, wantNext: node.next });
-      else if (inp === 'photo') this.setState({ busy: false, want: 'photo', wantNext: node.next, flowEnd: 'camera' });
+      else if (inp === 'photo') { this.setState({ busy: false, want: 'photo', wantNext: node.next, flowEnd: 'camera' }); this.hoOffer(true); }
       else if (node.end === 'video') { this.setState({ busy: false, flowEnd: 'share', thread: (this.state.thread || []).concat([{ vid: true, t: '' }]) }); try { window.ctInstall && window.ctInstall.soon(6000); } catch (e) {} }
       else if (node.end === 'share') { this.setState({ busy: false, flowEnd: 'share' }); try { window.ctInstall && window.ctInstall.soon(6000); } catch (e) {} }
       else if (node.next) this.flowGo(node.next, tk);
@@ -666,7 +707,7 @@ class Component extends DCLogic {
     const s = this.state; const ask = ["What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?", "What's going on at your home?"][s.open] || "What's going on with your home?";
     const m = [{ role: 'assistant', content: s.topicAsk ? "Hi, I'm Cedric's AI assistant. " + s.topicAsk : ask }, { role: 'user', content: s.line || '' }];
     if (this.hoName) m[1].content = (m[1].content ? m[1].content + ' ' : '') + '(My first name is ' + this.hoName + '. Use it now and then.)';
-    (s.thread || []).forEach((x) => { if (x.vid || !x.t) return; const r = x.me ? 'user' : 'assistant'; const l = m[m.length - 1]; if (l.role === r) l.content += ' ' + x.t; else m.push({ role: r, content: x.t }); });
+    (s.thread || []).forEach((x) => { if (x.vid || x.ho || x.note || !x.t) return; const r = x.me ? 'user' : 'assistant'; const l = m[m.length - 1]; if (l.role === r) l.content += ' ' + x.t; else m.push({ role: r, content: x.t }); });
     if (extra) { const l = m[m.length - 1]; if (l.role === 'user') l.content += ' ' + extra; else m.push({ role: 'user', content: extra }); }
     return m;
   }
@@ -680,9 +721,9 @@ class Component extends DCLogic {
     setTimeout(() => { if (this.tk === tk && this.repTk !== tk) this.setState({ flowTyping: true }); }, 400);
     const go = (n) => {
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const to = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, 30000);
-    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, starter: this.starter || undefined, noImprove: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), messages: msgs, page: (function(){ try { const u = new URLSearchParams(location.search); return { path: u.get('pg') || '', title: u.get('pt') || '', topic: u.get('topic') || '' }; } catch (e) { return {}; } })() }), signal: ctl ? ctl.signal : undefined })
+    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, device: CT_DEVICE, handoff: this.hoFrom || undefined, starter: this.starter || undefined, noImprove: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), messages: msgs, page: (function(){ try { const u = new URLSearchParams(location.search); return { path: u.get('pg') || '', title: u.get('pt') || '', topic: u.get('topic') || '' }; } catch (e) { return {}; } })() }), signal: ctl ? ctl.signal : undefined })
       .then((r) => { if (!r.ok) throw 0; return r.json(); })
-      .then((j) => { clearTimeout(to); const rep = j && (j.reply || j.message || ''); if (!rep || /error occurred|contact support/i.test(rep)) throw 0; this.repTk = tk; this.ai = true; if (this.tk === tk) this.aiShow(String(rep), tk); })
+      .then((j) => { clearTimeout(to); const rep = j && (j.reply || j.message || ''); if (!rep || /error occurred|contact support/i.test(rep)) throw 0; this.repTk = tk; this.ai = true; if (this.tk === tk) this.aiShow(String(rep), tk, j.action); })
       .catch(() => { clearTimeout(to); if (this.tk !== tk) return; if (n < 2) { setTimeout(() => { if (this.tk === tk) go(n + 1); }, 1500 * (n + 1)); return; }
         if (silent) { this.repTk = tk; this.setState({ flowTyping: false, busy: false }); fallback(); return; }
         if (this.ai === true || text) { this.repTk = tk; this.aiShow("Sorry, I lost my connection for a moment. Could you send that one more time?", tk); return; }
@@ -690,7 +731,7 @@ class Component extends DCLogic {
     };
     go(0);
   }
-  aiShow(rep, tk) {
+  aiShow(rep, tk, action) {
     ctPost({ ev: 'reply', t: String(rep) });
     const parts = rep.replace(/\r/g, '').split(/\n\s*\n+/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
     let at = 0; this.setState({ flowTyping: false });
@@ -703,8 +744,9 @@ class Component extends DCLogic {
     setTimeout(() => {
       if (this.tk !== tk) return;
       const last = parts[parts.length - 1] || ''; const low = rep.toLowerCase();
+      if (action === 'handoff') this.hoOffer(false);
       if (/every homeowner you know/.test(low)) { this.setState({ busy: false, flowEnd: 'share' }); try { window.ctInstall && window.ctInstall.soon(6000); } catch (e) {} return; }
-      if (/\b(photo|picture|pic)\b/.test(low) && /\?|send|snap|take/.test(low)) { this.setState({ busy: false, want: 'photo', wantNext: null, flowEnd: 'camera', flowOpts: [] }); return; }
+      if (/\b(photo|picture|pic)\b/.test(low) && /\?|send|snap|take/.test(low)) { this.setState({ busy: false, want: 'photo', wantNext: null, flowEnd: 'camera', flowOpts: [] }); this.hoOffer(true); return; }
       const q = (last.match(/[^.!?]*\?\s*$/) || [''])[0].trim();
       const yn = /^(is|are|do|does|did|has|have|had|would|could|can|was|were|will|should)\b/i.test(q);
       this.setState({ busy: false, flowOpts: [] });
@@ -717,12 +759,69 @@ class Component extends DCLogic {
     this.aiTurn(ask, () => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: "I'm sorry, that wasn't what you needed. What's your best phone number? I'll have Cedric call you right away." }]) }); }, true);
   }
   rescue() { const tk = (this.tk = (this.tk || 0) + 1); this.flowGo('ask', tk); }
-  openCam() { if (this.desk()) { this.camChooser(); return; } this.pickFile(); }
+  openCam() { if (this.desk()) { this.camChooser(); return; } this.pickFile(CT_DEVICE === 'phone'); }
   desk() { try { return matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) { return false; } }
-  pickFile() {
-    try { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.style.display = 'none';
+  pickFile(cap) { /* on a phone the photo button opens the camera directly; "Choose from library" calls this without cap */
+    try { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.style.display = 'none'; if (cap) i.setAttribute('capture', 'environment');
       i.onchange = () => { if (i.files && i.files[0]) this.gotPhoto(i.files[0]); try { i.remove(); } catch (e) {} };
       document.body.appendChild(i); i.click(); } catch (e) {}
+  }
+  /* Dec 11: continue this chat on your phone. Desktop: a QR card in the thread (server link, or a local fallback). Phone: ?handoff=<token> picks the chat up. */
+  hoPatch(id, p) { this.setState({ thread: (this.state.thread || []).map((m) => m.ho === id ? Object.assign({}, m, p) : m) }); }
+  hoOffer(auto) {
+    if (CT_DEVICE !== 'desktop' || CT_DEMO || GUIDE || this.cedIn) return;
+    if (auto && (this.hoNo || this.hoAuto)) return;
+    if ((this.state.thread || []).some((m) => m.ho)) return;
+    if (auto) this.hoAuto = true;
+    if (!this.sid) this.sid = ctLiveSid();
+    const id = 'ho' + Date.now().toString(36), sid = this.sid;
+    setTimeout(() => {
+      this.setState({ thread: (this.state.thread || []).concat([{ ho: id, hoSt: 'load' }]) });
+      const local = () => { /* TODO(Atlas): POST /api/chat/handoff isn't live yet. This local link only carries the sid; the phone picks up whatever the server already has for it. */
+        this.hoReady(id, location.origin + '/' + ADJ + '/card/?handoff=local&sid=' + encodeURIComponent(sid), null); };
+      fetch('/api/chat/handoff', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: sid }) })
+        .then((r) => { if (!r.ok) throw 0; return r.json(); })
+        .then((j) => { const u = j && String(j.url || ''); if (!/^https?:\/\//.test(u) && !/^\//.test(u)) throw 0; const url = /^\//.test(u) ? location.origin + u : u; let tok = j.token || ''; if (!tok) { try { tok = new URL(url).searchParams.get('handoff') || ''; } catch (e) {} } this.hoReady(id, url, tok && tok !== 'local' ? String(tok) : null); })
+        .catch(local);
+    }, 500);
+  }
+  hoReady(id, url, tok) {
+    ctQrLib().then((Q) => { const q = Q(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(); const qr = q.createDataURL(Math.max(3, Math.ceil(360 / (n + 8))), Math.max(3, Math.ceil(360 / (n + 8))) * 4);
+      if (!(this.state.thread || []).some((m) => m.ho === id)) return;
+      this.hoPatch(id, { hoSt: 'qr', url: url, qr: qr });
+      if (tok) this.hoWatch(id, tok); })
+      .catch(() => { if ((this.state.thread || []).some((m) => m.ho === id)) this.hoPatch(id, { hoSt: 'qr', url: url, qr: '' }); });
+  }
+  hoWatch(id, tok) {
+    clearInterval(this.hoT); const t0 = Date.now();
+    this.hoT = setInterval(() => {
+      if (!(this.state.thread || []).some((m) => m.ho === id && m.hoSt === 'qr') || Date.now() - t0 > 1800000) { clearInterval(this.hoT); return; }
+      fetch('/api/chat/handoff/' + encodeURIComponent(tok) + '?status=1', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((j) => {
+        if (j && (j.used === true || j.status === 'used' || j.state === 'used')) { clearInterval(this.hoT); this.hoPatch(id, { hoSt: 'done', qr: '' }); }
+      }).catch(() => {});
+    }, 5000);
+  }
+  hoClose(id) { clearInterval(this.hoT); this.hoNo = true; this.setState({ thread: (this.state.thread || []).filter((m) => m.ho !== id) }); }
+  hoArrive() {
+    const H = CT_HO; this.hoFrom = H.t; this.nameAsked = true; this.nameWait = null;
+    const go = (sid, thread, name, ok) => {
+      if (sid) { this.sid = sid; CT_LIVE.sid = sid; }
+      if (name && !this.hoName) this.hoName = cleanName(String(name)) || '';
+      this.ai = true; const th = (thread || []).slice(-60);
+      /* the chat's opening bubble is its first assistant line; the note marks where the phone picks up */
+      const ask = !ok ? "I couldn't bring your earlier chat over, but we can pick up right here. Snap a photo of the damage, or tell me what's going on." : (th[0] && !th[0].me ? th.shift().t : 'Welcome back.');
+      const all = ok ? th.concat([{ note: true, t: 'Continued from your computer' }, { me: false, t: "You're on your phone now. Tap Take a photo below and send it here, and Cedric gets it right away." }]) : [];
+      this.setState({ open: 8, line: ok ? 'I started this chat on my computer and moved to my phone.' : 'I opened the chat on my phone.', topicAsk: ask, flow: true, hidden: true, chk: [], thread: all, flowOpts: [], flowEnd: 'camera', flowTyping: false, busy: false, want: 'photo', wantNext: null });
+      try { document.documentElement.classList.add('ctShow'); } catch (e) {}
+      setTimeout(() => this.saveChat(true), 60);
+    };
+    const norm = (a) => (Array.isArray(a) ? a : []).map((m) => { if (!m) return null; const me = m.me != null ? !!m.me : /^(user|homeowner|me|visitor)$/i.test(String(m.role || m.from || '')); const t = String(m.t != null ? m.t : (m.content != null ? m.content : (m.text || ''))).trim(); return t ? { me: me, t: t.slice(0, 2000) } : null; }).filter(Boolean);
+    if (H.t === 'local') { go(H.sid || null, [], null, true); return; }
+    const mine = () => { try { const o = JSON.parse(localStorage.getItem('ct_chat_' + ADJ) || 'null'); if (o && o.ho === H.t && o.st && Date.now() - o.at < 86400000) { this.sid = o.sid; CT_LIVE.sid = o.sid; this.ai = o.ai; this.picN = o.picN; this.cedIn = o.cedIn; this.setState(Object.assign({ hidden: true }, o.st)); return true; } } catch (e) {} return false; };
+    fetch('/api/chat/handoff/' + encodeURIComponent(H.t), { cache: 'no-store' })
+      .then((r) => { if (!r.ok) throw 0; return r.json(); })
+      .then((j) => { if (!j || !j.sid) throw 0; go(String(j.sid).slice(0, 80), norm(j.thread || j.messages), j.name, true); })
+      .catch(() => { if (!mine()) go(null, [], null, false); });
   }
   gotPhoto(f) { let u = ''; try { u = URL.createObjectURL(f); } catch (e) {} this.photos = (this.photos || []).concat([f]); this.setState({ want: null, flowEnd: null, flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: '', img: u }]) }); try { if (!CT_DEMO && window.ctSendPhoto) { if (!this.sid) this.sid = ctLiveSid(); window.ctSendPhoto(f, this.sid); } } catch (e) {} if (this.cedIn) ctPost({ ev: 'msg', t: '[Photo sent]' }); else this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue(), true); }
   camPanel(html) {
@@ -755,8 +854,8 @@ class Component extends DCLogic {
   }
   saveChat(force) {
     const s = this.state; if (s.open < 0 || !s.flow) return; const now = Date.now(); if (!force && this.svT && now - this.svT < 700) return; this.svT = now;
-    try { const th = (s.thread || []).map((m) => m.img ? { me: true, t: 'I sent a photo.' } : m);
-      localStorage.setItem('ct_chat_' + ADJ, JSON.stringify({ at: now, sid: this.sid, ai: this.ai, picN: this.picN || 0, cedIn: !!this.cedIn, st: { open: s.open, line: s.line, flow: s.flow, chk: s.chk, thread: th, want: s.want, wantNext: s.wantNext, flowEnd: s.flowEnd, flowOpts: s.flowOpts, busy: false, flowTyping: false } })); } catch (e) {}
+    try { const th = (s.thread || []).filter((m) => !m.ho).map((m) => m.img ? { me: true, t: 'I sent a photo.' } : m);
+      localStorage.setItem('ct_chat_' + ADJ, JSON.stringify({ at: now, sid: this.sid, ho: this.hoFrom || undefined, ai: this.ai, picN: this.picN || 0, cedIn: !!this.cedIn, st: { open: s.open, line: s.line, flow: s.flow, chk: s.chk, thread: th, want: s.want, wantNext: s.wantNext, flowEnd: s.flowEnd, flowOpts: s.flowOpts, busy: false, flowTyping: false } })); } catch (e) {}
   }
   choose(label, next) {
     if (typeof next === 'string' && next.indexOf('__g:') === 0) { const k = next.slice(4); const th = (this.state.thread || []).concat([{ me: true, t: label }]);
@@ -896,6 +995,7 @@ class Component extends DCLogic {
       window.addEventListener('message', (e) => { const d = e.data; if (!d || !d.ct || d.ev !== 'gstep') return; this.gStep = d.step; if (d.fn) this.gFn = d.fn; const S2 = (this.GS || GUIDE_STEPS)[d.step]; if (!S2) return; if (this.gLastAsk === d.step) return; this.gLastAsk = d.step; const a2 = S2.ask(this.gFn); this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: a2 }]), flowOpts: S2.opts.map((o) => [o[0], '__g:' + o[1]]) }); }); }
     if (TOPIC && !STARTER && !this.tpc) { this.tpc = true; const ask = (TOPIC.ov && TOPIC.ov.length ? TOPIC.ov[Math.floor(Math.random() * TOPIC.ov.length)] : "Looks like you were reading about " + TOPIC.t + ".") + " If you're here about something else, just tell me.";
       setTimeout(() => { this.unlock(); this.setState({ open: 8, line: "I was reading Cedric's article about " + TOPIC.t + ".", topicAsk: ask, flow: true, hidden: true, chk: [], thread: [{ me: false, t: NAME_ASK }], flowOpts: [] }); this.nameWait = 'topic'; ctPost({ ev: 'tap', items: ['Reading about ' + TOPIC.t] }); try { document.documentElement.classList.add('ctShow'); } catch (e) {} }, 0); }
+    if (CT_HO && !this.hod) { this.hod = true; this.rs = true; setTimeout(() => this.hoArrive(), 0); }
     if (!this.rs) { this.rs = true; if (/[?&]resume=1/.test(location.search)) { try { const o = JSON.parse(localStorage.getItem('ct_chat_' + ADJ) || 'null'); if (o && Date.now() - o.at < 86400000) { this.sid = o.sid; CT_LIVE.sid = o.sid; this.ai = o.ai; this.picN = o.picN; this.cedIn = o.cedIn; setTimeout(() => this.setState(Object.assign({ hidden: true }, o.st)), 0); } } catch (e) {} } }
     if (!this.stx) { this.stx = true; this.stSeen = {};
       const apply = (st) => { try { if (!st || !st.q || GUIDE) return; const id = String(st.id || st.q); if (this.stSeen[id]) return; this.stSeen[id] = true; this.starter = st;
@@ -952,7 +1052,10 @@ class Component extends DCLogic {
       lblEven: !ah || rot % 2 === 0, lblOdd: ah && rot % 2 === 1,
       noneOpen: s.open < 0,
       notHidden: !(s.hidden || s.scrolledDown) && s.open < 0, hiddenV: !!(s.hidden || s.scrolledDown) && s.open < 0,
-      preChat: s.open < 0, inChat: s.open >= 0, camChip: s.want === 'photo' && s.wantNext === null && !s.busy, openCamera: () => this.openCam(), lic: LIC, genie: !!s.genie,
+      preChat: s.open < 0, inChat: s.open >= 0, camChip: s.want === 'photo' && s.wantNext === null && !s.busy, openCamera: () => this.openCam(),
+      camLabel: CT_DEVICE === 'phone' ? 'Take a photo' : 'Take or choose a photo', libChip: CT_DEVICE === 'phone' && s.want === 'photo' && s.wantNext === null && !s.busy, openLib: () => this.pickFile(false),
+      hoChip: CT_DEVICE === 'desktop' && !CT_DEMO && !GUIDE && !this.cedIn && s.want === 'photo' && !s.busy && !(s.thread || []).some((m) => m.ho), hoBar: CT_DEVICE === 'desktop' && !CT_DEMO && !GUIDE && !this.cedIn && !(s.thread || []).some((m) => m.ho), hoGo: () => this.hoOffer(false),
+      photoRow: s.want === 'photo' && !s.busy && (s.wantNext === null || (CT_DEVICE === 'desktop' && !CT_DEMO && !GUIDE && !this.cedIn && !(s.thread || []).some((m) => m.ho))), lic: LIC, genie: !!s.genie,
       credOn: !!s.cred, credOpen: () => this.setState({ cred: true }), credOpenA: (e) => { try { e && e.preventDefault && e.preventDefault(); } catch (x) {} this.setState({ cred: true }); }, credClose: () => this.setState({ cred: false }), credToPa: () => { this.hush(); this.setState({ cred: false, vm: 'pa', vmOut: false }); },
       vmOn: !!s.vm, vmAh: s.vm === 'ah', vmPa: s.vm === 'pa', vmTitle: s.vm === 'pa' ? 'What is a public adjuster?' : 'Attention homeowner!', vmOther: s.vm === 'pa' ? 'Attention homeowner!' : 'What is a public adjuster?',
       vmOpen: () => { this.hush(); this.setState({ vm: 'ah', vmOut: false }); }, vmAnim: s.vmOut ? 'ctGenie 0.45s cubic-bezier(.55,0,.75,.2) forwards' : 'ctGenieIn 0.6s cubic-bezier(.25,.8,.45,1) both', vmClose: () => { try { document.querySelectorAll('video').forEach((v) => v.pause()); } catch (e) {} this.setState({ vmOut: true }); setTimeout(() => this.setState({ vm: null, vmOut: false }), 450); }, vmSwap: () => this.setState({ vm: s.vm === 'pa' ? 'ah' : 'pa' }),
@@ -966,7 +1069,7 @@ class Component extends DCLogic {
       toggleMute: () => { const m = !this.state.muted; if (m) this.hush(); this.setState({ muted: m }); },
       sallyShow: false,
       flowOn: !!s.flow && s.line != null, noFlow: !(s.flow && s.line != null), flowTyping: !!s.flowTyping,
-      thread: (s.thread || []).map((m) => ({ t: m.t, img: m.img || '', pic: !!m.img, vid: !!m.vid, url: m.url || '', go: m.go || '', isLink: !!m.url, isAh: m.video === 'ah', isPa: m.video === 'pa', mine: !!m.me && !m.vid && !m.img, ced: !!m.ced, sys: !!m.sys, hers: !m.me && !m.vid && !m.img && !m.ced && !m.sys })),
+      thread: (s.thread || []).map((m) => ({ t: m.t, img: m.img || '', pic: !!m.img, vid: !!m.vid, url: m.url || '', go: m.go || '', isLink: !!m.url, isAh: m.video === 'ah', isPa: m.video === 'pa', mine: !!m.me && !m.vid && !m.img, ced: !!m.ced, sys: !!m.sys, hers: !m.me && !m.vid && !m.img && !m.ced && !m.sys && !m.ho && !m.note, note: !!m.note, ho: !!m.ho && CT_DEVICE === 'desktop', hoLoad: m.hoSt === 'load', hoQrOn: m.hoSt === 'qr', hoQrImg: m.hoSt === 'qr' && !!m.qr, hoDone: m.hoSt === 'done', hoQr: m.qr || '', hoUrl: m.url || '', hoNo: () => this.hoClose(m.ho) })),
       flowOpts: (s.flowOpts || []).map((o, k) => ({ label: o[0], d: (k * 0.4) + 's', pick: () => this.choose(o[0], o[1]) })),
       camStroke: s.flowEnd === 'camera' ? THEMES[s.theme || 0][1] : '#5A6470', camPulse: 'none', taH: s.taH || '38px',
       fadeOp: s.fading >= 0 ? '0' : '1',
