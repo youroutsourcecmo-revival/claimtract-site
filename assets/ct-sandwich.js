@@ -18,12 +18,13 @@
  'use strict';
 
  /* ===== THE TABLE (Dec 9): which of the adjuster's six pieces (ct-intro-pieces.js) ride on each card, back to back after Esther's opener.
-    Change it here. Piece keys: who, what, side, jog, next, invite, plus the two special-moment pieces late and thanks. ===== */
+    Change it here. Piece keys: who, what, side, jog, next, invite, plus the two special-moment pieces late and thanks.
+    alt: the card's own cartoon (the one its homeowner page plays) when there is no /assets/esther/card-<type>.mp4 yet. ===== */
  var CARD_PIECES={
   before: {opener:'card-before', pieces:['who','what','side','next','invite']},  // Before the appointment
-  late:   {opener:'card-late',   pieces:['who','late']},                         // Running late
+  late:   {opener:'card-late',   pieces:['who','late'],   alt:'/assets/toon/esther-late.mp4'},   // Running late
   check:  {opener:'card-check',  pieces:['who','side','next','invite']},         // Checking in
-  thanks: {opener:'card-thanks', pieces:['who','thanks']},                       // Thanks for meeting
+  thanks: {opener:'card-thanks', pieces:['who','thanks'], alt:'/assets/toon/alex-thanks.mp4'},   // Thanks for meeting
   shared: {opener:'card-shared', pieces:['who','what','side','jog','invite']},   // Shared card (a stranger)
   scan:   {opener:'card-scan',   pieces:['who','what','side','jog','invite']}    // Marketing code scan (a stranger at the door)
  };
@@ -85,7 +86,7 @@
  var root=null,seq=[],at=-1,V=[],cur=0,raf=0,timer=null,slateT=null,stallT=null,onKey=null,TYPE='',PAGE='',HO=false,DONE=null,NAME='',MODE='',GO=false,READY=false;
 
  function build(type,urls,haveOpen,haveClose,inst){var m=CARD_PIECES[type],s=[];
-  if(haveOpen)s.push({kind:'esther',label:'Esther',src:'/assets/esther/'+m.opener+'.mp4'});
+  if(haveOpen)s.push({kind:'esther',label:'Esther',src:haveOpen===true?'/assets/esther/'+m.opener+'.mp4':haveOpen});
   m.pieces.forEach(function(k){
    if(urls['piece-'+k])s.push({kind:'piece',k:k,label:'You',src:urls['piece-'+k]});
    else if(HO)return;                                   /* homeowners: an unrecorded piece is skipped */
@@ -103,11 +104,11 @@
  /* After the landscape cartoon the placeholders play LANDSCAPE (founder, Dec 9): instr-<piece>-wide.mp4, 1280x720, the founder on the left,
     a mock phone teleprompter with that piece's words on the right. The adjuster's own pieces are recorded sideways too. */
  var WIDE='-wide.mp4';
- function buildChain(urls,haveB,inst){var lb=NAME||'Your adjuster',p=[];
-  CHAIN_PIECES.forEach(function(k){
+ function buildChain(urls,haveB,inst,keys,ext){var lb=NAME||'Your adjuster',p=[];
+  keys.forEach(function(k){
    if(urls['piece-'+k])p.push({kind:'piece',k:k,label:lb,src:urls['piece-'+k]});
    else if(HO)return;                                   /* homeowners: an unrecorded piece is skipped */
-   else if(inst[k])p.push({kind:'placeholder',k:k,label:lb,src:INSTR+k+WIDE});
+   else if(inst[k])p.push({kind:'placeholder',k:k,label:lb,src:INSTR+k+ext});
    else p.push({kind:'slate',k:k,label:lb})});
   var s=[];if(haveB&&p.length)s.push({kind:'esther',label:'Esther',src:BUMPER});   /* nothing recorded: no bumper either */
   return s.concat(p,[{kind:'done'}])}
@@ -152,7 +153,8 @@
  var POOL=[mk(),mk()];
  function unlock(e){var ua=navigator.userActivation;if(ua?!ua.isActive:!(e&&/^(touchend|click|keydown)$/.test(e.type)))return;   /* older Safari: only touchend, click and keys count as a tap */
   POOL.forEach(function(v){if(v._ok||!v.paused)return;try{if(!v.getAttribute('src')){v.setAttribute('src',BUMPER);v.load()}
-   var t=v.currentTime,p=v.play();v._ok=true;v.pause();try{v.currentTime=t}catch(x){}if(p&&p.catch)p.catch(function(){})}catch(x){}})}
+   /* muted for the unlock: an unmuted play() here makes the page's one-sound rule (ct-one.js) pause the video the visitor just tapped */
+   var t=v.currentTime,mu=v.muted;v.muted=true;var p=v.play();v._ok=true;v.pause();v.muted=mu;try{v.currentTime=t}catch(x){}if(p&&p.catch)p.catch(function(){})}catch(x){}})}
  ['touchend','pointerdown','click','keydown'].forEach(function(n){document.addEventListener(n,unlock,true)});
  /* another video on the page starts (e.g. "What is a public adjuster?"): the chain pauses under the tap button instead of talking over it */
  document.addEventListener('play',function(e){var t=e.target;if(!t||t.tagName!=='VIDEO'||POOL.indexOf(t)>=0||t.muted)return;unlock(e);
@@ -220,18 +222,23 @@
   var m=CARD_PIECES[type],PK=m.pieces;
   /* the opener starts loading at once, while the checks run */
   load(V[0],{kind:'esther',src:'/assets/esther/'+m.opener+'.mp4'});V[0]._x=null;
-  Promise.all([exists('/assets/esther/'+m.opener+'.mp4'),pieceUrls(),exists('/assets/esther/'+CLOSER+'.mp4')].concat(PK.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+'.mp4')}))).then(function(r){if(!root||TYPE!==type)return;var inst={};PK.forEach(function(k,i){inst[k]=r[3+i]});seq=build(type,r[1],r[0],r[2],inst);play(0)});
+  /* no Esther opener recorded for this card yet: its own cartoon (m.alt) opens it instead, so the sandwich always starts with the cartoon */
+  var opP=exists('/assets/esther/'+m.opener+'.mp4').then(function(ok){return ok||(m.alt?exists(m.alt).then(function(a){return a?m.alt:false}):false)});
+  Promise.all([opP,pieceUrls(),exists('/assets/esther/'+CLOSER+'.mp4')].concat(PK.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+'.mp4')}))).then(function(r){if(!root||TYPE!==type)return;var inst={};PK.forEach(function(k,i){inst[k]=r[3+i]});seq=build(type,r[1],r[0],r[2],inst);play(0)});
   tr('card_preview',{card:type});return true}
 
- /* opt: {mount, mode:'homeowner'|'sample'|'preview', name, urls, wait, onDone}. Returns {go, close}. */
- function chain(opt){opt=opt||{};close();TYPE='attention';PAGE='';MODE=opt.mode||mode();HO=MODE==='homeowner';NAME=opt.name||'';
+ /* opt: {mount, mode:'homeowner'|'sample'|'preview', name, urls, wait, onDone}. Returns {go, close}.
+    Card pages (Dec 9): the same chain plays one card's pieces after that card's cartoon, in the card's own frame:
+    opt.card = a key of CARD_PIECES (its pieces, no bumper: the cartoon was the opener); opt.wide = false for a portrait frame. */
+ function chain(opt){opt=opt||{};close();var CP=opt.card&&CARD_PIECES[opt.card],KEYS=CP?CP.pieces:CHAIN_PIECES,EXT=opt.wide===false?'.mp4':WIDE,BMP=CP?'':BUMPER;
+  TYPE=CP?opt.card:'attention';PAGE='';MODE=opt.mode||mode();HO=MODE==='homeowner';NAME=opt.name||'';
   DONE=typeof opt.onDone==='function'?opt.onDone:function(){};GO=!opt.wait;READY=false;
   shell(opt.mount||null,'A word from your adjuster');var my=root;if(opt.wait)root.style.display='none';
-  /* the bumper starts loading at once, while the checks run */
-  load(V[0],{kind:'esther',src:BUMPER});V[0]._x=null;
+  /* the bumper (or, on a card, the first placeholder) starts loading at once, while the checks run */
+  load(V[0],{kind:'esther',src:BMP||(HO?BUMPER:INSTR+KEYS[0]+EXT)});V[0]._x=null;
   var urlsP=opt.urls?Promise.resolve(opt.urls).then(norm):found();
-  Promise.all([exists(BUMPER),urlsP].concat(CHAIN_PIECES.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+WIDE)}))).then(function(r){if(root!==my)return;var inst={};CHAIN_PIECES.forEach(function(k,i){inst[k]=r[2+i]});
-   seq=buildChain(r[1]||{},r[0],inst);READY=true;if(isVid(seq[0]))load(V[0],seq[0]);if(GO)start()});
+  Promise.all([BMP?exists(BMP):Promise.resolve(false),urlsP].concat(KEYS.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+EXT)}))).then(function(r){if(root!==my)return;var inst={};KEYS.forEach(function(k,i){inst[k]=r[2+i]});
+   seq=buildChain(r[1]||{},r[0],inst,KEYS,EXT);READY=true;if(isVid(seq[0]))load(V[0],seq[0]);if(GO)start()});
   return {go:function(){if(root!==my)return;GO=true;if(READY)start()},close:function(){if(root===my)close()},_seq:function(){return seq.map(function(x){return x.kind+(x.k?'('+x.k+')':'')})}}}
  function start(){if(!root)return;if(!seq.length||seq[0].kind==='done')return finish();root.style.display='';play(0)}
 
