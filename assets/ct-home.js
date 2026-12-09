@@ -397,7 +397,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ;(function(){if(window.__ctSnaps||document.querySelector('script[src*="ct-snaps.js"]'))return;var s=document.createElement('script');s.src='/assets/ct-snaps.js?v=1207b';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
 /* sample site only: the "3 free posts" lip, its sheet and the app takeover (Ezekiel Dec 8) */
-;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1209sq';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
+;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1209sr';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 /* conversation starters (Pro, Dec 11): the slim gold side tab with a 3-question check that opens the chat with the assistant's first question. ct-starters.js decides Pro vs not. */
 ;(function(){if(window.__ctStarters||document.querySelector('script[src*="ct-starters.js"]')||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-starters.js?v=1211lip4';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
