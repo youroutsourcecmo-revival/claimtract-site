@@ -166,7 +166,7 @@
     h += '<div class="mti"><input id="mti" placeholder="Message ' + esc(t.name.split(' ')[0]) + '" autocomplete="off"><button class="cta" data-mssend="' + esc(t.id) + '">Send</button></div>';
     return h;
   }
-  function refresh() { var el = (C.cur && document.querySelector('.view[data-v="' + C.cur() + '"] #tnpv')) || document.getElementById('tnpv'); if (!el || !C.cur) return; if (C.cur() === 'messages') el.innerHTML = view(); else if (C.cur() === 'thread') { el.innerHTML = tview(); var c = el.querySelector('.mtc'); if (c) c.scrollTop = c.scrollHeight; } }
+  function refresh() { var el = (C.cur && document.querySelector('.view[data-v="' + C.cur() + '"] #tnpv')) || document.getElementById('tnpv'); if (!el || !C.cur) return; if (C.cur() === 'messages') el.innerHTML = view(); else if (C.cur() === 'thread') { el.innerHTML = tviewS(); var c = el.querySelector('.mtc'); if (c) c.scrollTop = c.scrollHeight; } }
 
   /* Messages tab badge (Ezekiel Dec 9): a count of unread homeowner conversations on the Messages icon, on every screen. */
   var bN = -1, bPoll = 0;
@@ -195,7 +195,9 @@
   function crown() { return proLock() ? '<em class="mtcr" aria-hidden="true">&#128081;</em>' : ''; }
   (function () { var c = document.createElement('style'); c.textContent = '.mtcall{position:relative}.mtcr{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:13px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4));pointer-events:none}'; document.head.appendChild(c); })();
   C.reg('messages', 'Messages', view);
-  C.reg('thread', 'Conversation', tview);
+  /* a sample thread in a real account: the demo's built-in lines (Sally, Cedric) get the sample names too */
+  function tviewS() { var h = tview(), t = curT(); return t && t._s && real() && window.ctSample && ctSample.scrub ? ctSample.scrub(h) : h; }
+  C.reg('thread', 'Conversation', tviewS);
   document.addEventListener('click', function (e) {
     var ms = document.getElementById('mas'); if (ms && ms.classList.contains('on') && !ms.contains(e.target) && e.target.closest && e.target.closest('.view[data-v=thread]')) { e.stopPropagation(); e.preventDefault(); aOpen = 0; ms.classList.remove('on'); return; }
     var bp = document.getElementById('mbp'); if (bp && bp.classList.contains('on') && !bp.contains(e.target) && !(ms && ms.contains(e.target)) && e.target.closest && e.target.closest('.view[data-v=thread]')) { e.stopPropagation(); e.preventDefault(); bOpen = false; bp.classList.remove('on'); return; }

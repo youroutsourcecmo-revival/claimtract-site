@@ -71,7 +71,8 @@
   }, 700);
 
   /* ---------- 75, 77, 81, 86 leads pipeline: every website lead, new to won ---------- */
-  var STG = [['new', 'New'], ['contacted', 'Contacted'], ['booked', 'Booked'], ['won', 'Won'], ['lost', 'Lost']];
+  /* Ezekiel Dec 9: no 'Lost' stage; a claim that doesn't settle goes to Appraisal or Legal */
+  var STG = [['new', 'New'], ['contacted', 'Contacted'], ['booked', 'Booked'], ['won', 'Won'], ['appraisal', 'Appraisal'], ['legal', 'Legal']];
   var DEF_REPLIES = ['Thanks for reaching out. I can come take a look this week. What day works?', 'Got your message. Please send photos of the damage and your policy page when you can.', 'Checking in on your claim. Anything new from your insurance company?', 'Your claim deadline is coming up. Can we talk today?'];
   function replies() { var s = st(), r = s && s.ME && s.ME.settings && s.ME.settings.saved_replies; return r && r.length ? r : DEF_REPLIES; }
   var DMG = { 'Roof or wind': 'Roof', 'Water or a leak': 'Water', 'Fire or smoke': 'Fire', 'Flood': 'Flood', 'Mold': 'Mold', 'Something else': 'Other' };
@@ -84,7 +85,8 @@
     { id: 's3', name: 'Linda Nguyen', phone: '3215550123', email: 'linda@example.com', kind: 'jogger', stage: 'contacted', d: 3, question: 'Town: Sanford\nWhat happened: Water or a leak\nChecklist: paint bubbling by the window, spots that came back after bleach.' },
     { id: 's4', name: 'Robert Hayes', phone: '4075550166', kind: 'intake', stage: 'booked', d: 5, question: 'Town: Winter Park\nWhat happened: Roof or wind\nAdjuster from the carrier is coming Thursday. I want someone on my side there.' },
     { id: 's5', name: 'Angela Brooks', email: 'angela@example.com', kind: 'ask', stage: 'won', d: 12, question: 'Town: Orlando\nWhat happened: Fire or smoke\nKitchen fire. Signed the letter of representation.' },
-    { id: 's6', name: 'Tom Walsh', phone: '3215550199', kind: 'intake', stage: 'lost', d: 20, question: 'Town: Apopka\nWhat happened: Something else\nWent with the roofer\'s guy.' }
+    { id: 's6', name: 'Tom Walsh', phone: '3215550199', kind: 'intake', stage: 'appraisal', d: 20, question: 'Town: Apopka\nWhat happened: Roof or wind\nCarrier paid half the roof. We invoked appraisal.' },
+    { id: 's7', name: 'Denise Parker', email: 'denise@example.com', kind: 'ask', stage: 'legal', d: 34, question: 'Town: Orlando\nWhat happened: Water or a leak\nDenied twice after the reinspection. Sent to the attorney.' }
   ];
   function smpOn(empty) { try { return !!(window.ctSample && (window.ctSample.realAcct() || !real()) && window.ctSample.want(empty)); } catch (e) { return false; } }
   function smpLeads(stage) { var now = Date.now(); return SMPL.filter(function (l) { return stage === 'all' || l.stage === stage; }).map(function (l) { var o = {}; for (var k in l) o[k] = l[k]; o.created_at = new Date(now - l.d * 864e5).toISOString(); o.sample = 1; return o; }); }
