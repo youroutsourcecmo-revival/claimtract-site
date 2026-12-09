@@ -8,6 +8,7 @@
 (function () {
   'use strict';
   if (window.__ctLip) return; window.__ctLip = 1;
+  try { var st0 = document.createElement('style'); st0.textContent = 'html.ct-esther-talk #ez,html.ct-esther-talk .ez,html.ct-esther-talk #ctez,html.ct-esther-talk .ct-ez{opacity:0!important;pointer-events:none!important;transition:opacity .35s}'; (document.head || document.documentElement).appendChild(st0); } catch (e) {}
   var Q; try { Q = new URLSearchParams(location.search); } catch (e) { return; }
   if (/(^|&)client=1(&|$)/.test(location.search.slice(1)) || window.name === 'ct-client') return;
   if (/^\/free\//.test(location.pathname)) return;
@@ -232,6 +233,38 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { back.classList.add('on'); sheet.classList.add('on'); }); });
     lipOn(false); lock(true);
     typeLine(sheet.querySelector('.ctl-bub .t'), sheet.querySelector('.ctl-bub .cur'));
+    floatEsther(sheet);
+  }
+  /* Floating Esther (HumanBot clip, keyed live): she stands beside the posts, says the line once, then leaves.
+     Until her clip exists (esther-hb.json key posts_sheet) the bubble above stays. While she talks, Ezekiel's avatar steps aside. */
+  var fe = null, feDone = false;
+  function avOff() { try { return localStorage.getItem('ct_exp_off') === '1' || localStorage.getItem('ct_xp') === '0'; } catch (e) { return false; } }
+  function feStop() { if (!fe) return; try { fe.pl && fe.pl.stop(); } catch (e) {} var el = fe.el; fe = null; el.style.opacity = '0'; el.style.transform = 'translateY(14px)'; setTimeout(function () { try { el.remove(); } catch (e) {} }, 450); try { D.documentElement.classList.remove('ct-esther-talk'); document.documentElement.classList.remove('ct-esther-talk'); } catch (e) {} }
+  function floatEsther(sh) {
+    if (feDone || fe || avOff()) return;
+    W.fetch('/assets/esther-hb.json').then(function (r) { return r.json(); }).then(function (h) {
+      var id = h && h.posts_sheet; if (!id) return null;
+      return W.fetch('https://humanchat.net/campaign/pub/' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (c) { c = c.campaign || c; var m = c.media || {}; if (!m.filename || !m.userId) return null; var f = String(m.filename); return 'https://humanchat.net/uploads/media/' + m.userId + '/' + f.slice(0, 2) + '/' + f.slice(2, 4) + '/' + f; });
+    }).then(function (u) {
+      if (!u || !sh.classList.contains('on') || feDone) return;
+      function go() {
+        feDone = true;
+        var es = sh.querySelector('.ctl-es'); if (es) es.style.setProperty('display', 'none', 'important');
+        try { W.speechSynthesis && W.speechSynthesis.cancel(); } catch (e) {}
+        var el = D.createElement('div'); el.className = 'ctl-fe';
+        var wide = W.innerWidth >= 900;
+        el.style.cssText = 'position:fixed;z-index:2147483600;bottom:0;' + (wide ? 'left:max(8px,calc(50% - 560px));width:260px;' : 'left:4px;width:42vw;max-width:220px;') + 'pointer-events:auto;transition:opacity .45s,transform .45s;opacity:0;transform:translateY(14px)';
+        var x = D.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close Esther'); x.textContent = '\u00d7';
+        x.style.cssText = 'position:absolute;top:4px;right:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:700 20px/40px Inter,sans-serif;cursor:pointer';
+        el.appendChild(x); D.body.appendChild(el);
+        fe = { el: el, pl: null };
+        D.documentElement.classList.add('ct-esther-talk'); document.documentElement.classList.add('ct-esther-talk');
+        requestAnimationFrame(function () { el.style.opacity = '1'; el.style.transform = 'none'; });
+        fe.pl = W.ctHbAlpha(u, el, { height: wide ? '62vh' : '46vh', onEnd: function () { setTimeout(feStop, 500); } });
+        x.addEventListener('click', feStop);
+      }
+      if (W.ctHbAlpha) go(); else { var sc = D.createElement('script'); sc.src = '/assets/ct-hbalpha.js?v=1'; sc.onload = go; D.head.appendChild(sc); }
+    }).catch(function () {});
   }
   function typeLine(el, cur) {
     if (spoke) { el.textContent = ESTHER_LINE; cur.style.display = 'none'; return; }
@@ -243,6 +276,7 @@
     if (!sheet) return;
     back.classList.remove('on'); sheet.classList.remove('on');
     try { W.speechSynthesis && W.speechSynthesis.cancel(); } catch (e) {}
+    feStop();
     setTimeout(function () { if (!sheet.classList.contains('on')) { sheet.style.setProperty('display', 'none', 'important'); back.style.setProperty('display', 'none', 'important'); } }, RM ? 0 : 400);
     lock(false); lipOn(true);
   }
