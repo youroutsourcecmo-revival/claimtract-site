@@ -79,7 +79,26 @@
       /* backdrop + sheet */
       '.ctl-back{position:fixed;inset:0;z-index:2147482600;background:rgba(8,10,14,.55);opacity:0;transition:opacity .3s}.ctl-back.on{opacity:1}' +
       '.ctl-sheet{position:fixed;left:50%;bottom:0;z-index:2147482700;width:100%;max-width:820px;height:min(68vh,640px);height:min(68dvh,640px);transform:translate(-50%,100%);display:flex;flex-direction:column;background:#17212B;color:#E8EAED;border-radius:18px 18px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:0;box-shadow:0 -14px 44px rgba(0,0,0,.45);transition:transform .4s cubic-bezier(.2,.9,.25,1)}' +
-      '.ctl-sheet.on{transform:translate(-50%,0)}' +
+      '.ctl-sheet.on{transform:translate(-50%,0)}.ctl-sheet{overflow:hidden}' +
+      /* Dec 9 (founder): hide in motion, show at rest. The gold bar and the corner phone slide away while anything moves */
+      '.ctl-lip2{position:relative;z-index:3;transition:transform .32s cubic-bezier(.2,.9,.3,1)}.ctl-sheet.mv .ctl-lip2{transform:translateY(105%)}' +
+      '.ctl-pv{position:absolute;z-index:4;left:8px;bottom:calc(-42px + env(safe-area-inset-bottom,0px));width:64px;height:138px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%;transform:rotate(17deg);transition:transform .4s cubic-bezier(.2,.9,.3,1.15);-webkit-tap-highlight-color:transparent}' +
+      '.ctl-sheet.mv .ctl-pv,.ctl-sheet.fe .ctl-pv{transform:translateY(120%) rotate(17deg)}' +
+      '.ctl-ph{position:absolute;inset:0;border-radius:15px;padding:3px;background:linear-gradient(145deg,#4a5563,#1b2027 45%,#0b0d10);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.55)}' +
+      '.ctl-ph:before{content:"";position:absolute;right:-2px;top:22%;width:2px;height:16%;border-radius:0 2px 2px 0;background:#3a4350}.ctl-ph:after{content:"";position:absolute;left:-2px;top:18%;width:2px;height:9%;border-radius:2px 0 0 2px;background:#3a4350}' +
+      '.ctl-scr{position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;background:radial-gradient(120% 70% at 50% 45%,#1a2230,#0d1117 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}' +
+      '.ctl-scr:before{content:"";position:absolute;top:4px;left:50%;width:30%;height:7px;margin-left:-15%;border-radius:5px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}' +
+      '.ctl-scr:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 28%,transparent 42%);pointer-events:none}' +
+      '.ctl-scr img{display:block;width:52%;height:auto}.ctl-scr img.wm{width:76%}' +
+      '.ctl-pv:focus-visible{outline:none}.ctl-pv:focus-visible .ctl-ph{box-shadow:0 0 0 2px #F5A524}' +
+      '@media (max-width:640px){.ctl-sheet .ctl-lip2{padding-left:96px;font-size:15px;text-align:left;justify-content:space-between}.ctl-nav{min-height:40px}}' +
+      '@media (max-width:360px){.ctl-pv{width:58px;height:126px;bottom:calc(-38px + env(safe-area-inset-bottom,0px))}.ctl-sheet .ctl-lip2{padding-left:86px;font-size:14px}}' +
+      '@media (min-width:641px){.ctl-pv{left:18px;width:120px;height:260px;bottom:-72px}.ctl-ph{border-radius:24px;padding:5px}.ctl-scr{border-radius:19px;gap:8px}.ctl-scr:before{top:7px;height:10px}.ctl-sheet .ctl-lip2{padding-left:180px}}' +
+      /* SAMPLE across every post preview */
+      '.ctl-tw{position:relative;flex:1;min-height:0;display:flex}.ctl-tw .ctl-trk{flex:1}' +
+      '.ctl-wm{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .25s}.ctl-sheet[data-cur="app"] .ctl-wm{opacity:0}' +
+      '.ctl-wm span{transform:rotate(-24deg);font:900 clamp(56px,16vw,96px)/1 Inter,system-ui,sans-serif;letter-spacing:.08em;color:rgba(214,40,40,.16);-webkit-text-stroke:2px rgba(214,40,40,.55);text-shadow:0 0 1px rgba(255,255,255,.6);user-select:none}' +
+      '@media (prefers-reduced-motion:reduce){.ctl-lip2,.ctl-pv{transition:none!important}}' +
       '.ctl-hd{display:flex;align-items:center;gap:8px;padding:10px 10px 4px 14px}.ctl-hd b{flex:1;font-size:14px;color:#fff}.ctl-hd b em{font-style:normal;color:#F5A524}' +
       '.ctl-x{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;flex:none}' +
       '.ctl-body{flex:1;min-height:0;display:flex;gap:12px;padding:4px 12px 8px;overflow:hidden}' +
@@ -170,7 +189,7 @@
 
   /* ---------- sheet ---------- */
   function openSheet() {
-    if (sheet) { sheet.style.setProperty('display', 'flex', 'important'); back.style.setProperty('display', 'block', 'important'); requestAnimationFrame(function () { back.classList.add('on'); sheet.classList.add('on'); }); lipOn(false); lock(true); return; }
+    if (sheet) { if (sheet._moving) sheet._moving(); sheet.style.setProperty('display', 'flex', 'important'); back.style.setProperty('display', 'block', 'important'); requestAnimationFrame(function () { back.classList.add('on'); sheet.classList.add('on'); }); lipOn(false); lock(true); return; }
     var d = pageData(), p = posts(d);
     back = put(mk('div', 'ctl-back')); show(back);
     back.addEventListener('click', closeSheet);
@@ -183,7 +202,7 @@
         '<div class="ctl-es"><img src="/assets/toon/esther-head.jpg" alt="Esther"><div class="ctl-col"><div class="ctl-bub" aria-live="polite"><span class="t"></span><span class="cur"></span></div><button type="button" class="ctl-ls">&#9654; Listen</button></div></div>' +
         '<div class="ctl-car">' +
           '<div class="ctl-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-i="0">Facebook</button><button type="button" role="tab" aria-selected="false" data-i="1">Instagram</button><button type="button" role="tab" aria-selected="false" data-i="2">Google<span class="gb"> Business</span></button><button type="button" role="tab" aria-selected="false" data-i="3" class="ap">The app</button></div>' +
-          '<div class="ctl-trk">' +
+          '<div class="ctl-tw"><div class="ctl-wm" aria-hidden="true"><span>SAMPLE</span></div><div class="ctl-trk">' +
             /* Facebook */
             '<div class="ctl-sl" data-k="fb"><div class="ctl-p ctl-fb"><div class="ctl-pk"><span class="gl" style="background:#1877F2">f</span>Facebook post, ready to go</div>' +
               '<div class="ctl-pw"><span class="ctl-av">' + esc(d.ini) + '</span><div><b>' + esc(d.name) + '</b><small>Just now &middot; &#127760;</small></div></div>' +
@@ -205,11 +224,12 @@
               '<div class="ctl-gbtn"><button type="button" data-t="learn">Learn more</button></div></div></div>' +
             /* the app: the last slide is the star (Ezekiel Dec 9) */
             '<div class="ctl-sl" data-k="app"><div class="ctl-as"><img src="/assets/app-192.png" alt="" width="64" height="64"><small>FOR YOU, THE ADJUSTER</small><h3>These posts write themselves. The app does it.</h3><p>You talk into your phone. The freemium app turns it into pages like this one and the posts that bring homeowners to them.</p><button type="button" class="ctl-asb" data-t="app">See the app that gets you found</button></div></div>' +
-          '</div>' +
+          '</div></div>' +
           '<div class="ctl-nav"><button type="button" class="ar" data-d="-1" aria-label="Previous post">&#8249;</button><div class="ctl-dots"><i class="on"></i><i></i><i></i><i></i></div><button type="button" class="ar" data-d="1" aria-label="Next post">&#8250;</button></div>' +
         '</div>' +
       '</div>' +
       '<div class="ctl-toast">Sample. In your app, this goes out with one tap.</div>' +
+      '<button type="button" class="ctl-pv" aria-label="Open the ClaimTract app"><span class="ctl-ph"><span class="ctl-scr"><img src="/assets/ct-shield.png" alt="" width="220" height="240"><img class="wm" src="/assets/ct-wordmark.png" alt="" width="900" height="96"></span></span></button>' +
       '<button type="button" class="ctl-lip2"><span>You talk. The freemium app writes it all. See how.</span><i aria-hidden="true">&#8594;</i></button>';
 
     var trk = sheet.querySelector('.ctl-trk'), tabs = sheet.querySelectorAll('.ctl-tabs button'), dots = sheet.querySelectorAll('.ctl-dots i'), cur = 0;
@@ -221,6 +241,15 @@
     mark(0);
     sheet.querySelector('.ctl-x').addEventListener('click', closeSheet);
     sheet.querySelector('.ctl-lip2').addEventListener('click', openTake);
+    sheet.querySelector('.ctl-pv').addEventListener('click', openTake);
+    /* hide in motion, show at rest (about 0.9 s of stillness) */
+    var mvT = 0;
+    function moving() { sheet.classList.add('mv'); clearTimeout(mvT); mvT = setTimeout(function () { sheet.classList.remove('mv'); }, 900); }
+    sheet.addEventListener('scroll', moving, { capture: true, passive: true });
+    sheet.addEventListener('wheel', moving, { passive: true });
+    sheet.addEventListener('touchmove', moving, { passive: true });
+    tabs.forEach(function (b) { b.addEventListener('click', moving); });
+    sheet._moving = moving; moving();
     var toast = sheet.querySelector('.ctl-toast');
     sheet.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-t]'); if (!b) return;
@@ -248,7 +277,7 @@
      Until her clip exists (esther-hb.json key posts_sheet) the bubble above stays. While she talks, Ezekiel's avatar steps aside. */
   var fe = null, feDone = false;
   function avOff() { try { return localStorage.getItem('ct_exp_off') === '1' || localStorage.getItem('ct_xp') === '0'; } catch (e) { return false; } }
-  function feStop() { if (!fe) return; try { fe.pl && fe.pl.stop(); } catch (e) {} var el = fe.el; fe = null; el.style.opacity = '0'; el.style.transform = 'translateY(14px)'; setTimeout(function () { try { el.remove(); } catch (e) {} }, 450); try { D.documentElement.classList.remove('ct-esther-talk'); document.documentElement.classList.remove('ct-esther-talk'); } catch (e) {} }
+  function feStop() { if (!fe) return; try { fe.pl && fe.pl.stop(); } catch (e) {} var el = fe.el; fe = null; try { sheet && sheet.classList.remove('fe'); } catch (e) {} el.style.opacity = '0'; el.style.transform = 'translateY(14px)'; setTimeout(function () { try { el.remove(); } catch (e) {} }, 450); try { D.documentElement.classList.remove('ct-esther-talk'); document.documentElement.classList.remove('ct-esther-talk'); } catch (e) {} }
   function floatEsther(sh) {
     if (feDone || fe || avOff()) return;
     var C1 = '/assets/esther/posts-1.mp4', C2 = '/assets/esther/posts-2.mp4', VO = '/assets/esther/posts-voice.mp3';
@@ -267,6 +296,7 @@
       var v = D.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = C1;
       var au = hasVo ? new W.Audio(VO) : null;
       var raf = 0, clip = 1, vEnd = false, aEnd = !au;
+      sh.classList.add('fe');
       fe = { el: el, pl: { stop: function () { W.cancelAnimationFrame(raf); try { v.pause(); } catch (e) {} try { au && au.pause(); } catch (e) {} } } };
       if (es && hasVo) es.style.setProperty('display', 'none', 'important');
       D.documentElement.classList.add('ct-esther-talk'); document.documentElement.classList.add('ct-esther-talk');
