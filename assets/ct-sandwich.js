@@ -7,7 +7,7 @@
    Adjuster preview: an unrecorded piece shows the founder's instructional video (/assets/pieces/instr-<piece>.mp4; a short slate if that file is missing),
    labelled "Placeholder: record yours". Homeowner mode ({homeowner:true}) skips unrecorded pieces: placeholders never reach homeowners.
    window.ctSandwich.open(type, pageUrl[, {homeowner:true}])  ·  window.ctSandwich.line(type)  ·  window.ctSandwich.MAP
-   ATTENTION CHAIN (founder, Dec 9): after the Attention Homeowner cartoon (/assets/toon/owed-v2.mp4), EVERY time, the same engine plays
+   ATTENTION CHAIN (founder, Dec 9): after the Attention Homeowner cartoon (/assets/toon/owed-v3.mp4), EVERY time, the same engine plays
    Esther's bumper "And now, a word from your adjuster" (/assets/esther/word.mp4, skipped if missing), then the adjuster's six intro pieces
    (who, what, side, jog, next, invite) back to back, then hands back to the page for its next step (questions, then Esther's chat).
    Homeowners: unrecorded pieces are skipped; nothing recorded = no bumper either, straight to the next step.
@@ -97,7 +97,7 @@
  function isVid(x){return x&&x.src&&x.kind!=='slate'&&x.kind!=='end'&&x.kind!=='done'}
 
  /* ===== ATTENTION CHAIN: bumper + the six pieces, then the page's next step ===== */
- var ATTENTION={src:'/assets/toon/owed-v2.mp4',poster:'/assets/toon/owed.jpg'};
+ var ATTENTION={src:'/assets/toon/owed-v3.mp4',poster:'/assets/toon/owed.jpg'};
  var BUMPER='/assets/esther/word.mp4';
  var CHAIN_PIECES=['who','what','side','jog','next','invite'];
  function buildChain(urls,haveB,inst){var lb=NAME||'Your adjuster',p=[];

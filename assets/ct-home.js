@@ -220,7 +220,7 @@ function arrive(){var q=new URLSearchParams(location.search),g=q.get('go'),T={sa
 function isSamp(){return document.body.classList.contains('pvmode')||/^\/cedric(-moore)?\//.test(location.pathname)}
 function headUrl(){var e=$('.hsc')||$('.abrk-ph');var m=e&&(e.getAttribute('style')||'').match(/url\(([^)]+)\)/);return m?m[1].replace(/["']/g,''):'/assets/cedric-headshot.jpg'}
 function licTxt(){var t='';[].some.call(document.querySelectorAll('[class*=lic],.hsh-card'),function(e){var m=(e.innerText||'').match(/(Florida|FL)[^\n]{0,30}?\b([A-Z]\d{5,8})\b/);if(m){t='FL License '+m[2];return true}});return t||'FL License W123456'}
-var MX=['/assets/toon/owed-v2.mp4']; /* The Attention Homeowner cartoon (founder, Dec 9: owed-v2, 3:03, gaps removed) is the default everywhere; add more stories here as they're made */
+var MX=['/assets/toon/owed-v3.mp4']; /* The Attention Homeowner cartoon (founder, Dec 9: owed-v2, 3:03, gaps removed) is the default everywhere; add more stories here as they're made */
 /* Dec 9 (founder): after the Attention Homeowner cartoon, EVERY time: Esther's bumper + the adjuster's six intro pieces, in the same frame
    (assets/ct-sandwich.js chain), then whatever came next before. Homeowners: unrecorded pieces skipped, none recorded = straight on.
    Sample and the adjuster's preview: instructional placeholders, labelled "Placeholder: record yours". */

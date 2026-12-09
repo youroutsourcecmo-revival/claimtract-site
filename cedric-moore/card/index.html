@@ -469,9 +469,9 @@ Public Adjuster</a>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
 const THEMES = [["Brand", "#17212B", "#F5A524", "#111111", "#F5A524", "#17212B", "#0F161D", "#FBF3E2"], ["Teal", "#0F766E", "#14B8A6", "#06201D", "#5EEAD4", "#0F5F59", "#0F2E2B", "#E6F2F0"], ["Blue", "#1D4ED8", "#60A5FA", "#0B1B3A", "#93C5FD", "#1E3A8A", "#0F1E3D", "#E7EEFD"], ["Green", "#15803D", "#4ADE80", "#052E16", "#86EFAC", "#166534", "#0D2B18", "#E7F6EC"], ["Red", "#B91C1C", "#F87171", "#3B0A0A", "#FCA5A5", "#991B1B", "#3A1212", "#FDECEC"], ["Purple", "#6D28D9", "#A78BFA", "#1E0B47", "#C4B5FD", "#5B21B6", "#24133F", "#F0EBFD"], ["Orange", "#C2410C", "#FB923C", "#3B1604", "#FDBA74", "#9A3412", "#3A1A0B", "#FDF0E7"], ["Gold", "#1F2937", "#F59E0B", "#1F1300", "#FCD34D", "#111827", "#2A2410", "#F3F4F6"]];
 const ROT_MS = 12000;
-/* The "Attention homeowner" video. Dec 9 (founder): the default everywhere is the cartoon /assets/toon/owed-v2.mp4 (3:03, gaps removed).
+/* The "Attention homeowner" video. Dec 9 (founder): the default everywhere is the cartoon /assets/toon/owed-v3.mp4 (3:03, gaps removed).
    Swap it here, or per page with ?ahv=/assets/<file>.mp4 (&ahp=<poster>.jpg), for subject-specific versions. */
-const AH_VIDEO = (() => { const d = { src: '/assets/toon/owed-v2.mp4', poster: '/assets/toon/owed.jpg' }; try { const q = new URLSearchParams(location.search); const v = q.get('ahv') || '', pp = q.get('ahp') || ''; if (/^\/[A-Za-z0-9_\/.-]+\.(mp4|webm)$/i.test(v)) d.src = v; if (/^\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i.test(pp)) d.poster = pp; } catch (e) {} return d; })();
+const AH_VIDEO = (() => { const d = { src: '/assets/toon/owed-v3.mp4', poster: '/assets/toon/owed.jpg' }; try { const q = new URLSearchParams(location.search); const v = q.get('ahv') || '', pp = q.get('ahp') || ''; if (/^\/[A-Za-z0-9_\/.-]+\.(mp4|webm)$/i.test(v)) d.src = v; if (/^\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i.test(pp)) d.poster = pp; } catch (e) {} return d; })();
 const AI_URL = "/api/esther/homeowner";
 const AI_SPEAK = "/api/esther/homeowner/speak";
 const HINTS = [["Shingles in the yard", "Stain on a ceiling", "It's an older roof"],
