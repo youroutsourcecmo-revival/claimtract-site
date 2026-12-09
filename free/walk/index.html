@@ -91,6 +91,7 @@ html,body{height:100%;background:#0B0D10;color:#E9ECF1;font:15px Inter,system-ui
 #rail .rpr{display:flex;align-items:baseline;gap:10px;margin-top:6px}#rail .rpr s{font:600 20px Inter,system-ui;color:#7C8592;text-decoration-color:#E2554B;text-decoration-thickness:2px}#rail .rpr b{font:800 44px/1 Inter,system-ui;color:#F5A524}#rail .rpr em{font-style:normal;font-size:14px;line-height:1.25;color:#D5DAE1}
 #rail .rpn{margin:6px 0 8px;font-size:13px;line-height:1.4;color:#B6BEC9}
 #rail .rb{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 16px;text-decoration:none;font-size:17px}#rail .rb2{margin-top:10px}
+#rail .rf{margin:12px 0 0;background:#131820;border:1px solid #232A34;border-radius:12px}#rail .rf summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;font:700 14px Inter,system-ui;color:#F3F4F6;cursor:pointer}#rail .rf summary::-webkit-details-marker{display:none}#rail .rf summary small{margin-left:auto;font:500 13px Inter,system-ui;color:#8A93A0}#rail .rf summary:after{content:"";width:8px;height:8px;border-right:2px solid #8A93A0;border-bottom:2px solid #8A93A0;transform:rotate(45deg);margin:-4px 2px 0 4px;transition:transform .2s}#rail .rf[open] summary:after{transform:rotate(225deg);margin-top:4px}#rail .rfi{display:flex;gap:9px;padding:7px 12px;border-top:1px solid #1E242D;font:500 13px/1.4 Inter,system-ui;color:#C9D0D8}#rail .rfi i{flex:none;font-style:normal;color:#4CC38A;font-weight:700}
 #rail .rk{margin:12px 4px 4px;font:700 13px Inter,system-ui;letter-spacing:.12em;color:#8A93A0}
 #rail .rg{display:flex;gap:10px;align-items:flex-start;background:#161C24;border:1px solid #232A34;border-radius:12px;padding:8px 11px;margin:5px 0}#rail .rg>i{flex:none;font-style:normal;font-size:15px;line-height:20px}
 #rail .rg h4{margin:0;font:700 14px/1.3 Inter,system-ui;color:#F3F4F6}#rail .rg p{margin:1px 0 0;font:500 13px/1.38 Inter,system-ui;color:#B6BEC9}
@@ -156,6 +157,7 @@ function done(){if(DONE)return;DONE=true;ss(KD,'1');ss(KP,'0');lg('watched_all')
 /* Dec 9 (founder): seven minutes is too long to wait for the offer. The pill shows from the first second and opens the payment rail;
    the show keeps playing behind it and the x returns to it where it was. The rail lists only what Pro adds, and its $1 button is the same
    checkout as the end of the show (the only two places it appears). */
+var FREE=['Your freemium website: a main article and 12 answer pages with your name and license','License-verified contact card with your QR code','Message cards: running late, thanks for meeting and more, each with a homeowner video','Share rail and your viral engine: see every card you sent and everyone it reached','Marketing codes for door tickets, with scans and what homeowners told you','Text a homeowner, bookings and homeowner tools','Homeowner chat in every claim','Alerts the moment someone opens your website','Florida contact hours built into every alert','What’s working: your numbers in one place','Esther explains every screen, any time','See the Founders Lab roadmap','$25 a month for every adjuster you refer who signs up'];
 var RAIL=[
  ['Sophia writes for you','Pillar and answer pages from your own claims, up to 2 a day. Nothing goes live without your thumb.'],
  ['Every article becomes four','A page plus a Facebook post, an Instagram post and a Google Business post.'],
@@ -169,12 +171,18 @@ var RAIL=[
  ['Your growth, climbing','Articles, time on page and views per day, live on your home screen.'],
  ['Call and chat from the app','Homeowners tap to call or chat with you from any card or page. Every call lands in the binder.'],
  ['Your own video on every card','Record once in landscape. It plays between the cartoon and Esther’s share reminder.'],
+ ['Know who read it, and for how long','Every card and link you share tells you which homeowner opened it, by name, and how long they stayed.'],
+ ['Your own business phone number','Give homeowners one number. Calls ring the app and land in the binder.'],
+ ['Inbox, calendar and pipeline','Every text, chat and call in one inbox, with your calendar, your pipeline and automations that follow up for you.'],
+ ['Calendar invites on every card','Homeowners add your visit to their calendar in one tap, so fewer of them cancel.'],
+ ['Door tickets that rotate','20+ loss videos rotate by season, homeowners tap what happened, and the follow-up runs while you’re on a roof.'],
+ ['Your week, in one look','A weekly report of what you published, who read it and what’s working.'],
  ['Onboarded by the founder','The first 40 meet Ezekiel one to one on a Google Meet you book after you join. Plus a voice on the roadmap.',1]
 ];
 function railBuild(){var r=$('rail');if(r.__b)return;r.__b=1;var buy=$('buy').href;
  var h='<div class="rs" role="dialog" aria-modal="true" aria-label="Founders Lab"><div class="rh"><b><i aria-hidden="true">&#128081;</i> FOUNDERS LAB</b><button type="button" class="rx" data-rx aria-label="Close and keep watching">&#10005;</button></div><div class="rl">'+
  '<div class="rp"><div class="rpt"><span>Founder price &middot; first 40 only</span><small>40 seats</small></div><div class="rpr"><s>$299</s><b>$99</b><em>a month,<br>for life</em></div><p class="rpn">$1 trial for 14 days, then $99 a month.</p><a class="go rb" data-rbuy href="'+buy+'" target="_top">Start my $1 trial</a></div>'+
- '<div class="rk">WHAT PRO ADDS</div>';
+ '<details class="rf"><summary>What you already have <small>'+FREE.length+' tools</small></summary>'+FREE.map(function(t){return '<div class="rfi"><i aria-hidden="true">&#10003;</i>'+t+'</div>'}).join('')+'</details>'+'<div class="rk">WHAT PRO ADDS</div>';
  RAIL.forEach(function(g){h+='<div class="rg'+(g[2]?' gold':'')+'"><i aria-hidden="true">&#128081;</i><div><h4>'+g[0]+'</h4><p>'+g[1]+'</p></div></div>'});
  h+='<a class="go rb rb2" data-rbuy href="'+buy+'" target="_top">Start my $1 trial</a></div></div>';
  r.innerHTML=h;r.addEventListener('click',function(e){if(e.target===r||e.target.closest('[data-rx]'))return railClose();if(e.target.closest('[data-rbuy]'))lg('rail_buy')})}
@@ -182,7 +190,7 @@ function railOpen(){railBuild();$('rail').classList.add('on');lg('rail_open');tr
 function railClose(){$('rail').classList.remove('on');lg('rail_close')}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('rail').classList.contains('on'))railClose()});
 $('pin').onclick=function(e){e.preventDefault();e.stopPropagation();lg('pin_tap');railOpen()};
-function pin(){var p=$('pin');if(!p)return;p.style.display=(SEATS&&SEATS.open===false)?'none':'inline-flex'}
+function pin(){var p=$('pin');if(!p)return;p.style.display=(SEATS&&SEATS.open===false)||/[?&]embed=1/.test(location.search)?'none':'inline-flex'}/* Dec 9: on the public pages (embed) the show never offers Pro; the $1 trial lives only in the app */
 try{if(1)throw 0;/* no automatic seat gates (Ezekiel 12/5) */fetch('/api/founder-seats',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||typeof j.open!=='boolean')return;SEATS=j;var left=Math.max(0,(j.cap||40)-(j.taken||0));if(j.open)$('buys').textContent='Founders Lab · '+left+' of '+(j.cap||40)+' seats left · 14 days for $1, then $99 a month';pin()}).catch(function(){})}catch(e){}
 pin();
 /* ---------- scenes ---------- */
@@ -231,7 +239,7 @@ S.push(function(n){var b=['One claim becomes about a dozen answer pages','You ap
  H('<div class="lbl">WHAT YOU GET</div><div id="bn" style="margin-top:6px"></div>');
  play('sw-s11.mp4',function(){b.forEach(function(t,i){at(3+i*5.4,function(){q('#bn').insertAdjacentHTML('beforeend','<div class="ben"><b style="color:#F5A524">✓</b><span>'+t+'</span></div>');var e=q('#bn').lastChild;setTimeout(function(){on(e)},30)})})},n)});
 var FL='/assets/video/founders-lab.mp4';
-function sb(){if(/[?&]embed=1/.test(location.search)){var full=SEATS&&SEATS.open===false,e=$('embEnd');if(!e){e=document.createElement('div');e.id='embEnd';e.innerHTML=(full?'<p>The Founders Lab is full. The live app is still open to look around.</p>':'<a class="go" id="embBuy" href="'+$('buy').href+'" target="_top">Sign up for $1<small>14 days, then $99 a month as a founder</small></a>')+(full?'':'<a class="emY" href="https://buy.stripe.com/cNicMY5bU4d2batemD5EY03" target="_top">Or pay a year ahead: $799, save $389</a>')+'<button type="button" class="go gh" id="embApp">See the live app</button>';document.getElementById('app').appendChild(e);var eb=$('embBuy');if(eb)eb.onclick=function(){lg('emb_buy')};$('embApp').onclick=function(){lg('emb_app');try{window.parent.postMessage({ct:'walk_app'},'*')}catch(_){}}}e.style.display='flex';lg('emb_end');return}
+function sb(){if(/[?&]embed=1/.test(location.search)){var full=SEATS&&SEATS.open===false,e=$('embEnd');if(!e){e=document.createElement('div');e.id='embEnd';e.innerHTML='<a class="go" id="embBuy" href="/free/build/?view=preview" target="_top">Build my freemium website</a><button type="button" class="go gh" id="embApp">See the live app</button>';document.getElementById('app').appendChild(e);var eb=$('embBuy');if(eb){try{var pc=window.parent!==window&&window.parent.document.querySelector('[data-cta][href]');if(pc)eb.href=pc.href}catch(_){}eb.onclick=function(){lg('emb_build')}};$('embApp').onclick=function(){lg('emb_app');try{window.parent.postMessage({ct:'walk_app'},'*')}catch(_){}}}e.style.display='flex';lg('emb_end');return}
  if(SEATS&&SEATS.open===false){$('buy').style.display='none';$('full').style.display='block';lg('full_shown');return}$('buy').style.display='block';$('buyY').style.display='block';lg('buy_shown')}
 function founders(){if(stopped)return;var v=$('fv'),w=$('fv2'),fin=$('fin');cv.style.opacity=0;stage.innerHTML='';fin.style.display='block';v.pause();v.style.display='none';w.style.display='block';w.muted=muted;lg('founders_start');
  var ok=false;w.onended=function(){done();sb()};w.onerror=function(){if(ok)return;done();sb()};w.onplaying=function(){ok=true};w.src=FL;w.play().catch(function(){if(!ok){w.muted=true;muted=true;w.play().catch(function(){done();sb()})}});if(DONE)sb()}
