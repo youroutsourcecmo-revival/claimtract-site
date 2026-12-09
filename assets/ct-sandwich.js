@@ -81,7 +81,8 @@
   '#csw .sw-row{display:flex;gap:8px;width:100%;max-width:340px}#csw .sw-row button{flex:1;min-height:44px;border:0;border-radius:12px;background:#2a2d33;color:#fff;font:700 13.5px Inter,sans-serif;cursor:pointer}'+
   /* inline: inside the page's own video frame (the attention chain) */
   '#csw.sw-in{position:absolute;inset:0;z-index:5}#csw.sw-in .sw-top{padding:6px 6px 6px 10px}#csw.sw-in .sw-steps{flex-wrap:nowrap;overflow:hidden}#csw.sw-in .sw-x{width:40px;height:40px;font-size:24px;line-height:40px}#csw.sw-in .sw-steps span{background:rgba(0,0,0,.55);color:#E6E8EB}#csw.sw-in .sw-steps span.on{background:#F5A524;color:#111}#csw.sw-in .sw-next:not(.sw-recb){background:rgba(0,0,0,.6);color:#fff}'+
-  '#csw.sw-in .sw-ph{bottom:8px;right:100px}#csw.sw-in .sw-next{bottom:8px;right:8px}#csw.sw-in .sw-slate{gap:8px;padding:48px 12px 56px}#csw.sw-in .sw-slate img,#csw.sw-in .sw-slate .sw-ini{width:56px;height:56px;font-size:20px}#csw.sw-in .sw-slate p{font-size:14px}';
+  /* inside a page's frame: one short line, low in the corner, under the teleprompter, never over its words (Dec 9) */
+  '#csw.sw-in .sw-ph{bottom:8px;right:auto;max-width:calc(100% - 96px);flex-direction:row;align-items:flex-end}#csw.sw-in .sw-tl{display:none}#csw.sw-in .sw-ph .sw-tag{padding:3px 8px;font-size:13px;line-height:18px;white-space:nowrap}#csw.sw-in .sw-ph .sw-recb{min-height:28px;padding:0 10px}#csw.sw-in .sw-next{bottom:8px;right:8px}#csw.sw-in .sw-slate{gap:8px;padding:48px 12px 56px}#csw.sw-in .sw-slate img,#csw.sw-in .sw-slate .sw-ini{width:56px;height:56px;font-size:20px}#csw.sw-in .sw-slate p{font-size:14px}';
 
  var root=null,seq=[],at=-1,V=[],cur=0,raf=0,timer=null,slateT=null,stallT=null,onKey=null,TYPE='',PAGE='',HO=false,DONE=null,NAME='',MODE='',GO=false,READY=false;
 
@@ -169,7 +170,7 @@
    /* preload the next clip in the other player */
    for(var j=at+1;j<seq.length;j++){if(isVid(seq[j])){load(other,seq[j]);break}if(seq[j].kind!=='end'&&seq[j].kind!=='slate')continue;break}};
   go();
-  if(x.kind==='placeholder')st.insertAdjacentHTML('beforeend','<div class="sw-ph">'+(canRec()?'<button type="button" class="sw-next sw-recb" data-sw="rec">&#127909; Record yours</button>':'')+'<div class="sw-tag"><b>Placeholder: record yours</b><br>Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip goes here</div></div>');
+  if(x.kind==='placeholder')st.insertAdjacentHTML('beforeend','<div class="sw-ph">'+(canRec()?'<button type="button" class="sw-next sw-recb" data-sw="rec">&#127909; Record yours</button>':'')+'<div class="sw-tag"><b>Placeholder: record yours</b><span class="sw-tl"><br>Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip goes here</span></div></div>');
   else if(x.kind==='piece')st.insertAdjacentHTML('beforeend','<div class="sw-tag">Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip</div>');
   st.insertAdjacentHTML('beforeend','<button type="button" class="sw-next" data-sw="next">Next &rsaquo;</button>');
   /* never a frozen frame: if the clip isn't moving for 2 seconds (blocked, still loading, stalled), the big tap button shows;

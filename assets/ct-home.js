@@ -1,7 +1,7 @@
 /* ClaimTract homeowner tools for adjuster pages.
    Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, search this page, print a handout, save to home screen, and homeowner events.
-   Include: <script src="/assets/ct-home.js?v=1209late" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
+   Include: <script src="/assets/ct-home.js?v=1209late2" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';
@@ -58,6 +58,7 @@ CSS+='.cth .cth-lv{min-height:28px;box-sizing:border-box}.cth .cth-wsk{min-heigh
 /* WhatsApp-dense buttons (Ezekiel 11/28) */
 CSS+='.cth-wp .cth-wf .cth-pro button{min-height:30px!important;height:30px!important;padding:0 10px!important;border:1.5px dashed #d8b45c!important;background:#fffaf0!important;color:#7a5a12!important;font:600 12px Inter,sans-serif!important;border-radius:15px!important;box-shadow:none!important}.cth-wp .cth-wf .cth-vc{min-height:30px!important;height:30px!important;padding:0 10px!important;background:#E8F7EF!important;color:#0B6B4B!important;border:1.5px solid #0E9F6E!important;font:600 12px Inter,sans-serif!important;border-radius:15px!important;box-shadow:none!important}.cth-pro{display:flex;gap:6px;margin-top:6px}.cth-pro button{flex:1;height:30px;border:1.5px dashed #d8b45c;border-radius:15px;background:#fffaf0;color:#7a5a12;font:600 12px Inter,sans-serif;cursor:pointer}.cth-pro i{font-style:normal;font-size:11px;margin-left:2px}.cth-pn{display:block;margin-top:6px;font:500 11.5px Inter,sans-serif;color:#7a5a12;line-height:1.4}.cth-vc{display:block;width:100%;height:30px;margin:2px 0 6px;border:1.5px solid #0E9F6E;border-radius:15px;background:#E8F7EF;color:#0B6B4B;font:600 12px Inter,sans-serif;cursor:pointer}';
 CSS+='.cth.cth-wp{padding-top:max(44px,calc(env(safe-area-inset-top) + 20px))!important}.cth.cth-wp .cth-wi .cth-mx{top:10px!important}';
+CSS+='body:has(.ctl-lip.on) .cth-wp{padding-bottom:calc(58px + env(safe-area-inset-bottom))!important}';/* Dec 9: the gold posts bar never covers a card's Call/Text buttons */
 CSS+='.cth-hd{margin-top:8px;padding:10px 12px;background:#fff;border-radius:12px}.cth-hd b{display:block;font:700 14px/1.3 Inter,sans-serif;color:#14161A;margin-bottom:6px}.cth-hd ul{margin:0;padding:0;list-style:none}.cth-hd li{position:relative;padding:3px 0 3px 20px;font:500 13px Inter,sans-serif;color:#333}.cth-hd li:before{content:"";position:absolute;left:2px;top:5px;width:11px;height:11px;border:1.5px solid #0E9F6E;border-radius:3px}';
 CSS+='.cth-wnm{display:flex;gap:6px;margin-top:6px}.cth-wnm input{flex:1;min-width:0;height:28px;padding:0 10px;border:1px solid #ddd;border-radius:14px;font:500 12px Inter,sans-serif;background:#fff}.cth-vi span{font-weight:600;color:#7a5a12;white-space:nowrap}';
 var CKL=['Photos of every damaged room','Kept the damaged items','Found my policy','Wrote down my claim number','Saved every insurance letter','Kept repair and hotel receipts','Got a repair estimate','Someone home on inspection day'];
@@ -224,7 +225,7 @@ var MX=['/assets/toon/owed-v3.mp4']; /* The Attention Homeowner cartoon (founder
 /* Dec 9 (founder): after the Attention Homeowner cartoon, EVERY time: Esther's bumper + the adjuster's six intro pieces, in the same frame
    (assets/ct-sandwich.js chain), then whatever came next before. Homeowners: unrecorded pieces skipped, none recorded = straight on.
    Sample and the adjuster's preview: instructional placeholders, labelled "Placeholder: record yours". */
-function swLoad(cb){if(window.ctSandwich&&window.ctSandwich.chain)return cb();var q=swLoad.q=swLoad.q||[];q.push(cb);if(q.length>1)return;var s=document.createElement('script');s.src='/assets/ct-sandwich.js?v=9';s.onload=s.onerror=function(){swLoad.q.splice(0).forEach(function(f){try{f()}catch(e){}})};document.head.appendChild(s)}
+function swLoad(cb){if(window.ctSandwich&&window.ctSandwich.chain)return cb();var q=swLoad.q=swLoad.q||[];q.push(cb);if(q.length>1)return;var s=document.createElement('script');s.src='/assets/ct-sandwich.js?v=10';s.onload=s.onerror=function(){swLoad.q.splice(0).forEach(function(f){try{f()}catch(e){}})};document.head.appendChild(s)}
 function attn(vd,next){if(!vd)return;var ctl=null,box=vd.parentNode;swLoad(function(){}); /* engine loads now so it can unlock its players on the first tap (phones) */
  function mk(){if(ctl||!window.ctSandwich||!ctSandwich.chain||!box||!box.isConnected)return ctl;var md=ctSandwich.mode();if(md==='homeowner'&&SAMPLE)md='sample';ctl=ctSandwich.chain({mount:box,mode:md,name:FIRST==='your adjuster'?'':FIRST,wait:true,onDone:function(){ctl=null;next()}});return ctl}
  vd.addEventListener('play',function(){swLoad(mk)});
