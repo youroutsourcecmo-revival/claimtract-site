@@ -1,6 +1,9 @@
 """Roadmap self-update. Runs on every push.
 A feature is marked Built when any site file contains data-built="<roadmap id>",
-and In progress when one contains data-wip="<roadmap id>". Nobody edits statuses by hand."""
+and In progress when one contains data-wip="<roadmap id>".
+Promote only, never demote (Dec 9): a status set by hand in roadmap.json is kept.
+Before this rule the bot reset every item without a marker to "coming" every hour,
+which wiped the 15 items proven built on Dec 2."""
 import json, os, re, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RM = os.path.join(ROOT, 'assets', 'roadmap.json')
@@ -21,8 +24,9 @@ j = json.load(open(RM, encoding='utf-8'))
 today = datetime.date.today().isoformat()
 changed = False
 for it in j['items']:
+    rank = {'coming': 0, 'in_progress': 1, 'deployed': 2}
     new = 'deployed' if it['id'] in built else 'in_progress' if it['id'] in wip else 'coming'
-    if it.get('status') != new:
+    if rank.get(new, 0) > rank.get(it.get('status'), 0):
         it['status'] = new
         if new == 'deployed':
             it['deployed_on'] = today

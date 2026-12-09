@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-09",
  "items": [
   {
    "title": "Public Adjusters Training Course",
    "desc": "Seventeen years of field playbook, from first call to paid. Included in every founder seat.",
-   "status": "coming",
+   "status": "in_progress",
    "id": "public-adjusters-training-course"
   },
   {
@@ -16,98 +16,203 @@
   {
    "title": "Know who’s reading",
    "desc": "Share your page with a homeowner and see when they open it.",
-   "status": "coming",
+   "status": "deployed",
    "id": "know-whos-reading"
   },
   {
    "id": "claim-engine-booking",
    "title": "Bookings that run themselves",
    "desc": "On Pro, Add to my calendar books straight into the Claim Engine, and reminders and follow-ups go out for you.",
-   "status": "coming"
+   "status": "in_progress"
   },
   {
    "title": "Return visitors",
    "desc": "Know when a homeowner comes back to your page.",
-   "status": "coming",
+   "status": "deployed",
    "id": "return-visitors"
   },
   {
    "title": "Where they’re from",
    "desc": "Visits to your pages by city.",
-   "status": "coming",
+   "status": "deployed",
    "id": "where-theyre-from"
   },
   {
    "title": "Tracked links",
    "desc": "Links for your cards, door hangers and partners, so you see what works.",
-   "status": "coming",
+   "status": "deployed",
    "id": "tracked-links"
   },
   {
    "title": "Visitor dashboard",
    "desc": "Views, calls and bookings, page by page.",
-   "status": "coming",
+   "status": "deployed",
    "id": "visitor-dashboard"
   },
   {
    "title": "Weekly report",
    "desc": "What homeowners use most on your pages, every week.",
-   "status": "coming",
+   "status": "deployed",
    "id": "weekly-report"
   },
   {
    "title": "Your dashboard in one view",
    "desc": "Your numbers at a glance the moment you log in.",
-   "status": "coming",
+   "status": "deployed",
    "id": "your-dashboard-in-one-view"
   },
   {
    "title": "City pages",
    "desc": "A page for every town you serve.",
-   "status": "coming",
+   "status": "deployed",
    "id": "city-pages"
   },
   {
    "title": "Damage-type pages",
    "desc": "Pages for water, wind, hail, fire and roof claims.",
-   "status": "coming",
+   "status": "deployed",
    "id": "damage-type-pages"
   },
   {
    "title": "Partner pages",
    "desc": "Pages for the roofers and plumbers who send you work.",
-   "status": "coming",
+   "status": "deployed",
    "id": "partner-pages"
   },
   {
    "title": "Your YouTube channel on your site",
    "desc": "New videos from your channel show up on your site by themselves.",
-   "status": "coming",
+   "status": "deployed",
    "id": "your-youtube-channel-on-your-site"
   },
   {
    "title": "Past-client check-ins",
    "desc": "A friendly check-in to past clients after a storm hits their area.",
-   "status": "coming",
+   "status": "deployed",
    "id": "past-client-check-ins"
   },
   {
    "title": "Homeowner reminders",
    "desc": "Reminders homeowners opt into, sent free through your Back office.",
-   "status": "coming",
+   "status": "deployed",
    "id": "homeowner-reminders"
   },
   {
    "title": "Follow-up that keeps you booked",
    "desc": "When a homeowner acts on one of your pages, follow-up starts by itself.",
-   "status": "coming",
+   "status": "deployed",
    "id": "follow-up-that-keeps-you-booked"
   },
   {
    "title": "Get paid to share",
-   "desc": "$25 a month for every paying signup from your link.",
-   "status": "coming",
+   "desc": "Earn every month for each paying signup from your link.",
+   "status": "deployed",
    "id": "get-paid-to-share"
+  },
+  {
+   "title": "Email code sign-in",
+   "desc": "Type your email, get a 6-digit code, and you are in. No password to remember.",
+   "status": "deployed",
+   "id": "email-code-sign-in",
+   "deployed_on": "2026-12-09"
+  },
+  {
+   "title": "Unread count on Messages",
+   "desc": "A badge on the Messages tab shows how many conversations are waiting on you.",
+   "status": "deployed",
+   "id": "messages-unread-count",
+   "deployed_on": "2026-12-09"
+  },
+  {
+   "title": "Live, People, Clients",
+   "desc": "Your Messages tab sorts everyone into who is on your page right now, your leads and your signed clients.",
+   "status": "deployed",
+   "id": "live-people-clients",
+   "deployed_on": "2026-12-05"
+  },
+  {
+   "title": "Claim binders",
+   "desc": "Each client gets one shared binder with the messages, files, documents and a tab for every claim.",
+   "status": "deployed",
+   "id": "claim-binders",
+   "deployed_on": "2026-12-07"
+  },
+  {
+   "title": "Sign in the binder",
+   "desc": "Upload your letter of representation once, and the homeowner signs it with a finger inside the binder.",
+   "status": "deployed",
+   "id": "sign-in-the-binder",
+   "deployed_on": "2026-12-07"
+  },
+  {
+   "title": "Voice notes, written out",
+   "desc": "Send and get voice notes in the binder, and each one is written out so you can read it later.",
+   "status": "deployed",
+   "id": "voice-notes-written",
+   "deployed_on": "2026-12-07"
+  },
+  {
+   "title": "Contractor links",
+   "desc": "Send a roofer or plumber one link to drop photos, files and voice notes into the claim, no app needed.",
+   "status": "deployed",
+   "id": "contractor-links",
+   "deployed_on": "2026-12-07"
+  },
+  {
+   "title": "Calls from the chat",
+   "desc": "Call or video-call a client right from the conversation on Pro; on freemium the buttons wear a crown.",
+   "status": "deployed",
+   "id": "calls-from-the-chat",
+   "deployed_on": "2026-12-09"
+  },
+  {
+   "title": "Esther shows you around",
+   "desc": "A short video guide floats in the first time you open a screen, explains it, then steps aside.",
+   "status": "deployed",
+   "id": "esther-shows-you-around",
+   "deployed_on": "2026-12-09"
+  },
+  {
+   "title": "Your own assistant",
+   "desc": "Give your AI assistant a name and a face, and homeowners meet it on your pages.",
+   "status": "deployed",
+   "id": "your-own-assistant",
+   "deployed_on": "2026-12-07"
+  },
+  {
+   "title": "Crew seats",
+   "desc": "Add people on your team; each one sees only their own leads and claims, and you see everything.",
+   "status": "deployed",
+   "id": "crew-seats",
+   "deployed_on": "2026-12-08"
+  },
+  {
+   "title": "Book a time",
+   "desc": "Homeowners book from your page and it lands on your Google Calendar, with a Meet link for video visits.",
+   "status": "deployed",
+   "id": "book-a-time",
+   "deployed_on": "2026-12-07"
+  },
+  {
+   "title": "Teleprompter recording",
+   "desc": "Your script rolls up under the camera, so you can record your intro in short pieces as often as you like.",
+   "status": "deployed",
+   "id": "record-with-a-teleprompter",
+   "deployed_on": "2026-12-08"
+  },
+  {
+   "title": "Certified policy request",
+   "desc": "One tap drafts the certified-mail letter that asks the carrier for the policy.",
+   "status": "deployed",
+   "id": "certified-policy-request",
+   "deployed_on": "2026-12-07"
+  },
+  {
+   "title": "Suggest better words",
+   "desc": "Send better wording for any script by typing or a voice note, and get credit when it goes live.",
+   "status": "deployed",
+   "id": "suggest-better-words",
+   "deployed_on": "2026-12-07"
   }
  ]
 }
