@@ -15,11 +15,13 @@
  var LS='ct_intro_pieces',MEM={},BUSY={},ERR={},VS=null,layer=null;
 
  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
- function me(){try{return (typeof ME!=='undefined'&&ME)||null}catch(e){return null}}
- function real(){try{return typeof R!=='undefined'&&!!R&&!!me()}catch(e){return false}}
+ /* The app keeps R and ME inside its own scope; window.__ct.state() is how add-on scripts read them. */
+ function st(){try{return (window.__ct&&window.__ct.state&&window.__ct.state())||{}}catch(e){return {}}}
+ function me(){var m=st().ME;if(m)return m;try{return (typeof ME!=='undefined'&&ME)||null}catch(e){return null}}
+ function real(){var s=st();if(s.R&&s.ME)return true;try{return typeof R!=='undefined'&&!!R&&!!me()}catch(e){return false}}
  function loc(){try{var o=JSON.parse(localStorage.getItem(LS)||'{}');o.text=o.text||{};o.rec=o.rec||{};return o}catch(e){return {text:{},rec:{}}}}
  function keep(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
- function say(a,b){try{if(typeof toast==='function')return toast(a,b||'')}catch(e){}}
+ function say(a,b){try{if(typeof toast==='function')return toast(a,b||'');if(window.__ct&&__ct.toast)return __ct.toast(a,b||'')}catch(e){}}
  function res(r){return r.json().catch(function(){return {}}).then(function(j){j=j||{};j._s=r.status;if(r.ok&&j.ok==null)j.ok=true;return j})}
  function call(m,url,body,json){if(!real())return Promise.resolve({_s:404});var h={'X-CT-App':'1'};if(json)h['Content-Type']='application/json';return fetch(url,{method:m,credentials:'include',headers:h,body:body}).then(res).catch(function(){return {_s:0}})}
  function gone(r){return r&&(r._s===404||r._s===405)}
