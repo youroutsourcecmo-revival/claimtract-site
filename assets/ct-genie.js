@@ -22,7 +22,9 @@ function genie(o,src,p){var x=o.x,W=o.c.width,H=o.c.height,Hv=H-navH()*o.k,t=tab
 function pour(o,src,rev,ms,done){var t0=null;function f(ts){if(!t0)t0=ts;var p=cl((ts-t0)/ms);genie(o,src,rev?1-p:p);if(p<1)requestAnimationFrame(f);else done()}requestAnimationFrame(f)}
 function pulse(){var t=tabEl();if(!t)return;t.classList.remove('gpul');void t.offsetWidth;t.classList.add('gpul');setTimeout(function(){t.classList.remove('gpul')},1000)}
 var busy=false;
-function intro(){if(busy||seen()||document.getElementById('sgx'))return;var tb=tabEl();if(tb&&!tb.classList.contains('nup'))return;busy=true;try{sessionStorage.setItem('ct_sx_once','1')}catch(e){}
+/* Dec 9 (founder): inside the sample claim binder (the sample page's Claim binder tile) the photoreal intro never plays; cartoon Esther speaks there instead (ct-messages.js) */
+function inBinder(){try{var f=window.frameElement;return !!(f&&f.title==='Claim binder')}catch(e){return false}}
+function intro(){if(busy||seen()||document.getElementById('sgx'))return;if(inBinder())return;var tb=tabEl();if(tb&&!tb.classList.contains('nup'))return;busy=true;try{sessionStorage.setItem('ct_sx_once','1')}catch(e){}
  var o=mk(),v=document.createElement('video');v.src=SRC;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
  var bar=document.createElement('div');bar.className='gb';bar.innerHTML='<button data-g="snd" style="display:none">Tap for sound</button><button data-g="skip">Skip</button>';o.d.appendChild(bar);
  var raf=null,gone=false,fc=document.createElement('canvas'),fx=fc.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d',{willReadFrequently:true}),W8=null;
