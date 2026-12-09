@@ -47,7 +47,9 @@
 
  /* HEAD check, once per file per session */
  var HAS={};
- function exists(u){if(HAS[u])return HAS[u];HAS[u]=fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){return !!r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')}).catch(function(){return false});return HAS[u]}
+ function exists(u){if(HAS[u])return HAS[u];var chk=fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){return !!r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')}).catch(function(){return false});
+  /* a slow check never holds the chain: after 3 seconds assume the file is there; the player shows the tap button if it isn't */
+  HAS[u]=Promise.race([chk,new Promise(function(r){setTimeout(function(){r(true)},3000)})]);return HAS[u]}
 
  /* The adjuster's recorded pieces: GET /api/app/me/videos -> videos['piece-<k>'].url (signed, 1 hour) */
  var VIDS=null,VAT=0;
@@ -80,7 +82,7 @@
   '#csw.sw-in{position:absolute;inset:0;z-index:5}#csw.sw-in .sw-top{padding:6px 6px 6px 10px}#csw.sw-in .sw-steps{flex-wrap:nowrap;overflow:hidden}#csw.sw-in .sw-x{width:40px;height:40px;font-size:24px;line-height:40px}#csw.sw-in .sw-steps span{background:rgba(0,0,0,.55);color:#E6E8EB}#csw.sw-in .sw-steps span.on{background:#F5A524;color:#111}#csw.sw-in .sw-next:not(.sw-recb){background:rgba(0,0,0,.6);color:#fff}'+
   '#csw.sw-in .sw-ph{bottom:8px;right:100px}#csw.sw-in .sw-next{bottom:8px;right:8px}#csw.sw-in .sw-slate{gap:8px;padding:48px 12px 56px}#csw.sw-in .sw-slate img,#csw.sw-in .sw-slate .sw-ini{width:56px;height:56px;font-size:20px}#csw.sw-in .sw-slate p{font-size:14px}';
 
- var root=null,seq=[],at=-1,V=[],cur=0,raf=0,timer=null,slateT=null,onKey=null,TYPE='',PAGE='',HO=false,DONE=null,NAME='',MODE='',GO=false,READY=false;
+ var root=null,seq=[],at=-1,V=[],cur=0,raf=0,timer=null,slateT=null,stallT=null,onKey=null,TYPE='',PAGE='',HO=false,DONE=null,NAME='',MODE='',GO=false,READY=false;
 
  function build(type,urls,haveOpen,haveClose,inst){var m=CARD_PIECES[type],s=[];
   if(haveOpen)s.push({kind:'esther',label:'Esther',src:'/assets/esther/'+m.opener+'.mp4'});
@@ -123,7 +125,7 @@
  function steps(){var h=[],last=null;seq.forEach(function(x,i){if(x.kind==='done')return;if(x.label===last&&x.kind!=='esther'){h[h.length-1].i.push(i);return}last=x.label;h.push({t:x.label,i:[i]})});
   return h.map(function(g){var on=g.i.indexOf(at)>=0,done=g.i[g.i.length-1]<at;return '<span class="'+(on?'on':done?'done':'')+'">'+esc(g.t)+'</span>'}).join('')}
 
- function clearT(){clearTimeout(timer);clearInterval(slateT);cancelAnimationFrame(raf);timer=slateT=null;raf=0}
+ function clearT(){clearTimeout(timer);clearInterval(slateT);clearInterval(stallT);cancelAnimationFrame(raf);timer=slateT=stallT=null;raf=0}
  function stage(){return root&&root.querySelector('.sw-stage')}
  function paint(){if(!root)return;root.querySelector('.sw-steps').innerHTML=steps();root.dataset.step=String(at);root.dataset.kind=seq[at]?seq[at].kind:''}
  function chrome(){var st=stage();Array.prototype.slice.call(st.children).forEach(function(c){if(c.tagName!=='VIDEO')c.remove()})}
@@ -138,8 +140,20 @@
  function watch(){cancelAnimationFrame(raf);var v=V[cur],x=seq[at];if(!v||!isVid(x))return;
   var tick=function(){if(!root||seq[at]!==x)return;if(!v.paused&&v.currentTime>=endAt(v,x)-0.07)return next();raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
  function mk(){var v=document.createElement('video');v.setAttribute('playsinline','');v.playsInline=true;v.preload='auto';v.style.visibility='hidden';
-  v.addEventListener('ended',function(){if(V[cur]===v&&seq[at]===v._x)next()});
-  v.addEventListener('error',function(){if(V[cur]===v&&seq[at]===v._x&&v.getAttribute('src'))next()});return v}
+  v.addEventListener('ended',function(){if(V[cur]===v&&seq[at]===v._x)next()});v.addEventListener('playing',function(){v._bad=0});
+  /* a broken file never skips silently: the big tap button shows; a tap retries it once, a second failure moves on */
+  v.addEventListener('error',function(){if(V[cur]===v&&seq[at]===v._x&&v.getAttribute('src')){v._bad=(v._bad||0)+1;tap(v)}});return v}
+ /* ONE pair of players for the life of the page (Dec 9, iOS rules): a phone lets a player start on its own only after that SAME player was
+    started inside a tap. So both players are unlocked on the visitor's first tap anywhere on the page (the cartoon's play tap included):
+    play() then pause() inside the tap. After that every clip in the chain is swapped into these two players, never into fresh ones. */
+ var POOL=[mk(),mk()];
+ function unlock(e){var ua=navigator.userActivation;if(ua?!ua.isActive:!(e&&/^(touchend|click|keydown)$/.test(e.type)))return;   /* older Safari: only touchend, click and keys count as a tap */
+  POOL.forEach(function(v){if(v._ok||!v.paused)return;try{if(!v.getAttribute('src')){v.setAttribute('src',BUMPER);v.load()}
+   var t=v.currentTime,p=v.play();v._ok=true;v.pause();try{v.currentTime=t}catch(x){}if(p&&p.catch)p.catch(function(){})}catch(x){}})}
+ ['touchend','pointerdown','click','keydown'].forEach(function(n){document.addEventListener(n,unlock,true)});
+ /* another video on the page starts (e.g. "What is a public adjuster?"): the chain pauses under the tap button instead of talking over it */
+ document.addEventListener('play',function(e){var t=e.target;if(!t||t.tagName!=='VIDEO'||POOL.indexOf(t)>=0||t.muted)return;unlock(e);
+  if(root&&root.style.display!=='none'&&isVid(seq[at])){var v=V[cur];if(v&&!v.paused){v.pause();tap(v)}}},true);
 
  function play(i){if(!root)return;clearT();at=i;var x=seq[i];if(!x)return;paint();chrome();var st=stage();
   if(!isVid(x)){V.forEach(function(v){v.pause();v.style.visibility='hidden'});if(x.kind==='done')return finish();if(x.kind==='end')return end();return slate(x)}
@@ -153,8 +167,12 @@
   if(x.kind==='placeholder')st.insertAdjacentHTML('beforeend','<div class="sw-ph">'+(canRec()?'<button type="button" class="sw-next sw-recb" data-sw="rec">&#127909; Record yours</button>':'')+'<div class="sw-tag"><b>Placeholder: record yours</b><br>Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip goes here</div></div>');
   else if(x.kind==='piece')st.insertAdjacentHTML('beforeend','<div class="sw-tag">Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip</div>');
   st.insertAdjacentHTML('beforeend','<button type="button" class="sw-next" data-sw="next">Next &rsaquo;</button>');
-  /* a file that never starts never traps anyone */
-  timer=setTimeout(function(){if(seq[at]===x&&v.currentTime<=(x.from||0)+0.05&&v.paused&&!v.muted&&!(stage()&&stage().querySelector('.sw-tap')))next()},12000)}
+  /* never a frozen frame: if the clip isn't moving for 2 seconds (blocked, still loading, stalled), the big tap button shows;
+     it clears itself the moment the clip moves again. Nothing is ever skipped without the visitor choosing it. */
+  var lastT=-1,moved=Date.now();
+  stallT=setInterval(function(){if(seq[at]!==x||!root)return clearInterval(stallT);var t=v.currentTime,tp=stage()&&stage().querySelector('.sw-tap');
+   if(!v.paused&&t!==lastT){lastT=t;moved=Date.now();if(tp&&!v._bad)tp.remove();return}
+   if(Date.now()-moved>2000&&!tp)tap(v)},250)}
 
  /* the browser refused to start the next clip on its own (phones need a tap): one big play button, with sound */
  function tap(v){var st=stage();if(!st||st.querySelector('.sw-tap'))return;st.insertAdjacentHTML('beforeend','<button type="button" class="sw-tap" data-sw="tap" aria-label="Play">&#9654;<span>Tap to hear from your adjuster</span></button>')}
@@ -173,7 +191,7 @@
 
  function next(){if(!root)return;if(at+1<seq.length)play(at+1)}
 
- function close(){clearT();V.forEach(function(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}});V=[];if(root)root.remove();root=null;seq=[];at=-1;DONE=null;GO=READY=false;if(onKey)removeEventListener('keydown',onKey);onKey=null}
+ function close(){clearT();V.forEach(function(v){try{v.pause();v._x=null;v.style.visibility='hidden';if(v.parentNode)v.parentNode.removeChild(v)}catch(e){}});V=[];if(root)root.remove();root=null;seq=[];at=-1;DONE=null;GO=READY=false;if(onKey)removeEventListener('keydown',onKey);onKey=null}
  /* attention chain finished (or closed with the x): hand back to the page */
  function finish(){var cb=DONE;DONE=null;close();if(cb)try{cb()}catch(e){}}
 
@@ -182,12 +200,12 @@
   root.innerHTML='<style>'+CSS+'</style><div class="sw-top"><div class="sw-steps"></div><button type="button" class="sw-x" data-sw="x" aria-label="Close">&times;</button></div><div class="sw-stage"></div>';
   if(mount){root.className='sw-in';try{if(getComputedStyle(mount).position==='static')mount.style.position='relative'}catch(e){}}
   (mount||document.querySelector('.app')||document.body).appendChild(root);
-  V=[mk(),mk()];cur=0;V.forEach(function(v){root.querySelector('.sw-stage').appendChild(v)});
+  V=POOL;cur=0;V.forEach(function(v){v._x=null;v._bad=0;v.muted=false});V.forEach(function(v){root.querySelector('.sw-stage').appendChild(v)});
   onKey=function(e){if(e.key==='Escape'&&root&&root.style.display!=='none'){if(DONE)finish();else close()}};addEventListener('keydown',onKey);
   root.addEventListener('click',function(e){var b=e.target.closest('[data-sw]');if(!b)return;var a=b.dataset.sw;
    if(a==='x')return DONE?finish():close();
    if(a==='next')return next();
-   if(a==='tap'){b.remove();var tv=V[cur];tv.muted=false;tv.play().catch(function(){tv.muted=true;tv.play().catch(function(){});snd()});return}
+   if(a==='tap'){b.remove();var tv=V[cur];if(tv._bad>1)return next();if(tv._bad||tv.readyState===0){var keep=tv._x;tv.load();tv._x=keep}tv.muted=false;tv.play().catch(function(){if(seq[at]!==tv._x)return;tv.muted=true;tv.play().catch(function(){});snd()});return}
    if(a==='snd'){b.remove();V.forEach(function(v){v.muted=false});V[cur].play().catch(function(){});return}
    if(a==='again'){V.forEach(function(v){v._x=null});return play(0)}
    if(a==='rec'){close();if(window.ctIntroPieces)window.ctIntroPieces.open();return}
