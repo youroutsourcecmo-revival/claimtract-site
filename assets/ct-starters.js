@@ -562,7 +562,9 @@
   var alexFp = null, alexIf = null;
   /* Alex's header tools (Ezekiel Dec 9): only buttons with a real target. Video = Ezekiel's own Google Calendar booking page (a Google Meet,
      the same link as /firms/ "Book a call with Ezekiel"); Email = ezekiel@claimtract.app, the site's "a real person answers" line.
-     ClaimTract has no public phone number on the site yet, so there is no Call button (no dead buttons). */
+     Call = Ezekiel's line for adjusters, 912-335-9729 (Ezekiel Dec 10). */
+  var ALEX_TEL = 'tel:+19123359729';
+  var SVG_TEL = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>';
   var ALEX_MEET = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Gry4W6GpxZKmUnVLMqOdIxNa29Ory2e6cssT4NXh44vRTE9DKEbjbt6E2LyL5zG8Dc6RgJf35';
   var ALEX_MAIL = 'mailto:ezekiel@claimtract.app?subject=' + encodeURIComponent('ClaimTract question');
   var SVG_VID = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"></rect><path d="M15.5 10.5l6-3.5v10l-6-3.5z"></path></svg>';
@@ -583,6 +585,7 @@
     alexFp = document.createElement('div'); alexFp.className = 'ctw-fp'; alexFp.id = 'ctlpSp';
     alexFp.setAttribute('role', 'dialog'); alexFp.setAttribute('aria-label', 'Alex, the ClaimTract assistant');
     alexFp.innerHTML = '<div class="ctw-fh"><span>Alex, the ClaimTract assistant</span><span class="ctlpSp-tl">' +
+      '<a href="' + ALEX_TEL + '" aria-label="Call Ezekiel" title="Call Ezekiel" data-t="call">' + SVG_TEL + '</a>' +
       '<a href="' + ALEX_MEET + '" target="_blank" rel="noopener" aria-label="Book a Google Meet with Ezekiel" title="Book a Google Meet with Ezekiel" data-t="meet">' + SVG_VID + '</a>' +
       '<a href="' + esc(ALEX_MAIL) + '" aria-label="Email Ezekiel" title="Email Ezekiel" data-t="mail">' + SVG_MAIL + '</a></span>' +
       '<button type="button" aria-label="Close">&times;</button></div><iframe title="Chat with Alex, the ClaimTract assistant" allow="clipboard-write"></iframe>';
