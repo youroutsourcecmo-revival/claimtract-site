@@ -6,7 +6,14 @@
    Clips run end to end: two stacked players, the next clip is preloaded and started a couple of frames before the current one ends.
    Adjuster preview: an unrecorded piece shows the founder's instructional video (/assets/pieces/instr-<piece>.mp4; a short slate if that file is missing),
    labelled "Placeholder: record yours". Homeowner mode ({homeowner:true}) skips unrecorded pieces: placeholders never reach homeowners.
-   window.ctSandwich.open(type, pageUrl[, {homeowner:true}])  ·  window.ctSandwich.line(type)  ·  window.ctSandwich.MAP */
+   window.ctSandwich.open(type, pageUrl[, {homeowner:true}])  ·  window.ctSandwich.line(type)  ·  window.ctSandwich.MAP
+   ATTENTION CHAIN (founder, Dec 9): after the Attention Homeowner cartoon (/assets/toon/owed-v2.mp4), EVERY time, the same engine plays
+   Esther's bumper "And now, a word from your adjuster" (/assets/esther/word.mp4, skipped if missing), then the adjuster's six intro pieces
+   (who, what, side, jog, next, invite) back to back, then hands back to the page for its next step (questions, then Esther's chat).
+   Homeowners: unrecorded pieces are skipped; nothing recorded = no bumper either, straight to the next step.
+   Sample site and the adjuster's own preview: unrecorded pieces show the instructional placeholders, labelled "Placeholder: record yours".
+   var c = ctSandwich.chain({mount: frameEl, mode: ctSandwich.mode(), name: 'Cedric', wait: true, onDone: nextStep});  c.go() when the cartoon ends.
+   Piece links for homeowners: window.__CT_PIECES ({who:url,...} or a JSON url) baked by the pages service; the adjuster's preview reads /api/app/me/videos. */
 (function(){
  'use strict';
 
@@ -45,8 +52,9 @@
  /* The adjuster's recorded pieces: GET /api/app/me/videos -> videos['piece-<k>'].url (signed, 1 hour) */
  var VIDS=null,VAT=0;
  function pieceUrls(){if(!real())return Promise.resolve({});if(VIDS&&Date.now()-VAT<30*60*1000)return Promise.resolve(VIDS);
-  return fetch('/api/app/me/videos',{credentials:'include',headers:{'X-CT-App':'1'}}).then(function(r){return r.ok?r.json():{}}).then(function(j){var o={},v=(j&&j.videos)||{},s=(j&&j.status_by_slot)||{};
-   Object.keys(v).forEach(function(k){var x=v[k],u=x&&(typeof x==='string'?x:x.url);if(u&&s[k]!=='failed')o[k]=u});VIDS=o;VAT=Date.now();return o}).catch(function(){return {}})}
+  return mine().then(function(o){VIDS=o;VAT=Date.now();return o})}
+ function mine(){return fetch('/api/app/me/videos',{credentials:'include',headers:{'X-CT-App':'1'}}).then(function(r){return r.ok?r.json():{}}).then(function(j){var o={},v=(j&&j.videos)||{},s=(j&&j.status_by_slot)||{};
+   Object.keys(v).forEach(function(k){var x=v[k],u=x&&(typeof x==='string'?x:x.url);if(u&&s[k]!=='failed')o[k]=u});return o}).catch(function(){return {}})}
 
  function face(){var m=me(),p=(m&&m.profile)||{};return real()?(p.photo_url||p.headshot||''):'/assets/cedric-headshot.jpg'}
  function ini(){return who().split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase()}
@@ -66,9 +74,12 @@
   '#csw .sw-ini{display:flex;align-items:center;justify-content:center;width:132px;height:132px;border-radius:50%;border:3px solid #F5A524;background:#2a2d33;color:#F5A524;font:800 44px Inter,sans-serif}#csw .sw-slate .sw-ini{width:96px;height:96px;font-size:32px}#csw .sw-end{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:70px 18px calc(18px + env(safe-area-inset-bottom));text-align:center;background:radial-gradient(circle at 50% 30%,#23262c,#0f1013)}'+
   '#csw .sw-end img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid #F5A524;box-shadow:0 10px 30px rgba(0,0,0,.45)}#csw .sw-end h3{margin:0;font:800 19px/1.25 Inter,sans-serif}#csw .sw-end p{margin:0;font:600 16px/1.4 Inter,sans-serif;color:#E6E8EB;max-width:320px}'+
   '#csw .sw-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:340px}#csw .sw-rail a,#csw .sw-rail button{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:12px;background:#fff;color:#111;font:700 13px Inter,sans-serif;text-decoration:none;cursor:pointer}#csw .sw-rail i{font-style:normal;font-size:17px;line-height:1}'+
-  '#csw .sw-row{display:flex;gap:8px;width:100%;max-width:340px}#csw .sw-row button{flex:1;min-height:44px;border:0;border-radius:12px;background:#2a2d33;color:#fff;font:700 13.5px Inter,sans-serif;cursor:pointer}';
+  '#csw .sw-row{display:flex;gap:8px;width:100%;max-width:340px}#csw .sw-row button{flex:1;min-height:44px;border:0;border-radius:12px;background:#2a2d33;color:#fff;font:700 13.5px Inter,sans-serif;cursor:pointer}'+
+  /* inline: inside the page's own video frame (the attention chain) */
+  '#csw.sw-in{position:absolute;inset:0;z-index:5}#csw.sw-in .sw-top{padding:6px 6px 6px 10px}#csw.sw-in .sw-steps{flex-wrap:nowrap;overflow:hidden}#csw.sw-in .sw-x{width:40px;height:40px;font-size:24px;line-height:40px}#csw.sw-in .sw-steps span{background:rgba(0,0,0,.55);color:#E6E8EB}#csw.sw-in .sw-steps span.on{background:#F5A524;color:#111}#csw.sw-in .sw-next:not(.sw-recb){background:rgba(0,0,0,.6);color:#fff}'+
+  '#csw.sw-in .sw-ph{bottom:8px;right:100px}#csw.sw-in .sw-next{bottom:8px;right:8px}#csw.sw-in .sw-slate{gap:8px;padding:48px 12px 56px}#csw.sw-in .sw-slate img,#csw.sw-in .sw-slate .sw-ini{width:56px;height:56px;font-size:20px}#csw.sw-in .sw-slate p{font-size:14px}';
 
- var root=null,seq=[],at=-1,V=[],cur=0,raf=0,timer=null,slateT=null,onKey=null,TYPE='',PAGE='',HO=false;
+ var root=null,seq=[],at=-1,V=[],cur=0,raf=0,timer=null,slateT=null,onKey=null,TYPE='',PAGE='',HO=false,DONE=null,NAME='',MODE='',GO=false,READY=false;
 
  function build(type,urls,haveOpen,haveClose,inst){var m=CARD_PIECES[type],s=[];
   if(haveOpen)s.push({kind:'esther',label:'Esther',src:'/assets/esther/'+m.opener+'.mp4'});
@@ -80,9 +91,35 @@
   if(haveClose)s.push({kind:'esther',label:'Esther',src:'/assets/esther/'+CLOSER+'.mp4'});
   s.push({kind:'end',label:'Share'});
   return s}
- function isVid(x){return x&&x.src&&x.kind!=='slate'&&x.kind!=='end'}
+ function isVid(x){return x&&x.src&&x.kind!=='slate'&&x.kind!=='end'&&x.kind!=='done'}
 
- function steps(){var h=[],last=null;seq.forEach(function(x,i){if(x.label===last&&x.label==='You'){h[h.length-1].i.push(i);return}last=x.label;h.push({t:x.label,i:[i]})});
+ /* ===== ATTENTION CHAIN: bumper + the six pieces, then the page's next step ===== */
+ var ATTENTION={src:'/assets/toon/owed-v2.mp4',poster:'/assets/toon/owed.jpg'};
+ var BUMPER='/assets/esther/word.mp4';
+ var CHAIN_PIECES=['who','what','side','jog','next','invite'];
+ function buildChain(urls,haveB,inst){var lb=NAME||'Your adjuster',p=[];
+  CHAIN_PIECES.forEach(function(k){
+   if(urls['piece-'+k])p.push({kind:'piece',k:k,label:lb,src:urls['piece-'+k]});
+   else if(HO)return;                                   /* homeowners: an unrecorded piece is skipped */
+   else if(inst[k])p.push({kind:'placeholder',k:k,label:lb,src:INSTR+k+'.mp4'});
+   else p.push({kind:'slate',k:k,label:lb})});
+  var s=[];if(haveB&&p.length)s.push({kind:'esther',label:'Esther',src:BUMPER});   /* nothing recorded: no bumper either */
+  return s.concat(p,[{kind:'done'}])}
+ function norm(v){var o={};Object.keys(v||{}).forEach(function(k){var x=v[k],u=x&&(typeof x==='string'?x:x.url);if(u&&!(x&&x.state==='failed'))o[/^piece-/.test(k)?k:'piece-'+k]=u});return o}
+ /* which pieces exist: baked links first, then (adjuster preview only) the signed-in adjuster's own recordings */
+ function found(){var w=null;try{w=window.__CT_PIECES||null;if(!w&&window.parent!==window)w=window.parent.__CT_PIECES||null}catch(e){}
+  if(w&&typeof w==='object')return Promise.resolve(norm(w.videos||w));
+  if(typeof w==='string'&&/^\//.test(w))return fetch(w,{credentials:'include'}).then(function(r){return r.ok?r.json():{}}).then(function(j){return norm((j&&j.videos)||j)}).catch(function(){return {}});
+  if(MODE==='preview')return mine();
+  return Promise.resolve({})}
+ function mode(){var p=location.pathname,q=location.search,b=document.body;
+  if(/[?&](preview|pv)=1/.test(q)||(b&&b.classList.contains('pvmode')))return 'preview';
+  try{if(window.parent!==window&&/^\/free\//.test(window.parent.location.pathname))return 'preview'}catch(e){}
+  if(/^\/(cedric|cedric-moore|sample|preview)\//.test(p))return 'sample';
+  return 'homeowner'}
+ function canRec(){return !!window.ctIntroPieces}
+
+ function steps(){var h=[],last=null;seq.forEach(function(x,i){if(x.kind==='done')return;if(x.label===last&&x.kind!=='esther'){h[h.length-1].i.push(i);return}last=x.label;h.push({t:x.label,i:[i]})});
   return h.map(function(g){var on=g.i.indexOf(at)>=0,done=g.i[g.i.length-1]<at;return '<span class="'+(on?'on':done?'done':'')+'">'+esc(g.t)+'</span>'}).join('')}
 
  function clearT(){clearTimeout(timer);clearInterval(slateT);cancelAnimationFrame(raf);timer=slateT=null;raf=0}
@@ -104,7 +141,7 @@
   v.addEventListener('error',function(){if(V[cur]===v&&seq[at]===v._x&&v.getAttribute('src'))next()});return v}
 
  function play(i){if(!root)return;clearT();at=i;var x=seq[i];if(!x)return;paint();chrome();var st=stage();
-  if(!isVid(x)){V.forEach(function(v){v.pause();v.style.visibility='hidden'});if(x.kind==='end')return end();return slate(x)}
+  if(!isVid(x)){V.forEach(function(v){v.pause();v.style.visibility='hidden'});if(x.kind==='done')return finish();if(x.kind==='end')return end();return slate(x)}
   var v=V[cur];if(v._x!==x){var o=V[1-cur];if(o._x===x){cur=1-cur;v=o}else load(v,x)}
   var other=V[1-cur];
   var go=function(){if(seq[at]!==x)return;var p=v.play();v.style.visibility='visible';other.pause();other.style.visibility='hidden';
@@ -112,7 +149,7 @@
    /* preload the next clip in the other player */
    for(var j=at+1;j<seq.length;j++){if(isVid(seq[j])){load(other,seq[j]);break}if(seq[j].kind!=='end'&&seq[j].kind!=='slate')continue;break}};
   if(v.readyState>=2)go();else{var f=function(){v.removeEventListener('canplay',f);go()};v.addEventListener('canplay',f)}
-  if(x.kind==='placeholder')st.insertAdjacentHTML('beforeend','<div class="sw-ph"><button type="button" class="sw-next sw-recb" data-sw="rec">&#127909; Record yours</button><div class="sw-tag"><b>Placeholder: record yours</b><br>Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip goes here</div></div>');
+  if(x.kind==='placeholder')st.insertAdjacentHTML('beforeend','<div class="sw-ph">'+(canRec()?'<button type="button" class="sw-next sw-recb" data-sw="rec">&#127909; Record yours</button>':'')+'<div class="sw-tag"><b>Placeholder: record yours</b><br>Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip goes here</div></div>');
   else if(x.kind==='piece')st.insertAdjacentHTML('beforeend','<div class="sw-tag">Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip</div>');
   st.insertAdjacentHTML('beforeend','<button type="button" class="sw-next" data-sw="next">Next &rsaquo;</button>');
   /* a file that never starts never traps anyone */
@@ -121,7 +158,7 @@
  function snd(){var st=stage();if(!st||st.querySelector('.sw-snd'))return;st.insertAdjacentHTML('beforeend','<button type="button" class="sw-snd" data-sw="snd">&#128266; Tap for sound</button>')}
 
  function slate(x){var st=stage(),nm=PIECE_TITLE[x.k]||'';
-  st.insertAdjacentHTML('beforeend','<div class="sw-slate">'+faceHtml()+'<p>Your &ldquo;'+esc(nm)+'&rdquo; clip goes here. Record it in 30 seconds &rarr;</p><button type="button" class="sw-rec" data-sw="rec">&#127909; Record it now</button><div class="sw-bar"><i></i></div></div><button type="button" class="sw-next" data-sw="next">Next &rsaquo;</button>');
+  st.insertAdjacentHTML('beforeend','<div class="sw-slate">'+faceHtml()+'<p>Your &ldquo;'+esc(nm)+'&rdquo; clip goes here.'+(canRec()?' Record it in 30 seconds &rarr;':'')+'</p>'+(canRec()?'<button type="button" class="sw-rec" data-sw="rec">&#127909; Record it now</button>':'')+'<div class="sw-bar"><i></i></div></div><button type="button" class="sw-next" data-sw="next">Next &rsaquo;</button>');
   for(var j=at+1;j<seq.length;j++){if(isVid(seq[j])){load(V[cur],seq[j]);break}}
   var t0=Date.now(),bar=st.querySelector('.sw-bar i');slateT=setInterval(function(){var f=Math.min(1,(Date.now()-t0)/SLATE_MS);if(bar)bar.style.width=(f*100)+'%';if(f>=1&&seq[at]===x)next()},100)}
 
@@ -133,27 +170,45 @@
 
  function next(){if(!root)return;if(at+1<seq.length)play(at+1)}
 
- function close(){clearT();V.forEach(function(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}});V=[];if(root)root.remove();root=null;seq=[];at=-1;if(onKey)removeEventListener('keydown',onKey);onKey=null}
+ function close(){clearT();V.forEach(function(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}});V=[];if(root)root.remove();root=null;seq=[];at=-1;DONE=null;GO=READY=false;if(onKey)removeEventListener('keydown',onKey);onKey=null}
+ /* attention chain finished (or closed with the x): hand back to the page */
+ function finish(){var cb=DONE;DONE=null;close();if(cb)try{cb()}catch(e){}}
 
- function open(type,page,opt){if(!CARD_PIECES[type])return false;close();TYPE=type;PAGE=page||'';HO=!!(opt&&opt.homeowner);
-  root=document.createElement('div');root.id='csw';root.setAttribute('role','dialog');root.setAttribute('aria-label','What your homeowner sees');
+ function shell(mount,label){
+  root=document.createElement('div');root.id='csw';root.setAttribute('role','dialog');root.setAttribute('aria-label',label);
   root.innerHTML='<style>'+CSS+'</style><div class="sw-top"><div class="sw-steps"></div><button type="button" class="sw-x" data-sw="x" aria-label="Close">&times;</button></div><div class="sw-stage"></div>';
-  (document.querySelector('.app')||document.body).appendChild(root);
+  if(mount){root.className='sw-in';try{if(getComputedStyle(mount).position==='static')mount.style.position='relative'}catch(e){}}
+  (mount||document.querySelector('.app')||document.body).appendChild(root);
   V=[mk(),mk()];cur=0;V.forEach(function(v){root.querySelector('.sw-stage').appendChild(v)});
-  onKey=function(e){if(e.key==='Escape')close()};addEventListener('keydown',onKey);
+  onKey=function(e){if(e.key==='Escape'&&root&&root.style.display!=='none'){if(DONE)finish();else close()}};addEventListener('keydown',onKey);
   root.addEventListener('click',function(e){var b=e.target.closest('[data-sw]');if(!b)return;var a=b.dataset.sw;
-   if(a==='x')return close();
+   if(a==='x')return DONE?finish():close();
    if(a==='next')return next();
    if(a==='snd'){b.remove();V.forEach(function(v){v.muted=false});V[cur].play().catch(function(){});return}
    if(a==='again'){V.forEach(function(v){v._x=null});return play(0)}
    if(a==='rec'){close();if(window.ctIntroPieces)window.ctIntroPieces.open();return}
    if(a==='copy'){var t=SHARE_ASK+' '+(PAGE||'https://claimtract.com/cedric-moore/');try{navigator.clipboard.writeText(t).then(function(){say('Copied','Paste it anywhere.')})}catch(x){}return}
-   if(a==='page'){var p=PAGE;close();var o=document.createElement('div');o.className='cvo';o.innerHTML='<iframe title="What your homeowner sees" allow="autoplay" src="'+esc(p)+'"></iframe><button class="cvx" aria-label="Back to Your viral engine">&lsaquo; Back</button>';(document.querySelector('.app')||document.body).appendChild(o);o.querySelector('.cvx').onclick=function(){o.remove()};return}});
+   if(a==='page'){var p=PAGE;close();var o=document.createElement('div');o.className='cvo';o.innerHTML='<iframe title="What your homeowner sees" allow="autoplay" src="'+esc(p)+'"></iframe><button class="cvx" aria-label="Back to Your viral engine">&lsaquo; Back</button>';(document.querySelector('.app')||document.body).appendChild(o);o.querySelector('.cvx').onclick=function(){o.remove()};return}})}
+
+ function open(type,page,opt){if(!CARD_PIECES[type])return false;close();TYPE=type;PAGE=page||'';HO=!!(opt&&opt.homeowner);MODE=HO?'homeowner':'preview';
+  shell(null,'What your homeowner sees');
   var m=CARD_PIECES[type],PK=m.pieces;
   /* the opener starts loading at once, while the checks run */
   load(V[0],{kind:'esther',src:'/assets/esther/'+m.opener+'.mp4'});V[0]._x=null;
   Promise.all([exists('/assets/esther/'+m.opener+'.mp4'),pieceUrls(),exists('/assets/esther/'+CLOSER+'.mp4')].concat(PK.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+'.mp4')}))).then(function(r){if(!root||TYPE!==type)return;var inst={};PK.forEach(function(k,i){inst[k]=r[3+i]});seq=build(type,r[1],r[0],r[2],inst);play(0)});
   tr('card_preview',{card:type});return true}
 
- window.ctSandwich={open:open,close:close,line:line,MAP:CARD_PIECES,SHARE_ASK:SHARE_ASK,_seq:function(){return seq.map(function(x){return {kind:x.kind,k:x.k||'',src:x.src||''}})},_at:function(){return at}};
+ /* opt: {mount, mode:'homeowner'|'sample'|'preview', name, urls, wait, onDone}. Returns {go, close}. */
+ function chain(opt){opt=opt||{};close();TYPE='attention';PAGE='';MODE=opt.mode||mode();HO=MODE==='homeowner';NAME=opt.name||'';
+  DONE=typeof opt.onDone==='function'?opt.onDone:function(){};GO=!opt.wait;READY=false;
+  shell(opt.mount||null,'A word from your adjuster');var my=root;if(opt.wait)root.style.display='none';
+  /* the bumper starts loading at once, while the checks run */
+  load(V[0],{kind:'esther',src:BUMPER});V[0]._x=null;
+  var urlsP=opt.urls?Promise.resolve(opt.urls).then(norm):found();
+  Promise.all([exists(BUMPER),urlsP].concat(CHAIN_PIECES.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+'.mp4')}))).then(function(r){if(root!==my)return;var inst={};CHAIN_PIECES.forEach(function(k,i){inst[k]=r[2+i]});
+   seq=buildChain(r[1]||{},r[0],inst);READY=true;if(isVid(seq[0]))load(V[0],seq[0]);if(GO)start()});
+  return {go:function(){if(root!==my)return;GO=true;if(READY)start()},close:function(){if(root===my)close()},_seq:function(){return seq.map(function(x){return x.kind+(x.k?'('+x.k+')':'')})}}}
+ function start(){if(!root)return;if(!seq.length||seq[0].kind==='done')return finish();root.style.display='';play(0)}
+
+ window.ctSandwich={open:open,close:close,line:line,MAP:CARD_PIECES,SHARE_ASK:SHARE_ASK,chain:chain,mode:mode,ATTENTION:ATTENTION,BUMPER:BUMPER,CHAIN_PIECES:CHAIN_PIECES,_seq:function(){return seq.map(function(x){return {kind:x.kind,k:x.k||'',src:x.src||''}})},_at:function(){return at}};
 })();
