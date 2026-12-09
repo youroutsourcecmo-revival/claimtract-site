@@ -4,7 +4,7 @@
    Facebook, Instagram and Google Business posts written from the page being viewed. A second lip on the sheet,
    "The freemium app writes it all": the app (demo mode) takes over the screen and plays its own welcome (logo, Sophia, the
    countdown of what's included). Beside it, "Two ways in": QR on a laptop or desktop, Add to Home Screen on a phone or tablet,
-   and Build my freemium site. Dec 9: the carousel's last slide is the app, and a big adjuster block sits under "Who is who". Inside the builder preview (an iframe) everything draws in the
+   and Build my freemium site. Dec 9: the carousel's last slide is the app, and a big adjuster block sits before the homeowner guides. Inside the builder preview (an iframe) everything draws in the
    builder page itself, so the sheet and the app take the whole screen. */
 (function () {
   'use strict';
@@ -421,11 +421,12 @@
     if (!(sheet && sheet.classList.contains('on'))) { D.documentElement.style.overflow = was !== null ? was : ''; was = null; }
   }
 
-  /* ---------- the big adjuster block under "Who is who" (sample page only, Ezekiel Dec 9: "the app is the star of the show") ---------- */
+  /* ---------- the big adjuster block, before the homeowner guides (sample page only, Ezekiel Dec 9: "the app is the star of the show") ---------- */
   function starBlock() {
     if (document.querySelector('.ctl-star')) return;
-    var w = document.querySelector('.wcta'); if (!w) return;
-    var sec = w.closest('.sec') || w;
+    /* Dec 9: the "What is a public adjuster" block it used to follow is gone; it now sits right before the homeowner guides, the same spot */
+    var gds = document.querySelector('.sec.gds'), tn = gds ? null : document.querySelector('.sec .tn');
+    var sec = gds ? null : (tn && tn.closest('.sec')); if (!gds && !sec) return;
     if (!document.getElementById('ctl-star-css')) {
       var s = document.createElement('style'); s.id = 'ctl-star-css';
       s.textContent = '.ctl-star{margin:8px auto 4px;padding:0 16px;max-width:1100px;box-sizing:border-box}.ctl-star *{box-sizing:border-box}' +
@@ -443,7 +444,7 @@
     var b = document.createElement('div'); b.className = 'ctl-star';
     b.innerHTML = '<div class="ctl-sc"><img src="/assets/app-192.png" alt="" width="96" height="96"><div class="ctl-st"><small>FOR YOU, THE ADJUSTER</small><h2>This page writes itself. Meet the app that runs it.</h2><p>You talk into your phone. The freemium app writes pages like this one, plus the posts that bring homeowners to them.</p><button type="button">See the app that gets you found</button></div></div>';
     b.querySelector('button').addEventListener('click', function () { openTake(); });
-    sec.parentNode.insertBefore(b, sec.nextSibling);
+    if (gds) gds.parentNode.insertBefore(b, gds); else sec.parentNode.insertBefore(b, sec.nextSibling);
   }
 
   /* ---------- trigger: the first scroll movement, any amount (Ezekiel Dec 8); then it stays out for the rest of the visit ---------- */
