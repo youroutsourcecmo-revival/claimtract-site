@@ -22,7 +22,7 @@
     var h = { Accept: 'application/json' }; if (m !== 'GET') h['X-CT-App'] = '1'; if (ct) h['Content-Type'] = ct;
     var o = { method: m, credentials: 'same-origin', headers: h };
     if (body != null) o.body = ct ? body : JSON.stringify(body), h['Content-Type'] = ct || 'application/json';
-    return fetch(u, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.__s = r.status; return j; }); });
+    return fetch(u, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j = (j && typeof j === 'object') ? j : {}; j.__s = r.status; if (!r.ok) j.ok = false; return j; }); }).catch(function () { return { ok: false, error: 'No connection. Try again in a moment.', __s: 0 }; }); /* Dec 9: a dropped connection no longer throws an uncaught error (it showed in the trouble log when Home or Your website opened) */
   }
   // ---- the meter ----
   function shortTitle(t) { var w = String(t || '').replace(/[?!.:,]+$/g, '').split(/\s+/).slice(0, 4); return w.join(' ') + (String(t || '').split(/\s+/).length > 4 ? '…' : ''); }

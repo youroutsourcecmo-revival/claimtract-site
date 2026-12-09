@@ -597,12 +597,12 @@ const SALES_STEPS = {
 };
 const SALES_ANS = {
   what: "ClaimTract gives you a website built from your state license record, an app for your phone, and an AI assistant that answers homeowners while you're on a roof. Homeowners find you, check your license and reach out on their own. Want to see yours?",
-  cost: "Your website, back office and about 50 tools are freemium: no credit card, no clock. Pro, where Sophia turns your claims into pages, is $1 for 14 days, then $299 a month. The first 40 Florida adjusters get it all for $99 a month for life. Want to start with the freemium website?",
+  cost: "Your website, back office and about 50 tools are freemium: no credit card, no clock. Pro, where Sophia turns your claims into pages, is offered inside the app, by Sophia. Want to start with the freemium website?",
   lead: "Straight into your back office: her answers, her photos, her name and number, and the whole chat, so you call her already knowing her story. Want to try it from the homeowner's side?",
   widgetfree: "Yes. Every plan gets the front desk on every page. Freemium sees that someone is in it and gets every lead that converts. Pro sees who she is, who sent her, and can step into the chat. Want to see your page?",
   found: "She types her problem into Google at night, like a check that's too low. Your answer page comes up with your face, your video and your License Verified badge, and she taps to call or tells your assistant what happened. Want to see your page?",
   work: "Upload a claim's photos and talk over them for 10 to 30 seconds each, like you're explaining it to the homeowner. Sophia writes, you approve with your thumb. You can start from files you already closed. How many closed claims are sitting on your drives?",
-  pro: "The Claim Engine is Pro: $1 for 14 days, then $299 a month, or $99 a month for life for the first 40 founders. Your website and back office stay freemium either way. Want to see the website first?",
+  pro: "The Claim Engine is Pro, offered inside the app, by Sophia. Your website and back office stay freemium either way. Want to see the website first?",
   radar: "Freemium shows that someone is at your front desk, how warm she is, and every lead that converts. Pro shows her name, who referred her, when she comes back, and lets you offer to talk. Which would you rather know?",
   quiet: "No. Views stay silent. You only hear about the ones you choose and the ones that turn hot. When she asks for a real person you get a sound and a red badge until you call back. Doesn't that sound like the right amount?",
   whyfree: "Because you shouldn't have to beg for somebody else's business, and a page of your own is where that stops. The freemium website is yours for good. Pro is there when you want Sophia writing from your claims. Want yours?",
@@ -646,7 +646,7 @@ if (GUIDE && GUIDE.mode === 'sales' && GUIDE.pn) {
 }
 function guideReply(step, v) {
   const s = (v || '').toLowerCase(); const S = GUIDE_STEPS[step] || GUIDE_STEPS.s1;
-  if (/\b(price|cost|pay|paid|card|charge|free|freemium|catch)\b/.test(s)) return "Your website and back office are freemium: no credit card and no clock. If you ever want Sophia writing pages from your claims, Pro is $1 for 14 days. For now, " + S.tip.charAt(0).toLowerCase() + S.tip.slice(1);
+  if (/\b(price|cost|pay|paid|card|charge|free|freemium|catch)\b/.test(s)) return "Your website and back office are freemium: no credit card and no clock. If you ever want Sophia writing pages from your claims, Pro is offered inside the app, by Sophia. For now, " + S.tip.charAt(0).toLowerCase() + S.tip.slice(1);
   if (/\b(light|dark|color|colour|look|theme)\b/.test(s)) return GUIDE_ANS.diff;
   if (/\b(voice|tone|sound|style|write|writing)\b/.test(s)) return GUIDE_ANS.voice;
   if (/\b(about|bio|story)\b/.test(s)) return GUIDE_ANS.about;
