@@ -582,6 +582,9 @@ function guideReply(step, v) {
   return "Good question. On this step: " + S.tip + " What would help most?";
 }
 const TOPIC = (() => { try { const q = new URLSearchParams(location.search); const t = (q.get('topic') || '').trim(); if (!t) return null; return { t: t.slice(0, 90), q: (q.get('q') || 'What did you notice first?').slice(0, 140), o: (q.get('o') || '').split('|').map((x) => x.trim()).filter(Boolean).slice(0, 3), ov: (q.get('ov') || '').split('|').map((x) => x.trim()).filter(Boolean).slice(0, 4) }; } catch (e) { return null; } })();
+/* conversation starters (ct-starters.js, Dec 11): the homeowner's 3-question check rides in as ?starter=<json> and/or a {ct:1, ev:'starter'} message; its question becomes the assistant's first message. */
+const STARTER = (() => { try { const v = new URLSearchParams(location.search).get('starter'); if (!v) return null; const o = JSON.parse(v); return o && o.q ? o : null; } catch (e) { return null; } })();
+const STARTER_LABEL = { roof: 'the 30-second roof check', water: 'the water check', letter: 'the letter check', hidden: "the claims-you-didn't-know-you-had check" };
 const REVEAL = (() => { const m = location.search.match(/[?&]reveal=(\d+)/); return m ? +m[1] : 15; })();
 if (CT_EMBED) {
   const show = () => { try { document.documentElement.classList.add('ctShow'); } catch (e) {} };
@@ -677,7 +680,7 @@ class Component extends DCLogic {
     setTimeout(() => { if (this.tk === tk && this.repTk !== tk) this.setState({ flowTyping: true }); }, 400);
     const go = (n) => {
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const to = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, 30000);
-    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, noImprove: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), messages: msgs, page: (function(){ try { const u = new URLSearchParams(location.search); return { path: u.get('pg') || '', title: u.get('pt') || '', topic: u.get('topic') || '' }; } catch (e) { return {}; } })() }), signal: ctl ? ctl.signal : undefined })
+    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, starter: this.starter || undefined, noImprove: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), messages: msgs, page: (function(){ try { const u = new URLSearchParams(location.search); return { path: u.get('pg') || '', title: u.get('pt') || '', topic: u.get('topic') || '' }; } catch (e) { return {}; } })() }), signal: ctl ? ctl.signal : undefined })
       .then((r) => { if (!r.ok) throw 0; return r.json(); })
       .then((j) => { clearTimeout(to); const rep = j && (j.reply || j.message || ''); if (!rep || /error occurred|contact support/i.test(rep)) throw 0; this.repTk = tk; this.ai = true; if (this.tk === tk) this.aiShow(String(rep), tk); })
       .catch(() => { clearTimeout(to); if (this.tk !== tk) return; if (n < 2) { setTimeout(() => { if (this.tk === tk) go(n + 1); }, 1500 * (n + 1)); return; }
@@ -891,9 +894,21 @@ class Component extends DCLogic {
       const GS = GUIDE.mode === 'sales' ? SALES_STEPS : GUIDE_STEPS; this.GS = GS; const S = GS[this.gStep] || GS[Object.keys(GS)[0]]; const a = S.ask(this.gFn);
       setTimeout(() => { this.unlock(); this.setState({ open: 8, line: 'guide', flow: true, hidden: true, chk: [], thread: [{ me: false, t: a }], flowOpts: S.opts.map((o) => [o[0], '__g:' + o[1]]) }); }, 0);
       window.addEventListener('message', (e) => { const d = e.data; if (!d || !d.ct || d.ev !== 'gstep') return; this.gStep = d.step; if (d.fn) this.gFn = d.fn; const S2 = (this.GS || GUIDE_STEPS)[d.step]; if (!S2) return; if (this.gLastAsk === d.step) return; this.gLastAsk = d.step; const a2 = S2.ask(this.gFn); this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: a2 }]), flowOpts: S2.opts.map((o) => [o[0], '__g:' + o[1]]) }); }); }
-    if (TOPIC && !this.tpc) { this.tpc = true; const ask = (TOPIC.ov && TOPIC.ov.length ? TOPIC.ov[Math.floor(Math.random() * TOPIC.ov.length)] : "Looks like you were reading about " + TOPIC.t + ".") + " If you're here about something else, just tell me.";
+    if (TOPIC && !STARTER && !this.tpc) { this.tpc = true; const ask = (TOPIC.ov && TOPIC.ov.length ? TOPIC.ov[Math.floor(Math.random() * TOPIC.ov.length)] : "Looks like you were reading about " + TOPIC.t + ".") + " If you're here about something else, just tell me.";
       setTimeout(() => { this.unlock(); this.setState({ open: 8, line: "I was reading Cedric's article about " + TOPIC.t + ".", topicAsk: ask, flow: true, hidden: true, chk: [], thread: [{ me: false, t: NAME_ASK }], flowOpts: [] }); this.nameWait = 'topic'; ctPost({ ev: 'tap', items: ['Reading about ' + TOPIC.t] }); try { document.documentElement.classList.add('ctShow'); } catch (e) {} }, 0); }
     if (!this.rs) { this.rs = true; if (/[?&]resume=1/.test(location.search)) { try { const o = JSON.parse(localStorage.getItem('ct_chat_' + ADJ) || 'null'); if (o && Date.now() - o.at < 86400000) { this.sid = o.sid; CT_LIVE.sid = o.sid; this.ai = o.ai; this.picN = o.picN; this.cedIn = o.cedIn; setTimeout(() => this.setState(Object.assign({ hidden: true }, o.st)), 0); } } catch (e) {} } }
+    if (!this.stx) { this.stx = true; this.stSeen = {};
+      const apply = (st) => { try { if (!st || !st.q || GUIDE) return; const id = String(st.id || st.q); if (this.stSeen[id]) return; this.stSeen[id] = true; this.starter = st;
+        const q = String(st.q).slice(0, 300); const A = st.answers || {}; const bits = []; Object.keys(A).forEach((k) => { const v = A[k]; if (Array.isArray(v)) v.forEach((x) => { if (x) bits.push(String(x)); }); else if (v) bits.push(String(v)); });
+        const line = 'I took ' + (STARTER_LABEL[st.kind] || 'a quick check') + ' on the page' + (bits.length ? ': ' + bits.join('; ').slice(0, 400) : '') + '.';
+        this.nameAsked = true; this.nameWait = null; this.unlock(); this.hush();
+        const cur = this.state;
+        if (cur.flow && cur.open >= 0 && (cur.thread || []).length) this.setState({ thread: (cur.thread || []).concat([{ me: false, t: q }]), flowOpts: [], want: null, flowEnd: null, flowTyping: false });
+        else this.setState({ open: 8, line: line, topicAsk: q, flow: true, hidden: true, chk: [], thread: [], flowOpts: [], flowEnd: null, flowTyping: false, want: null });
+        ctPost({ ev: 'tap', items: ['Check: ' + (STARTER_LABEL[st.kind] || 'starter')].concat(bits.slice(0, 6)) });
+        try { document.documentElement.classList.add('ctShow'); } catch (e) {} } catch (e) {} };
+      window.addEventListener('message', (e) => { const d = e.data; if (!d || !d.ct || d.ev !== 'starter' || !d.starter) return; apply(d.starter); });
+      if (STARTER) setTimeout(() => apply(STARTER), 40); }
     if (s.open >= 0 && s.flow) setTimeout(() => this.saveChat(false), 0);
     if (!this.kl) { this.kl = true; try {
       const TA = '[aria-label="Message Cedric\'s assistant"]';
