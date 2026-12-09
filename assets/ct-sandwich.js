@@ -61,7 +61,8 @@
  function faceHtml(){var f=face(),i='<span class="sw-ini">'+esc(ini())+'</span>';return f?'<img src="'+esc(f)+'" alt="'+esc(who())+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><span class="sw-ini" style="display:none">'+esc(ini())+'</span>':i}
  function who(){var m=me()||{},n=real()?(((m.profile&&m.profile.name)||(m.adjuster&&m.adjuster.name)||m.name||'')+'').trim():'';return n||'Cedric Moore'}
 
- var CSS='#csw{position:fixed;inset:0;z-index:2147483600;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column}'+
+ var CSS='#csw .sw-tap{position:absolute;inset:0;margin:auto;width:min(78%,300px);height:120px;border:0;border-radius:20px;background:rgba(245,165,36,.95);color:#14161A;font:800 34px/1 Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;z-index:5}#csw .sw-tap span{font-size:15px}'+
+ '#csw{position:fixed;inset:0;z-index:2147483600;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column}'+
   '#csw .sw-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px 14px;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,0))}'+
   '#csw .sw-steps{flex:1;min-width:0;display:flex;gap:5px;flex-wrap:wrap}#csw .sw-steps span{font:600 13px Inter,sans-serif;padding:3px 9px;border-radius:12px;background:rgba(255,255,255,.14);color:#C9CDD3;white-space:nowrap}#csw .sw-steps span.on{background:#F5A524;color:#111}#csw .sw-steps span.done{color:#fff}'+
   '#csw .sw-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#111;font:400 26px/44px Inter,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)}'+
@@ -145,16 +146,18 @@
   var v=V[cur];if(v._x!==x){var o=V[1-cur];if(o._x===x){cur=1-cur;v=o}else load(v,x)}
   var other=V[1-cur];
   var go=function(){if(seq[at]!==x)return;var p=v.play();v.style.visibility='visible';other.pause();other.style.visibility='hidden';
-   if(p&&p.catch)p.catch(function(){v.muted=true;V[1-cur].muted=true;v.play().catch(function(){});snd()});watch();
+   if(p&&p.catch)p.catch(function(){if(seq[at]!==x)return;tap(v)});watch();
    /* preload the next clip in the other player */
    for(var j=at+1;j<seq.length;j++){if(isVid(seq[j])){load(other,seq[j]);break}if(seq[j].kind!=='end'&&seq[j].kind!=='slate')continue;break}};
-  if(v.readyState>=2)go();else{var f=function(){v.removeEventListener('canplay',f);go()};v.addEventListener('canplay',f)}
+  go();
   if(x.kind==='placeholder')st.insertAdjacentHTML('beforeend','<div class="sw-ph">'+(canRec()?'<button type="button" class="sw-next sw-recb" data-sw="rec">&#127909; Record yours</button>':'')+'<div class="sw-tag"><b>Placeholder: record yours</b><br>Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip goes here</div></div>');
   else if(x.kind==='piece')st.insertAdjacentHTML('beforeend','<div class="sw-tag">Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip</div>');
   st.insertAdjacentHTML('beforeend','<button type="button" class="sw-next" data-sw="next">Next &rsaquo;</button>');
   /* a file that never starts never traps anyone */
-  timer=setTimeout(function(){if(seq[at]===x&&v.currentTime<=(x.from||0)+0.05&&v.paused&&!v.muted)next()},12000)}
+  timer=setTimeout(function(){if(seq[at]===x&&v.currentTime<=(x.from||0)+0.05&&v.paused&&!v.muted&&!(stage()&&stage().querySelector('.sw-tap')))next()},12000)}
 
+ /* the browser refused to start the next clip on its own (phones need a tap): one big play button, with sound */
+ function tap(v){var st=stage();if(!st||st.querySelector('.sw-tap'))return;st.insertAdjacentHTML('beforeend','<button type="button" class="sw-tap" data-sw="tap" aria-label="Play">&#9654;<span>Tap to hear from your adjuster</span></button>')}
  function snd(){var st=stage();if(!st||st.querySelector('.sw-snd'))return;st.insertAdjacentHTML('beforeend','<button type="button" class="sw-snd" data-sw="snd">&#128266; Tap for sound</button>')}
 
  function slate(x){var st=stage(),nm=PIECE_TITLE[x.k]||'';
@@ -184,6 +187,7 @@
   root.addEventListener('click',function(e){var b=e.target.closest('[data-sw]');if(!b)return;var a=b.dataset.sw;
    if(a==='x')return DONE?finish():close();
    if(a==='next')return next();
+   if(a==='tap'){b.remove();var tv=V[cur];tv.muted=false;tv.play().catch(function(){tv.muted=true;tv.play().catch(function(){});snd()});return}
    if(a==='snd'){b.remove();V.forEach(function(v){v.muted=false});V[cur].play().catch(function(){});return}
    if(a==='again'){V.forEach(function(v){v._x=null});return play(0)}
    if(a==='rec'){close();if(window.ctIntroPieces)window.ctIntroPieces.open();return}
