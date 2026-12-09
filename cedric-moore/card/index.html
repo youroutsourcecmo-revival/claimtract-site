@@ -71,6 +71,8 @@
 (function () {
   try {
     var A = window.__ASST, DEF = '/assets/assistant.webp', h = location.hostname, API = /(^|\.)claimtract\.app$/.test(h) ? '' : 'https://claimtract.app';
+    /* per-persona face (Dec 11): guide=sales is Alex, the ClaimTract assistant, so Alex's own face replaces the default picture; Esther keeps hers everywhere else */
+    if (/[?&]guide=sales(&|$)/.test(location.search)) { A = { ok: true, photo: '/assets/toon/alex-head.jpg' }; API = ''; }
     if (!A) { var S = (location.pathname.split('/')[1] || ''); if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(S)) return; var x = new XMLHttpRequest(); x.open('GET', API + '/api/pages/' + S + '/assistant', false); x.send(); if (x.status !== 200) return; A = JSON.parse(x.responseText); }
     if (!A || !A.ok || (!A.photo && !A.greeting)) return; window.__ASST = A;
     var RE = /Hi, I(?:'|’)m [A-Za-z .'’-]{1,40}'s AI assistant\./g, ph = A.photo ? API + A.photo : '';
@@ -662,10 +664,11 @@ const STARTER = (() => { try { const v = new URLSearchParams(location.search).ge
 const CHK_LABELS = ["Ever since that storm, I've wondered about my roof.", "I found water under my kitchen sink.", "The fridge or washer line leaked once.", "The toilet or tub ran over once.", "There's a stain on my ceiling near the AC.", "Spots came back after I cleaned them.", "One spot on my floor feels soft or warm.", "Power went out, food spoiled.", "Something else feels off, but I'm not sure what."];
 const CHK_ASK = ["You said that ever since a storm, you've wondered about your roof. Have you noticed shingles in the yard or a stain on a ceiling since then?", "You said you found water under your kitchen sink. When did that happen, and did it leave a mark or a soft spot in the cabinet?", "You said the fridge or washer line leaked once. When did that happen, and did anyone come out to look at it?", "You said the toilet or tub ran over once. When did that happen, and did the water reach the floor or the room below?", "You said there's a stain on your ceiling near the AC. How long has it been there, and has it grown?", "You said spots came back after you cleaned them. Where in the house are they, and how long have you been cleaning them?", "You said one spot on your floor feels soft or warm. Where is it, and when did you first notice it?", "You said the power went out and your food spoiled. When was that, and was it after a storm?", "You said something feels off at your home, but you're not sure what. What did you notice first?"];
 /* the lip (ct-starters.js, Dec 11): a yes/no question slid up while reading; Yes arrives as {kind:'lip', q, a:'yes', said, section, drill}.
-   The first message acknowledges it and asks what happened; then one question at a time: when, who, what was done, a photo of today.
-   The photo is the micro-commitment: once it is sent, the scripted contact step asks for name and number (no extra screens). */
-const LIP_DRILL = ['what', 'when', 'who', 'done', 'photo'];
-const LIP_ASK = { what: 'What happened?', when: 'When did it happen? A rough guess is fine.', who: 'Who noticed it first?', done: 'What was done about it, if anything? A repair, a call to someone, or nothing yet are all fine answers.', photo: 'Can you send a picture of what it looks like today?' };
+   Ezekiel's universal order (Dec 11): what it is (from the lip) -> what happened -> when -> what did you do about it -> is there still a mark -> a photo.
+   The photo is the micro-commitment: once it is sent, the contact step (ctStep) asks first name, then email, then tries to get the adjuster on the line;
+   only if the adjuster can't join does it ask last name and phone. The adjuster is always notified. */
+const LIP_DRILL = ['what', 'when', 'done', 'mark', 'photo'];
+const LIP_ASK = { what: 'What happened?', when: 'When did it happen? A rough guess is fine.', done: 'What did you do about it, to stop it or keep it from getting worse? Nothing yet is a fine answer too.', mark: 'Is there still a mark you can see?', photo: 'Can you send me a photo of it?' };
 const LIP_ACK = ['Thank you.', 'Got it.', 'That helps.', 'Thanks for telling me.'];
 function lipFirst(st) { const said = String(st.said || '').replace(/[.?!\s]+$/, '').trim(); return (said ? 'You said yes to ' + said + '.' : 'You said yes when I asked, "' + String(st.q || '').trim().slice(0, 200) + '"') + ' ' + LIP_ASK.what; }
 const STARTER_LABEL = { roof: 'the 30-second roof check', water: 'the water check', letter: 'the letter check', hidden: "the claims-you-didn't-know-you-had check" };
@@ -724,6 +727,7 @@ class Component extends DCLogic {
   hush() { try { this.q = []; clearTimeout(this.stopT); clearInterval(this.watchT); this.spg = (this.spg || 0) + 1; if (this.au) this.au.pause(); if (this.au2) this.au2.pause(); this.playing = false; } catch (e) {} }
   dur(text) { const a = AUD[text]; return a ? a[1] : Math.max(1.5, text.split(' ').length * 0.33); }
   flowGo(key, tk) {
+    if (key === 'contact') { this.ctStep(); return; } /* after the photo: first name, email, try for Cedric, then last name and phone */
     const node = TREE.nodes[key]; let at = 0;
     this.setState({ flowOpts: [], busy: true, flowEnd: null, want: null });
     node.esther.forEach((line) => {
@@ -973,14 +977,46 @@ class Component extends DCLogic {
     this.setState({ flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: v }]) });
     setTimeout(() => this.ciAsk(), 550);
   }
-  ciAsk() { const n = this.ciQ[0]; if (!n) return this.ciEnd(); this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: n[1] }]) }); this.say(n[1]); }
+  ciAsk() { const n = this.ciQ[0]; if (!n) return this.ciEnd(); const t = typeof n[1] === 'function' ? n[1]() : n[1]; this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: t }]) }); this.say(t); }
   ciAnswer(v) {
     const n = this.ciQ.shift(); const skip = /^(skip|no|none|nope|n\/a|rather not)\b/i.test(v);
     this.setState({ thread: (this.state.thread || []).concat([{ me: true, t: v }]) });
-    if (n && !skip) ctPost({ ev: 'detail', field: n[0], v: v.slice(0, 80) });
+    if (n && n[0] === 'phone' && !skip && (v.replace(/\D/g, '').length < 7) && !n[2]) { this.ciQ.unshift(['phone', 'Could you type the number with the area code?', 1]); setTimeout(() => this.ciAsk(), 450); return; }
+    if (n && n[0] === 'first') { const nm = skip ? '' : cleanName(v); if (nm) this.hoName = nm; ctPost({ ev: 'msg', t: v, name: nm || '' }); }
+    else if (n && n[0] === 'phone') { if (!skip) this.ctPhone = v.slice(0, 40); }
+    else if (n && !skip) { if (n[0] === 'last') this.ctLast = v.slice(0, 40); ctPost({ ev: 'detail', field: n[0], v: v.slice(0, 80) }); }
     setTimeout(() => this.ciAsk(), 450);
   }
+  /* the contact step (Ezekiel, Dec 11): once the photo is in, first name -> email -> "Let me see if I can get Cedric on the line"
+     (the back office is pinged, same as askHuman) -> only if Cedric can't join: last name and phone. Uses the ciQ queue above. */
+  ctStep() {
+    this.ciDone = true; this.ciLip = 1; this.ctLast = ''; this.ctPhone = ''; const q = [];
+    if (!this.hoName) q.push(['first', "Thank you. What's your first name?"]);
+    q.push(['email', () => (this.hoName ? 'Thanks, ' + this.hoName + '. ' : 'Thanks. ') + "What's a good email for Cedric to send your notes to? You can type skip."]);
+    this.ciQ = q; this.ciRun = true; this.setState({ busy: false, want: null, wantNext: null, flowEnd: null, flowOpts: [] });
+    setTimeout(() => this.ciAsk(), 500);
+  }
+  ctReach() {
+    this.ciRun = false; this.ciLip = 0; this.hush(); this.humanAsk = true; this.cedAsked = true;
+    const line = 'Let me see if I can get Cedric on the line.';
+    ctPost({ ev: 'human' }); /* the adjuster is always notified; the back office has its window to Join now */
+    this.setState({ flowTyping: true });
+    setTimeout(() => { this.setState({ flowTyping: false, thread: (this.state.thread || []).concat([{ me: false, t: line }]) }); this.say(line); ctPost({ ev: 'reply', t: line }); }, 1100);
+    const wait = +((location.search.match(/[?&]reachms=(\d+)/) || [])[1]) || 45000;
+    setTimeout(() => { if (this.cedIn || this.ciRun) return;
+      this.ciLip = 2; this.ciRun = true;
+      this.ciQ = [['last', () => "Cedric can't pick up right this minute, so they'll call you back. What's your last name?"], ['phone', 'And the best number for Cedric to call you?']];
+      this.ciAsk(); }, wait);
+  }
+  ctDone() {
+    this.ciRun = false; this.ciLip = 0; const tk = (this.tk = (this.tk || 0) + 1);
+    const who = [this.hoName, this.ctLast].filter(Boolean).join(' '); if (this.ctPhone) ctPost({ ev: 'msg', t: (who ? who + ' ' : '') + this.ctPhone, name: this.hoName || '' });
+    const t = (this.hoName ? 'Thank you, ' + this.hoName + '. ' : 'Thank you. ') + (this.ctPhone ? 'Cedric has everything you sent and will call you back soon.' : 'Cedric has everything you sent and will reach out soon.');
+    setTimeout(() => { if (this.tk !== tk) return; this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: t }]) }); this.say(t); ctPost({ ev: 'reply', t: t }); setTimeout(() => { if (this.tk === tk) this.flowGo('video', tk); }, this.dur(t) * 1000 + 450); }, 450);
+  }
   ciEnd() {
+    if (this.ciLip === 1) return this.ctReach();
+    if (this.ciLip === 2) return this.ctDone();
     this.ciRun = false; const v = this.ciOrig; const before = (this.state.thread || []).length;
     const s = this.state;
     if (s.line && this.ai !== false && !s.busy) this.aiTurn(v, () => (s.want || (s.flowOpts || []).some((o) => o[1])) ? this.sendTypedScripted(v) : this.rescue());
@@ -1080,7 +1116,7 @@ class Component extends DCLogic {
         const LIP = st.kind === 'lip'; this.lipD = null; this.lipPhoto = false;
         const q = LIP ? lipFirst(st) : String(st.q).slice(0, 300); const A = st.answers || {}; const bits = []; Object.keys(A).forEach((k) => { const v = A[k]; if (Array.isArray(v)) v.forEach((x) => { if (x) bits.push(String(x)); }); else if (v) bits.push(String(v)); });
         const line = LIP ? 'While reading ' + (st.section ? 'the part about "' + String(st.section).slice(0, 120) + '"' : 'the article') + ', I tapped Yes to: ' + String(st.q).slice(0, 200) : 'I took ' + (STARTER_LABEL[st.kind] || (st.label ? 'the ' + String(st.label).toLowerCase().slice(0, 60) : 'a quick check')) + ' on the page' + (bits.length ? ': ' + bits.join('; ').slice(0, 400) : '') + '.';
-        if (LIP) { const dr = (Array.isArray(st.drill) ? st.drill : LIP_DRILL).filter((k) => LIP_ASK[k] && k !== 'what'); this.lipD = { i: 0, steps: dr }; bits.push('Yes: ' + String(st.q).slice(0, 160)); }
+        if (LIP) { const dr = LIP_DRILL.filter((k) => k !== 'what'); /* one order for every Esther drill, whatever an older page sent */ this.lipD = { i: 0, steps: dr }; bits.push('Yes: ' + String(st.q).slice(0, 160)); }
         this.nameAsked = true; this.nameWait = null; this.unlock(); this.hush();
         const cur = this.state;
         if (cur.flow && cur.open >= 0 && (cur.thread || []).length) this.setState({ thread: (cur.thread || []).concat([{ me: false, t: q }]), flowOpts: [], want: null, flowEnd: null, flowTyping: false });

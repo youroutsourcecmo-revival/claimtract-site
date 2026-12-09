@@ -391,7 +391,7 @@
      (or window.__ctSite.lips). Without either, a built-in keyword table picks questions from the page's own headings and paragraphs.
      A lip rises when its section's top passes ~55% of the screen while the reader is scrolling; one at a time, at most one new lip
      per 20 seconds, never a question already answered this visit. No (or the x) slides it away. Yes hands off to the chat:
-     {kind:'lip', q, a:'yes', said, section, drill:['what','when','who','done','photo']}; the chat builds the first message from it. */
+     {kind:'lip', q, a:'yes', said, section, drill:['what','when','done','mark','photo']}; the chat builds the first message from it. */
   /* Ezekiel Dec 11: almost Socratic. Each question gets the reader thinking about their own home, and the honest answer is naturally yes. */
   var LIP_FALLBACK = [
     { t: 'heater', re: /water heater|hot water tank/i, q: 'Has your water heater ever left a puddle, a rust ring or a wet spot on the floor?', said: 'your water heater leaving water on the floor', q2: 'Have you ever wondered whether water from your water heater got under the floor?', said2: 'water from your water heater getting under the floor' },
@@ -424,7 +424,7 @@
   var CLOSE_Q = { adjuster: 'Want pages like this built from your own claims?', homeowner: 'Would you like someone to take a look at it with you?' };
   var CLOSE_SAID = 'someone taking a look at it with you';
   var AUD = /^(adjuster|homeowner)$/.test(window.__ctLipAud || '') ? window.__ctLipAud : (SAMPLE || /^\/cedric(-moore)?(\/|$)/.test(location.pathname) || /^(preview|sample)$/.test(SLUG)) ? 'adjuster' : 'homeowner';
-  var LIP_STILL = 1200, LIP_GAP = (window.__ctLipGap || 20000), LIP_DRILL = ['what', 'when', 'who', 'done', 'photo'];
+  var LIP_STILL = 1200, LIP_GAP = (window.__ctLipGap || 20000), LIP_DRILL = ['what', 'when', 'done', 'mark', 'photo'];
   var LCSS =
     '.ctlp{position:fixed;z-index:2147482550;box-sizing:border-box;background:#fff;color:#14161A;font-family:Inter,system-ui,sans-serif;box-shadow:0 -8px 28px rgba(0,0,0,.22);transition:transform .32s cubic-bezier(.2,.85,.25,1),opacity .2s;opacity:0;pointer-events:none}' +
     '.ctlp *{box-sizing:border-box}.ctlp.on{opacity:1;pointer-events:auto}' +
