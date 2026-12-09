@@ -106,7 +106,7 @@ function doc(D,O){O=O||{};var r=render(D),F=D.fields||{},nm=((F.fn||'')+' '+(F.l
   /* in-article check cards (ct-starters.js): the pillar's two writer checks, D.qc.pillar (or an array in D.qc) */
   (function(){var Q=D.qc&&(Array.isArray(D.qc)?D.qc:D.qc.pillar);return Q?'<script type="application/json" id="ct-qc">'+JSON.stringify(Q).replace(/</g,'\\u003c')+'</script>':''})()+
   '<script src="/vendor/qrcode.js" defer></script><script src="/assets/ct-footer.js" defer></script><script src="/assets/ct-hero.js?v=1207h" defer></script><script src="/assets/ct-explain.js" defer></script>'+
-  '<script src="/assets/ct-home.js?v=1209late2" data-slug="'+esc(r.slug)+'" data-first="'+esc(F.fn||'')+'" data-name="'+esc(nm)+'" data-phone="'+esc(ph)+'"'+(D.plan==='pro'?' data-plan="pro"':'')+((D.plan==='pro'||D.starters===true||O.starters)?' data-starters="1"':'')+' defer></script>'+
+  '<script src="/assets/ct-home.js?v=1209rel" data-slug="'+esc(r.slug)+'" data-first="'+esc(F.fn||'')+'" data-name="'+esc(nm)+'" data-phone="'+esc(ph)+'"'+(D.plan==='pro'?' data-plan="pro"':'')+((D.plan==='pro'||D.starters===true||O.starters)?' data-starters="1"':'')+' defer></script>'+
   '<script src="/assets/ct-article.js?v=1124b"></script><script>window.CTArticle&&CTArticle.bind()</script>'+(O.body||'')+'</body></html>'}
 root.CTPage={CT:CT,doc:doc,render:render,html:function(D){var r=render(D);return '<div class="'+r.cls+'"'+(r.style?' style="'+r.style+'"':'')+'>'+r.inner+'</div>'},ctRot:ctRot};
 })(typeof window!=='undefined'?window:globalThis);

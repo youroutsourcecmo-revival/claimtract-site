@@ -421,30 +421,125 @@
     if (!(sheet && sheet.classList.contains('on'))) { D.documentElement.style.overflow = was !== null ? was : ''; was = null; }
   }
 
-  /* ---------- the big adjuster block, before the homeowner guides (sample page only, Ezekiel Dec 9: "the app is the star of the show") ---------- */
+  /* ---------- the big adjuster block, below the article (sample pages only, Ezekiel Dec 9: "the app is the star of the show")
+     Dec 9 (founder): the page's related articles live INSIDE the block as a swipeable row, and a tiny real phone peeks from its lower-right corner ---------- */
   function starBlock() {
     if (document.querySelector('.ctl-star')) return;
-    /* Dec 9: the "What is a public adjuster" block it used to follow is gone; it now sits right before the homeowner guides, the same spot */
-    var gds = document.querySelector('.sec.gds'), tn = gds ? null : document.querySelector('.sec .tn');
-    var sec = gds ? null : (tn && tn.closest('.sec')); if (!gds && !sec) return;
+    /* where it goes: before the homeowner guides on the pillar page, right after the article on answer pages */
+    var gds = document.querySelector('.sec.gds'), art = gds ? null : document.querySelector('.sec.ans-art'), tn = (gds || art) ? null : document.querySelector('.sec .tn');
+    var sec = art || (tn && tn.closest('.sec')); if (!gds && !sec) return;
     if (!document.getElementById('ctl-star-css')) {
       var s = document.createElement('style'); s.id = 'ctl-star-css';
-      s.textContent = '.ctl-star{margin:8px auto 4px;padding:0 16px;max-width:1100px;box-sizing:border-box}.ctl-star *{box-sizing:border-box}' +
-        '.ctl-star .ctl-sc{display:flex;align-items:center;gap:20px;padding:22px;border:1.5px solid rgba(245,165,36,.6);border-radius:18px;background:#14161A;color:#fff;font-family:Inter,system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.18)}' +
-        '.ctl-star img{width:96px;height:96px;border-radius:22px;flex:none}' +
-        '.ctl-star .ctl-st{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}' +
+      s.textContent = '.ctl-star{margin:8px auto 4px;padding:0 16px;max-width:1072px;box-sizing:border-box}.ctl-star *{box-sizing:border-box}' +
+        '.ctl-star .ctl-sc{position:relative;overflow:hidden;display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:20px;row-gap:20px;align-items:center;padding:22px;border:1.5px solid rgba(245,165,36,.6);border-radius:18px;background:radial-gradient(120% 90% at 100% 100%,#1d2430 0%,#14161A 55%);color:#fff;font-family:Inter,system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.18)}' +
+        '.ctl-star .ctl-lg{width:96px;height:96px;border-radius:22px;flex:none}' +
+        '.ctl-star .ctl-st{min-width:0;display:flex;flex-direction:column;gap:8px}' +
         '.ctl-star small{font:800 13px Inter,sans-serif;letter-spacing:.08em;color:#F5A524}' +
         '.ctl-star h2{margin:0;font:900 clamp(22px,3.2vw,32px)/1.15 Inter,sans-serif;color:#fff}' +
-        '.ctl-star p{margin:0;font-size:15px;line-height:1.5;color:#cfd3da;max-width:620px}' +
-        '.ctl-star button{align-self:flex-start;min-height:56px;padding:0 26px;margin-top:6px;border:0;border-radius:14px;background:#F5A524;color:#17212B;font:800 17px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(245,165,36,.3)}' +
-        '.ctl-star button:hover{filter:brightness(1.06)}.ctl-star button:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
-        '@media (max-width:640px){.ctl-star{padding:0 12px}.ctl-star .ctl-sc{flex-direction:column;align-items:flex-start;gap:12px;padding:18px 16px}.ctl-star img{width:64px;height:64px;border-radius:16px}.ctl-star button{align-self:stretch;width:100%}}';
+        '.ctl-star .ctl-st p{margin:0;font-size:15px;line-height:1.5;color:#cfd3da;max-width:620px}' +
+        '.ctl-star .ctl-cta{align-self:flex-start;min-height:56px;padding:0 26px;margin-top:6px;border:0;border-radius:14px;background:#F5A524;color:#17212B;font:800 17px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(245,165,36,.3)}' +
+        '.ctl-star .ctl-cta:hover{filter:brightness(1.06)}.ctl-star .ctl-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
+        /* related articles row: leaves the lower-right corner to the phone */
+        '.ctl-star .ctl-rel{grid-column:1/-1;min-width:0;margin-right:118px;scroll-margin-top:90px}' +
+        '.ctl-star .ctl-rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}' +
+        '.ctl-star .ctl-rh small{font-size:12px;color:#9aa3af}' +
+        '.ctl-star .ctl-ra{display:none;gap:6px}' +
+        '.ctl-star .ctl-ra button{width:32px;height:32px;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;font:700 17px/1 Inter,sans-serif;cursor:pointer}' +
+        '.ctl-star .ctl-ra button:hover{background:rgba(255,255,255,.14)}.ctl-star .ctl-ra button:disabled{opacity:.3;cursor:default}.ctl-star .ctl-ra button:focus-visible{outline:2px solid #F5A524;outline-offset:2px}' +
+        '@media (hover:hover) and (pointer:fine) and (min-width:641px){.ctl-star .ctl-ra{display:flex}}' +
+        '.ctl-star .ctl-rt{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0 4px;margin:0;list-style:none}' +
+        '.ctl-star .ctl-rt::-webkit-scrollbar{display:none}' +
+        '.ctl-star .ctl-rc{flex:0 0 176px;scroll-snap-align:start;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#1f242c;border:1px solid rgba(255,255,255,.08);color:#fff;text-decoration:none;transition:border-color .2s}' +
+        '.ctl-star .ctl-rc:hover{border-color:rgba(245,165,36,.6)}.ctl-star .ctl-rc:focus-visible{outline:2px solid #F5A524;outline-offset:2px}' +
+        '.ctl-star .ctl-ri{display:block;aspect-ratio:16/9;background:#2a2f38 url(/assets/ct-shield.png) center/26% auto no-repeat}' +
+        '.ctl-star .ctl-ri.ok{background-size:cover;background-position:center}' +
+        '.ctl-star .ctl-rc b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:8px 10px 10px;font:700 13.5px/1.3 Inter,sans-serif;min-height:2.6em}' +
+        /* the tiny phone: the same dark bezel, notch and logo screen as the corner phone */
+        '.ctl-star .ctl-sp{position:absolute;z-index:1;right:-12px;bottom:-58px;width:88px;height:186px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:rotate(-14deg);transform-origin:50% 100%}' +
+        '.ctl-star .ctl-sp .ctl-ph{position:absolute;inset:0;display:block;border-radius:20px;padding:4px;background:linear-gradient(145deg,#4a5563,#1b2027 45%,#0b0d10);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 12px 28px rgba(0,0,0,.6);animation:ctlBob 4.5s ease-in-out infinite}' +
+        '.ctl-star .ctl-sp .ctl-ph:before{content:"";position:absolute;right:-2px;top:22%;width:2px;height:16%;border-radius:0 2px 2px 0;background:#3a4350}.ctl-star .ctl-sp .ctl-ph:after{content:"";position:absolute;left:-2px;top:18%;width:2px;height:9%;border-radius:2px 0 0 2px;background:#3a4350}' +
+        '.ctl-star .ctl-sp .ctl-scr{position:relative;width:100%;height:100%;border-radius:16px;overflow:hidden;background:radial-gradient(120% 70% at 50% 45%,#1a2230,#0d1117 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}' +
+        '.ctl-star .ctl-sp .ctl-scr:before{content:"";position:absolute;top:5px;left:50%;width:30%;height:8px;margin-left:-15%;border-radius:5px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}' +
+        '.ctl-star .ctl-sp .ctl-scr:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 28%,transparent 42%);pointer-events:none}' +
+        '.ctl-star .ctl-sp .ctl-scr img{display:block;width:52%;height:auto;border-radius:0}.ctl-star .ctl-sp .ctl-scr img.wm{width:76%}' +
+        '.ctl-star .ctl-sp:hover .ctl-ph{box-shadow:0 0 0 1px rgba(245,165,36,.7),0 12px 28px rgba(0,0,0,.6)}.ctl-star .ctl-sp:focus-visible{outline:none}.ctl-star .ctl-sp:focus-visible .ctl-ph{box-shadow:0 0 0 2px #F5A524}' +
+        '@keyframes ctlBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}' +
+        '@media (prefers-reduced-motion:reduce){.ctl-star .ctl-sp .ctl-ph{animation:none}}' +
+        /* the old lists below: the related articles now live in the block, so they don't show twice */
+        '.ctl-hid{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;opacity:0!important;pointer-events:none!important}' +
+        /* floating pieces (side tab, Esther, the homeowner tool rail) step aside only while they would sit on the block's button, phone or cards */
+        'html.ctl-dg-tab .cts-tab,html.ctl-dg-fab .ctw-fab,html.ctl-dg-rail .cth-rail{opacity:0!important;pointer-events:none!important;transition:opacity .2s!important}html.ctl-dg-rail .cth-rail *{pointer-events:none!important}html.ctl-dg-qr .cth-qrr{opacity:0!important;pointer-events:none!important;transition:opacity .2s!important}' +
+        '@media (max-width:640px){.ctl-star{padding:0 12px}.ctl-star .ctl-sc{grid-template-columns:minmax(0,1fr);row-gap:16px;padding:18px 16px 78px}.ctl-star .ctl-lg{width:64px;height:64px;border-radius:16px}.ctl-star .ctl-st{gap:8px}.ctl-star .ctl-cta{align-self:stretch;width:100%}' +
+          '.ctl-star .ctl-rel{margin:0 -16px}.ctl-star .ctl-rh{padding:0 16px}.ctl-star .ctl-rt{padding:2px 16px 4px;scroll-padding:0 16px}.ctl-star .ctl-rc{flex-basis:156px}' +
+          '.ctl-star .ctl-sp{right:14px;bottom:-60px;width:58px;height:124px}.ctl-star .ctl-sp .ctl-ph{border-radius:14px;padding:3px}.ctl-star .ctl-sp .ctl-scr{border-radius:11px;gap:4px}.ctl-star .ctl-sp .ctl-scr:before{top:4px;height:6px}}';
       document.head.appendChild(s);
     }
     var b = document.createElement('div'); b.className = 'ctl-star';
-    b.innerHTML = '<div class="ctl-sc"><img src="/assets/app-192.png" alt="" width="96" height="96"><div class="ctl-st"><small>FOR YOU, THE ADJUSTER</small><h2>This page writes itself. Meet the app that runs it.</h2><p>You talk into your phone. The freemium app writes pages like this one, plus the posts that bring homeowners to them.</p><button type="button">See the app that gets you found</button></div></div>';
-    b.querySelector('button').addEventListener('click', function () { openTake(); });
+    b.innerHTML = '<div class="ctl-sc"><img class="ctl-lg" src="/assets/app-192.png" alt="" width="96" height="96"><div class="ctl-st"><small>FOR YOU, THE ADJUSTER</small><h2>These pages wrote themselves from claims.</h2><p>You talk about the claim. The app writes the pages and the posts that bring homeowners to them.</p><button type="button" class="ctl-cta">See the app that runs it</button></div>' +
+      '<button type="button" class="ctl-sp" aria-label="Open the ClaimTract app"><span class="ctl-ph"><span class="ctl-scr"><img src="/assets/ct-shield.png" alt="" width="220" height="240"><img class="wm" src="/assets/ct-wordmark.png" alt="" width="900" height="96"></span></span></button></div>';
+    b.querySelector('.ctl-cta').addEventListener('click', function () { openTake(); });
+    b.querySelector('.ctl-sp').addEventListener('click', function () { openTake(); });
     if (gds) gds.parentNode.insertBefore(b, gds); else sec.parentNode.insertBefore(b, sec.nextSibling);
+    try { relRow(b.querySelector('.ctl-sc'), gds); } catch (e) {}
+    try { dodge(b); } catch (e) {}
+  }
+
+  /* keep the floating pieces off the block's button, phone and cards (founder Dec 9) */
+  function dodge(b) {
+    var FL = [['tab', '.cts-tab'], ['fab', '.ctw-fab'], ['rail', '.cth-rail'], ['qr', '.cth-qrr.cth-on']], inV = false, q = 0, H = D.documentElement;
+    function hit(r, s) { return !(r.right <= s.left || s.right <= r.left || r.bottom <= s.top || s.bottom <= r.top); }
+    function chk() {
+      q = 0;
+      var tg = inV ? [].slice.call(b.querySelectorAll('.ctl-cta,.ctl-sp,.ctl-rc,.ctl-ra')) : [], sc = b.querySelector('.ctl-sc').getBoundingClientRect();
+      var rs = tg.map(function (x) { var r = x.getBoundingClientRect(); if (x.classList.contains('ctl-sp') || x.classList.contains('ctl-rc')) r = { left: Math.max(r.left, sc.left), right: Math.min(r.right, sc.right), top: Math.max(r.top, sc.top), bottom: Math.min(r.bottom, sc.bottom) }; return r; })
+        .filter(function (r) { return r.right > r.left && r.bottom > r.top; });
+      FL.forEach(function (f) {
+        var el = D.querySelector(f[1]), on = false;
+        if (el && rs.length) { var r = el.getBoundingClientRect(); if (r.width && r.height) on = rs.some(function (s) { return hit(r, s); }); }
+        H.classList.toggle('ctl-dg-' + f[0], on);
+      });
+    }
+    function sch() { if (!q) { q = 1; requestAnimationFrame(chk); } }
+    W.addEventListener('scroll', sch, { passive: true }); W.addEventListener('resize', sch);
+    var rt = b.querySelector('.ctl-rt'); if (rt) rt.addEventListener('scroll', sch, { passive: true });
+    if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { inV = es[0].isIntersecting; sch(); }).observe(b); else { inV = true; sch(); }
+  }
+
+  /* the page's own related articles (the "Questions homeowners ask me" cards), as a swipeable row inside the block */
+  function relRow(sc, gds) {
+    var rel = document.querySelector('.sec.rel'), src = rel ? [].slice.call(rel.querySelectorAll('a.rc[href]')) : [];
+    if (!src.length) return;
+    var w = document.createElement('div'); w.className = 'ctl-rel';
+    w.innerHTML = '<div class="ctl-rh"><small>RELATED ARTICLES</small><span class="ctl-ra"><button type="button" data-d="-1" aria-label="Previous articles">&#8249;</button><button type="button" data-d="1" aria-label="More articles">&#8250;</button></span></div><div class="ctl-rt" role="list"></div>';
+    var trk = w.querySelector('.ctl-rt'), cards = src.map(function (a) {
+      var h = a.querySelector('h3'), c = document.createElement('a');
+      c.className = 'ctl-rc'; c.setAttribute('role', 'listitem'); c.href = a.getAttribute('href');
+      c.innerHTML = '<span class="ctl-ri"></span><b></b>'; c.querySelector('b').textContent = ((h ? h.textContent : a.textContent) || '').trim();
+      /* a tap does exactly what the original card does (open the answer the way the page always has) */
+      c.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); a.click(); });
+      trk.appendChild(c); return c;
+    });
+    sc.appendChild(w);
+    /* thumbnails: whatever still the page paints on the original card (a moment from the hero video, or its poster) */
+    function sync() {
+      src.forEach(function (a, i) {
+        var box = a.querySelector('.rsn'), bg = box ? box.style.backgroundImage : '', ri = cards[i].querySelector('.ctl-ri');
+        cards[i].href = a.getAttribute('href') || cards[i].href;
+        if (bg && bg !== 'none') { if (ri.style.backgroundImage !== bg) { ri.style.backgroundImage = bg; ri.classList.add('ok'); } }
+      });
+    }
+    sync();
+    try { new MutationObserver(sync).observe(rel, { subtree: true, attributes: true, attributeFilter: ['style', 'href'], childList: true }); } catch (e) {}
+    /* the old list stays in the page (so its stills still get painted) but out of sight; the "Questions homeowners ask me" links land on the row */
+    rel.classList.add('ctl-hid'); rel.setAttribute('aria-hidden', 'true');
+    src.forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+    if (rel.id) { w.id = rel.id; rel.removeAttribute('id'); }
+    if (gds) { gds.classList.add('ctl-hid'); gds.setAttribute('aria-hidden', 'true'); }
+    /* desktop arrows: one card-width step, greyed out at either end */
+    var ar = w.querySelectorAll('.ctl-ra button');
+    function ends() { var m = trk.scrollWidth - trk.clientWidth - 2; ar[0].disabled = trk.scrollLeft <= 2; ar[1].disabled = trk.scrollLeft >= m; }
+    ar.forEach(function (x) { x.addEventListener('click', function () { var st = (cards[0].offsetWidth + 10) * Math.max(1, Math.floor(trk.clientWidth / (cards[0].offsetWidth + 10)) - 1); trk.scrollBy({ left: st * (+x.dataset.d), behavior: RM ? 'auto' : 'smooth' }); }); });
+    trk.addEventListener('scroll', ends, { passive: true }); window.addEventListener('resize', ends); ends();
   }
 
   /* ---------- trigger: the first scroll movement, any amount (Ezekiel Dec 8); then it stays out for the rest of the visit ---------- */
