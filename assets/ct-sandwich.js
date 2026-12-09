@@ -82,7 +82,7 @@
   '#csw .sw-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:340px}#csw .sw-rail a,#csw .sw-rail button{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:12px;background:#fff;color:#111;font:700 13px Inter,sans-serif;text-decoration:none;cursor:pointer}#csw .sw-rail i{font-style:normal;font-size:17px;line-height:1}'+
   '#csw .sw-row{display:flex;gap:8px;width:100%;max-width:340px}#csw .sw-row button{flex:1;min-height:44px;border:0;border-radius:12px;background:#2a2d33;color:#fff;font:700 13.5px Inter,sans-serif;cursor:pointer}'+
   /* inline: inside the page's own video frame (the attention chain) */
-  '#csw.sw-in{position:absolute;inset:0;z-index:5}#csw.sw-in .sw-top{padding:6px 6px 6px 10px}#csw.sw-in .sw-steps{flex-wrap:nowrap;overflow:hidden}#csw.sw-in .sw-x{width:40px;height:40px;font-size:24px;line-height:40px}#csw.sw-in .sw-steps span{background:rgba(0,0,0,.55);color:#E6E8EB}#csw.sw-in .sw-steps span.on{background:#F5A524;color:#111}#csw.sw-in .sw-next:not(.sw-recb){background:rgba(0,0,0,.6);color:#fff}'+
+  '#csw.sw-in{position:absolute;inset:0;z-index:5}#csw.sw-in .sw-top{padding:6px 6px 6px 10px}#csw.sw-in .sw-steps{flex-wrap:nowrap;overflow:hidden}#csw[data-lbl="1"] .sw-steps{visibility:hidden}#csw[data-lbl="1"] .sw-top{background:none}#csw.sw-in .sw-x{width:40px;height:40px;font-size:24px;line-height:40px}#csw.sw-in .sw-steps span{background:rgba(0,0,0,.55);color:#E6E8EB}#csw.sw-in .sw-steps span.on{background:#F5A524;color:#111}#csw.sw-in .sw-next:not(.sw-recb){background:rgba(0,0,0,.6);color:#fff}'+
   /* inside a page's frame: one short line, low in the corner, under the teleprompter, never over its words (Dec 9) */
   '#csw.sw-in .sw-ph{bottom:8px;right:auto;max-width:calc(100% - 96px);flex-direction:row;align-items:flex-end}#csw.sw-in .sw-tl{display:none}#csw.sw-in .sw-ph .sw-tag{padding:3px 8px;font-size:13px;line-height:18px;white-space:nowrap}#csw.sw-in .sw-ph .sw-recb{min-height:28px;padding:0 10px}#csw.sw-in .sw-next{bottom:8px;right:8px}#csw.sw-in .sw-slate{gap:8px;padding:48px 12px 56px}#csw.sw-in .sw-slate img,#csw.sw-in .sw-slate .sw-ini{width:56px;height:56px;font-size:20px}#csw.sw-in .sw-slate p{font-size:14px}';
 
@@ -135,7 +135,9 @@
 
  function clearT(){clearTimeout(timer);clearInterval(slateT);clearInterval(stallT);cancelAnimationFrame(raf);timer=slateT=stallT=null;raf=0}
  function stage(){return root&&root.querySelector('.sw-stage')}
- function paint(){if(!root)return;root.querySelector('.sw-steps').innerHTML=steps();root.dataset.step=String(at);root.dataset.kind=seq[at]?seq[at].kind:''}
+ function paint(){if(!root)return;root.querySelector('.sw-steps').innerHTML=steps();root.dataset.step=String(at);root.dataset.kind=seq[at]?seq[at].kind:'';
+  /* a sideways placeholder carries its own "Piece 1 of 6" label at the top: the step labels step aside while it plays, so they never sit on it (Dec 9) */
+  var x=seq[at];root.dataset.lbl=x&&x.kind==='placeholder'&&/-wide\.mp4$/.test(x.src||'')?'1':''}
  function chrome(){var st=stage();Array.prototype.slice.call(st.children).forEach(function(c){if(c.tagName!=='VIDEO')c.remove()})}
 
  /* load a clip into a player without showing it; seeks to its start once metadata is in */
