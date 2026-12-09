@@ -459,7 +459,7 @@
   }
   /* leaving this page (the preview iframe moving to another article) takes our pieces off the builder page */
   window.addEventListener('pagehide', function () { if (!INFRAME) return; nodes.forEach(function (n) { try { n.remove(); } catch (e) {} }); try { D.removeEventListener('keydown', onKey); D.documentElement.style.overflow = ''; } catch (e) {} });
-  window.CTLip = { open: function () { if (!lip) makeLip(); openSheet(); }, app: openTake, close: function () { closeTake(); closeSheet(); } };
+  window.CTLip = { open: function () { if (!lip) makeLip(); openSheet(); }, app: function () { css(); openTake(); }, close: function () { closeTake(); closeSheet(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
