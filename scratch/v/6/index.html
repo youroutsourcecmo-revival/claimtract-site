@@ -727,5 +727,6 @@ document.querySelectorAll(".card").forEach(function(c){c.addEventListener("click
 document.querySelectorAll(".js-go,[data-go]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();go(a.dataset.go||"foundation")})});
 })();
 </script>
+<script>/* one voice at a time: Ezekiel's avatar steps aside while any Esther talks, even inside an embedded phone (Ezekiel Dec 9) */(function(){var on=new Map();function paint(){var a=false;on.forEach(function(v){if(v)a=true});var h=document.documentElement;h.classList.toggle('ct-esther-talk',a);h.classList.toggle('ct-esther-far',a);if(a){var z=document.getElementById('ez');if(z)z.querySelectorAll('video,audio').forEach(function(v){if(!v.muted&&!v.paused)v.pause()})}}addEventListener('message',function(e){var d=e.data;if(d&&d.ct==='esther-talk'){on.set(e.source,!!d.on);paint()}});var s=document.createElement('style');s.textContent='html.ct-esther-far #ez,html.ct-esther-far .ez{opacity:0!important;pointer-events:none!important;transition:opacity .35s}#ez,.ez{transition:opacity .35s}';document.head.appendChild(s)})();</script>
 </body>
 </html>
