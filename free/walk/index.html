@@ -77,15 +77,24 @@ html,body{height:100%;background:#0B0D10;color:#E9ECF1;font:15px Inter,system-ui
 .ipd{background:#1C1D21;border-radius:30px;padding:16px 12px;box-shadow:0 0 0 2px #9A9FA8,0 0 0 3px #5E626A,0 24px 50px rgba(0,0,0,.55)}.ipd-s{border-radius:14px;overflow:hidden;background:#fff;color:#202124;min-height:330px;display:flex;flex-direction:column}.ipd-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#E8EAED;border-bottom:1px solid #DADCE0}.ipd-bar i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.ipd-url{flex:1;min-width:0;padding:4px 10px;border-radius:999px;background:#fff;font:11px Inter;color:#5F6368;white-space:nowrap;overflow:hidden}.ipd-b{flex:1;display:flex;flex-direction:column;align-items:center;padding:22px 14px 14px}.ipd-h{font:700 26px Inter;letter-spacing:-.03em;color:#3C4043;margin-bottom:14px}.ipd-box{width:100%;border:1px solid #DFE1E5;border-radius:22px;box-shadow:0 2px 8px rgba(32,33,36,.18);overflow:hidden}.ipd-q{display:flex;align-items:center;gap:9px;padding:10px 14px;min-height:42px;font:14px Arial,sans-serif;color:#202124}.ipd-q .cur{display:inline-block;width:1.5px;height:17px;background:#1A73E8;animation:ipc 1s steps(1) infinite}@keyframes ipc{50%{opacity:0}}.ipd-rec{border-top:1px solid #E8EAED;padding:5px 0}.ipd-rec div{display:flex;align-items:center;gap:10px;padding:6px 14px;font:13px Arial,sans-serif;color:#3C4043}.ipd-b .gres{width:100%;text-align:left}#tease{position:absolute;inset:0;z-index:40;background:rgba(10,12,16,.28);display:flex;align-items:flex-end;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #fv2{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none;z-index:1}
 #chips{display:flex;flex-direction:column;gap:9px;margin-top:12px;align-items:stretch}#chips .go{display:block}#chips .gh{background:transparent;border:1px solid #4A4F58;color:#fff;font-weight:700}
-#pin{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:50%;transform:translateX(-50%);white-space:nowrap;z-index:45;display:none;border:0;border-radius:999px;background:#F5A524;color:#111;font:800 12px Inter,system-ui;padding:8px 12px;text-decoration:none}
-html.emb #x,html.emb #pin,html.emb #buy,html.emb #buyY,html.emb #full{display:none!important}
-#buyY{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:27;display:none;text-align:center;color:#F5A524;font:700 13.5px Inter,system-ui;text-decoration:underline}#buy{bottom:calc(env(safe-area-inset-bottom) + 44px)!important}#embEnd .emY{color:#F5A524;font:700 13.5px Inter,system-ui;text-decoration:underline;text-align:center}
-#embEnd{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 20px);z-index:48;display:none;flex-direction:column;gap:10px;text-align:center}#embEnd .go{display:block;width:100%;text-decoration:none;font-size:17px}#embEnd small{display:block;font-size:12px;font-weight:600;opacity:.8;margin-top:2px}#embEnd .gh{background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.35);color:#fff}#embEnd p{margin:0;padding:12px 14px;border-radius:14px;background:rgba(10,12,16,.86);color:#fff;font:600 14px/1.45 Inter,system-ui}
-#full{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:27;display:none;padding:16px;border-radius:14px;background:rgba(10,12,16,.86);color:#fff;text-align:center;font:600 14px/1.45 Inter,system-ui}#full b{display:block;font-size:17px;color:#F5A524;margin-bottom:4px}
-#tease .tz-in{margin:0 18px 40px;padding:16px 18px;border-radius:18px;background:rgba(10,12,16,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;text-align:center;font-family:Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-#tease b{display:block;font:800 21px/1.2 Inter,system-ui,sans-serif}#tease span{display:block;margin-top:5px;font-size:14px;color:#E6E8EC}
-#tease i{display:inline-block;margin-top:12px;font-style:normal;font-weight:800;font-size:14px;background:#F5A524;color:#111;padding:10px 16px;border-radius:999px;animation:tzp 1.6s ease-in-out infinite}
-@keyframes tzp{50%{transform:scale(1.06);box-shadow:0 0 0 10px rgba(245,165,36,.18)}}
+#pin{position:absolute;top:calc(max(env(safe-area-inset-top),var(--psat,0px)) + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;z-index:47;display:none;border:0;border-radius:999px;background:#F5A524;color:#111;font:800 14px/1 Inter,system-ui;min-height:44px;padding:0 16px;align-items:center;gap:6px;text-decoration:none;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+/* Dec 9: payment rail. The founder-seat pill shows from the first second and opens this sheet; the show keeps playing behind it. */
+#prog{top:calc(max(env(safe-area-inset-top),var(--psat,0px)) + 60px)!important}#stage{padding-top:72px}
+#rail{position:absolute;inset:0;z-index:60;display:none;flex-direction:column;justify-content:flex-end;background:rgba(5,6,8,.55)}#rail.on{display:flex}
+#rail .rs{position:relative;display:flex;flex-direction:column;max-height:calc(100% - max(env(safe-area-inset-top),var(--psat,0px)) - 12px);background:#0F141B;border:1px solid #262A31;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.6);animation:rsup .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes rsup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#rail .rh{flex:none;display:flex;align-items:center;gap:8px;padding:8px 8px 4px 16px}#rail .rh b{flex:1;font:700 13px Inter,system-ui;letter-spacing:.12em;color:#F5A524}#rail .rh b i{font-style:normal;letter-spacing:0;font-size:15px}
+#rail .rx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #2A323D;background:#161C24;color:#F3F4F6;font-size:18px;cursor:pointer}
+#rail .rl{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 12px calc(env(safe-area-inset-bottom) + 14px);flex:1 1 auto;min-height:0}
+#rail .rp{border-radius:16px;background:linear-gradient(180deg,#1B2230,#151B24);border:1px solid #3A3220;padding:12px 14px}
+#rail .rpt{display:flex;align-items:center;justify-content:space-between;gap:8px}#rail .rpt span{font:700 13px Inter,system-ui;color:#0F141B;background:#F5A524;border-radius:999px;padding:4px 10px}#rail .rpt small{font-size:13px;color:#B6BEC9}
+#rail .rpr{display:flex;align-items:baseline;gap:10px;margin-top:6px}#rail .rpr s{font:600 20px Inter,system-ui;color:#7C8592;text-decoration-color:#E2554B;text-decoration-thickness:2px}#rail .rpr b{font:800 44px/1 Inter,system-ui;color:#F5A524}#rail .rpr em{font-style:normal;font-size:14px;line-height:1.25;color:#D5DAE1}
+#rail .rpn{margin:6px 0 8px;font-size:13px;line-height:1.4;color:#B6BEC9}
+#rail .rb{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 16px;text-decoration:none;font-size:17px}#rail .rb2{margin-top:10px}
+#rail .rk{margin:12px 4px 4px;font:700 13px Inter,system-ui;letter-spacing:.12em;color:#8A93A0}
+#rail .rg{display:flex;gap:10px;align-items:flex-start;background:#161C24;border:1px solid #232A34;border-radius:12px;padding:8px 11px;margin:5px 0}#rail .rg>i{flex:none;font-style:normal;font-size:15px;line-height:20px}
+#rail .rg h4{margin:0;font:700 14px/1.3 Inter,system-ui;color:#F3F4F6}#rail .rg p{margin:1px 0 0;font:500 13px/1.38 Inter,system-ui;color:#B6BEC9}
+#rail .rg.gold{background:#1E1A12;border-color:#4A3C1E}#rail .rg.gold h4{color:#F5A524}#rail .rg.gold p{color:#D5DAE1}
 </style><script src="/assets/ct-tap.js?v=3" defer></script><!-- CT-TAP-LOG --><script src="/assets/ct-pixels.js?v=3" defer></script><!-- CT-PIXELS -->
 <script>(function(){var m=location.search.match(/[?&]sat=(\d+)/);if(m)document.documentElement.style.setProperty('--psat',m[1]+'px')})()</script></head><body>
 <div id="app">
@@ -94,7 +103,7 @@ html.emb #x,html.emb #pin,html.emb #buy,html.emb #buyY,html.emb #full{display:no
  <canvas id="sophia" width="528" height="600" aria-hidden="true"></canvas>
  <div id="sheet"><video id="hero" src="/assets/sophia-full.mp4" playsinline preload="auto"></video></div>
  <div id="fin"><video id="fv" src="/assets/sophia-full.mp4" playsinline preload="auto"></video><video id="fv2" playsinline preload="none"></video></div>
- <a id="buy" class="go" href="https://buy.stripe.com/fZuaEQ5bU38Y7Yh5Q75EY00" target="_top">Take my founder seat<small id="buys">Founders Lab · 14 days for $1, then $99 a month</small></a><a id="buyY" href="https://buy.stripe.com/cNicMY5bU4d2batemD5EY03" target="_top">Or pay a year ahead: $799, save $389</a><a id="pin" href="#" target="_top">Take my founder seat</a><div id="full"><b>The Founders Lab is full.</b>We'll tell you the day the doors reopen.</div>
+ <a id="buy" class="go" href="https://buy.stripe.com/fZuaEQ5bU38Y7Yh5Q75EY00" target="_top">Take my founder seat<small id="buys">Founders Lab · 14 days for $1, then $99 a month</small></a><a id="buyY" href="https://buy.stripe.com/cNicMY5bU4d2batemD5EY03" target="_top">Or pay a year ahead: $799, save $389</a><button id="pin" type="button" aria-haspopup="dialog">&#128081; Take my founder seat</button><div id="full"><b>The Founders Lab is full.</b>We'll tell you the day the doors reopen.</div><div id="rail"></div>
  <div id="start"><img src="/assets/ct-shield.png" alt="ClaimTract"><small class="ctg">Turn your claims into content.</small><h1>Sophia will walk you through it</h1><p>About seven minutes. Turn your sound on.</p><button class="go" id="go">Start</button></div>
 </div>
 <script>
@@ -144,8 +153,36 @@ var POS=parseInt(Q.get('pos')||gs(KP)||'0',10)||0,DONE=Q.get('done')==='1'||gs(K
 function sp(i){POS=i;ss(KP,String(i));lg('pos_'+i);try{if(window.parent!==window)window.parent.postMessage({ct:'walk_pos',pos:i},'*')}catch(e){}}
 function done(){if(DONE)return;DONE=true;ss(KD,'1');ss(KP,'0');lg('watched_all');try{if(window.parent!==window)window.parent.postMessage({ct:'walk_done'},'*')}catch(e){}pin()}
 (function(){var u=(Q.get('uid')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,64);if(!u)return;[$('buy'),$('pin')].forEach(function(a){a.href='https://buy.stripe.com/fZuaEQ5bU38Y7Yh5Q75EY00?client_reference_id='+u});$('buyY').href='https://buy.stripe.com/cNicMY5bU4d2batemD5EY03?client_reference_id='+u})();
-$('pin').href=$('buy').href;$('pin').onclick=function(){lg('buy_tap_pin')};
-function pin(){var p=$('pin');if(!p)return;p.style.display=(DONE&&!(SEATS&&SEATS.open===false))?'block':'none'}
+/* Dec 9 (founder): seven minutes is too long to wait for the offer. The pill shows from the first second and opens the payment rail;
+   the show keeps playing behind it and the x returns to it where it was. The rail lists only what Pro adds, and its $1 button is the same
+   checkout as the end of the show (the only two places it appears). */
+var RAIL=[
+ ['Sophia writes for you','Pillar and answer pages from your own claims, up to 2 a day. Nothing goes live without your thumb.'],
+ ['Every article becomes four','A page plus a Facebook post, an Instagram post and a Google Business post.'],
+ ['Esther answers your homeowners','She handles the questions so you stay out of the minutia, and pulls you in when it counts.'],
+ ['A claim binder for every claim','Chat, calls, letters, photos and voice notes in one place, feeding your content.'],
+ ['See who’s on your site, by name','Live visitors, return alerts and hot leads that break through.'],
+ ['Your words on every card','Running late, thanks for meeting and more, written your way, with video-call booking.'],
+ ['You talk, it becomes content','Every voice note, call and chat in the binder is transcribed, cleaned of private details and turned into posts.'],
+ ['Sophia, your writer, in a chat','Tell her what happened on a claim. She asks the right questions and writes it up.'],
+ ['Homeowners chat on your website','A live feed of every chat as it happens, and you step in with one tap.'],
+ ['Your growth, climbing','Articles, time on page and views per day, live on your home screen.'],
+ ['Call and chat from the app','Homeowners tap to call or chat with you from any card or page. Every call lands in the binder.'],
+ ['Your own video on every card','Record once in landscape. It plays between the cartoon and Esther’s share reminder.'],
+ ['Onboarded by the founder','The first 40 meet Ezekiel one to one on a Google Meet you book after you join. Plus a voice on the roadmap.',1]
+];
+function railBuild(){var r=$('rail');if(r.__b)return;r.__b=1;var buy=$('buy').href;
+ var h='<div class="rs" role="dialog" aria-modal="true" aria-label="Founders Lab"><div class="rh"><b><i aria-hidden="true">&#128081;</i> FOUNDERS LAB</b><button type="button" class="rx" data-rx aria-label="Close and keep watching">&#10005;</button></div><div class="rl">'+
+ '<div class="rp"><div class="rpt"><span>Founder price &middot; first 40 only</span><small>40 seats</small></div><div class="rpr"><s>$299</s><b>$99</b><em>a month,<br>for life</em></div><p class="rpn">$1 trial for 14 days, then $99 a month.</p><a class="go rb" data-rbuy href="'+buy+'" target="_top">Start my $1 trial</a></div>'+
+ '<div class="rk">WHAT PRO ADDS</div>';
+ RAIL.forEach(function(g){h+='<div class="rg'+(g[2]?' gold':'')+'"><i aria-hidden="true">&#128081;</i><div><h4>'+g[0]+'</h4><p>'+g[1]+'</p></div></div>'});
+ h+='<a class="go rb rb2" data-rbuy href="'+buy+'" target="_top">Start my $1 trial</a></div></div>';
+ r.innerHTML=h;r.addEventListener('click',function(e){if(e.target===r||e.target.closest('[data-rx]'))return railClose();if(e.target.closest('[data-rbuy]'))lg('rail_buy')})}
+function railOpen(){railBuild();$('rail').classList.add('on');lg('rail_open');try{$('rail').querySelector('.rx').focus({preventScroll:true})}catch(e){}}
+function railClose(){$('rail').classList.remove('on');lg('rail_close')}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('rail').classList.contains('on'))railClose()});
+$('pin').onclick=function(e){e.preventDefault();e.stopPropagation();lg('pin_tap');railOpen()};
+function pin(){var p=$('pin');if(!p)return;p.style.display=(SEATS&&SEATS.open===false)?'none':'inline-flex'}
 try{if(1)throw 0;/* no automatic seat gates (Ezekiel 12/5) */fetch('/api/founder-seats',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||typeof j.open!=='boolean')return;SEATS=j;var left=Math.max(0,(j.cap||40)-(j.taken||0));if(j.open)$('buys').textContent='Founders Lab · '+left+' of '+(j.cap||40)+' seats left · 14 days for $1, then $99 a month';pin()}).catch(function(){})}catch(e){}
 pin();
 /* ---------- scenes ---------- */
