@@ -32,6 +32,7 @@
   function ini(n) { return n.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
   function rows() {
     var L = (list || []).filter(function (t) { return filt === 'all' || (filt === 'people' ? t.kind === 'lead' : t.kind === 'client'); });
+    if (tf) L = L.filter(hasTag);
     if (q) { var k = q.toLowerCase(); L = L.filter(function (t) { return (t.name + ' ' + t.city + ' ' + t.last + ' ' + (t.msgs || []).map(function (m) { return m[1]; }).join(' ')).toLowerCase().indexOf(k) >= 0; }); }
     return L;
   }
@@ -42,10 +43,12 @@
     var h = '<div class="msq"><input id="msq" type="search" placeholder="Search names and words" value="' + esc(q) + '" autocomplete="off"></div>';
     h += '<div class="msl" data-go="livechat"><span class="mslive"></span><b>Live now</b><span>' + (live.length ? live.map(function (t) { return esc(t.name.split(' ')[0]); }).join(', ') + ' talking with your assistant' : 'Nobody on your website this minute') + '</span><i>&#8250;</i></div>';
     h += '<div class="seg msf">' + [['all', 'All'], ['people', 'My People' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]].map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
+    h += filterRow();
     var R = rows();
     if (!pro) return h.replace(/<div class="seg msf">[\s\S]*$/, '') + '<div class="card" style="padding:14px;text-align:center"><b style="font-size:13px">See every homeowner by name</b><p style="font-size:11px;color:var(--mu);margin:6px 0 10px;line-height:1.45">On freemium you see that someone is talking with your assistant. Pro shows who, the whole conversation, and lets you answer from here.</p><button class="cta" data-go="plans">See Pro</button></div>';
     if (list === null) h += '<p class="mse">Loading...</p>';
-    else if (!R.length) h += '<p class="mse">' + (q ? 'Nothing matches "' + esc(q) + '".' : filt === 'clients' ? 'Tap Move to Clients inside any conversation and that person shows here.' : 'When a homeowner talks to your assistant, the conversation lands here.') + '</p>';
+    else if (tf && real() && !tfIds && (list || []).some(function (t) { return !t._s; })) h += '<p class="mse">Finding everyone tagged ' + esc(tf) + '...</p>';
+    else if (!R.length) h += '<p class="mse">' + (tf ? 'Nobody here is tagged ' + esc(tf) + (filt !== 'all' || q ? ' with this filter' : '') + '.' : q ? 'Nothing matches "' + esc(q) + '".' : filt === 'clients' ? 'Tap Move to Clients inside any conversation and that person shows here.' : 'When a homeowner talks to your assistant, the conversation lands here.') + '</p>';
     else h += (R.some(function (t) { return t._s; }) && window.ctSample ? ctSample.what() : '') + '<div class="card msr">' + R.map(function (t) {
       return '<div class="msi" data-msopen="' + esc(t.id) + '"><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + (t.live ? '<i class="mslive"></i>' : '') + '</span><div class="msb"><div><b>' + esc(t.name) + '</b>' + ((askIdx(t) >= 0 && !askDone) ? '<em class="mlat">Needs you</em>' : (pickIdx(t) >= 0 && !pickDone) ? '<em class="mlat w">Waiting</em>' : '') + '<small>' + esc(t.at) + '</small></div><p>' + esc(t.last) + '</p><small>' + (t._s && window.ctSample ? ctSample.tag.replace('class="ctsmp"', 'class="ctsmp" style="margin:0 4px 0 0"') : '') + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'My People') + '</small></div>' + (t.unread ? '<span class="msd ' + (t.kind === 'client' ? 'y' : 'r') + '"></span>' : '') + '</div>';
     }).join('') + '</div>';
@@ -152,7 +155,7 @@
     if (real() && !t._s && !t._full) { t._full = 1; raw('GET', '/api/app/messages/' + encodeURIComponent(t.id)).then(function (j) { if (j && j.ok) { t.msgs = (j.msgs || []).map(function (m) { return [m[0], m[3] ? '[photo]' : m[1]]; }); } refresh(); }); }
     var A = t.kind === 'client' ? artsFor(t) : [];
     var ash = t.kind === 'client' ? '<div class="mas' + (aOpen ? ' on' : '') + (aOpen === 2 ? ' full' : '') + '" id="mas"><div class="mat"><b>Pages from this claim</b><small>' + A.filter(function (a) { return a[3]; }).length + ' of ' + A.length + ' approved</small></div>' + (aRead >= 0 && A[aRead] ? '<div class="mard"><button class="marb" data-maback="1" aria-label="Back to the list">&#8249;</button><span>' + esc(A[aRead][1]) + '</span></div><iframe class="mafr" src="' + esc(A[aRead][4]) + '" title="Article"></iframe>' : '<div class="mal">' + (A.length ? A.map(function (a, i) { return '<div class="mar' + (i === aSel ? ' sel' : '') + (a[3] ? ' ok' : '') + '" data-masel="' + i + '"><span class="mak">' + esc(a[0]) + '</span><b>' + esc(a[1]) + '</b><small>' + (a[3] ? '&#10003; Approved' : esc(a[2])) + '</small></div>'; }).join('') : '<p class="mse">No pages from this claim yet. Talk it through in the binder and Sophia starts writing.</p>') + '</div>') + (A.length ? '<div class="mab"><button data-maact="edit">Edit</button><button data-maact="ok">Approve</button></div>' : '') + '<div class="mah" data-mah="1"><i></i></div></div>' : '';
-    var h = (docOpen ? '<div class="mdv"><div class="mdvh"><button class="mtb" data-mdvx="1" aria-label="Back">&#8249;</button><b>' + esc(docOpen) + '</b></div>' + (docOpen === 'Claim export' ? exHtml(t) : '<iframe class="mdvf" src="/free/app/sample-doc.html" title="Document"></iframe>') + '<div class="mdvt"><button data-mdva="share" aria-label="Share or save"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/><path d=\"M16 6l-4-4-4 4M12 2v13\"/></svg></button><button data-mdva="mail" aria-label="Email it"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16v16H4z\"/><path d=\"M22 6l-10 7L2 6\"/></svg></button><button data-mdva="thread" aria-label="Show in the chat"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg></button></div></div>' : '') + ash + (t.kind === 'client' ? '<div class="mbp' + (bOpen ? ' on' : '') + '" id="mbp"><div class="mbt"><b>' + esc(t.name) + '\'s claim binder</b></div>' + binHtml(t) + (pendVN ? '<div class="mbvn"><span>Saved for you and Sophia. Share it with ' + esc(t.name.split(' ')[0]) + ' too?</span><button data-mbvn="share">Share</button><button data-mbvn="keep">Keep private</button></div>' : '') + '<div class="mbfw" data-mbfwd="1" role="button" aria-label="Copy the forwarding address"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg><span>Forward emails to <b>' + esc(window.__ctFwd || 'cedric@files.claimtract.com') + '</b></span><em>Copy</em></div>' + '<div class="mblip"><button data-mbt="scan" aria-label="Scan a document"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button><button data-mbt="camera" aria-label="Take a photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button data-mbt="clip" aria-label="Add a file"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button><button data-mbt="mic" aria-label="Record a voice note" id="mbmic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></button><button data-mbt="pages" aria-label="Pillar and answer articles from this claim"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></button><button data-mbt="share" aria-label="Share the claim binder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg></button></div><div class="mbx" data-mbx="1" aria-label="Close"><i></i></div></div>' : '') + '<div class="mth">' + (t.kind === 'client' ? '<div class="mbh' + (((pickIdx(t) >= 0 && !pickDone) || (askIdx(t) >= 0 && !askDone)) ? ' att' : '') + '" data-mbo="1" role="button" aria-label="Pull down for the claim binder"><i></i></div>' : '') + '<button class="mtb" data-back aria-label="Back">&#8249;</button><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + '</span><div><b>' + esc(t.name) + '</b><small>' + (t._s && window.ctSample ? ctSample.tag.replace('class="ctsmp"', 'class="ctsmp" style="margin-left:0"') : '') + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'My People') + '</small></div>' + ((t.kind === 'lead' || t.kind === 'client') ? '<button class="mtcall" data-mscall="' + esc(t.id) + '" aria-label="Call ' + esc(t.name.split(' ')[0]) + (proLock() ? ' (Pro)' : '') + '">' + crown() + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>' + (window.__ctGPaid === false ? '' : '<button class="mtcall" style="margin-left:0" data-mbt="meet" aria-label="Start a video call' + (proLock() ? ' (Pro)' : '') + '">' + crown() + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-4v12l-6-4z"/></svg></button>') : '') + '</div>';
+    var h = (docOpen ? '<div class="mdv"><div class="mdvh"><button class="mtb" data-mdvx="1" aria-label="Back">&#8249;</button><b>' + esc(docOpen) + '</b></div>' + (docOpen === 'Claim export' ? exHtml(t) : '<iframe class="mdvf" src="/free/app/sample-doc.html" title="Document"></iframe>') + '<div class="mdvt"><button data-mdva="share" aria-label="Share or save"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/><path d=\"M16 6l-4-4-4 4M12 2v13\"/></svg></button><button data-mdva="mail" aria-label="Email it"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16v16H4z\"/><path d=\"M22 6l-10 7L2 6\"/></svg></button><button data-mdva="thread" aria-label="Show in the chat"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg></button></div></div>' : '') + ash + (t.kind === 'client' ? '<div class="mbp' + (bOpen ? ' on' : '') + '" id="mbp"><div class="mbt"><b>' + esc(t.name) + '\'s claim binder</b></div>' + binHtml(t) + (pendVN ? '<div class="mbvn"><span>Saved for you and Sophia. Share it with ' + esc(t.name.split(' ')[0]) + ' too?</span><button data-mbvn="share">Share</button><button data-mbvn="keep">Keep private</button></div>' : '') + '<div class="mbfw" data-mbfwd="1" role="button" aria-label="Copy the forwarding address"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg><span>Forward emails to <b>' + esc(window.__ctFwd || 'cedric@files.claimtract.com') + '</b></span><em>Copy</em></div>' + '<div class="mblip"><button data-mbt="scan" aria-label="Scan a document"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button><button data-mbt="camera" aria-label="Take a photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button data-mbt="clip" aria-label="Add a file"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button><button data-mbt="mic" aria-label="Record a voice note" id="mbmic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></button><button data-mbt="pages" aria-label="Pillar and answer articles from this claim"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></button><button data-mbt="share" aria-label="Share the claim binder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg></button></div><div class="mbx" data-mbx="1" aria-label="Close"><i></i></div></div>' : '') + '<div class="mth">' + (t.kind === 'client' ? '<div class="mbh' + (((pickIdx(t) >= 0 && !pickDone) || (askIdx(t) >= 0 && !askDone)) ? ' att' : '') + '" data-mbo="1" role="button" aria-label="Pull down for the claim binder"><i></i></div>' : '') + '<button class="mtb" data-back aria-label="Back">&#8249;</button><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + '</span><div><b>' + esc(t.name) + '</b><small>' + (t._s && window.ctSample ? ctSample.tag.replace('class="ctsmp"', 'class="ctsmp" style="margin-left:0"') : '') + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'My People') + '</small>' + chipHtml(t) + '</div>' + ((t.kind === 'lead' || t.kind === 'client') ? '<button class="mtcall" data-mscall="' + esc(t.id) + '" aria-label="Call ' + esc(t.name.split(' ')[0]) + (proLock() ? ' (Pro)' : '') + '">' + crown() + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>' + (window.__ctGPaid === false ? '' : '<button class="mtcall" style="margin-left:0" data-mbt="meet" aria-label="Start a video call' + (proLock() ? ' (Pro)' : '') + '">' + crown() + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-4v12l-6-4z"/></svg></button>') : '') + '</div>';
     h += '<div class="mtc">' + (t.msgs || []).map(function (m, mi) {
       if (String(m[1]).indexOf('[ask]') === 0) m = [m[0], m[1].slice(5)];
       var who = m[0], txt = m[1] === '[photo]' ? '<span class="mtp">Photo</span>' : m[1].indexOf('[doc]') === 0 ? '<span class="mdc" data-mbdoc="' + esc(m[1].slice(5)) + '"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6M8 13h8M8 17h5\"/></svg><span><b>' + esc(m[1].slice(5)) + '</b><small>PDF · tap to open</small></span></span>' : esc(m[1]);
@@ -181,6 +184,7 @@
       i.setAttribute('aria-label', n + ' unread');
     });
     bN = n;
+    if (tgSheet && C.cur && C.cur() !== 'thread') closeSheet();
   }
   function bFetch() {
     if (!real()) { if (!list) list = SAMPLE; bPaint(); return; }
@@ -204,6 +208,141 @@
   /* Ezekiel Dec 9 14:44: the crown marks a Pro feature for everyone, Pro users included */
   function crown() { return '<em class="mtcr" aria-hidden="true">&#128081;</em>'; }
   (function () { var c = document.createElement('style'); c.textContent = '.mtcall{position:relative}.mtcr{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:13px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4));pointer-events:none}'; document.head.appendChild(c); })();
+  /* Contact tags (Ezekiel Dec 9): a small "Tags" chip under the name in a conversation opens a sheet with every tag on this
+     person: tags added for him (carrier, documents, contractor chosen, damage, stage, town) can be unchecked to hide them here,
+     his own tags (like "Difficult") are his alone, on anyone, and "+ New tag" makes one. The Messages list gets a Tags filter row.
+     Real: GET/POST /api/app/contacts/:id/tags { add | remove | hide }, GET /api/app/tags, GET /api/app/messages?tag= (Atlas).
+     A 404 hides the tag UI. SAMPLE threads derive their tags here and change locally (with the sample toast). */
+  var TG = {}, tagsOk = true, allT = null, allTLoad = false, tf = null, tfIds = null, tgSheet = null, tgLoad = {};
+  function loc(t) { return !real() || !!t._s; }
+  function uq(a) { var s = {}; return a.filter(function (x) { var k = String(x.tag).toLowerCase(); if (!x.tag || s[k]) return false; s[k] = 1; return true; }); }
+  function derive(t) {
+    var b = t.bin || {}, a = [], docs = [].concat(b.docs || []), tx = [b.claim || ''].concat((b.tabs || []).map(function (x) { return x.loss; }), (t.msgs || []).filter(function (m) { return m[0] === 'h'; }).map(function (m) { return m[1]; })).join(' '), all = tx + ' ' + (t.msgs || []).map(function (m) { return m[1]; }).join(' ');
+    (b.tabs || []).forEach(function (x) { docs = docs.concat(x.docs || []); });
+    (t.msgs || []).forEach(function (m) { if (String(m[1]).indexOf('[doc]') >= 0) docs.push(m[1]); });
+    if (b.carrier) a.push({ tag: b.carrier, kind: 'Carrier' });
+    if (docs.some(function (d) { return /declaration/i.test(d); })) a.push({ tag: 'Declarations', kind: 'Documents' });
+    (t.picked || []).forEach(function (p) { a.push({ tag: p, kind: 'Contractor chosen' }); });
+    [[/water|leak|ceiling/i, 'Water'], [/wind/i, 'Wind'], [/roof|shingle/i, 'Roof'], [/kitchen/i, 'Kitchen'], [/hvac/i, 'HVAC']].forEach(function (r) { if (r[0].test(tx)) a.push({ tag: r[1], kind: 'Damage' }); });
+    a.push({ tag: t.kind === 'client' ? 'Won' : /see you then|inspection/i.test(all) ? 'Booked' : (t.msgs || []).some(function (m) { return m[0] === 'c'; }) ? 'Contacted' : 'New', kind: 'Stage' });
+    if (t.city) a.push({ tag: t.city, kind: 'Town' });
+    return { auto: uq(a), mine: (t.id === 'm1' || t.id === 'm4') ? ['Prefers texts'] : [], hidden: [] };
+  }
+  function tg(t) {
+    if (!t || !tagsOk) return null; if (TG[t.id]) return TG[t.id];
+    if (loc(t)) return (TG[t.id] = derive(t));
+    if (!tgLoad[t.id]) { tgLoad[t.id] = 1; raw('GET', '/api/app/contacts/' + encodeURIComponent(t.contact_id || t.id) + '/tags').then(function (j) {
+      if (j._s === 404) { tagsOk = false; return refresh(); }
+      if (!j.ok) return; var a = j.tags || [];
+      TG[t.id] = { auto: a.filter(function (x) { return x.auto; }).map(function (x) { return { tag: x.tag || x.name, kind: x.kind || '' }; }), mine: a.filter(function (x) { return !x.auto; }).map(function (x) { return x.tag || x.name; }), hidden: j.hidden || [] };
+      refresh(); sheetPaint();
+    }, function () {}); }
+    return null;
+  }
+  function vis(t) { var x = tg(t); if (!x) return []; return x.auto.filter(function (a) { return x.hidden.indexOf(a.tag) < 0; }).map(function (a) { return a.tag; }).concat(x.mine.filter(function (m) { return !x.auto.some(function (a) { return a.tag === m; }); })); }
+  function loadAllT() {
+    if (allT || allTLoad || !tagsOk || !real() || !(list || []).some(function (t) { return !t._s; })) return; allTLoad = true;
+    raw('GET', '/api/app/tags').then(function (j) { allTLoad = false; if (j._s === 404) { tagsOk = false; return refresh(); } if (j.ok) { allT = j.tags || []; refresh(); } }, function () { allTLoad = false; });
+  }
+  function counts() {
+    var n = {}, order = [], put = function (k, c) { if (!n[k]) { n[k] = 0; order.push(k); } n[k] += c; };
+    (allT || []).forEach(function (x) { if (x.count) put(x.tag || x.name, x.count); });
+    (list || []).forEach(function (t) { if (loc(t)) vis(t).forEach(function (k) { put(k, 1); }); });
+    return order.map(function (k) { return { tag: k, count: n[k] }; }).sort(function (a, b) { return b.count - a.count; });
+  }
+  function myTags() {
+    var a = []; (allT || []).forEach(function (x) { if (!x.auto) a.push(x.tag || x.name); });
+    for (var k in TG) a = a.concat(TG[k].mine);
+    var s = {}; return a.filter(function (x) { if (!x || s[x.toLowerCase()]) return false; s[x.toLowerCase()] = 1; return true; });
+  }
+  function hasTag(t) { if (!tf) return true; if (loc(t)) return vis(t).indexOf(tf) >= 0; return !!tfIds && tfIds.indexOf(String(t.id)) >= 0; }
+  function setFilter(k) {
+    tf = k || null; tfIds = null;
+    if (tf && real() && (list || []).some(function (t) { return !t._s; })) raw('GET', '/api/app/messages?tag=' + encodeURIComponent(tf)).then(function (j) {
+      if (j._s === 404) { tagsOk = false; tf = null; return refresh(); }
+      tfIds = ((j && j.threads) || []).map(function (x) { return String(x.id); }); refresh();
+    }, function () { tfIds = []; refresh(); });
+    refresh();
+  }
+  function filterRow() {
+    if (!tagsOk || !list || !list.length) return ''; loadAllT();
+    var all = counts(); if (!all.length) return '';
+    var h = '<div class="mtf" role="toolbar" aria-label="Filter by tag"><span>Tags</span>';
+    if (tf) { var n = (list || []).filter(hasTag).length; h += '<button type="button" class="mtfc on" data-mtf="" aria-label="Clear the tag filter">&times; ' + esc(tf) + ' <i>' + n + '</i></button>'; }
+    all.forEach(function (x) { if (x.tag !== tf) h += '<button type="button" class="mtfc" data-mtf="' + esc(x.tag) + '">' + esc(x.tag) + ' <i>' + x.count + '</i></button>'; });
+    return h + '</div>';
+  }
+  function chipHtml(t) {
+    if (!tagsOk) return ''; var x = tg(t); if (!x) return '';
+    var n = vis(t).length; return '<button type="button" class="mtgc" data-mstags="' + esc(t.id) + '" aria-label="Tags for ' + esc(t.name.split(' ')[0]) + (n ? ', ' + n : '') + '">Tags' + (n ? ' &middot; ' + n : '') + '</button>';
+  }
+  function sheetHost() { return document.querySelector('.app') || document.body; }
+  function closeSheet() { tgSheet = null; document.body.classList.remove('mtg-on'); var s = document.getElementById('mtgs'); if (s) s.remove(); refresh(); }
+  function sheetPaint() {
+    var s = document.getElementById('mtgs'), t = tgSheet && (list || []).filter(function (y) { return y.id === tgSheet; })[0];
+    if (!t || !tagsOk) { if (s) s.remove(); tgSheet = null; document.body.classList.remove('mtg-on'); return; }
+    document.body.classList.add('mtg-on');
+    var x = tg(t), keep = '', inp = document.getElementById('mtgin'); if (inp) keep = inp.value;
+    if (t._s && real() && window.ctSample && ctSample.scrub) t = ctSample.scrub(t);
+    var fn = esc(t.name.split(' ')[0]), mine = myTags(), row = function (k, on, sub, auto) { return '<button type="button" class="mtgr' + (on ? ' on' : '') + '" data-mtgt="' + esc(k) + '" data-mtga="' + (auto ? 1 : 0) + '" role="switch" aria-checked="' + (on ? 'true' : 'false') + '"><i>' + (on ? '&#10003;' : '') + '</i><span>' + esc(k) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></button>'; };
+    var h = '<div class="mtgbk" data-mtgx="1"></div><div class="mtgp" role="dialog" aria-modal="true" aria-label="Tags for ' + fn + '"><div class="mtgh"><b>Tags for ' + fn + '</b><button type="button" class="mtgxb" data-mtgx="1" aria-label="Close">&times;</button></div><div class="mtgb">';
+    if (!x) h += '<p class="mtge">Loading tags...</p>';
+    else {
+      h += '<p class="mtgl">Added for you</p>' + (x.auto.length ? x.auto.map(function (a) { return row(a.tag, x.hidden.indexOf(a.tag) < 0, (a.kind ? a.kind + ' · ' : '') + 'added for you', 1); }).join('') : '<p class="mtge">Nothing yet. Carrier, documents, damage, stage and town show up here on their own.</p>');
+      h += '<p class="mtgl">Your tags</p>' + (mine.length ? mine.map(function (k) { return row(k, x.mine.indexOf(k) >= 0, '', 0); }).join('') : '<p class="mtge">Tags you make show here, ready for anyone you talk to. Only you see them.</p>');
+      h += '<div class="mtgn"><input id="mtgin" maxlength="40" placeholder="+ New tag, like Prefers calls" aria-label="New tag" autocomplete="off"><button type="button" data-mtgadd="1">Add</button></div>';
+    }
+    h += '</div><div class="mtgf"><button type="button" class="mtgd" data-mtgx="1">Done</button></div></div>';
+    if (!s) { s = document.createElement('div'); s.id = 'mtgs'; s.className = 'new'; sheetHost().appendChild(s); setTimeout(function () { s.className = ''; }, 300); }
+    s.innerHTML = h; var ni = document.getElementById('mtgin'); if (ni && keep) ni.value = keep;
+  }
+  function tagSave(t, body, apply) {
+    var x = tg(t); if (!x) return;
+    var snap = JSON.stringify(x); apply(x); sheetPaint(); refresh();
+    if (loc(t)) { if (t._s && window.ctSample) ctSample.toast(); return; }
+    allT = null; raw('POST', '/api/app/contacts/' + encodeURIComponent(t.contact_id || t.id) + '/tags', body).then(function (j) {
+      if (j._s === 404) { tagsOk = false; closeSheet(); return; }
+      if (!j.ok) { TG[t.id] = JSON.parse(snap); note = 'That tag didn\'t save. Try again.'; sheetPaint(); refresh(); }
+    }, function () { TG[t.id] = JSON.parse(snap); note = 'That tag didn\'t save. Check your connection.'; sheetPaint(); refresh(); });
+  }
+  function tagAdd() {
+    var t = curT(), i = document.getElementById('mtgin'), v = i && i.value.replace(/\s+/g, ' ').trim(); if (!t || !v) return;
+    var x = tg(t); if (!x) return;
+    var au = x.auto.filter(function (a) { return a.tag.toLowerCase() === v.toLowerCase(); })[0];
+    if (au) { i.value = ''; return tagSave(t, { add: au.tag }, function (y) { y.hidden = y.hidden.filter(function (h) { return h !== au.tag; }); }); }
+    var ex = myTags().filter(function (k) { return k.toLowerCase() === v.toLowerCase(); })[0] || v; i.value = '';
+    tagSave(t, { add: ex }, function (y) { if (y.mine.indexOf(ex) < 0) y.mine.push(ex); });
+    setTimeout(function () { var n = document.getElementById('mtgin'); if (n) n.focus({ preventScroll: true }); var sb = document.querySelector('#mtgs .mtgb'); if (sb) sb.scrollTop = sb.scrollHeight; }, 30);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-mstags],[data-mtf],#mtgs [data-mtgx],#mtgs [data-mtgt],#mtgs [data-mtgadd]'); if (!b) return;
+    e.stopPropagation(); e.preventDefault();
+    if (b.hasAttribute('data-mstags')) { tgSheet = b.getAttribute('data-mstags'); note = ''; return sheetPaint(); }
+    if (b.hasAttribute('data-mtf')) return setFilter(b.getAttribute('data-mtf'));
+    if (b.hasAttribute('data-mtgx')) return closeSheet();
+    if (b.hasAttribute('data-mtgadd')) return tagAdd();
+    var t = curT(), k = b.getAttribute('data-mtgt'), auto = b.getAttribute('data-mtga') === '1', x = tg(t); if (!x) return;
+    if (auto) { var hid = x.hidden.indexOf(k) >= 0; return tagSave(t, hid ? { add: k } : { hide: k }, function (y) { if (hid) y.hidden = y.hidden.filter(function (h) { return h !== k; }); else y.hidden.push(k); }); }
+    var has = x.mine.indexOf(k) >= 0; tagSave(t, has ? { remove: k } : { add: k }, function (y) { if (has) y.mine = y.mine.filter(function (m) { return m !== k; }); else y.mine.push(k); });
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (!tgSheet) return;
+    if (e.key === 'Escape') return closeSheet();
+    if (e.key === 'Enter' && e.target && e.target.id === 'mtgin') { e.preventDefault(); tagAdd(); }
+  });
+  (function () { var c = document.createElement('style'); c.textContent =
+    '.mtgc{position:relative;display:inline-flex;align-items:center;margin:3px 0 0;padding:3px 10px;border-radius:999px;border:1px solid #3A3F45;background:#14171A;color:#E9EDEF;font:600 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}.mtgc::before{content:"";position:absolute;inset:-8px -4px}' +
+    '.mth>div{min-width:0}.mth small{display:block}' +
+    '.mtf{display:flex;align-items:center;gap:6px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.mtf::-webkit-scrollbar{display:none}.mtf>span{flex:none;font:700 13px Inter,system-ui;color:var(--mu)}' +
+    '.mtfc{flex:none;min-height:40px;display:inline-flex;align-items:center;gap:5px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:var(--cd);color:inherit;font:600 13px Inter,system-ui;cursor:pointer;white-space:nowrap}.mtfc i{font-style:normal;font-size:13px;color:var(--mu)}.mtfc.on{background:var(--go);color:#111;border-color:transparent}.mtfc.on i{color:#111}' +
+    'body.mtg-on #wr,body.mtg-on .dlv-pop{display:none!important}#mtgs{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;justify-content:flex-end}.mtgbk{position:absolute;inset:0;background:rgba(0,0,0,.55)}' +
+    '.mtgp{position:relative;max-height:80%;display:flex;flex-direction:column;background:#111316;color:#E9EDEF;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.45)}#mtgs.new .mtgp{animation:mtgup .25s cubic-bezier(.2,.8,.2,1)}@keyframes mtgup{from{transform:translateY(100%)}}' +
+    '.mtgh{display:flex;align-items:center;gap:8px;padding:12px 8px 6px 16px}.mtgh b{flex:1;min-width:0;font:700 15px Inter,system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtgxb{width:40px;height:40px;border:0;background:none;color:#C9D1D6;font:400 26px/1 Inter;cursor:pointer;border-radius:50%}' +
+    '.mtgb{flex:1;min-height:0;overflow-y:auto;padding:0 16px 8px;-webkit-overflow-scrolling:touch}.mtgl{margin:10px 0 4px;font:700 13px Inter,system-ui;color:#F5A524}.mtge{margin:4px 0 6px;font-size:13px;line-height:1.4;color:#8696A0}' +
+    '.mtgr{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:5px 2px;border:0;border-top:1px solid #1F2226;background:none;color:inherit;text-align:left;cursor:pointer}.mtgr i{width:22px;height:22px;flex:none;border-radius:6px;border:1.5px solid #3A3F45;display:grid;place-items:center;font-style:normal;font-size:13px;color:#111}.mtgr.on i{background:#25D366;border-color:#25D366}.mtgr span{flex:1;min-width:0;font:600 14px/1.25 Inter,system-ui;overflow-wrap:anywhere}.mtgr small{display:block;font:500 13px/1.3 Inter,system-ui;color:#8696A0}' +
+    '.mtgn{display:flex;gap:8px;margin:10px 0 4px}.mtgn input{flex:1;min-width:0;min-height:40px;box-sizing:border-box;border:1px solid #2A2E35;background:#1C1F24;color:#fff;border-radius:12px;padding:8px 12px;font:500 14px Inter,system-ui;outline:none}.mtgn button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:12px;background:#F5A524;color:#111;font:700 14px Inter,system-ui;cursor:pointer}' +
+    '.mtgf{padding:8px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid #1F2226}.mtgd{width:100%;min-height:44px;border:0;border-radius:12px;background:#F5A524;color:#111;font:700 15px Inter,system-ui;cursor:pointer}';
+    document.head.appendChild(c); })();
   C.reg('messages', 'Messages', view);
   /* a sample thread in a real account: the demo's built-in lines (Sally, Cedric) get the sample names too */
   function tviewS() { var h = tview(), t = curT(); return t && t._s && real() && window.ctSample && ctSample.scrub ? ctSample.scrub(h) : h; }
@@ -211,7 +350,7 @@
   document.addEventListener('click', function (e) {
     var ms = document.getElementById('mas'); if (ms && ms.classList.contains('on') && !ms.contains(e.target) && e.target.closest && e.target.closest('.view[data-v=thread]')) { e.stopPropagation(); e.preventDefault(); aOpen = 0; ms.classList.remove('on'); return; }
     var bp = document.getElementById('mbp'); if (bp && bp.classList.contains('on') && !bp.contains(e.target) && !(ms && ms.contains(e.target)) && e.target.closest && e.target.closest('.view[data-v=thread]')) { e.stopPropagation(); e.preventDefault(); bOpen = false; bp.classList.remove('on'); return; }
-    var hd = e.target.closest && !e.target.closest('[data-back],[data-mscall]') && e.target.closest('.view[data-v=thread] .mth'); if (hd && document.getElementById('mbp')) { e.stopPropagation(); bOpen = true; document.getElementById('mbp').classList.add('on'); return; }
+    var hd = e.target.closest && !e.target.closest('[data-back],[data-mscall],[data-mstags]') && e.target.closest('.view[data-v=thread] .mth'); if (hd && document.getElementById('mbp')) { e.stopPropagation(); bOpen = true; document.getElementById('mbp').classList.add('on'); return; }
     var sx = e.target.closest && e.target.closest('[data-mssend],[data-msclient],[data-mbdial]');
     if (sx && real()) { var sid = sx.dataset.mssend || sx.dataset.msclient, st0 = sid ? (list || []).filter(function (y) { return y.id === sid; })[0] : curT(); if (st0 && st0._s) { e.stopPropagation(); e.preventDefault(); if (window.ctSample) ctSample.toast(); return; } }
     /* Ezekiel Dec 9: first tap on a crowned call button (phone or video) plays floating ToonBee Esther explaining the Pro calls, once */
@@ -236,7 +375,7 @@
       return;
     }
     if (t.dataset.mpick) { e.stopPropagation(); if (pickDone) return; var k = t.dataset.mpick; pickSel[k] = !pickSel[k]; return refresh(); }
-    if (t.dataset.mpdone) { e.stopPropagation(); var th4 = curT(), ch = PICKS.filter(function (x, i) { return pickSel[i]; }).map(function (x) { return x[0]; }); pickDone = 1; if (th4) { th4.msgs.push(['n', ch.length ? 'Sally picked ' + ch.join(' and ') + '. Only they got her number and address. Logged: 3 offered, ' + ch.length + ' chosen by Sally.' : 'Sally chose none of the three. Logged: 3 offered, none chosen.']); } return refresh(); }
+    if (t.dataset.mpdone) { e.stopPropagation(); var th4 = curT(), ch = PICKS.filter(function (x, i) { return pickSel[i]; }).map(function (x) { return x[0]; }); pickDone = 1; if (th4) { th4.picked = ch; if (TG[th4.id]) ch.forEach(function (p) { if (!TG[th4.id].auto.some(function (a) { return a.tag === p; })) TG[th4.id].auto.push({ tag: p, kind: 'Contractor chosen' }); }); th4.msgs.push(['n', ch.length ? 'Sally picked ' + ch.join(' and ') + '. Only they got her number and address. Logged: 3 offered, ' + ch.length + ' chosen by Sally.' : 'Sally chose none of the three. Logged: 3 offered, none chosen.']); } return refresh(); }
     if (t.dataset.mbex) { e.stopPropagation(); docOpen = 'Claim export'; return refresh(); }
     if (t.dataset.mbjump) { e.stopPropagation(); var ji = t.dataset.mbjump; bOpen = false; refresh(); setTimeout(function () { var el = document.getElementById('mm' + ji); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('mflash'); setTimeout(function () { el.classList.remove('mflash'); }, 1800); } }, 80); return; }
     if (t.dataset.mbdoc) { e.stopPropagation(); if (t.dataset.mbdoc === 'Letter from Citizens, 2 pages') askDone = 1; docOpen = t.dataset.mbdoc; return refresh(); }
