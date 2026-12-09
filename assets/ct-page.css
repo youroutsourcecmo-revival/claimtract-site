@@ -423,3 +423,22 @@ body.pvmode #pv .own{display:none!important}body.pvmode #pv{border:0!important;b
 /* Density pass (Dec 8): phone text at least 13px, controls at most 40px, page headings not oversized */
 @media(max-width:700px){.free-tag{font-size:13px;letter-spacing:.06em;padding:6px 10px}.steps div{font-size:13px;letter-spacing:.04em;padding:8px 10px}section.step>h2{font-size:22px}section.step .btn{font-size:15px;padding:0 22px;min-height:40px;height:40px;box-shadow:none}.pv .tk,.ans-lb,.ans-sa>b{font-size:13px!important;letter-spacing:.08em!important}.lpv-cap{font-size:13px}}
 @media(max-width:360px){header.top .ct-tagline{display:none}header.top .free-tag{flex:0 1 auto;min-width:0;letter-spacing:0;padding:5px 7px;text-align:center;line-height:1.15}}
+/* density sweep 12/09: text >=13px, tap targets >=40px */
+.pab-bd,.pab-ok,.pab-x i,.pab i,.pab-x span,.wcta small,.rsn .rl,.ctf-ok,.ctf-chips span,.ctf-bot,.ctf-bot span,.ctf-bot a,.ctf-gfp{font-size:13px!important}
+.ctf h4,div>h4{font-size:13px}
+.smp a{display:inline-flex;align-items:center;min-height:40px}
+.cth-help button{min-height:40px}
+.ans a[href^="tel:"]{display:inline-flex;align-items:center;min-height:40px}
+.ans-crumb a{display:inline-block;padding:7px 0}
+.ctf-btns a{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box}
+.ctf-bot a{display:inline-flex;align-items:center;min-height:40px}
+.cts-tab{min-width:40px}
+.pv .ans-crumb a{padding:7px 0}
+.ctf-g h4{font-size:13px!important}
+.hsh-g a span{font-size:13px!important}
+.pv .rel .rnav button{width:40px;height:40px}
+.pv .tk,.pv .team .tk{font-size:13px}
+html .pv .ans-crumb a{padding:7px 0}
+html .ctf-bot a{padding:0 3px}
+html .pv #answers .tk,html .pv .ans-lb,html .pv .ans-sa b{font-size:13px}
+html .pv .ans-crumb a{padding:12px 0;margin:-5px 0}
