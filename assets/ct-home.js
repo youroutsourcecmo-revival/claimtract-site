@@ -1,7 +1,7 @@
 /* ClaimTract homeowner tools for adjuster pages.
    Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, search this page, print a handout, save to home screen, and homeowner events.
-   Include: <script src="/assets/ct-home.js?v=1209s" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
+   Include: <script src="/assets/ct-home.js?v=1209q" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';
@@ -463,7 +463,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* sample site only: the "3 free posts" lip, its sheet and the app takeover (Ezekiel Dec 8) */
 ;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1209c';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 /* conversation starters (Pro, Dec 11): the slim gold side tab with a 3-question check that opens the chat with the assistant's first question. ct-starters.js decides Pro vs not. */
-;(function(){if(window.__ctStarters||document.querySelector('script[src*="ct-starters.js"]')||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-starters.js?v=1209s';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
+;(function(){if(window.__ctStarters||document.querySelector('script[src*="ct-starters.js"]')||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-starters.js?v=1209q';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
 /* desktop mouse-over law (Ezekiel Dec 8): every tap target lifts a little, gets a soft shadow and a gold ring; prose links get a gold underline. Mouse only, so phones never stick; reduced motion = color only. */
 ;(function(){if(document.getElementById('ct-hover-law')||/^\/free\//.test(location.pathname))return;var z=document.createElement('style');z.id='ct-hover-law';z.textContent='@media (hover:hover) and (pointer:fine){'+

@@ -900,12 +900,12 @@ class Component extends DCLogic {
     if (!this.stx) { this.stx = true; this.stSeen = {};
       const apply = (st) => { try { if (!st || !st.q || GUIDE) return; const id = String(st.id || st.q); if (this.stSeen[id]) return; this.stSeen[id] = true; this.starter = st;
         const q = String(st.q).slice(0, 300); const A = st.answers || {}; const bits = []; Object.keys(A).forEach((k) => { const v = A[k]; if (Array.isArray(v)) v.forEach((x) => { if (x) bits.push(String(x)); }); else if (v) bits.push(String(v)); });
-        const line = 'I took ' + (STARTER_LABEL[st.kind] || 'a quick check') + ' on the page' + (bits.length ? ': ' + bits.join('; ').slice(0, 400) : '') + '.';
+        const line = 'I took ' + (STARTER_LABEL[st.kind] || (st.label ? 'the ' + String(st.label).toLowerCase().slice(0, 60) : 'a quick check')) + ' on the page' + (bits.length ? ': ' + bits.join('; ').slice(0, 400) : '') + '.';
         this.nameAsked = true; this.nameWait = null; this.unlock(); this.hush();
         const cur = this.state;
         if (cur.flow && cur.open >= 0 && (cur.thread || []).length) this.setState({ thread: (cur.thread || []).concat([{ me: false, t: q }]), flowOpts: [], want: null, flowEnd: null, flowTyping: false });
         else this.setState({ open: 8, line: line, topicAsk: q, flow: true, hidden: true, chk: [], thread: [], flowOpts: [], flowEnd: null, flowTyping: false, want: null });
-        ctPost({ ev: 'tap', items: ['Check: ' + (STARTER_LABEL[st.kind] || 'starter')].concat(bits.slice(0, 6)) });
+        ctPost({ ev: 'tap', items: ['Check: ' + (STARTER_LABEL[st.kind] || st.label || 'starter')].concat(bits.slice(0, 6)) });
         try { document.documentElement.classList.add('ctShow'); } catch (e) {} } catch (e) {} };
       window.addEventListener('message', (e) => { const d = e.data; if (!d || !d.ct || d.ev !== 'starter' || !d.starter) return; apply(d.starter); });
       if (STARTER) setTimeout(() => apply(STARTER), 40); }
