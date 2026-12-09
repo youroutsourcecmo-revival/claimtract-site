@@ -1484,5 +1484,10 @@ html body #hk{letter-spacing:.04em!important}
  html body .cs4-c>p,html body .cs4-c>q{grid-column:1/-1}
  html body .cs4-c>p{margin:8px 0 6px!important}
 }</style>
+<style id="tab-tight">/* tablets only (iPad etc.): sections size to their content, no empty bands. Phones and desktop untouched (Dec 9) */
+@media (min-width:700px) and (max-width:1199px) and (min-height:600px),(min-width:700px) and (max-width:1400px) and (min-height:900px) and (orientation:portrait){
+html body section:not(.hero):not([hidden]),html body .w>section:not(.hero):not([hidden]),html body .nx,html body .pbg-s,html body .sf-door{min-height:0!important}
+}
+</style>
 </body>
 </html>

@@ -1733,5 +1733,17 @@ html body #hk{letter-spacing:.04em!important}
  html body .cs4-c>p,html body .cs4-c>q{grid-column:1/-1}
  html body .cs4-c>p{margin:8px 0 6px!important}
 }</style>
+<style id="tab-tight">/* tablets only (iPad etc.): sections size to their content, no empty bands. Phones and desktop untouched (Dec 9) */
+@media (min-width:700px) and (max-width:1199px) and (min-height:600px),(min-width:700px) and (max-width:1400px) and (min-height:900px) and (orientation:portrait){
+html body section:not(.hero):not([hidden]),html body .w>section:not(.hero):not([hidden]),html body .nx,html body .pbg-s,html body .sf-door{min-height:0!important}
+}
+/* the laptop rule pads sections by 6% of screen height; on tall tablets keep it at 56px */
+@media (min-width:1024px) and (max-width:1199px) and (min-height:600px),(min-width:1024px) and (max-width:1400px) and (min-height:900px) and (orientation:portrait){
+.w>section:not([hidden]),.nx{padding-top:56px;padding-bottom:56px}
+}
+@media (min-width:700px) and (max-width:1400px) and (orientation:portrait){
+html body .hero{min-height:0!important;align-items:flex-start!important}html body .hero .in{padding-top:calc(56.25vw * .9)!important;padding-bottom:56px!important}
+}
+</style>
 </body>
 </html>

@@ -1989,5 +1989,14 @@ html body .drill-flag{font-size:13px}
  html body section.sf .cdw[id^=sfdr]{margin-top:16px!important}
  html body section#sf-hero.sf{padding-top:18px!important;padding-bottom:18px!important}
 }</style>
+<style id="tab-tight">/* tablets only (iPad etc.): sections size to their content, no empty bands. Phones and desktop untouched (Dec 9) */
+@media (min-width:700px) and (max-width:1199px) and (min-height:600px),(min-width:700px) and (max-width:1400px) and (min-height:900px) and (orientation:portrait){
+html body section:not(.hero):not([hidden]),html body .w>section:not(.hero):not([hidden]),html body .nx,html body .pbg-s,html body .sf-door{min-height:0!important}
+}
+/* the laptop rule pads sections by 6% of screen height; on tall tablets keep it at 56px */
+@media (min-width:1024px) and (max-width:1199px) and (min-height:600px),(min-width:1024px) and (max-width:1400px) and (min-height:900px) and (orientation:portrait){
+.w>section:not([hidden]),.nx{padding-top:56px;padding-bottom:56px}
+}
+</style>
 </body>
 </html>
