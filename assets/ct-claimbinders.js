@@ -1,4 +1,7 @@
-/* Lane C (Dec 2): "Claim binders" in the Back office (free/app), Pro. A card on Today under Who's looking: the claims you took, what is new in each, and one claim open in full:
+/* THE ONE CLAIM BINDER LIST AND VIEW (Ezekiel Dec 9: "We only have one approved claim binder, and that is the one directly attached to the chat").
+   This card is the only adjuster-side list and view of claim binders: on Home (under Who's looking) and full-screen on the Claim binders screen (#cbscr).
+   The demo shows the two SAMPLE claim binders on the Claim binders screen.
+   Lane C (Dec 2): "Claim binders" in the Back office (free/app), Pro. A card on Today under Who's looking: the claims you took, what is new in each, and one claim open in full:
    the binder link to copy and send yourself, her timeline, your message box, "Ask for a photo", the claim facts and "where it stands", her photos and letters.
    "Assign claim binder" (from Who's looking) turns one of your widget chats into her claim binder. Real mode only (signed in). Sends nothing to anyone; you send the link. */
 (function () {
@@ -11,14 +14,14 @@
   var DEFAULT_REQ = 'Open the cabinet under the sink and take a picture pointing up at the bottom of the sink.';
   var css = document.createElement('style');
   css.textContent = '.cbw{margin:0 0 10px}.cbw .cbc{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:10px 11px}' +
-    '.cbw .cbh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.cbw .cbh b{font-size:13px}.cbw .cbh small{margin-left:auto;color:var(--mu);font-size:10.5px}' +
-    '.cbw .cbr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ln);cursor:pointer}.cbw .cbr:first-of-type{border-top:0}' +
-    '.cbw .cbx{flex:1;min-width:0}.cbw .cbx b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbw .cbx small{display:block;font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-    '.cbw .cbn{flex:none;min-width:16px;height:16px;border-radius:99px;background:#E5484D;color:#fff;font:800 9px/16px Inter,system-ui;text-align:center;padding:0 4px}.cbw .cbq{flex:none;font:800 8.5px Inter,system-ui;color:#E58A00}' +
-    '.cbw .cbd{padding:2px 0 10px;font-size:11.5px}.cbw .cbd p{margin:4px 0}.cbw .cbd .k{color:var(--mu)}.cbw .cbd input,.cbw .cbd textarea,.cbw .cbf input{width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:9px;padding:8px;font:16px Inter,system-ui;background:var(--cd);color:inherit;margin-top:5px}' +
-    '.cbw .cbt{max-height:210px;overflow:auto;border:1px solid var(--ln);border-radius:10px;padding:6px 8px;margin:6px 0}.cbw .cbt div{margin:3px 0;font-size:11.5px}.cbw .cbt small{color:var(--mu)}' +
-    '.cbw .cbb{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.cbw .cbb button,.cbw .cbb a{border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:9px;padding:8px 10px;font:700 11px Inter,system-ui;cursor:pointer;text-decoration:none}.cbw .cbb .pri{background:#F5A524;color:#111;border-color:#F5A524}' +
-    '.cbw .cbp{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}.cbw .cbp img{width:54px;height:54px;object-fit:cover;border-radius:7px}.cbw .cbm{margin-top:6px;font-size:11px;color:#E58A00}.cbw .cbe{font-size:11.5px;color:var(--mu);padding:2px 0 4px}' +
+    '.cbw .cbh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.cbw .cbh b{font-size:15px}.cbw .cbh small{margin-left:auto;color:var(--mu);font-size:13px}' +
+    '.cbw .cbr{display:flex;align-items:center;gap:8px;padding:6px 0;min-height:44px;box-sizing:border-box;border-top:1px solid var(--ln);cursor:pointer}.cbw .cbr:first-of-type{border-top:0}' +
+    '.cbw .cbx{flex:1;min-width:0}.cbw .cbx b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbw .cbx small{display:block;font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.cbw .cbn{flex:none;min-width:22px;height:22px;border-radius:99px;background:#E5484D;color:#fff;font:800 13px/22px Inter,system-ui;text-align:center;padding:0 5px;box-sizing:border-box}.cbw .cbq{flex:none;font:800 13px Inter,system-ui;color:#E58A00}' +
+    '.cbw .cbd{padding:2px 0 10px;font-size:13px}.cbw .cbd p{margin:4px 0}.cbw .cbd .k{color:var(--mu)}.cbw .cbd input,.cbw .cbd textarea,.cbw .cbf input{width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:9px;padding:8px;font:16px Inter,system-ui;background:var(--cd);color:inherit;margin-top:5px}' +
+    '.cbw .cbt{max-height:210px;overflow:auto;border:1px solid var(--ln);border-radius:10px;padding:6px 8px;margin:6px 0}.cbw .cbt div{margin:3px 0;font-size:13px}.cbw .cbt small{color:var(--mu)}' +
+    '.cbw .cbb{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.cbw .cbb button,.cbw .cbb a{border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:9px;padding:0 12px;min-height:40px;display:inline-flex;align-items:center;box-sizing:border-box;font:700 13px Inter,system-ui;cursor:pointer;text-decoration:none}.cbw .cbb .pri{background:#F5A524;color:#111;border-color:#F5A524}' +
+    '.cbw .cbp{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}.cbw .cbp img{width:54px;height:54px;object-fit:cover;border-radius:7px}.cbw .cbm{margin-top:6px;font-size:13px;color:#E58A00}.cbw .cbe{font-size:13px;color:var(--mu);padding:2px 0 4px}' +
     '.cbw .cbb .cbcall{font-size:13px;min-height:40px;min-width:84px}' +
     '.cbw .cbsw{margin:4px 0 8px;font-size:13px;line-height:1.4;color:var(--mu)}' +
     '.cbw .cbtg{border-top:1px solid var(--ln);margin-top:10px;padding-top:6px}.cbw .cbtl{display:flex;gap:6px;align-items:center;overflow:hidden;flex-wrap:nowrap}.cbw .cbtl.all{flex-wrap:wrap}' +
@@ -27,7 +30,7 @@
     '.cbw .cbta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:13px}.cbw .cbta span{flex:1 1 100%;color:var(--mu)}.cbw .cbta button{min-height:40px;border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:10px;padding:0 12px;font:700 13px Inter,system-ui;cursor:pointer}.cbw .cbta .pri{background:#F5A524;color:#111;border-color:#F5A524}' +
     '.cbw .cbta input{flex:1;min-width:0;height:40px;box-sizing:border-box;border:1px solid var(--ln);border-radius:10px;padding:0 10px;font:16px Inter,system-ui;background:var(--cd);color:inherit}' +
     '.cbw .cbtf{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.cbw .cbtf::-webkit-scrollbar{display:none}.cbw .cbtf>span{flex:none;font:700 13px Inter,system-ui;color:var(--mu)}' +
-    '.cbw .cbf{border-top:1px solid var(--ln);margin-top:8px;padding-top:8px}.cbw .cbf label{display:block;font-size:11px;color:var(--mu);margin-top:6px}';
+    '.cbw .cbf{border-top:1px solid var(--ln);margin-top:8px;padding-top:8px}.cbw .cbf label{display:block;font-size:13px;color:var(--mu);margin-top:6px}';
   document.head.appendChild(css);
 
   /* Ezekiel Dec 9: an empty account shows two SAMPLE claim binders. One opens in full; nothing done in it is saved or sent. */
@@ -149,8 +152,12 @@
       return tagSave(id, mine ? { remove: x } : { remove: x, auto: true }, function () { if (mine) t.manual = t.manual.filter(function (y) { return y !== x; }); else t.hidden.push(x); tgOpen = null; }); }
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.matches && e.target.matches('#cbind [data-cbtgin]') && openId && !/^smp-/.test(String(openId))) { e.preventDefault(); tagAdd(openId); } });
+  function scr() { return document.getElementById('cbscr'); }
   function place() {
-    var w = document.getElementById('wlook') || document.getElementById('lnow'), h = host();
+    var s = scr(), h = host();
+    if (s) { if (!h) { h = document.createElement('div'); h.id = 'cbind'; h.className = 'cbw'; } if (h.parentNode !== s) { s.appendChild(h); paint(); load(true); } return; }
+    if (!real()) return;
+    var w = document.getElementById('wlook') || document.getElementById('lnow');
     if (!w) return; if (!h) { h = document.createElement('div'); h.id = 'cbind'; h.className = 'cbw'; w.parentNode.insertBefore(h, w.nextSibling); paint(); load(true); }
   }
   function listHtml() {
@@ -159,7 +166,7 @@
     var smp = L.length && L[0].sample, sg = window.ctSample ? window.ctSample.tag : '';
     var h = '<div class="cbh"><b>Claim binders</b><small>' + (L.length ? L.length + (L.length === 1 ? ' claim' : ' claims') + (n ? ', ' + n + ' new' : '') : 'none yet') + '</small></div>';
     if (!L.length && !form) h += '<div class="cbe">When you assign a claim binder, her front desk chat becomes her claim binder: your messages, the timeline, her letters and a photo request she answers from under the sink. Open someone in Who\'s looking and tap Assign claim binder.</div>';
-    if (smp && window.ctSample) h += '<div class="cbe">' + sg + 'Sample binders so you can see how it works. Yours replace them. ' + window.ctSample.what() + '</div>';
+    if (smp && window.ctSample) h += '<div class="cbe">' + sg + 'Sample claim binders so you can see how it works. Yours replace them. ' + window.ctSample.what() + '</div>';
     h += tagFilterHtml();
     var shown = tagShown();
     L.forEach(function (c) {
@@ -173,7 +180,7 @@
   }
   function detail(d) {
     var f = d.claim, h = '<div class="cbd" data-cbd>';
-    h += '<p><span class="k">Her binder link (you send it, we never do):</span><br><input type="text" readonly value="' + esc(d.link) + '" data-cblink aria-label="Her binder link"></p>';
+    h += '<p><span class="k">Her claim binder link (you send it, we never do):</span><br><input type="text" readonly value="' + esc(d.link) + '" data-cblink aria-label="Her claim binder link"></p>';
     h += '<div class="cbb"><button type="button" class="cbcall" data-cbcall="voice">Call her</button><button type="button" class="cbcall" data-cbcall="video">Video</button></div>';
     /* Dec 9 ("No binder, no claim"): content is made from inside the binder. Real: opens the content flow for this binder. SAMPLE: a sample of it, nothing saved. Freemium: crown, upgrade. */
     if (window.__ctClaimEngine && window.__ctClaimEngine.button) h += window.__ctClaimEngine.button({ id: d.id, first: String(d.name || '').split(' ')[0], label: f.title || '', town: f.town || '', sample: /^smp-/.test(String(d.id)) }) + '<p class="cbsw">Sophia watches every binder. New photos, voice notes and letters become answer pages waiting for your thumb.</p>';
@@ -184,8 +191,8 @@
     if (d.binder_email) h += '<p><span class="k">Binder email (CC it once on the carrier thread; replies land here, your eyes only):</span><br><input type="text" readonly value="' + esc(d.binder_email) + '" data-cbmail aria-label="Binder email"></p><div class="cbb"><button type="button" data-cbmailcopy data-sig="' + esc((d.reply_all_signature && d.reply_all_signature.block) || '') + '">Copy for carrier emails</button></div>';
     if (d.files && d.files.length) h += '<div class="cbt">' + d.files.slice(-12).map(function (f) { return '<div><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a> <small>' + (f.who === 'adjuster' ? 'You' : esc(d.name || 'She')) + ' · ' + Math.max(1, Math.round((f.bytes || 0) / 1024)) + ' KB · ' + ago(f.at) + '</small></div>'; }).join('') + '</div>';
     h += '<div class="cbb"><button type="button" data-cbfile>Send a file</button><input type="file" data-cbfilein hidden></div>';
-    h += '<textarea rows="2" data-cbsay placeholder="Write to her (she sees it in her binder)" maxlength="1000" aria-label="Your message"></textarea>';
-    h += '<div class="cbb"><button type="button" class="pri" data-cbsend>Send</button><label style="display:inline-flex;align-items:center;gap:6px;font:600 12px Inter,system-ui"><input type="checkbox" data-cbpriv> Keep private</label><button type="button" data-cbhand>Sophia, take this</button><button type="button" data-cbask>' + (d.request ? 'Ask again for a photo' : 'Ask for a photo') + '</button></div>';
+    h += '<textarea rows="2" data-cbsay placeholder="Write to her (she sees it in her claim binder)" maxlength="1000" aria-label="Your message"></textarea>';
+    h += '<div class="cbb"><button type="button" class="pri" data-cbsend>Send</button><label style="display:inline-flex;align-items:center;gap:6px;min-height:40px;font:600 13px Inter,system-ui"><input type="checkbox" data-cbpriv style="width:20px;height:20px"> Keep private</label><button type="button" data-cbhand>Sophia, take this</button><button type="button" data-cbask>' + (d.request ? 'Ask again for a photo' : 'Ask for a photo') + '</button></div>';
     h += '<input type="text" data-cbreq value="' + esc(DEFAULT_REQ) + '" maxlength="300" aria-label="What to photograph">';
     h += '<div class="cbf"><label>Claim</label><input data-cbi="title" value="' + esc(f.title || '') + '" maxlength="80"><label>Insurance company</label><input data-cbi="carrier" value="' + esc(f.carrier || '') + '" maxlength="60"><label>Claim number</label><input data-cbi="claim_no" value="' + esc(f.number || '') + '" maxlength="40"><label>Policy number</label><input data-cbi="policy_no" value="' + esc(f.policy_no || '') + '" maxlength="40"><label>Desk adjuster</label><input data-cbi="desk_adjuster" value="' + esc(f.desk_adjuster || '') + '" maxlength="80"><label>Field adjuster</label><input data-cbi="ia" value="' + esc(f.ia || '') + '" maxlength="80"><label>Date of loss</label><input data-cbi="loss_date" value="' + esc(f.loss_date || '') + '" maxlength="30"><label>Where it stands (she sees this)</label><input data-cbi="stands" value="' + esc(f.stands || '') + '" maxlength="200">';
     h += '<div class="cbb"><button type="button" data-cbsave>Save the facts</button></div></div>' + tagRowHtml(d) + '</div>';
@@ -194,16 +201,17 @@
   function formHtml() {
     return '<div class="cbd cbf"><p><b>Claim binder for ' + esc(form.name || 'her') + '</b><br><span class="k">Her front desk chat and photos become the start of her binder. You can fill in the rest later.</span></p>' +
       '<label>What the claim is (e.g. Kitchen water)</label><input data-cbf="title" maxlength="80" value="' + esc(form.title || '') + '"><label>Insurance company</label><input data-cbf="carrier" maxlength="60"><label>Claim number</label><input data-cbf="claim_no" maxlength="40">' +
-      '<div class="cbb"><button type="button" class="pri" data-cbgo>Assign binder</button><button type="button" data-cbno>Not now</button></div></div>';
+      '<div class="cbb"><button type="button" class="pri" data-cbgo>Assign claim binder</button><button type="button" data-cbno>Not now</button></div></div>';
   }
   function paint() {
     var h = host(); if (!h) return; if (L === null) { h.innerHTML = ''; return; }
-    if (!pro && !L.length && !form) { h.innerHTML = ''; return; }
+    if (!pro && !L.length && !form) { h.innerHTML = scr() && scr().contains(h) ? '<div class="cbc"><div class="cbh"><b>Claim binders</b></div><div class="cbe">When you take a claim, the homeowner\'s chat with you becomes the claim binder: your messages, the timeline, her letters and photos, all in one place on both phones. Claim binders come with Pro.</div><div class="cbb"><button type="button" class="pri" data-go="plans">See Pro</button></div></div>' : ''; return; }
     var a = document.activeElement; if (a && h.contains(a) && a.tagName !== 'BUTTON') return;
     h.innerHTML = '<div class="cbc">' + listHtml() + '</div>';
   }
   function load(force) {
-    if (!real() || busy) return; if (!force && Date.now() - last < 9000) return; busy = true; last = Date.now();
+    if (!real()) { if (L === null && scr()) { L = smpList(); paint(); } return; }
+    if (busy) return; if (!force && Date.now() - last < 9000) return; busy = true; last = Date.now();
     api('GET', '/api/app/claim-binders.json').then(function (j) {
       busy = false;
       if (j && j.__s === 403) { pro = false; L = []; paint(); return; }
@@ -225,19 +233,19 @@
     if ((v = t.getAttribute('data-cb'))) { if (openId === v) { openId = null; one = null; return paint(); } one = null; return open(v).then(paint); }
     if (t.hasAttribute('data-cbcall')) { if (window.CTOfficeCalls) window.CTOfficeCalls.dial(openId, (one && one.name) || 'Her', t.getAttribute('data-cbcall') === 'video'); return; }
     if (t.hasAttribute('data-cbcopy')) { var inp = h.querySelector('[data-cblink]'); try { navigator.clipboard.writeText(inp.value); } catch (x) { inp.select(); document.execCommand('copy'); } t.textContent = 'Copied'; setTimeout(function () { t.textContent = 'Copy link'; }, 1500); return; }
-    if (t.hasAttribute('data-cbsend')) { var ta = h.querySelector('[data-cbsay]'), tx = ta.value.trim(); if (!tx) return; if (window.__cbcorr) { var rid = window.__cbcorr; window.__cbcorr = null; return api('POST', '/api/app/claim-binders/' + openId + '/away-correct', { reply_id: rid, t: tx }).then(function (j) { return after(j, 'Your correction stands under her answer.'); }); } var pv = h.querySelector('[data-cbpriv]'), priv = !!(pv && pv.checked); return api('POST', '/api/app/claim-binders/' + openId + '/say', { t: tx, share: !priv }).then(function (j) { return after(j, priv ? 'Saved. Only you and Sophia see it.' : 'Sent. She sees it in her binder.'); }); }
-    if (t.hasAttribute('data-cbask')) { return api('POST', '/api/app/claim-binders/' + openId + '/request', { t: h.querySelector('[data-cbreq]').value }).then(function (j) { return after(j, 'Asked. She sees a photo request in her binder.'); }); }
+    if (t.hasAttribute('data-cbsend')) { var ta = h.querySelector('[data-cbsay]'), tx = ta.value.trim(); if (!tx) return; if (window.__cbcorr) { var rid = window.__cbcorr; window.__cbcorr = null; return api('POST', '/api/app/claim-binders/' + openId + '/away-correct', { reply_id: rid, t: tx }).then(function (j) { return after(j, 'Your correction stands under her answer.'); }); } var pv = h.querySelector('[data-cbpriv]'), priv = !!(pv && pv.checked); return api('POST', '/api/app/claim-binders/' + openId + '/say', { t: tx, share: !priv }).then(function (j) { return after(j, priv ? 'Saved. Only you and Sophia see it.' : 'Sent. She sees it in her claim binder.'); }); }
+    if (t.hasAttribute('data-cbask')) { return api('POST', '/api/app/claim-binders/' + openId + '/request', { t: h.querySelector('[data-cbreq]').value }).then(function (j) { return after(j, 'Asked. She sees a photo request in her claim binder.'); }); }
     if (t.hasAttribute('data-cbsave')) { var b = {}; [].forEach.call(h.querySelectorAll('[data-cbi]'), function (i) { b[i.getAttribute('data-cbi')] = i.value; }); return api('POST', '/api/app/claim-binders/' + openId + '/info', b).then(function (j) { return after(j, 'Saved.'); }); }
     if (t.hasAttribute('data-cbno')) { form = null; return paint(); }
     if (t.hasAttribute('data-cbgo')) {
       var body = { sid: form.sid }; [].forEach.call(h.querySelectorAll('[data-cbf]'), function (i) { body[i.getAttribute('data-cbf')] = i.value; });
       return api('POST', '/api/app/claim-binders/take', body).then(function (j) {
         if (j && (j.ok || j.__s === 409)) { form = null; msg = j.ok ? 'Claim taken. Copy her link below and send it to her yourself.' : 'You already took this claim.'; openId = j.id; return api('GET', '/api/app/claim-binders.json').then(function (l) { if (l && l.ok) L = l.claims; return open(j.id, true).then(paint); }); }
-        msg = (j && j.error) || 'Could not assign the binder.'; paint();
+        msg = (j && j.error) || 'Could not assign the claim binder.'; paint();
       });
     }
   }, true);
-  function boot() { if (!document.body) return setTimeout(boot, 200); new MutationObserver(function () { if (real()) place(); }).observe(document.body, { childList: true, subtree: true }); setInterval(function () { if (real()) { place(); load(false); } }, 10000); if (real()) place(); }
+  function boot() { if (!document.body) return setTimeout(boot, 200); new MutationObserver(function () { place(); }).observe(document.body, { childList: true, subtree: true }); setInterval(function () { place(); if (real()) load(false); }, 10000); place(); }
   boot();
 
   /* Batch 13: binder email copy and Send a file (any file; the server refuses programs and web pages) */
@@ -251,7 +259,7 @@
     var file = inp.files[0], btn = document.querySelector('[data-cbfile]'); if (btn) { btn.textContent = 'Sending...'; btn.disabled = true; }
     fetch('/api/app/claim-binders/' + encodeURIComponent(openId) + '/file?name=' + encodeURIComponent(file.name) + '&share=' + ((document.querySelector('[data-cbpriv]') || {}).checked ? '0' : '1'), { method: 'POST', credentials: 'same-origin', headers: { 'X-CT-App': '1', 'Content-Type': file.type || 'application/octet-stream' }, body: file })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.__s = r.status; return j; }); })
-      .then(function (j) { msg = j.ok ? 'File sent. She sees it in her binder.' : (j.error || (j.__s === 413 ? 'That file is too big.' : 'Not sent. Try again.')); open(openId); })
+      .then(function (j) { msg = j.ok ? 'File sent. She sees it in her claim binder.' : (j.error || (j.__s === 413 ? 'That file is too big.' : 'Not sent. Try again.')); open(openId); })
       .catch(function () { msg = 'Not sent. Check your connection.'; paint(); });
   });
 
