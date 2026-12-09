@@ -1239,5 +1239,9 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);}cat
   try { new MutationObserver(sweep).observe(document.body, { childList: true, subtree: true }); } catch (e) {} sweep();
 })();
 </script>
+<style id="dens1209">/* density sweep 12/09: tap areas */
+a[href="#verify"][data-dc-tpl]{position:relative}
+a[href="#verify"][data-dc-tpl]::after{content:"";position:absolute;inset:-5px -2px}
+.ctBelow button{min-height:40px!important}</style>
 </body>
 </html>
