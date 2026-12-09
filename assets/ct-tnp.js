@@ -77,12 +77,24 @@
   var DMG = { 'Roof or wind': 'Roof', 'Water or a leak': 'Water', 'Fire or smoke': 'Fire', 'Flood': 'Flood', 'Mold': 'Mold', 'Something else': 'Other' };
   function shortTag(x) { x = DMG[x] || x; return x.length > 14 ? x.slice(0, 13) + '.' : x; }
   function tagsOf(l) { var q = String(l.question || ''), t = /Town: ([^\n]*)/.exec(q), w = /What happened: ([^\n]*)/.exec(q), o = []; if (w && w[1] && w[1] !== '-') o.push(shortTag(w[1].trim())); if (t && t[1] && t[1] !== '-') o.push(shortTag(t[1].trim())); return o; }
+  /* Ezekiel Dec 9: an empty Pipeline fills with SAMPLE leads (app-wide SAMPLE system) so a new account sees how it works. Nothing done to a sample is sent or saved. */
+  var SMPL = [
+    { id: 's1', name: 'Maria Lopez', phone: '4075550141', email: 'maria@example.com', kind: 'intake', stage: 'new', d: 0, question: 'Town: Kissimmee\nWhat happened: Roof or wind\nShingles came off in the last storm and the ceiling in the back bedroom has a brown ring.' },
+    { id: 's2', name: 'James Carter', phone: '4075550188', kind: 'ask', stage: 'new', d: 1, question: 'Town: Orlando\nWhat happened: Water or a leak\nMy insurance said the leak under the sink was wear and tear. Is that right?' },
+    { id: 's3', name: 'Linda Nguyen', phone: '3215550123', email: 'linda@example.com', kind: 'jogger', stage: 'contacted', d: 3, question: 'Town: Sanford\nWhat happened: Water or a leak\nChecklist: paint bubbling by the window, spots that came back after bleach.' },
+    { id: 's4', name: 'Robert Hayes', phone: '4075550166', kind: 'intake', stage: 'booked', d: 5, question: 'Town: Winter Park\nWhat happened: Roof or wind\nAdjuster from the carrier is coming Thursday. I want someone on my side there.' },
+    { id: 's5', name: 'Angela Brooks', email: 'angela@example.com', kind: 'ask', stage: 'won', d: 12, question: 'Town: Orlando\nWhat happened: Fire or smoke\nKitchen fire. Signed the letter of representation.' },
+    { id: 's6', name: 'Tom Walsh', phone: '3215550199', kind: 'intake', stage: 'lost', d: 20, question: 'Town: Apopka\nWhat happened: Something else\nWent with the roofer\'s guy.' }
+  ];
+  function smpOn(empty) { try { return !!(window.ctSample && (window.ctSample.realAcct() || !real()) && window.ctSample.want(empty)); } catch (e) { return false; } }
+  function smpLeads(stage) { var now = Date.now(); return SMPL.filter(function (l) { return stage === 'all' || l.stage === stage; }).map(function (l) { var o = {}; for (var k in l) o[k] = l[k]; o.created_at = new Date(now - l.d * 864e5).toISOString(); o.sample = 1; return o; }); }
   function openPipe(stage) {
     if (!isPro()) { upgrade(); return; }
     S.stage = stage || S.stage || 'all';
     shell('pipe', '', '<p class="s">Loading</p>');
     Promise.all([api('GET', '/api/app/leads' + (S.stage !== 'all' ? '?stage=' + S.stage : '')), api('GET', '/api/app/followups')]).then(function (a) {
       var j = a[0], fu = a[1];
+      var SM = false; if (j && j.ok && !j.leads.length && smpOn(true)) { j = { ok: true, leads: smpLeads(S.stage) }; SM = true; if (!(fu && fu.ok && fu.count)) fu = { ok: true, count: 1, items: [{ name: 'James Carter', days: 1, sample: 1 }] }; }
       if (!j || !j.ok) { shell('pipe', '', '<p class="s">' + hx((j && j.error) || 'Could not load') + '</p>'); return; }
       var all = {}; j.leads.forEach(function (l) { tagsOf(l).forEach(function (x) { all[x] = 1; }); });
       var tagList = Object.keys(all).sort(), cur = S.tag && all[S.tag] ? S.tag : '';
@@ -91,12 +103,12 @@
       var tg = tagList.length ? '<div class="tp" style="margin-bottom:8px">' + tagList.map(function (x) { return '<button data-ttag="' + hx(x) + '" class="' + (cur === x ? 'on' : '') + '">' + hx(x) + '</button>'; }).join('') + '</div>' : '';
       var fh = fu && fu.ok && fu.count ? '<div class="c"><b>Follow up</b><small>' + fu.count + ' waiting</small>' + fu.items.slice(0, 5).map(function (f) { return '<div class="r"><span style="flex:1;min-width:0;align-self:center;font-size:13px">' + hx(String(f.name || '').split(' ')[0]) + ' ' + f.days + 'd</span>' + (f.text_link ? '<a class="b g" href="' + hx(f.text_link) + '">Text</a>' : '') + (f.mail_link ? '<a class="b" href="' + hx(f.mail_link) + '">Email</a>' : '') + '</div>'; }).join('') + '</div>' : '';
       var KIND = { intake: 'Intake', ask: 'Question', jogger: 'Checklist' }, RP = replies();
-      var h = fh + tabs + tg + (leads.length ? leads.map(function (l) {
+      var h = (SM && window.ctSample ? '<p class="s">' + window.ctSample.tag + 'These are sample leads so you can see how it works. Yours replace them as they come in. ' + window.ctSample.what() + '</p>' : '') + fh + tabs + tg + (leads.length ? leads.map(function (l) {
         var first = String(l.name || '').split(' ')[0], sm = function (body) { return encodeURIComponent(body.replace(/\{name\}/g, first)); };
         var contact = (l.phone ? '<a class="b g" href="tel:+1' + hx(l.phone) + '">Call</a><a class="b" href="sms:+1' + hx(l.phone) + '">Text</a>' : '') + (l.email ? '<a class="b" href="mailto:' + hx(l.email) + '">Email</a>' : '');
         var rp = (l.phone || l.email) ? '<details><summary>Saved replies</summary>' + RP.map(function (r) { return '<div class="r"><span style="flex:1;min-width:0;font-size:13px">' + hx(r) + '</span>' + (l.phone ? '<a class="b" href="sms:+1' + hx(l.phone) + '?&body=' + sm(r) + '">Text</a>' : '') + (l.email ? '<a class="b" href="mailto:' + hx(l.email) + '?body=' + sm(r) + '">Email</a>' : '') + '</div>'; }).join('') + '</details>' : '';
-        return '<div class="c"><b>' + hx(l.name || 'Someone') + '</b><small>' + hx(KIND[l.kind] || l.kind) + ' &middot; ' + hx(day(l.created_at)) + '</small>' + (l.question ? '<details><summary>Her words</summary><small style="color:inherit;white-space:pre-line">' + hx(String(l.question).slice(0, 600)) + '</small></details>' : '') +
-          '<div class="r">' + contact + '</div>' + rp + '<div class="tp" style="margin-top:6px">' + STG.map(function (t) { return '<button data-tlead="' + l.id + '" data-tto="' + t[0] + '" class="' + (l.stage === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div></div>';
+        return '<div class="c"><b>' + (l.sample && window.ctSample ? window.ctSample.tag : '') + hx(l.name || 'Someone') + '</b><small>' + hx(KIND[l.kind] || l.kind) + ' &middot; ' + hx(day(l.created_at)) + '</small>' + (l.question ? '<details><summary>What they wrote</summary><small style="color:inherit;white-space:pre-line">' + hx(String(l.question).slice(0, 600)) + '</small></details>' : '') +
+          '<div class="r">' + contact + '</div>' + rp + '<div class="tp" style="margin-top:6px">' + STG.map(function (t) { return '<button ' + (l.sample ? 'data-tsmp="1" ' : '') + 'data-tlead="' + l.id + '" data-tto="' + t[0] + '" class="' + (l.stage === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div></div>';
       }).join('') : '<p class="s">None yet</p>');
       h += '<details style="margin-top:8px"><summary>Edit replies</summary><textarea id="trep" maxlength="2400" style="height:80px">' + hx(RP.join('\n')) + '</textarea><div class="r"><button class="b g" data-trepsave>Save</button></div></details>';
       shell('pipe', 'Every lead from your pages and forms lands here, from new to won. Tap a stage to move it, or a tag (damage type or town) to filter. Call, text or email from the card, with a saved reply if you like. A lead that sits too long shows under Follow up: nothing is sent unless you tap.', h);
@@ -224,6 +236,7 @@
     if ((q = t.closest('[data-ttag]'))) { S.tag = S.tag === q.dataset.ttag ? '' : q.dataset.ttag; openPipe(S.stage); return; }
     if (t.closest('[data-trepsave]')) { var ta = document.getElementById('trep'), L = ta ? ta.value.split('\n').map(function (x) { return x.trim().slice(0, 300); }).filter(Boolean).slice(0, 8) : []; api('PUT', '/api/app/me', { settings: { saved_replies: L } }).then(function (j) { if (j && j.ok) { try { if (typeof window.__ct.hydrate === 'function') window.__ct.hydrate(j); } catch (e) {} var s2 = st(); if (s2 && s2.ME && s2.ME.settings) s2.ME.settings.saved_replies = L; say('Saved'); } else say((j && j.error) || 'Could not save'); }); return; }
     if ((q = t.closest('[data-tstage]'))) { openPipe(q.dataset.tstage); return; }
+    if ((q = t.closest('[data-tsmp]'))) { SMPL.forEach(function (l) { if (l.id === q.dataset.tlead) l.stage = q.dataset.tto; }); q.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === q); }); say('Sample moved to ' + q.textContent + '. Nothing is saved.'); return; }
     if ((q = t.closest('[data-tlead]'))) { api('POST', '/api/app/leads/' + q.dataset.tlead + '/stage', { stage: q.dataset.tto }).then(function (j) { if (j && j.ok) { q.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === q); }); say('Moved to ' + q.textContent); } else say((j && j.error) || 'Could not move it'); }); return; }
     if ((q = t.closest('[data-tlesson]'))) { toggleLesson(q.dataset.tlesson); return; }
     if ((q = t.closest('[data-tcopy]'))) { copy(q.dataset.tcopy); return; }
