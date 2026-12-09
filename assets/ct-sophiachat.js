@@ -81,6 +81,7 @@ window.ctSophiaChat=function(){
    '<button type="button" class="ctsc-p" data-ctscpages>'+I.ok+'<span><b>Pages waiting for your OK</b><small data-ctscpn>'+(smp?'Read and approve':'Checking...')+'</small></span><em data-ctscpc>'+(smp?sampleWaiting():'')+'</em></button>'+
    '<button type="button" class="ctsc-p" data-ctscclaims>'+I.scan+'<span><b>Your claims</b><small>Turn a claim into pages</small></span></button>'+
    '<button type="button" class="ctsc-p" data-ctscwins>'+I.star+'<span><b>Became an article</b><small data-ctscwn>'+(smp?'':'Checking...')+'</small></span></button>'+
+   '<button type="button" class="ctsc-p" data-ctscnotes'+(smp?'':' hidden')+'>'+I.ok+'<span><b>Sophia noted</b><small data-ctscnn>'+(smp?'Things you flagged':'')+'</small></span><em data-ctscnc>'+(smp?'1':'')+'</em></button>'+
   '</div>'+
   '<div class="ctsc-m" role="log" aria-live="polite"></div>'+
   '<div class="ctsc-k" hidden>'+STARTERS.map(function(s){return '<button type="button" data-ctscst>'+s+'</button>'}).join('')+'</div>'+
@@ -114,6 +115,16 @@ function sample(root){
  var n=root.querySelector('[data-ctscwn]');if(n){var c=L.length?L[0].c:'';n.textContent=L.length?(c+' · '+L.reduce(function(s,p){return s+1+p.a.length},0)+' pages live'):'Nothing live yet'}
  var f=root.querySelector('.ctsc-f'),o=root.querySelector('.ctsc-off');if(o)o.hidden=true;if(f)f.hidden=false;chips(root,false)}
 
+
+/* Things the adjuster flagged for Sophia come back to the adjuster here (Ezekiel Dec 10: it's the adjuster's ultimate responsibility). */
+var NOTES=[];
+function notes(root){try{C().api('GET','/api/app/sofia/notes').then(function(j){if(!j||!j.ok||!j.notes||!j.notes.length)return;NOTES=j.notes;
+ var b=root.querySelector('[data-ctscnotes]'),c=root.querySelector('[data-ctscnc]'),n=root.querySelector('[data-ctscnn]');if(b)b.hidden=false;if(c)c.textContent=String(NOTES.length);if(n)n.textContent='Things you flagged'}).catch(function(){})}catch(e){}}
+function showNotes(root,smp){var L=smp?[{text:'The street name worries the homeowner',claim:'Palm Ave claim'}]:NOTES;
+ if(!L.length){bub(root,'Nothing noted yet. Flag anything for me and it stays here for you.','');return}
+ bub(root,(smp?'SAMPLE. ':'')+'Here\u2019s what you flagged for me. These are yours to act on before anything goes out.','sys');
+ L.forEach(function(x){bub(root,String(x.text||'')+(x.claim?' \u00b7 '+String(x.claim):''),'')})}
+
 /* counts for the pinned strip, from the same review data the approval sheet uses */
 function counts(root){
  C().api('GET','/api/app/review').then(function(j){if(!j||!j.ok)throw 0;var L=j.claims||[],need=+j.needs||0,live=0,last=null;
@@ -132,6 +143,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;var smp=!real(),session=
   if(t.hasAttribute('data-ctscback')){e.preventDefault();return leave(root)}
   if(t.hasAttribute('data-ctscclaims')){e.preventDefault();return claims()}
   if(t.hasAttribute('data-ctscpages')){e.preventDefault();var P=samplePages(),i=-1;P.forEach(function(p,k){if(i<0&&p.st==='need')i=k});return pages(smp&&t.classList.contains('ctsc-go')&&i>=0?i:null)}
+  if(t.hasAttribute('data-ctscnotes')){e.preventDefault();return showNotes(root,smp)}
   if(t.hasAttribute('data-ctscwins')){e.preventDefault();var Q=samplePages(),j=-1;Q.forEach(function(p,k){if(j<0&&p.st==='ok')j=k});return pages(smp&&j>=0?j:null)}
   if(t.hasAttribute('data-ctscst')){e.preventDefault();inp.value=t.textContent+' ';typing();try{inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}return}
   if(t.hasAttribute('data-ctscmic')||t.hasAttribute('data-ctscatt')){e.preventDefault();return toast(SOON,t.hasAttribute('data-ctscmic')?'Voice notes for Sophia. Type your message for now.':'Photos for Sophia. Add photos inside Your claims for now.')}
@@ -149,7 +161,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;var smp=!real(),session=
   }).catch(function(){clearTimeout(t);fail('No connection. Your message is back in the box; send it again in a moment.')})});
  if(smp){if(Qo){sampleQ(root);return}sample(root);return}
  /* real adjuster: counts for the strip and a fresh chat (no history). A 503 on send switches the box off with the plain line. */
- counts(root);
+ counts(root);notes(root);
  if(Qo&&Qo.qid){var o=root.querySelector('.ctsc-off');if(o){o.hidden=false;o.textContent='Opening Sophia\u2019s question\u2026'}
   C().api('GET','/api/app/sofia/question?id='+encodeURIComponent(Qo.qid)).then(function(j){
    if(j&&j.ok&&j.text){qid=Qo.qid;if(j.claim)bub(root,'About your claim: '+String(j.claim),'sys');bub(root,String(j.text),'');on(root,false);try{inp.focus()}catch(_){}return}
