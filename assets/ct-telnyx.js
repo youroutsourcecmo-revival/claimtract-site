@@ -106,7 +106,7 @@
   function addCss() { if (document.getElementById('tnx-css')) return; var s = document.createElement('style'); s.id = 'tnx-css'; s.textContent = CSS; document.head.appendChild(s); }
 
   var EXPLAIN = 'This crown is your own business phone number. Sign up with Telnyx in a few minutes and connect it right here. Give this number to your homeowners, and give it to the insurance companies too. When a homeowner calls or texts, it rings your phone and the conversation lands in their claim binder. When a carrier\'s adjuster calls, Sophia listens for the questions homeowners are really asking, and turns them into new pages for your site, waiting for your thumb. Every call starts with a short notice that it may be recorded. Telnyx bills you directly, pennies a call.';
-  var NOTICE = 'This call may be recorded for training and quality.';
+  var NOTICE = 'This call may be recorded and transcribed.';
 
   function btn(act, label, cls, extra) { return '<button type="button" class="tx-bt' + (cls ? ' tx-' + cls.split(' ').join(' tx-') : '') + '" data-tx="' + act + '"' + (extra || '') + '>' + label + '</button>'; }
   function busyL(act, label, wait) { return S.busy === act ? wait : label; }
