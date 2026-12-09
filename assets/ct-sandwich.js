@@ -4,35 +4,30 @@
    3. Esther's closer with the share ask (/assets/esther/card-share.mp4, skipped if missing),
    then it ends on the adjuster's own face, the share sentence and the share rail.
    Clips run end to end: two stacked players, the next clip is preloaded and started a couple of frames before the current one ends.
-   Adjuster preview: an unrecorded piece shows the founder's instructional placeholder (/assets/pieces/sample-<role>.mp4),
+   Adjuster preview: an unrecorded piece shows the founder's instructional video (/assets/pieces/instr-<piece>.mp4; a short slate if that file is missing),
    labelled "Placeholder: record yours". Homeowner mode ({homeowner:true}) skips unrecorded pieces: placeholders never reach homeowners.
    window.ctSandwich.open(type, pageUrl[, {homeowner:true}])  ·  window.ctSandwich.line(type)  ·  window.ctSandwich.MAP */
 (function(){
  'use strict';
 
- /* ===== THE TABLE: which of the adjuster's clips ride on each card, played back to back after Esther's opener.
-    Change it here. Each card takes a LIST of roles: hello, visit, thanks. ===== */
+ /* ===== THE TABLE (Dec 9): which of the adjuster's six pieces (ct-intro-pieces.js) ride on each card, back to back after Esther's opener.
+    Change it here. Piece keys: who, what, side, jog, next, invite. ===== */
  var CARD_PIECES={
-  before: {opener:'card-before', roles:['hello','visit']},          // Before the appointment
-  late:   {opener:'card-late',   roles:['hello']},                  // Running late
-  check:  {opener:'card-check',  roles:['thanks']},                 // Checking in
-  thanks: {opener:'card-thanks', roles:['thanks']},                 // Thanks for meeting
-  shared: {opener:'card-shared', roles:['hello','visit','thanks']}, // Shared card (a stranger)
-  scan:   {opener:'card-scan',   roles:['hello','visit','thanks']}  // Marketing code scan (a stranger at the door)
+  before: {opener:'card-before', pieces:['who','what','side','next','invite']},  // Before the appointment
+  late:   {opener:'card-late',   pieces:['who','invite']},                       // Running late
+  check:  {opener:'card-check',  pieces:['who','side','next','invite']},         // Checking in
+  thanks: {opener:'card-thanks', pieces:['who','next']},                         // Thanks for meeting
+  shared: {opener:'card-shared', pieces:['who','what','side','jog','invite']},   // Shared card (a stranger)
+  scan:   {opener:'card-scan',   pieces:['who','what','side','jog','invite']}    // Marketing code scan (a stranger at the door)
  };
- /* Each role, filled from the adjuster's own teleprompter pieces (ct-intro-pieces.js keys: who, side, norisk, paid, jog, next).
-    hello  = "Who I am"          (Hi, I'm ..., licensed by ...)
-    visit  = "No risk"           (the inspection is at no cost or obligation)
-    thanks = "Whose side I'm on" (I only represent your interests) */
- var ROLE_PIECES={hello:['who'],visit:['norisk'],thanks:['side']};
- /* The founder's three instructional placeholders ("this is where you record your hello..."), adjuster preview only, never homeowners */
- var ROLE_SAMPLE={hello:'/assets/pieces/sample-hello.mp4',visit:'/assets/pieces/sample-visit.mp4',thanks:'/assets/pieces/sample-thanks.mp4'};
+ /* The founder's instructional video for each piece: adjuster preview only, shown as "Placeholder: record yours". Never homeowners. */
+ var INSTR='/assets/pieces/instr-';
  var CLOSER='card-share';
  var SHARE_ASK='Please share this with every homeowner you know.';
- var ROLE_NAME={hello:'hello',visit:'visit',thanks:'thank-you'};
- var PIECE_TITLE={who:'Who I am',side:'Whose side I’m on',norisk:'No risk',paid:'Paid when you’re paid',jog:'Memory jog',next:'Your question'};
- /* Demo only, if a placeholder file is missing: a few seconds of the sample adjuster video */
- var SAMPLE='/assets/sample-video.mp4',SAMPLE_AT={hello:0,visit:7,thanks:14},SAMPLE_LEN=6.5,SLATE_MS=5000;
+ /* short names for the card row line ("Ends with your hello, license ... clips") */
+ var LINE_NAME={who:'hello',what:'license',side:'whose side',jog:'memory jog',next:'what to expect',invite:'invitation'};
+ var PIECE_TITLE={who:'Who you are',what:'What you are',side:'Whose side you’re on',jog:'Memory jog',next:'What to expect',invite:'The invitation'};
+ var SLATE_MS=5000;
 
  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function S(){try{return (window.__ct&&window.__ct.state&&window.__ct.state())||{}}catch(e){return {}}}
@@ -40,7 +35,7 @@
  function real(){var s=S();if(s.R&&s.ME)return true;try{return typeof R!=='undefined'&&!!R&&!!me()}catch(e){return false}}
  function tr(n,f){try{if(real()&&window.__ct&&__ct.api)__ct.api('POST','/api/app/events',Object.assign({name:n},f||{}))}catch(e){}}
  function say(a,b){try{if(window.__ct&&__ct.toast)__ct.toast(a,b||'')}catch(e){}}
- function line(type){var m=CARD_PIECES[type];if(!m)return '';var n=m.roles.map(function(k){return ROLE_NAME[k]||k});
+ function line(type){var m=CARD_PIECES[type];if(!m)return '';var n=m.pieces.map(function(k){return LINE_NAME[k]||k});
   return 'Ends with your '+(n.length===1?n[0]:n.length===2?n[0]+' and '+n[1]:n.slice(0,-1).join(', ')+' and '+n[n.length-1])+(n.length>1?' clips':' clip')}
 
  /* HEAD check, once per file per session */
@@ -66,7 +61,7 @@
   '#csw .sw-tag{position:absolute;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2;font:700 13px Inter,sans-serif;padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.6);color:#fff}#csw .sw-tag b{color:#F5A524;letter-spacing:.06em}'+
   '#csw .sw-snd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#F5A524;color:#111;font:800 14px Inter,sans-serif;cursor:pointer}'+
   '#csw .sw-next{position:absolute;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2;min-height:40px;padding:0 14px;border:0;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;font:700 13px Inter,sans-serif;cursor:pointer}'+
-  '#csw .sw-recb{right:auto;left:12px;bottom:calc(52px + env(safe-area-inset-bottom));background:#F5A524;color:#111}#csw .sw-slate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#16181c}#csw .sw-slate img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #F5A524}#csw .sw-slate p{margin:0;font:600 17px/1.4 Inter,sans-serif;max-width:300px}'+
+  '#csw .sw-ph{position:absolute;left:12px;right:118px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px}#csw .sw-ph .sw-tag,#csw .sw-ph .sw-recb{position:static;line-height:1.35}#csw .sw-recb{right:auto;left:12px;bottom:calc(52px + env(safe-area-inset-bottom));background:#F5A524;color:#111}#csw .sw-slate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#16181c}#csw .sw-slate img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #F5A524}#csw .sw-slate p{margin:0;font:600 17px/1.4 Inter,sans-serif;max-width:300px}'+
   '#csw .sw-rec{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#F5A524;color:#111;font:800 14.5px Inter,sans-serif;cursor:pointer}#csw .sw-bar{width:160px;height:4px;border-radius:2px;background:#2a2d33;overflow:hidden}#csw .sw-bar i{display:block;height:100%;width:0;background:#F5A524}'+
   '#csw .sw-ini{display:flex;align-items:center;justify-content:center;width:132px;height:132px;border-radius:50%;border:3px solid #F5A524;background:#2a2d33;color:#F5A524;font:800 44px Inter,sans-serif}#csw .sw-slate .sw-ini{width:96px;height:96px;font-size:32px}#csw .sw-end{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:70px 18px calc(18px + env(safe-area-inset-bottom));text-align:center;background:radial-gradient(circle at 50% 30%,#23262c,#0f1013)}'+
   '#csw .sw-end img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid #F5A524;box-shadow:0 10px 30px rgba(0,0,0,.45)}#csw .sw-end h3{margin:0;font:800 19px/1.25 Inter,sans-serif}#csw .sw-end p{margin:0;font:600 16px/1.4 Inter,sans-serif;color:#E6E8EB;max-width:320px}'+
@@ -75,14 +70,13 @@
 
  var root=null,seq=[],at=-1,V=[],cur=0,raf=0,timer=null,slateT=null,onKey=null,TYPE='',PAGE='',HO=false;
 
- function build(type,urls,haveOpen,haveClose,samp){var m=CARD_PIECES[type],s=[],R1=real();
+ function build(type,urls,haveOpen,haveClose,inst){var m=CARD_PIECES[type],s=[];
   if(haveOpen)s.push({kind:'esther',label:'Esther',src:'/assets/esther/'+m.opener+'.mp4'});
-  m.roles.forEach(function(role){var ks=ROLE_PIECES[role]||[],mine=ks.filter(function(k){return urls['piece-'+k]});
-   if(mine.length)mine.forEach(function(k){s.push({kind:'piece',role:role,k:k,label:'You',src:urls['piece-'+k]})});
+  m.pieces.forEach(function(k){
+   if(urls['piece-'+k])s.push({kind:'piece',k:k,label:'You',src:urls['piece-'+k]});
    else if(HO)return;                                   /* homeowners: an unrecorded piece is skipped */
-   else if(samp[role])s.push({kind:'placeholder',role:role,k:ks[0]||'',label:'You',src:ROLE_SAMPLE[role]});
-   else if(!R1)s.push({kind:'sample',role:role,k:ks[0]||'',label:'You',src:SAMPLE,from:SAMPLE_AT[role]||0,len:SAMPLE_LEN});
-   else s.push({kind:'slate',role:role,k:ks[0]||'',label:'You'})});
+   else if(inst[k])s.push({kind:'placeholder',k:k,label:'You',src:INSTR+k+'.mp4'});
+   else s.push({kind:'slate',k:k,label:'You'})});     /* no instructional video yet: a short "record yours" slate */
   if(haveClose)s.push({kind:'esther',label:'Esther',src:'/assets/esther/'+CLOSER+'.mp4'});
   s.push({kind:'end',label:'Share'});
   return s}
@@ -118,16 +112,15 @@
    /* preload the next clip in the other player */
    for(var j=at+1;j<seq.length;j++){if(isVid(seq[j])){load(other,seq[j]);break}if(seq[j].kind!=='end'&&seq[j].kind!=='slate')continue;break}};
   if(v.readyState>=2)go();else{var f=function(){v.removeEventListener('canplay',f);go()};v.addEventListener('canplay',f)}
-  if(x.kind==='placeholder')st.insertAdjacentHTML('beforeend','<div class="sw-tag"><b>Placeholder: record yours</b> · your '+esc(ROLE_NAME[x.role])+' clip goes here</div><button type="button" class="sw-next sw-recb" data-sw="rec">&#127909; Record yours</button>');
-  else if(x.kind==='sample')st.insertAdjacentHTML('beforeend','<div class="sw-tag"><b>SAMPLE</b> · your '+esc(ROLE_NAME[x.role])+' clip plays here</div>');
-  else if(x.kind==='piece')st.insertAdjacentHTML('beforeend','<div class="sw-tag">Your '+esc(ROLE_NAME[x.role])+' clip</div>');
+  if(x.kind==='placeholder')st.insertAdjacentHTML('beforeend','<div class="sw-ph"><button type="button" class="sw-next sw-recb" data-sw="rec">&#127909; Record yours</button><div class="sw-tag"><b>Placeholder: record yours</b><br>Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip goes here</div></div>');
+  else if(x.kind==='piece')st.insertAdjacentHTML('beforeend','<div class="sw-tag">Your &ldquo;'+esc(PIECE_TITLE[x.k])+'&rdquo; clip</div>');
   st.insertAdjacentHTML('beforeend','<button type="button" class="sw-next" data-sw="next">Next &rsaquo;</button>');
   /* a file that never starts never traps anyone */
   timer=setTimeout(function(){if(seq[at]===x&&v.currentTime<=(x.from||0)+0.05&&v.paused&&!v.muted)next()},12000)}
 
  function snd(){var st=stage();if(!st||st.querySelector('.sw-snd'))return;st.insertAdjacentHTML('beforeend','<button type="button" class="sw-snd" data-sw="snd">&#128266; Tap for sound</button>')}
 
- function slate(x){var st=stage(),nm=PIECE_TITLE[x.k]||ROLE_NAME[x.role]||'';
+ function slate(x){var st=stage(),nm=PIECE_TITLE[x.k]||'';
   st.insertAdjacentHTML('beforeend','<div class="sw-slate">'+faceHtml()+'<p>Your &ldquo;'+esc(nm)+'&rdquo; clip goes here. Record it in 30 seconds &rarr;</p><button type="button" class="sw-rec" data-sw="rec">&#127909; Record it now</button><div class="sw-bar"><i></i></div></div><button type="button" class="sw-next" data-sw="next">Next &rsaquo;</button>');
   for(var j=at+1;j<seq.length;j++){if(isVid(seq[j])){load(V[cur],seq[j]);break}}
   var t0=Date.now(),bar=st.querySelector('.sw-bar i');slateT=setInterval(function(){var f=Math.min(1,(Date.now()-t0)/SLATE_MS);if(bar)bar.style.width=(f*100)+'%';if(f>=1&&seq[at]===x)next()},100)}
@@ -156,11 +149,11 @@
    if(a==='rec'){close();if(window.ctIntroPieces)window.ctIntroPieces.open();return}
    if(a==='copy'){var t=SHARE_ASK+' '+(PAGE||'https://claimtract.com/cedric-moore/');try{navigator.clipboard.writeText(t).then(function(){say('Copied','Paste it anywhere.')})}catch(x){}return}
    if(a==='page'){var p=PAGE;close();var o=document.createElement('div');o.className='cvo';o.innerHTML='<iframe title="What your homeowner sees" allow="autoplay" src="'+esc(p)+'"></iframe><button class="cvx" aria-label="Back to Your viral engine">&lsaquo; Back</button>';(document.querySelector('.app')||document.body).appendChild(o);o.querySelector('.cvx').onclick=function(){o.remove()};return}});
-  var m=CARD_PIECES[type],RL=['hello','visit','thanks'];
+  var m=CARD_PIECES[type],PK=m.pieces;
   /* the opener starts loading at once, while the checks run */
   load(V[0],{kind:'esther',src:'/assets/esther/'+m.opener+'.mp4'});V[0]._x=null;
-  Promise.all([exists('/assets/esther/'+m.opener+'.mp4'),pieceUrls(),exists('/assets/esther/'+CLOSER+'.mp4')].concat(RL.map(function(r){return HO?Promise.resolve(false):exists(ROLE_SAMPLE[r])}))).then(function(r){if(!root||TYPE!==type)return;var samp={};RL.forEach(function(k,i){samp[k]=r[3+i]});seq=build(type,r[1],r[0],r[2],samp);play(0)});
+  Promise.all([exists('/assets/esther/'+m.opener+'.mp4'),pieceUrls(),exists('/assets/esther/'+CLOSER+'.mp4')].concat(PK.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+'.mp4')}))).then(function(r){if(!root||TYPE!==type)return;var inst={};PK.forEach(function(k,i){inst[k]=r[3+i]});seq=build(type,r[1],r[0],r[2],inst);play(0)});
   tr('card_preview',{card:type});return true}
 
- window.ctSandwich={open:open,close:close,line:line,MAP:CARD_PIECES,SHARE_ASK:SHARE_ASK,_seq:function(){return seq.map(function(x){return {kind:x.kind,k:(x.role?x.role+'/':'')+(x.k||''),src:x.src||''}})},ROLES:ROLE_PIECES,_at:function(){return at}};
+ window.ctSandwich={open:open,close:close,line:line,MAP:CARD_PIECES,SHARE_ASK:SHARE_ASK,_seq:function(){return seq.map(function(x){return {kind:x.kind,k:x.k||'',src:x.src||''}})},_at:function(){return at}};
 })();
