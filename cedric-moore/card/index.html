@@ -1154,7 +1154,7 @@ class Component extends DCLogic {
       anim: s.soft ? 'ctIn 0.35s ease both' : 'none',
       askD: s.soft ? '1.3s' : '0s',
       otherD: s.soft ? (2.8 + 6 * 1.5) + 's' : '0s',
-      ntOn: (this._ntT || (this._ntT = setTimeout(() => { if (!this.state.ntOpen) this.setState({ ntGone: true }); }, 3000)), !GUIDE && !s.ntGone && !(s.thread || []).some((m) => m && m.me)), ntOpen: !!s.ntOpen, ntExp: s.ntOpen ? 'true' : 'false', ntTog: () => this.setState({ ntOpen: !this.state.ntOpen }), optOut: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), optTog: () => { try { const on = localStorage.getItem('ct_noimprove') !== '1'; localStorage.setItem('ct_noimprove', on ? '1' : '0'); } catch (e) {} this.setState({ optT: Date.now() }); }, typing: !!s.typing, notTyping: !s.typing, busy: !!s.busy, ready: !s.busy, barOp: s.busy ? '0.45' : '1',
+      ntOn: (this._ntT || (this._ntT = setTimeout(() => { if (!this.state.ntOpen) this.setState({ ntGone: true }); }, 3000)), !GUIDE && !s.ntGone && !(s.thread || []).some((m) => m && m.me)), ntOpen: !!s.ntOpen, ntExp: s.ntOpen ? 'true' : 'false', ntTog: () => this.setState({ ntOpen: !this.state.ntOpen }), optOut: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), optTog: () => { try { const on = localStorage.getItem('ct_noimprove') !== '1'; localStorage.setItem('ct_noimprove', on ? '1' : '0'); } catch (e) {} this.setState({ optT: Date.now() }); }, typing: !!s.typing, notTyping: !s.typing && !GUIDE, busy: !!s.busy, ready: !s.busy, barOp: s.busy ? '0.45' : '1',
       setSoft: () => this.setState({ soft: true }),
       setSnap: () => this.setState({ soft: false }),
       softBd: s.soft ? '#17212B' : '#D5D9DD', softBg: s.soft ? '#FBF3E2' : '#FFFFFF',
@@ -1183,7 +1183,7 @@ class Component extends DCLogic {
         const ASK = [];
         const open = s.open === i; const ln = open ? s.line : null;
         const op = ln === 'Something else' ? ['Every house is different, so let\'s see if yours qualifies.', 'Tell me what you noticed, in your own words.'] : (dr.op[ln] || []);
-        return { gc: open ? '1 / -1' : 'auto', show: (s.open < 0 || open) ? 'block' : 'none', closed: !open, fo: (s.fading >= 0 && s.fading !== i) ? '0' : '1', rule: open ? '0' : '1px solid #E4E1D8', ask: s.topicAsk || ASK[i] || "What's going on with your home?", pk: s.topicAsk ? 'none' : 'block',
+        return { gc: open ? '1 / -1' : 'auto', show: (s.open < 0 || open) ? 'block' : 'none', closed: !open, fo: (s.fading >= 0 && s.fading !== i) ? '0' : '1', rule: open ? '0' : '1px solid #E4E1D8', ask: s.topicAsk || ASK[i] || "What's going on with your home?", pk: (GUIDE || s.topicAsk) ? 'none' : 'block',
           n: i + 1, label: dr.label, arc: dr.arc, sub: dr.sub, open: open, arrow: open ? '\u25B2' : '\u25BC',
           ck: (s.chk || []).indexOf(i) >= 0 ? 'true' : 'false', tick: (s.chk || []).indexOf(i) >= 0 ? '\u2713' : '', boxBg: (s.chk || []).indexOf(i) >= 0 ? THEMES[s.theme || 0][1] : '#FFFFFF', boxLine: (s.chk || []).indexOf(i) >= 0 ? THEMES[s.theme || 0][1] : '#C3C8CF',
           check: () => { this.unlock(); const c = (this.state.chk || []).slice(); const k = c.indexOf(i); if (k >= 0) c.splice(k, 1); else c.push(i); if (k < 0) ctPost({ ev: 'check', label: dr.label }); this.setState({ chk: c }); },

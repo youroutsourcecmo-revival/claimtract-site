@@ -7,7 +7,8 @@
    Handoff: ct-home.js appends &starter=<json> to the chat iframe (window.__ctStarterQ) and we also postMessage
    {ct:1, ev:'starter', starter:{...}} to the iframe once it loads; the card de-dupes by starter.id.
    Shown on the sample site always; on real adjuster pages only when Pro (data-plan="pro"), data-starters="1",
-   or window.__ctSite.starters / window.__ctSite.plan === 'pro'. */
+   or window.__ctSite.starters / window.__ctSite.plan === 'pro'.
+   Dec 11: the lip runs alongside the in-article check cards (never both on screen at once). The lip, a yes/no question that slides up from the bottom matched to the section being read (see lips() below). */
 (function () {
   'use strict';
   if (window.__ctStarters) return; window.__ctStarters = 1;
@@ -357,11 +358,297 @@
     try { if (!SAMPLE) fetch('/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'starter_done', page: SLUG, path: location.pathname, kind: starter.kind, src: starter.src || 'tab' }), keepalive: true }).catch(function () {}); } catch (e) {}
   }
 
+  /* ---------- the lip (Dec 11): one yes/no question that slides up from the bottom, matched to the section being read ----------
+     Data: the writer's lips as data-lip="question" (optional data-lip-said="short noun phrase") on a heading or paragraph of the
+     article body, and/or <script type="application/json" id="ct-lips">[{"anchor":"<heading text or id>","q":"...","said":"..."}]</script>
+     (or window.__ctSite.lips). Without either, a built-in keyword table picks questions from the page's own headings and paragraphs.
+     A lip rises when its section's top passes ~55% of the screen while the reader is scrolling; one at a time, at most one new lip
+     per 20 seconds, never a question already answered this visit. No (or the x) slides it away. Yes hands off to the chat:
+     {kind:'lip', q, a:'yes', said, section, drill:['what','when','who','done','photo']}; the chat builds the first message from it. */
+  /* Ezekiel Dec 11: almost Socratic. Each question gets the reader thinking about their own home, and the honest answer is naturally yes. */
+  var LIP_FALLBACK = [
+    { t: 'heater', re: /water heater|hot water tank/i, q: 'Has your water heater ever left a puddle, a rust ring or a wet spot on the floor?', said: 'your water heater leaving water on the floor', q2: 'Have you ever wondered whether water from your water heater got under the floor?', said2: 'water from your water heater getting under the floor' },
+    { t: 'cameback', re: /came back|keeps? coming back|come back after|bleach|dark spots?|\bmold\b|mildew/i, q: 'Did that dark spot ever come back after you cleaned it?', said: 'a spot that came back after you cleaned it', q2: 'Is there a closet or corner that smells musty no matter what you do?', said2: 'a musty closet or corner' },
+    { t: 'paint', re: /bubbl|blister|peeling paint|paint (is )?peel/i, q: 'Have you ever noticed paint bubbling up like a blister on a wall or ceiling?', said: 'paint bubbling on a wall or ceiling', q2: 'Have you painted over a spot, only to see it show through again?', said2: 'a spot showing through fresh paint' },
+    { t: 'ac', re: /\bAC\b|\bA\/C\b|air handler|air condition|condensate/, q: 'Have you ever seen a drip, a stain or rust near your AC\'s indoor unit?', said: 'a drip or stain near your AC', q2: 'Have you ever noticed a stain on the ceiling near an AC vent?', said2: 'a stain near an AC vent' },
+    { t: 'ceiling', re: /ceiling|\bstain/i, q: 'Have you noticed what looks like coffee stains or brown stains on your ceiling?', said: 'brown stains on your ceiling', q2: 'Is there a stain in your home you\'ve painted over or learned to live with?', said2: 'a stain you painted over or learned to live with' },
+    { t: 'floor', re: /flooring|subfloor|\bfloors?\b|soft spot|warp|buckl/i, q: 'Has a spot on your floor ever felt soft, warped or lifted under your feet?', said: 'a soft or lifted spot on your floor', q2: 'Has your water bill ever jumped for no reason you could find?', said2: 'a water bill that jumped for no reason' },
+    { t: 'roof', re: /\broof|shingle|\btarp/i, q: 'Have you ever wondered whether that roof leak was covered?', said: 'wondering whether a roof leak was covered', q2: 'Have you ever found shingles in the yard after a storm?', said2: 'shingles in the yard after a storm' },
+    { t: 'pipe', re: /\bpipes?\b|plumb|under (the|your|a) sink|supply line|burst|\bleak/i, q: 'Have you ever found water under a sink and just wiped it up?', said: 'water under a sink', q2: 'Has a dishwasher, washer or ice maker line ever leaked in your home?', said2: 'an appliance line that leaked' },
+    { t: 'letter', re: /\bletter|denial|denied|reservation of rights|estimate|\bcheck\b/i, q: 'Has a letter from your insurance company ever left you with more questions than answers?', said: 'a letter from your insurance company that left you with questions', q2: 'Did your insurance check come in smaller than you expected?', said2: 'a check smaller than you expected' },
+    { t: 'storm', re: /storm|hurricane|power (went )?out|outage|\bwind\b|\bhail/i, q: 'Has a storm or a power outage hit your home in the last few years?', said: 'a storm or power outage at your home', q2: 'Did you ever throw out a fridge full of food after the power went out?', said2: 'throwing out food after a power outage' }
+  ];
+  /* sample pages: the only reader is an adjuster previewing the product, so the lips speak to the adjuster and checking one opens Alex.
+     Ezekiel Dec 11: the questions climb down the page: could you stand behind this -> would homeowners find you -> is anyone finding
+     you today -> the closer (only on the "Before you go" card). Each rung picks the question that fits the section, else its default. */
+  var LIP_LADDER = [
+    [ { re: /desk adjuster|field adjuster|staff adjuster|independent adjuster|supervisor|legal department/i, q: 'Could you put your name and license on this section?' },
+      { re: /photo|document|proof of loss|estimate|kitchen/i, q: 'Could you stand behind this advice with your own license?' },
+      { re: null, q: 'Is this the advice you\'d give at the kitchen table?' } ],
+    [ { re: /\bfees?\b|\bcost|contingency|percent/i, q: 'Would homeowners asking this question find you today?' },
+      { re: /\bletter|denial|denied|reservation of rights/i, q: 'Would the homeowner holding that letter find you tonight?' },
+      { re: /ceiling|\bleak|water|stain|\bpipe/i, q: 'Would a homeowner with water damage find you if they searched this?' },
+      { re: /\broof|shingle|storm|hurricane|\bwind\b|\bhail/i, q: 'After the next storm, would homeowners searching this find you?' },
+      { re: null, q: 'Would homeowners asking this question find you today?' } ],
+    [ { re: /roofer|contractor|plumber|lawyer|attorney/i, q: 'Would you like homeowners to find you before they find the roofer?' },
+      { re: null, q: 'Do you wish more homeowners were finding you today?' },
+      { re: null, q: 'Would you like to know who is reading pages like this in your area?' } ]
+  ];
+  var CLOSE_Q = { adjuster: 'Want pages like this built from your own claims?', homeowner: 'Would you like someone to take a look at it with you?' };
+  var CLOSE_SAID = 'someone taking a look at it with you';
+  var AUD = /^(adjuster|homeowner)$/.test(window.__ctLipAud || '') ? window.__ctLipAud : (SAMPLE || /^\/cedric(-moore)?(\/|$)/.test(location.pathname) || /^(preview|sample)$/.test(SLUG)) ? 'adjuster' : 'homeowner';
+  var LIP_STILL = 1200, LIP_GAP = (window.__ctLipGap || 20000), LIP_DRILL = ['what', 'when', 'who', 'done', 'photo'];
+  var LCSS =
+    '.ctlp{position:fixed;z-index:2147482550;box-sizing:border-box;background:#fff;color:#14161A;font-family:Inter,system-ui,sans-serif;box-shadow:0 -8px 28px rgba(0,0,0,.22);transition:transform .32s cubic-bezier(.2,.85,.25,1),opacity .2s;opacity:0;pointer-events:none}' +
+    '.ctlp *{box-sizing:border-box}.ctlp.on{opacity:1;pointer-events:auto}' +
+    '@media(max-width:640px){.ctlp{left:0;right:0;bottom:0;border-radius:16px 16px 0 0;border-top:3px solid #F5A524;padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + var(--ctlp-sa,env(safe-area-inset-bottom,0px))) max(6px,env(safe-area-inset-left,0px));transform:translateY(110%)}.ctlp.on{transform:none}}' +
+    '@media(min-width:641px){.ctlp{left:50%;bottom:16px;width:calc(100vw - 32px);max-width:520px;border-radius:16px;border:1px solid #EADFC6;border-top:3px solid #F5A524;padding:4px;transform:translate(-50%,calc(100% + 40px));box-shadow:0 14px 40px rgba(0,0,0,.25)}.ctlp.on{transform:translate(-50%,0)}}' +
+    '.ctlp-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:0;padding:8px 10px;border:0;border-radius:12px;background:transparent;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.ctlp-row:hover{background:#FFF8E8}.ctlp-row:focus-visible{outline:3px solid #F5A524;outline-offset:-3px}' +
+    '.ctlp-box{flex:none;position:relative;width:30px;height:30px;border:2.5px solid #14161A;border-radius:8px;background:#fff;transition:background .15s,border-color .15s,transform .18s}' +
+    '.ctlp-box svg{position:absolute;inset:2px;width:21px;height:21px;fill:none;stroke:#14161A;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .22s ease-out .05s}' +
+    '.ctlp-q{flex:1;min-width:0;font:700 15px/1.35 Inter,sans-serif;color:#14161A}' +
+    '.ctlp.done .ctlp-box,.ctlp-row.done .ctlp-box{background:#F5A524;border-color:#F5A524;transform:scale(1.12)}.ctlp.done .ctlp-box svg,.ctlp-row.done .ctlp-box svg{stroke-dashoffset:0}' +
+    /* "Before you go": a card inside the page at the end of the article */
+    '.ctlpc{display:block;clear:both;box-sizing:border-box;width:100%;margin:26px 0;padding:14px 12px 10px;border:1px solid #EADFC6;border-left:4px solid #F5A524;border-radius:14px;background:#FFF9EC;color:#14161A;font-family:Inter,system-ui,sans-serif;text-align:left;animation:ctlpIn .45s cubic-bezier(.2,.85,.25,1)}' +
+    '.ctlpc *{box-sizing:border-box}@keyframes ctlpIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}' +
+    '.ctlpc-t{margin:0 2px 2px!important;font:800 20px/1.25 Inter,sans-serif!important;color:#14161A!important;letter-spacing:-.01em}' +
+    '.ctlpc-s{margin:0 2px 10px!important;font:500 14px/1.4 Inter,sans-serif!important;color:#6b5a3a!important}' +
+    '.ctlpc .ctlp-row{margin:0 0 6px;background:#fff;border:1.5px solid #E2DCCF}.ctlpc .ctlp-row:hover{border-color:#F5A524;background:#FFFDF6}.ctlpc .ctlp-row.done{border-color:#F5A524;background:#FFF1D4}' +
+    '.ctlpc .ctlp-row.cl .ctlp-q{font-weight:800}' +
+    '.ctlpc-ft{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}' +
+    '.ctlpc-go{flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border-radius:12px;background:#14161A;color:#fff!important;font:800 15px Inter,sans-serif;text-decoration:none!important;cursor:pointer;border:0}.ctlpc-go.g{background:#F5A524;color:#14161A!important}' +
+    '.ctlpc-no{display:block;margin:4px auto 0;min-height:44px;padding:0 14px;border:0;background:none;color:#6b6f76;font:600 13.5px Inter,sans-serif;cursor:pointer}.ctlpc-no:hover{text-decoration:underline}' +
+    '@media(prefers-reduced-motion:reduce){.ctlp{transition:opacity .2s}.ctlp-box,.ctlp-box svg{transition:none}}' +
+    'html.ctlp-up .ctw-fab{opacity:0!important;pointer-events:none!important}';
+
+  function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  /* "Have you noticed brown stains on your ceiling?" -> "brown stains on your ceiling" (writer lips without a said) */
+  function saidOf(q) {
+    var m = String(q || '').trim().match(/^(?:have|did) you (?:ever )?(?:noticed|seen|found|spotted|had|gotten|received|smelled|heard) (.+?)\?*$/i);
+    return m && m[1].length < 110 ? m[1] : '';
+  }
+  function sectionOf(el, B) {
+    if (/^H[1-4]$/.test(el.tagName)) return (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+    var n = el; while (n && n !== B) { var p = n.previousElementSibling; while (p) { if (/^H[2-4]$/.test(p.tagName)) return (p.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 140); p = p.previousElementSibling; } n = n.parentElement; }
+    return ((document.querySelector('h1') || {}).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+  }
+  function lipBlocks(B) {
+    return [].slice.call(B.children).filter(function (k) { return /^(H2|H3|H4|P|UL|OL)$/.test(k.tagName) && !k.classList.contains('by') && !k.closest('.ctq,aside,figure'); });
+  }
+  function collectLips() {
+    var out = [], seen = {}, B = bodies();
+    function add(el, q, said, inB) {
+      q = String(q || '').replace(/\s+/g, ' ').trim().slice(0, 200); if (!el || !q) return;
+      var k = norm(q); if (seen[k + '|' + (inB ? B.indexOf(inB) : -1)]) return; seen[k + '|' + (inB ? B.indexOf(inB) : -1)] = 1;
+      out.push({ el: el, q: q, said: String(said || saidOf(q) || '').slice(0, 120), section: sectionOf(el, inB || document.body), key: k });
+    }
+    var ADJ = AUD === 'adjuster', ATTR = ADJ ? 'data-lip-adjuster' : 'data-lip';
+    /* 1. data-lip attributes (data-lip-adjuster on sample pages) */
+    [].slice.call(document.querySelectorAll('[' + ATTR + ']')).forEach(function (el) { if (el.closest('.ctlp,.ctq')) return; add(el, el.getAttribute(ATTR), el.getAttribute('data-lip-said'), B.filter(function (b) { return b.contains(el); })[0]); });
+    /* 2. the JSON list */
+    var L = null, j = document.getElementById('ct-lips');
+    if (j) { try { L = JSON.parse(j.textContent); } catch (e) { L = null; } }
+    if (!L) L = (window.__ctSite || {}).lips || null;
+    if (L && !Array.isArray(L)) L = [L];
+    (L || []).forEach(function (x) {
+      if (!x || !x.q || (x.audience === 'adjuster') !== ADJ) return; var a = String(x.anchor || '').trim(), na = norm(a), hit = null, hb = null;
+      if (a) { try { var byId = document.getElementById(a.replace(/^#/, '')); if (byId && !byId.closest('.ctlp')) { hit = byId; hb = B.filter(function (b) { return b.contains(byId); })[0]; } } catch (e) {} }
+      if (!hit && na) B.forEach(function (b) {
+        if (hit) return; var bl = lipBlocks(b), hs = bl.filter(function (k) { return /^H/.test(k.tagName); });
+        hit = hs.filter(function (h) { return norm(h.textContent) === na; })[0] || hs.filter(function (h) { return norm(h.textContent).indexOf(na) > -1 || na.indexOf(norm(h.textContent)) > -1 && norm(h.textContent).length > 6; })[0] ||
+              bl.filter(function (p) { return norm(p.textContent).indexOf(na) > -1; })[0] || null;
+        if (hit) hb = b;
+      });
+      if (hit) add(hit, x.q, x.said, hb);
+    });
+    if (out.length) return out;
+    /* 3. built-in: walk each article body, up to two questions per topic (the second one at least 6 blocks after the first),
+       spaced at least 2 blocks apart, at most 8 per body */
+    var TBL = LIP_FALLBACK;
+    B.forEach(function (b) {
+      var used = {}, last = -9, n = 0, bl = lipBlocks(b);
+      if (ADJ) {
+        /* the ladder: about one lip every 4 blocks, its rung set by how far down the article it sits */
+        var asked = {}, N = bl.length;
+        bl.forEach(function (el, i) {
+          if (i < 1 || i - last < 4 || n >= 6 || /^H/.test(el.tagName) && i === N - 1) return;
+          var rung = LIP_LADDER[Math.min(2, Math.floor(i / Math.max(1, N) * 3))], t = (el.textContent || '').replace(/\s+/g, ' ');
+          var pick = rung.filter(function (x) { return !asked[x.q] && x.re && x.re.test(t); })[0] || rung.filter(function (x) { return !asked[x.q] && !x.re; })[0];
+          if (!pick) return; asked[pick.q] = 1; last = i; n++; add(el, pick.q, '', b); out[out.length - 1].rung = LIP_LADDER.indexOf(rung);
+        });
+        return;
+      }
+      bl.forEach(function (el, i) {
+        if (n >= 8 || i < 1 || i - last < 2) return;
+        var t = (el.textContent || '').replace(/\s+/g, ' ');
+        for (var f = 0; f < TBL.length; f++) {
+          var F = TBL[f], u = used[F.t]; if (!F.re.test(t) || (u && (u.n > 1 || !F.q2 || i - u.i < 6))) continue;
+          used[F.t] = { n: u ? 2 : 1, i: i }; last = i; n++; if (u) add(el, F.q2, F.said2, b); else add(el, F.q, F.said, b); break;
+        }
+      });
+    });
+    return out;
+  }
+  function lipStore(add) {
+    var k = 'ct_lips_' + SLUG, L = [];
+    try { L = JSON.parse(sessionStorage.getItem(k) || '[]') || []; } catch (e) { L = []; }
+    if (add) { if (L.indexOf(add) < 0) L.push(add); try { sessionStorage.setItem(k, JSON.stringify(L.slice(-60))); } catch (e) {} }
+    return L;
+  }
+  /* sample pages: Yes on a lip opens Alex, the ClaimTract sales assistant (the card in guide=sales mode, step "lip"), whose one job
+     is the freemium build. "Build my freemium site" in that chat goes to the builder, carrying the sample's prefill. */
+  function buildHref() {
+    try { if (window.parent !== window) { var a = window.parent.document.querySelector('.pvbar a'); if (a) return a.href; } } catch (e) {}
+    var Q = new URLSearchParams(location.search), keep = new URLSearchParams();
+    ['c', 'set', 'fn', 'ln', 'ph', 'city', 'st', 'lic'].forEach(function (k) { if (Q.get(k)) keep.set(k, Q.get(k)); });
+    if (!keep.toString()) { keep.set('ref', SLUG || 'cedric-moore'); keep.set('src', 'lip'); return '/free/?' + keep.toString(); }
+    return '/free/build/?' + keep.toString();
+  }
+  var alexFp = null, alexIf = null;
+  function openAlex(st) {
+    var WS = /^(preview|sample|cedric)$/.test(SLUG) || !SLUG ? 'cedric-moore' : SLUG;
+    var fab = document.getElementById('ctwFab');
+    if (alexFp) alexFp.remove();
+    alexFp = document.createElement('div'); alexFp.className = 'ctw-fp'; alexFp.id = 'ctlpSp';
+    alexFp.innerHTML = '<div class="ctw-fh"><span>Alex, the ClaimTract assistant</span><button type="button" aria-label="Close">&times;</button></div><iframe title="Chat with Alex, the ClaimTract assistant" allow="clipboard-write"></iframe>';
+    alexIf = alexFp.querySelector('iframe');
+    alexIf.src = '/' + WS + '/card/?float=1&guide=sales&step=lip&starter=' + encodeURIComponent(JSON.stringify(st));
+    document.body.appendChild(alexFp); if (fab) fab.hidden = true;
+    alexFp.querySelector('.ctw-fh button').addEventListener('click', function () { alexFp.hidden = true; if (fab) fab.hidden = false; });
+    try { if (window.__ctT) window.__ctT('lip_yes_alex', { q: st.q }); } catch (e) {}
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || !d.ct || d.ev !== 'guide' || !alexIf || e.source !== alexIf.contentWindow) return;
+    if (d.act === 'go:build' || d.act === 'go:pricing') { var h = buildHref(); try { (window.top || window).location.href = h; } catch (x) { location.href = h; } }
+  });
+
+  function lips() {
+    if (document.querySelector('.ctlp') || typeof IntersectionObserver !== 'function') return;
+    var all = collectLips(), PATHK = location.pathname.replace(/\/+$/, '') || '/';
+    var bar = document.createElement('div'); bar.className = 'ctlp'; bar.setAttribute('role', 'dialog'); bar.setAttribute('aria-label', 'A question about what you are reading'); bar.setAttribute('aria-hidden', 'true');
+    /* Ezekiel Dec 11: one checkbox beside the question. Checking it is the yes; scrolling on without checking is the no. */
+    bar.innerHTML = '<button type="button" class="ctlp-row" role="checkbox" aria-checked="false" aria-labelledby="ctlpQ"><span class="ctlp-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ctlp-q" id="ctlpQ"></span></button>';
+    document.body.appendChild(bar);
+    var cur = null, lastShown = 0, lastScroll = 0, scrolled = 0, lastY = window.scrollY || 0, active = [];
+    /* Ezekiel Dec 11: the lip hides while the reader scrolls and rises only when they stop (about 1.2 seconds) on a lip-worthy section */
+    window.addEventListener('scroll', function () { var y = window.scrollY || 0; scrolled += Math.abs(y - lastY); lastY = y; lastScroll = Date.now(); if (cur && !busy && bar.classList.contains('on')) hide(true); }, { passive: true });
+    function answered(L) { return lipStore().indexOf(L.key) > -1; }
+    function covered() {
+      if (document.querySelector('.cts-p')) return true;
+      var sp = document.getElementById('ctlpSp'); if (sp && !sp.hidden) return true;
+      var fp = document.getElementById('ctwFp'); if (fp && !fp.hidden && fp.getClientRects().length) return true;
+      var de = document.documentElement; if (de.classList.contains('cth-lock') || de.classList.contains('cts-lock')) return true;
+      if (document.querySelector('.cth-ov,.cth-wp,.cth-mod,.ctl-take,.ctl-back.on,.ctl-sheet.on')) return true;
+      var vh = window.innerHeight, cs = document.querySelectorAll('.ctq'); for (var i = 0; i < cs.length; i++) { var r = cs[i].getBoundingClientRect(); if (r.height && r.top < vh - 40 && r.bottom > 40) return true; }
+      return false;
+    }
+    /* sit above the sample page's "3 free posts" lip when it is out */
+    function place() {
+      var off = 0, pl = document.querySelector('.ctl-lip'); if (pl) { var r = pl.getBoundingClientRect(); if (r.height && r.top < window.innerHeight - 2 && getComputedStyle(pl).visibility !== 'hidden') off = Math.max(0, window.innerHeight - r.top); }
+      var desk = window.matchMedia('(min-width:641px)').matches;
+      bar.style.bottom = off ? (off + (desk ? 10 : 6)) + 'px' : '';
+      if (!desk) bar.style.borderRadius = off ? '16px' : '';
+      if (!desk) bar.style.setProperty('--ctlp-sa', off ? '0px' : 'env(safe-area-inset-bottom,0px)');
+      if (!desk) { bar.style.left = off ? '6px' : ''; bar.style.right = off ? '6px' : ''; }
+    }
+    function show(L, again) {
+      cur = L; if (!again) { lastShown = Date.now(); passed(L); } /* shown = passed, unless they check it (then the card never shows) */
+      bar.classList.remove('done'); bar.querySelector('.ctlp-row').setAttribute('aria-checked', 'false');
+      bar.querySelector('.ctlp-q').textContent = L.q; place();
+      bar.setAttribute('aria-hidden', 'false'); bar.classList.add('on'); document.documentElement.classList.add('ctlp-up');
+    }
+    function hide(keep) {
+      bar.classList.remove('on'); bar.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('ctlp-up');
+      if (!keep) cur = null;
+    }
+    function ev(name, extra) { try { if (!SAMPLE) { var b = { name: name, page: SLUG, path: location.pathname }; for (var k in extra) b[k] = extra[k]; fetch('/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), keepalive: true }).catch(function () {}); } } catch (e) {} }
+    /* ---------- passed lips and the "Before you go" card ---------- */
+    function ss(k, v) { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k) || 'null'); sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+    var KP = 'ct_lipsPassed_' + SLUG + PATHK, KY = 'ct_lipYes_' + SLUG, KC = 'ct_lipCard_' + SLUG + PATHK;
+    function passed(L) { var P = ss(KP) || []; if (L && !P.some(function (x) { return x.q === L.q; })) { P.push({ q: L.q, said: L.said || '', section: L.section || '', rung: L.rung == null ? 9 : L.rung }); ss(KP, P.slice(-12)); } return P; }
+    var card = null;
+    function cardOn() { if (!card || !card.isConnected) return false; var r = card.getBoundingClientRect(); return r.height && r.top < window.innerHeight && r.bottom > 0; }
+    function lastBody() { var V = bodies().filter(function (b) { return b.getClientRects().length && b.getBoundingClientRect().height > 0; }); return V[V.length - 1] || null; }
+    function endInView() {
+      var b = lastBody(); if (!b) return null; var bl = lipBlocks(b), e = bl[bl.length - 1] || b, r = e.getBoundingClientRect(), vh = window.innerHeight;
+      return (r.top < vh * 0.9 && r.bottom > 0) || (b.getBoundingClientRect().bottom < vh && b.getBoundingClientRect().bottom > 0) ? b : null;
+    }
+    function showCard(b) {
+      if (card || ss(KC) || ss(KY)) return;
+      ss(KC, 1);
+      var A = asst(), adj = AUD === 'adjuster', P = passed().slice();
+      if (adj) P.sort(function (x, y) { return (x.rung == null ? 9 : x.rung) - (y.rung == null ? 9 : y.rung); });
+      var items = P.map(function (x) { return { q: x.q, said: x.said, section: x.section }; }).concat([{ q: CLOSE_Q[AUD], said: adj ? '' : CLOSE_SAID, section: 'Before you go', cl: 1 }]);
+      var ph = String(H.getAttribute('data-phone') || '').replace(/\D/g, ''); if (ph.length === 10) ph = '1' + ph;
+      var who = FIRST === 'your adjuster' ? '' : ' ' + FIRST;
+      var ft = adj ? '<a class="ctlpc-go g" href="' + esc(buildHref()) + '" target="_top" data-build>Build my freemium site</a>'
+        : (ph ? '<a class="ctlpc-go" href="tel:+' + ph + '">Call' + esc(who) + '</a><a class="ctlpc-go g" href="sms:+' + ph + '">Text' + esc(who) + '</a>' : '');
+      card = document.createElement('section'); card.className = 'ctlpc'; card.setAttribute('aria-label', 'Before you go');
+      card.innerHTML = '<h3 class="ctlpc-t">Before you go</h3><p class="ctlpc-s">' + (adj ? 'Check any that are true for you.' : 'Check any that are true for your home. ' + esc(A.name) + ' will ask what happened.') + '</p>' +
+        items.map(function (x, i) { return '<button type="button" class="ctlp-row' + (x.cl ? ' cl' : '') + '" role="checkbox" aria-checked="false" data-i="' + i + '"><span class="ctlp-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ctlp-q">' + esc(x.q) + '</span></button>'; }).join('') +
+        (ft ? '<div class="ctlpc-ft">' + ft + '</div>' : '') + '<button type="button" class="ctlpc-no" data-past>No thanks, keep reading</button>';
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('[data-past]')) { var c = card; c.style.transition = 'opacity .25s'; c.style.opacity = '0'; setTimeout(function () { c.remove(); }, 260); ev('lip_card_past', { audience: AUD }); return; }
+        if (e.target.closest('[data-build]')) { ev('lip_card_build', { audience: AUD }); return; }
+        var r = e.target.closest('.ctlp-row'); if (!r || r.classList.contains('done')) return;
+        var x = items[+r.getAttribute('data-i')]; r.classList.add('done'); r.setAttribute('aria-checked', 'true');
+        ss(KY, 1); setTimeout(function () { go({ q: x.q, said: x.said, section: x.section, card: 1 }); }, 320);
+      });
+      b.appendChild(card);
+      ev('lip_card_shown', { audience: AUD, n: items.length });
+    }
+    var busy = 0;
+    function answer(yes) {
+      if (!cur || busy) return; var L = cur; lipStore(L.key);
+      if (!yes) { hide(); passed(L); ev('lip_no', { q: L.q, audience: AUD }); return; }
+      ss(KY, 1);
+      /* let them see the check land, then hand off */
+      busy = 1; bar.classList.add('done'); bar.querySelector('.ctlp-row').setAttribute('aria-checked', 'true');
+      setTimeout(function () { busy = 0; hide(); go(L); }, 320);
+    }
+    function go(L) {
+      if (AUD === 'adjuster') { openAlex(mkStarter('lip', {}, L.q, { src: L.card ? 'lip_card' : 'lip', audience: 'adjuster', a: 'yes', section: L.section, label: 'lip' })); return; }
+      var st = mkStarter('lip', {}, L.q, { src: L.card ? 'lip_card' : 'lip', audience: 'homeowner', a: 'yes', said: L.said, section: L.section, label: 'lip', drill: LIP_DRILL.slice() });
+      sendStarter(st);
+    }
+    bar.addEventListener('click', function (e) { if (e.target.closest('.ctlp-row')) answer(true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur && bar.classList.contains('on')) answer(false); });
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        var L = all.filter(function (x) { return x.el === en.target; })[0]; if (!L) return;
+        var i = active.indexOf(L); if (en.isIntersecting) { if (i < 0) active.push(L); } else if (i > -1) active.splice(i, 1);
+      });
+    }, { rootMargin: '100% 0px -45% 0px', threshold: 0 });
+    all.forEach(function (L) { io.observe(L.el); });
+    /* the section the reader is in: the lowest anchor whose top has passed ~55% of the screen, within about a screen above */
+    function inSection() { var vh = window.innerHeight; return active.filter(function (L) { if (answered(L) || !L.el.getClientRects().length) return false; var t = L.el.getBoundingClientRect().top; return t < vh * 0.55 && t > -vh * 0.9; }).sort(function (a, b) { return b.el.getBoundingClientRect().top - a.el.getBoundingClientRect().top; })[0] || null; }
+    function tick() {
+      var now = Date.now(), up = bar.classList.contains('on');
+      if (covered()) { if (up) hide(true); return; }
+      if (up) { place(); return; }
+      if (now - lastScroll < LIP_STILL || scrolled < 120) return; /* still scrolling, or hasn't started reading */
+      if (cardOn()) return; /* the card is on screen: no lip on top of it */
+      var here = inSection(), eb = card ? null : endInView();
+      /* the same lip comes back when they stop again in its section (until they reach the end of the article) */
+      if (cur && here === cur && !eb) { show(cur, true); return; }
+      /* they read on past it without checking: that was a no, so it is not asked again */
+      if (cur) { lipStore(cur.key); passed(cur); ev('lip_no', { q: cur.q, audience: AUD, how: 'scrolled' }); if (here === cur) here = null; }
+      cur = null;
+      /* a new lip first (it waits out the 20-second spacing), else at the end of the article the "Before you go" card */
+      if (here && now - lastShown >= LIP_GAP) { show(here); return; }
+      if (eb) showCard(eb);
+    }
+    setInterval(tick, 200);
+    window.__ctLips = { all: all, show: function (i) { show(all[i || 0]); }, store: lipStore };
+  }
+
   function boot(TP) {
     if (document.querySelector('.cts-tab')) return;
     var kind = pageKind(TP), set = SETS[kind];
-    var st = document.createElement('style'); st.textContent = CSS + QCSS; (document.head || document.documentElement).appendChild(st);
+    var st = document.createElement('style'); st.textContent = CSS + QCSS + LCSS; (document.head || document.documentElement).appendChild(st);
     try { inline(kind); } catch (e) {}
+    try { lips(); } catch (e) {}
     var tab = document.createElement('button'); tab.type = 'button'; tab.className = 'cts-tab'; tab.setAttribute('aria-label', set.label + ': answer 3 questions');
     tab.textContent = set.label;
     document.body.appendChild(tab);
@@ -374,6 +661,7 @@
     /* hide while the chat panel or any sheet is open */
     function covered() {
       if (panel) return true;
+      if (document.querySelector('.ctlp.on')) return true; /* a lip is up: one ask at a time */
       var fp = document.getElementById('ctwFp'); if (fp && !fp.hidden && fp.getClientRects().length) return true;
       if (document.documentElement.classList.contains('cth-lock')) return true;
       if (document.querySelector('.cth-ov,.cth-wp,.cth-mod,.ctl-take,.ctl-back.on,.ctl-sheet.on')) return true;
