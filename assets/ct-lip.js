@@ -242,28 +242,50 @@
   function feStop() { if (!fe) return; try { fe.pl && fe.pl.stop(); } catch (e) {} var el = fe.el; fe = null; el.style.opacity = '0'; el.style.transform = 'translateY(14px)'; setTimeout(function () { try { el.remove(); } catch (e) {} }, 450); try { D.documentElement.classList.remove('ct-esther-talk'); document.documentElement.classList.remove('ct-esther-talk'); } catch (e) {} }
   function floatEsther(sh) {
     if (feDone || fe || avOff()) return;
-    W.fetch('/assets/esther-hb.json').then(function (r) { return r.json(); }).then(function (h) {
-      var id = h && h.posts_sheet; if (!id) return null;
-      return W.fetch('https://humanchat.net/campaign/pub/' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (c) { c = c.campaign || c; var m = c.media || {}; if (!m.filename || !m.userId) return null; var f = String(m.filename); return 'https://humanchat.net/uploads/media/' + m.userId + '/' + f.slice(0, 2) + '/' + f.slice(2, 4) + '/' + f; });
-    }).then(function (u) {
-      if (!u || !sh.classList.contains('on') || feDone) return;
-      function go() {
-        feDone = true;
-        var es = sh.querySelector('.ctl-es'); if (es) es.style.setProperty('display', 'none', 'important');
-        try { W.speechSynthesis && W.speechSynthesis.cancel(); } catch (e) {}
-        var el = D.createElement('div'); el.className = 'ctl-fe';
-        var wide = W.innerWidth >= 900;
-        el.style.cssText = 'position:fixed;z-index:2147483600;bottom:0;' + (wide ? 'left:max(8px,calc(50% - 560px));width:260px;' : 'left:4px;width:42vw;max-width:220px;') + 'pointer-events:auto;transition:opacity .45s,transform .45s;opacity:0;transform:translateY(14px)';
-        var x = D.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close Esther'); x.textContent = '\u00d7';
-        x.style.cssText = 'position:absolute;top:4px;right:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:700 20px/40px Inter,sans-serif;cursor:pointer';
-        el.appendChild(x); D.body.appendChild(el);
-        fe = { el: el, pl: null };
-        D.documentElement.classList.add('ct-esther-talk'); document.documentElement.classList.add('ct-esther-talk');
-        requestAnimationFrame(function () { el.style.opacity = '1'; el.style.transform = 'none'; });
-        fe.pl = W.ctHbAlpha(u, el, { height: wide ? '62vh' : '46vh', onEnd: function () { setTimeout(feStop, 500); } });
-        x.addEventListener('click', feStop);
+    var C1 = '/assets/esther/posts-1.mp4', C2 = '/assets/esther/posts-2.mp4', VO = '/assets/esther/posts-voice.mp3';
+    W.fetch(C1, { method: 'HEAD' }).then(function (r) { if (!r.ok) throw 0; return W.fetch(VO, { method: 'HEAD' }).then(function (a) { return a.ok; }); }).then(function (hasVo) {
+      if (!sh.classList.contains('on') || feDone) return;
+      feDone = true;
+      var es = sh.querySelector('.ctl-es');
+      var wide = W.innerWidth >= 900;
+      var el = D.createElement('div'); el.className = 'ctl-fe';
+      el.style.cssText = 'position:fixed;z-index:2147483600;bottom:0;' + (wide ? 'left:max(0px,calc(50% - 700px));width:420px;height:62vh;' : 'left:-10vw;width:70vw;max-width:380px;height:44vh;') + 'pointer-events:auto;transition:opacity .45s,transform .45s;opacity:0;transform:translateY(14px)';
+      var cv = D.createElement('canvas'); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain';
+      var x = D.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close Esther'); x.textContent = '\u00d7';
+      x.style.cssText = 'position:absolute;top:2px;right:18%;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:700 20px/40px Inter,sans-serif;cursor:pointer';
+      el.appendChild(cv); el.appendChild(x); D.body.appendChild(el);
+      var cx = cv.getContext('2d', { willReadFrequently: true });
+      var v = D.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = C1;
+      var au = hasVo ? new W.Audio(VO) : null;
+      var raf = 0, clip = 1, vEnd = false, aEnd = !au;
+      fe = { el: el, pl: { stop: function () { W.cancelAnimationFrame(raf); try { v.pause(); } catch (e) {} try { au && au.pause(); } catch (e) {} } } };
+      if (es && hasVo) es.style.setProperty('display', 'none', 'important');
+      D.documentElement.classList.add('ct-esther-talk'); document.documentElement.classList.add('ct-esther-talk');
+      function draw() {
+        raf = W.requestAnimationFrame(draw);
+        if (v.readyState < 2 || !v.videoWidth) return;
+        var vw = v.videoWidth, vh = v.videoHeight;
+        /* crop to her: the middle 60% of the frame (room for her arms), full height */
+        var sx = Math.round(vw * 0.20), sw = Math.round(vw * 0.60);
+        if (cv.width !== sw) { cv.width = sw; cv.height = vh; }
+        cx.drawImage(v, sx, 0, sw, vh, 0, 0, sw, vh);
+        var d = cx.getImageData(0, 0, sw, vh), p = d.data;
+        for (var k = 0; k < p.length; k += 4) {
+          var r = p[k], g = p[k + 1], b = p[k + 2], m = g - (r > b ? r : b);
+          if (m > 40) p[k + 3] = 0;
+          else if (m > 12) { p[k + 3] = Math.round(255 * (40 - m) / 28); p[k + 1] = r > b ? r : b; }
+          else if (m > 0) p[k + 1] = (r > b ? r : b) + (m >> 1);
+        }
+        cx.putImageData(d, 0, 0);
       }
-      if (W.ctHbAlpha) go(); else { var sc = D.createElement('script'); sc.src = '/assets/ct-hbalpha.js?v=1'; sc.onload = go; D.head.appendChild(sc); }
+      function done() { if (vEnd && aEnd) setTimeout(feStop, 400); }
+      v.addEventListener('ended', function () { if (clip === 1) { clip = 2; v.src = C2; v.play().catch(function () {}); } else { vEnd = true; done(); } });
+      if (au) au.addEventListener('ended', function () { aEnd = true; done(); });
+      try { W.speechSynthesis && hasVo && W.speechSynthesis.cancel(); } catch (e) {}
+      requestAnimationFrame(function () { el.style.opacity = '1'; el.style.transform = 'none'; });
+      v.play().catch(function () {}); if (au) au.play().catch(function () { aEnd = true; });
+      draw();
+      x.addEventListener('click', feStop);
     }).catch(function () {});
   }
   function typeLine(el, cur) {

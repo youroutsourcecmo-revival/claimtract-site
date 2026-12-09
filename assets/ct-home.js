@@ -461,7 +461,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ;(function(){if(window.__ctSnaps||document.querySelector('script[src*="ct-snaps.js"]'))return;var s=document.createElement('script');s.src='/assets/ct-snaps.js?v=1207b';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
 /* sample site only: the "3 free posts" lip, its sheet and the app takeover (Ezekiel Dec 8) */
-;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1209a';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
+;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1209b';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
 /* desktop mouse-over law (Ezekiel Dec 8): every tap target lifts a little, gets a soft shadow and a gold ring; prose links get a gold underline. Mouse only, so phones never stick; reduced motion = color only. */
 ;(function(){if(document.getElementById('ct-hover-law')||/^\/free\//.test(location.pathname))return;var z=document.createElement('style');z.id='ct-hover-law';z.textContent='@media (hover:hover) and (pointer:fine){'+
