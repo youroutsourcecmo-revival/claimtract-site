@@ -230,7 +230,7 @@
       '</div>' +
       '<div class="ctl-toast">Sample. In your app, this goes out with one tap.</div>' +
       '<button type="button" class="ctl-pv" aria-label="Open the ClaimTract app"><span class="ctl-ph"><span class="ctl-scr"><img src="/assets/ct-shield.png" alt="" width="220" height="240"><img class="wm" src="/assets/ct-wordmark.png" alt="" width="900" height="96"></span></span></button>' +
-      '<button type="button" class="ctl-lip2"><span>You talk. The freemium app writes it all. See how.</span><i aria-hidden="true">&#8594;</i></button>';
+      '<button type="button" class="ctl-lip2"><span>You talk. The app writes it all. See how.</span><i aria-hidden="true">&#8594;</i></button>';
 
     var trk = sheet.querySelector('.ctl-trk'), tabs = sheet.querySelectorAll('.ctl-tabs button'), dots = sheet.querySelectorAll('.ctl-dots i'), cur = 0;
     function go(i) { i = Math.max(0, Math.min(3, i)); trk.scrollTo({ left: i * (trk.clientWidth + 10), behavior: RM ? 'auto' : 'smooth' }); mark(i); }
