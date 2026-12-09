@@ -2,7 +2,7 @@
    the one-tap certified policy request letter (K275, a draft he sends himself); a camera photo on the wrench report (K296). Nothing here posts or sends. */
 (function(){
   'use strict';
-  if(typeof V==='undefined'||typeof api!=='function')return;
+  var C_=window.__ct;if(!C_||!C_.V||!C_.apiRaw)return;/* Dec 9: the app's internals are private; reach them through window.__ct */var V=C_.V,api=function(){return C_.apiRaw.apply(null,arguments)},top=function(t){return C_.top(t)},toast=function(a,b){C_.toast(a,b)};
   function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
   function say(t,d){if(typeof toast==='function')toast(t,d||'')}
   var css=document.createElement('style');css.textContent=
@@ -11,7 +11,7 @@
    '.lk input,.lk select{width:100%;box-sizing:border-box;border:1px solid var(--ln,#2A2E36);background:transparent;color:inherit;border-radius:10px;padding:9px 10px;font:14px Inter;margin-top:6px}.lk pre{white-space:pre-wrap;font:13px/1.45 Inter;background:var(--cd,#16191E);border:1px solid var(--ln,#2A2E36);border-radius:12px;padding:10px;margin:8px 0}'+
    '.wrcam{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln,#2A2E36);background:transparent;color:inherit;border-radius:99px;padding:7px 12px;font:700 12px Inter;cursor:pointer;margin:6px 6px 0 0}.wrcam img{width:22px;height:22px;border-radius:5px;object-fit:cover}@media(min-width:760px){.lk{max-width:680px}}';
   document.head.appendChild(css);
-  function paint(v,fn){if(typeof cur!=='undefined'&&cur&&cur.dataset.v===v){var s=cur.querySelector('.lk');if(s)s.innerHTML=fn()}}
+  function paint(v,fn){if(C_.curEl()&&C_.curEl().dataset.v===v){var s=C_.curEl().querySelector('.lk');if(s)s.innerHTML=fn()}}
   var NAMES={facebook:'Facebook',instagram:'Instagram',google_business:'Google Business Profile'};
 
   /* ---- K190 + K292: Social */

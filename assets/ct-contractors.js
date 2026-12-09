@@ -2,7 +2,7 @@
    and the light link + referral card for the one she picked. She always picks; he never sends anything from here (he copies the card). */
 (function(){
   'use strict';
-  if(typeof V==='undefined'||typeof api!=='function')return;
+  var C_=window.__ct;if(!C_||!C_.V||!C_.apiRaw)return;/* Dec 9: the app's internals are private; reach them through window.__ct */var V=C_.V,api=function(){return C_.apiRaw.apply(null,arguments)},top=function(t){return C_.top(t)},toast=function(a,b){C_.toast(a,b)};
   var D={mine:[],shared:[],claims:[],claim:null,view:null,adding:false,trade:'',picked:{},card:null,loaded:0};
   var TRADES=['roofing','plumbing','water','electrical','hvac','drywall','flooring','windows and doors','tree','fence','general'];
   function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
@@ -19,7 +19,7 @@
       if(a[0]&&a[0].__s===200){D.mine=a[0].mine||[];D.shared=a[0].shared||[];D.view='ok'}else if(a[0]&&a[0].__s===403)D.view='pro';else D.view='err';
       if(a[1]&&a[1].ok)D.claims=a[1].claims||[];paint()})}
   function loadClaim(id){return api('GET','/api/app/contractors/claims/'+encodeURIComponent(id)+'.json').then(function(j){D.claim=j&&j.ok?Object.assign({id:id},j):{id:id,err:true};paint()})}
-  function paint(){if(typeof cur!=='undefined'&&cur&&cur.dataset.v==='contractors'){var s=cur.querySelector('.ctc');if(s)s.innerHTML=body()}}
+  function paint(){if(C_.curEl()&&C_.curEl().dataset.v==='contractors'){var s=C_.curEl().querySelector('.ctc');if(s)s.innerHTML=body()}}
 
   function body(){if(D.view==='pro')return '<div class="card" style="padding:14px"><b style="display:block;margin-bottom:6px">Your contractor list</b><p class="s" style="margin:0 0 10px">Offer homeowners up to three contractors you trust, and she picks. Contractors get a light link with no app to send you photos, files and voice notes.</p><button class="cta" data-go="plans">See Pro</button></div>';
     if(!D.view)return '<p class="s">Loading...</p>';

@@ -2,7 +2,7 @@
    (licensed adjusters only, recorded facts, never a prediction), recording how a claim got paid, and his private page ideas. */
 (function(){
   'use strict';
-  if(typeof V==='undefined'||typeof api!=='function')return;
+  var C_=window.__ct;if(!C_||!C_.V||!C_.apiRaw)return;/* Dec 9: the app's internals are private; reach them through window.__ct */var V=C_.V,api=function(){return C_.apiRaw.apply(null,arguments)},top=function(t){return C_.top(t)},toast=function(a,b){C_.toast(a,b)};
   var S={own:null,tab:'course',q:'',res:null,lesson:null,carriers:null,carrier:null,status:null,ideas:null,claims:[],msg:'',corr:false};
   var B='/api/app/sophia/';
   function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
@@ -15,7 +15,7 @@
    '.crs .ls{white-space:pre-wrap;font-size:14px;line-height:1.5}.crs .tg{font:800 10px Inter;padding:2px 7px;border-radius:99px;background:rgba(245,165,36,.18);color:#F5A524}.crs .nt{font-size:11px;color:var(--mu,#A9AEB7);margin:8px 2px}'+
    '.crs .bar{height:8px;border-radius:99px;background:#F5A524;margin-top:4px}@media(min-width:760px){.crs{max-width:720px}}';
   document.head.appendChild(css);
-  function paint(){if(typeof cur!=='undefined'&&cur&&cur.dataset.v==='svcourse'){var s=cur.querySelector('.crs');if(s)s.innerHTML=body()}}
+  function paint(){if(C_.curEl()&&C_.curEl().dataset.v==='svcourse'){var s=C_.curEl().querySelector('.crs');if(s)s.innerHTML=body()}}
   function deny(j){return j&&(j.__s===403||j.__s===402)?(j.error||'This is for licensed adjusters.'):null}
 
   function body(){var t=S.tab,h='<div class="seg">'+[['course','Course'],['carriers','Carrier records'],['outcome','Record a result'],['ideas','My page ideas']].concat(S.own?[['owner','Your review']]:[]).map(function(x){return '<span data-cst="'+x[0]+'" class="'+(t===x[0]?'on':'')+'">'+x[1]+'</span>'}).join('')+'</div>';

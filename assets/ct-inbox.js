@@ -2,7 +2,7 @@
    Inbox opens from Activity. Nothing here sends: "Reply" fills his own Messages or Mail with the words. */
 (function(){
   'use strict';
-  if(typeof V==='undefined'||typeof api!=='function')return;
+  var C_=window.__ct;if(!C_||!C_.V||!C_.apiRaw)return;/* Dec 9: the app's internals are private; reach them through window.__ct */var V=C_.V,api=function(){return C_.apiRaw.apply(null,arguments)},top=function(t){return C_.top(t)},toast=function(a,b){C_.toast(a,b)};
   var IB={items:[],replies:[],loaded:0,open:null,edit:null},FA=null,TR=null,ES=null,ESO=false;
   function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
   function say(t,d){if(typeof toast==='function')toast(t,d||'')}
@@ -23,7 +23,7 @@
     return Promise.all([api('GET','/api/app/inbox'),api('GET','/api/app/followup-auto'),api('GET','/api/app/team-routing'),api('GET','/api/app/esther-contact')]).then(function(a){ES=a[3]&&a[3].__s===200?a[3]:null;
       if(a[0]&&a[0].__s===200){IB.items=a[0].items||[];IB.replies=a[0].replies||[]}
       FA=a[1]&&a[1].__s===200?a[1]:null;TR=a[2]&&a[2].__s===200?a[2]:null;repaint()})}
-  function repaint(){if(typeof cur!=='undefined'&&cur&&cur.dataset.v==='inbox'){var s=cur.querySelector('.ibx');if(s)s.innerHTML=body()}}
+  function repaint(){if(C_.curEl()&&C_.curEl().dataset.v==='inbox'){var s=C_.curEl().querySelector('.ibx');if(s)s.innerHTML=body()}}
   function newCount(){return IB.items.filter(function(i){return i.untouched}).length}
 
   function body(){var h='<div class="grid"><div>';
