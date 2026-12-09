@@ -297,10 +297,10 @@
   function guessKind(l) { l = String(l || '').toLowerCase(); var k = ['roof', 'water', 'wind', 'hurricane', 'fire', 'mold', 'flood', 'lightning', 'theft']; for (var i = 0; i < k.length; i++) if (l.indexOf(k[i]) >= 0) return k[i]; return /leak|pipe|plumb/.test(l) ? 'plumbing leak' : ''; }
   /* in a SAMPLE binder's flow, anything that would write or send is a toast (ct-samples.js guards [data-smprow]); reading, tabs and Back stay live */
   function btn(o) { o = o || {}; var pro = isPro();
-    return '<button type="button" class="ctcc" data-ctcontent data-smpok data-bid="' + esc(o.id) + '" data-bfirst="' + esc(o.first || '') + '" data-blabel="' + esc(o.label || '') + '" data-btown="' + esc(o.town || '') + '"' + (o.sample ? ' data-bsmp="1"' : '') + '>Turn this claim into content' + (pro ? '' : ' <span class="ctccr">&#128081; PRO</span>') + '</button>'; }
+    return '<button type="button" class="ctcc" data-ctcontent data-smpok data-bid="' + esc(o.id) + '" data-bfirst="' + esc(o.first || '') + '" data-blabel="' + esc(o.label || '') + '" data-btown="' + esc(o.town || '') + '"' + (o.sample ? ' data-bsmp="1"' : '') + '>Turn this claim into content' + (pro ? '' : ' <span class="ctccr" aria-label="Pro">&#128081;</span>') + '</button>'; }
   var css2 = document.createElement('style');
   css2.textContent = '#cex{--bg:#F6F6F2;--tx:#111;--cd:#fff;--ln:#E6E6E0;--mu:#6B6F78;background:#F6F6F2;color:#111}#cex .cxx,#cex .cxh b{color:#111}#cex .cxs{position:static;inset:auto;z-index:auto;display:inline-block}' + /* another screen's .cxs is a full-screen layer; keep the status pills small */
-    '.ctcc{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin:8px 0 2px;border:0;border-radius:11px;background:#F5A524;color:#111;font:800 13px Inter,system-ui,sans-serif;cursor:pointer;padding:0 12px}.ctcc .ctccr{font:800 11px/1 Inter,system-ui;background:#111;color:#F5A524;border-radius:6px;padding:4px 6px}';
+    '.ctcc{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin:8px 0 2px;border:0;border-radius:11px;background:#F5A524;color:#111;font:800 13px Inter,system-ui,sans-serif;cursor:pointer;padding:0 12px}.ctcc .ctccr{display:inline-block;font-size:17px;line-height:1;white-space:nowrap;vertical-align:-2px}';
   document.head.appendChild(css2);
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-ctcontent]') : null; if (!b) return; e.preventDefault(); e.stopPropagation();

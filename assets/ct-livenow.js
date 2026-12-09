@@ -20,8 +20,8 @@
     '.lnw .lnt.h3{background:#E5484D}.lnw .lnt.h2{background:#E58A00}.lnw .lnr .lntx{flex:1;min-width:0}.lnw .lnr .lntx b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;font-size:13px;white-space:normal;overflow:hidden;overflow-wrap:anywhere}' +
     '.lnw .lnr .lntx small{display:block;font-size:13px;line-height:1.25;color:var(--mu);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.lnw .lnask{color:#E5484D;font-weight:700}' +
     '.lnw .lnr .lnt{grid-area:t;justify-self:center}.lnw .lnr .lntx{grid-area:x}.lnw .lnr time{grid-area:m;justify-self:center;font-size:13px;line-height:1.1;color:var(--mu)}.lnw .lne{font-size:13px;color:var(--mu);padding:2px 0 4px}' +
-    '.lnw .lnp{margin-top:8px;font-size:13px;color:var(--mu);display:flex;gap:8px;align-items:center}.lnw .lnp button{margin-left:auto;white-space:nowrap;border:0;border-radius:9px;padding:4px 10px;background:#F5A524;color:#111;font:800 13px Inter,system-ui;cursor:pointer}' +
-    '.lnw .lnl{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:13px}.lnw .lncf{font-size:13px;color:var(--mu);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.lnw div.lncf{padding:0 0 6px}.lnw .lnh small,.lnw .lnr .lntx b,.lnw .lnr .lntx small,.lnw .lnr time,.lnw .lnl,.lnw .lne,.lnw .lncb,.lnw .lncb .lntx small,.lnw .lncb a,.lnw .lncb button,.lnw .lnp,.lnw .lnp button{font-size:13px}.lnw .lnr .lnt{font-size:13px;letter-spacing:.02em;padding:3px 6px}.lnw .lnl a{margin-left:auto;color:inherit;font-weight:800;text-decoration:none;border:1px solid var(--ln);border-radius:9px;padding:5px 9px}' +
+    '.lnw .lnp{margin-top:8px;font-size:13px;color:var(--mu);display:flex;gap:8px;align-items:center}.lnw .lnp button{margin-left:auto;white-space:nowrap;border:0;border-radius:9px;min-width:40px;min-height:40px;padding:0;background:none;color:inherit;font:400 18px/1 sans-serif;cursor:pointer}' +
+    '.lnw .lnl{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:13px}.lnw .lncf{font-size:13px;color:var(--mu);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.lnw div.lncf{padding:0 0 6px}.lnw .lnh small,.lnw .lnr .lntx b,.lnw .lnr .lntx small,.lnw .lnr time,.lnw .lnl,.lnw .lne,.lnw .lncb,.lnw .lncb .lntx small,.lnw .lncb a,.lnw .lncb button,.lnw .lnp{font-size:13px}.lnw .lnp button{font-size:18px}.lnw .lnr .lnt{font-size:13px;letter-spacing:.02em;padding:3px 6px}.lnw .lnl a{margin-left:auto;color:inherit;font-weight:800;text-decoration:none;border:1px solid var(--ln);border-radius:9px;padding:5px 9px}' +
     '.lnsh{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}' +
     '.lnsh .lnbx{background:var(--bg,#F6F5F1);color:inherit;width:100%;max-width:560px;max-height:88vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}' +
     '@media (min-width:700px){.lnsh{align-items:center}.lnsh .lnbx{border-radius:18px;max-height:80vh}}' +
@@ -72,12 +72,12 @@
     var cb = LN.callbacks || [];
     if (cb.length) h += cb.map(function (c) { return '<div class="lncb"><div class="lntx"><b>Call back' + (c.who ? ': ' + esc(c.who) : '') + '</b><small>' + esc(c.phone || 'She asked for you; her number comes when she leaves it') + ' · asked ' + ago(c.mins) + (c.reminded ? ' · reminded at 8 a.m.' : '') + '</small></div>' + (c.phone ? '<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, '')) + '">Call</a>' : '') + '<button data-lncb="' + esc(c.sid) + '">Called back</button></div>'; }).join('');
     if (smp && window.ctSample) h += '<div class="lne">' + sg + 'A sample homeowner so you can see how it works. ' + window.ctSample.what() + '</div>';
-    if (!pro) h += '<div class="lnp"><span>On Pro you see who it is, everything she did, and you can join her chat.</span><button data-lnup>&#128081; Pro</button></div>';
+    if (!pro) h += '<div class="lnp"><span>On Pro you see who it is, everything she did, and you can join her chat.</span><button data-lnup aria-label="See Pro">&#128081;</button></div>';
     el.innerHTML = h + '</div>';
   }
   function load() {
     if (!real()) return;
-    api('GET', '/api/app/live-now.json').then(function (j) { if (j && j.ok) { LN = j; draw(); alarm(); } }).catch(function () {});
+    api('GET', '/api/app/live-now.json').then(function (j) { if (j && j.ok) { LN = j; window.__ctLN = j; try { window.dispatchEvent(new Event('ct-ln')); } catch (x) {} draw(); alarm(); } }).catch(function () {});
   }
   // ---- her timeline (Pro)
   function openSheet(sid) {

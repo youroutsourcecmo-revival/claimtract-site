@@ -30,7 +30,7 @@
     '.cbw .cbta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:13px}.cbw .cbta span{flex:1 1 100%;color:var(--mu)}.cbw .cbta button{min-height:40px;border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:10px;padding:0 12px;font:700 13px Inter,system-ui;cursor:pointer}.cbw .cbta .pri{background:#F5A524;color:#111;border-color:#F5A524}' +
     '.cbw .cbta input{flex:1;min-width:0;height:40px;box-sizing:border-box;border:1px solid var(--ln);border-radius:10px;padding:0 10px;font:16px Inter,system-ui;background:var(--cd);color:inherit}' +
     '.cbw .cbtf{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.cbw .cbtf::-webkit-scrollbar{display:none}.cbw .cbtf>span{flex:none;font:700 13px Inter,system-ui;color:var(--mu)}' +
-    '.cbw .cbup{background:linear-gradient(160deg,#2A2210,#16181c);border:1px solid #6b5420;border-radius:16px;padding:10px 12px;margin:0 0 10px;color:#fff}.cbw .cbup p{margin:4px 0 2px;font-size:13.5px;line-height:1.45;color:#E6E8EB}.cbw .cbcr{margin-left:auto;font:800 13px Inter,system-ui;letter-spacing:.06em;color:#F5A524}.cbw .cbup .cbb .pri{background:#F5A524;border-color:#F5A524;color:#111}' +
+    '.cbw .cbup{background:linear-gradient(160deg,#2A2210,#16181c);border:1px solid #6b5420;border-radius:16px;padding:10px 12px;margin:0 0 10px;color:#fff}.cbw .cbup p{margin:4px 0 2px;font-size:13.5px;line-height:1.45;color:#E6E8EB}.cbw .cbcr{margin-left:auto;font-size:17px;line-height:1;white-space:nowrap}.cbw .cbup .cbb .pri{background:#F5A524;border-color:#F5A524;color:#111}' +
     '.cbw .ctsmq{min-height:40px;font-size:13px}.cbw .cbf{border-top:1px solid var(--ln);margin-top:8px;padding-top:8px}.cbw .cbf label{display:block;font-size:13px;color:var(--mu);margin-top:6px}';
   document.head.appendChild(css);
 
@@ -209,7 +209,7 @@
      Real: the server answers 403 for freemium. Demo: the demo's plan switch (freemium unless switched to Pro). */
   function freeAcct() { if (real()) return !pro; try { var p = window.__ct.state().plan; return !p || p === 'free'; } catch (e) { return false; } }
   function upHtml() {
-    return '<div class="cbup"><div class="cbh"><b>Claim binders</b><span class="cbcr">&#128081; PRO</span></div><p>Pro adds the claim binder. The day you take a claim, her chat with you becomes her claim binder: your messages, the timeline, her photos and letters, and photo requests she answers from home, on both phones. How many drive-backs for one picture would that save you?</p><div class="cbb"><button type="button" class="pri" data-go="plans" data-smpok>&#128081; See Pro</button></div></div>';
+    return '<div class="cbup"><div class="cbh"><b>Claim binders</b><span class="cbcr" aria-label="Pro">&#128081;</span></div><p>Pro adds the claim binder. The day you take a claim, her chat with you becomes her claim binder: your messages, the timeline, her photos and letters, and photo requests she answers from home, on both phones. How many drive-backs for one picture would that save you?</p><div class="cbb"><button type="button" class="pri" data-go="plans" data-smpok>&#128081; See Pro</button></div></div>';
   }
   function paint() {
     var h = host(); if (!h) return; if (L === null) { h.innerHTML = ''; return; }

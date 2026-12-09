@@ -4,7 +4,9 @@
       Shaped by the founder's real site (590 pages drew about 100 real views a day). Sample, never a promise. Once per card shown.
    2) Live chat card: a mini feed of sample homeowners. Every 6 to 9 seconds a new one slides in on top (typing),
       the one before shows what they did, and the oldest slides out. Always 3, and the count says 3.
-   3) Referrals card Share button: phone share sheet, or copies the link. */
+   3) Referrals card Share button: phone share sheet, or copies the link.
+   4) Dec 9 (founder): both cards are Pro. Freemium sees them with the crown (index.html ctCrown); real freemium accounts get the honest
+      live chat card (someone is on your site, no names) filled from Live now. */
 (function(){
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var K=2.6,EK=Math.exp(K)-1;
@@ -102,6 +104,16 @@
       var ns=document.querySelectorAll('[data-lcn]');for(var c=0;c<ns.length;c++)ns[c].textContent=ST.rows.length}
     setTimeout(tick,6000+Math.random()*3000)}
   setTimeout(tick,6000+Math.random()*3000);
+
+  /* ---------- Real accounts (Dec 9): the live chat card reads Live now. Freemium: only that someone is on the site, never a name. Pro: who, from where, about what. ---------- */
+  function rlcPro(){try{if(typeof window.ctPro==='function')return window.ctPro()}catch(e){}return !!(window.__ctLN&&window.__ctLN.pro)}
+  function rlcFill(){var L=window.__ctLN,cs=document.querySelectorAll('[data-rlc]');if(!cs.length)return;var live=(L&&L.live)||[],n=live.length,pro=rlcPro(),t,f;
+    if(!n){t='No one on your site right&nbsp;now';f='<div class="ctrl-e">When a homeowner arrives on your site, you see it here.</div>'}
+    else if(!pro){t='Someone is on your site right&nbsp;now';f='<div class="ctlc-b ctlc-nw"><span class="ctlc-a" style="background:#3A3F49">?</span><div><b>A homeowner is on your site</b><small><span>Pro shows who it is</span><time>now</time></small></div></div>'}
+    else{t='<b>'+n+'</b> '+(n===1?'homeowner':'homeowners')+' on your site right&nbsp;now';f=live.slice(0,3).map(function(r,j){var nm=r.who||(r.topic?String(r.topic).charAt(0).toUpperCase()+String(r.topic).slice(1):'A homeowner'),tp=r.who&&r.topic?r.topic:'',m=+r.mins||0;
+      return '<div class="ctlc-b'+(j===0?' ctlc-nw':'')+'"><span class="ctlc-a" style="background:'+POOL[j%POOL.length].k+'">'+esc(String(nm).charAt(0))+'</span><div><b>'+esc(nm)+(r.town?' <span>· '+esc(r.town)+'</span>':'')+(tp?' <em>'+esc(tp)+'</em>':'')+'</b><small><span>'+(r.asked?'Asked for you':r.photos?r.photos+' photo'+(r.photos>1?'s':''):'Reading your site')+'</span><time>'+(m<1?'now':m+'m')+'</time></small></div></div>'}).join('')}
+    var sig=n+'|'+pro+'|'+f;for(var i=0;i<cs.length;i++){var c=cs[i];if(c.__rlc===sig)continue;c.__rlc=sig;var tt=c.querySelector('[data-rlct]'),ff=c.querySelector('[data-rlcf]'),d=c.querySelector('.ctlc-d');if(tt)tt.innerHTML=t;if(ff)ff.innerHTML=f;if(d)d.classList.toggle('off',!n)}}
+  window.addEventListener('ct-ln',rlcFill);new MutationObserver(function(){if(document.querySelector('[data-rlc]'))rlcFill()}).observe(document.documentElement,{childList:true,subtree:true});
 
   /* Referral Share button: same share sheet the app uses elsewhere; falls back to copying the link. Never opens the card behind it. */
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-act="refshare"]');if(!b)return;e.preventDefault();e.stopPropagation();
