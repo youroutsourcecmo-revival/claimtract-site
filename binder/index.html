@@ -281,6 +281,10 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  function dial(v){if(SAMPLE&&D){status('Sample. On a real claim binder this '+(v?'starts a video call with ':'calls ')+D.adjuster.first+'.');return}if(!window.CTRTC||!D)return;show(false);window.CTRTC.sound.unlock();window.CTRTC.dial(AD,{video:v,name:D.adjuster.first,info:info})}
  $('call').onclick=function(){dial(false)};$('vcall').onclick=function(){dial(true)};
  setInterval(function(){if(document.hidden||!window.CTRTC||window.CTRTC.busy()||!D)return;cget('?'+QS).then(function(j){if(j&&j.ok&&j.incoming&&!window.CTRTC.busy())window.CTRTC.ring(AD,{call:j.incoming.call,kind:j.incoming.kind,offer:j.incoming.offer,name:D.adjuster.first,info:info})})},3000);
+ /* ?dial=1 (or dial=video): the homeowner tapped "Call <adjuster>" on a card (Dec 9). Once her claim is in, the call starts through the same
+    in-app call as the Call button; the flag comes off the address so a reload never calls again. Sample: the Call button's sample note. */
+ (function(){var dq=Q.get('dial');if(!dq)return;try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]dial=[^&]*/,'').replace(/^&/,'?')+location.hash)}catch(e){}
+  var n=0,t=setInterval(function(){if(++n>60)return clearInterval(t);if(!D||(!SAMPLE&&!window.CTRTC))return;clearInterval(t);dial(dq==='video')},250)})();
  load();setInterval(function(){if(!document.hidden&&!rec)load()},12000);
 })();
 </script>
