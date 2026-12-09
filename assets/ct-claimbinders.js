@@ -30,7 +30,7 @@
     '.cbw .cbta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:13px}.cbw .cbta span{flex:1 1 100%;color:var(--mu)}.cbw .cbta button{min-height:40px;border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:10px;padding:0 12px;font:700 13px Inter,system-ui;cursor:pointer}.cbw .cbta .pri{background:#F5A524;color:#111;border-color:#F5A524}' +
     '.cbw .cbta input{flex:1;min-width:0;height:40px;box-sizing:border-box;border:1px solid var(--ln);border-radius:10px;padding:0 10px;font:16px Inter,system-ui;background:var(--cd);color:inherit}' +
     '.cbw .cbtf{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.cbw .cbtf::-webkit-scrollbar{display:none}.cbw .cbtf>span{flex:none;font:700 13px Inter,system-ui;color:var(--mu)}' +
-    '.cbw .cbf{border-top:1px solid var(--ln);margin-top:8px;padding-top:8px}.cbw .cbf label{display:block;font-size:13px;color:var(--mu);margin-top:6px}';
+    '.cbw .ctsmq{min-height:40px;font-size:13px}.cbw .cbf{border-top:1px solid var(--ln);margin-top:8px;padding-top:8px}.cbw .cbf label{display:block;font-size:13px;color:var(--mu);margin-top:6px}';
   document.head.appendChild(css);
 
   /* Ezekiel Dec 9: an empty account shows two SAMPLE claim binders. One opens in full; nothing done in it is saved or sent. */
