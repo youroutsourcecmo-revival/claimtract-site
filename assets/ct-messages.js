@@ -165,6 +165,27 @@
     return h;
   }
   function refresh() { var el = (C.cur && document.querySelector('.view[data-v="' + C.cur() + '"] #tnpv')) || document.getElementById('tnpv'); if (!el || !C.cur) return; if (C.cur() === 'messages') el.innerHTML = view(); else if (C.cur() === 'thread') { el.innerHTML = tview(); var c = el.querySelector('.mtc'); if (c) c.scrollTop = c.scrollHeight; } }
+
+  /* Messages tab badge (Ezekiel Dec 9): a count of unread homeowner conversations on the Messages icon, on every screen. */
+  var bN = -1, bPoll = 0;
+  function bCount() { return (list || []).filter(function (t) { return t.unread && !(t._s && real()); }).length; }
+  function bPaint() {
+    var n = bCount();
+    document.querySelectorAll('.nav span[data-tab="messages"]').forEach(function (sp) {
+      var i = sp.querySelector('i.bd.mbd');
+      if (!n) { if (i) i.remove(); return; }
+      if (!i) { i = document.createElement('i'); i.className = 'bd mbd'; sp.appendChild(i); }
+      if (i.textContent !== String(n)) i.textContent = n > 99 ? '99+' : String(n);
+      i.setAttribute('aria-label', n + ' unread');
+    });
+    bN = n;
+  }
+  function bFetch() {
+    if (!real()) { if (!list) list = SAMPLE; bPaint(); return; }
+    raw('GET', '/api/app/messages').then(function (j) { if (j && j.ok && j.threads) { var keepS = (list || []).filter(function (t) { return t._s; }); list = j.threads.concat(j.threads.length ? [] : keepS); } bPaint(); }, function () {});
+  }
+  var bT = 0; new MutationObserver(function () { clearTimeout(bT); bT = setTimeout(bPaint, 60); }).observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(bFetch, 1500); bPoll = setInterval(function () { if (!document.hidden) bFetch(); }, 60000);
   C.reg('messages', 'Messages', view);
   C.reg('thread', 'Conversation', tview);
   document.addEventListener('click', function (e) {

@@ -75,6 +75,9 @@
   document.head.appendChild(css);
   function bar() {
     var ln = document.getElementById('lnow'), b = document.getElementById('mpbar');
+    /* Ezekiel Dec 9: Live / My people / My clients live on the Messages tab, not on Home */
+    if (b) { b.remove(); } ln && ln.parentNode && ln.parentNode.classList.remove('mp-mine');
+    return;
     if (!ln || !D || !D.pro) return;
     if (!b) {
       b = document.createElement('div'); b.id = 'mpbar'; b.className = 'mpt'; b.setAttribute('role', 'tablist');
