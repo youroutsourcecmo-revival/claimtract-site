@@ -165,7 +165,7 @@
      else at about 40% of the paragraphs; pillars get a second card at about 80%. Only between top-level blocks of the
      article body, so never inside a list, quote or table, and never right under the title. */
   /* Ezekiel Dec 9: the first screen of every check leads with the money, centered and prominent */
-  var HERO = { hidden: ['You may be owed money right now.', 'Take the 30-second check to see if you\'re owed money you don\'t know about.'], roof: ['Is your roof damage costing you money?', 'Take the 30-second roof check.'], water: ['Water damage you may be owed for?', 'Take the 30-second water check.'], letter: ['Got a letter from your insurance company?', 'Take the 30-second check to see what it may mean for you.'] };
+  var HERO = { hidden: ['You may be owed money right now.', 'Takes 30 seconds. Many homeowners find something they never knew was covered.'], roof: ['Is your roof damage costing you money?', 'Take the 30-second roof check.'], water: ['Water damage you may be owed for?', 'Take the 30-second water check.'], letter: ['Got a letter from your insurance company?', 'Take the 30-second check to see what it may mean for you.'] };
   var INL = { roof: '30-second roof check', water: '30-second water check', letter: '30-second letter check', hidden: '30-second check: claims you didn\'t know you had' };
   function normCheck(c) {
     if (!c || !Array.isArray(c.steps) || !c.steps.length) return null;

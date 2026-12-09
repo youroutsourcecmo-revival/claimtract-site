@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- North Star 9dl (note 20261204-1416). DRAFT: the homeowner's page with the chat as home and the claim binder pulled down over it. Not published.
-     Needs scripts/go/binder-story/story.js on the server. Share and Ask Esther: note 1416 and 9do. -->
+<!-- The one approved claim binder (Ezekiel Dec 9: "We only have one approved claim binder, and that is the one directly attached to the chat").
+     The homeowner's page: the chat with the adjuster is home, the claim binder pulls down over it. Opened from her chat (/<slug>/card/) once her adjuster takes the claim.
+     ?c=sample shows a SAMPLE of it (sales page, sample adjuster page): nothing is sent or saved. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -10,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="My claim binder">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Your binder</title>
+<title>Your claim binder</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -87,7 +88,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 </head>
 <body>
 <div class="app">
- <header class="hd"><div class="who"><b><span id="gl" aria-hidden="true" style="display:none"></span><span id="nm">Your binder</span></b><small id="sub" data-user></small></div><button type="button" id="cbk">Call back</button><button type="button" id="call">Call</button><button type="button" id="vcall">Video</button></header>
+ <header class="hd"><div class="who"><b><span id="gl" aria-hidden="true" style="display:none"></span><span id="nm">Your claim binder</span></b><small id="sub" data-user></small></div><button type="button" id="cbk">Call back</button><button type="button" id="call">Call</button><button type="button" id="vcall">Video</button></header>
  <button type="button" id="grab" aria-expanded="false" aria-controls="binder">Claim binder</button>
  <div class="stage" id="stage">
   <main id="talk" aria-live="polite"></main>
@@ -115,10 +116,41 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  'use strict';
  var $=function(i){return document.getElementById(i)},Q=new URLSearchParams(location.search),C=Q.get('c')||'',K=Q.get('k')||'';
  var QS='c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K),D=null,S=null,isOpen=false,off=false,rec=null;
+ /* ---------- SAMPLE (?c=sample): the same binder with made-up data. Nothing is sent or saved. */
+ var SAMPLE=C==='sample',SCUR='sample',SD=null,SS=null,SCL=null,SCT=null;
+ if(SAMPLE){(function(){var n=Date.now(),t=function(h){return new Date(n-h*36e5).toISOString()};
+  SCL={'sample':{title:'Roof leak',carrier:'Sample Mutual',number:'SM-0000001',loss_date:'Nov 18',stands:'Letter of representation sent. The insurance adjuster comes Friday at 1.'},
+   'sample-kit':{title:'Kitchen water',carrier:'Sample Mutual',number:'SM-0000002',loss_date:'Nov 18',stands:'Waiting on one photo from under the sink.'},
+   'sample-ac':{title:'A/C',carrier:'Sample Mutual',number:'SM-0000003',loss_date:'Nov 18',stands:'HVAC tech report requested.'}};
+  SD={ok:true,id:'sample',name:'Jane',adjuster:{name:'Cedric Moore',first:'Cedric',phone:'4075550142',slug:'cedric-moore',photo:'/assets/cedric-headshot.jpg'},claim:SCL.sample,
+   timeline:[{id:1,who:'assistant',kind:'msg',text:'Tell me what happened with your roof.',at:t(98)},{id:2,who:'homeowner',kind:'msg',text:'Water comes through my bedroom ceiling every time it rains.',at:t(97.9)},
+    {id:3,who:'assistant',kind:'msg',text:'What did you do about it?',at:t(97.8)},{id:4,who:'homeowner',kind:'msg',text:'Put a bucket down and had a roofer put a tarp on.',at:t(97.7)},
+    {id:5,who:'homeowner',kind:'photo',ref:'p1',text:'Photo of the bedroom ceiling',at:t(97.6)},
+    {id:6,who:'adjuster',kind:'msg',text:'Jane, I looked at your pictures. I would like to see it in person. Does Wednesday between 10 and noon work?',at:t(96)},
+    {id:7,who:'homeowner',kind:'msg',text:'Yes, Wednesday works.',at:t(95.5)},
+    {id:8,who:'system',kind:'event',text:'Claim binder created',at:t(95)},
+    {id:9,who:'adjuster',kind:'msg',text:'This is your claim binder. Pull it down from the top any time to see where your claim stands.',at:t(95)},
+    {id:10,who:'system',kind:'event',text:'Cedric inspected and took 3 claims: roof, kitchen and A/C',at:t(30)},
+    {id:11,who:'adjuster',kind:'msg',text:'One more picture would help with your kitchen claim.',at:t(1)},
+    {id:12,who:'adjuster',kind:'request',ref:1,text:'Open the cabinet under the sink and take a picture pointing up at the bottom of the sink.',at:t(1)}],
+   photos:[{id:'p1',at:t(97.6),who:'homeowner',url:'/assets/bg/bg-roof-table.jpg'}],letters:[{id:'l1',at:t(29),who:'adjuster',url:'/free/app/sample-doc.html'}],
+   requests:[{id:1,status:'open'}],request:{id:1},calls:[{who:'Sample Mutual claims line',notes:'Three claims opened, one desk adjuster for all',at:t(28)}],
+   items:[{room:'Bedroom',item:'Ceiling drywall',notes:'Stained and soft near the light',at:t(29)}],voice_notes:[]};
+  SS={ok:true,stories:[],scans:[{id:'l1',label:'Letter of representation',state:'done'}],permission:{on:true,text:'Cedric may share my story with my name and address taken out.'}};
+  SCT={ok:true,trade:'roofing',words:'Cedric suggests these. You choose.',cards:[{name:'Marsh Point Roofing',trade:'Roofing',city:'Orlando',ref:'a'},{name:'Dry Fast Restoration',trade:'Water cleanup',city:'Winter Park',ref:'b'}]};
+  var bn=document.createElement('div');bn.textContent='SAMPLE claim binder. Nothing here is real, and nothing is sent.';
+  bn.style.cssText='flex:none;background:#F5A524;color:#111;font:700 13px/1.3 Inter,system-ui,sans-serif;text-align:center;padding:5px 10px';
+  var ap=document.querySelector('.app');ap.insertBefore(bn,ap.firstChild)})()}
+ function smpSaid(){setTimeout(function(){status('Sample. Nothing was sent.')},60)}
+ function smp(path,opt){var p=String(path).split('?')[0],isPost=!!(opt&&opt.method==='POST');
+  if(!isPost)return p==='/api/binder/claim'?SD:p==='/api/binder/story'?SS:{ok:true};
+  if(p==='/api/binder/claim/msg'){try{var b=JSON.parse(opt.body||'{}');if(b.t)SD.timeline.push({id:Date.now(),who:'homeowner',kind:'msg',text:b.t,at:new Date().toISOString()})}catch(e){}}
+  if(p==='/api/binder/story/permission'){try{SS.permission.on=!!JSON.parse(opt.body||'{}').on}catch(e){}smpSaid();return SS}
+  smpSaid();return {ok:true}}
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function clock(iso){var d=new Date(iso),h=d.getHours();return ((h%12)||12)+':'+('0'+d.getMinutes()).slice(-2)+(h<12?' AM':' PM')}
  function day(iso){var d=new Date(iso);return d.toDateString()===new Date().toDateString()?'Today':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
- function api(path,opt){return fetch(path,opt).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j=j||{};j.__s=r.status;return j})}).catch(function(){return {ok:false,__s:0}})}
+ function api(path,opt){if(SAMPLE)return Promise.resolve(smp(path,opt));return fetch(path,opt).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j=j||{};j.__s=r.status;return j})}).catch(function(){return {ok:false,__s:0}})}
  function post(p,b){return api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({c:C,k:K},b||{}))})}
  function tell(id,t){var e=$(id);e.textContent=t||'';e.hidden=!t}
  function status(t){tell(isOpen?'note':'say',t);if(isOpen)size()}
@@ -139,12 +171,12 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  window.addEventListener('resize',size);
 
  /* ---------- claim tabs: only claims this phone has already opened with their own links, same adjuster */
- function claims(){var list=[];try{list=JSON.parse(localStorage.getItem('ct_cbs')||'[]')}catch(e){}if(!Array.isArray(list))list=[];
+ function claims(){if(SAMPLE)return [{c:'sample',title:'Roof leak'},{c:'sample-kit',title:'Kitchen water'},{c:'sample-ac',title:'A/C'}];var list=[];try{list=JSON.parse(localStorage.getItem('ct_cbs')||'[]')}catch(e){}if(!Array.isArray(list))list=[];
   var me={c:C,k:K,title:D.claim.title,adj:D.adjuster.slug},i=list.map(function(x){return x&&x.c}).indexOf(C);if(i<0)list.push(me);else list[i]=me;
   list=list.filter(Boolean).slice(-8);try{localStorage.setItem('ct_cbs',JSON.stringify(list));localStorage.setItem('ct_cb',JSON.stringify({c:C,k:K}))}catch(e){}
   return list.filter(function(x){return x.adj===D.adjuster.slug})}
- function paintTabs(){var l=claims();$('tabs').hidden=l.length<2;$('tabs').innerHTML=l.length<2?'':l.map(function(x){var t=String(x.title||'Claim');return '<button type="button" data-c="'+esc(x.c)+'" data-k="'+esc(x.k)+'"'+(x.c===C?' class="on" aria-current="true"':'')+' aria-label="'+esc(t)+'">'+esc(t.length>14?t.slice(0,13)+'…':t)+'</button>'}).join('')}
- $('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b||b.getAttribute('data-c')===C)return;location.search='?c='+encodeURIComponent(b.getAttribute('data-c'))+'&k='+encodeURIComponent(b.getAttribute('data-k'))+'&open=1'});
+ function paintTabs(){var l=claims();$('tabs').hidden=l.length<2;$('tabs').innerHTML=l.length<2?'':l.map(function(x){var t=String(x.title||'Claim');return '<button type="button" data-c="'+esc(x.c)+'" data-k="'+esc(x.k)+'"'+(x.c===(SAMPLE?SCUR:C)?' class="on" aria-current="true"':'')+' aria-label="'+esc(t)+'">'+esc(t.length>14?t.slice(0,13)+'…':t)+'</button>'}).join('')}
+ $('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b&&SAMPLE){SCUR=b.getAttribute('data-c');SD.claim=SCL[SCUR]||SD.claim;$('sub').textContent=SD.claim.title;paintTabs();paintBinder();return}if(!b||b.getAttribute('data-c')===C)return;location.search='?c='+encodeURIComponent(b.getAttribute('data-c'))+'&k='+encodeURIComponent(b.getAttribute('data-k'))+'&open=1'});
 
  function row(text,at){return '<div class="it"><span data-user>'+esc(text)+'</span>'+(at?'<time>'+esc(day(at))+'</time>':'')+'</div>'}
  function paintBinder(){if(!D)return;var f=D.claim,top=$('inside').scrollTop;
@@ -179,12 +211,12 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   D.timeline.forEach(function(m){var d=day(m.at);if(d!==last){h+='<div class="day">'+esc(d)+'</div>';last=d}h+=(m.kind==='voice_note'?vbubble(m):bubble(m,reqs))});
   h=h||'<div class="day">No messages</div>';if(h===drawn)return;var p=$('talk'),end=!drawn||p.scrollHeight-p.scrollTop-p.clientHeight<80;drawn=h;p.innerHTML=h;if(end)p.scrollTop=p.scrollHeight}
 
- function ctrLoad(){fetch('/api/binder/contractors?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)).then(function(r){return r.json()}).then(function(j){var el=document.getElementById('ctrc');if(!el||!j||!j.ok)return;var e=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
+ function ctrLoad(){(SAMPLE?Promise.resolve(SCT):fetch('/api/binder/contractors?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)).then(function(r){return r.json()})).then(function(j){var el=document.getElementById('ctrc');if(!el||!j||!j.ok)return;var e=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
  var h='<div style="font:800 13px Inter;margin:12px 0 4px">Contractors'+(j.trade?' for '+e(j.trade):'')+'</div><p style="font-size:13px;margin:0 0 8px;opacity:.75">'+e(j.words||'You choose.')+'</p>';
  h+=(j.cards||[]).map(function(c){return '<div style="border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:10px;margin-bottom:8px"><b>'+e(c.name)+'</b><div style="font-size:13px;opacity:.75">'+e([c.trade,c.city].filter(Boolean).join(' · '))+(c.label?' · '+e(c.label):'')+'</div>'+(c.tapped?'<div style="font-size:13px;margin-top:6px">'+(c.phone?'<a href="tel:'+e(c.phone)+'">'+e(c.phone)+'</a> ':'')+(c.email?'<a href="mailto:'+e(c.email)+'">'+e(c.email)+'</a>':'')+'</div>':'<div style="display:flex;gap:6px;margin-top:8px"><button type="button" data-ctrpick="'+e(c.ref)+'">I pick this one</button><button type="button" data-ctrpass="'+e(c.ref)+'">Not this one</button></div>')+'</div>'}).join('');
  h+='<details style="margin-top:4px"><summary style="font-size:13px;cursor:pointer">I have my own contractor</summary><input id="ctrown" placeholder="Name or company" style="width:100%;margin-top:6px"><button type="button" data-ctrown style="margin-top:6px">Save</button></details>';el.innerHTML=h})}
  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ctrpick],[data-ctrpass],[data-ctrown]');if(!b)return;var body={c:C,k:K},u;
- if(b.dataset.ctrpick){u='pick';body.ref=b.dataset.ctrpick}else if(b.dataset.ctrpass){u='pass';body.ref=b.dataset.ctrpass}else{u='own';body.name=(document.getElementById('ctrown')||{}).value||'';if(!body.name.trim())return}
+ if(SAMPLE){status('Sample. Nothing was sent.');return}if(b.dataset.ctrpick){u='pick';body.ref=b.dataset.ctrpick}else if(b.dataset.ctrpass){u='pass';body.ref=b.dataset.ctrpass}else{u='own';body.name=(document.getElementById('ctrown')||{}).value||'';if(!body.name.trim())return}
  fetch('/api/binder/contractors/'+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(){ctrLoad()})});
   var first=true;
  function load(){return Promise.all([api('/api/binder/claim?'+QS),api('/api/binder/story?'+QS)]).then(function(a){
@@ -228,14 +260,14 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  $('mic').onclick=function(){record('mic',story)};
  /* Share passes on the adjuster's own card, never her claim. Ask Esther opens her one chat with Esther (the adjuster sees all of it). */
  $('shr').onclick=function(){if(D&&window.CTBinderShare)window.CTBinderShare.share(navigator,location,D.adjuster.slug)};
- $('ask').onclick=function(){location.href='/api/binder/esther-answers?'+QS};
+ $('ask').onclick=function(){if(SAMPLE){status('Sample. On a real claim binder this opens Esther, who answers questions about the claim.');return}location.href='/api/binder/esther-answers?'+QS};
  $('voice').onclick=function(){record('voice',voice)};
  $('vcancel').onclick=function(){if(rec&&rec.m){rec.drop=true;rec.m.stop()}};
 
  function send(){var v=$('msg').value.trim();if(!v)return;$('msg').value='';post('/api/binder/claim/msg',{t:v}).then(function(j){if(!j.ok){$('msg').value=v;tell('say','Not sent. Try again.')}else tell('say','');load()})}
  $('send').onclick=send;$('msg').onkeydown=function(e){if(e.key==='Enter')send()};
  $('talk').addEventListener('click',function(e){var q=e.target.closest('[data-act]');if(!q)return;if(q.getAttribute('data-act')==='snap')photo();else post('/api/binder/claim/later',{req:+q.closest('[data-r]').getAttribute('data-r')}).then(load)});
- $('cbk').onclick=function(){var b=this;post('/api/binder/claim/talk').then(function(j){b.textContent=j.ok?'Asked him':'Try again';setTimeout(function(){b.textContent='Call back'},2500);load()})};
+ $('cbk').onclick=function(){var b=this;post('/api/binder/claim/talk').then(function(j){b.textContent=j.ok?'Asked':'Try again';setTimeout(function(){b.textContent='Call back'},2500);load()})};
 
  /* ---------- calls: the same adapter as today's binder page */
  function cget(q){return api('/api/binder/claim/call'+q)}
@@ -245,7 +277,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   poll:function(c,s){return cget('?'+QS+'&call='+c+'&since='+(s||0))}};
  function info(){if(!D)return {};var f=D.claim,fn=D.adjuster.first;return {photo:D.adjuster.photo||'',sub:f.title,replyChat:function(){show(false);var m=$('msg');m.value="Can't talk now, I'll call you back";try{m.focus()}catch(e){}},rows:[['Adjuster',fn],['Claim',f.title],['Insurance',f.carrier],['Date of loss',f.loss_date],['Stands',f.stands],['Items',String(D.items.length)]],
   chat:D.timeline.filter(function(m){return m.kind==='msg'}).slice(-3).map(function(m){return (m.who==='homeowner'?'You':m.who==='adjuster'?fn:'Helper')+': '+m.text}),photos:D.photos.map(function(p){return p.url})}}
- function dial(v){if(!window.CTRTC||!D)return;show(false);window.CTRTC.sound.unlock();window.CTRTC.dial(AD,{video:v,name:D.adjuster.first,info:info})}
+ function dial(v){if(SAMPLE&&D){status('Sample. On a real claim binder this '+(v?'starts a video call with ':'calls ')+D.adjuster.first+'.');return}if(!window.CTRTC||!D)return;show(false);window.CTRTC.sound.unlock();window.CTRTC.dial(AD,{video:v,name:D.adjuster.first,info:info})}
  $('call').onclick=function(){dial(false)};$('vcall').onclick=function(){dial(true)};
  setInterval(function(){if(document.hidden||!window.CTRTC||window.CTRTC.busy()||!D)return;cget('?'+QS).then(function(j){if(j&&j.ok&&j.incoming&&!window.CTRTC.busy())window.CTRTC.ring(AD,{call:j.incoming.call,kind:j.incoming.kind,offer:j.incoming.offer,name:D.adjuster.first,info:info})})},3000);
  load();setInterval(function(){if(!document.hidden&&!rec)load()},12000);
