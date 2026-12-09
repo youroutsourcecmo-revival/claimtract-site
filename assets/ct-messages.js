@@ -191,6 +191,15 @@
   setTimeout(bFetch, 1500); bPoll = setInterval(function () { if (!document.hidden) bFetch(); }, 60000);
 
   /* Pro crowns on the call and video-call buttons (Ezekiel Dec 9): tiny crown while he's on freemium */
+  var CALLS = ['/assets/esther/calls-1.mp4', '/assets/esther/calls-2.mp4', '/assets/esther/calls-3.mp4'], CALLS_VO = '/assets/esther/calls-voice.mp3';
+  var callsOk = null;
+  function callsSeen() { if (callsOk === false) return true; try { return !!localStorage.getItem('ct_calls_esther'); } catch (_) { return true; } }
+  (function () { try { fetch(CALLS[0], { method: 'HEAD' }).then(function (r) { callsOk = r.ok; return r.ok && fetch(CALLS_VO, { method: 'HEAD' }); }).then(function (r) { if (r && !r.ok) callsOk = false; }, function () { callsOk = false; }); } catch (_) { callsOk = false; } })();
+  function callsExplain() {
+    try { localStorage.setItem('ct_calls_esther', String(Date.now())); } catch (_) {}
+    function go() { window.ctToonEsther({ clips: CALLS, voice: CALLS_VO, side: 'left', label: 'Pro calls' }); }
+    if (window.ctToonEsther) go(); else { var sc = document.createElement('script'); sc.src = '/assets/ct-toonesther.js?v=2'; sc.onload = go; document.head.appendChild(sc); }
+  }
   function proLock() { var p = st().plan; return p === 'free' || p === 'freemium' || !p && !real(); }
   /* Ezekiel Dec 9 14:44: the crown marks a Pro feature for everyone, Pro users included */
   function crown() { return '<em class="mtcr" aria-hidden="true">&#128081;</em>'; }
@@ -205,6 +214,9 @@
     var hd = e.target.closest && !e.target.closest('[data-back],[data-mscall]') && e.target.closest('.view[data-v=thread] .mth'); if (hd && document.getElementById('mbp')) { e.stopPropagation(); bOpen = true; document.getElementById('mbp').classList.add('on'); return; }
     var sx = e.target.closest && e.target.closest('[data-mssend],[data-msclient],[data-mbdial]');
     if (sx && real()) { var sid = sx.dataset.mssend || sx.dataset.msclient, st0 = sid ? (list || []).filter(function (y) { return y.id === sid; })[0] : curT(); if (st0 && st0._s) { e.stopPropagation(); e.preventDefault(); if (window.ctSample) ctSample.toast(); return; } }
+    /* Ezekiel Dec 9: first tap on a crowned call button (phone or video) plays floating ToonBee Esther explaining the Pro calls, once */
+    var cx = e.target.closest && e.target.closest('[data-mscall],[data-mbt="meet"]');
+    if (cx && !callsSeen()) { e.stopPropagation(); e.preventDefault(); callsExplain(); return; }
     var t = e.target.closest && e.target.closest('[data-msf],[data-msopen],[data-msclient],[data-mssend],[data-mbo],[data-mbx],[data-mscall],[data-mbt],[data-mbvn],[data-mbfwd],[data-mbtab],[data-mbdial],[data-mbdoc],[data-mdvx],[data-mdva],[data-mbjump],[data-mbex],[data-mpick],[data-mpdone],[data-masel],[data-maact],[data-mah],[data-maback]'); if (!t) return;
     if (t.dataset.masel) { e.stopPropagation(); aSel = +t.dataset.masel; aRead = aSel; aOpen = 2; return refresh(); }
     if (t.dataset.maback) { e.stopPropagation(); aRead = -1; return refresh(); }
