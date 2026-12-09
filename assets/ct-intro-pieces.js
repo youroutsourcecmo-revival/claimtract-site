@@ -1,8 +1,10 @@
-/* Introduction in 6 short pieces (Ezekiel, Dec 7; new lines Dec 9): window.ctIntroPieces.open().
+/* Introduction in 6 short pieces, plus 2 for special moments (8 in all) (Ezekiel, Dec 7; new lines Dec 9): window.ctIntroPieces.open().
    Each piece: the adjuster's own words (or the suggested text), Edit, Watch (the founder's instructional video), Record through ctPrompter.
-   Edits: PUT /api/app/me {profile:{intro_pieces:{who,what,side,jog,next,invite}}}; 404/failure keeps them on this phone.
+   Edits: PUT /api/app/me {profile:{intro_pieces:{who,what,side,jog,next,invite,late,thanks}}}; 404/failure keeps them on this phone.
    Videos: POST /api/app/me/video/piece-<key> (field "video"); status from GET /api/app/me/videos, else this phone.
    Instructional videos (adjuster only, never homeowners): /assets/pieces/instr-overview.mp4 and instr-<key>.mp4; a missing file hides its Watch button.
+   Pieces 7 and 8 (Dec 9, "For special moments"): Running late (late) and Thank you (thanks). Recorded one at a time, never in "Record all in a row",
+   which covers the six introduction pieces only.
    Removed Dec 9: "No risk" (norisk), "Paid when you're paid" (paid) and the old "Your question" text. Florida lists "no risk"
    solicitation wording as deceptive. Recordings under removed keys are no longer used. */
 (function(){
@@ -14,7 +16,10 @@
   {k:'side',n:'Whose side you’re on',t:'That means I work for you, the homeowner, not the insurance company.'},
   {k:'jog',n:'Memory jog',t:'That stain that came back after you cleaned it. Paint that bubbled. A shingle on the lawn after a storm.'},
   {k:'next',n:'What to expect',t:'When we meet, I’ll look at what you’ve noticed and explain your options in plain English.'},
-  {k:'invite',n:'The invitation',t:'Pick a time that works. I’ll be the one at your door.'}];
+  {k:'invite',n:'The invitation',t:'Pick a time that works. I’ll be the one at your door.'},
+  {k:'late',n:'Running late',sp:1,t:'I’m running a few minutes behind. I’m on my way, and I’ll see you shortly.'},
+  {k:'thanks',n:'Thank you',sp:1,t:'Thank you for meeting with me today. Any question, any time, just message me right here.'}];
+ var NI=P.filter(function(x){return !x.sp}).length; /* the six introduction pieces; "Record all in a row" stops here */
  /* words saved under a reused key before Dec 9 that no longer fit the new piece */
  var STALE={next:/which of these sounds like your home/i};
  var ST={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',PR:'Puerto Rico'};
@@ -55,7 +60,7 @@
   '#ipc .ip-pc p{margin:0 0 7px;color:#E6E8EB;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}#ipc .ip-pc .ip-er{color:#F5A524;font-size:13px;margin:-2px 0 7px}#ipc .ip-r{display:flex;gap:6px}#ipc .ip-r button{flex:1;min-height:40px;border:0;border-radius:10px;font:800 13px Inter,sans-serif;cursor:pointer}'+
   '#ipc textarea{width:100%;box-sizing:border-box;min-height:84px;border-radius:10px;border:1.5px solid #F5A524;background:#16181c;color:#fff;font:16px/1.45 Inter,sans-serif;padding:8px 10px;outline:none;resize:vertical;margin:0 0 7px}'+
   '#ipc .ip-r .ip-w{flex:0 0 auto;padding:0 12px;background:#1d2a3a;color:#9fd0ff}#ipc .ip-y{background:#F5A524;color:#111}#ipc .ip-how{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 8px;padding:6px 12px;border:1px solid #2f4a66;border-radius:12px;background:#132131;color:#fff;font:700 14px Inter,sans-serif;text-align:left;cursor:pointer}#ipc .ip-how i{flex:none;width:30px;height:30px;border-radius:50%;background:#9fd0ff;color:#0f1013;font:900 13px/30px Inter,sans-serif;text-align:center;font-style:normal}#ipc .ip-how span{flex:1;min-width:0}#ipc .ip-how small{display:block;font:500 13px/1.35 Inter,sans-serif;color:#C9CDD3}#ipw{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(5,6,8,.94)}#ipw .iw-top{display:flex;align-items:center;gap:8px;width:100%;max-width:420px}#ipw .iw-top b{flex:1;min-width:0;font:700 14px/1.3 Inter,sans-serif;color:#fff}#ipw .iw-top b small{display:block;font:500 13px Inter,sans-serif;color:#C9CDD3}#ipw .iw-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#111;font:400 26px/44px Inter,sans-serif;cursor:pointer}#ipw video{display:block;flex:0 1 auto;min-height:0;max-height:calc(100% - 130px);max-width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;object-fit:contain}#ipw .iw-row{display:flex;gap:8px;width:100%;max-width:420px}#ipw .iw-row button{flex:1;min-height:44px;border:0;border-radius:12px;font:800 14px Inter,sans-serif;cursor:pointer}#ipw .iw-miss{margin:0;font:600 14px/1.4 Inter,sans-serif;color:#E6E8EB;text-align:center;max-width:300px}#ipc .ip-n{background:#2a2d33;color:#fff}#ipc button:disabled{opacity:.55;cursor:default}'+
-  '#ipc .ip-ft{padding:8px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #23262b}#ipc .ip-ft button{width:100%;min-height:46px;border:0;border-radius:12px;font:800 14.5px Inter,sans-serif;cursor:pointer}';
+  '#ipc .ip-sub{margin:12px 2px 7px;font:800 13px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#C9CDD3}#ipc .ip-ft{padding:8px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #23262b}#ipc .ip-ft button{width:100%;min-height:46px;border:0;border-radius:12px;font:800 14.5px Inter,sans-serif;cursor:pointer}';
 
  var root=null,editing=null,HASV={},HCHK=null,wv=null;
  /* HEAD check the instructional videos once; a missing file hides its Watch button */
@@ -64,7 +69,7 @@
  /* Portrait player over the sheet: plays inline, a clear x, Escape or the back button closes it, never a trap */
  function watch(k){if(!root)return;unwatch();var pc=P.filter(function(x){return x.k===k})[0],ov=k==='overview',idx=P.indexOf(pc);
   wv=document.createElement('div');wv.id='ipw';wv.setAttribute('role','dialog');wv.setAttribute('aria-label','Watch how');
-  wv.innerHTML='<div class="iw-top"><b>'+(ov?'Watch how':esc(pc.n))+'<small>'+(ov?'Your six pieces, in 24 seconds':'How to record piece '+(idx+1)+' of 6')+'</small></b><button type="button" class="iw-x" data-w="x" aria-label="Close video">&times;</button></div>'+
+  wv.innerHTML='<div class="iw-top"><b>'+(ov?'Watch how':esc(pc.n))+'<small>'+(ov?'Your six pieces, in 24 seconds':pc.sp?'How to record piece '+(idx+1)+', for special moments':'How to record piece '+(idx+1)+' of '+NI)+'</small></b><button type="button" class="iw-x" data-w="x" aria-label="Close video">&times;</button></div>'+
    '<video src="'+IV+k+'.mp4" playsinline webkit-playsinline controls autoplay preload="auto"></video>'+
    '<div class="iw-row"><button type="button" class="ip-n" data-w="x">Done</button><button type="button" class="ip-y" data-w="rec">&#127909; '+(ov?'Record all in a row':'Record this piece')+'</button></div>';
   root.querySelector('.ip-b').style.position='relative';root.appendChild(wv);
@@ -78,7 +83,7 @@
   var h='<div class="ip-pc" data-k="'+pc.k+'"><div class="ip-t"><i>'+(i+1)+'</i><b>'+esc(pc.n)+'</b><span class="ip-s'+cls+'">'+lab+'</span></div>';
   if(editing===pc.k)return h+'<textarea aria-label="'+esc(pc.n)+'" maxlength="400">'+esc(text(pc))+'</textarea><div class="ip-r"><button type="button" class="ip-n" data-a="reset">Reset to suggested</button><button type="button" class="ip-y" data-a="save">Save</button></div></div>';
   return h+'<p>'+esc(text(pc))+'</p>'+(ERR[pc.k]?'<div class="ip-er">'+esc(ERR[pc.k])+'</div>':'')+'<div class="ip-r">'+(HASV[pc.k]?'<button type="button" class="ip-w" data-a="watch" aria-label="Watch how: '+esc(pc.n)+'">&#9654; Watch</button>':'')+'<button type="button" class="ip-n" data-a="edit">Edit</button><button type="button" class="'+(st?'ip-n':'ip-y')+'" data-a="rec"'+(st==='up'?' disabled':'')+'>'+(ERR[pc.k]&&MEM[pc.k]&&!gone(ERR[pc.k+'_r'])?'Send again':(st?'Record again':'Record'))+'</button></div></div>'}
- function draw(){if(!root||!document.contains(root))return;var ls=root.querySelector('.ip-ls'),y=ls.scrollTop;ls.innerHTML=(HASV.overview?'<button type="button" class="ip-how" data-a="how"><i>&#9654;</i><span>Watch how (24s)<small>How to hold the phone, the teleprompter, and what the six pieces cover.</small></span></button>':'')+P.map(card).join('');ls.scrollTop=y;
+ function draw(){if(!root||!document.contains(root))return;var ls=root.querySelector('.ip-ls'),y=ls.scrollTop;ls.innerHTML=(HASV.overview?'<button type="button" class="ip-how" data-a="how"><i>&#9654;</i><span>Watch how (24s)<small>How to hold the phone, the teleprompter, and what the six pieces cover.</small></span></button>':'')+P.slice(0,NI).map(card).join('')+'<p class="ip-sub">For special moments</p>'+P.slice(NI).map(function(pc,i){return card(pc,NI+i)}).join('');ls.scrollTop=y;
   var ta=ls.querySelector('textarea');if(ta&&document.activeElement!==ta){ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}}}
 
  function saveText(k,val){var pc=P.filter(function(x){return x.k===k})[0],v=String(val||'').trim();if(v===suggested(pc))v='';
@@ -96,7 +101,7 @@
 
  function prompter(fn){if(window.ctPrompter)return fn();var sc=document.createElement('script');sc.src='/assets/ct-prompter.js?v=6';sc.onload=fn;sc.onerror=function(){say('The recorder didn’t load','Check your connection and try again.')};document.head.appendChild(sc)}
  function record(idx,chain){var pc=P[idx];if(!pc||!root)return;var w=who();
-  prompter(function(){if(!root||!document.contains(root))return;window.ctPrompter.open({direct:true,scripts:[{t:pc.n,words:text(pc)}],first:w.first,city:'',onDone:function(b,m){upload(pc.k,b,m);if(chain&&idx+1<P.length&&root&&document.contains(root))setTimeout(function(){record(idx+1,true)},350);else if(chain)say('All six pieces are done','Redo any piece anytime.')}})})}
+  prompter(function(){if(!root||!document.contains(root))return;window.ctPrompter.open({direct:true,scripts:[{t:pc.n,words:text(pc)}],first:w.first,city:'',onDone:function(b,m){upload(pc.k,b,m);if(chain&&idx+1<NI&&root&&document.contains(root))setTimeout(function(){record(idx+1,true)},350);else if(chain)say('All six pieces are done','Redo any piece anytime.')}})})}
 
  function onPop(){if(root){var cp=document.getElementById('ctp'),x=cp&&cp.querySelector('.cp-x');if(x)x.click();close(true)}}
  function onKey(e){if(e.key==='Escape'&&root&&!document.getElementById('ctp')){if(wv)return unwatch();close()}}
@@ -106,7 +111,7 @@
  window.ctIntroPieces={open:function(){
   if(root)close();var old=document.getElementById('ipc');if(old)old.remove();
   root=document.createElement('div');root.id='ipc';root.setAttribute('role','dialog');root.setAttribute('aria-label','Your introduction');
-  root.innerHTML='<style>'+CSS+'</style><div class="ip-b"><div class="ip-hd"><div><h3>Your introduction, in 6 short pieces</h3><p>Edit any piece in your own words, then record it. Each one is about 5 seconds. Redo any piece anytime.</p></div><button type="button" class="ip-xx" aria-label="Close">&times;</button></div><div class="ip-ls"></div><div class="ip-ft"><button type="button" class="ip-y" data-a="all">&#127909; Record all in a row</button></div></div>';
+  root.innerHTML='<style>'+CSS+'</style><div class="ip-b"><div class="ip-hd"><div><h3>Your introduction, in 6 short pieces</h3><p>Edit any piece in your own words, then record it. Each one is about 5 seconds. Redo any piece anytime. Two more, for special moments, sit below.</p></div><button type="button" class="ip-xx" aria-label="Close">&times;</button></div><div class="ip-ls"></div><div class="ip-ft"><button type="button" class="ip-y" data-a="all">&#127909; Record all 6 in a row</button></div></div>';
   (document.getElementById('app')||document.body).appendChild(root);
   try{history.pushState({ctIntroPieces:1},'')}catch(e){}addEventListener('popstate',onPop);addEventListener('keydown',onKey);
   try{if(typeof track==='function')track('intro_pieces_open',{})}catch(e){}

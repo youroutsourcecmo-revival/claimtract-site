@@ -11,12 +11,12 @@
  'use strict';
 
  /* ===== THE TABLE (Dec 9): which of the adjuster's six pieces (ct-intro-pieces.js) ride on each card, back to back after Esther's opener.
-    Change it here. Piece keys: who, what, side, jog, next, invite. ===== */
+    Change it here. Piece keys: who, what, side, jog, next, invite, plus the two special-moment pieces late and thanks. ===== */
  var CARD_PIECES={
   before: {opener:'card-before', pieces:['who','what','side','next','invite']},  // Before the appointment
-  late:   {opener:'card-late',   pieces:['who','invite']},                       // Running late
+  late:   {opener:'card-late',   pieces:['who','late']},                         // Running late
   check:  {opener:'card-check',  pieces:['who','side','next','invite']},         // Checking in
-  thanks: {opener:'card-thanks', pieces:['who','next']},                         // Thanks for meeting
+  thanks: {opener:'card-thanks', pieces:['who','thanks']},                       // Thanks for meeting
   shared: {opener:'card-shared', pieces:['who','what','side','jog','invite']},   // Shared card (a stranger)
   scan:   {opener:'card-scan',   pieces:['who','what','side','jog','invite']}    // Marketing code scan (a stranger at the door)
  };
@@ -25,8 +25,8 @@
  var CLOSER='card-share';
  var SHARE_ASK='Please share this with every homeowner you know.';
  /* short names for the card row line ("Ends with your hello, license ... clips") */
- var LINE_NAME={who:'hello',what:'license',side:'whose side',jog:'memory jog',next:'what to expect',invite:'invitation'};
- var PIECE_TITLE={who:'Who you are',what:'What you are',side:'Whose side you’re on',jog:'Memory jog',next:'What to expect',invite:'The invitation'};
+ var LINE_NAME={who:'hello',what:'license',side:'whose side',jog:'memory jog',next:'what to expect',invite:'invitation',late:'running late',thanks:'thank you'};
+ var PIECE_TITLE={who:'Who you are',what:'What you are',side:'Whose side you’re on',jog:'Memory jog',next:'What to expect',invite:'The invitation',late:'Running late',thanks:'Thank you'};
  var SLATE_MS=5000;
 
  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

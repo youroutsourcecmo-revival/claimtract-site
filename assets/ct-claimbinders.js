@@ -30,6 +30,7 @@
     '.cbw .cbta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:13px}.cbw .cbta span{flex:1 1 100%;color:var(--mu)}.cbw .cbta button{min-height:40px;border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:10px;padding:0 12px;font:700 13px Inter,system-ui;cursor:pointer}.cbw .cbta .pri{background:#F5A524;color:#111;border-color:#F5A524}' +
     '.cbw .cbta input{flex:1;min-width:0;height:40px;box-sizing:border-box;border:1px solid var(--ln);border-radius:10px;padding:0 10px;font:16px Inter,system-ui;background:var(--cd);color:inherit}' +
     '.cbw .cbtf{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.cbw .cbtf::-webkit-scrollbar{display:none}.cbw .cbtf>span{flex:none;font:700 13px Inter,system-ui;color:var(--mu)}' +
+    '.cbw .cbup{background:linear-gradient(160deg,#2A2210,#16181c);border:1px solid #6b5420;border-radius:16px;padding:10px 12px;margin:0 0 10px;color:#fff}.cbw .cbup p{margin:4px 0 2px;font-size:13.5px;line-height:1.45;color:#E6E8EB}.cbw .cbcr{margin-left:auto;font:800 13px Inter,system-ui;letter-spacing:.06em;color:#F5A524}.cbw .cbup .cbb .pri{background:#F5A524;border-color:#F5A524;color:#111}' +
     '.cbw .ctsmq{min-height:40px;font-size:13px}.cbw .cbf{border-top:1px solid var(--ln);margin-top:8px;padding-top:8px}.cbw .cbf label{display:block;font-size:13px;color:var(--mu);margin-top:6px}';
   document.head.appendChild(css);
 
@@ -203,9 +204,17 @@
       '<label>What the claim is (e.g. Kitchen water)</label><input data-cbf="title" maxlength="80" value="' + esc(form.title || '') + '"><label>Insurance company</label><input data-cbf="carrier" maxlength="60"><label>Claim number</label><input data-cbf="claim_no" maxlength="40">' +
       '<div class="cbb"><button type="button" class="pri" data-cbgo>Assign claim binder</button><button type="button" data-cbno>Not now</button></div></div>';
   }
+  /* Dec 9 (founder): claim binders are Pro, not freemium. Freemium gets the homeowner chat. A freemium account still sees the Claim binders
+     screen: a crowned Pro card on top (See Pro opens Plans) and the two SAMPLE binders under it, so the adjuster feels what Pro adds.
+     Real: the server answers 403 for freemium. Demo: the demo's plan switch (freemium unless switched to Pro). */
+  function freeAcct() { if (real()) return !pro; try { var p = window.__ct.state().plan; return !p || p === 'free'; } catch (e) { return false; } }
+  function upHtml() {
+    return '<div class="cbup"><div class="cbh"><b>Claim binders</b><span class="cbcr">&#128081; PRO</span></div><p>Pro adds the claim binder. The day you take a claim, her chat with you becomes her claim binder: your messages, the timeline, her photos and letters, and photo requests she answers from home, on both phones. How many drive-backs for one picture would that save you?</p><div class="cbb"><button type="button" class="pri" data-go="plans" data-smpok>&#128081; See Pro</button></div></div>';
+  }
   function paint() {
     var h = host(); if (!h) return; if (L === null) { h.innerHTML = ''; return; }
-    if (!pro && !L.length && !form) { h.innerHTML = scr() && scr().contains(h) ? '<div class="cbc"><div class="cbh"><b>Claim binders</b></div><div class="cbe">When you take a claim, the homeowner\'s chat with you becomes the claim binder: your messages, the timeline, her letters and photos, all in one place on both phones. Claim binders come with Pro.</div><div class="cbb"><button type="button" class="pri" data-go="plans">See Pro</button></div></div>' : ''; return; }
+    var onScr = scr() && scr().contains(h);
+    if (freeAcct()) { if (!onScr) { h.innerHTML = ''; return; } var a0 = document.activeElement; if (a0 && h.contains(a0) && a0.tagName !== 'BUTTON') return; h.innerHTML = upHtml() + (L.length ? '<div class="cbc">' + listHtml() + '</div>' : ''); return; }
     var a = document.activeElement; if (a && h.contains(a) && a.tagName !== 'BUTTON') return;
     h.innerHTML = '<div class="cbc">' + listHtml() + '</div>';
   }
@@ -214,7 +223,7 @@
     if (busy) return; if (!force && Date.now() - last < 9000) return; busy = true; last = Date.now();
     api('GET', '/api/app/claim-binders.json').then(function (j) {
       busy = false;
-      if (j && j.__s === 403) { pro = false; L = []; paint(); return; }
+      if (j && j.__s === 403) { pro = false; L = smpOn() ? smpList() : []; paint(); return; }
       if (!j || !j.ok) return; pro = true; L = j.claims || []; if (!L.length && !form && smpOn()) L = smpList(); loadAllTags(); if (openId) return open(openId, true); paint();
     }).catch(function () { busy = false; });
   }
