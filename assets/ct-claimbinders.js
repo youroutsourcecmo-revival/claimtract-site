@@ -23,6 +23,24 @@
     '.cbw .cbf{border-top:1px solid var(--ln);margin-top:8px;padding-top:8px}.cbw .cbf label{display:block;font-size:11px;color:var(--mu);margin-top:6px}';
   document.head.appendChild(css);
 
+  /* Ezekiel Dec 9: an empty account shows two SAMPLE claim binders. One opens in full; nothing done in it is saved or sent. */
+  function smpOn() { return !!(window.ctSample && window.ctSample.on(true)); }
+  var SMP = null;
+  function smpList() {
+    var n = Date.now(), iso = function (h) { return new Date(n - h * 36e5).toISOString(); };
+    if (SMP) return SMP;
+    SMP = [
+      { id: 'smp-c1', sample: 1, name: 'Linda Perez', title: 'Kitchen water', last_activity: 'She sent a letter from her insurance company', open_request: true, unseen: 2,
+        d: { id: 'smp-c1', name: 'Linda Perez', link: 'claimtract.app/b/sample-linda', request: 1, photos: [], letters: [], files: [],
+          claim: { title: 'Kitchen water', carrier: 'Sample Insurance Co.', number: 'SMP-20417', policy_no: 'HO3-555-0142', desk_adjuster: 'Dana Ruiz, (800) 555-0142', ia: 'Mark Ellis, (407) 555-0190', loss_date: 'Nov 30', stands: 'Estimate sent. Waiting on their review.' },
+          timeline: [{ who: 'homeowner', text: 'Water came through the kitchen ceiling last night. There is a brown ring now.', at: iso(50) }, { who: 'assistant', text: 'Thank you, Linda. Could you snap a photo of the ring from where you are standing?', at: iso(49.9) }, { who: 'homeowner', kind: 'photo', at: iso(49.8) }, { who: 'adjuster', text: 'Your claim binder is ready. Keep every letter from your insurance company in here.', at: iso(30) }, { who: 'homeowner', text: 'A letter from my insurance company came today. I put a photo of it in my binder.', at: iso(2) }] } },
+      { id: 'smp-c2', sample: 1, name: 'Robert Hayes', title: 'Roof after the storm', last_activity: 'Inspection Thursday at 10', open_request: false, unseen: 0,
+        d: { id: 'smp-c2', name: 'Robert Hayes', link: 'claimtract.app/b/sample-robert', request: 0, photos: [], letters: [], files: [],
+          claim: { title: 'Roof after the storm', carrier: 'Sample Insurance Co.', number: 'SMP-31882', policy_no: 'HO3-555-0177', desk_adjuster: '', ia: '', loss_date: 'Dec 2', stands: 'Inspection Thursday at 10.' },
+          timeline: [{ who: 'homeowner', text: 'A few shingles came off after the storm. The carrier is sending someone Thursday.', at: iso(80) }, { who: 'adjuster', text: 'I will be there Thursday at 10 so someone is on your side.', at: iso(70) }] } }
+    ];
+    return SMP;
+  }
   function host() { return document.getElementById('cbind'); }
   function place() {
     var w = document.getElementById('wlook') || document.getElementById('lnow'), h = host();
@@ -31,11 +49,13 @@
   function listHtml() {
     if (!L) return '';
     var n = L.reduce(function (a, c) { return a + (c.unseen || 0); }, 0);
+    var smp = L.length && L[0].sample, sg = window.ctSample ? window.ctSample.tag : '';
     var h = '<div class="cbh"><b>Claim binders</b><small>' + (L.length ? L.length + (L.length === 1 ? ' claim' : ' claims') + (n ? ', ' + n + ' new' : '') : 'none yet') + '</small></div>';
     if (!L.length && !form) h += '<div class="cbe">When you assign a claim binder, her front desk chat becomes her claim binder: your messages, the timeline, her letters and a photo request she answers from under the sink. Open someone in Who\'s looking and tap Assign claim binder.</div>';
+    if (smp && window.ctSample) h += '<div class="cbe">' + sg + 'Sample binders so you can see how it works. Yours replace them. ' + window.ctSample.what() + '</div>';
     L.forEach(function (c) {
-      h += '<div class="cbr" data-cb="' + c.id + '"><div class="cbx"><b>' + esc(c.name) + ' · ' + esc(c.title) + '</b><small>' + esc(c.last_activity) + '</small></div>' + (c.open_request ? '<span class="cbq">PHOTO ASKED</span>' : '') + (c.unseen ? '<span class="cbn">' + c.unseen + '</span>' : '') + '</div>';
-      if (openId === c.id && one) h += detail(one);
+      h += '<div class="cbr" data-cb="' + c.id + '"><div class="cbx"><b>' + (c.sample ? sg : '') + esc(c.name) + ' · ' + esc(c.title) + '</b><small>' + esc(c.last_activity) + '</small></div>' + (c.open_request ? '<span class="cbq">PHOTO ASKED</span>' : '') + (c.unseen ? '<span class="cbn">' + c.unseen + '</span>' : '') + '</div>';
+      if (openId === c.id && one) h += c.sample ? detail(one).replace('<div class="cbd" data-cbd>', '<div class="cbd" data-smprow>') : detail(one);
     });
     if (form) h += formHtml();
     if (msg) h += '<div class="cbm">' + esc(msg) + '</div>';
@@ -75,10 +95,11 @@
     api('GET', '/api/app/claim-binders.json').then(function (j) {
       busy = false;
       if (j && j.__s === 403) { pro = false; L = []; paint(); return; }
-      if (!j || !j.ok) return; pro = true; L = j.claims; if (openId) return open(openId, true); paint();
+      if (!j || !j.ok) return; pro = true; L = j.claims || []; if (!L.length && !form && smpOn()) L = smpList(); if (openId) return open(openId, true); paint();
     }).catch(function () { busy = false; });
   }
   function open(id, quiet) {
+    if (/^smp-/.test(id)) { openId = id; one = (smpList().filter(function (c) { return c.id === id; })[0] || {}).d || null; return Promise.resolve(); }
     openId = id; return api('GET', '/api/app/claim-binders/' + id + '.json').then(function (j) { if (j && j.ok) { one = j; if (!quiet) msg = ''; var a = document.activeElement, h = host(); if (!(a && h && h.contains(a) && a.tagName !== 'BUTTON')) paint(); } });
   }
   function after(j, ok) { msg = j && j.ok ? ok || '' : (j && j.error) || 'That did not work. Try again.'; return open(openId, true).then(function () { paint(); load(true); }); }

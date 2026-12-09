@@ -53,15 +53,25 @@
     if (!pro && !bits.length) bits.push(r.heat >= 3 ? 'She tapped a box or wrote' : r.heat === 2 ? 'She opened your front desk' : 'She is reading');
     return '<div class="lnr" role="button" tabindex="0" data-lns="' + esc(r.sid) + '"><span class="lnt h' + r.heat + '">' + esc(r.tag || 'NEW') + '</span><div class="lntx"><b>' + head + '</b><small>' + bits.join(' · ') + '</small>' + (r.came_from ? '<small class="lncf" title="came from: ' + esc(r.came_from) + '">came from: ' + esc(cf(r.came_from)) + '</small>' : '') + '</div><time>' + ago(r.mins) + '</time></div>';
   }
+  /* Ezekiel Dec 9: an empty account shows a SAMPLE homeowner at the front desk and a SAMPLE lead. Her timeline opens; nothing on a sample is sent. */
+  function smpOn() { return !!(window.ctSample && window.ctSample.on(true)); }
+  var SMP = {
+    live: [{ sid: 'smp-live1', sample: 1, who: 'Linda Perez', topic: 'water through the kitchen ceiling', town: 'Winter Park', photos: 2, came_back: true, heat: 3, tag: 'HOT', mins: 2, came_from: 'Your main article' }],
+    leads: [{ sid: 'smp-lead1', sample: 1, who: 'Maria Lopez', phone: '(407) 555-0141', mins: 40, came_from: 'Your marketing code' }],
+    tl: [{ s: 'Opened your main article', mins: 9 }, { s: 'Read for 3 minutes', mins: 6 }, { s: 'Opened your front desk', mins: 4 }, { s: 'Wrote to your assistant', d: 'Water came through the kitchen ceiling last night. There is a brown ring now.', mins: 3 }, { s: 'Sent 2 photos', mins: 2 }]
+  };
   function draw() {
     var el = document.getElementById('lnow'); if (!el || !LN) return;
     var pro = !!LN.pro, M = window.CTMine, hers = function (x) { return !!M && M.mineSid(x.sid); };
     var live = (LN.live || []).filter(function (x) { return !hers(x); }), leads = (LN.leads || []).filter(function (x) { return !hers(x); });
-    var h = '<div class="lnc"><div class="lnh"><span class="lnd' + (live.length ? '' : ' off') + '"></span><b>Live now</b><small>' + (live.length ? live.length + ' at your front desk now' : 'Last ' + LN.window_minutes + ' min') + '</small></div>';
-    h += live.length ? live.slice(0, 6).map(function (r) { return rowHtml(r, pro); }).join('') : '<div class="lne">Waiting for someone to walk up to your front desk.</div>';
-    if (leads.length) h += leads.slice(0, 3).map(function (l) { return '<div class="lnl"><b>' + esc(l.who || 'New lead') + '</b><span style="color:var(--mu)">' + esc(l.phone) + ' · ' + ago(l.mins) + '</span><a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, '')) + '">Call</a></div>' + (l.came_from ? '<div class="lncf" title="came from: ' + esc(l.came_from) + '">came from: ' + esc(cf(l.came_from)) + '</div>' : ''); }).join('');
+    var smp = !live.length && !leads.length && !(LN.callbacks || []).length && smpOn(), sg = window.ctSample ? window.ctSample.tag : '';
+    if (smp) { live = SMP.live; leads = SMP.leads; }
+    var h = '<div class="lnc"><div class="lnh"><span class="lnd' + (live.length ? '' : ' off') + '"></span><b>Live now</b><small>' + (live.length ? live.length + ' at your front desk now' : 'Last ' + (LN.window_minutes || 30) + ' min') + '</small></div>';
+    h += live.length ? live.slice(0, 6).map(function (r) { var x = rowHtml(r, pro || smp); return r.sample ? x.replace('<b>', '<b>' + sg) : x; }).join('') : '<div class="lne">Waiting for someone to walk up to your front desk.</div>';
+    if (leads.length) h += leads.slice(0, 3).map(function (l) { return '<div class="lnl"' + (l.sample ? ' data-smprow' : '') + '><b>' + (l.sample ? sg : '') + esc(l.who || 'New lead') + '</b><span style="color:var(--mu)">' + esc(l.phone) + ' · ' + ago(l.mins) + '</span><a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, '')) + '">Call</a></div>' + (l.came_from ? '<div class="lncf" title="came from: ' + esc(l.came_from) + '">came from: ' + esc(cf(l.came_from)) + '</div>' : ''); }).join('');
     var cb = LN.callbacks || [];
     if (cb.length) h += cb.map(function (c) { return '<div class="lncb"><div class="lntx"><b>Call back' + (c.who ? ': ' + esc(c.who) : '') + '</b><small>' + esc(c.phone || 'She asked for you; her number comes when she leaves it') + ' · asked ' + ago(c.mins) + (c.reminded ? ' · reminded at 8 a.m.' : '') + '</small></div>' + (c.phone ? '<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, '')) + '">Call</a>' : '') + '<button data-lncb="' + esc(c.sid) + '">Called back</button></div>'; }).join('');
+    if (smp && window.ctSample) h += '<div class="lne">' + sg + 'A sample homeowner so you can see how it works. ' + window.ctSample.what() + '</div>';
     if (!pro) h += '<div class="lnp"><span>On Pro you see who it is, everything she did, and you can join her chat.</span><button data-lnup>&#128081; Pro</button></div>';
     el.innerHTML = h + '</div>';
   }
@@ -79,7 +89,7 @@
   function closeSheet() { if (sheet) { clearInterval(sheet.t); sheet.remove(); sheet = null; } }
   function refreshSheet() {
     if (!sheet) return; var sid = sheet.dataset.sid, keep = sheet.querySelector('.lnsay input'), typed = keep ? keep.value : '', focus = keep && document.activeElement === keep;
-    api('GET', '/api/app/live-now/' + sid + '.json').then(function (j) {
+    (/^smp-/.test(sid) ? Promise.resolve({ ok: true, row: SMP.live[0], timeline: SMP.tl, sample: 1 }) : api('GET', '/api/app/live-now/' + sid + '.json')).then(function (j) {
       if (!sheet || sheet.dataset.sid !== sid) return;
       if (!j || !j.ok) { sheet.querySelector('.lnbx').innerHTML = '<div class="lnhd"><b>' + esc(j && j.why || 'Not available') + '</b><button data-lnx aria-label="Close">&times;</button></div>'; return; }
       var r = j.row, title = r.who || (r.topic ? cap(r.topic) : 'Someone at your front desk');
@@ -91,13 +101,14 @@
       else if (r.asked || r.answer === 'yes') ft = '<button class="lngo hot" data-lnj>Join now</button><div class="lnnote">' + (r.asked ? 'She asked for you. If you don\'t join, your assistant takes her name and number for a callback.' : 'She said yes. Join her chat now.') + '</div>';
       else if (r.offered) ft = '<button class="lngo" disabled>' + (r.answer === 'no' ? 'She said not right now' : 'Asked · waiting on her yes') + '</button><div class="lnnote">Your assistant asks only once.</div>';
       else ft = '<button class="lngo" data-lno>Offer to talk</button><div class="lnnote">Your assistant asks her at the next pause if she\'d like to talk with you now.</div>';
-      sheet.querySelector('.lnbx').innerHTML = '<div class="lnhd"><b>' + esc(title) + '</b><button data-lnx aria-label="Close">&times;</button></div><div class="lnmeta">' + meta + '</div>' + (r.came_from ? '<div class="lnmeta">came from: ' + esc(r.came_from) + '</div>' : '') + bar + tl + '<div class="lnft">' + ft + '</div>';
+      sheet.querySelector('.lnbx').innerHTML = '<div class="lnhd"><b>' + (j.sample && window.ctSample ? window.ctSample.tag : '') + esc(title) + '</b><button data-lnx aria-label="Close">&times;</button></div><div class="lnmeta">' + meta + '</div>' + (r.came_from ? '<div class="lnmeta">came from: ' + esc(r.came_from) + '</div>' : '') + bar + tl + '<div class="lnft">' + ft + '</div>';
       var ol = sheet.querySelector('ol'); if (ol) ol.scrollTop = ol.scrollHeight;
       var inp = sheet.querySelector('.lnsay input'); if (inp) { inp.value = typed; if (focus) inp.focus(); }
     }).catch(function () {});
   }
   function act(what, body) {
     if (!sheet) return; var sid = sheet.dataset.sid;
+    if (/^smp-/.test(sid)) { if (window.ctSample) window.ctSample.toast(); return; }
     return api('POST', '/api/app/live-now/' + sid + '/' + what, body || {}).then(function (j) {
       refreshSheet(); load(); if (!j || !j.ok) setTimeout(function () { tell('Not sent: ' + ((j && (j.why || j.error)) || 'try again.')); }, 600); return j;
     }).catch(function () { tell('Not sent. Check your connection and try again.'); });
@@ -106,7 +117,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return;
     var row = t.closest('[data-lns]');
-    if (row && row.closest('#lnow')) { if (LN && LN.pro) openSheet(row.getAttribute('data-lns')); else upgrade(); return; }
+    if (row && row.closest('#lnow')) { if (LN && LN.pro || /^smp-/.test(row.getAttribute('data-lns'))) openSheet(row.getAttribute('data-lns')); else upgrade(); return; }
     if (t.closest('[data-lnup]')) return upgrade();
     var cbb = t.closest('[data-lncb]'); if (cbb) { cbb.disabled = true; api('POST', '/api/app/live-now/' + cbb.getAttribute('data-lncb') + '/called', {}).then(load); return; }
     if (!sheet || !sheet.contains(t)) return;

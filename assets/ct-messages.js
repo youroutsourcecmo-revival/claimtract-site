@@ -6,7 +6,7 @@
   var C = window.__ct; if (!C || !C.reg) return;
   function st() { try { return C.state() || {}; } catch (e) { return {}; } }
   function real() { var s = st(); return !!(s.R && s.ME) && !/[?&]demo=/.test(location.search); }
-  function first() { var m = st().ME, p = m && m.profile; return (p && (p.first_name || (p.name || '').split(' ')[0])) || 'Cedric'; }
+  function first() { var m = st().ME, p = m && m.profile; return (p && (p.first_name || (p.name || '').split(' ')[0])) || (m && real() && String(m.name || (m.user && m.user.name) || '').split(' ')[0]) || 'Cedric'; }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var SAMPLE = [
     { id: 'm1', name: 'Mary Collins', city: 'Ponte Vedra', at: '9:42 PM', kind: 'lead', unread: 1, live: 1, last: 'Assistant: I can get Cedric a photo of that ceiling tonight.',
@@ -20,12 +20,14 @@
     { id: 'm5', bin: { go: 'articles', claim: 'Water, kitchen and hall', carrier: 'Universal', no: 'UP-88213', steps: [['Letter of representation signed', 1], ['Estimate sent', 1], ['First payment received', 1], ['Supplement sent', 1], ['Supplement paid', 0]], calls: [['Nov 28', 'Desk adjuster', 'Supplement received, review 10 to 14 days']], docs: ['Letter of representation, signed', 'Estimate', 'Supplement', 'Payment letter'] }, name: 'Tom and Rita Vance', city: 'Mandarin', at: 'Nov 28', kind: 'client', unread: 0, live: 0, last: 'You: The supplement went in today.',
       msgs: [['c', 'The supplement went in today.']] }
   ];
+  /* samples in a real account: names written for the demo (Sally, Cedric) swapped for his own */
+  function smpList() { var c = JSON.parse(JSON.stringify(SAMPLE)); if (window.ctSample && ctSample.scrub) c = ctSample.scrub(c); return c.map(function (x) { x._s = 1; return x; }); }
   function raw(m, u, b) { var h = { 'X-CT-App': '1' }; if (b) h['Content-Type'] = 'application/json'; return fetch(u, { method: m, credentials: 'include', headers: h, body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j = j || {}; j._s = r.status; return j; }); }); }
   var list = null, loading = false, filt = 'all', q = '', open = null, pro = true, note = '';
   function load() {
     if (!real()) { list = SAMPLE; return; }
     if (loading || list) return; loading = true;
-    raw('GET', '/api/app/messages').then(function (j) { if (j._s === 403) pro = false; list = (j && j.ok && j.threads) || []; if (pro && window.ctSample && ctSample.want(!list.length)) list = list.concat(JSON.parse(JSON.stringify(SAMPLE)).map(function (x) { x._s = 1; return x; })); loading = false; refresh(); }, function () { list = []; loading = false; refresh(); });
+    raw('GET', '/api/app/messages').then(function (j) { if (j._s === 403) pro = false; list = (j && j.ok && j.threads) || []; if (pro && window.ctSample && ctSample.want(!list.length)) list = list.concat(smpList()); loading = false; refresh(); }, function () { list = []; loading = false; refresh(); });
   }
   function ini(n) { return n.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
   function rows() {
@@ -182,6 +184,7 @@
   }
   function bFetch() {
     if (!real()) { if (!list) list = SAMPLE; bPaint(); return; }
+    if (list === null) { load(); return; } /* first read goes through load(), so an empty account still gets its samples */
     raw('GET', '/api/app/messages').then(function (j) { if (j && j.ok && j.threads) { var keepS = (list || []).filter(function (t) { return t._s; }); list = j.threads.concat(j.threads.length ? [] : keepS); } bPaint(); }, function () {});
   }
   var bT = 0; new MutationObserver(function () { clearTimeout(bT); bT = setTimeout(bPaint, 60); }).observe(document.documentElement, { childList: true, subtree: true });

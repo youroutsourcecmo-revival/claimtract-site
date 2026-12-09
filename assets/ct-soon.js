@@ -49,10 +49,57 @@
   URLS.links = function () { return '/api/app/soon/links.json'; };
   URLS.weekly = function () { return '/api/app/soon/report.json' + (S.week ? '?week=' + S.week : ''); };
   URLS.earn = function () { return '/api/app/soon/earn.json'; };
+  /* Ezekiel Dec 9: a tab with no numbers yet shows SAMPLE numbers in a new real account, tagged. Tabs (and ct-soon2.js / ct-course.js) add a
+     maker to window.__ctSoonSmp[tab]: it returns sample data when the real answer is empty, or nothing. Buttons on a sample tab save and send nothing. */
+  var SMP = window.__ctSoonSmp = window.__ctSoonSmp || {};
+  function smpOn() { return !!(window.ctSample && window.ctSample.on(true)); }
+  function isPro() { try { var p = window.__ct.state().plan; return !!p && p !== 'free' && p !== 'trial'; } catch (e) { return false; } }
+  function iso(h) { return new Date(Date.now() - h * 36e5).toISOString(); }
+  window.__ctSoonIso = iso;
+  function proOf(j) { return j.pro != null ? j.pro : isPro(); }
+  window.__ctSoonPro = proOf;
   function load(tab, force) {
     var d = S.data[tab]; if (d && !force && Date.now() - d.at < 15000) return Promise.resolve();
     var url = URLS[tab] && URLS[tab](S); if (!url) return Promise.resolve();
-    return api('GET', url).then(function (j) { S.data[tab] = { at: Date.now(), j: j || { ok: false } }; });
+    return api('GET', url).then(function (j) {
+      j = j || { ok: false };
+      if (j.ok && SMP[tab] && smpOn()) { try { var x = SMP[tab](j, S); if (x) { x.ok = true; x._smp = 1; j = x; } } catch (e) { /* keep the real answer */ } }
+      S.data[tab] = { at: Date.now(), j: j };
+    });
+  }
+  SMP.today = function (j) {
+    var w = j.week || {}, t = j.today || {};
+    if (t.views || w.views || w.leads || w.calls || w.bookings || j.next_booking) return null;
+    return { pro: proOf(j), today: { views: 6 }, week: { views: 41, calls: 4, bookings: 2, leads: 3, chats: 5 }, looking: { live: 1, hot: 1 }, callbacks_open: 1,
+      next_booking: { name: 'Robert Hayes', at: new Date(Date.now() + 864e5).toISOString() }, followups_due: 2, checkins_due: 1, pages_live: 13, pages_waiting: 2,
+      top_page: { label: 'Water through the ceiling', views: 18 }, top_town: { town: 'Winter Park', visits: 9 }, came_back: 4, links: { n: 2, c: 23 },
+      last_report: { headline: '41 views, 4 calls, 2 bookings' }, unseen_alerts: 3 };
+  };
+  SMP.visitors = function (j, S2) {
+    var t = j.totals || {}; if (t.views || t.visitors || t.calls || t.bookings) return null;
+    var n = S2.days === 30 ? 30 : 7, k = n === 30 ? 4 : 1, ser = [], dn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    for (var i = n - 1; i >= 0; i--) { var dt = new Date(Date.now() - i * 864e5); ser.push({ label: dn[dt.getDay()], n: [3, 5, 4, 8, 6, 9, 6][i % 7] }); }
+    return { pro: proOf(j), locked: j.locked, totals: { views: 41 * k, visitors: 23 * k, calls: 4 * k, texts: 3 * k, bookings: 2 * k, contacts: 5 * k }, series: ser,
+      pages: [{ label: 'Water through the ceiling', views: 18 * k, calls: 2 * k, texts: 1 * k, bookings: 1 * k }, { label: 'My claim was denied. What now?', views: 11 * k, calls: 1 * k, texts: 1 * k }, { label: 'Roof after the storm', views: 8 * k, calls: 1 * k, texts: 1 * k, bookings: 1 * k }],
+      from_towns: [{ town: 'Winter Park', people: 7 * k, visits: 9 * k, calls: 2 * k }, { town: 'Orlando', people: 6 * k, visits: 8 * k, calls: 1 * k }, { town: 'Kissimmee', people: 4 * k, visits: 5 * k }],
+      returning: { visitors: 23 * k, came_back: 4 * k, pct: 17, list: [{ name: 'Linda Perez', visits: 3, days: 2, last_at: iso(2) }, { town: 'Sanford', visits: 2, days: 2, last_at: iso(20) }] } };
+  };
+  SMP.links = function (j) {
+    if ((j.links || []).length) return null;
+    return { pro: proOf(j), locked: j.locked, kinds: j.kinds || { card: 'Cards', door: 'Marketing codes', partner: 'Partner' },
+      links: [{ code: 'smp1', label: 'Winter Park door run', kind_label: 'Marketing codes', clicks: 14, views: 19, calls: 2, towns: ['Winter Park'], url: 'https://claimtract.app/l/sample1' },
+        { code: 'smp2', label: 'Roofer partner', kind_label: 'Partner', clicks: 9, views: 12, calls: 1, towns: ['Orlando', 'Kissimmee'], url: 'https://claimtract.app/l/sample2' }] };
+  };
+  SMP.weekly = function (j) {
+    var r = j.report; if (r && r.totals && (r.totals.views || r.totals.calls)) return null;
+    return { pro: proOf(j), locked: j.locked, weeks: [], report: { label: 'Last 7 days', email: { note: 'This report also comes to your email on Monday morning.' },
+      lines: ['41 people opened your website this week, 23 of them for the first time.', '4 called you and 2 booked an inspection.', 'Your water page was read most. Winter Park sent the most visitors.'],
+      totals: { views: 41, calls: 4, texts: 3, bookings: 2 }, came_back: 4, pages: [{ label: 'Water through the ceiling', views: 18 }, { label: 'My claim was denied. What now?', views: 11 }] } };
+  };
+  /* a sample tab: tag line on top; opening, closing and switching tabs stay live, every other button is a sample */
+  function smpWrap(body) {
+    var ok = body.replace(/(data-sx-(?:tab|q|days|week|f)=)/g, 'data-smpok $1').replace(/data-sx="(back|up|retry|qrx|pg-open|pg-edit|pg-sendmode|fu-open|c-back|c-open[^"]*)"/g, 'data-smpok $&');
+    return '<p class="mu">' + window.ctSample.tag + 'Sample numbers so you can see how it works. Yours replace them. ' + window.ctSample.what() + '</p><div data-smprow>' + ok + '</div>';
   }
   // helpers every tab uses
   function head(title, helpKey, helpText) { return '<div class="hd"><h2>' + esc(title) + '</h2>' + (helpText ? '<button class="q" data-sx-q="' + helpKey + '" aria-label="Help: ' + esc(title) + '">?</button>' : '') + '</div>' + (helpText && S.q === helpKey ? '<p class="mu">' + esc(helpText) + '</p>' : ''); }
@@ -123,6 +170,7 @@
   };
   R.earn = function (j) {
     if (!j || !j.ok) return noData(j);
+    j.payouts = j.payouts || {}; j.people = j.people || []; ['clicks', 'signups', 'paying', 'held_cents', 'available_cents', 'paid_cents', 'per_month_cents', 'hold_days'].forEach(function (k) { j[k] = j[k] || 0; });
     var h = '<div class="card">' + head('Your link', 'link', 'Every paying adjuster who signs up from your link pays you ' + money(j.per_month_cents) + ' a month while they stay. Each payment is held ' + j.hold_days + ' days first.') +
       (j.link ? row(j.link.replace('https://', ''), '', '<button data-sx-copy="earn" data-url="' + esc(j.link) + '">' + (S.copied === 'earn' ? 'Copied' : 'Copy') + '</button>') : '<p class="warn" data-user>' + esc(j.why_no_link || 'Page not live yet') + '</p>') + '</div>';
     h += '<div class="g">' + tile(j.clicks, 'opens') + tile(j.signups, 'signed up') + tile(j.paying, 'paying') + tile(money(j.held_cents + j.available_cents), 'earned') + '</div>';
@@ -139,6 +187,7 @@
   function frame() {
     var d = S.data[S.tab], j = d && d.j, cur = TABS.filter(function (t) { return t[0] === S.tab; })[0] || ['', 'Numbers'];
     var body = d ? (R[S.tab] ? R[S.tab](j) : '') : '<div class="card"><p class="mu">Loading</p></div>';
+    if (j && j._smp && window.ctSample) body = smpWrap(body);
     return '<div class="sw"><div class="sh"><h1>' + (S.tab === 'today' ? 'Numbers' : esc(cur[1])) + '</h1><button data-sx="back" aria-label="Back to the Back office">Done</button></div>' +
       '<div class="tabs" role="tablist">' + TABS.map(function (t) { return '<button role="tab" data-sx-tab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '" aria-selected="' + (S.tab === t[0]) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>' + body + '</div>';
   }

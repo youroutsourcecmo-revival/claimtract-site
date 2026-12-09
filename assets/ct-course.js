@@ -34,6 +34,7 @@
     }
     R.course = function (j) {
       if (!j || !j.ok) return H.noData(j);
+      j.modules = j.modules || []; j.progress = j.progress || { done: 0, of: 0, pct: 0 }; /* course content is his own; an empty course never throws */
       if (C.lesson && j.lesson) return lessonView(j);
       if (!j.pro) return '<div class="card lock"><p data-user>' + esc(j.locked) + '</p><div class="row2"><button class="go" data-sx="up">See Pro</button></div></div><div class="card">' + H.head('Modules', 'mods', 'What the course covers.') + j.modules.map(function (m) { return H.row(m.title, 'Locked'); }).join('') + '</div>';
       var h = '<div class="card">' + H.head('Progress', 'prog', 'Lessons you have marked done.') + '<p data-user>' + j.progress.done + ' of ' + j.progress.of + ' lessons (' + j.progress.pct + '%)</p></div>';

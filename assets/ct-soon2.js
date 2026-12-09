@@ -80,6 +80,29 @@
       return h;
     };
 
+    // ---------- SAMPLE data for a new real account (Ezekiel Dec 9): used only when the real answer is empty; see ct-soon.js
+    var SMP = window.__ctSoonSmp = window.__ctSoonSmp || {}, iso = window.__ctSoonIso || function (h) { return new Date(Date.now() - h * 36e5).toISOString(); }, proOf = window.__ctSoonPro || function (j) { return !!j.pro; };
+    var PG_TXT = 'A storm, a leak or a fire turns your week upside down. Your insurance company has an adjuster working for them.\n\nA public adjuster works for you. We document the damage, read your policy and handle the claim from the first call to the last check.\n\nCall or text, and we can come take a look this week.';
+    SMP.pages = function (j) {
+      if (j.live || j.waiting || (j.cities || []).length || (j.partners || []).length) return null;
+      var dmg = (j.damage || []).length ? j.damage.slice() : [{ key: 'roof', label: 'Roof and wind', status: 'new' }];
+      dmg.unshift({ id: -3, key: 'smp-water', label: 'Water damage', status: 'approved', title: 'Water damage claims', text: PG_TXT, url: '#' });
+      return { pro: proOf(j), locked: j.locked, live: 3, waiting: 1, suggest_town: '', damage: dmg,
+        cities: [{ id: -1, key: 'smp-wp', label: 'Winter Park', status: 'approved', title: 'Public adjuster in Winter Park', text: PG_TXT, url: '#' }, { id: -2, key: 'smp-ks', label: 'Kissimmee', status: 'waiting', title: 'Public adjuster in Kissimmee', text: PG_TXT, needs_look: true }],
+        partners: [{ id: -4, key: 'smp-roof', label: 'Sample Roofing Co.', kind: 'partner', status: 'approved', title: 'Sample Roofing Co.', text: 'Roofing in Central Florida. When a roof claim needs a second look, they send homeowners here.', url: '#' }] };
+    };
+    SMP.clients = function (j) {
+      if ((j.clients || []).length) return null;
+      return { pro: proOf(j), locked: j.locked, storms: j.storms, storms_error: j.storms_error, can_import: 0, due: 2,
+        clients: [{ id: 'smp1', name: 'Tom and Rita Vance', town: 'Orlando', last_checkin_at: iso(24 * 120), due: 1 }, { id: 'smp2', name: 'Marcus Bell', town: 'Sanford', due: 1 }, { id: 'smp3', name: 'Angela Brooks', town: 'Winter Park', last_checkin_at: iso(24 * 30) }] };
+    };
+    SMP.follow = function (j) {
+      if ((j.items || []).length) return null;
+      return { pro: proOf(j), locked: j.locked, due: 1, note: j.note || '',
+        items: [{ key: 'smp-f1', name: 'James Carter', step: 'Second note', due: 1, source: 'Your website', phone: '4075550188', text: 'Hi James, checking in on the leak under your sink. Did your insurance company get back to you?' },
+          { key: 'smp-f2', name: 'Maria Lopez', step: 'First note', due: 0, source: 'Marketing code', phone: '4075550141', text: 'Hi Maria, thanks for reaching out about your roof. I can come take a look this week. What day works?' }] };
+    };
+
     // ---------- actions
     window.__ctSoonInput = function (e) { var f = e.target.getAttribute && e.target.getAttribute('data-sx-f'); if (f === 'pgtext') S.pg.text = e.target.value; if (f === 'pgnote') S.pg.note = e.target.value; };
     function post(url, body, tab) { S.busy = true; S.msg = ''; return window.__ct.api('POST', url, body || {}).then(function (j) { S.busy = false; if (!j || !j.ok) S.msg = (j && j.error) || 'That did not work'; return j; }).then(function (j) { return reload(tab, j); }); }

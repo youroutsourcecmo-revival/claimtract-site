@@ -123,6 +123,7 @@
       if (!j || !j.ok) { shell('lib', '', '<p class="s">' + hx((j && j.error) || 'Could not load') + '</p>'); return; }
       S.lib = j;
       var sub = (j.pro ? 'Every lesson is open.' : (j.free_left ? 'You have one new lesson to open this week.' : 'You have used this week\'s lesson. A new one opens Monday, or Pro opens them all.')) + ' Ezekiel reads every answer to the first-year question at the bottom.';
+      j.lessons = j.lessons || []; j.question = j.question || {};
       var h = j.lessons.map(function (l) {
         var stt = l.open ? (l.read ? 'Read' : 'Open') : (j.pro ? '' : 'Locked');
         return '<div class="c"><div class="row" data-tlesson="' + hx(l.id) + '"><div><b>' + hx(SHORT[l.id] || l.title) + '</b><small>' + l.min + ' min &middot; ' + (l.soon ? 'Founders' : (l.new ? 'New &middot; ' : '') + stt) + '</small></div><span>&rsaquo;</span></div><div class="body" data-tbody="' + hx(l.id) + '" hidden></div></div>';
@@ -152,9 +153,12 @@
       S.due = j.due || 0; var s = st(), slug = ((s.ME && s.ME.page && s.ME.page.slug) || ''), link = slug ? 'https://claimtract.app/' + slug + '/remind/' : '';
       var SH = { inspection: 'Inspection', appointment: 'Appointment', deadline: 'Deadline', check_in: 'Check-in' };
       var h = '<div class="c"><b>Your link</b>' + (link ? '<code>' + hx(link) + '</code><div class="r"><button class="b g" data-tcopy="' + hx(link) + '">Copy</button><a class="b" href="' + hx(link) + '" target="_blank" rel="noopener">Open</a></div>' : '<small>Publish first</small>') + '</div>';
+      j.items = j.items || [];
+      var RS = !j.items.length && smpOn(true); /* Ezekiel Dec 9: SAMPLE reminders in an empty account; Text, Email and Done on a sample save nothing */
+      if (RS) { var n0 = Date.now(); j.items = [{ id: 'smp-r1', sample: 1, name: 'Maria Lopez', kind: 'inspection', remind_at: new Date(n0 + 864e5).toISOString(), status: 'due', text_link: 'sms:+14075550141' }, { id: 'smp-r2', sample: 1, name: 'Robert Hayes', kind: 'deadline', remind_at: new Date(n0 + 6 * 864e5).toISOString(), status: 'waiting', mail_link: 'mailto:robert@example.com' }, { id: 'smp-r3', sample: 1, name: 'Angela Brooks', kind: 'check_in', remind_at: new Date(n0 + 20 * 864e5).toISOString(), status: 'waiting', text_link: 'sms:+13215550123' }]; }
       if (!j.items.length) h += '<p class="s">None yet</p>';
-      else h += '<p class="lb">Reminders</p>' + j.items.map(function (r) {
-        return '<div class="c"><b>' + hx(r.name) + '</b><small>' + hx(SH[r.kind] || r.kind) + ' &middot; ' + hx(day(r.remind_at)) + ' &middot; ' + (r.status === 'due' ? '<span style="color:#F5A524">Due</span>' : hx(r.status === 'out' ? 'Stopped' : r.status === 'waiting' ? 'Waiting' : r.status)) + '</small>' + (r.status === 'due' || r.status === 'waiting' ? '<div class="r">' + (r.text_link ? '<a class="b g" href="' + hx(r.text_link) + '" data-tdone="' + r.id + '">Text</a>' : '') + (r.mail_link ? '<a class="b" href="' + hx(r.mail_link) + '" data-tdone="' + r.id + '">Email</a>' : '') + '<button class="b" data-tmark="' + r.id + '">Done</button></div>' : '') + '</div>';
+      else h += '<p class="lb">Reminders</p>' + (RS && window.ctSample ? '<p class="s">' + window.ctSample.tag + 'Sample reminders so you can see how it works. ' + window.ctSample.what() + '</p>' : '') + j.items.map(function (r) {
+        return '<div class="c"' + (r.sample ? ' data-smprow' : '') + '><b>' + (r.sample && window.ctSample ? window.ctSample.tag : '') + hx(r.name) + '</b><small>' + hx(SH[r.kind] || r.kind) + ' &middot; ' + hx(day(r.remind_at)) + ' &middot; ' + (r.status === 'due' ? '<span style="color:#F5A524">Due</span>' : hx(r.status === 'out' ? 'Stopped' : r.status === 'waiting' ? 'Waiting' : r.status)) + '</small>' + (r.status === 'due' || r.status === 'waiting' ? '<div class="r">' + (r.text_link ? '<a class="b g" href="' + hx(r.text_link) + '" data-tdone="' + r.id + '">Text</a>' : '') + (r.mail_link ? '<a class="b" href="' + hx(r.mail_link) + '" data-tdone="' + r.id + '">Email</a>' : '') + '<button class="b" data-tmark="' + r.id + '">Done</button></div>' : '') + '</div>';
       }).join('');
       shell('rem', 'She chooses the reminder on your page: the day before an inspection, an appointment, a deadline or a check-in. You see who opted in and what is due, and text or email her with one tap. Put your link in a text, on a marketing code, or under your video.', h);
     });
@@ -170,7 +174,7 @@
       var h = '<div class="c"><b>Assistant</b><code>' + hx(j.snippet) + '</code><div class="r"><button class="b g" data-tcopy="' + hx(j.snippet) + '">Copy</button></div></div>' +
         '<div class="c"><b>Intake form</b><code>' + hx(j.intake_url) + '</code><div class="r"><button class="b g" data-tcopy="' + hx(j.intake_url) + '">Copy</button></div></div>' +
         '<div class="c"><b>Reminder form</b><code>' + hx(j.remind_url) + '</code><div class="r"><button class="b" data-tcopy="' + hx(j.remind_url) + '">Copy</button></div></div>';
-      if (v && v.ok) h += '<div class="c"><b>Read it to me</b><small>' + v.counts.done + ' ready &middot; ' + (v.counts.queued + v.counts.rendering) + ' recording</small></div>';
+      if (v && v.ok && v.counts) h += '<div class="c"><b>Read it to me</b><small>' + v.counts.done + ' ready &middot; ' + (v.counts.queued + v.counts.rendering) + ' recording</small></div>';
       shell('web', 'Paste the assistant line before the closing body tag of any page you own: a button appears, and she answers homeowners with your name, license and phone. Link the intake form from any site or text it: every answer lands in your Pipeline with her name, number and town. The reminder form lets her pick a reminder and a day. Your pages also read themselves aloud in Sofia\'s voice; the Listen button appears when the recording is ready.', h);
     });
   }
@@ -185,8 +189,9 @@
     api('GET', '/api/app/lab/replies').then(function (j) {
       var el = document.getElementById('tlist'); if (!el) return;
       if (!j || !j.ok) { el.innerHTML = '<p class="s">' + hx((j && j.error) || 'Could not load') + '</p>'; return; }
-      var L = j.messages || j.items || [];
-      el.innerHTML = L.length ? L.slice(0, 20).map(function (m) { return '<div class="c"><small>' + hx(day(m.created_at)) + ' &middot; ' + hx(m.kind || 'text') + '</small>' + (m.text ? '<details><summary>Your words</summary><small style="color:inherit">' + hx(m.text) + '</small></details>' : '') + (m.replies || []).map(function (r) { return '<small style="margin-top:6px"><b>Ezekiel</b></small><audio controls preload="none" src="' + hx(r.url) + '" style="width:100%;height:34px"></audio>'; }).join('') + '</div>'; }).join('') : '<p class="s">Nothing yet</p>';
+      var L = j.messages || j.items || [], TS = !L.length && smpOn(true);
+      if (TS) L = [{ sample: 1, kind: 'text', created_at: new Date(Date.now() - 2 * 864e5).toISOString(), text: 'The carrier says the roof can be repaired, but the shingles are discontinued. How do you handle a matching dispute?' }];
+      el.innerHTML = L.length ? (TS && window.ctSample ? '<p class="s">' + window.ctSample.tag + 'A sample of what you sent. Replies play here. ' + window.ctSample.what() + '</p>' : '') + L.slice(0, 20).map(function (m) { return '<div class="c"><small>' + (m.sample && window.ctSample ? window.ctSample.tag : '') + hx(day(m.created_at)) + ' &middot; ' + hx(m.kind || 'text') + '</small>' + (m.text ? '<details><summary>Your words</summary><small style="color:inherit">' + hx(m.text) + '</small></details>' : '') + (m.replies || []).map(function (r) { return '<small style="margin-top:6px"><b>Ezekiel</b></small><audio controls preload="none" src="' + hx(r.url) + '" style="width:100%;height:34px"></audio>'; }).join('') + '</div>'; }).join('') : '<p class="s">Nothing yet</p>';
     });
   }
   function sent(j) { var t = document.getElementById('tst'); if (j && j.ok) { if (t) t.textContent = 'Sent'; var x = document.getElementById('ttxt'); if (x) x.value = ''; loadReplies(); } else if (t) t.textContent = (j && j.error) || 'Could not send'; }
@@ -259,7 +264,7 @@
     var d = document.createElement('div'); d.className = 'tnbc'; d.textContent = 'Counting'; card.appendChild(d);
     api('GET', '/api/app/ticket-batches').then(function (j) {
       if (!j || !j.ok) { d.textContent = ''; return; }
-      d.innerHTML = j.batches.map(function (b) { return '<b>' + hx(b.name) + '</b>: ' + b.scans + ' scan' + (b.scans === 1 ? '' : 's') + ', ' + b.leads + ' lead' + (b.leads === 1 ? '' : 's'); }).join('<br>');
+      d.innerHTML = (j.batches || []).map(function (b) { return '<b>' + hx(b.name) + '</b>: ' + b.scans + ' scan' + (b.scans === 1 ? '' : 's') + ', ' + b.leads + ' lead' + (b.leads === 1 ? '' : 's'); }).join('<br>');
     });
   }
   new MutationObserver(function () { clearTimeout(bTimer); bTimer = setTimeout(batchCounts, 300); }).observe(document.documentElement, { childList: true, subtree: true });

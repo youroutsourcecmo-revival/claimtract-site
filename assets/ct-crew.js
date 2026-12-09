@@ -23,7 +23,24 @@
     '#crewc{cursor:pointer}';
   document.head.appendChild(css);
 
-  function leadRow(x, people){ return '<div class="c ld"><div><b>' + hx(x.name || 'A homeowner') + '</b><small><span class="crg">' + hx(x.kind === 'inquiry' ? 'REQUEST' : x.kind === 'ask' ? 'QUESTION' : 'JOGGER') + '</span>' + hx([x.area, x.video].filter(Boolean).join(' · ')) + (x.what ? ' · ' + hx(String(x.what).slice(0, 60)) : '') + '</small>' +
+  /* Ezekiel Dec 9: an empty crew shows SAMPLE leads and a SAMPLE crew login, tagged. Reassigning, removing or copying a sample is a toast; nothing is saved. */
+  function sg(x){ return x && x.sample && window.ctSample ? window.ctSample.tag : ''; }
+  function norm(j){
+    if (!j.login && !j.logins) j.logins = [];
+    j.leads = j.leads || []; j.filters = j.filters || {}; ['people', 'areas', 'videos'].forEach(function(k){ j.filters[k] = j.filters[k] || []; });
+    j.limit = j.limit || 9; j.scans = j.scans || 0;
+    if (!j.login && !j.leads.length && window.ctSample && window.ctSample.on(true)) {
+      j._smp = 1;
+      j.logins = j.logins.concat([{ id: 'smp-l1', sample: 1, name: 'Jordan Reyes', role: 'member', state: 'active', area: 'Kissimmee', scans: 14, leads: 3, open: 2 }]);
+      j.leads = [
+        { id: 's1', sample: 1, kind: 'inquiry', name: 'Maria Lopez', area: 'Kissimmee', video: 'Roof after a storm', what: 'Shingles came off and the back bedroom ceiling has a brown ring.', login: 'Jordan Reyes', login_id: 'smp-l1' },
+        { id: 's2', sample: 1, kind: 'ask', name: 'James Carter', area: 'Orlando', video: 'Water under the sink', what: 'They called the leak wear and tear. Is that right?', login: 'Jordan Reyes', login_id: 'smp-l1' },
+        { id: 's3', sample: 1, kind: 'jogger', name: 'Angela Brooks', area: 'Winter Park', video: 'Paint that bubbled', what: 'Paint bubbling by the window, spots that came back after bleach.', login: 'You', login_id: 0 }
+      ];
+    }
+    return j;
+  }
+  function leadRow(x, people){ return '<div class="c ld"' + (x.sample ? ' data-smprow' : '') + '><div><b>' + sg(x) + hx(x.name || 'A homeowner') + '</b><small><span class="crg">' + hx(x.kind === 'inquiry' ? 'REQUEST' : x.kind === 'ask' ? 'QUESTION' : 'JOGGER') + '</span>' + hx([x.area, x.video].filter(Boolean).join(' · ')) + (x.what ? ' · ' + hx(String(x.what).slice(0, 60)) : '') + '</small>' +
     '<small>' + (people ? 'With ' + hx(x.login) + (x.returned ? ' (came back to you)' : x.reassigned ? ' (reassigned)' : '') : 'Follow-up in your name') + '</small></div>' +
     (people ? '<select data-as="' + x.kind + '|' + x.id + '" aria-label="Reassign">' + people.map(function(p){ return '<option value="' + p.id + '"' + (p.id === x.login_id ? ' selected' : '') + '>' + hx(p.name) + '</option>'; }).join('') + '</select>' : '') + '</div>'; }
   function draw(){
@@ -34,9 +51,10 @@
         '<p class="lb">Your inbox</p><div class="lg">' + (T.leads.length ? T.leads.map(function(x){ return leadRow(x, null); }).join('') : '<p class="s">Nothing yet. Hand out your QR code.</p>') + '</div>';
       return;
     }
-    var act = T.logins.filter(function(l){ return l.state !== 'removed'; }), people = T.filters.people, left = T.limit - act.length;
+    var act = T.logins.filter(function(l){ return l.state !== 'removed' && !l.sample; }), people = T.filters.people, left = T.limit - act.length;
+    if (T._smp && !people.length) people = [{ id: 0, name: 'You' }, { id: 'smp-l1', name: 'Jordan Reyes' }];
     o.innerHTML = '<div class="hd"><h2>Your crew</h2><button class="x" data-x aria-label="Close">&times;</button></div><p class="s">Add crew for $49 a month per seat, up to 9. Each seat gets its own login and QR code. Every lead and page stays yours.</p>' +
-      '<div class="lg">' + T.logins.slice().sort(function(a, b){ return (a.state === 'removed') - (b.state === 'removed'); }).map(function(l){ return '<div class="c"><b>' + hx(l.name) + '</b><small>' + (l.role === 'owner' ? 'Owner' : l.state === 'invited' ? 'Invited, not signed in yet' : l.state === 'removed' ? 'Removed' : 'Team member') + (l.area ? ' · ' + hx(l.area) : '') + '</small>' +
+      '<div class="lg">' + T.logins.slice().sort(function(a, b){ return (a.state === 'removed') - (b.state === 'removed'); }).map(function(l){ return '<div class="c"' + (l.sample ? ' data-smprow' : '') + '><b>' + sg(l) + hx(l.name) + '</b><small>' + (l.role === 'owner' ? 'Owner' : l.state === 'invited' ? 'Invited, not signed in yet' : l.state === 'removed' ? 'Removed' : 'Team member') + (l.area ? ' · ' + hx(l.area) : '') + '</small>' +
         (l.state === 'removed' ? '' : '<small>' + l.scans + ' scan' + (l.scans === 1 ? '' : 's') + ' · ' + l.leads + ' lead' + (l.leads === 1 ? '' : 's') + (l.open ? ' · ' + l.open + ' open' : '') + '</small><div class="r"><button class="b" data-qr="' + l.id + '">QR code</button>' +
         (l.join_url ? '<button class="b" data-cp="' + hx(l.join_url) + '">Copy invite link</button>' : '') + (l.role === 'member' ? '<button class="b" data-rm="' + l.id + '" data-nm="' + hx(l.name) + '">Remove</button>' : '') + '</div><div class="q" data-qv="' + l.id + '" hidden></div>') + '</div>'; }).join('') + '</div>' +
       (left > 0 ? '<p class="lb">Add a seat, $49 a month (' + left + ' left)</p><div class="c iv"><input id="crn" placeholder="Name" maxlength="80"><input id="cre" type="email" placeholder="The Google email they sign in with" maxlength="160"><input id="cra" placeholder="Neighborhood (optional)" maxlength="60"><button class="b g" id="cri">Make the invite link</button></div>'
@@ -47,7 +65,7 @@
       '<div class="lg" style="margin-top:8px">' + (T.leads.length ? T.leads.map(function(x){ return leadRow(x, people); }).join('') : '<p class="s">No leads here yet.</p>') + '</div>';
   }
   function load(cb){ var q = Object.keys(F).filter(function(k){ return F[k]; }).map(function(k){ return k + '=' + encodeURIComponent(F[k]); }).join('&');
-    api('GET', '/api/app/team' + (q ? '?' + q : '')).then(function(j){ if (j.ok) { T = j; draw(); card(); } else if (document.getElementById('crw')) say(j.error || 'Try again.'); if (cb) cb(j); }); }
+    api('GET', '/api/app/team' + (q ? '?' + q : '')).then(function(j){ if (j.ok) { T = norm(j); draw(); card(); } else if (document.getElementById('crw')) say(j.error || 'Try again.'); if (cb) cb(j); }); }
   function open(){ if (document.getElementById('crw')) return; var o = document.createElement('div'); o.id = 'crw'; o.setAttribute('role', 'dialog'); document.body.appendChild(o); o.innerHTML = '<p class="s">Loading your crew...</p>'; load();
     o.addEventListener('click', function(e){ var t = e.target;
       if (t.closest('[data-x]')) { o.remove(); return; }
@@ -68,7 +86,7 @@
     var pg = document.querySelector('[data-act="pages"]'); if (!pg) return;
     var c = document.getElementById('crewc'), mem = !!(T.login && !T.logins);
     var txt = mem ? T.leads.length + ' lead' + (T.leads.length === 1 ? '' : 's') + ' · ' + T.scans + ' scan' + (T.scans === 1 ? '' : 's') + ' of your code'
-      : T.logins.filter(function(l){ return l.state !== 'removed'; }).length + ' of ' + T.limit + ' logins in use · ' + T.leads.length + ' lead' + (T.leads.length === 1 ? '' : 's');
+      : T.logins.filter(function(l){ return l.state !== 'removed' && !l.sample; }).length + ' of ' + T.limit + ' logins in use · ' + (T._smp ? '3 sample leads' : T.leads.length + ' lead' + (T.leads.length === 1 ? '' : 's'));
     var html = '<div><b>' + (mem ? 'Your leads' : 'Your crew') + '</b><small>' + txt + '</small></div>';
     if (!c) { c = document.createElement('div'); c.id = 'crewc'; c.className = pg.className; c.setAttribute('style', pg.getAttribute('style') || ''); c.setAttribute('role', 'button'); c.onclick = function(e){ e.stopPropagation(); open(); }; pg.insertAdjacentElement('afterend', c); }
     if (c.dataset.h !== html) { c.innerHTML = html; c.dataset.h = html; }
