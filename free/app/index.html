@@ -37,6 +37,32 @@ svg{display:block}
 .avl .d{width:9px;height:9px;border-radius:50%;background:#3A3E46;flex:none;transition:.3s}
 .avl.on .d{background:var(--gr);box-shadow:0 0 0 4px rgba(91,212,138,.18)}
 .avl div{flex:1}.avl b{font-size:12px;display:block}.avl small{font-size:9.5px;color:var(--mu)}
+/* Dec 9: Home scoreboard (articles, time, views), live chat counter, referrals card. Text 13px+, taps 40px+ */
+.ctsb{display:block;padding:10px 12px 9px;margin-top:0;cursor:pointer;color:inherit}
+.ctsb-h{display:flex;align-items:center;gap:8px;min-height:22px}.ctsb-h b{font-size:14px;font-weight:800;flex:none}
+.ctsb-l{display:inline-flex;align-items:center;gap:5px;font:700 13px Inter,system-ui;color:var(--gr);flex:none}.ctsb-l:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 0 3px rgba(91,212,138,.18)}
+.ctsb-l.pd{color:var(--go)}.ctsb-l.pd:before{background:var(--go);box-shadow:none}
+.ctsb-u{flex:1;min-width:0;font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.ctsb-g{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6px;margin-top:8px}
+.ctsb-g>div{position:relative;overflow:hidden;background:#0f1013;border:1px solid var(--ln);border-radius:12px;padding:7px 8px 6px;text-align:center;min-width:0}
+.ctsb-g small{position:relative;display:block;font:800 13px/1.1 Inter,system-ui;letter-spacing:.6px;color:var(--mu)}
+.ctsb-g b{position:relative;display:block;font:800 24px/1.15 Inter,system-ui;letter-spacing:-.5px;color:#fff;font-variant-numeric:tabular-nums;margin-top:3px}
+.ctsb-g em{position:relative;display:block;font:500 13px/1.2 Inter,system-ui;font-style:normal;color:var(--mu)}
+.ctsb-g .ctsb-v b{color:var(--gr)}.ctsb-g b,.ctsb-g em,.ctsb-g small{text-shadow:0 1px 3px #0f1013,0 0 6px #0f1013}
+.ctsb-bars{position:absolute;left:5px;right:5px;bottom:4px;top:24px;display:flex;align-items:flex-end;gap:2px;pointer-events:none}
+.ctsb-bars i{flex:1;height:0;min-height:0;background:rgba(91,212,138,.26);border-radius:2px 2px 0 0}
+.ctsb-n{margin:7px 0 0;font:500 13px/1.3 Inter,system-ui;color:var(--mu)}
+.ctlc{min-height:52px;cursor:pointer;color:inherit}
+.ctlc .ctlc-d{width:10px;height:10px;border-radius:50%;background:var(--gr);flex:none;position:relative}
+.ctlc .ctlc-d:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--gr);animation:ctlcp 1.8s ease-out infinite}
+@keyframes ctlcp{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+.ctlc b.ctlc-n{flex:none;font:800 30px/1 Inter,system-ui;color:#fff;min-width:22px;text-align:center;font-variant-numeric:tabular-nums;transition:transform .25s,opacity .25s}
+.ctlc b.ctlc-n.tk{transform:translateY(-6px);opacity:0}
+.ctlc div{flex:1;min-width:0}.ctlc div b{font-size:14px;line-height:1.2}.ctlc div small{font-size:13px;line-height:1.25}
+.ctrf{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-top:8px;cursor:pointer;color:inherit}
+.ctrf .ic{margin:0;flex:none}.ctrf div{flex:1;min-width:0}.ctrf b{display:block;font-size:14px}.ctrf small{display:block;font-size:13px;line-height:1.35;color:var(--mu);margin-top:2px}
+.ctrf-b{flex:none;min-height:40px;min-width:78px;border:0;border-radius:11px;background:var(--go);color:#111;font:800 13px Inter,system-ui;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 11px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.ctlc .ctlc-d:after{animation:none;display:none}.ctlc b.ctlc-n{transition:none}}
 .tg{width:38px;height:22px;border-radius:99px;background:#3A3E46;position:relative;flex:none;cursor:pointer;transition:.25s;border:0}
 .tg:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.25s}
 .tg.on{background:var(--gr)}.tg.on:after{left:19px}
@@ -480,6 +506,10 @@ function qx(k){return false?'<span class="qx'+((isNewF(k)||!seenGet()[k])?' nwq'
 function qm(k){return false?'<span class="qm'+(isNewF(k)?' nwq':'')+'" data-help="'+k+'">?</span>':''}
 function ic(n){return '<span class="ic">'+I(n,15)+'</span>'}
 var CH=I('chev',14);
+/* Dec 9: scoreboard card (Your website). Shows month 12 by default; ct-scoreboard.js counts it up once when it scrolls into view. */
+function sbCard(host,st,pend){var b='';for(var i=0;i<12;i++)b+='<i></i>';return '<div class="card ctsb" data-go="mypage" role="button" tabindex="0" aria-label="Your website. Open it"><div class="ctsb-h"><b>Your website</b><span class="ctsb-l'+(pend?' pd':'')+'">'+(st||'Live')+'</span><span class="ctsb-u">'+host+'</span>'+CH+'</div><div class="ctsb-g"><div><small>ARTICLES</small><b data-sb="a">590</b><em>pages</em></div><div><small>TIME</small><b data-sb="m">12</b><em data-sb="mu">months</em></div><div class="ctsb-v"><span class="ctsb-bars" aria-hidden="true">'+b+'</span><small>VIEWS</small><b data-sb="v">100</b><em>a day</em></div></div><p class="ctsb-n">Sample · based on a real 590-page site</p></div>'}
+function lcCard(){var n=window.__lcN||3;return '<div class="card avl on ctlc" data-go="livechat" role="button" tabindex="0"><span class="ctlc-d" aria-hidden="true"></span><b class="ctlc-n" data-lcn>'+n+'</b><div><b data-lct>'+(n===1?'homeowner chatting':'homeowners chatting')+'</b><small>on your site right now</small></div>'+CH+'</div>'}
+function rfCard(){return '<div class="card ctrf" data-go="earn" role="button" tabindex="0">'+ic('spark')+'<div><b>Your referrals</b><small>Send this to every public adjuster you know. When they sign up, ClaimTract sends you $25 a month.</small></div><button class="ctrf-b" type="button" data-act="refshare" aria-label="Share your referral link">'+I('share',15)+'Share</button></div>'}
 /* Top count strip (Ezekiel 11/29, from the original ClaimTract): one thin row of counts, each a tap target; replaces the This week chart and the four growth tiles on Home */
 function statStrip(){var paid=plan!=='free',S=[
  ['eye',61,'Page views','go="insights"','','views'],['phone',7,'Tapped to call','tab="activity"','#30A46C','calls'],['cal',3,'Booked','go="book"','','booked'],
@@ -615,11 +645,11 @@ function alertRow(a,i){var k=a[a.length-1];if(String(a[5]).indexOf('a_')===0)a=a
 var V={
 home:function(){return hdr()+'<div class="scr">'+statStrip()+dueCards()+
  avLine()+
- '<div class="card avl on" data-go="livechat" style="cursor:pointer"><span class="ic" style="margin:0;width:28px;height:28px;background:#122119;color:#5BD48A">'+I('msg',14)+'</span><div><b>Live chat</b><small>2 homeowners on your website right now</small></div>'+CH+'</div>'+
- '<div class="card pg" data-go="mypage"><div class="av"></div><div class="t"><b>Your website</b><span>claimtract.com/cedric-moore</span><span class="live">Live</span></div><div class="views"><b>14</b><small>views today</small></div></div>'+
+ lcCard()+
+ sbCard('claimtract.com/cedric-moore')+
  '<div style="margin-top:9px"><button class="cta pulse" data-go="share">'+I('share',16)+'Share my website</button></div>'+crmCard()+
  '<div class="card row" data-act="pages" style="margin-top:8px;border-radius:16px">'+ic('book')+'<div><b>'+(plan==='free'?'Your freemium website':'Your website')+'</b><small>'+(plan==='free'?'1 main article, 12 answers · make them yours':(typeof R!=='undefined'&&R?(window.__rvTxt||'Your claims and answer pages'):'3 claims, 38 pages · 13 need your OK'))+'</small></div>'+(plan==='free'||(typeof R!=='undefined'&&R&&!window.__rvN)?'':'<span class="bd" style="position:static;min-width:18px;height:18px;border-radius:99px;background:#F5A524;color:#111;font:800 9px/18px Inter;text-align:center;padding:0 5px">'+(typeof R!=='undefined'&&R?window.__rvN:13)+'</span>')+CH+'</div>'+
- '<div class="card row" data-go="cards" style="margin-top:8px;border-radius:16px">'+ic('share')+'<div><b>Your viral engine</b><small>Every card you send, and everyone it reached</small></div>'+CH+'</div>'+'<div class="card row" data-go="doors" style="margin-top:8px;border-radius:16px">'+ic('house')+'<div><b>Marketing codes</b><small>Ponte Vedra · 9 scans · 3 homeowners told you what happened</small></div>'+CH+'</div>'+'<div class="card row" data-go="earn" style="margin-top:8px;border-radius:16px">'+ic('spark')+'<div><b>Your referrals</b><small>3 paying signups · $75 this month</small></div>'+CH+'</div>'+
+ '<div class="card row" data-go="cards" style="margin-top:8px;border-radius:16px">'+ic('share')+'<div><b>Your viral engine</b><small>Every card you send, and everyone it reached</small></div>'+CH+'</div>'+'<div class="card row" data-go="doors" style="margin-top:8px;border-radius:16px">'+ic('house')+'<div><b>Marketing codes</b><small>Ponte Vedra · 9 scans · 3 homeowners told you what happened</small></div>'+CH+'</div>'+rfCard()+
   '<p class="lb">Right now <a data-tab="activity">See all</a></p><div class="card">'+alertRow(ALERTS[0],0)+alertRow(ALERTS[1],1)+'</div>'+
  '<p class="lb">Your free tools</p><div class="gr">'+
  [['letters','msg','Text a homeowner'],['qr','qr','QR code'],['card','user','Contact card'],['book','cal','Bookings'],['setup','edit','Set up'],['messages','msg','Messages',1],['tools','house','Homeowner tools',1],['insights','chart','What\'s working',1]].map(function(t){return '<div class="tl" data-go="'+t[0]+'">'+qm(t[0])+(t[3]?'<i class="nw"></i>':'')+'<span class="ic">'+I(t[1],16)+'</span>'+t[2]+'</div>'}).join('')+'</div>'+
@@ -1280,7 +1310,7 @@ function startGsi(){ctEmailWire();var m=document.getElementById('gsim');api('GET
 
 var R_HOME=function(){var p=ME.page,h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening',rows=alertRows(),ph=ME.adjuster&&ME.adjuster.photo_url;
  var pickTxt=PAGES.free[0].st==='mine'?('V'+pickedV+' is yours · '+(ME.personalized_pct||0)+'% personalized'):'Pick your version · 1 main article, 12 answers';
- var pg=p?'<div class="card pg" data-go="mypage"><div class="av"'+(ph?' style="background:url(&quot;'+hx(ph)+'&quot;) center/cover"></div>':' style="background:#1d2a3a;display:grid;place-items:center;color:#F5A524;font:800 14px Inter">'+hx(inits())+'</div>')+'<div class="t"><b>Your website</b><span>'+hx(pageHost())+'</span><span class="live"'+(p.status==='live'?'':' style="background:#3a3320;color:#F5A524"')+'>'+hx(p.status==='live'?'Live':p.status==='missing'?'Not found':(p.status||'Pending'))+'</span></div></div>'
+ var pg=p?sbCard(hx(pageHost()),hx(p.status==='live'?'Live':p.status==='missing'?'Not found':(p.status||'Pending')),p.status!=='live')
   :'<a class="card row" href="/free/build/" target="_top" style="text-decoration:none;color:inherit;border-radius:16px">'+ic('house')+'<div><b>Build your freemium website</b><small>About ten minutes. Your license fills most of it in.</small></div>'+CH+'</a>';
  return '<div class="hd hdc">'+(window.__logo?'<img src="'+hx(window.__logo)+'" alt="Your logo" style="border-radius:8px">':'<img src="/assets/ct-shield.png" alt="ClaimTract"><span class="ctg2">Turn your claims into content.</span>')+'</div><div class="scr">'+'<div id="lnow" class="lnw"></div>'+ctCallsCard()+ctTodayBtn()+
  (!ctCallsSaved()&&ME.settings&&('available_now' in ME.settings)?'<div class="card" style="padding:10px 12px;margin-bottom:8px"><div class="avl '+(ME.settings.available_now?'on':'')+'" style="padding:0;margin:0"><span class="d"></span><div style="flex:1"><b>'+(ME.settings.available_now?'Available now':'Not showing as available')+'</b><small>'+(ME.settings.available_now?'Your website shows a green "Available now" badge':'Turn it on when you can take calls')+'</small></div><button class="tg '+(ME.settings.available_now?'on':'')+'" data-rx="avail" aria-label="Available now"></button></div></div>':'')+(ME.license_required?'<div class="card row" data-go="license" style="border-color:#5A4512;border-radius:16px;margin-bottom:8px">'+ic('shield')+'<div><b>Verify your license</b><small>Your Trust card and page go live after one check with the state</small></div>'+CH+'</div>':'')+
@@ -2151,6 +2181,7 @@ boot();
 <script src="/assets/ct-wall.js?v=1205m" defer></script><script src="/assets/ct-genie.js?v=27" defer></script><!-- CT-GENIE -->
 <script src="/assets/ct-laptop-gate.js?v=3" defer></script><!-- 2225 free app is phone-only -->
 <script src="/assets/ct-crew.js?v=4" defer></script><!-- 2030 Pro team logins -->
+<script src="/assets/ct-scoreboard.js?v=1" defer></script><!-- Dec 9: Home scoreboard count-up, live chat counter, referral share -->
 <script>/* K224 */window.ctEnds=function(){try{var d=ME&&ME.plan_ends_at;if(!d)return '';var t=new Date(d);if(isNaN(t))return '';return t.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})}catch(e){return ''}};</script><script src="/assets/ct-master.js?v=2" defer></script><script src="/assets/ct-mine.js?v=3" defer></script><!-- North Star 27: Live / My people --><script src="/assets/ct-livenow.js?v=28" defer></script><script src="/assets/ct-setup.js?v=3" defer></script><script src="/assets/ct-samples.js?v=4" defer></script><script src="/assets/ct-messages.js?v=47" defer></script><script src="/assets/ct-posts.js?v=2" defer></script><script src="/assets/ct-install.js?v=1" data-title="Save ClaimTract to your home screen" data-sub="Open it like any app, right from your home screen." defer></script><script src="/assets/qrcode-gen.js?v=1" defer></script><script src="/assets/ct-deliver.js?v=3" defer></script><!-- 0157 Build 1: Live now at the top of Today -->
 <script src="/assets/ct-claimengine.js?v=4" defer></script><script src="/assets/ct-tnp.js?v=1209c" defer></script><!-- 2 Dec tools promised: toolbox card and screens, Lab buttons, door batch counts --><!-- Lane B 0224: Claim Engine card under Live now; photos + voice -> pillar and answer pages -->
 <script src="/assets/ct-lanec.js?v=1" defer></script><script src="/assets/ct-whos.js?v=28" defer></script><script src="/assets/ct-claimbinders.js?v=17" defer></script><script src="/assets/ct-claimextras.js?v=1" defer></script><script src="/assets/ct-voicenotes.js?v=1" defer></script><script src="/assets/ct-lor.js?v=2" defer></script><script src="/assets/ct-minfont.js?v=1" defer></script><script src="/assets/ct-bindertabs.js?v=2" defer></script><script src="/assets/ct-crewclaims.js?v=1" defer></script><script src="/assets/ct-rtc.js?v=3" defer></script><script src="/assets/ct-office-calls.js?v=3" defer></script><script src="/assets/ct-soon.js?v=3" defer></script><script src="/assets/ct-soon2.js?v=2" defer></script><script src="/assets/ct-course.js?v=3" defer></script><!-- Course framework (note 0405) --><!-- 0338 part 2: Numbers (the Soon items) --><!-- Lane C: Claim binders --><!-- Lane C: Who's looking --><!-- Lane C: Chats in the menu, Who's looking -->
