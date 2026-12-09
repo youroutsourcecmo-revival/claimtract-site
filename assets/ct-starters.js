@@ -378,7 +378,8 @@
       if (document.documentElement.classList.contains('cth-lock')) return true;
       if (document.querySelector('.cth-ov,.cth-wp,.cth-mod,.ctl-take,.ctl-back.on,.ctl-sheet.on')) return true;
       /* phones: step aside while an in-article check card passes the tab, so the tab never sits on the card's buttons */
-      if (window.innerWidth <= 640) { var mid = window.innerHeight / 2, cs = document.querySelectorAll('.ctq'); for (var i = 0; i < cs.length; i++) { var r = cs[i].getBoundingClientRect(); if (r.height && r.top < mid + 150 && r.bottom > mid - 150) return true; } }
+      /* Ezekiel Dec 9: the tab steps aside whenever an in-article check card is on screen, so the check never shows twice at once */
+      if (true) { var vh = window.innerHeight, cs = document.querySelectorAll('.ctq'); for (var i = 0; i < cs.length; i++) { var r = cs[i].getBoundingClientRect(); if (r.height && r.top < vh - 40 && r.bottom > 40) return true; } }
       return false;
     }
     setInterval(function () { var h = covered(); if (tab.hidden !== h) tab.hidden = h; }, 400);
