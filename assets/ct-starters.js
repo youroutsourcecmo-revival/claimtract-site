@@ -58,6 +58,29 @@
     }
   };
 
+  /* sample pages (Ezekiel Dec 11): the reader is an adjuster previewing ClaimTract, so the same check UI asks the adjuster about getting
+     found, and the last step opens Alex, whose one job is the freemium site. Unisex, short, "freemium", never "quick question". */
+  var WANT = { q: 'Which of these would you want working for you?', k: 'want', multi: true, o: ['Pages that answer homeowners\' questions', 'An assistant that takes their story and photos', 'Seeing who is reading about you', 'Posts written from your own claims'] };
+  var FOUND = ['Rarely', 'Sometimes', 'Often', 'I don\'t know'];
+  var ADJ_SETS = {
+    hidden: { label: 'Are homeowners finding you?', title: 'Are homeowners finding you?', hero: ['Are homeowners finding you?', 'Three answers. 30 seconds.'], steps: [
+      { q: 'Do homeowners in your city find you when they Google their claim?', k: 'found', o: FOUND },
+      { q: 'Where do most of your claims come from today?', k: 'from', o: ['Referrals', 'Roofers and contractors', 'Door knocking', 'Online', 'Not enough of them'] }, WANT] },
+    roof: { label: 'After the storm, who gets the call?', title: 'Who gets the call?', hero: ['After the next storm, who gets the call?', 'Three answers. 30 seconds.'], steps: [
+      { q: 'When a roof claim is denied in your city, does the homeowner find you?', k: 'found', o: FOUND },
+      { q: 'Who usually reaches the homeowner first after a storm?', k: 'first', o: ['The roofer', 'The insurance company\'s adjuster', 'A lawyer', 'Me'] }, WANT] },
+    water: { label: 'Do water claims find you?', title: 'Do water claims find you?', hero: ['Water claims are hiding in plain sight.', 'Three answers. 30 seconds.'], steps: [
+      { q: 'When a homeowner Googles a ceiling stain at night, do they find you?', k: 'found', o: FOUND },
+      { q: 'How do you find water claims today?', k: 'from', o: ['Referrals', 'Plumbers and contractors', 'Door knocking', 'Online', 'Not enough of them'] }, WANT] },
+    letter: { label: 'Who reads the letter with them?', title: 'Who reads the letter with them?', hero: ['Who reads the letter with the homeowner?', 'Three answers. 30 seconds.'], steps: [
+      { q: 'When a homeowner Googles their denial letter, do they find you?', k: 'found', o: FOUND },
+      { q: 'Who do homeowners call first when a letter comes?', k: 'first', o: ['The insurance company', 'A lawyer', 'A roofer or contractor', 'Me'] }, WANT] }
+  };
+  function adjOpener(a) {
+    var f = { 'Rarely': 'Rarely is an honest answer, and it\'s where most adjusters start.', 'Sometimes': 'Sometimes means homeowners are out there looking, and finding someone else the rest of the time.', 'Often': 'Often is great. Now picture every claim you\'ve closed working for you too.', 'I don\'t know': 'Not knowing is normal. ClaimTract shows you who is reading about you.' }[a.found] || 'That\'s the gap ClaimTract closes.';
+    return f + ' Want me to build your freemium site with your name on it?';
+  }
+
   /* opening question from the answers: one memory-jog question, keyed to the first box ticked */
   function opener(kind, a) {
     var L = (a[SETS[kind].steps[2].k] || []), f = L[0] || '';
@@ -186,7 +209,10 @@
     if (L && !Array.isArray(L)) L = [L];
     return (L || []).map(normCheck).filter(Boolean).slice(0, 2);
   }
-  function builtIn(k) { var b = SETS[k]; return { kind: k, label: INL[k] || b.label, title: b.title, steps: b.steps, tpl: '', place: '', writer: 0 }; }
+  function builtIn(k) {
+    if (AUD === 'adjuster') { var a = ADJ_SETS[k] || ADJ_SETS.hidden; return { kind: k, label: a.label, title: a.title, steps: a.steps, hero: a.hero, tpl: '', place: '', writer: 0, adj: 1 }; }
+    var b = SETS[k]; return { kind: k, label: INL[k] || b.label, title: b.title, steps: b.steps, tpl: '', place: '', writer: 0 };
+  }
   /* "Shingle" -> "shingle", "AC unit" stays, "I kept every letter" stays */
   function low(v) { v = String(v || ''); return /^(I\b|I'|[A-Z]{2})/.test(v) ? v : v.charAt(0).toLowerCase() + v.slice(1); }
   function list(a) { a = a.map(low); return a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
@@ -194,6 +220,7 @@
     return tpl.replace(/\{a(\d)\}/g, function (m, n) { var v = ans['a' + n]; return Array.isArray(v) ? (v.length ? list(v) : 'none of those') : (v ? low(v) : 'that'); }).replace(/\s+/g, ' ').trim();
   }
   function qOf(set, ans) {
+    if (set.adj) return adjOpener(ans);
     if (set.writer) return set.tpl ? fill(set.tpl, ans) : 'What did you notice first, and when did it start?';
     return opener(set.kind, ans);
   }
@@ -221,7 +248,7 @@
     function chipsOf() { var o = []; set.steps.forEach(function (s) { var v = ans[s.k]; if (Array.isArray(v)) o = o.concat(v); else if (v) o.push(v); }); return o; }
     function draw(keep) {
       var top = el.getBoundingClientRect().top, done = step >= N, s = set.steps[Math.min(step, N - 1)], A = asst(), h = '';
-      if (step === 0) { var HH = HERO[set.kind] || [set.label, '']; h += '<div class="ctq-hero"><b>' + esc(HH[0]) + '</b>' + (HH[1] ? '<span>' + esc(HH[1]) + '</span>' : '') + '</div>'; }
+      if (step === 0) { var HH = set.hero || HERO[set.kind] || [set.label, '']; h += '<div class="ctq-hero"><b>' + esc(HH[0]) + '</b>' + (HH[1] ? '<span>' + esc(HH[1]) + '</span>' : '') + '</div>'; }
       h += '<div class="ctq-hd"><span class="ctq-lb">' + (step === 0 ? '' : esc(set.label)) + '</span><span class="ctq-pg" aria-hidden="true">' + set.steps.map(function (x, i) { return '<i' + (i <= step ? ' class="on"' : '') + '></i>'; }).join('') + '</span>' +
         (step > 0 ? '<button type="button" class="cts-x" data-x aria-label="Close the check">&times;</button>' : '') + '</div><div class="ctq-bd" aria-live="polite">';
       if (done) { setTimeout(fin, 0); }
@@ -248,7 +275,7 @@
     }
     function reset() { step = 0; ans = {}; draw(true); }
     var finQ = 0;
-    function fin() { if (finQ) return; finQ = 1; var a = {}; set.steps.forEach(function (x) { a[x.k] = ans[x.k] || (x.multi ? [] : ''); }); var extra = { src: 'inline', label: set.label }; if (set.writer) extra.steps = set.steps.map(function (x) { return x.q; }); var st = mkStarter(set.kind, a, qOf(set, ans), extra); reset(); finQ = 0; sendStarter(st); }
+    function fin() { if (finQ) return; finQ = 1; var a = {}; set.steps.forEach(function (x) { a[x.k] = ans[x.k] || (x.multi ? [] : ''); }); var extra = { src: 'inline', label: set.label }; if (set.writer) extra.steps = set.steps.map(function (x) { return x.q; }); var st = mkStarter(set.kind, a, qOf(set, ans), extra); reset(); finQ = 0; if (set.adj) { st.audience = 'adjuster'; openAlex(st, 'check'); } else sendStarter(st); }
     function onEv(e) {
       var t = e.target.closest('button,input'); if (!t || !el.contains(t)) return;
       var s = set.steps[Math.min(step, N - 1)];
@@ -261,7 +288,7 @@
         var a = {}; set.steps.forEach(function (x) { a[x.k] = ans[x.k] || (x.multi ? [] : ''); });
         var extra = { src: 'inline', label: set.label }; if (set.writer) extra.steps = set.steps.map(function (x) { return x.q; });
         var st = mkStarter(set.kind, a, qOf(set, ans), extra);
-        reset(); sendStarter(st);
+        reset(); if (set.adj) { st.audience = 'adjuster'; openAlex(st, 'check'); } else sendStarter(st);
       }
     }
     el.addEventListener('click', onEv); el.addEventListener('change', onEv);
@@ -305,7 +332,7 @@
   }
   function inline(kind) {
     if (document.querySelector('.ctq')) return;
-    var W = writerChecks(), n = 0;
+    var W = AUD === 'adjuster' ? [] : writerChecks(), n = 0;
     bodies().forEach(function (B, bi) {
       var pillar = B.matches('.cta-art .vb') || W.length > 1 || /PILLAR/.test(((B.closest('.cta-art') || {}).textContent || '').slice(0, 200)) || B.querySelectorAll(':scope > p').length >= 14;
       var sets = W.length ? W.slice(0, pillar ? 2 : 1) : [builtIn(kind)];
@@ -506,14 +533,14 @@
     return '/free/build/?' + keep.toString();
   }
   var alexFp = null, alexIf = null;
-  function openAlex(st) {
+  function openAlex(st, step) {
     var WS = /^(preview|sample|cedric)$/.test(SLUG) || !SLUG ? 'cedric-moore' : SLUG;
     var fab = document.getElementById('ctwFab');
     if (alexFp) alexFp.remove();
     alexFp = document.createElement('div'); alexFp.className = 'ctw-fp'; alexFp.id = 'ctlpSp';
     alexFp.innerHTML = '<div class="ctw-fh"><span>Alex, the ClaimTract assistant</span><button type="button" aria-label="Close">&times;</button></div><iframe title="Chat with Alex, the ClaimTract assistant" allow="clipboard-write"></iframe>';
     alexIf = alexFp.querySelector('iframe');
-    alexIf.src = '/' + WS + '/card/?float=1&guide=sales&step=lip&starter=' + encodeURIComponent(JSON.stringify(st));
+    alexIf.src = '/' + WS + '/card/?float=1&guide=sales&step=' + (step || 'lip') + '&starter=' + encodeURIComponent(JSON.stringify(st));
     document.body.appendChild(alexFp); if (fab) fab.hidden = true;
     alexFp.querySelector('.ctw-fh button').addEventListener('click', function () { alexFp.hidden = true; if (fab) fab.hidden = false; });
     try { if (window.__ctT) window.__ctT('lip_yes_alex', { q: st.q }); } catch (e) {}
@@ -645,7 +672,7 @@
 
   function boot(TP) {
     if (document.querySelector('.cts-tab')) return;
-    var kind = pageKind(TP), set = SETS[kind];
+    var kind = pageKind(TP), ADJT = AUD === 'adjuster', set = ADJT ? ADJ_SETS[kind] || ADJ_SETS.hidden : SETS[kind];
     var st = document.createElement('style'); st.textContent = CSS + QCSS + LCSS; (document.head || document.documentElement).appendChild(st);
     try { inline(kind); } catch (e) {}
     try { lips(); } catch (e) {}
@@ -667,7 +694,7 @@
       if (document.querySelector('.cth-ov,.cth-wp,.cth-mod,.ctl-take,.ctl-back.on,.ctl-sheet.on')) return true;
       /* phones: step aside while an in-article check card passes the tab, so the tab never sits on the card's buttons */
       /* Ezekiel Dec 9: the tab steps aside whenever an in-article check card is on screen, so the check never shows twice at once */
-      if (true) { var vh = window.innerHeight, cs = document.querySelectorAll('.ctq'); for (var i = 0; i < cs.length; i++) { var r = cs[i].getBoundingClientRect(); if (r.height && r.top < vh - 40 && r.bottom > 40) return true; } }
+      if (true) { var vh = window.innerHeight, cs = document.querySelectorAll('.ctq,.ctlpc'); for (var i = 0; i < cs.length; i++) { var r = cs[i].getBoundingClientRect(); if (r.height && r.top < vh - 40 && r.bottom > 40) return true; } }
       return false;
     }
     setInterval(function () { var h = covered(); if (tab.hidden !== h) tab.hidden = h; }, 400);
@@ -738,9 +765,9 @@
 
     function handoff() {
       var a = {}; set.steps.forEach(function (s) { a[s.k] = ans[s.k] || (s.multi ? [] : ''); });
-      var starter = mkStarter(kind, a, opener(kind, ans), { src: 'tab' });
+      var starter = mkStarter(kind, a, ADJT ? adjOpener(ans) : opener(kind, ans), { src: 'tab' });
       close();
-      sendStarter(starter);
+      if (ADJT) { starter.audience = 'adjuster'; openAlex(starter, 'check'); } else sendStarter(starter);
     }
     tab.addEventListener('click', open);
     window.__ctStartersOpen = open; /* for tests and other page parts */

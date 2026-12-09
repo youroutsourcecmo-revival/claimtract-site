@@ -67,10 +67,16 @@ function sheet(html,cls){var o=el('div','cth cth-ov'+(cls?' '+cls:'')),s=el('div
 /* One approved claim binder (Ezekiel Dec 9): the one attached to her chat (/binder/). Her own claim binder on this phone opens right away.
    Otherwise her chat with the adjuster opens; it becomes her claim binder once the adjuster takes the claim. A sample page shows the SAMPLE claim binder. */
 function myBinder(){try{var l=JSON.parse(localStorage.getItem('ct_cbs')||'[]'),m=null;(Array.isArray(l)?l:[]).forEach(function(x){if(x&&x.c&&x.k&&x.adj===SLUG)m=x});if(m)return '/binder/?c='+encodeURIComponent(m.c)+'&k='+encodeURIComponent(m.k)}catch(e){}return ''}
-function binderFrame(u){var m=el('div','cth cth-pfr cth-pfm','<div class="cth-pfw"><div class="cth-pfn"></div><iframe src="'+esc(u)+'" title="Claim binder" allow="autoplay;clipboard-write;web-share"></iframe></div><p class="cth-pfc">The claim binder the homeowner gets</p><button type="button" class="cth-pfx" aria-label="Close">&times;</button>');document.body.appendChild(m);document.documentElement.style.overflow='hidden';
+function binderFrame(u,cap,onl){var m=el('div','cth cth-pfr cth-pfm','<div class="cth-pfw"><div class="cth-pfn"></div><iframe src="'+esc(u)+'" title="Claim binder" allow="autoplay;clipboard-write;web-share"></iframe></div><p class="cth-pfc">'+(cap||'The claim binder the homeowner gets')+'</p><button type="button" class="cth-pfx" aria-label="Back to the article">&times;</button>');if(onl){var fr=m.querySelector('iframe');fr.addEventListener('load',function(){onl(fr)})}document.body.appendChild(m);document.documentElement.style.overflow='hidden';
  var cl=function(){m.remove();document.documentElement.style.overflow='';removeEventListener('keydown',ek)},ek=function(e){if(e.key==='Escape')cl()};addEventListener('keydown',ek);m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.cth-pfx'))cl()})}
+/* Dec 9 (founder): on the sample, the audience is the adjuster, so the tile opens the app's own sample claim binder sheet
+   (the demo back office: Messages > the multi-claim client > binder sheet), driven open from here. Nothing is copied. */
+function sampBinder(f){var n=0,st=0,t=setInterval(function(){n++;if(n>80)return clearInterval(t);try{var w=f.contentWindow,d=w.document;if(!w.__ct||!w.__ct.go)return;
+ if(st===0){w.__ctTapped=1;if(w.ctSplashEnd)w.ctSplashEnd();w.__ct.go('messages');st=1;return}
+ if(st===1){var r=d.querySelector('[data-msopen="m4"]')||d.querySelector('[data-msopen]');if(r){r.click();st=2}return}
+ if(st===2){var b=d.querySelector('#mbp [data-mbtab="0"]')||d.querySelector('[data-mbtab="0"]');if(b){b.click();clearInterval(t)}}}catch(e){clearInterval(t)}},200)}
 function openBinder(){try{ev('binder_open',{})}catch(e){}var u=myBinder();if(u){location.href=u;return}
- if(isSamp()){binderFrame('/binder/?c=sample');return}
+ if(isSamp()){binderFrame('/free/app/?demo=1','Sample claim binder in your back office &middot; tap &times; to go back to the article',sampBinder);return}
  if(window.ctOpenFloat){window.ctOpenFloat();return}
  location.href='/'+SLUG+'/card/'}
 
@@ -389,7 +395,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* sample site only: the "3 free posts" lip, its sheet and the app takeover (Ezekiel Dec 8) */
 ;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1209pk';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 /* conversation starters (Pro, Dec 11): the slim gold side tab with a 3-question check that opens the chat with the assistant's first question. ct-starters.js decides Pro vs not. */
-;(function(){if(window.__ctStarters||document.querySelector('script[src*="ct-starters.js"]')||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-starters.js?v=1211lip2';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
+;(function(){if(window.__ctStarters||document.querySelector('script[src*="ct-starters.js"]')||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-starters.js?v=1211lip3';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
 /* desktop mouse-over law (Ezekiel Dec 8): every tap target lifts a little, gets a soft shadow and a gold ring; prose links get a gold underline. Mouse only, so phones never stick; reduced motion = color only. */
 ;(function(){if(document.getElementById('ct-hover-law')||/^\/free\//.test(location.pathname))return;var z=document.createElement('style');z.id='ct-hover-law';z.textContent='@media (hover:hover) and (pointer:fine){'+

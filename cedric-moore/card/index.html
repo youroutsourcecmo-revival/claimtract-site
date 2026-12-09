@@ -588,6 +588,8 @@ const SALES_STEPS = {
   pricing: { ask: (fn) => SALES_HI(fn) + "Freemium is yours for good. The Founders Lab is 40 seats at $99 a month for life. Want to know which fits you?", opts: [['Which fits me?', 'q:fit'], ['Take a Lab seat', 'go:pricing'], ['See my website first', 'go:build']] },
   end: { ask: (fn) => SALES_HI(fn) + "No credit card and no sales call. Want to see your website right now?", opts: [['See my website', 'go:build']] },
   /* sample-page lip (ct-starters.js, Dec 11): the adjuster tapped Yes on a yes/no question about the section; Alex's one job is the freemium build */
+  /* sample-page check card or side tab (ct-starters.js, Dec 11): the adjuster's answers ride in as ?starter=; Alex opens with the line built from them */
+  check: { ask: (fn) => { try { const q = new URLSearchParams(location.search).get('starter'); const o = q ? JSON.parse(q) : null; if (o && o.q) return String(o.q).slice(0, 300); } catch (e) {} return "That's the gap ClaimTract closes. Want me to build your freemium site with your name on it?"; }, opts: [['Build my freemium site', 'go:build']] },
   lip: { ask: (fn) => (fn ? fn + ', that' : 'That') + "'s exactly what you'd get. Want me to build yours with your name on it? It's freemium.", opts: [['Build my freemium site', 'go:build']] }
 };
 const SALES_ANS = {
