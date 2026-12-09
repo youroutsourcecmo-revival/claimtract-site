@@ -1,7 +1,7 @@
 /* Card sandwich (Ezekiel, Dec 9): every homeowner card plays, in one player, no second page, no gaps:
    1. Esther's opener for that card (/assets/esther/card-<type>.mp4, skipped if the file isn't there),
    2. the adjuster's own piece(s) from the six-piece recorder (ct-intro-pieces.js), back to back,
-   3. Esther's closer with the share ask (/assets/esther/card-share.mp4, skipped if missing),
+   3. Esther's closer with the share ask (/assets/esther/share.mp4, skipped if missing; it plays for real homeowners too),
    then it ends on the adjuster's own face, the share sentence and the share rail.
    Clips run end to end: two stacked players, the next clip is preloaded and started a couple of frames before the current one ends.
    Adjuster preview: an unrecorded piece shows the founder's instructional video (/assets/pieces/instr-<piece>.mp4; a short slate if that file is missing),
@@ -10,7 +10,9 @@
    ATTENTION CHAIN (founder, Dec 9): after the Attention Homeowner cartoon (/assets/toon/owed-v3.mp4), EVERY time, the same engine plays
    Esther's bumper "And now, a word from your adjuster" (/assets/esther/word.mp4, skipped if missing), then the adjuster's six intro pieces
    (who, what, side, jog, next, invite) back to back, then hands back to the page for its next step (questions, then Esther's chat).
-   Homeowners: unrecorded pieces are skipped; nothing recorded = no bumper either, straight to the next step.
+   Homeowners: unrecorded pieces are skipped; nothing recorded = no bumper either.
+   EVERY chain (attention and card chains) ends with Esther's closer, /assets/esther/share.mp4 ("Before you go, don't forget to share this ..."),
+   for homeowners too; when it ends the page folds to its end state and the page's Share button pulses gold for a few seconds (Dec 9).
    Sample site and the adjuster's own preview: unrecorded pieces show the instructional placeholders, labelled "Placeholder: record yours".
    var c = ctSandwich.chain({mount: frameEl, mode: ctSandwich.mode(), name: 'Cedric', wait: true, onDone: nextStep});  c.go() when the cartoon ends.
    Piece links for homeowners: window.__CT_PIECES ({who:url,...} or a JSON url) baked by the pages service; the adjuster's preview reads /api/app/me/videos. */
@@ -30,7 +32,7 @@
  };
  /* The founder's instructional video for each piece: adjuster preview only, shown as "Placeholder: record yours". Never homeowners. */
  var INSTR='/assets/pieces/instr-';
- var CLOSER='card-share';
+ var CLOSER='/assets/esther/share.mp4';   /* Esther's closing share reminder: the last clip of every chain */
  var SHARE_ASK='Please share this with every homeowner you know.';
  /* short names for the card row line ("Ends with your hello, license ... clips") */
  var LINE_NAME={who:'hello',what:'license',side:'whose side',jog:'memory jog',next:'what to expect',invite:'invitation',late:'running late',thanks:'thank you'};
@@ -84,7 +86,7 @@
   /* inside a page's frame: one short line, low in the corner, under the teleprompter, never over its words (Dec 9) */
   '#csw.sw-in .sw-ph{bottom:8px;right:auto;max-width:calc(100% - 96px);flex-direction:row;align-items:flex-end}#csw.sw-in .sw-tl{display:none}#csw.sw-in .sw-ph .sw-tag{padding:3px 8px;font-size:13px;line-height:18px;white-space:nowrap}#csw.sw-in .sw-ph .sw-recb{min-height:28px;padding:0 10px}#csw.sw-in .sw-next{bottom:8px;right:8px}#csw.sw-in .sw-slate{gap:8px;padding:48px 12px 56px}#csw.sw-in .sw-slate img,#csw.sw-in .sw-slate .sw-ini{width:56px;height:56px;font-size:20px}#csw.sw-in .sw-slate p{font-size:14px}';
 
- var root=null,seq=[],at=-1,V=[],cur=0,raf=0,timer=null,slateT=null,stallT=null,onKey=null,TYPE='',PAGE='',HO=false,DONE=null,NAME='',MODE='',GO=false,READY=false;
+ var SHARED=false,root=null,seq=[],at=-1,V=[],cur=0,raf=0,timer=null,slateT=null,stallT=null,onKey=null,TYPE='',PAGE='',HO=false,DONE=null,NAME='',MODE='',GO=false,READY=false;
 
  function build(type,urls,haveOpen,haveClose,inst){var m=CARD_PIECES[type],s=[];
   if(haveOpen)s.push({kind:'esther',label:'Esther',src:haveOpen===true?'/assets/esther/'+m.opener+'.mp4':haveOpen});
@@ -93,7 +95,7 @@
    else if(HO)return;                                   /* homeowners: an unrecorded piece is skipped */
    else if(inst[k])s.push({kind:'placeholder',k:k,label:'You',src:INSTR+k+'.mp4'});
    else s.push({kind:'slate',k:k,label:'You'})});     /* no instructional video yet: a short "record yours" slate */
-  if(haveClose)s.push({kind:'esther',label:'Esther',src:'/assets/esther/'+CLOSER+'.mp4'});
+  if(haveClose)s.push({kind:'esther',label:'Esther',src:CLOSER,share:true});
   s.push({kind:'end',label:'Share'});
   return s}
  function isVid(x){return x&&x.src&&x.kind!=='slate'&&x.kind!=='end'&&x.kind!=='done'}
@@ -105,13 +107,14 @@
  /* After the landscape cartoon the placeholders play LANDSCAPE (founder, Dec 9): instr-<piece>-wide.mp4, 1280x720, the founder on the left,
     a mock phone teleprompter with that piece's words on the right. The adjuster's own pieces are recorded sideways too. */
  var WIDE='-wide.mp4';
- function buildChain(urls,haveB,inst,keys,ext){var lb=NAME||'Your adjuster',p=[];
+ function buildChain(urls,haveB,inst,keys,ext,haveS){var lb=NAME||'Your adjuster',p=[];
   keys.forEach(function(k){
    if(urls['piece-'+k])p.push({kind:'piece',k:k,label:lb,src:urls['piece-'+k]});
    else if(HO)return;                                   /* homeowners: an unrecorded piece is skipped */
    else if(inst[k])p.push({kind:'placeholder',k:k,label:lb,src:INSTR+k+ext});
    else p.push({kind:'slate',k:k,label:lb})});
   var s=[];if(haveB&&p.length)s.push({kind:'esther',label:'Esther',src:BUMPER});   /* nothing recorded: no bumper either */
+  if(haveS)p.push({kind:'esther',label:'Esther',src:CLOSER,share:true});   /* Esther's closing share reminder, last, every time */
   return s.concat(p,[{kind:'done'}])}
  function norm(v){var o={};Object.keys(v||{}).forEach(function(k){var x=v[k],u=x&&(typeof x==='string'?x:x.url);if(u&&!(x&&x.state==='failed'))o[/^piece-/.test(k)?k:'piece-'+k]=u});return o}
  /* which pieces exist: baked links first, then (adjuster preview only) the signed-in adjuster's own recordings */
@@ -161,7 +164,7 @@
  document.addEventListener('play',function(e){var t=e.target;if(!t||t.tagName!=='VIDEO'||POOL.indexOf(t)>=0||t.muted)return;unlock(e);
   if(root&&root.style.display!=='none'&&isVid(seq[at])){var v=V[cur];if(v&&!v.paused){v.pause();tap(v)}}},true);
 
- function play(i){if(!root)return;clearT();at=i;var x=seq[i];if(!x)return;paint();chrome();var st=stage();
+ function play(i){if(!root)return;clearT();at=i;var x=seq[i];if(!x)return;if(x.share)SHARED=true;paint();chrome();var st=stage();
   if(!isVid(x)){V.forEach(function(v){v.pause();v.style.visibility='hidden'});if(x.kind==='done')return finish();if(x.kind==='end')return end();return slate(x)}
   var v=V[cur];if(v._x!==x){var o=V[1-cur];if(o._x===x){cur=1-cur;v=o}else load(v,x)}
   var other=V[1-cur];
@@ -193,13 +196,23 @@
   st.insertAdjacentHTML('beforeend','<div class="sw-end">'+faceHtml()+'<h3>'+esc(who())+'</h3><p>'+esc(SHARE_ASK)+'</p>'+
    '<div class="sw-rail"><a href="sms:?&amp;body='+encodeURIComponent(t)+'"><i>&#128172;</i>Text</a><a href="https://wa.me/?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener"><i>&#128241;</i>WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u)+'" target="_blank" rel="noopener"><i>f</i>Facebook</a><button type="button" data-sw="copy"><i>&#128279;</i>Copy</button></div>'+
    '<div class="sw-row"><button type="button" data-sw="again">&#8634; Play again</button>'+(PAGE?'<button type="button" data-sw="page">The page they land on &rsaquo;</button>':'')+'</div></div>');
-  tr('card_sandwich_done',{card:TYPE})}
+  tr('card_sandwich_done',{card:TYPE});if(SHARED){SHARED=false;pulse()}}
 
  function next(){if(!root)return;if(at+1<seq.length)play(at+1)}
 
- function close(){clearT();V.forEach(function(v){try{v.pause();v._x=null;v.style.visibility='hidden';if(v.parentNode)v.parentNode.removeChild(v)}catch(e){}});V=[];if(root)root.remove();root=null;seq=[];at=-1;DONE=null;GO=READY=false;if(onKey)removeEventListener('keydown',onKey);onKey=null}
+ function close(){clearT();SHARED=false;V.forEach(function(v){try{v.pause();v._x=null;v.style.visibility='hidden';if(v.parentNode)v.parentNode.removeChild(v)}catch(e){}});V=[];if(root)root.remove();root=null;seq=[];at=-1;DONE=null;GO=READY=false;if(onKey)removeEventListener('keydown',onKey);onKey=null}
  /* attention chain finished (or closed with the x): hand back to the page */
- function finish(){var cb=DONE;DONE=null;close();if(cb)try{cb()}catch(e){}}
+ function finish(){var cb=DONE,sh=SHARED;DONE=null;close();if(cb)try{cb()}catch(e){}if(sh)pulse()}
+ /* Esther just said "Tap Share right below": once the page has folded to its end state, its Share button pulses gold for a few seconds */
+ var SHARE_SEL=['#csw .sw-rail','.cth-wsh [data-ws="native"]','.cth-avr .cth-avs','.cth-avs.on','.cth-srfb:not([hidden]) .cth-srb','button[aria-label^="Share by"]','button[aria-label="Share"]','[data-ct-share]'];
+ function vis(e){var r=e.getBoundingClientRect();if(!r.width||!r.height)return false;var c=getComputedStyle(e);return c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity!==0}
+ function pulse(){if(!document.getElementById('ct-shp-css')){var st=document.createElement('style');st.id='ct-shp-css';
+   st.textContent='@keyframes ctShp{0%,100%{box-shadow:0 0 0 0 rgba(245,165,36,.95);transform:scale(1)}50%{box-shadow:0 0 0 10px rgba(245,165,36,0);transform:scale(1.08)}}.ct-shp{animation:ctShp 1s ease-in-out 4;outline:2px solid #F5A524;outline-offset:2px;border-radius:12px;position:relative;z-index:1}';document.head.appendChild(st)}
+  var tries=0,find=function(){var hit=null;SHARE_SEL.some(function(q){var a=[].slice.call(document.querySelectorAll(q)).filter(vis);if(a.length){hit=a;return true}});
+   if(!hit){if(++tries<8)setTimeout(find,400);return}
+   hit.forEach(function(e){e.classList.remove('ct-shp');void e.offsetWidth;e.classList.add('ct-shp');setTimeout(function(){e.classList.remove('ct-shp')},4200)});
+   try{if(hit[0].scrollIntoView&&hit[0].getBoundingClientRect().bottom>innerHeight)hit[0].scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}};
+  setTimeout(find,550)}
 
  function shell(mount,label){
   root=document.createElement('div');root.id='csw';root.setAttribute('role','dialog');root.setAttribute('aria-label',label);
@@ -225,7 +238,7 @@
   load(V[0],{kind:'esther',src:'/assets/esther/'+m.opener+'.mp4'});V[0]._x=null;
   /* no Esther opener recorded for this card yet: its own cartoon (m.alt) opens it instead, so the sandwich always starts with the cartoon */
   var opP=exists('/assets/esther/'+m.opener+'.mp4').then(function(ok){return ok||(m.alt?exists(m.alt).then(function(a){return a?m.alt:false}):false)});
-  Promise.all([opP,pieceUrls(),exists('/assets/esther/'+CLOSER+'.mp4')].concat(PK.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+'.mp4')}))).then(function(r){if(!root||TYPE!==type)return;var inst={};PK.forEach(function(k,i){inst[k]=r[3+i]});seq=build(type,r[1],r[0],r[2],inst);play(0)});
+  Promise.all([opP,pieceUrls(),exists(CLOSER)].concat(PK.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+'.mp4')}))).then(function(r){if(!root||TYPE!==type)return;var inst={};PK.forEach(function(k,i){inst[k]=r[3+i]});seq=build(type,r[1],r[0],r[2],inst);play(0)});
   tr('card_preview',{card:type});return true}
 
  /* opt: {mount, mode:'homeowner'|'sample'|'preview', name, urls, wait, onDone}. Returns {go, close}.
@@ -238,8 +251,8 @@
   /* the bumper (or, on a card, the first placeholder) starts loading at once, while the checks run */
   load(V[0],{kind:'esther',src:BMP||(HO?BUMPER:INSTR+KEYS[0]+EXT)});V[0]._x=null;
   var urlsP=opt.urls?Promise.resolve(opt.urls).then(norm):found();
-  Promise.all([BMP?exists(BMP):Promise.resolve(false),urlsP].concat(KEYS.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+EXT)}))).then(function(r){if(root!==my)return;var inst={};KEYS.forEach(function(k,i){inst[k]=r[2+i]});
-   seq=buildChain(r[1]||{},r[0],inst,KEYS,EXT);READY=true;if(isVid(seq[0]))load(V[0],seq[0]);if(GO)start()});
+  Promise.all([BMP?exists(BMP):Promise.resolve(false),urlsP,exists(CLOSER)].concat(KEYS.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+EXT)}))).then(function(r){if(root!==my)return;var inst={};KEYS.forEach(function(k,i){inst[k]=r[3+i]});
+   seq=buildChain(r[1]||{},r[0],inst,KEYS,EXT,r[2]);READY=true;if(isVid(seq[0]))load(V[0],seq[0]);if(GO)start()});
   return {go:function(){if(root!==my)return;GO=true;if(READY)start()},close:function(){if(root===my)close()},_seq:function(){return seq.map(function(x){return x.kind+(x.k?'('+x.k+')':'')})}}}
  function start(){if(!root)return;if(!seq.length||seq[0].kind==='done')return finish();root.style.display='';play(0)}
 
