@@ -1,7 +1,7 @@
 /* ClaimTract homeowner tools for adjuster pages.
    Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, search this page, print a handout, save to home screen, and homeowner events.
-   Include: <script src="/assets/ct-home.js?v=1209wx" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
+   Include: <script src="/assets/ct-home.js?v=1209lw" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';
@@ -224,7 +224,7 @@ var MX=['/assets/toon/owed-v3.mp4']; /* The Attention Homeowner cartoon (founder
 /* Dec 9 (founder): after the Attention Homeowner cartoon, EVERY time: Esther's bumper + the adjuster's six intro pieces, in the same frame
    (assets/ct-sandwich.js chain), then whatever came next before. Homeowners: unrecorded pieces skipped, none recorded = straight on.
    Sample and the adjuster's preview: instructional placeholders, labelled "Placeholder: record yours". */
-function swLoad(cb){if(window.ctSandwich&&window.ctSandwich.chain)return cb();var q=swLoad.q=swLoad.q||[];q.push(cb);if(q.length>1)return;var s=document.createElement('script');s.src='/assets/ct-sandwich.js?v=7';s.onload=s.onerror=function(){swLoad.q.splice(0).forEach(function(f){try{f()}catch(e){}})};document.head.appendChild(s)}
+function swLoad(cb){if(window.ctSandwich&&window.ctSandwich.chain)return cb();var q=swLoad.q=swLoad.q||[];q.push(cb);if(q.length>1)return;var s=document.createElement('script');s.src='/assets/ct-sandwich.js?v=8';s.onload=s.onerror=function(){swLoad.q.splice(0).forEach(function(f){try{f()}catch(e){}})};document.head.appendChild(s)}
 function attn(vd,next){if(!vd)return;var ctl=null,box=vd.parentNode;swLoad(function(){}); /* engine loads now so it can unlock its players on the first tap (phones) */
  function mk(){if(ctl||!window.ctSandwich||!ctSandwich.chain||!box||!box.isConnected)return ctl;var md=ctSandwich.mode();if(md==='homeowner'&&SAMPLE)md='sample';ctl=ctSandwich.chain({mount:box,mode:md,name:FIRST==='your adjuster'?'':FIRST,wait:true,onDone:function(){ctl=null;next()}});return ctl}
  vd.addEventListener('play',function(){swLoad(mk)});

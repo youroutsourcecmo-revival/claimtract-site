@@ -1,7 +1,9 @@
 /* Record-with-teleprompter (Ezekiel, Dec 7): pick a script, front camera full screen,
    the words scroll in a light band right under the lens so the adjuster looks the homeowner in the eye.
    ctPrompter.open({scripts:[{t,words}], first, city, onDone:function(blob,mime,scriptTitle){}})
-   direct:true skips the pick screen and opens the camera on scripts[0]; its back button then closes. */
+   direct:true skips the pick screen and opens the camera on scripts[0]; its back button then closes.
+   wide:true (Dec 9, the intro pieces): record LANDSCAPE. The camera asks for 1280x720, and while the phone is upright a gold
+   "Turn your phone sideways" pill shows over the camera and in the title. */
 (function(){
  var CSS='#ctp{position:fixed;inset:0;z-index:9999;background:#0b0b0c;color:#fff;font:15px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column}'+
  '#ctp .cp-top{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}#ctp .cp-top b{flex:1;font-size:16px}'+
@@ -15,24 +17,28 @@
  '#ctp .cp-cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 90px Inter;text-shadow:0 4px 20px rgba(0,0,0,.6);pointer-events:none}'+
  '#ctp .cp-bar{display:flex;gap:10px;justify-content:center;align-items:center;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}'+
  '#ctp .cp-rec{background:#e11d48;color:#fff}#ctp .cp-go{background:#F5A524;color:#111}#ctp .cp-gh{background:rgba(255,255,255,.12);color:#fff}#ctp .cp-tm{font:700 14px Inter;min-width:52px;text-align:center;color:#fca5a5}'+
- '#ctp .cp-note{padding:0 16px 10px;color:#a1a1aa;font-size:13px}';
+ '#ctp .cp-note{padding:0 16px 10px;color:#a1a1aa;font-size:13px}'+
+ '#ctp.cp-wide video.cp-me,#ctp.cp-wide .cp-mefc{width:128px;height:72px}#ctp.cp-wide .cp-mefc:after{width:34px;height:46px}#ctp .cp-turn{display:none}#ctp.cp-wide.cp-port .cp-turn{display:block;position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;background:#F5A524;color:#111;font:800 15px/1.2 Inter,system-ui;padding:10px 16px;border-radius:99px;white-space:nowrap;pointer-events:none}#ctp.cp-wide.cp-port .cp-band .cp-tx{padding-top:76px}';
  function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
  function fill(t,o){return t.replace(/\{first\}/g,o.first||'your adjuster').replace(/\{city\}/g,o.city||'your area')}
  window.ctPrompter={open:function(o){
   if(!document.getElementById('ctpcss')){var st=document.createElement('style');st.id='ctpcss';st.textContent=CSS;document.head.appendChild(st)}
   var root=el('<div id="ctp" role="dialog" aria-label="Record your video"></div>');document.body.appendChild(root);document.documentElement.style.overflow='hidden';
+  if(o.wide)root.classList.add('cp-wide');
+  function orient(){var p=innerHeight>innerWidth;root.classList.toggle('cp-port',p);var b=root.querySelector('.cp-top b[data-rd]');if(b)b.textContent=p?'Turn your phone sideways':'Get ready'}
+  if(o.wide){addEventListener('resize',orient);orient()}
   var stream=null,rec=null,chunks=[],raf=null,timer=null,blob=null,mime='',script=null;
   function stopCam(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
-  function close(){stopCam();if(raf)cancelAnimationFrame(raf);clearInterval(timer);root.remove();document.documentElement.style.overflow=''}
+  function close(){stopCam();if(raf)cancelAnimationFrame(raf);clearInterval(timer);removeEventListener('resize',orient);root.remove();document.documentElement.style.overflow=''}
   function pick(){root.innerHTML='<div class="cp-top"><b>Pick what you\'ll say</b><button class="cp-x" aria-label="Close">&times;</button></div><div class="cp-note" style="display:flex;gap:10px;align-items:flex-start;background:#18181b;border:1px solid #2a2a2e;border-radius:14px;padding:10px 12px;margin:0 14px 10px;color:#e4e4e7"><img src="/assets/esther-face.png" alt="" style="width:34px;height:34px;border-radius:50%;flex:none"><div style="flex:1"><span data-et>Being on camera makes a lot of people nervous, and that\'s normal. Record it as many times as you like until it feels right. The words roll up the screen right under your camera, so you can read them and look at the homeowner at the same time. Nobody sees it until you tap Use this. Keep your face in the middle of the circle.</span><br><button type="button" data-ep style="margin-top:6px;min-height:34px;padding:0 12px;background:rgba(255,255,255,.12);color:#fff;font:700 13px Inter;border-radius:99px">&#9654; Play</button></div></div><div class="cp-pick"></div>';
    root.querySelector('.cp-x').onclick=close;var pk=root.querySelector('.cp-pick');
    var ep=root.querySelector('[data-ep]'),ea=null;ep.onclick=function(){if(ea){ea.pause();ea=null;ep.innerHTML='&#9654; Play';return}ea=new Audio('/assets/esther/prompter-intro.mp3');ea.onended=function(){ep.innerHTML='&#9654; Play';ea=null};ea.onerror=function(){ep.textContent='Audio coming soon';ea=null};ea.play().then(function(){ep.innerHTML='&#10074;&#10074; Pause'}).catch(function(){ep.textContent='Audio coming soon'})};
    o.scripts.forEach(function(s,i){var c=el('<div class="cp-card" role="button" tabindex="0"><h4></h4><p></p></div>');c.querySelector('h4').textContent=s.t;c.querySelector('p').textContent=fill(s.words,o);c.onclick=function(){script=s;cam()};pk.appendChild(c)})}
-  function cam(){root.innerHTML='<div class="cp-top"><b>'+'Get ready'+'</b><button class="cp-x" aria-label="Close">&times;</button></div><div class="cp-stage"><video class="cp-me" playsinline autoplay muted></video><i class="cp-mefc" aria-hidden="true"></i><div class="cp-band"><div class="cp-tx"></div></div></div><div class="cp-bar"><button class="cp-gh" data-a="back">'+(o.direct?'Cancel':'Scripts')+'</button><button class="cp-rec" data-a="rec">&#9679; Record</button></div>';
-   root.querySelector('.cp-x').onclick=close;var v=root.querySelector('video'),tx=root.querySelector('.cp-tx');tx.textContent=fill(script.words,o);
+  function cam(){root.innerHTML='<div class="cp-top"><b data-rd>'+'Get ready'+'</b><button class="cp-x" aria-label="Close">&times;</button></div><div class="cp-stage"><video class="cp-me" playsinline autoplay muted></video><i class="cp-mefc" aria-hidden="true"></i><div class="cp-band"><div class="cp-tx"></div></div><span class="cp-turn">&#8635; Turn your phone sideways</span></div><div class="cp-bar"><button class="cp-gh" data-a="back">'+(o.direct?'Cancel':'Scripts')+'</button><button class="cp-rec" data-a="rec">&#9679; Record</button></div>';
+   root.querySelector('.cp-x').onclick=close;var v=root.querySelector('video'),tx=root.querySelector('.cp-tx');tx.textContent=fill(script.words,o);if(o.wide)orient();
    root.querySelector('[data-a=back]').onclick=function(){if(o.direct)return close();stopCam();pick()};root.querySelector('[data-a=rec]').onclick=function(){count(v,tx)};
    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){tx.textContent='This browser can\'t open the camera. Try Safari or Chrome on your phone.';return}
-   navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:true}).then(function(s){stream=s;v.srcObject=s}).catch(function(){tx.textContent='We need your camera and microphone. Allow them in your browser settings, then tap '+(o.direct?'Cancel':'Scripts')+' and try again.'})}
+   navigator.mediaDevices.getUserMedia({video:o.wide?{facingMode:'user',width:{ideal:1280},height:{ideal:720},aspectRatio:{ideal:16/9}}:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:true}).then(function(s){stream=s;v.srcObject=s}).catch(function(){tx.textContent='We need your camera and microphone. Allow them in your browser settings, then tap '+(o.direct?'Cancel':'Scripts')+' and try again.'})}
   function count(v,tx){if(!stream)return;var st=root.querySelector('.cp-stage'),c=el('<div class="cp-cnt">3</div>');st.appendChild(c);root.querySelector('.cp-bar').style.visibility='hidden';var n=3;
    var t=setInterval(function(){n--;if(n>0){c.textContent=n}else{clearInterval(t);c.remove();go(v,tx)}},800)}
   function go(v,tx){var bar=root.querySelector('.cp-bar');bar.style.visibility='visible';bar.innerHTML='<div class="cp-spd"><button data-a="slow" aria-label="Slower">&minus;</button>Speed<button data-a="fast" aria-label="Faster">+</button></div><span class="cp-tm">0:00</span><button class="cp-rec" data-a="stop">&#9632; Stop</button>';

@@ -100,11 +100,14 @@
  var ATTENTION={src:'/assets/toon/owed-v3.mp4',poster:'/assets/toon/owed.jpg'};
  var BUMPER='/assets/esther/word.mp4';
  var CHAIN_PIECES=['who','what','side','jog','next','invite'];
+ /* After the landscape cartoon the placeholders play LANDSCAPE (founder, Dec 9): instr-<piece>-wide.mp4, 1280x720, the founder on the left,
+    a mock phone teleprompter with that piece's words on the right. The adjuster's own pieces are recorded sideways too. */
+ var WIDE='-wide.mp4';
  function buildChain(urls,haveB,inst){var lb=NAME||'Your adjuster',p=[];
   CHAIN_PIECES.forEach(function(k){
    if(urls['piece-'+k])p.push({kind:'piece',k:k,label:lb,src:urls['piece-'+k]});
    else if(HO)return;                                   /* homeowners: an unrecorded piece is skipped */
-   else if(inst[k])p.push({kind:'placeholder',k:k,label:lb,src:INSTR+k+'.mp4'});
+   else if(inst[k])p.push({kind:'placeholder',k:k,label:lb,src:INSTR+k+WIDE});
    else p.push({kind:'slate',k:k,label:lb})});
   var s=[];if(haveB&&p.length)s.push({kind:'esther',label:'Esther',src:BUMPER});   /* nothing recorded: no bumper either */
   return s.concat(p,[{kind:'done'}])}
@@ -227,7 +230,7 @@
   /* the bumper starts loading at once, while the checks run */
   load(V[0],{kind:'esther',src:BUMPER});V[0]._x=null;
   var urlsP=opt.urls?Promise.resolve(opt.urls).then(norm):found();
-  Promise.all([exists(BUMPER),urlsP].concat(CHAIN_PIECES.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+'.mp4')}))).then(function(r){if(root!==my)return;var inst={};CHAIN_PIECES.forEach(function(k,i){inst[k]=r[2+i]});
+  Promise.all([exists(BUMPER),urlsP].concat(CHAIN_PIECES.map(function(k){return HO?Promise.resolve(false):exists(INSTR+k+WIDE)}))).then(function(r){if(root!==my)return;var inst={};CHAIN_PIECES.forEach(function(k,i){inst[k]=r[2+i]});
    seq=buildChain(r[1]||{},r[0],inst);READY=true;if(isVid(seq[0]))load(V[0],seq[0]);if(GO)start()});
   return {go:function(){if(root!==my)return;GO=true;if(READY)start()},close:function(){if(root===my)close()},_seq:function(){return seq.map(function(x){return x.kind+(x.k?'('+x.k+')':'')})}}}
  function start(){if(!root)return;if(!seq.length||seq[0].kind==='done')return finish();root.style.display='';play(0)}

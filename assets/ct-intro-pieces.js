@@ -3,6 +3,7 @@
    Edits: PUT /api/app/me {profile:{intro_pieces:{who,what,side,jog,next,invite,late,thanks}}}; 404/failure keeps them on this phone.
    Videos: POST /api/app/me/video/piece-<key> (field "video"); status from GET /api/app/me/videos, else this phone.
    Instructional videos (adjuster only, never homeowners): /assets/pieces/instr-overview.mp4 and instr-<key>.mp4; a missing file hides its Watch button.
+   Recording is LANDSCAPE from Dec 9 (ctPrompter wide:true): "Turn your phone sideways". Landscape placeholders (instr-<key>-wide.mp4) play in the card chain.
    Pieces 7 and 8 (Dec 9, "For special moments"): Running late (late) and Thank you (thanks). Recorded one at a time, never in "Record all in a row",
    which covers the six introduction pieces only.
    Removed Dec 9: "No risk" (norisk), "Paid when you're paid" (paid) and the old "Your question" text. Florida lists "no risk"
@@ -83,7 +84,7 @@
   var h='<div class="ip-pc" data-k="'+pc.k+'"><div class="ip-t"><i>'+(i+1)+'</i><b>'+esc(pc.n)+'</b><span class="ip-s'+cls+'">'+lab+'</span></div>';
   if(editing===pc.k)return h+'<textarea aria-label="'+esc(pc.n)+'" maxlength="400">'+esc(text(pc))+'</textarea><div class="ip-r"><button type="button" class="ip-n" data-a="reset">Reset to suggested</button><button type="button" class="ip-y" data-a="save">Save</button></div></div>';
   return h+'<p>'+esc(text(pc))+'</p>'+(ERR[pc.k]?'<div class="ip-er">'+esc(ERR[pc.k])+'</div>':'')+'<div class="ip-r">'+(HASV[pc.k]?'<button type="button" class="ip-w" data-a="watch" aria-label="Watch how: '+esc(pc.n)+'">&#9654; Watch</button>':'')+'<button type="button" class="ip-n" data-a="edit">Edit</button><button type="button" class="'+(st?'ip-n':'ip-y')+'" data-a="rec"'+(st==='up'?' disabled':'')+'>'+(ERR[pc.k]&&MEM[pc.k]&&!gone(ERR[pc.k+'_r'])?'Send again':(st?'Record again':'Record'))+'</button></div></div>'}
- function draw(){if(!root||!document.contains(root))return;var ls=root.querySelector('.ip-ls'),y=ls.scrollTop;ls.innerHTML=(HASV.overview?'<button type="button" class="ip-how" data-a="how"><i>&#9654;</i><span>Watch how (24s)<small>How to hold the phone, the teleprompter, and what the six pieces cover.</small></span></button>':'')+P.slice(0,NI).map(card).join('')+'<p class="ip-sub">For special moments</p>'+P.slice(NI).map(function(pc,i){return card(pc,NI+i)}).join('');ls.scrollTop=y;
+ function draw(){if(!root||!document.contains(root))return;var ls=root.querySelector('.ip-ls'),y=ls.scrollTop;ls.innerHTML=(HASV.overview?'<button type="button" class="ip-how" data-a="how"><i>&#9654;</i><span>Watch how (24s)<small>Turn your phone sideways. See the teleprompter and what the six pieces cover.</small></span></button>':'')+P.slice(0,NI).map(card).join('')+'<p class="ip-sub">For special moments</p>'+P.slice(NI).map(function(pc,i){return card(pc,NI+i)}).join('');ls.scrollTop=y;
   var ta=ls.querySelector('textarea');if(ta&&document.activeElement!==ta){ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}}}
 
  function saveText(k,val){var pc=P.filter(function(x){return x.k===k})[0],v=String(val||'').trim();if(v===suggested(pc))v='';
@@ -99,9 +100,9 @@
    else{MEM[k]={blob:blob,mime:mime};ERR[k+'_r']=r;ERR[k]=r&&r._s===413?'That one is too long. Keep it short and record again.':'That didn’t upload. Try again.'}
    draw()})}
 
- function prompter(fn){if(window.ctPrompter)return fn();var sc=document.createElement('script');sc.src='/assets/ct-prompter.js?v=6';sc.onload=fn;sc.onerror=function(){say('The recorder didn’t load','Check your connection and try again.')};document.head.appendChild(sc)}
+ function prompter(fn){if(window.ctPrompter)return fn();var sc=document.createElement('script');sc.src='/assets/ct-prompter.js?v=7';sc.onload=fn;sc.onerror=function(){say('The recorder didn’t load','Check your connection and try again.')};document.head.appendChild(sc)}
  function record(idx,chain){var pc=P[idx];if(!pc||!root)return;var w=who();
-  prompter(function(){if(!root||!document.contains(root))return;window.ctPrompter.open({direct:true,scripts:[{t:pc.n,words:text(pc)}],first:w.first,city:'',onDone:function(b,m){upload(pc.k,b,m);if(chain&&idx+1<NI&&root&&document.contains(root))setTimeout(function(){record(idx+1,true)},350);else if(chain)say('All six pieces are done','Redo any piece anytime.')}})})}
+  prompter(function(){if(!root||!document.contains(root))return;window.ctPrompter.open({direct:true,wide:true,scripts:[{t:pc.n,words:text(pc)}],first:w.first,city:'',onDone:function(b,m){upload(pc.k,b,m);if(chain&&idx+1<NI&&root&&document.contains(root))setTimeout(function(){record(idx+1,true)},350);else if(chain)say('All six pieces are done','Redo any piece anytime.')}})})}
 
  function onPop(){if(root){var cp=document.getElementById('ctp'),x=cp&&cp.querySelector('.cp-x');if(x)x.click();close(true)}}
  function onKey(e){if(e.key==='Escape'&&root&&!document.getElementById('ctp')){if(wv)return unwatch();close()}}
@@ -111,7 +112,7 @@
  window.ctIntroPieces={open:function(){
   if(root)close();var old=document.getElementById('ipc');if(old)old.remove();
   root=document.createElement('div');root.id='ipc';root.setAttribute('role','dialog');root.setAttribute('aria-label','Your introduction');
-  root.innerHTML='<style>'+CSS+'</style><div class="ip-b"><div class="ip-hd"><div><h3>Your introduction, in 6 short pieces</h3><p>Edit any piece in your own words, then record it. Each one is about 5 seconds. Redo any piece anytime. Two more, for special moments, sit below.</p></div><button type="button" class="ip-xx" aria-label="Close">&times;</button></div><div class="ip-ls"></div><div class="ip-ft"><button type="button" class="ip-y" data-a="all">&#127909; Record all 6 in a row</button></div></div>';
+  root.innerHTML='<style>'+CSS+'</style><div class="ip-b"><div class="ip-hd"><div><h3>Your introduction, in 6 short pieces</h3><p>Turn your phone sideways to record. Edit any piece in your own words, then record it. Each one is about 5 seconds. Redo any piece anytime. Two more, for special moments, sit below.</p></div><button type="button" class="ip-xx" aria-label="Close">&times;</button></div><div class="ip-ls"></div><div class="ip-ft"><button type="button" class="ip-y" data-a="all">&#127909; Record all 6 in a row</button></div></div>';
   (document.getElementById('app')||document.body).appendChild(root);
   try{history.pushState({ctIntroPieces:1},'')}catch(e){}addEventListener('popstate',onPop);addEventListener('keydown',onKey);
   try{if(typeof track==='function')track('intro_pieces_open',{})}catch(e){}
