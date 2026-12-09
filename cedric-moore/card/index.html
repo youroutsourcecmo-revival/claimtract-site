@@ -109,9 +109,31 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#17
 @keyframes ctGenieUp{0%{transform:scale(0.04,0.02);opacity:0}45%{transform:scale(0.45,0.35) skewX(8deg);opacity:0.85}100%{transform:none;opacity:1}}
 @keyframes ctFade{from{opacity:0}to{opacity:1}}
 .ctPopBtn{display:none}@media(hover:hover) and (pointer:fine){.ctPopBtn{display:flex}}.ctPop .ctPopBtn{display:none!important}.ctPop button[aria-label="Share"],.ctFloat button[aria-label="Share"]{display:none!important}
-.ctWide .ctRoot{max-width:none!important;min-height:0!important}.ctId{display:none}@media(min-width:760px){.ctWide .ctHdRow{display:none!important}.ctWide .ctDock{display:grid!important;grid-template-columns:minmax(220px,280px) 1fr;column-gap:32px;row-gap:0!important;align-items:center;background:#17212B;padding:26px 28px 0!important}.ctWide .ctId{display:block}.ctWide:not(.ctShow) .ctDock{padding-bottom:26px!important}.ctWide .ctDock>.ctBelow{grid-column:1/-1;margin:24px -28px 0!important}.ctWide .ctDock .ctVid{max-width:none!important}.ctWide .ctHead{gap:10px!important;padding:34px 24px 26px!important}.ctWide .ctEye{font-size:14px!important;letter-spacing:.18em!important}.ctWide .ctH1{font-size:38px!important;font-weight:800!important;line-height:1.15!important;letter-spacing:-.01em}.ctWide .ctSub{font-size:19px!important;line-height:1.5!important;max-width:680px;color:#3F4954!important}.ctWide .ctDr button[role=checkbox]{min-height:46px!important}.ctWide .ctDr button[role=checkbox] span:last-child{font-size:15.5px!important}.ctWide .ctDock>div:has(> .ctVid){border-radius:12px;overflow:hidden}}.ctWide button[aria-label="Share"]{display:none!important}.ctWide:not(.ctShow) .ctBelow{display:none!important}.ctWide.ctShow .ctBelow{animation:ctFade .8s ease both}
+.ctWide .ctRoot{max-width:none!important;min-height:0!important}.ctId{display:none}@media(min-width:760px){.ctWide .ctHdRow{display:none!important}.ctWide .ctDock{display:grid!important;grid-template-columns:minmax(220px,280px) 1fr;column-gap:32px;row-gap:0!important;align-items:center;background:#17212B;padding:26px 28px 0!important}.ctWide .ctId{display:block}.ctWide:not(.ctShow) .ctDock{padding-bottom:26px!important}.ctWide .ctDock>.ctBelow{grid-column:1/-1;margin:24px -28px 0!important}.ctWide .ctDock .ctVid{max-width:none!important}.ctWide .ctHead{gap:10px!important;padding:34px 24px 26px!important}.ctWide .ctEye{font-size:14px!important;letter-spacing:.18em!important}.ctWide .ctH1{font-size:38px!important;font-weight:800!important;line-height:1.15!important;letter-spacing:-.01em}.ctWide .ctSub{font-size:19px!important;line-height:1.5!important;max-width:680px;color:#3F4954!important}.ctWide .ctDr button[role=checkbox]{min-height:46px!important}.ctWide .ctDr button[role=checkbox] span:last-child{font-size:15.5px!important}.ctWide .ctDock>div:has(> .ctVid){border-radius:12px;overflow:hidden}}.ctWide button[aria-label="Share"]{display:none!important}@media(max-width:759.98px){.ctWide:not(.ctShow) .ctBelow{display:none!important}}.ctWide.ctShow .ctBelow{animation:ctFade .8s ease both}
 @media(min-width:760px){.ctWide .ctVid{max-width:640px;margin:0 auto}.ctWide div:has(> .ctVid){background:#17212B}.ctWide .ctList{display:grid!important;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start;padding:14px 22px!important}.ctWide .ctList>*:not(.ctDr){grid-column:1/-1}}
 @media(min-width:1000px){.ctWide .ctList{grid-template-columns:1fr 1fr 1fr}}
+.ctSubRow{display:none}
+/* Dec 11 (founder): embedded on the pillar page, 760px and up, before the chat opens: video LEFT (stays open), checklist RIGHT with a gold Submit. Stand-alone and phone layouts unchanged. */
+@media(min-width:760px){
+.ctWide.ctPre .ctRoot{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);column-gap:26px;align-items:start;background:#F6F5F1}
+.ctWide.ctPre .ctRoot>*{grid-column:1/-1}
+.ctWide.ctPre .ctRoot>.ctList{grid-column:2;grid-row:2;display:flex!important;flex-direction:column;gap:2px;padding:16px 18px 16px 0!important;min-width:0}
+.ctWide.ctPre .ctDock{grid-column:1;grid-row:2;display:flex!important;flex-direction:column;padding:16px 0 16px 18px!important;background:transparent!important;min-width:0;align-items:stretch!important}
+.ctWide.ctPre .ctId{display:none!important}
+.ctWide.ctPre .ctDock>div:has(> .ctVid){max-height:none!important;border-radius:12px 12px 0 0;overflow:hidden}
+.ctWide.ctPre .ctDock>.ctBelow{grid-column:auto;margin:0!important;border-radius:0 0 12px 12px!important}
+.ctWide.ctPre .ctDock>.ctBelow button[aria-label*="the video"]{display:none!important}
+.ctWide.ctPre .ctHead{gap:6px!important;padding:2px 2px 10px!important;align-items:flex-start!important;text-align:left!important}
+.ctWide.ctPre .ctEye{font-size:13px!important;letter-spacing:.14em!important}
+.ctWide.ctPre .ctH1{font-size:23px!important;line-height:1.2!important}
+.ctWide.ctPre .ctSub{font-size:15px!important;line-height:1.45!important}
+.ctWide.ctPre .ctDr button[role=checkbox]{min-height:42px!important}
+.ctWide.ctPre .ctDr button[role=checkbox] span:last-child{font-size:14.5px!important}
+.ctWide.ctPre .ctSubRow{display:flex;gap:10px;align-items:center;margin-top:10px;width:100%;box-sizing:border-box}
+.ctWide.ctPre .ctFoot{display:none!important}
+.ctWide.ctPre .ctTop{display:none!important}
+.ctWide.ctPre .ctSubRow+div{text-align:left!important;padding:10px 0 0!important}
+}
 @keyframes ctNtDown{to{opacity:0;transform:translateY(14px)}}@keyframes ctIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </helmet>
@@ -138,14 +160,14 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#17
 <div style="position:fixed;inset:0;z-index:60;background:rgba(6,10,14,0.82);display:flex;align-items:flex-start;justify-content:center;padding:max(56px,calc(env(safe-area-inset-top,0px) + 10px)) 0 12px;animation:ctFade 0.2s ease both">
 <div role="dialog" aria-label="Videos" style="width:100%;max-width:480px;background:#17212B;overflow:hidden;transform-origin:calc(100% - 60px) -40px;animation:{{vmAnim}}">
 <div style="display:flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;color:#FFFFFF"><div style="flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{vmTitle}}</div><button onClick="{{vmClose}}" aria-label="Close" style="flex:none;width:40px;height:40px;border:0;background:transparent;color:#FFFFFF;font-size:20px;cursor:pointer">&#x2715;</button></div>
-<sc-if value="{{vmAh}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls autoPlay playsInline onPlay="{{vidPlay}}" style="width:100%;aspect-ratio:16/9;display:block;background:#000"></video></sc-if>
+<sc-if value="{{vmAh}}" hint-placeholder-val="{{ false }}"><video src="{{ahSrc}}" poster="{{ahPoster}}" controls autoPlay playsInline onPlay="{{vidPlay}}" style="width:100%;aspect-ratio:16/9;display:block;background:#000"></video></sc-if>
 <sc-if value="{{vmPa}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/pa.mp4" poster="/assets/card/pa-poster.jpg" controls autoPlay playsInline onPlay="{{vidPlay}}" style="width:100%;aspect-ratio:16/9;display:block;background:#000"></video></sc-if>
 <button onClick="{{vmSwap}}" style="width:100%;min-height:40px;border:0;background:{{cL}};color:{{cLt}};font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="{{cLt}}" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>{{vmOther}}</button>
 </div>
 </div>
 </sc-if>
 <div style="display:contents">
-<div style="position:sticky;top:0;z-index:6;background:{{pageBg}};box-shadow:{{dockShadow}}">
+<div class="ctTop" style="position:sticky;top:0;z-index:6;background:{{pageBg}};box-shadow:{{dockShadow}}">
 <div style="background:#17212B;color:#FFFFFF;padding:{{hdPad}};display:flex;flex-direction:column;gap:8px;transition:padding 0.55s cubic-bezier(.4,0,.2,1)">
 <sc-if value="{{sallyShow}}" hint-placeholder-val="{{ true }}">
 <div style="font-size:13px;color:#C9D1D9">Sally shared this with you</div>
@@ -206,7 +228,7 @@ Public Adjuster</a>
 <div style="max-height:{{videoMax}};overflow:hidden;transition:max-height 0.55s cubic-bezier(.4,0,.2,1)">
 <div class="ctVid" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:0;overflow:hidden;background:#FFFFFF;border:0">
 <sc-if value="{{ahPlaying}}" hint-placeholder-val="{{ true }}">
-<video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls playsInline preload="metadata" onEnded="{{endVideo}}" onPlay="{{vidPlay}}" style="width:100%;height:100%;object-fit:cover;display:block;background:#FFFFFF"></video>
+<video src="{{ahSrc}}" poster="{{ahPoster}}" controls playsInline preload="metadata" onEnded="{{endVideo}}" onPlay="{{vidPlay}}" style="width:100%;height:100%;object-fit:cover;display:block;background:#FFFFFF"></video>
 </sc-if>
 <sc-if value="{{paPlaying}}" hint-placeholder-val="{{ false }}">
 <video src="/assets/card/pa.mp4" poster="/assets/card/pa-poster.jpg" controls playsInline preload="metadata" onEnded="{{endVideo}}" onPlay="{{vidPlay}}" style="width:100%;height:100%;object-fit:cover;display:block;background:#FFFFFF"></video>
@@ -312,7 +334,7 @@ Public Adjuster</a>
 <sc-if value="{{it.ced}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:ctIn 0.35s ease both">
 <img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
-<div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-left:3px solid {{cP}};border-radius:14px 14px 14px 4px;padding:5px 11px 7px;font-size:14px;line-height:1.4"><div style="font-size:13px;font-weight:800;color:{{cPd}};margin-bottom:1px">Cedric</div>{{it.t}}<sc-if value="{{it.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{it.url}}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:40px;margin:6px 0 2px;border:1.5px solid {{cP}};color:{{cP}};border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">{{it.go}}</a></sc-if><sc-if value="{{it.isAh}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/ah.mp4" poster="/assets/card/ah-poster.jpg" controls playsInline preload="metadata" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if><sc-if value="{{it.isPa}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/pa.mp4" poster="/assets/card/pa-poster.jpg" controls playsInline preload="metadata" onPlay="{{vidPlay}}" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if></div>
+<div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-left:3px solid {{cP}};border-radius:14px 14px 14px 4px;padding:5px 11px 7px;font-size:14px;line-height:1.4"><div style="font-size:13px;font-weight:800;color:{{cPd}};margin-bottom:1px">Cedric</div>{{it.t}}<sc-if value="{{it.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{it.url}}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:40px;margin:6px 0 2px;border:1.5px solid {{cP}};color:{{cP}};border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">{{it.go}}</a></sc-if><sc-if value="{{it.isAh}}" hint-placeholder-val="{{ false }}"><video src="{{ahSrc}}" poster="{{ahPoster}}" controls playsInline preload="metadata" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if><sc-if value="{{it.isPa}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/pa.mp4" poster="/assets/card/pa-poster.jpg" controls playsInline preload="metadata" onPlay="{{vidPlay}}" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if></div>
 </div>
 </sc-if>
 <sc-if value="{{it.pic}}" hint-placeholder-val="{{ false }}">
@@ -332,7 +354,8 @@ Public Adjuster</a>
 <div data-ho="load" style="color:#5A6470">Getting your phone link ready…</div>
 </sc-if>
 <sc-if value="{{it.hoQrOn}}" hint-placeholder-val="{{ true }}">
-<div data-ho="qr">Scan this with your phone's camera. Your chat moves to your phone so you can take the photo right there.</div>
+<sc-if value="{{it.hoPhoto}}" hint-placeholder-val="{{ true }}"><div data-ho="qr">Scan this with your phone's camera. Your chat moves to your phone so you can take the photo right there.</div></sc-if>
+<sc-if value="{{it.hoLater}}" hint-placeholder-val="{{ false }}"><div data-ho="later">Scan this so you can finish later from your phone. You may be owed money right now and not even know it, and I can help you check in a few minutes whenever you're ready.</div></sc-if>
 <sc-if value="{{it.hoQrImg}}" hint-placeholder-val="{{ true }}">
 <img src="{{it.hoQr}}" alt="QR code that opens this chat on your phone" width="180" height="180" style="display:block;width:180px;height:180px;margin:10px auto 6px;background:#FFFFFF;border:1px solid #E1E6E4;border-radius:8px;image-rendering:pixelated">
 </sc-if>
@@ -360,6 +383,9 @@ Public Adjuster</a>
 <sc-if value="{{libChip}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{openLib}}" style="min-height:40px;padding:6px 14px;border:1.5px solid {{cP}};border-radius:20px;background:#FFFFFF;color:{{cPd}};font-size:14px;font-weight:700;cursor:pointer;animation:ctIn 0.35s ease both">Choose from library</button>
 </sc-if>
+<sc-if value="{{laterChip}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{laterGo}}" data-later="chip" style="min-height:40px;padding:6px 12px;border:0;background:transparent;color:#C9D1D9;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;animation:ctIn 0.35s ease both">Not now</button>
+</sc-if>
 <sc-if value="{{hoChip}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{hoGo}}" data-ho="chip" style="display:flex;align-items:center;gap:7px;min-height:40px;padding:6px 14px 6px 10px;border:1.5px solid {{cP}};border-radius:20px;background:#FFFFFF;color:{{cPd}};font-size:14px;font-weight:700;cursor:pointer;animation:ctIn 0.35s ease both"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg>Continue on my phone</button>
 </sc-if>
@@ -384,13 +410,19 @@ Public Adjuster</a>
 </div>
 </sc-for>
 <sc-if value="{{noneOpen}}" hint-placeholder-val="{{ true }}">
+<div class="ctSubRow">
+<button onClick="{{subChk}}" aria-disabled="{{subOffS}}" style="flex:1;min-height:46px;border:0;border-radius:12px;background:#F5A524;color:#17212B;font:inherit;font-size:16px;font-weight:800;cursor:{{subCur}};opacity:{{subOp}};transition:opacity .25s">Submit</button>
+<button onClick="{{laterPre}}" style="flex:none;min-height:46px;padding:0 12px;border:0;background:transparent;color:#5A6470;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer">Not now</button>
+</div>
+</sc-if>
+<sc-if value="{{noneOpen}}" hint-placeholder-val="{{ true }}">
 <div style="text-align:center;padding:10px 8px 4px;display:flex;flex-direction:column;gap:4px;opacity:{{fadeOp}};transition:opacity 0.4s ease">
 <div style="font-size:14px;color:#2B3540;line-height:1.45">Not sure? Check the closest ones, and Cedric's assistant will help you sort it out.</div>
 <div style="font-size:14px;font-weight:700;color:#17212B;line-height:1.45">If it doesn't cost you anything to find out, why not check what applies?</div>
 </div>
 </sc-if>
 </div>
-<div style="margin-top:auto;position:sticky;bottom:0;z-index:5;transform:{{footT}};transition:transform 0.25s ease;background:#FFFFFF;border-top:1px solid #E4E1D8;box-shadow:0 -2px 8px rgba(23,33,43,0.08);padding:{{footPad}};display:{{footD}};flex-direction:column;gap:4px">
+<div class="ctFoot" style="margin-top:auto;position:sticky;bottom:0;z-index:5;transform:{{footT}};transition:transform 0.25s ease;background:#FFFFFF;border-top:1px solid #E4E1D8;box-shadow:0 -2px 8px rgba(23,33,43,0.08);padding:{{footPad}};display:{{footD}};flex-direction:column;gap:4px">
 <sc-if value="{{picked}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;gap:2px;align-items:flex-end">
 <button onClick="{{cam}}" aria-label="Take or send a photo" style="opacity:{{barOp}};transition:opacity 0.3s;width:34px;height:38px;flex:none;border:0;background:transparent;padding:0;animation:{{camPulse}};display:flex;align-items:center;justify-content:center;cursor:pointer">
@@ -441,6 +473,8 @@ Public Adjuster</a>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
 const THEMES = [["Brand", "#17212B", "#F5A524", "#111111", "#F5A524", "#17212B", "#0F161D", "#FBF3E2"], ["Teal", "#0F766E", "#14B8A6", "#06201D", "#5EEAD4", "#0F5F59", "#0F2E2B", "#E6F2F0"], ["Blue", "#1D4ED8", "#60A5FA", "#0B1B3A", "#93C5FD", "#1E3A8A", "#0F1E3D", "#E7EEFD"], ["Green", "#15803D", "#4ADE80", "#052E16", "#86EFAC", "#166534", "#0D2B18", "#E7F6EC"], ["Red", "#B91C1C", "#F87171", "#3B0A0A", "#FCA5A5", "#991B1B", "#3A1212", "#FDECEC"], ["Purple", "#6D28D9", "#A78BFA", "#1E0B47", "#C4B5FD", "#5B21B6", "#24133F", "#F0EBFD"], ["Orange", "#C2410C", "#FB923C", "#3B1604", "#FDBA74", "#9A3412", "#3A1A0B", "#FDF0E7"], ["Gold", "#1F2937", "#F59E0B", "#1F1300", "#FCD34D", "#111827", "#2A2410", "#F3F4F6"]];
 const ROT_MS = 12000;
+/* The "Attention homeowner" video. Swap it here, or per page with ?ahv=/assets/card/<file>.mp4 (&ahp=<poster>.jpg), for subject-specific versions. */
+const AH_VIDEO = (() => { const d = { src: '/assets/card/ah.mp4', poster: '/assets/card/ah-poster.jpg' }; try { const q = new URLSearchParams(location.search); const v = q.get('ahv') || '', pp = q.get('ahp') || ''; if (/^\/[A-Za-z0-9_\/.-]+\.(mp4|webm)$/i.test(v)) d.src = v; if (/^\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i.test(pp)) d.poster = pp; } catch (e) {} return d; })();
 const AI_URL = "/api/esther/homeowner";
 const AI_SPEAK = "/api/esther/homeowner/speak";
 const HINTS = [["Shingles in the yard", "Stain on a ceiling", "It's an older roof"],
@@ -625,6 +659,9 @@ function guideReply(step, v) {
 const TOPIC = (() => { try { const q = new URLSearchParams(location.search); const t = (q.get('topic') || '').trim(); if (!t) return null; return { t: t.slice(0, 90), q: (q.get('q') || 'What did you notice first?').slice(0, 140), o: (q.get('o') || '').split('|').map((x) => x.trim()).filter(Boolean).slice(0, 3), ov: (q.get('ov') || '').split('|').map((x) => x.trim()).filter(Boolean).slice(0, 4) }; } catch (e) { return null; } })();
 /* conversation starters (ct-starters.js, Dec 11): the homeowner's 3-question check rides in as ?starter=<json> and/or a {ct:1, ev:'starter'} message; its question becomes the assistant's first message. */
 const STARTER = (() => { try { const v = new URLSearchParams(location.search).get('starter'); if (!v) return null; const o = JSON.parse(v); return o && o.q ? o : null; } catch (e) { return null; } })();
+/* checklist Submit (embedded wide card): one opener per box, in the box order */
+const CHK_LABELS = ["Ever since that storm, I've wondered about my roof.", "I found water under my kitchen sink.", "The fridge or washer line leaked once.", "The toilet or tub ran over once.", "There's a stain on my ceiling near the AC.", "Spots came back after I cleaned them.", "One spot on my floor feels soft or warm.", "Power went out, food spoiled.", "Something else feels off, but I'm not sure what."];
+const CHK_ASK = ["You said that ever since a storm, you've wondered about your roof. Have you noticed shingles in the yard or a stain on a ceiling since then?", "You said you found water under your kitchen sink. When did that happen, and did it leave a mark or a soft spot in the cabinet?", "You said the fridge or washer line leaked once. When did that happen, and did anyone come out to look at it?", "You said the toilet or tub ran over once. When did that happen, and did the water reach the floor or the room below?", "You said there's a stain on your ceiling near the AC. How long has it been there, and has it grown?", "You said spots came back after you cleaned them. Where in the house are they, and how long have you been cleaning them?", "You said one spot on your floor feels soft or warm. Where is it, and when did you first notice it?", "You said the power went out and your food spoiled. When was that, and was it after a storm?", "You said something feels off at your home, but you're not sure what. What did you notice first?"];
 const STARTER_LABEL = { roof: 'the 30-second roof check', water: 'the water check', letter: 'the letter check', hidden: "the claims-you-didn't-know-you-had check" };
 const REVEAL = (() => { const m = location.search.match(/[?&]reveal=(\d+)/); return m ? +m[1] : 15; })();
 if (CT_EMBED) {
@@ -767,16 +804,25 @@ class Component extends DCLogic {
       document.body.appendChild(i); i.click(); } catch (e) {}
   }
   /* Dec 11: continue this chat on your phone. Desktop: a QR card in the thread (server link, or a local fallback). Phone: ?handoff=<token> picks the chat up. */
+  subChk() {
+    const c = (this.state.chk || []).slice().sort((a, b) => a - b); if (!c.length || !this.stApply) return;
+    const labels = c.map((k) => CHK_LABELS[k]).filter(Boolean);
+    const q = (c.length > 1 ? 'You checked ' + c.length + " things. Let's start with the first one. " : '') + (CHK_ASK[c[0]] || CHK_ASK[8]);
+    try { document.querySelectorAll('video').forEach((v) => v.pause()); } catch (e) {}
+    this.setState({ chk: [] });
+    this.stApply({ id: 'chk' + Date.now().toString(36), kind: 'hidden', label: 'checklist', answers: { things: labels }, q: q });
+  }
   hoPatch(id, p) { this.setState({ thread: (this.state.thread || []).map((m) => m.ho === id ? Object.assign({}, m, p) : m) }); }
-  hoOffer(auto) {
+  hoOffer(auto, why) {
     if (CT_DEVICE !== 'desktop' || CT_DEMO || GUIDE || this.cedIn) return;
     if (auto && (this.hoNo || this.hoAuto)) return;
-    if ((this.state.thread || []).some((m) => m.ho)) return;
+    const cur = (this.state.thread || []).filter((m) => m.ho)[0];
+    if (cur) { if (why === 'later' && cur.why !== 'later') this.setState({ thread: (this.state.thread || []).filter((m) => !m.ho).concat([Object.assign({}, cur, { why: 'later' })]) }); return; }
     if (auto) this.hoAuto = true;
     if (!this.sid) this.sid = ctLiveSid();
     const id = 'ho' + Date.now().toString(36), sid = this.sid;
     setTimeout(() => {
-      this.setState({ thread: (this.state.thread || []).concat([{ ho: id, hoSt: 'load' }]) });
+      this.setState({ thread: (this.state.thread || []).concat([{ ho: id, hoSt: 'load', why: why || 'photo' }]) });
       const local = () => { /* TODO(Atlas): POST /api/chat/handoff isn't live yet. This local link only carries the sid; the phone picks up whatever the server already has for it. */
         this.hoReady(id, location.origin + '/' + ADJ + '/card/?handoff=local&sid=' + encodeURIComponent(sid), null); };
       fetch('/api/chat/handoff', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: sid }) })
@@ -801,6 +847,25 @@ class Component extends DCLogic {
       }).catch(() => {});
     }, 5000);
   }
+  /* Dec 11 (founder): "not now" / "later" -> desktop gets the QR to finish later from the phone; a phone is told the chat stays here (it resumes from storage). No dollar amounts. */
+  later(label) {
+    this.hush(); this.tk = (this.tk || 0) + 1; const tk = this.tk;
+    if (label) ctPost({ ev: 'msg', t: String(label) });
+    const desk = CT_DEVICE === 'desktop' && !CT_DEMO && !GUIDE && !this.cedIn;
+    const line = desk ? 'No problem.' : "No problem. I'll keep this chat here for you. Open this page again whenever you're ready, and we'll pick up right where you left off.";
+    const s = this.state;
+    if (s.open < 0 || !s.flow || s.line == null) {
+      try { document.querySelectorAll('video').forEach((v) => v.pause()); } catch (e) {}
+      this.nameAsked = true; this.unlock();
+      this.setState({ open: 8, line: 'Not right now.', topicAsk: line, flow: true, hidden: true, chk: [], thread: [], flowOpts: [], flowEnd: null, flowTyping: false, busy: false, want: null });
+      try { document.documentElement.classList.add('ctShow'); } catch (e) {}
+    } else {
+      this.setState({ flowOpts: [], want: null, flowEnd: null, busy: false, thread: (s.thread || []).concat(label ? [{ me: true, t: label }] : []) });
+      setTimeout(() => { if (this.tk !== tk) return; this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: line }]) }); this.say(line); ctPost({ ev: 'reply', t: line }); }, 500);
+    }
+    if (desk) this.hoOffer(false, 'later');
+  }
+  isLater(v) { return /^\s*(not now|not right now|not today|later|maybe later|later please|i'?ll do it later|i can'?t right now|can'?t right now|i cannot right now|i can'?t now|another time)\s*[.!]*\s*$/i.test(v || ''); }
   hoClose(id) { clearInterval(this.hoT); this.hoNo = true; this.setState({ thread: (this.state.thread || []).filter((m) => m.ho !== id) }); }
   hoArrive() {
     const H = CT_HO; this.hoFrom = H.t; this.nameAsked = true; this.nameWait = null;
@@ -958,6 +1023,7 @@ class Component extends DCLogic {
     if (GUIDE) { const r = GUIDE.mode === 'sales' ? salesReply(this.gStep, v) : guideReply(this.gStep, v); this.setState({ flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: v }]) }); setTimeout(() => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: r }]) }); }, 600); return; }
     if (this.cedIn) { this.setState({ thread: (this.state.thread || []).concat([{ me: true, t: v }]) }); ctPost({ ev: 'msg', t: v, toCed: 1 }); return; }
     if (this.wantsHuman(v)) { this.askHuman(v); return; }
+    if (this.isLater(v) && this.state.want !== 'contact' && this.state.want !== 'text') { this.later(v); return; }
     const s = this.state; const w = s.want;
     if (s.line && this.ai !== false && !s.busy) { this.aiTurn(v, () => (s.want || (s.flowOpts || []).some((o) => o[1])) ? this.sendTypedScripted(v) : this.rescue()); return; }
     this.sendTypedScripted(v);
@@ -986,6 +1052,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state; const ah = s.video === 'ah';
     const CH = true;
+    if (CT_EMBED) { try { document.documentElement.classList.toggle('ctPre', s.open < 0); } catch (e) {} }
     if (!this.hiv) this.hiv = setInterval(() => { try { const st = this.state; const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); if (el && GUIDE) { el.placeholder = GUIDE.mode === 'sales' ? 'Ask me anything about ClaimTract' : 'Ask me about this step'; return; } if (el && this.nameWait) { el.placeholder = 'Your first name'; return; } if (!el || this.cedIn || st.open < 0 || st.want === 'contact' || st.want === 'text' || st.want === 'photo') return; const th = (st.thread || []).filter((m) => !m.me && !m.vid); const lq = th.length ? th[th.length - 1].t : ''; if (lq !== this.hq) { this.hq = lq; this.hc = 0; this.hk = 0; } const L = hintsFor(lq, st.open); this.hc = (this.hc || 0) + 1; const full = L[(this.hk || 0) % L.length]; if (this.hc > full.length + 30) { this.hc = 0; this.hk = (this.hk || 0) + 1; } el.placeholder = full.slice(0, Math.min(this.hc, full.length)) + (this.hc < full.length ? '\u258F' : ''); } catch (e) {} }, 55);
     if (!this.pre) { this.pre = true; try { fetch(SPRITE).then((r) => r.blob()).then((b) => { this.blobUrl = URL.createObjectURL(b); if (this.au && !this.playing) { this.au.src = this.blobUrl; this.au.load(); } this.setState({ aud: 'ready (downloaded)' }); }).catch(() => {}); } catch (e) {} }
     { const k = (s.thread || []).length + '|' + !!s.flowTyping + '|' + (s.flowOpts || []).length; if (s.open >= 0 && k !== this.endK) { this.endK = k; setTimeout(() => { try { let n = document.querySelector('[data-ctend]'); while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) break; n = n.parentElement; } if (!n || n === document.body) n = document.scrollingElement || document.documentElement; n.scrollTo({ top: n.scrollHeight, behavior: 'smooth' }); } catch (x) {} }, 80); } }
@@ -1007,6 +1074,7 @@ class Component extends DCLogic {
         else this.setState({ open: 8, line: line, topicAsk: q, flow: true, hidden: true, chk: [], thread: [], flowOpts: [], flowEnd: null, flowTyping: false, want: null });
         ctPost({ ev: 'tap', items: ['Check: ' + (STARTER_LABEL[st.kind] || st.label || 'starter')].concat(bits.slice(0, 6)) });
         try { document.documentElement.classList.add('ctShow'); } catch (e) {} } catch (e) {} };
+      this.stApply = apply;
       window.addEventListener('message', (e) => { const d = e.data; if (!d || !d.ct || d.ev !== 'starter' || !d.starter) return; apply(d.starter); });
       if (STARTER) setTimeout(() => apply(STARTER), 40); }
     if (s.open >= 0 && s.flow) setTimeout(() => this.saveChat(false), 0);
@@ -1053,9 +1121,12 @@ class Component extends DCLogic {
       noneOpen: s.open < 0,
       notHidden: !(s.hidden || s.scrolledDown) && s.open < 0, hiddenV: !!(s.hidden || s.scrolledDown) && s.open < 0,
       preChat: s.open < 0, inChat: s.open >= 0, camChip: s.want === 'photo' && s.wantNext === null && !s.busy, openCamera: () => this.openCam(),
+      ahSrc: AH_VIDEO.src, ahPoster: AH_VIDEO.poster,
+      subOff: !(s.chk || []).length, subOffS: (s.chk || []).length ? 'false' : 'true', subOp: (s.chk || []).length ? '1' : '0.45', subCur: (s.chk || []).length ? 'pointer' : 'default', subChk: () => this.subChk(), laterPre: () => this.later(''),
+      laterChip: !GUIDE && !this.cedIn && s.want === 'photo' && !s.busy, laterGo: () => this.later('Not now'),
       camLabel: CT_DEVICE === 'phone' ? 'Take a photo' : 'Take or choose a photo', libChip: CT_DEVICE === 'phone' && s.want === 'photo' && s.wantNext === null && !s.busy, openLib: () => this.pickFile(false),
       hoChip: CT_DEVICE === 'desktop' && !CT_DEMO && !GUIDE && !this.cedIn && s.want === 'photo' && !s.busy && !(s.thread || []).some((m) => m.ho), hoBar: CT_DEVICE === 'desktop' && !CT_DEMO && !GUIDE && !this.cedIn && !(s.thread || []).some((m) => m.ho), hoGo: () => this.hoOffer(false),
-      photoRow: s.want === 'photo' && !s.busy && (s.wantNext === null || (CT_DEVICE === 'desktop' && !CT_DEMO && !GUIDE && !this.cedIn && !(s.thread || []).some((m) => m.ho))), lic: LIC, genie: !!s.genie,
+      photoRow: s.want === 'photo' && !s.busy && (s.wantNext === null || !GUIDE || (CT_DEVICE === 'desktop' && !CT_DEMO && !GUIDE && !this.cedIn && !(s.thread || []).some((m) => m.ho))), lic: LIC, genie: !!s.genie,
       credOn: !!s.cred, credOpen: () => this.setState({ cred: true }), credOpenA: (e) => { try { e && e.preventDefault && e.preventDefault(); } catch (x) {} this.setState({ cred: true }); }, credClose: () => this.setState({ cred: false }), credToPa: () => { this.hush(); this.setState({ cred: false, vm: 'pa', vmOut: false }); },
       vmOn: !!s.vm, vmAh: s.vm === 'ah', vmPa: s.vm === 'pa', vmTitle: s.vm === 'pa' ? 'What is a public adjuster?' : 'Attention homeowner!', vmOther: s.vm === 'pa' ? 'Attention homeowner!' : 'What is a public adjuster?',
       vmOpen: () => { this.hush(); this.setState({ vm: 'ah', vmOut: false }); }, vmAnim: s.vmOut ? 'ctGenie 0.45s cubic-bezier(.55,0,.75,.2) forwards' : 'ctGenieIn 0.6s cubic-bezier(.25,.8,.45,1) both', vmClose: () => { try { document.querySelectorAll('video').forEach((v) => v.pause()); } catch (e) {} this.setState({ vmOut: true }); setTimeout(() => this.setState({ vm: null, vmOut: false }), 450); }, vmSwap: () => this.setState({ vm: s.vm === 'pa' ? 'ah' : 'pa' }),
@@ -1069,7 +1140,7 @@ class Component extends DCLogic {
       toggleMute: () => { const m = !this.state.muted; if (m) this.hush(); this.setState({ muted: m }); },
       sallyShow: false,
       flowOn: !!s.flow && s.line != null, noFlow: !(s.flow && s.line != null), flowTyping: !!s.flowTyping,
-      thread: (s.thread || []).map((m) => ({ t: m.t, img: m.img || '', pic: !!m.img, vid: !!m.vid, url: m.url || '', go: m.go || '', isLink: !!m.url, isAh: m.video === 'ah', isPa: m.video === 'pa', mine: !!m.me && !m.vid && !m.img, ced: !!m.ced, sys: !!m.sys, hers: !m.me && !m.vid && !m.img && !m.ced && !m.sys && !m.ho && !m.note, note: !!m.note, ho: !!m.ho && CT_DEVICE === 'desktop', hoLoad: m.hoSt === 'load', hoQrOn: m.hoSt === 'qr', hoQrImg: m.hoSt === 'qr' && !!m.qr, hoDone: m.hoSt === 'done', hoQr: m.qr || '', hoUrl: m.url || '', hoNo: () => this.hoClose(m.ho) })),
+      thread: (s.thread || []).map((m) => ({ t: m.t, img: m.img || '', pic: !!m.img, vid: !!m.vid, url: m.url || '', go: m.go || '', isLink: !!m.url, isAh: m.video === 'ah', isPa: m.video === 'pa', mine: !!m.me && !m.vid && !m.img, ced: !!m.ced, sys: !!m.sys, hers: !m.me && !m.vid && !m.img && !m.ced && !m.sys && !m.ho && !m.note, note: !!m.note, ho: !!m.ho && CT_DEVICE === 'desktop', hoPhoto: m.why !== 'later', hoLater: m.why === 'later', hoLoad: m.hoSt === 'load', hoQrOn: m.hoSt === 'qr', hoQrImg: m.hoSt === 'qr' && !!m.qr, hoDone: m.hoSt === 'done', hoQr: m.qr || '', hoUrl: m.url || '', hoNo: () => this.hoClose(m.ho) })),
       flowOpts: (s.flowOpts || []).map((o, k) => ({ label: o[0], d: (k * 0.4) + 's', pick: () => this.choose(o[0], o[1]) })),
       camStroke: s.flowEnd === 'camera' ? THEMES[s.theme || 0][1] : '#5A6470', camPulse: 'none', taH: s.taH || '38px',
       fadeOp: s.fading >= 0 ? '0' : '1',
