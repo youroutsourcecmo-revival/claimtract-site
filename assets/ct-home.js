@@ -1,10 +1,12 @@
 /* ClaimTract homeowner tools for adjuster pages.
    Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, search this page, print a handout, save to home screen, and homeowner events.
-   Include: <script src="/assets/ct-home.js?v=1209s" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
+   Include: <script src="/assets/ct-home.js?v=1209st" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';
+/* Dec 9 (founder): the claim binder is Pro. Homeowners see its button only on a Pro adjuster's site (data-plan="pro", or Pro starters on); the sample keeps it. */
+var BINDER_ON=SAMPLE||D.plan==='pro'||D.starters==='1';
 function $(s,r){return (r||document).querySelector(s)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -141,7 +143,7 @@ function placeTrust(){var t=document.getElementById('trust');if(!t)return;
 
 /* tools section */
 function tools(){if($('.cth-sec'))return;FIRST=D.first||'your adjuster';NAME=D.name||FIRST;PH=(D.phone||'').replace(/\D/g,'').slice(-10);var s=el('section','cth cth-sec','<h2>Free tools</h2><button type="button" class="cth-q" aria-label="About these tools" aria-expanded="false">?</button><p hidden>Free, from '+esc(FIRST)+'. They work on your phone, even with weak signal.</p><div class="cth-g">'+
- '<button class="cth-t" data-a="binder" title="Messages, photos and letters with '+esc(FIRST)+'">Claim binder</button>'+
+ (BINDER_ON?'<button class="cth-t" data-a="binder" title="Messages, photos and letters with '+esc(FIRST)+'">Claim binder</button>':'')+
   '<button class="cth-t" data-a="search" title="Find your answer fast">Search page</button>'+
  '<button class="cth-t" data-a="print" title="First steps for the kitchen table">Print handout</button></div>');
  var qb=s.querySelector('.cth-q'),qp=s.querySelector('p');qb.addEventListener('click',function(){var h=qp.hidden;qp.hidden=!h;qb.setAttribute('aria-expanded',h?'true':'false')});
@@ -168,7 +170,7 @@ function rail(){if($('.cth-rail'))return;var card=$('.hsh-card');if(!card){if((r
  var r=el('aside','cth cth-rail');var c=el('div','cth-rc');var ph=document.createComment('hsh');card.parentNode.insertBefore(ph,card);var mq=matchMedia('(min-width:1320px)');function place(){if(mq.matches)c.appendChild(card);else ph.parentNode.insertBefore(card,ph.nextSibling)}r.appendChild(c);
  var sv=el('button','cth-rsave','&#128241; Save '+esc(FIRST)+' to my phone');sv.type='button';sv.onclick=function(){var b=$('#vcfBtn');if(b)b.click();ev('rail_save')};r.appendChild(sv);
  var t=el('div','cth-rt','<p class="cth-rh">Free tools from '+esc(FIRST)+'</p>'+
-  '<button class="cth-rb" data-a="binder"><i style="background:linear-gradient(135deg,#F5A524,#E07B00)">&#128210;</i><span><b>Claim binder</b><small>Messages, photos and letters with '+esc(FIRST)+'</small></span></button>'+
+  (BINDER_ON?'<button class="cth-rb" data-a="binder"><i style="background:linear-gradient(135deg,#F5A524,#E07B00)">&#128210;</i><span><b>Claim binder</b><small>Messages, photos and letters with '+esc(FIRST)+'</small></span></button>':'')+
   '<button class="cth-rb" data-a="print"><i style="background:linear-gradient(135deg,#3B82F6,#1D4ED8)">&#128424;</i><span><b>Kitchen-table handout</b><small>First steps, one page</small></span></button>'+
   '<button class="cth-rb" data-a="verify"><i style="background:linear-gradient(135deg,#8B5CF6,#5B21B6)">&#10003;</i><span><b>Verify my license</b><small>Check it on the state&#39;s site</small></span></button>'+
   '<button class="cth-rb" data-a="search"><i style="background:linear-gradient(135deg,#10B981,#047857)">&#128269;</i><span><b>Find my answer</b><small>Search this page</small></span></button>');
@@ -378,7 +380,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ;(function(){if(window.__ctSnaps||document.querySelector('script[src*="ct-snaps.js"]'))return;var s=document.createElement('script');s.src='/assets/ct-snaps.js?v=1207b';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
 /* sample site only: the "3 free posts" lip, its sheet and the app takeover (Ezekiel Dec 8) */
-;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1209e';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
+;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1209st';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 /* conversation starters (Pro, Dec 11): the slim gold side tab with a 3-question check that opens the chat with the assistant's first question. ct-starters.js decides Pro vs not. */
 ;(function(){if(window.__ctStarters||document.querySelector('script[src*="ct-starters.js"]')||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-starters.js?v=1209t';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
