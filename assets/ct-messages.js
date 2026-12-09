@@ -192,7 +192,8 @@
 
   /* Pro crowns on the call and video-call buttons (Ezekiel Dec 9): tiny crown while he's on freemium */
   function proLock() { var p = st().plan; return p === 'free' || p === 'freemium' || !p && !real(); }
-  function crown() { return proLock() ? '<em class="mtcr" aria-hidden="true">&#128081;</em>' : ''; }
+  /* Ezekiel Dec 9 14:44: the crown marks a Pro feature for everyone, Pro users included */
+  function crown() { return '<em class="mtcr" aria-hidden="true">&#128081;</em>'; }
   (function () { var c = document.createElement('style'); c.textContent = '.mtcall{position:relative}.mtcr{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:13px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4));pointer-events:none}'; document.head.appendChild(c); })();
   C.reg('messages', 'Messages', view);
   /* a sample thread in a real account: the demo's built-in lines (Sally, Cedric) get the sample names too */
