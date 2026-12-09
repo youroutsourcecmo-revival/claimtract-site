@@ -57,7 +57,7 @@ var CAT=[
  ['Win the visit','license','License verified badge','Homeowners check your license in one tap','license verified badge'],
  ['Win the visit','meet','Video meetings','Meet before the visit, by video','video meet call google meet'],
  ['Grow','cards','Your viral engine','See who watched, who shared you and who called','viral engine shared watched cards'],
- ['Grow','crm','The Claim Engine','Your claims and every homeowner who reached out','pipeline crm leads claims engine'],
+ ['Grow','crm','Inbox and pipeline','Your claims and every homeowner who reached out','pipeline crm leads claims engine'],
  ['Grow','insights','Insights','Which shares bring you calls','insights stats views'],
  ['Grow','earn','Referrals','$25 a month for every adjuster you bring','referral earn 25'],
  ['Grow','edit','Your profile','Your photo, name and details on every card','edit photo name profile headshot'],

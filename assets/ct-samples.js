@@ -62,7 +62,7 @@
     t1 = t1 || 'Sample, nothing is saved.'; t2 = t2 == null ? 'Your real ones work for real.' : t2;
     var T = document.getElementById('toast'), a = document.getElementById('tt'), b = document.getElementById('ts');
     /* full-screen pages (Numbers, Crew) hide the app's toast bar: float our own on top */
-    if (!T || !a || !b || !T.offsetParent && getComputedStyle(T).position !== 'fixed' || document.body.classList.contains('ctsoon-on') || document.getElementById('crw')) {
+    if (!T || !a || !b || !T.offsetParent && getComputedStyle(T).position !== 'fixed' || document.body.classList.contains('ctsoon-on') || document.getElementById('crw') || document.querySelector('#cex.on')) {
       var x = document.createElement('div'); x.className = 'ctsmt'; x.textContent = t1 + (t2 ? ' ' + t2 : '');
       (document.getElementById('ctsoon') || document.getElementById('crw') || document.body).appendChild(x); setTimeout(function () { x.remove(); }, 3000); return;
     }

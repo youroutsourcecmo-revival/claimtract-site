@@ -20,6 +20,13 @@
     '.cbw .cbb{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.cbw .cbb button,.cbw .cbb a{border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:9px;padding:8px 10px;font:700 11px Inter,system-ui;cursor:pointer;text-decoration:none}.cbw .cbb .pri{background:#F5A524;color:#111;border-color:#F5A524}' +
     '.cbw .cbp{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}.cbw .cbp img{width:54px;height:54px;object-fit:cover;border-radius:7px}.cbw .cbm{margin-top:6px;font-size:11px;color:#E58A00}.cbw .cbe{font-size:11.5px;color:var(--mu);padding:2px 0 4px}' +
     '.cbw .cbb .cbcall{font-size:13px;min-height:40px;min-width:84px}' +
+    '.cbw .cbsw{margin:4px 0 8px;font-size:13px;line-height:1.4;color:var(--mu)}' +
+    '.cbw .cbtg{border-top:1px solid var(--ln);margin-top:10px;padding-top:6px}.cbw .cbtl{display:flex;gap:6px;align-items:center;overflow:hidden;flex-wrap:nowrap}.cbw .cbtl.all{flex-wrap:wrap}' +
+    '.cbw .cbchip{flex:0 1 auto;min-width:0;max-width:140px;min-height:40px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--ln);background:transparent;color:inherit;border-radius:99px;padding:0 11px;font:600 13px Inter,system-ui;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbw .cbtl.all .cbchip{max-width:100%}.cbw .cbchip.fx,.cbw .cbtf .cbchip{flex:none}' +
+    '.cbw .cbchip.on{border-color:#F5A524;color:#F5A524}.cbw .cbchip.mn{border-style:dashed}.cbw .cbchip.ad{color:#F5A524;border-color:#F5A524}.cbw .cbchip i{font-style:normal;opacity:.7}' +
+    '.cbw .cbta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:13px}.cbw .cbta span{flex:1 1 100%;color:var(--mu)}.cbw .cbta button{min-height:40px;border:1px solid var(--ln);background:var(--cd);color:inherit;border-radius:10px;padding:0 12px;font:700 13px Inter,system-ui;cursor:pointer}.cbw .cbta .pri{background:#F5A524;color:#111;border-color:#F5A524}' +
+    '.cbw .cbta input{flex:1;min-width:0;height:40px;box-sizing:border-box;border:1px solid var(--ln);border-radius:10px;padding:0 10px;font:16px Inter,system-ui;background:var(--cd);color:inherit}' +
+    '.cbw .cbtf{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.cbw .cbtf::-webkit-scrollbar{display:none}.cbw .cbtf>span{flex:none;font:700 13px Inter,system-ui;color:var(--mu)}' +
     '.cbw .cbf{border-top:1px solid var(--ln);margin-top:8px;padding-top:8px}.cbw .cbf label{display:block;font-size:11px;color:var(--mu);margin-top:6px}';
   document.head.appendChild(css);
 
@@ -32,16 +39,116 @@
     SMP = [
       { id: 'smp-c1', sample: 1, name: 'Linda Perez', title: 'Kitchen water', last_activity: 'She sent a letter from her insurance company', open_request: true, unseen: 2,
         d: { id: 'smp-c1', name: 'Linda Perez', link: 'claimtract.app/b/sample-linda', request: 1, photos: [], letters: [], files: [],
-          claim: { title: 'Kitchen water', carrier: 'Sample Insurance Co.', number: 'SMP-20417', policy_no: 'HO3-555-0142', desk_adjuster: 'Dana Ruiz, (800) 555-0142', ia: 'Mark Ellis, (407) 555-0190', loss_date: 'Nov 30', stands: 'Estimate sent. Waiting on their review.' },
+          claim: { title: 'Kitchen water', carrier: 'Citizens', contractor: 'Dry Fast Restoration', offered: ['Marsh Point Roofing'], stage: 'Contacted', town: 'Winter Park', loss: ['Water', 'Kitchen'], docs: ['Declarations'], number: 'SMP-20417', policy_no: 'HO3-555-0142', desk_adjuster: 'Dana Ruiz, (800) 555-0142', ia: 'Mark Ellis, (407) 555-0190', loss_date: 'Nov 30', stands: 'Estimate sent. Waiting on their review.' },
           timeline: [{ who: 'homeowner', text: 'Water came through the kitchen ceiling last night. There is a brown ring now.', at: iso(50) }, { who: 'assistant', text: 'Thank you, Linda. Could you snap a photo of the ring from where you are standing?', at: iso(49.9) }, { who: 'homeowner', kind: 'photo', at: iso(49.8) }, { who: 'adjuster', text: 'Your claim binder is ready. Keep every letter from your insurance company in here.', at: iso(30) }, { who: 'homeowner', text: 'A letter from my insurance company came today. I put a photo of it in my binder.', at: iso(2) }] } },
       { id: 'smp-c2', sample: 1, name: 'Robert Hayes', title: 'Roof after the storm', last_activity: 'Inspection Thursday at 10', open_request: false, unseen: 0,
         d: { id: 'smp-c2', name: 'Robert Hayes', link: 'claimtract.app/b/sample-robert', request: 0, photos: [], letters: [], files: [],
-          claim: { title: 'Roof after the storm', carrier: 'Sample Insurance Co.', number: 'SMP-31882', policy_no: 'HO3-555-0177', desk_adjuster: '', ia: '', loss_date: 'Dec 2', stands: 'Inspection Thursday at 10.' },
+          claim: { title: 'Roof after the storm', carrier: 'Citizens', contractor: 'Marsh Point Roofing', offered: [], stage: 'Booked', town: 'Orlando', loss: ['Wind', 'Roof'], docs: ['Declarations'], number: 'SMP-31882', policy_no: 'HO3-555-0177', desk_adjuster: '', ia: '', loss_date: 'Dec 2', stands: 'Inspection Thursday at 10.' },
           timeline: [{ who: 'homeowner', text: 'A few shingles came off after the storm. The carrier is sending someone Thursday.', at: iso(80) }, { who: 'adjuster', text: 'I will be there Thursday at 10 so someone is on your side.', at: iso(70) }] } }
     ];
     return SMP;
   }
   function host() { return document.getElementById('cbind'); }
+
+  /* Binder tags (Ezekiel Dec 9): semi-automatic, never in the adjuster's face. A quiet chip row near the bottom of the open binder
+     (one line, "+N" opens the rest), "+ Tag" for a free-text tag, tap a tag to remove it (yours) or hide it (added for you).
+     A "Tags" row on the list filters every binder with that tag, with its count ("everybody I sent to Marsh Point Roofing").
+     Auto-tags: documents (Declarations), the carrier, the contractor the homeowner picked (offered-but-not-picked is never tagged),
+     the loss (Wind, Water, Kitchen, HVAC), the stage (New, Contacted, Booked, Won, Appraisal, Legal) and the town.
+     SAMPLE binders derive their tags here and filter locally; adding or removing on a sample is a toast.
+     Real: GET/POST /api/app/binders/:id/tags, GET /api/app/tags, GET /api/app/binders?tag= (Atlas is building these). A 404 hides the tag UI. */
+  var TG = {}, tagsOk = true, allTags = null, tfilter = null, tfIds = null, tgOpen = null, tgAll = {}, tgNew = null;
+  function uniq(a) { var o = [], k = {}; a.forEach(function (x) { x = String(x || '').trim(); if (x && !k[x.toLowerCase()]) { k[x.toLowerCase()] = 1; o.push(x); } }); return o; }
+  function smpDerive(c) { var f = (c.d && c.d.claim) || {}; return uniq([].concat(f.docs || [], [f.carrier], [f.contractor], f.loss || [], [f.stage], [f.town])); }
+  function tg(id) {
+    if (!TG[id] && /^smp-/.test(String(id))) { var c = smpList().filter(function (x) { return x.id === id; })[0]; TG[id] = { auto: c ? smpDerive(c) : [], manual: [], hidden: [] }; }
+    return TG[id] || null;
+  }
+  function vis(id) { var t = tg(id); if (!t) return []; return uniq(t.auto.filter(function (x) { return t.hidden.indexOf(x) < 0; }).concat(t.manual)); }
+  function loadTags(id) {
+    if (!tagsOk || !real()) return;
+    /* TODO(server, Atlas): GET /api/app/binders/:id/tags -> { ok, tags:[{ tag, auto }], hidden:[tag] } */
+    api('GET', '/api/app/binders/' + encodeURIComponent(id) + '/tags').then(function (j) {
+      if (!j || j.__s === 404) { tagsOk = false; return paint(); }
+      if (!j.ok) return; var a = j.tags || [];
+      TG[id] = { auto: a.filter(function (x) { return x.auto; }).map(function (x) { return x.tag || x.name; }), manual: a.filter(function (x) { return !x.auto; }).map(function (x) { return x.tag || x.name; }), hidden: j.hidden || [] };
+      paint();
+    }).catch(function () {});
+  }
+  function loadAllTags() {
+    if (!tagsOk) return; if (L && L.length && L[0].sample) { allTags = null; return; }
+    /* TODO(server, Atlas): GET /api/app/tags -> { ok, tags:[{ tag, count }] } */
+    api('GET', '/api/app/tags').then(function (j) { if (!j || j.__s === 404) { tagsOk = false; return paint(); } if (j.ok) { allTags = j.tags || []; paint(); } }).catch(function () {});
+  }
+  function tagCounts() {
+    if (L && L.length && L[0].sample) { var n = {}, order = []; L.forEach(function (c) { vis(c.id).forEach(function (t) { if (!n[t]) { n[t] = 0; order.push(t); } n[t]++; }); }); return order.map(function (t) { return { tag: t, count: n[t] }; }).sort(function (a, b) { return b.count - a.count; }); }
+    return (allTags || []).map(function (x) { return { tag: x.tag || x.name, count: x.count || 0 }; });
+  }
+  function tagShown() {
+    if (!tfilter) return null;
+    if (L && L.length && L[0].sample) return L.filter(function (c) { return vis(c.id).indexOf(tfilter) >= 0; }).map(function (c) { return String(c.id); });
+    return tfIds;
+  }
+  function setFilter(t) {
+    tfilter = t; tfIds = null; if (!t) return paint();
+    if (L && L.length && L[0].sample) return paint();
+    paint();
+    /* TODO(server, Atlas): GET /api/app/binders?tag= -> { ok, binders:[{ id }] } (claim binders carrying that tag) */
+    api('GET', '/api/app/binders?tag=' + encodeURIComponent(t)).then(function (j) {
+      if (!j || j.__s === 404) { tagsOk = false; tfilter = null; return paint(); }
+      tfIds = ((j.binders || j.claims || []).map(function (b) { return String(b.id); })); paint();
+    }).catch(function () {});
+  }
+  function tagFilterHtml() {
+    if (!tagsOk || !L || !L.length) return ''; var all = tagCounts(); if (!all.length) return '';
+    var h = '<div class="cbtf" role="toolbar" aria-label="Filter by tag"><span>Tags</span>';
+    if (tfilter) { var sh = tagShown(), n = sh ? sh.length : null; h += '<button type="button" class="cbchip on" data-cbtf="" aria-label="Clear the tag filter">&times; ' + esc(tfilter) + (n == null ? '' : ' <i>' + n + '</i>') + '</button>'; }
+    all.forEach(function (x) { if (x.tag !== tfilter) h += '<button type="button" class="cbchip" data-cbtf="' + esc(x.tag) + '">' + esc(x.tag) + ' <i>' + x.count + '</i></button>'; });
+    h += '</div>';
+    if (tfilter) { var s2 = tagShown(); h += '<div class="cbe">' + (s2 == null ? 'Finding every binder tagged ' + esc(tfilter) + '...' : s2.length + (s2.length === 1 ? ' binder' : ' binders') + ' tagged ' + esc(tfilter) + '.') + '</div>'; }
+    return h;
+  }
+  function tagRowHtml(d) {
+    var id = d.id; if (!tagsOk || !tg(id)) return '';
+    var t = tg(id), v = vis(id), all = !!tgAll[id], MAX = 2, h = '<div class="cbtg"><div class="cbtl' + (all ? ' all' : '') + '">';
+    (all ? v : v.slice(0, MAX)).forEach(function (x) { h += '<button type="button" data-smpok class="cbchip' + (t.manual.indexOf(x) >= 0 ? ' mn' : '') + (tgOpen === x ? ' on' : '') + '" data-cbtag="' + esc(x) + '">' + esc(x) + '</button>'; });
+    if (!all && v.length > MAX) h += '<button type="button" data-smpok class="cbchip fx" data-cbtgmore aria-label="Show all tags">+' + (v.length - MAX) + '</button>';
+    else if (all && v.length > MAX) h += '<button type="button" data-smpok class="cbchip fx" data-cbtgmore aria-label="Fewer tags">Less</button>';
+    h += '<button type="button" data-smpok class="cbchip ad fx" data-cbtgnew>+ Tag</button></div>';
+    if (tgOpen && v.indexOf(tgOpen) >= 0) { var mine = t.manual.indexOf(tgOpen) >= 0;
+      h += '<div class="cbta"><span>' + esc(tgOpen) + (mine ? ' · your tag' : ' · added for you') + '</span><button type="button" data-smpok class="pri" data-cbtgshow>Every binder with it</button><button type="button" data-cbtgdel>' + (mine ? 'Remove' : 'Hide') + '</button><button type="button" data-smpok data-cbtgx>Close</button></div>'; }
+    if (tgNew === id) h += '<div class="cbta"><input data-cbtgin maxlength="40" placeholder="New tag, like Marsh Point Roofing" aria-label="New tag"><button type="button" class="pri" data-cbtgadd>Add</button><button type="button" data-smpok data-cbtgx>Cancel</button></div>';
+    return h + '</div>';
+  }
+  function tagSave(id, body, done) {
+    if (/^smp-/.test(String(id))) { if (window.ctSample) window.ctSample.toast(); return; }
+    /* TODO(server, Atlas): POST /api/app/binders/:id/tags { add } | { remove } (remove on an auto-tag hides it for this binder) */
+    api('POST', '/api/app/binders/' + encodeURIComponent(id) + '/tags', body).then(function (j) {
+      if (j && j.__s === 404) { tagsOk = false; return paint(); }
+      if (j && j.ok) { done(); allTags = null; loadAllTags(); } else msg = (j && j.error) || 'Tag not saved. Try again.';
+      paint();
+    }).catch(function () { msg = 'Tag not saved. Check your connection.'; paint(); });
+  }
+  function tagAdd(id) {
+    var i = host() && host().querySelector('[data-cbtgin]'), v = i ? String(i.value || '').trim() : ''; if (!v) return;
+    tagSave(id, { add: v }, function () { var t = tg(id); if (t && t.manual.indexOf(v) < 0) t.manual.push(v); if (t) t.hidden = t.hidden.filter(function (x) { return x !== v; }); tgNew = null; });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#cbind [data-cbtf],#cbind [data-cbtag],#cbind [data-cbtgmore],#cbind [data-cbtgnew],#cbind [data-cbtgshow],#cbind [data-cbtgdel],#cbind [data-cbtgx],#cbind [data-cbtgadd]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation(); var id = openId, v;
+    /* iPhone taps don't move focus off the tag box; paint() skips while a box inside the card has focus */
+    try { var ae = document.activeElement; if (ae && ae !== document.body && host() && host().contains(ae) && ae.blur) ae.blur(); } catch (x) {}
+    if (b.hasAttribute('data-cbtf')) { setFilter(b.getAttribute('data-cbtf') || null); return; }
+    if ((v = b.getAttribute('data-cbtag'))) { tgOpen = tgOpen === v ? null : v; tgNew = null; return paint(); }
+    if (b.hasAttribute('data-cbtgmore')) { tgAll[id] = !tgAll[id]; return paint(); }
+    if (b.hasAttribute('data-cbtgnew')) { tgNew = tgNew === id ? null : id; tgOpen = null; paint(); var i = host() && host().querySelector('[data-cbtgin]'); if (i) i.focus(); return; }
+    if (b.hasAttribute('data-cbtgx')) { tgOpen = null; tgNew = null; return paint(); }
+    if (b.hasAttribute('data-cbtgshow')) { var t0 = tgOpen; tgOpen = null; setFilter(t0); var h0 = host(); if (h0) h0.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+    if (b.hasAttribute('data-cbtgadd')) return tagAdd(id);
+    if (b.hasAttribute('data-cbtgdel')) { var x = tgOpen, t = tg(id); if (!x || !t) return; var mine = t.manual.indexOf(x) >= 0;
+      return tagSave(id, mine ? { remove: x } : { remove: x, auto: true }, function () { if (mine) t.manual = t.manual.filter(function (y) { return y !== x; }); else t.hidden.push(x); tgOpen = null; }); }
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.matches && e.target.matches('#cbind [data-cbtgin]') && openId && !/^smp-/.test(String(openId))) { e.preventDefault(); tagAdd(openId); } });
   function place() {
     var w = document.getElementById('wlook') || document.getElementById('lnow'), h = host();
     if (!w) return; if (!h) { h = document.createElement('div'); h.id = 'cbind'; h.className = 'cbw'; w.parentNode.insertBefore(h, w.nextSibling); paint(); load(true); }
@@ -53,7 +160,10 @@
     var h = '<div class="cbh"><b>Claim binders</b><small>' + (L.length ? L.length + (L.length === 1 ? ' claim' : ' claims') + (n ? ', ' + n + ' new' : '') : 'none yet') + '</small></div>';
     if (!L.length && !form) h += '<div class="cbe">When you assign a claim binder, her front desk chat becomes her claim binder: your messages, the timeline, her letters and a photo request she answers from under the sink. Open someone in Who\'s looking and tap Assign claim binder.</div>';
     if (smp && window.ctSample) h += '<div class="cbe">' + sg + 'Sample binders so you can see how it works. Yours replace them. ' + window.ctSample.what() + '</div>';
+    h += tagFilterHtml();
+    var shown = tagShown();
     L.forEach(function (c) {
+      if (shown && shown.indexOf(String(c.id)) < 0) return;
       h += '<div class="cbr" data-cb="' + c.id + '"><div class="cbx"><b>' + (c.sample ? sg : '') + esc(c.name) + ' · ' + esc(c.title) + '</b><small>' + esc(c.last_activity) + '</small></div>' + (c.open_request ? '<span class="cbq">PHOTO ASKED</span>' : '') + (c.unseen ? '<span class="cbn">' + c.unseen + '</span>' : '') + '</div>';
       if (openId === c.id && one) h += c.sample ? detail(one).replace('<div class="cbd" data-cbd>', '<div class="cbd" data-smprow>') : detail(one);
     });
@@ -65,6 +175,8 @@
     var f = d.claim, h = '<div class="cbd" data-cbd>';
     h += '<p><span class="k">Her binder link (you send it, we never do):</span><br><input type="text" readonly value="' + esc(d.link) + '" data-cblink aria-label="Her binder link"></p>';
     h += '<div class="cbb"><button type="button" class="cbcall" data-cbcall="voice">Call her</button><button type="button" class="cbcall" data-cbcall="video">Video</button></div>';
+    /* Dec 9 ("No binder, no claim"): content is made from inside the binder. Real: opens the content flow for this binder. SAMPLE: a sample of it, nothing saved. Freemium: crown, upgrade. */
+    if (window.__ctClaimEngine && window.__ctClaimEngine.button) h += window.__ctClaimEngine.button({ id: d.id, first: String(d.name || '').split(' ')[0], label: f.title || '', town: f.town || '', sample: /^smp-/.test(String(d.id)) }) + '<p class="cbsw">Sophia watches every binder. New photos, voice notes and letters become answer pages waiting for your thumb.</p>';
     h += '<a href="/api/app/esther-plan/claim/' + esc(d.id) + '" style="display:flex;align-items:center;min-height:40px;font:700 14px Inter,system-ui;color:inherit">Her chat</a><a href="/api/app/schedule" style="display:flex;align-items:center;min-height:40px;font:700 14px Inter,system-ui;color:inherit">Schedule</a>'; h += '<a class="cbstory" href="/api/app/binder-story/' + esc(d.id) + '" style="display:flex;align-items:center;min-height:40px;font:700 14px Inter,system-ui;color:inherit">Story and scans</a>'; /* binder-story */
     h += '<div class="cbb"><button type="button" data-cbcopy>Copy link</button><a href="' + esc(d.link) + '" target="_blank" rel="noopener">See it as she does</a></div>';
     h += '<div class="cbt" data-cbt>' + d.timeline.slice(-40).map(function (m) { var who = m.who === 'homeowner' ? (d.name || 'She') : m.who === 'adjuster' ? 'You' : m.who === 'system' ? '' : 'Assistant'; return '<div' + (m.id != null ? ' id="m' + esc(m.id) + '"' : '') + (window.CTBecame ? window.CTBecame.attr(m) : '') + (m.private ? ' style="opacity:.7"' : '') + '>' + (m.private ? '<small>Private</small> ' : '') + (m.handed_off ? '<small>Sophia has it</small> ' : '') + (m.away && m.away.general ? '<small>' + (m.away.corrected ? 'Corrected' : 'General information') + '</small> ' : '') + (who ? '<b>' + esc(who) + ':</b> ' : '') + esc(m.kind === 'photo' ? '[a photo or letter]' : m.text) + ' <small>' + ago(m.at) + '</small>' + (m.away && m.away.general && !m.away.corrected ? ' <button type="button" data-cbcorr="' + esc(m.id) + '" style="font-size:13px;padding:2px 8px;border-radius:99px">Correct</button>' : '') + '</div>'; }).join('') + '</div>';
@@ -76,7 +188,7 @@
     h += '<div class="cbb"><button type="button" class="pri" data-cbsend>Send</button><label style="display:inline-flex;align-items:center;gap:6px;font:600 12px Inter,system-ui"><input type="checkbox" data-cbpriv> Keep private</label><button type="button" data-cbhand>Sophia, take this</button><button type="button" data-cbask>' + (d.request ? 'Ask again for a photo' : 'Ask for a photo') + '</button></div>';
     h += '<input type="text" data-cbreq value="' + esc(DEFAULT_REQ) + '" maxlength="300" aria-label="What to photograph">';
     h += '<div class="cbf"><label>Claim</label><input data-cbi="title" value="' + esc(f.title || '') + '" maxlength="80"><label>Insurance company</label><input data-cbi="carrier" value="' + esc(f.carrier || '') + '" maxlength="60"><label>Claim number</label><input data-cbi="claim_no" value="' + esc(f.number || '') + '" maxlength="40"><label>Policy number</label><input data-cbi="policy_no" value="' + esc(f.policy_no || '') + '" maxlength="40"><label>Desk adjuster</label><input data-cbi="desk_adjuster" value="' + esc(f.desk_adjuster || '') + '" maxlength="80"><label>Field adjuster</label><input data-cbi="ia" value="' + esc(f.ia || '') + '" maxlength="80"><label>Date of loss</label><input data-cbi="loss_date" value="' + esc(f.loss_date || '') + '" maxlength="30"><label>Where it stands (she sees this)</label><input data-cbi="stands" value="' + esc(f.stands || '') + '" maxlength="200">';
-    h += '<div class="cbb"><button type="button" data-cbsave>Save the facts</button></div></div></div>';
+    h += '<div class="cbb"><button type="button" data-cbsave>Save the facts</button></div></div>' + tagRowHtml(d) + '</div>';
     return h;
   }
   function formHtml() {
@@ -95,10 +207,12 @@
     api('GET', '/api/app/claim-binders.json').then(function (j) {
       busy = false;
       if (j && j.__s === 403) { pro = false; L = []; paint(); return; }
-      if (!j || !j.ok) return; pro = true; L = j.claims || []; if (!L.length && !form && smpOn()) L = smpList(); if (openId) return open(openId, true); paint();
+      if (!j || !j.ok) return; pro = true; L = j.claims || []; if (!L.length && !form && smpOn()) L = smpList(); loadAllTags(); if (openId) return open(openId, true); paint();
     }).catch(function () { busy = false; });
   }
+  window.__ctBinderData = function (id) { return one && String(one.id) === String(id) ? one : null; };
   function open(id, quiet) {
+    if (!/^smp-/.test(id)) loadTags(id);
     if (/^smp-/.test(id)) { openId = id; one = (smpList().filter(function (c) { return c.id === id; })[0] || {}).d || null; return Promise.resolve(); }
     openId = id; return api('GET', '/api/app/claim-binders/' + id + '.json').then(function (j) { if (j && j.ok) { one = j; if (!quiet) msg = ''; var a = document.activeElement, h = host(); if (!(a && h && h.contains(a) && a.tagName !== 'BUTTON')) paint(); } });
   }

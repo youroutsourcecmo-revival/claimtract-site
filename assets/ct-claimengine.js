@@ -6,8 +6,8 @@
 (function () {
   'use strict';
   function real() { try { return !!(window.__ct && window.__ct.api) && !/[?&]demo=/.test(location.search) && window.top === window.self; } catch (e) { return false; } }
-  function plan() { try { var m = window.__ct.state().ME; return (m && m.plan) || 'free'; } catch (e) { return 'free'; } }
-  function isPro() { var p = plan(); return p === 'pro' || p === 'founder'; }
+  function plan() { try { var st = window.__ct.state(), m = st.ME; return (m && m.plan) || (!st.R && st.plan) || (typeof window.plan === 'string' && !m ? window.plan : '') || 'free'; } catch (e) { return 'free'; } }
+  function isPro() { var p = plan(); return p === 'pro' || p === 'founder' || p === 'plus'; }
   function upgrade() { try { if (typeof window.__ctUpgrade === 'function') window.__ctUpgrade(); else window.__ct.go('plans'); } catch (e) {} }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function chips(t) { return esc(t).replace(/\[(name|address|phone|email|number|date|link)\]/g, '<i class="cxr">removed</i>'); }
@@ -43,17 +43,20 @@
   var root = null, S = { view: 'list', claims: null, pro: true, claim: null, tab: 'add', page: null, sel: null, busy: '', msg: '', err: '', rec: null, sendback: false, editing: false };
   function ensureRoot() { if (root) return; root = document.createElement('div'); root.id = 'cex'; document.body.appendChild(root); root.addEventListener('click', onClick); root.addEventListener('change', onChange); }
   function open() { ensureRoot(); S.view = 'list'; S.msg = S.err = ''; root.classList.add('on'); document.documentElement.style.overflow = 'hidden'; loadList(); }
-  function close() { stopRec(true); if (root) root.classList.remove('on'); document.documentElement.style.overflow = ''; }
+  function close() { stopRec(true); if (root) { root.classList.remove('on'); root.removeAttribute('data-smprow'); } document.documentElement.style.overflow = ''; S.binder = null; S.sample = false; S.claim = null; S.page = null; S.view = 'list'; }
   function say(m, e) { S.msg = e ? '' : (m || ''); S.err = e ? m : ''; }
 
   function loadList() { draw(); return call('GET', '/api/app/claims').then(function (j) { if (j.ok) { S.claims = j.claims; S.pro = j.pro; } else say(j.error || 'Could not load your claims.', 1); draw(); }); }
   function loadClaim(id, keepTab) { return call('GET', '/api/app/claims/' + id).then(function (j) { if (j.ok) { S.claim = j.claim; S.view = 'claim'; if (!keepTab) S.tab = (j.claim.pages && j.claim.pages.length) ? 'pages' : 'add'; if (S.page != null && !j.claim.pages.some(function (p) { return p.n === S.page; })) S.page = null; } else say(j.error || 'Could not open that claim.', 1); draw(); }); }
 
-  function head(title, back) { return '<div class="cxh">' + (back ? '<button class="cxx" data-cxback aria-label="Back">&#8592;</button>' : '') + '<b>' + esc(title) + '</b><button class="cxx" data-cxclose aria-label="Close">&times;</button></div>'; }
+  function head(title, back) {
+    /* Dec 9: opened from a claim binder, the header names the homeowner (first name) and the claim, and Back returns to the binder */
+    var B = S.binder, t = B ? '<b>' + esc(B.first || 'Claim') + (B.label ? ' &middot; ' + esc(B.label) : '') + '<small style="display:block;font-weight:600;color:var(--mu,#6B6F78)">' + (S.sample ? '<span class="ctsmp">SAMPLE</span>' : '') + 'Content from this claim binder</small></b>' : '<b>' + esc(title) + '</b>';
+    return '<div class="cxh">' + (back || B ? '<button class="cxx" data-cxback data-smpok aria-label="Back">&#8592;</button>' : '') + t + '<button class="cxx" data-cxclose data-smpok aria-label="Close">&times;</button></div>'; }
   function notes() { return (S.err ? '<div class="cxwarn">' + esc(S.err) + '</div>' : '') + (S.msg ? '<div class="cxok">' + esc(S.msg) + '</div>' : '') + (S.busy ? '<div class="cxc cxm">' + esc(S.busy) + '</div>' : ''); }
 
   function drawList() {
-    var h = head('Claim Engine', false) + '<div class="cxw">' + notes();
+    var h = head('Content from your claims', false) + '<div class="cxw">' + notes();
     h += '<div class="cxc"><p><b>One claim becomes your marketing department.</b></p><p class="cxm">Add the photos from a claim you are working, or one you closed years ago, and talk over them like you are telling the homeowner. Sophia writes a main article and the answer pages around it. Names, addresses and carrier adjusters are stripped out first. Nothing goes live until you approve it.</p><button class="cxb" data-cxnew>New claim</button></div>';
     if (S.claims === null) h += '<p class="cxm">Loading...</p>';
     else if (!S.claims.length) h += '<p class="cxm">No claims yet. Start with one you already closed.</p>';
@@ -71,14 +74,14 @@
   }
   function drawClaim() {
     var c = S.claim, h = head(c.title, true) + '<div class="cxw">' + notes();
-    h += '<div class="cxt">' + [['add', 'Photos and talk'], ['pages', 'Pages' + (c.pages.length ? ' (' + c.pages.length + ')' : '')], ['share', 'Share']].map(function (t) { return '<button data-cxtab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    h += '<div class="cxt">' + [['add', 'Photos and talk'], ['pages', 'Pages' + (c.pages.length ? ' (' + c.pages.length + ')' : '')], ['share', 'Share']].map(function (t) { return '<button data-smpok data-cxtab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
     if (S.tab === 'add') h += tabAdd(c); else if (S.tab === 'pages') h += tabPages(c); else h += tabShare(c);
     return h + '</div>';
   }
   function tabAdd(c) {
     var h = '<div class="cxc"><p><b>1. Photos</b> <small>(' + c.photos.length + ')</small></p>';
     h += '<div class="cxg">' + c.photos.map(function (p) { return '<div data-cxph="' + p.id + '" class="' + (S.sel === p.id ? 'on' : '') + '"><img loading="lazy" src="' + esc(p.url) + '" alt="Photo ' + p.no + '"><span>' + p.no + '</span></div>'; }).join('') + '</div>';
-    h += '<label class="cxb g" style="display:inline-block">Add photos<input type="file" accept="image/*" multiple id="cxfile" style="display:none"></label> <small>Location and camera details are removed from every photo.</small></div>';
+    h += '<label class="cxb g" data-smpact style="display:inline-block">Add photos<input type="file" accept="image/*" multiple id="cxfile" style="display:none"></label> <small>Location and camera details are removed from every photo.</small></div>';
     h += hintsCard(c);
     h += '<div class="cxc"><p><b>2. Talk over them</b></p><p class="cxm">Tell Sophia what she is looking at, like you are telling the homeowner. ' + (S.sel ? 'This note goes with photo ' + photoNo(c, S.sel) + ' (tap it again to talk about the whole claim).' : 'Tap a photo first if the note is about one photo.') + '</p>';
     if (S.rec) h += '<div class="cxrec"><span class="dot"></span><b id="cxtime">0:00</b><button class="cxb r" data-cxstop>Stop and add</button><button class="cxb g" data-cxcancelrec>Cancel</button></div>';
@@ -104,7 +107,7 @@
   function photoNo(c, id) { for (var i = 0; i < c.photos.length; i++) if (c.photos[i].id === id) return c.photos[i].no; return ''; }
   function stat(p) { var s = STAT[p.status] || [p.status, 'w']; return '<span class="cxs ' + s[1] + '">' + s[0] + '</span>'; }
   function tabPages(c) {
-    if (!c.pages.length) return '<div class="cxc"><p>Nothing written yet.</p><button class="cxb" data-cxtab="add">Back to photos and talk</button></div>';
+    if (!c.pages.length) return '<div class="cxc"><p>Nothing written yet.</p><button class="cxb" data-smpok data-cxtab="add">Back to photos and talk</button></div>';
     if (S.page != null) { var p = null; c.pages.forEach(function (x) { if (x.n === S.page) p = x; }); if (p) return reader(c, p); }
     var waiting = c.pages.filter(function (p) { return p.status === 'waiting' && !p.needs_look; }).length;
     var h = (c.strip_report ? '<div class="cxok">' + reportLine(c.strip_report) + '</div>' : '');
@@ -119,7 +122,7 @@
   }
   function paras(b) { return String(b).split(/\n\s*\n/).map(function (x) { x = x.trim(); if (!x) return ''; if (/^##\s+/.test(x)) return '<h3>' + esc(x.replace(/^##\s+/, '')) + '</h3>'; return '<p>' + esc(x).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') + '</p>'; }).join(''); }
   function reader(c, p) {
-    var h = '<div class="cxrow" style="margin-bottom:8px"><button class="cxb g" data-cxlist>All pages</button><span style="flex:1"></span>' + stat(p) + '</div>';
+    var h = '<div class="cxrow" style="margin-bottom:8px"><button class="cxb g" data-smpok data-cxlist>All pages</button><span style="flex:1"></span>' + stat(p) + '</div>';
     if (p.needs_look) h += '<div class="cxwarn"><b>Read this one closely.</b> The last check took something out of it (a name, a number or an address). Fix any gap below if you want, then approve.</div>';
     if (p.status === 'sent_back' && p.note) h += '<div class="cxwarn"><b>You sent it back:</b> ' + esc(p.note) + '</div>';
     if (p.status === 'hidden_by_request') h += '<div class="cxwarn">Someone asked for this page to come down, so it is down. Read it again; approve it only if you are sure it is fine.</div>';
@@ -140,12 +143,12 @@
     return h;
   }
   function tabShare(c) {
-    if (!c.social) return '<div class="cxc"><p>The post set is written with your pages.</p><button class="cxb" data-cxtab="add">Back to photos and talk</button></div>';
+    if (!c.social) return '<div class="cxc"><p>The post set is written with your pages.</p><button class="cxb" data-smpok data-cxtab="add">Back to photos and talk</button></div>';
     var s = c.social, h = '<div class="cxc"><p><b>One article, four places</b></p><p class="cxm">' + (s.live ? 'Your article is live at <a href="' + esc(s.link) + '" target="_blank" rel="noopener">' + esc(s.link.replace('https://', '')) + '</a>. Each post below is ready. Facebook, Instagram and Google do not let an app post for you, so each one is a tap or a paste.' : 'The links fill in once you approve the main article. The posts are ready to read now.') + '</p></div>';
     h += '<div class="cxc cxsoc"><p><b>1. Your website</b></p><p class="cxm">' + (s.live ? 'Live now.' : 'Approve the main article on the Pages tab and it goes live.') + '</p></div>';
-    h += '<div class="cxc cxsoc"><p><b>2. Facebook</b></p><textarea id="cxs_fb" readonly>' + esc(s.facebook) + '</textarea><div class="cxrow"><button class="cxb" data-cxcopy="cxs_fb">Copy</button>' + (s.live ? '<a class="cxb y" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(s.link) + '">Share on Facebook</a>' : '') + '</div></div>';
-    h += '<div class="cxc cxsoc"><p><b>3. Instagram</b></p><textarea id="cxs_ig" readonly>' + esc(s.instagram) + '</textarea><div class="cxrow"><button class="cxb" data-cxcopy="cxs_ig">Copy caption</button>' + (s.photo_for_instagram ? '<a class="cxb g" style="text-decoration:none" target="_blank" rel="noopener" href="' + esc(s.photo_for_instagram) + '">Open a photo to save</a>' : '') + '</div><p class="cxm" style="margin-top:6px">Paste the caption in Instagram and pick a photo without a house number, street sign, face or license plate.</p></div>';
-    h += '<div class="cxc cxsoc"><p><b>4. Google Business Profile</b></p><textarea id="cxs_gb" readonly>' + esc(s.gbp) + '</textarea><div class="cxrow"><button class="cxb" data-cxcopy="cxs_gb">Copy</button><a class="cxb g" style="text-decoration:none" target="_blank" rel="noopener" href="https://business.google.com/">Open your Google profile</a></div>' + (s.live ? '<p class="cxm" style="margin-top:6px">When Google asks for a button link, use: ' + esc(s.link) + '</p>' : '') + '</div>';
+    h += '<div class="cxc cxsoc"><p><b>2. Facebook</b></p><textarea id="cxs_fb" readonly>' + esc(s.facebook) + '</textarea><div class="cxrow"><button class="cxb" data-smpok data-cxcopy="cxs_fb">Copy</button>' + (s.live ? '<a class="cxb y" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(s.link) + '">Share on Facebook</a>' : '') + '</div></div>';
+    h += '<div class="cxc cxsoc"><p><b>3. Instagram</b></p><textarea id="cxs_ig" readonly>' + esc(s.instagram) + '</textarea><div class="cxrow"><button class="cxb" data-smpok data-cxcopy="cxs_ig">Copy caption</button>' + (s.photo_for_instagram ? '<a class="cxb g" style="text-decoration:none" target="_blank" rel="noopener" href="' + esc(s.photo_for_instagram) + '">Open a photo to save</a>' : '') + '</div><p class="cxm" style="margin-top:6px">Paste the caption in Instagram and pick a photo without a house number, street sign, face or license plate.</p></div>';
+    h += '<div class="cxc cxsoc"><p><b>4. Google Business Profile</b></p><textarea id="cxs_gb" readonly>' + esc(s.gbp) + '</textarea><div class="cxrow"><button class="cxb" data-smpok data-cxcopy="cxs_gb">Copy</button><a class="cxb g" style="text-decoration:none" target="_blank" rel="noopener" href="https://business.google.com/">Open your Google profile</a></div>' + (s.live ? '<p class="cxm" style="margin-top:6px">When Google asks for a button link, use: ' + esc(s.link) + '</p>' : '') + '</div>';
     return h;
   }
   function draw() {
@@ -213,7 +216,7 @@
     var t = e.target.closest ? e.target.closest('button,[data-cxopen],[data-cxpage],[data-cxph],a') : null; if (!t || t.tagName === 'A') return;
     var d = t.dataset, c = S.claim;
     if ('cxclose' in d) return close();
-    if ('cxback' in d) { stopRec(true); S.sendback = S.editing = false; if (S.view === 'claim' && S.page != null && S.tab === 'pages') { S.page = null; return draw(); } S.view = 'list'; S.claim = null; S.page = null; say(''); return loadList(); }
+    if ('cxback' in d) { stopRec(true); S.sendback = S.editing = false; if (S.view === 'claim' && S.page != null && S.tab === 'pages') { S.page = null; return draw(); } if (S.binder) return close(); S.view = 'list'; S.claim = null; S.page = null; say(''); return loadList(); }
     if ('cxnew' in d) { S.view = 'new'; say(''); return draw(); }
     if ('cxcreate' in d) { var v = function (i) { return document.getElementById(i).value; }; if (!v('cxn_t').trim()) { say('Give the claim a short name first.', 1); return draw(); } t.disabled = true; return call('POST', '/api/app/claims', { title: v('cxn_t'), claim_type: v('cxn_k'), town: v('cxn_w'), private_names: v('cxn_p') }).then(function (j) { if (j.ok) { say(''); S.tab = 'add'; return loadClaim(j.id); } say(j.error || 'Could not start it.', 1); draw(); }); }
     if ('cxopen' in d) { say(''); S.page = null; return loadClaim(d.cxopen); }
@@ -250,18 +253,63 @@
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root && root.classList.contains('on') && !S.rec) close(); });
 
-  // ---- the card on Today (under Live now)
-  function cardHtml() {
-    var pro = isPro();
-    return '<div class="cxcard card" data-cxcard style="padding:11px 12px;border-radius:16px"><div style="flex:1;min-width:0"><b>Claim Engine' + (pro ? '' : ' <span class="cxcr">&#128081; PRO</span>') + '</b><small>' + (pro ? 'Turn a claim into articles and posts, with your thumb on every one' : 'Upload a claim, talk over it, and Sophia writes the articles. Tap to see') + '</small></div><span style="color:var(--mu)">&#8250;</span></div>';
+  /* Dec 9 ("No binder, no claim"): the separate card on Home is gone. Content is made from inside each claim binder:
+     every binder carries a gold "Turn this claim into content" button ([data-ctcontent]) that opens this flow for that binder. */
+  var SMPC = {
+    water: { town: 'Winter Park', notes: ['Water came through the kitchen ceiling overnight from the bathroom above. A brown ring the size of a dinner plate.', 'The supply line under the upstairs vanity let go. The cabinet floor is swollen and the toe kick is soft.', 'The insurance company sent a reservation of rights letter. We asked for the reason in writing.'],
+      pages: [['pillar', 'Water through the kitchen ceiling in Winter Park: what the stain was telling us', 'It started as a brown ring on the kitchen ceiling, the size of a dinner plate. By morning it had a soft spot in the middle.\n\n## Where the water came from\nThe supply line under the upstairs vanity had let go. Water ran along the joists and found the lowest point, which was the kitchen.\n\n## What we documented\nEvery room, before anything was torn out: the ceiling, the swollen cabinet floor, the soft toe kick and the vanity line itself.\n\n## The letter\nA reservation of rights letter came next. That letter is not a denial. We asked for the reason in writing and kept going.'],
+               ['answer', 'Is a brown ring on the ceiling an emergency?', 'A ring means water has been sitting above the drywall. Find the source first, photograph it, then call.'],
+               ['answer', 'What does a reservation of rights letter mean?', 'It means the insurance company is still looking. It is not a denial. Ask for the reason in writing.']],
+      fb: 'A brown ring on a kitchen ceiling in Winter Park turned out to be a supply line upstairs. Here is what we documented before anything was torn out.', ig: 'That ring on your ceiling is talking. Here is what it said in Winter Park. #waterdamage #homeowners #florida', gbp: 'Water through the kitchen ceiling: what to photograph first, and what a reservation of rights letter really means.' },
+    roof: { town: 'Orlando', notes: ['Shingles missing on the back slope after the storm. Creased tabs along the ridge.', 'Water stain in the back bedroom closet ceiling, right under the missing shingles.', 'The insurance company is sending someone Thursday. We will be there so someone is on the homeowner\'s side.'],
+      pages: [['pillar', 'Shingles gone after the storm in Orlando: what the back slope showed us', 'From the street the roof looked fine. The back slope told a different story.\n\n## What the storm did\nShingles were missing and the tabs along the ridge were creased, which means they lifted and folded back down.\n\n## Inside the house\nA water stain had already shown up in the back bedroom closet, right under the missing shingles.\n\n## The inspection\nThe insurance company sent someone on Thursday. We were there, so someone was on the homeowner\'s side.'],
+               ['answer', 'Can a roof look fine from the street and still be damaged?', 'Yes. Wind lifts and creases tabs that fold back flat. Look at the slope that faced the storm.'],
+               ['answer', 'Do I need to be home when their adjuster comes?', 'It helps. Better still, have someone there who works for you.']],
+      fb: 'From the street the roof looked fine. The back slope in Orlando told a different story.', ig: 'Your roof can look fine and still be hurt. Check the side that faced the storm. #roofdamage #florida #homeowners', gbp: 'Shingles missing after a storm: why the back slope matters and what to do before their adjuster comes.' }
+  };
+  function smpClaim(B) {
+    var k = /roof|wind|storm|shingle/i.test(B.label || '') ? 'roof' : 'water', d = SMPC[k], live = 'https://claimtract.app/your-name/';
+    return { id: 'smp', title: B.label || 'Sample claim', town: d.town, photos: [], notes: d.notes.map(function (t) { return { text: t }; }),
+      pages: d.pages.map(function (p, i) { return { n: i + 1, kind: p[0], title: p[1], body: p[2], status: i ? 'waiting' : 'approved', url: i ? '' : live + 'sample/' }; }),
+      social: { live: true, link: live + 'sample/', facebook: d.fb, instagram: d.ig, gbp: d.gbp }, strip_report: { from_what_you_said: { name: 2, address: 1 } } };
   }
-  setInterval(function () {
-    if (!real()) return;
-    var ln = document.getElementById('lnow'); if (!ln || !ln.parentNode) return;
-    var have = ln.parentNode.querySelector('#cengine'); if (have) return;
-    var w = document.createElement('div'); w.id = 'cengine'; w.style.margin = '0 0 10px'; w.innerHTML = cardHtml(); ln.parentNode.insertBefore(w, ln.nextSibling);
-  }, 600);
-  document.addEventListener('click', function (e) { var c = e.target.closest ? e.target.closest('[data-cxcard]') : null; if (!c) return; if (!real()) return; if (isPro()) open(); else upgrade(); });
-  window.__ctClaimEngine = { open: open };
+  function smpToast() { if (window.ctSample && window.ctSample.toast) window.ctSample.toast('Sample, nothing is saved.', 'Your own binders turn into real pages.'); }
+  /* B = { id, first, label, sample, town, names, photos:[url], notes:[text] } */
+  function fromBinder(B) {
+    if (!B) return;
+    if (!isPro()) return upgrade();
+    ensureRoot(); S.binder = B; S.sample = !!B.sample; S.msg = S.err = S.busy = ''; S.page = null; S.sel = null; S.sendback = S.editing = false;
+    root.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+    if (S.sample) { root.setAttribute('data-smprow', ''); S.claim = smpClaim(B); S.view = 'claim'; S.tab = 'pages'; draw(); return smpToast(); }
+    root.removeAttribute('data-smprow'); S.claim = null; S.view = 'claim'; S.busy = 'Opening this claim...'; root.innerHTML = head('', true) + '<div class="cxw">' + notes() + '</div>';
+    /* TODO(server, Atlas): GET /api/app/claims?binder_id= returns this binder's claim (j.claims, filtered by binder_id). Until the server filters, we match on c.binder_id. */
+    call('GET', '/api/app/claims?binder_id=' + encodeURIComponent(B.id)).then(function (j) {
+      var mine = j && j.ok && (j.claims || []).filter(function (c) { return String(c.binder_id) === String(B.id); })[0];
+      if (mine) { S.busy = ''; return loadClaim(mine.id); }
+      /* TODO(server, Atlas): POST /api/app/claims accepts binder_id and links the claim to the binder. When prefill_from_binder is true the server copies the
+         binder's photos and voice notes into the claim (photo_urls / voice_notes are sent as hints; the server should read them from the binder itself). */
+      return call('POST', '/api/app/claims', { binder_id: B.id, title: B.label || 'Claim', claim_type: guessKind(B.label), town: B.town || '', private_names: B.names || '', prefill_from_binder: true, photo_urls: B.photos || [], voice_notes: B.notes || [] }).then(function (k) {
+        S.busy = ''; if (k && k.ok && k.id) { S.tab = 'add'; return loadClaim(k.id); }
+        say((k && k.error) || 'Could not open this claim yet. Try again in a minute.', 1); S.view = 'claim'; root.innerHTML = head('', true) + '<div class="cxw">' + notes() + '</div>';
+      });
+    }).catch(function () { S.busy = ''; say('No connection. Please try again.', 1); root.innerHTML = head('', true) + '<div class="cxw">' + notes() + '</div>'; });
+  }
+  function guessKind(l) { l = String(l || '').toLowerCase(); var k = ['roof', 'water', 'wind', 'hurricane', 'fire', 'mold', 'flood', 'lightning', 'theft']; for (var i = 0; i < k.length; i++) if (l.indexOf(k[i]) >= 0) return k[i]; return /leak|pipe|plumb/.test(l) ? 'plumbing leak' : ''; }
+  /* in a SAMPLE binder's flow, anything that would write or send is a toast (ct-samples.js guards [data-smprow]); reading, tabs and Back stay live */
+  function btn(o) { o = o || {}; var pro = isPro();
+    return '<button type="button" class="ctcc" data-ctcontent data-smpok data-bid="' + esc(o.id) + '" data-bfirst="' + esc(o.first || '') + '" data-blabel="' + esc(o.label || '') + '" data-btown="' + esc(o.town || '') + '"' + (o.sample ? ' data-bsmp="1"' : '') + '>Turn this claim into content' + (pro ? '' : ' <span class="ctccr">&#128081; PRO</span>') + '</button>'; }
+  var css2 = document.createElement('style');
+  css2.textContent = '#cex{--bg:#F6F6F2;--tx:#111;--cd:#fff;--ln:#E6E6E0;--mu:#6B6F78;background:#F6F6F2;color:#111}#cex .cxx,#cex .cxh b{color:#111}#cex .cxs{position:static;inset:auto;z-index:auto;display:inline-block}' + /* another screen's .cxs is a full-screen layer; keep the status pills small */
+    '.ctcc{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin:8px 0 2px;border:0;border-radius:11px;background:#F5A524;color:#111;font:800 13px Inter,system-ui,sans-serif;cursor:pointer;padding:0 12px}.ctcc .ctccr{font:800 11px/1 Inter,system-ui;background:#111;color:#F5A524;border-radius:6px;padding:4px 6px}';
+  document.head.appendChild(css2);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-ctcontent]') : null; if (!b) return; e.preventDefault(); e.stopPropagation();
+    var d = b.dataset, B = { id: d.bid, first: d.bfirst, label: d.blabel, town: d.btown, sample: d.bsmp === '1' };
+    /* a real claim binder's own photos and voice notes, when the binder data has them (ct-claimbinders.js) */
+    try { var one = window.__ctBinderData && window.__ctBinderData(d.bid); if (one) { B.names = one.name || ''; B.photos = (one.photos || []).concat(one.letters || []).map(function (p) { return p.url; }).filter(Boolean); B.notes = (one.voice_notes || []).map(function (v) { return v.text || v.words || ''; }).filter(Boolean); } } catch (x) {}
+    fromBinder(B);
+  }, true);
+  window.__ctClaimEngine = { open: open, fromBinder: fromBinder, isPro: isPro, button: btn };
+
 })();
 /* pillar-first */
