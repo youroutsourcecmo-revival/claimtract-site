@@ -76,9 +76,14 @@
       { q: 'When a homeowner Googles their denial letter, do they find you?', k: 'found', o: FOUND },
       { q: 'Who do homeowners call first when a letter comes?', k: 'first', o: ['The insurance company', 'A lawyer', 'A roofer or contractor', 'Me'] }, WANT] }
   };
+  /* Ezekiel Dec 9: Alex's first line answers the exact answer the adjuster gave. Plain, unisex, ends in a question; "freemium" lives only on the button. */
   function adjOpener(a) {
-    var f = { 'Rarely': 'Rarely is an honest answer, and it\'s where most adjusters start.', 'Sometimes': 'Sometimes means homeowners are out there looking, and finding someone else the rest of the time.', 'Often': 'Often is great. Now picture every claim you\'ve closed working for you too.', 'I don\'t know': 'Not knowing is normal. ClaimTract shows you who is reading about you.' }[a.found] || 'That\'s the gap ClaimTract closes.';
-    return f + ' Want me to build your freemium site with your name on it?';
+    return {
+      'Rarely': 'Rarely is where most adjusters start. Pages like this, with your name and license on them, put you in front of homeowners in your city. Want me to build yours?',
+      'Sometimes': 'Sometimes means the rest of the time they\'re finding someone else. Pages like this, with your name on them, close that gap. Want me to build yours?',
+      'Often': 'Good. Now picture every claim you\'ve closed turning into pages and posts that bring in more. Want me to build yours?',
+      'I don\'t know': 'Most adjusters don\'t know. With your own pages, your back office shows you who is reading about you. Want me to build yours?'
+    }[a.found] || 'Pages like this, with your name and license on them, are how homeowners find you. Want me to build yours?';
   }
 
   /* opening question from the answers: one memory-jog question, keyed to the first box ticked */
@@ -422,6 +427,22 @@
       { re: null, q: 'Would you like to know who is reading pages like this in your area?' } ]
   ];
   var CLOSE_Q = { adjuster: 'Want pages like this built from your own claims?', homeowner: 'Would you like someone to take a look at it with you?' };
+  /* Ezekiel Dec 9: Alex's first line answers the exact lip the adjuster checked (one per lip, plus the "Before you go" closer).
+     Plain, unisex, one or two short sentences ending in a question; never "free" in the text, "freemium" only on the button. */
+  var ALEX_OPEN = {
+    'Could you put your name and license on this section?': 'Good. Then it should be yours. Want me to put your name and license on a page like this?',
+    'Could you stand behind this advice with your own license?': 'Then it should carry your license, not a sample\'s. Want me to build a page like this with your name on it?',
+    'Is this the advice you\'d give at the kitchen table?': 'Then homeowners should be reading it with your name on it before you ever reach the table. Want me to build yours?',
+    'Would homeowners asking this question find you today?': 'Most adjusters can\'t say yes to that yet. This exact page, with your name and license on it, answers that question for homeowners in your city. Want me to build yours?',
+    'Would the homeowner holding that letter find you tonight?': 'Tonight they\'d find the insurance company and a lawyer\'s ad. A page like this, with your name and license on it, puts you in that search. Want me to build yours?',
+    'Would a homeowner with water damage find you if they searched this?': 'Right now they\'d find a plumber or a restoration company first. A page like this, with your name on it, changes who they call. Want me to build yours?',
+    'After the next storm, would homeowners searching this find you?': 'After a storm, homeowners search before they call anyone. A page like this puts your name and license in front of them first. Want me to build yours?',
+    'Would you like homeowners to find you before they find the roofer?': 'That\'s what your own pages do: homeowners find you first, by name. Want me to start yours?',
+    'Do you wish more homeowners were finding you today?': 'That\'s the whole point of this. Every claim you talk about becomes pages and posts that get you found. Want me to start yours?',
+    'Would you like to know who is reading pages like this in your area?': 'Your back office shows you the moment someone in your area is reading your pages. Want me to build yours so you can see them?',
+    'Want pages like this built from your own claims?': 'You talk about a claim, and it becomes pages and posts with your name and license on them. Want me to start yours?'
+  };
+  function alexLine(q) { return ALEX_OPEN[String(q || '').trim()] || 'Every page like this can carry your name and license. Want me to build yours?'; }
   var CLOSE_SAID = 'someone taking a look at it with you';
   var AUD = /^(adjuster|homeowner)$/.test(window.__ctLipAud || '') ? window.__ctLipAud : (SAMPLE || /^\/cedric(-moore)?(\/|$)/.test(location.pathname) || /^(preview|sample)$/.test(SLUG)) ? 'adjuster' : 'homeowner';
   var LIP_STILL = 1200, LIP_GAP = (window.__ctLipGap || 20000), LIP_DRILL = ['what', 'when', 'done', 'mark', 'photo'];
@@ -447,7 +468,13 @@
     '.ctlpc-go{flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border-radius:12px;background:#14161A;color:#fff!important;font:800 15px Inter,sans-serif;text-decoration:none!important;cursor:pointer;border:0}.ctlpc-go.g{background:#F5A524;color:#14161A!important}' +
     '.ctlpc-no{display:block;margin:4px auto 0;min-height:44px;padding:0 14px;border:0;background:none;color:#6b6f76;font:600 13.5px Inter,sans-serif;cursor:pointer}.ctlpc-no:hover{text-decoration:underline}' +
     '@media(prefers-reduced-motion:reduce){.ctlp{transition:opacity .2s}.ctlp-box,.ctlp-box svg{transition:none}}' +
-    'html.ctlp-up .ctw-fab{opacity:0!important;pointer-events:none!important}';
+    'html.ctlp-up .ctw-fab{opacity:0!important;pointer-events:none!important}' +
+    /* Alex's chat (sample pages): a compact floating panel on tablet and desktop, near full screen on phones with the close button reachable */
+    '#ctlpSp .ctw-fh{gap:2px}#ctlpSp .ctw-fh>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '#ctlpSp .ctlpSp-tl{display:flex;align-items:center;gap:2px;flex:none}#ctlpSp .ctlpSp-tl a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:#F5A524;text-decoration:none;-webkit-tap-highlight-color:transparent}' +
+    '#ctlpSp .ctlpSp-tl a:hover{background:rgba(255,255,255,.08)}#ctlpSp .ctlpSp-tl a:focus-visible,#ctlpSp .ctw-fh button:focus-visible{outline:2px solid #F5A524;outline-offset:-2px}#ctlpSp .ctw-fh button{min-width:40px;min-height:40px}' +
+    '@media(min-width:641px){#ctlpSp{inset:auto 16px var(--ctlp-b,16px) auto;width:min(380px,calc(100vw - 32px));height:min(70vh,620px,calc(100vh - var(--ctlp-b,16px) - 72px));max-height:none;border-radius:16px}}' +
+    '@media(max-width:640px){#ctlpSp{inset:0;width:auto;height:auto;border-radius:0;padding-bottom:env(safe-area-inset-bottom,0px)}#ctlpSp .ctw-fh{padding:calc(4px + env(safe-area-inset-top,0px)) calc(4px + env(safe-area-inset-right,0px)) 4px calc(14px + env(safe-area-inset-left,0px))}#ctlpSp .ctlpSp-tl a,#ctlpSp .ctw-fh button{min-width:44px;min-height:44px;width:44px;height:44px}#ctlpSp .ctw-fh button{font-size:28px}}';
 
   function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   /* "Have you noticed brown stains on your ceiling?" -> "brown stains on your ceiling" (writer lips without a said) */
@@ -533,16 +560,37 @@
     return '/free/build/?' + keep.toString();
   }
   var alexFp = null, alexIf = null;
+  /* Alex's header tools (Ezekiel Dec 9): only buttons with a real target. Video = Ezekiel's own Google Calendar booking page (a Google Meet,
+     the same link as /firms/ "Book a call with Ezekiel"); Email = ezekiel@claimtract.app, the site's "a real person answers" line.
+     ClaimTract has no public phone number on the site yet, so there is no Call button (no dead buttons). */
+  var ALEX_MEET = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Gry4W6GpxZKmUnVLMqOdIxNa29Ory2e6cssT4NXh44vRTE9DKEbjbt6E2LyL5zG8Dc6RgJf35';
+  var ALEX_MAIL = 'mailto:ezekiel@claimtract.app?subject=' + encodeURIComponent('ClaimTract question');
+  var SVG_VID = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"></rect><path d="M15.5 10.5l6-3.5v10l-6-3.5z"></path></svg>';
+  var SVG_MAIL = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M3 6.5l9 6.5 9-6.5"></path></svg>';
+  /* compact floating panel on tablet and desktop: bottom-right, above the sample page's posts bar, the page's top strip left in view */
+  function alexPlace() {
+    if (!alexFp || alexFp.hidden) return;
+    var off = 16, pl = document.querySelector('.ctl-lip');
+    if (pl) { var r = pl.getBoundingClientRect(); if (r.height && r.top < window.innerHeight - 2 && getComputedStyle(pl).visibility !== 'hidden') off = Math.max(16, window.innerHeight - r.top + 10); }
+    alexFp.style.setProperty('--ctlp-b', off + 'px');
+  }
+  window.addEventListener('resize', alexPlace);
+  setInterval(alexPlace, 500);
   function openAlex(st, step) {
     var WS = /^(preview|sample|cedric)$/.test(SLUG) || !SLUG ? 'cedric-moore' : SLUG;
     var fab = document.getElementById('ctwFab');
     if (alexFp) alexFp.remove();
     alexFp = document.createElement('div'); alexFp.className = 'ctw-fp'; alexFp.id = 'ctlpSp';
-    alexFp.innerHTML = '<div class="ctw-fh"><span>Alex, the ClaimTract assistant</span><button type="button" aria-label="Close">&times;</button></div><iframe title="Chat with Alex, the ClaimTract assistant" allow="clipboard-write"></iframe>';
+    alexFp.setAttribute('role', 'dialog'); alexFp.setAttribute('aria-label', 'Alex, the ClaimTract assistant');
+    alexFp.innerHTML = '<div class="ctw-fh"><span>Alex, the ClaimTract assistant</span><span class="ctlpSp-tl">' +
+      '<a href="' + ALEX_MEET + '" target="_blank" rel="noopener" aria-label="Book a Google Meet with Ezekiel" title="Book a Google Meet with Ezekiel" data-t="meet">' + SVG_VID + '</a>' +
+      '<a href="' + esc(ALEX_MAIL) + '" aria-label="Email Ezekiel" title="Email Ezekiel" data-t="mail">' + SVG_MAIL + '</a></span>' +
+      '<button type="button" aria-label="Close">&times;</button></div><iframe title="Chat with Alex, the ClaimTract assistant" allow="clipboard-write"></iframe>';
     alexIf = alexFp.querySelector('iframe');
     alexIf.src = '/' + WS + '/card/?float=1&guide=sales&step=' + (step || 'lip') + '&starter=' + encodeURIComponent(JSON.stringify(st));
-    document.body.appendChild(alexFp); if (fab) fab.hidden = true;
+    document.body.appendChild(alexFp); if (fab) fab.hidden = true; alexPlace();
     alexFp.querySelector('.ctw-fh button').addEventListener('click', function () { alexFp.hidden = true; if (fab) fab.hidden = false; });
+    alexFp.querySelector('.ctlpSp-tl').addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; try { if (window.__ctT) window.__ctT('alex_' + a.getAttribute('data-t'), { q: st.q }); } catch (x) {} });
     try { if (window.__ctT) window.__ctT('lip_yes_alex', { q: st.q }); } catch (e) {}
   }
   window.addEventListener('message', function (e) {
@@ -635,7 +683,7 @@
       setTimeout(function () { busy = 0; hide(); go(L); }, 320);
     }
     function go(L) {
-      if (AUD === 'adjuster') { openAlex(mkStarter('lip', {}, L.q, { src: L.card ? 'lip_card' : 'lip', audience: 'adjuster', a: 'yes', section: L.section, label: 'lip' })); return; }
+      if (AUD === 'adjuster') { openAlex(mkStarter('lip', {}, L.q, { src: L.card ? 'lip_card' : 'lip', audience: 'adjuster', a: 'yes', section: L.section, label: 'lip', alex: alexLine(L.q) })); return; }
       var st = mkStarter('lip', {}, L.q, { src: L.card ? 'lip_card' : 'lip', audience: 'homeowner', a: 'yes', said: L.said, section: L.section, label: 'lip', drill: LIP_DRILL.slice() });
       sendStarter(st);
     }
