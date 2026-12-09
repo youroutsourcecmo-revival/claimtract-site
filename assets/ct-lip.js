@@ -80,10 +80,10 @@
       '.ctl-back{position:fixed;inset:0;z-index:2147482600;background:rgba(8,10,14,.55);opacity:0;transition:opacity .3s}.ctl-back.on{opacity:1}' +
       '.ctl-sheet{position:fixed;left:50%;bottom:0;z-index:2147482700;width:100%;max-width:820px;height:min(68vh,640px);height:min(68dvh,640px);transform:translate(-50%,100%);display:flex;flex-direction:column;background:#17212B;color:#E8EAED;border-radius:18px 18px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:0;box-shadow:0 -14px 44px rgba(0,0,0,.45);transition:transform .4s cubic-bezier(.2,.9,.25,1)}' +
       '.ctl-sheet.on{transform:translate(-50%,0)}.ctl-sheet{overflow:hidden}' +
-      /* Dec 9 (founder): hide in motion, show at rest. The gold bar and the corner phone slide away while anything moves */
+      /* Dec 9 (founder): hide in motion, show at rest. The gold bar and the corner phone slide away while anything moves; the phone lives bottom-RIGHT so Esther's clip on the left and the phone are both on screen */
       '.ctl-lip2{position:relative;z-index:3;transition:transform .32s cubic-bezier(.2,.9,.3,1)}.ctl-sheet.mv .ctl-lip2{transform:translateY(105%)}' +
-      '.ctl-pv{position:absolute;z-index:4;left:8px;bottom:calc(-42px + env(safe-area-inset-bottom,0px));width:64px;height:138px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%;transform:rotate(17deg);transition:transform .4s cubic-bezier(.2,.9,.3,1.15);-webkit-tap-highlight-color:transparent}' +
-      '.ctl-sheet.mv .ctl-pv,.ctl-sheet.fe .ctl-pv{transform:translateY(120%) rotate(17deg)}' +
+      '.ctl-pv{position:absolute;z-index:4;right:8px;bottom:calc(-42px + env(safe-area-inset-bottom,0px));width:64px;height:138px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%;transform:rotate(-17deg);transition:transform .4s cubic-bezier(.2,.9,.3,1.15);-webkit-tap-highlight-color:transparent}' +
+      '.ctl-sheet.mv .ctl-pv{transform:translateY(120%) rotate(-17deg)}' +
       '.ctl-ph{position:absolute;inset:0;border-radius:15px;padding:3px;background:linear-gradient(145deg,#4a5563,#1b2027 45%,#0b0d10);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.55)}' +
       '.ctl-ph:before{content:"";position:absolute;right:-2px;top:22%;width:2px;height:16%;border-radius:0 2px 2px 0;background:#3a4350}.ctl-ph:after{content:"";position:absolute;left:-2px;top:18%;width:2px;height:9%;border-radius:2px 0 0 2px;background:#3a4350}' +
       '.ctl-scr{position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;background:radial-gradient(120% 70% at 50% 45%,#1a2230,#0d1117 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}' +
@@ -91,9 +91,9 @@
       '.ctl-scr:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 28%,transparent 42%);pointer-events:none}' +
       '.ctl-scr img{display:block;width:52%;height:auto}.ctl-scr img.wm{width:76%}' +
       '.ctl-pv:focus-visible{outline:none}.ctl-pv:focus-visible .ctl-ph{box-shadow:0 0 0 2px #F5A524}' +
-      '@media (max-width:640px){.ctl-sheet .ctl-lip2{padding-left:96px;font-size:15px;text-align:left;justify-content:space-between}.ctl-nav{min-height:40px}}' +
-      '@media (max-width:360px){.ctl-pv{width:58px;height:126px;bottom:calc(-38px + env(safe-area-inset-bottom,0px))}.ctl-sheet .ctl-lip2{padding-left:86px;font-size:14px}}' +
-      '@media (min-width:641px){.ctl-pv{left:18px;width:120px;height:260px;bottom:-72px}.ctl-ph{border-radius:24px;padding:5px}.ctl-scr{border-radius:19px;gap:8px}.ctl-scr:before{top:7px;height:10px}.ctl-sheet .ctl-lip2{padding-left:180px}}' +
+      '@media (max-width:640px){.ctl-sheet .ctl-lip2{padding-right:112px;font-size:15px;text-align:left;justify-content:space-between}.ctl-nav{min-height:40px}}' +
+      '@media (max-width:360px){.ctl-pv{width:58px;height:126px;bottom:calc(-38px + env(safe-area-inset-bottom,0px))}.ctl-sheet .ctl-lip2{padding-right:100px;font-size:14px}}' +
+      '@media (min-width:641px){.ctl-nav{min-height:58px}.ctl-pv{right:-28px;width:92px;height:200px;bottom:-86px}.ctl-ph{border-radius:24px;padding:5px}.ctl-scr{border-radius:19px;gap:8px}.ctl-scr:before{top:7px;height:10px}.ctl-sheet .ctl-lip2{padding-right:150px}}' +
       /* SAMPLE across every post preview */
       '.ctl-tw{position:relative;flex:1;min-height:0;display:flex}.ctl-tw .ctl-trk{flex:1}' +
       '.ctl-wm{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .25s}.ctl-sheet[data-cur="app"] .ctl-wm{opacity:0}' +
@@ -277,7 +277,7 @@
      Until her clip exists (esther-hb.json key posts_sheet) the bubble above stays. While she talks, Ezekiel's avatar steps aside. */
   var fe = null, feDone = false;
   function avOff() { try { return localStorage.getItem('ct_exp_off') === '1' || localStorage.getItem('ct_xp') === '0'; } catch (e) { return false; } }
-  function feStop() { if (!fe) return; try { fe.pl && fe.pl.stop(); } catch (e) {} var el = fe.el; fe = null; try { sheet && sheet.classList.remove('fe'); } catch (e) {} el.style.opacity = '0'; el.style.transform = 'translateY(14px)'; setTimeout(function () { try { el.remove(); } catch (e) {} }, 450); try { D.documentElement.classList.remove('ct-esther-talk'); document.documentElement.classList.remove('ct-esther-talk'); } catch (e) {} }
+  function feStop() { if (!fe) return; try { fe.pl && fe.pl.stop(); } catch (e) {} var el = fe.el; fe = null; el.style.opacity = '0'; el.style.transform = 'translateY(14px)'; setTimeout(function () { try { el.remove(); } catch (e) {} }, 450); try { D.documentElement.classList.remove('ct-esther-talk'); document.documentElement.classList.remove('ct-esther-talk'); } catch (e) {} }
   function floatEsther(sh) {
     if (feDone || fe || avOff()) return;
     var C1 = '/assets/esther/posts-1.mp4', C2 = '/assets/esther/posts-2.mp4', VO = '/assets/esther/posts-voice.mp3';
@@ -296,7 +296,6 @@
       var v = D.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = C1;
       var au = hasVo ? new W.Audio(VO) : null;
       var raf = 0, clip = 1, vEnd = false, aEnd = !au;
-      sh.classList.add('fe');
       fe = { el: el, pl: { stop: function () { W.cancelAnimationFrame(raf); try { v.pause(); } catch (e) {} try { au && au.pause(); } catch (e) {} } } };
       if (es && hasVo) es.style.setProperty('display', 'none', 'important');
       D.documentElement.classList.add('ct-esther-talk'); document.documentElement.classList.add('ct-esther-talk');
