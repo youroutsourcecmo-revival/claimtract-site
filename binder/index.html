@@ -138,8 +138,9 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
    items:[{room:'Bedroom',item:'Ceiling drywall',notes:'Stained and soft near the light',at:t(29)}],voice_notes:[]};
   SS={ok:true,stories:[],scans:[{id:'l1',label:'Letter of representation',state:'done'}],permission:{on:true,text:'Cedric may share my story with my name and address taken out.'}};
   SCT={ok:true,trade:'roofing',words:'Cedric suggests these. You choose.',cards:[{name:'Marsh Point Roofing',trade:'Roofing',city:'Orlando',ref:'a'},{name:'Dry Fast Restoration',trade:'Water cleanup',city:'Winter Park',ref:'b'}]};
-  var bn=document.createElement('div');bn.textContent='SAMPLE claim binder. Nothing here is real, and nothing is sent.';
+  var bn=document.createElement('div');bn.textContent='SAMPLE claim binder. Nothing is sent.';
   bn.style.cssText='flex:none;background:#F5A524;color:#111;font:700 13px/1.3 Inter,system-ui,sans-serif;text-align:center;padding:5px 10px';
+  try{if(window.frameElement&&window.frameElement.closest('.cth-pfw'))bn.style.paddingTop='36px'}catch(e){} /* under the phone frame's notch on the sample adjuster page */
   var ap=document.querySelector('.app');ap.insertBefore(bn,ap.firstChild)})()}
  function smpSaid(){setTimeout(function(){status('Sample. Nothing was sent.')},60)}
  function smp(path,opt){var p=String(path).split('?')[0],isPost=!!(opt&&opt.method==='POST');
