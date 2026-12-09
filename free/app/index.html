@@ -691,10 +691,9 @@ function alertRow(a,i){var k=a[a.length-1];if(String(a[5]).indexOf('a_')===0)a=a
 
 
 var V={
-home:function(){return hdr()+'<div class="scr">'+statStrip()+dueCards()+
+home:function(){return hdr()+'<div class="scr">'+statStrip()+sbCard('claimtract.com/cedric-moore')+dueCards()+
  avLine()+
  lcCard()+
- sbCard('claimtract.com/cedric-moore')+
  '<div style="margin-top:9px"><button class="cta pulse" data-go="share">'+I('share',16)+'Share my website</button></div>'+crmCard()+
  '<div class="card row" data-act="pages" style="margin-top:8px;border-radius:16px">'+ic('book')+'<div><b>'+(plan==='free'?'Your freemium website':'Your website')+'</b><small>'+(plan==='free'?'1 main article, 12 answers · make them yours':(typeof R!=='undefined'&&R?(window.__rvTxt||'Your claims and answer pages'):'3 claims, 38 pages · 13 need your OK'))+'</small></div>'+(plan==='free'||(typeof R!=='undefined'&&R&&!window.__rvN)?'':'<span class="bd" style="position:static;min-width:18px;height:18px;border-radius:99px;background:#F5A524;color:#111;font:800 9px/18px Inter;text-align:center;padding:0 5px">'+(typeof R!=='undefined'&&R?window.__rvN:13)+'</span>')+CH+'</div>'+
  '<div class="card row" data-go="cards" style="margin-top:8px;border-radius:16px">'+ic('share')+'<div><b>Your viral engine</b><small>Every card you send, and everyone it reached</small></div>'+CH+'</div>'+'<div class="card row" data-go="doors" style="margin-top:8px;border-radius:16px">'+ic('house')+'<div><b>Marketing codes</b><small>Ponte Vedra · 9 scans · 3 homeowners told you what happened</small></div>'+CH+'</div>'+rfCard()+
