@@ -1,41 +1,106 @@
-/* Dec 9: Home cards in the Back office (free/app).
-   1) "Your website" scoreboard: when it scrolls into view, time runs month 1 to 12 and articles and daily views count up,
-      shaped by the founder's real site (590 pages drew about 100 real views a day). Sample, never a promise. Once per card shown.
-   2) Live chat counter: in the sample, the number ticks gently between 1 and 4.
+/* Dec 9 (v3, "make it sexy"): Home cards in the Back office sample (free/app).
+   1) "Your website" growth card: when it is on screen, a gold curve draws itself month 1 to 12 (a hockey stick),
+      page icons pile up under it, and the views odometer rolls up to 100 a day and 36,500 a year.
+      Shaped by the founder's real site (590 pages drew about 100 real views a day). Sample, never a promise. Once per card shown.
+   2) Live chat card: a mini feed of sample homeowners. Every 6 to 9 seconds a new one slides in on top (typing),
+      the one before shows what they did, and the oldest slides out. Always 3, and the count says 3.
    3) Referrals card Share button: phone share sheet, or copies the link. */
 (function(){
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function pages(m){return m<=6?16+(m-1)*28.8:160+(m-6)*(430/6)}
-  function views(m){return pages(m)*100/590}
-  var VMAX=views(12);
+  var K=2.6,EK=Math.exp(K)-1;
+  function S(m){return (Math.exp(K*(m-1)/11)-1)/EK}
+  function pages(m){return 16+574*S(m)}
+  function views(m){return 3+97*S(m)}
+  var W=320,BASE=92;
+  function X(m){return 12+(m-1)*296/11}
+  function Y(m){return 76-64*S(m)}
+  var NS='http://www.w3.org/2000/svg',uid=0;
 
-  function setBars(el,m){var bs=el.querySelectorAll('.ctsb-bars i');for(var i=0;i<bs.length;i++){var mm=i+1,f=m>=mm?1:Math.max(0,m-(mm-1));bs[i].style.height=(f*views(mm)/VMAX*100).toFixed(1)+'%'}}
-  function paint(el,m){var a=el.querySelector('[data-sb="a"]'),mo=el.querySelector('[data-sb="m"]'),mu=el.querySelector('[data-sb="mu"]'),v=el.querySelector('[data-sb="v"]'),mr=Math.max(1,Math.floor(m+1e-6));
-    if(a)a.textContent=Math.round(pages(m));if(mo)mo.textContent=mr;if(mu)mu.textContent=mr===1?'month':'months';if(v)v.textContent=Math.max(1,Math.round(views(m)));setBars(el,m)}
+  /* ---------- odometer ---------- */
+  function odoBuild(el,digits,commaAfter){var h='';for(var i=digits-1;i>=0;i--){var s='';for(var d=0;d<=10;d++)s+='<b>'+(d%10)+'</b>';h+='<span class="ctg-od" data-p="'+i+'"><i>'+s+'</i></span>';if(commaAfter!=null&&i===commaAfter)h+='<span class="ctg-od ctg-cm" data-c="'+i+'"><i><b>,</b></i></span>'}
+    el.innerHTML=h;el.__odo=[].slice.call(el.querySelectorAll('.ctg-od[data-p]'));el.__cm=el.querySelector('.ctg-od.ctg-cm')}
+  function odoSet(el,v){if(!el||!el.__odo)return;for(var j=0;j<el.__odo.length;j++){var sp=el.__odo[j],i=+sp.getAttribute('data-p'),p10=Math.pow(10,i),pos;
+      if(i===0)pos=v%10;else{var base=Math.floor(v/p10)%10,rem=v%p10,carry=rem>p10-1?rem-(p10-1):0;pos=base+carry}
+      sp.firstChild.style.transform='translateY('+(-pos).toFixed(3)+'em)';sp.classList.toggle('ctg-lz',i>0&&v<p10)}
+    if(el.__cm)el.__cm.classList.toggle('ctg-lz',v<Math.pow(10,+el.__cm.getAttribute('data-c')))}
+
+  /* ---------- the chart ---------- */
+  function build(el){var host=el.querySelector('[data-ctg]');if(!host||host.__b)return;host.__b=1;var id='ctg'+(++uid);
+    var pts=[],len=[0],tot=0,d='';for(var m=1;m<=12.0001;m+=0.1){var x=X(m),y=Y(m);if(pts.length){var p=pts[pts.length-1];tot+=Math.hypot(x-p[0],y-p[1]);len.push(tot)}pts.push([x,y]);d+=(pts.length===1?'M':'L')+x.toFixed(2)+' '+y.toFixed(2)}
+    var area=d+'L'+X(12).toFixed(2)+' '+BASE+'L'+X(1).toFixed(2)+' '+BASE+'Z',sheets='';
+    for(var mo=1;mo<=12;mo++){var avail=BASE-Y(mo)-6,n=Math.max(1,Math.min(7,Math.floor((avail-11)/4)+1));
+      for(var k=0;k<n;k++){var sx=X(mo)-4.5+(k%2?0.9:-0.6)*(k?1:0),sy=BASE-1-11-k*4,rot=k?(k%2?-4:3):0,top=k===n-1;
+        sheets+='<path class="ctg-pg" data-m="'+mo+'" style="transition-delay:'+(k*55)+'ms" transform="rotate('+rot+' '+(sx+4.5).toFixed(2)+' '+(sy+11).toFixed(2)+')" d="M'+sx.toFixed(2)+' '+sy.toFixed(2)+'h6l3 3v8h-9z" fill="'+(top?'rgba(245,165,36,.28)':'#141519')+'" stroke="'+(top?'#F5A524':'rgba(245,165,36,.40)')+'" stroke-width=".8" stroke-linejoin="round"/>'}}
+    host.innerHTML='<svg viewBox="0 0 '+W+' 96" aria-hidden="true"><defs><linearGradient id="'+id+'l" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#B8770F"/><stop offset=".6" stop-color="#F5A524"/><stop offset="1" stop-color="#FFE09A"/></linearGradient>'+
+      '<linearGradient id="'+id+'a" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F5A524" stop-opacity=".30"/><stop offset="1" stop-color="#F5A524" stop-opacity="0"/></linearGradient>'+
+      '<filter id="'+id+'g" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3"/></filter><clipPath id="'+id+'c"><rect x="0" y="0" width="0" height="96"/></clipPath></defs>'+
+      '<g stroke="rgba(255,255,255,.05)" stroke-width="1"><line x1="8" x2="312" y1="28" y2="28"/><line x1="8" x2="312" y1="60" y2="60"/></g><line x1="8" x2="312" y1="'+BASE+'" y2="'+BASE+'" stroke="#2a2e36" stroke-width="1"/>'+
+      '<g stroke="#3a3f49" stroke-width="1"><line x1="'+X(1)+'" x2="'+X(1)+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/><line x1="'+X(6)+'" x2="'+X(6)+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/><line x1="'+X(12)+'" x2="'+X(12)+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/></g>'+
+      '<path d="'+area+'" fill="url(#'+id+'a)" clip-path="url(#'+id+'c)"/><g>'+sheets+'</g>'+
+      '<path class="ctg-gl" d="'+d+'" fill="none" stroke="#F5A524" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" filter="url(#'+id+'g)"/>'+
+      '<path class="ctg-ln" d="'+d+'" fill="none" stroke="url(#'+id+'l)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<g class="ctg-hd"><circle r="9" fill="#F5A524" opacity=".22"/><circle r="5" fill="#F5A524" opacity=".35" filter="url(#'+id+'g)"/><circle r="3.4" fill="#FFF3D6"/></g></svg>';
+    var svg=host.firstChild;el.__g={tot:tot,len:len,ln:svg.querySelector('.ctg-ln'),gl:svg.querySelector('.ctg-gl'),hd:svg.querySelector('.ctg-hd'),cr:svg.querySelector('clipPath rect'),pg:[].slice.call(svg.querySelectorAll('.ctg-pg'))};
+    [el.__g.ln,el.__g.gl].forEach(function(p){p.style.strokeDasharray=tot.toFixed(2);p.style.strokeDashoffset=tot.toFixed(2)});
+    var v=el.querySelector('[data-odo="v"]'),yr=el.querySelector('[data-odo="y"]');if(v&&!v.__odo)odoBuild(v,3);if(yr&&!yr.__odo)odoBuild(yr,5,3)}
+
+  function paint(el,m){build(el);var g=el.__g;if(!g)return;m=Math.max(1,Math.min(12,m));
+    var f=(m-1)/0.1,i=Math.min(g.len.length-1,Math.floor(f)),l=i>=g.len.length-1?g.tot:g.len[i]+(g.len[i+1]-g.len[i])*(f-i),off=(g.tot-l).toFixed(2);
+    g.ln.style.strokeDashoffset=off;g.gl.style.strokeDashoffset=off;g.cr.setAttribute('width',X(m).toFixed(2));
+    g.hd.setAttribute('transform','translate('+X(m).toFixed(2)+' '+Y(m).toFixed(2)+')');
+    for(var k=0;k<g.pg.length;k++){var p=g.pg[k];p.classList.toggle('on',m>=+p.getAttribute('data-m')-0.05)}
+    var vw=m>=12?100:views(m);odoSet(el.querySelector('[data-odo="v"]'),vw);odoSet(el.querySelector('[data-odo="y"]'),m>=12?36500:vw*365);
+    var a=el.querySelector('[data-sb="a"]'),mo=el.querySelector('[data-sb="m"]'),mu=el.querySelector('[data-sb="mu"]'),mr=Math.max(1,Math.floor(m+1e-6));
+    if(a)a.textContent=Math.round(m>=12?590:pages(m));if(mo)mo.textContent=mr;if(mu)mu.textContent=mr===1?'month':'months'}
+
   /* Seen = on screen and not under the intro video (the genie layer lets taps through, so it is checked by name), a sheet or the splash */
   function seen(el){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||document.hidden||document.getElementById('sgx'))return false;var x=r.left+r.width/2,ys=[r.top+r.height*.35,r.top+r.height*.7];
     for(var i=0;i<ys.length;i++){if(ys[i]<0||ys[i]>innerHeight)continue;var h=document.elementFromPoint(x,ys[i]);if(h&&el.contains(h))return true}return false}
-  /* Starts once the card has been clearly seen for 0.6 s; if something covers it mid-count, it resets and waits to be seen again */
+  /* Starts once the card has been clearly seen for 0.6 s; if something covers it mid-draw, it resets and waits to be seen again */
   function run(el){if(el.__sbDone||el.__sbRun)return;if(RM){el.__sbDone=1;paint(el,12);return}
-    el.__sbRun=1;var t0=null,D=2600,live=true,last=0;paint(el,1);
+    el.__sbRun=1;var t0=null,D=3000,live=true,last=0;paint(el,1);
     function stop(){live=false;el.__sbRun=0;paint(el,1);wait(el)}
     function f(ts){if(!live)return;if(!el.isConnected){live=false;return}if(t0===null)t0=ts;
       if(ts-last>300){last=ts;if(!seen(el))return stop()}
-      var t=Math.min(1,(ts-t0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;paint(el,1+11*e);if(t<1)requestAnimationFrame(f);else{el.__sbDone=1;el.__sbRun=0;if(io)io.unobserve(el)}}
+      var t=Math.min(1,(ts-t0)/D),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;paint(el,1+11*e);if(t<1)requestAnimationFrame(f);else{el.__sbDone=1;el.__sbRun=0;if(io)io.unobserve(el)}}
     requestAnimationFrame(f)}
   function wait(el){if(el.__sbW||el.__sbDone)return;var ok=0;el.__sbW=setInterval(function(){if(!el.isConnected||el.__sbDone){clearInterval(el.__sbW);el.__sbW=0;return}
     if(el.__sbIn!==false&&seen(el))ok++;else ok=0;if(ok>=3){clearInterval(el.__sbW);el.__sbW=0;run(el)}},200)}
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.__sbIn=e.isIntersecting&&e.intersectionRatio>=.6;if(e.target.__sbIn)wait(e.target)})},{threshold:[0,.6,1]}):null;
-  function arm(root){var cs=(root||document).querySelectorAll('.ctsb:not([data-sba])');for(var i=0;i<cs.length;i++){var c=cs[i];c.setAttribute('data-sba','1');setBars(c,12);if(RM){paint(c,12);c.__sbDone=1;continue}paint(c,1);if(io)io.observe(c);else wait(c)}}
+  function arm(root){var cs=(root||document).querySelectorAll('.ctsb:not([data-sba])');for(var i=0;i<cs.length;i++){var c=cs[i];c.setAttribute('data-sba','1');if(!c.querySelector('[data-ctg]'))continue;if(RM){paint(c,12);c.__sbDone=1;continue}paint(c,1);if(io)io.observe(c);else wait(c)}}
   new MutationObserver(function(){arm()}).observe(document.documentElement,{childList:true,subtree:true});
   arm();
 
-  /* Live chat counter, sample only (the card exists only in the sample). Changes by one, every 6 to 11 seconds. */
-  function tick(){var ns=document.querySelectorAll('[data-lcn]');if(ns.length&&!document.hidden){var n=window.__lcN||3,d=Math.random()<.5?-1:1;if(n+d<1||n+d>4)d=-d;n+=d;window.__lcN=n;
-      for(var i=0;i<ns.length;i++)(function(b){var tx=b.parentNode&&b.parentNode.querySelector('[data-lct]');
-        function set(){b.textContent=n;if(tx)tx.textContent=n===1?'homeowner chatting':'homeowners chatting'}
-        if(RM){set();return}b.classList.add('tk');setTimeout(function(){set();b.classList.remove('tk')},250)})(ns[i])}
-    setTimeout(tick,6000+Math.random()*5000)}
+  /* ---------- Live chat feed, sample only (the card exists only in the sample). ---------- */
+  var POOL=[
+    {n:'Maria',c:'Kissimmee',t:'roof leak',s:'Sent 3 photos of the ceiling',k:'#B7791F'},
+    {n:'Dan',c:'Orlando',t:'kitchen water',s:'Sent 2 photos',k:'#2F7D6D'},
+    {n:'Lisa',c:'Winter Park',t:'A/C leak',s:'Asked about her letter',k:'#7A4FA0'},
+    {n:'Carlos',c:'Sanford',t:'burst pipe',s:'Asked if it’s covered',k:'#2D6CA8'},
+    {n:'Janet',c:'Clermont',t:'ceiling stain',s:'Booked a visit Thursday',k:'#A8445B'},
+    {n:'Tony',c:'Lake Mary',t:'hail on the roof',s:'Sent a video',k:'#5B7A2E'},
+    {n:'Grace',c:'Oviedo',t:'laundry leak',s:'Asked about her estimate',k:'#9A5B2A'},
+    {n:'Ray',c:'Apopka',t:'wind damage',s:'Asked what you charge',k:'#4E5D9C'}];
+  var ST=window.__lcS||(window.__lcS={rows:[{i:0,a:0,ty:1},{i:1,a:1},{i:2,a:3}],nx:3});
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function stHtml(r,o){return r.ty?'<span class="ctlc-ty"><span class="ctlc-tyd"><i></i><i></i><i></i></span>is typing</span>':'<span>'+esc(o.s)+'</span>'}
+  function ago(a){return a?a+'m':'now'}
+  function row(r,cls){var o=POOL[r.i];return '<div class="ctlc-b'+(cls?' '+cls:'')+'"><span class="ctlc-a" style="background:'+o.k+'">'+o.n.charAt(0)+'</span><div><b>'+esc(o.n)+' <span>· '+esc(o.c)+' ·</span> <em>'+esc(o.t)+'</em></b><small>'+stHtml(r,o)+'<time>'+ago(r.a)+'</time></small></div></div>'}
+  window.ctLcRows=function(){return ST.rows.map(function(r,j){return row(r,j===0&&r.ty?'ctlc-nw':'')}).join('')};
+  function feedSeen(f){var r=f.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0}
+  function tick(){var fs=document.querySelectorAll('[data-lcf]'),vis=false;for(var q=0;q<fs.length;q++)if(feedSeen(fs[q]))vis=true;
+    if(vis&&!document.hidden){
+      var on={};ST.rows.forEach(function(r){on[r.i]=1});var ni=ST.nx,g=0;while(on[ni]&&g++<POOL.length)ni=(ni+1)%POOL.length;ST.nx=(ni+1)%POOL.length;
+      ST.rows.forEach(function(r){r.ty=0;r.a+=1+(Math.random()<.4?1:0)});
+      var nr={i:ni,a:0,ty:1};ST.rows.unshift(nr);ST.rows=ST.rows.slice(0,3);
+      for(var j=0;j<fs.length;j++){var f=fs[j],bs=f.querySelectorAll('.ctlc-b:not(.ctlc-out)');
+        if(RM){f.innerHTML=window.ctLcRows();continue}
+        /* the one that was typing now shows what they did; everyone gets a minute older */
+        for(var b=0;b<bs.length;b++){var r=ST.rows[b+1];if(!r)continue;bs[b].classList.remove('ctlc-nw','ctlc-in');var sm=bs[b].querySelector('small');if(sm)sm.innerHTML=stHtml(r,POOL[r.i])+'<time>'+ago(r.a)+'</time>'}
+        if(bs.length>=3){var old=bs[bs.length-1];old.classList.add('ctlc-out');setTimeout(function(o){return function(){if(o.parentNode)o.parentNode.removeChild(o)}}(old),520)}
+        f.insertAdjacentHTML('afterbegin',row(nr,'ctlc-in ctlc-nw'))}
+      var ns=document.querySelectorAll('[data-lcn]');for(var c=0;c<ns.length;c++)ns[c].textContent=ST.rows.length}
+    setTimeout(tick,6000+Math.random()*3000)}
   setTimeout(tick,6000+Math.random()*3000);
 
   /* Referral Share button: same share sheet the app uses elsewhere; falls back to copying the link. Never opens the card behind it. */
