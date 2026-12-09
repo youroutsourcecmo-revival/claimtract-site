@@ -22,8 +22,18 @@
   /* sample rows show when ME.samples is true or the section's own list is empty; ME.samples===false turns them off */
   function want(empty) { var s = state(), f = s.ME && s.ME.samples; if (f === false) return false; return f === true || !!empty; }
 
+  /* Floating ToonBee Esther replaces the sheet once her clips are on the site (Ezekiel Dec 9). Falls back to the sheet. */
+  var TOON = ['/assets/esther/welcome-1.mp4', '/assets/esther/welcome-2.mp4', '/assets/esther/welcome-3.mp4'];
+  function toon(done) {
+    fetch(TOON[0], { method: 'HEAD' }).then(function (r) {
+      if (!r.ok) return done(false);
+      function go() { mark(); window.ctToonEsther({ clips: TOON, voice: MP3, side: 'right', label: 'Welcome to your back office' }); done(true); }
+      if (window.ctToonEsther) go(); else { var sc = document.createElement('script'); sc.src = '/assets/ct-toonesther.js?v=1'; sc.onload = go; sc.onerror = function () { done(false); }; document.head.appendChild(sc); }
+    }, function () { done(false); });
+  }
   function intro(force) {
     if (!force && seen()) return;
+    if (!intro._sheet) { toon(function (ok) { if (!ok) { intro._sheet = 1; intro(force); } }); return; }
     var o = document.getElementById('ctsmi'); if (o) o.remove();
     o = document.createElement('div'); o.id = 'ctsmi'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'What SAMPLE means');
     o.innerHTML = '<div class="b"><div class="h"><img src="/assets/esther-face.png" alt="Esther"><div><b>Esther</b><p>' + LINE + '</p></div></div><div class="r"><button class="n" data-smp="1" style="display:none">&#9654; Play</button><button class="y" data-smx="1">Got it</button></div></div>';
