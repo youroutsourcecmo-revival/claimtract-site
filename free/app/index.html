@@ -2203,10 +2203,42 @@ V.doors=function(){var pro=(typeof plan!=='undefined'&&plan!=='free'&&plan!=='tr
 (function(){var _tab=tab;
  function closeWalk(){var f=document.getElementById('wlk');if(f)f.remove();stack=[];render('home')}
  window.addEventListener('message',function(e){if(e&&e.data&&e.data.ct==='walk_close')closeWalk()});document.addEventListener('click',function(e){if(document.getElementById('wlk')&&e.target.closest('[data-tab]')){if(e.target.closest('[data-tab="sophia"]')){e.preventDefault();e.stopImmediatePropagation();try{track('walk_putaway',{})}catch(_){}if(typeof window.ctGenieBack==='function')window.ctGenieBack(closeWalk);else closeWalk();return}var f=document.getElementById('wlk');if(f)f.remove()}},true);
- tab=function(n){if(n==='sophia'&&plan==='free'&&!document.getElementById('wlk')){var host=document.getElementById('app')||document.body,f=document.createElement('iframe');f.id='wlk';var _pr=document.createElement('i');_pr.style.cssText='position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top)';host.appendChild(_pr);var _sat=parseInt(getComputedStyle(_pr).paddingTop)||0;_pr.remove();f.src='/free/walk/?app=1&sat='+_sat+(window.__uid?'&uid='+encodeURIComponent(window.__uid):'')+'&t='+Date.now();f.allow='autoplay; fullscreen';f.title='Sophia walkthrough';var _vs=document.querySelectorAll('.view'),_v=_vs[_vs.length-1],nv=(_v&&_v.querySelector('.nav'))||document.querySelector('.nav'),ar=host.getBoundingClientRect(),nb=nv?Math.round(nv.getBoundingClientRect().height):52;if(!nb||nb<40)nb=52;f.setAttribute('style','position:absolute;left:0;right:0;top:0;bottom:'+nb+'px;width:100%;height:calc(100% - '+nb+'px);border:0;z-index:95;background:#000');host.appendChild(f);if(typeof track==='function')try{track('walk_open',{})}catch(_){};return}
+ tab=function(n){if(n==='sophia'&&plan==='free'&&!document.getElementById('wlk')){var host=document.getElementById('app')||document.body,f=document.createElement('iframe');f.id='wlk';var _pr=document.createElement('i');_pr.style.cssText='position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top)';host.appendChild(_pr);var _sat=parseInt(getComputedStyle(_pr).paddingTop)||0;_pr.remove();var _j=window.__ctJump;window.__ctJump=null;f.src='/free/walk/?app=1&sat='+_sat+(window.__uid?'&uid='+encodeURIComponent(window.__uid):'')+(_j?'&at=offer'+(_j.from?'&from='+encodeURIComponent(_j.from):''):'')+'&t='+Date.now();f.allow='autoplay; fullscreen';f.title='Sophia walkthrough';var _vs=document.querySelectorAll('.view'),_v=_vs[_vs.length-1],nv=(_v&&_v.querySelector('.nav'))||document.querySelector('.nav'),ar=host.getBoundingClientRect(),nb=nv?Math.round(nv.getBoundingClientRect().height):52;if(!nb||nb<40)nb=52;f.setAttribute('style','position:absolute;left:0;right:0;top:0;bottom:'+nb+'px;width:100%;height:calc(100% - '+nb+'px);border:0;z-index:95;background:#000');host.appendChild(f);if(typeof track==='function')try{track('walk_open',{})}catch(_){};return}
   return _tab.apply(this,arguments)};
  /* Nov 25: every upgrade button opens Sophia (the walkthrough), never a second checkout */
  openSx=function(){if(document.getElementById('wlk'))return;try{track('upgrade_tap',{badge:'sophia'})}catch(_){}tab('sophia')};
+ /* Dec 10 (founder): every crown hot-jumps a freemium adjuster to the end of Sophia's show (the black screen with the founder-seat pill).
+    The Plans screen, the Sophia tab and "Let Sophia show you" keep the full show. Runs on window (capture) so it beats every other crown handler. Pro: unchanged. */
+ var CRW='👑';
+ function crKey(c){var a=c.getAttribute('data-ctpro')||c.getAttribute('data-crown')||c.getAttribute('data-pro')||c.getAttribute('data-cpro')||'';if(a)return a;
+  if(c.closest('[data-mscall]'))return 'crown_bindercall';if(c.closest('[data-mbt="meet"]'))return 'crown_bindervideo';var _cv=c.closest('[data-cvk]');if(_cv)return ('crown_cardvideo_'+_cv.getAttribute('data-cvk')).slice(0,40);var _ss=c.closest('[data-ss]');if(_ss)return ('crown_stat_'+_ss.getAttribute('data-ss')).slice(0,40);
+  var h=c.closest('[data-go]:not([data-go="plans"]),[data-cvk],[data-tx],[data-al],[data-act],[data-rmi],[data-rmnew],[data-lnup],[data-tnxopen],.ssh,[id]');
+  if(h){a=h.getAttribute('data-go')||h.getAttribute('data-cvk')||h.getAttribute('data-tx')||h.getAttribute('data-act')||(h.hasAttribute('data-rmi')||h.hasAttribute('data-rmnew')?'roadmap':'')||(h.hasAttribute('data-lnup')?'livenow':'')||(h.hasAttribute('data-tnxopen')?'bizphone':'')||(h.hasAttribute('data-al')?'alert':'')||(h.id&&h.id!=='app'?h.id:'')}
+  if(!a){var vs=document.querySelectorAll('.view'),v=vs[vs.length-1];a=(v&&v.getAttribute('data-v'))||'app'}
+  return ('crown_'+a).replace(/[^A-Za-z0-9_.:-]/g,'').slice(0,40)}
+ function crownOf(t){if(!t||!t.closest||t.closest('#wlk,[data-tab]'))return null;
+  var c=t.closest('.ctcrown,[data-ctpro],[data-crown],.cbcr,.ctccr,.mtcr,.tx-cr,.ctw-pro,.ctauto');if(c)return c;
+  for(var e=t,i=0;e&&e.nodeType===1&&i<3;e=e.parentElement,i++){if((e.textContent||'').trim()===CRW)return e}
+  /* a button whose own label carries the crown ("See Pro" with a crown), or whose crown is a badge that lets taps through */
+  var b=t.closest('button,a,[role="button"]');if(b&&!b.closest('.nav')&&(b.textContent||'').indexOf(CRW)>-1&&(b.textContent||'').replace(/\s+/g,' ').trim().length<=48){
+   if([].some.call(b.childNodes,function(n){return n.nodeType===3&&n.nodeValue.indexOf(CRW)>-1}))return b;
+   if([].some.call(b.querySelectorAll('*'),function(x){return (x.textContent||'').trim()===CRW&&getComputedStyle(x).pointerEvents==='none'}))return b}
+  return null}
+ window.ctCrownJump=function(from,src){if(document.getElementById('wlk'))return;try{track('upgrade_tap',{badge:'crown',from:from||''})}catch(_){}
+  /* a crown inside a sheet or pop-up: put that away first, so the way back lands on a clean Home */
+  [].forEach.call(document.querySelectorAll('.ssh'),function(o){o.remove()});
+  if(src){for(var e=src.parentElement;e&&e!==document.body&&e.id!=='app';e=e.parentElement){var cs=getComputedStyle(e);if(cs.position==='fixed'||(cs.position==='absolute'&&(e.parentElement===document.body||(e.parentElement&&e.parentElement.id==='app'))&&parseInt(cs.zIndex||'0',10)>=50)){e.remove();break}}}
+  document.documentElement.style.overflow='';document.body.style.overflow='';
+  window.__ctJump={from:from||''};tab('sophia')};
+ function crTap(e){if(ctPro())return;var c=crownOf(e.target);if(!c)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();window.ctCrownJump(crKey(c),c)}
+ window.addEventListener('click',crTap,true);
+ window.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')crTap(e)},true);
+ /* bare crowns typed inside sentences become their own tappable crown */
+ function wrapCr(root){if(!root||ctPro())return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(n.nodeValue.indexOf(CRW)<0)return 2;var p=n.parentElement;if(!p||p.closest('script,style,textarea,[contenteditable],svg,#wlk,[data-tab],button,a,[role="button"]'))return 2;if(p.textContent.trim()===CRW)return 2;return 1}}),L=[],n;while(n=w.nextNode())L.push(n);
+  L.forEach(function(t){var parts=t.nodeValue.split(CRW),fr=document.createDocumentFragment();parts.forEach(function(s,i){if(s)fr.appendChild(document.createTextNode(s));if(i<parts.length-1){var sp=document.createElement('span');sp.className='ctauto';sp.setAttribute('role','button');sp.setAttribute('tabindex','0');sp.setAttribute('aria-label','Pro feature. See what Pro adds');sp.textContent=CRW;fr.appendChild(sp)}});t.parentNode.replaceChild(fr,t)})}
+ try{var _st=document.createElement('style');_st.textContent='.ctauto{position:relative;display:inline-block;cursor:pointer;font-style:normal}.ctauto::after,.ctcrown::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}';document.head.appendChild(_st);
+  var _mo=new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(x){if(x.nodeType===1)wrapCr(x);else if(x.nodeType===3&&x.parentElement)wrapCr(x.parentElement)})})});
+  _mo.observe(document.body,{childList:true,subtree:true});wrapCr(document.getElementById('app')||document.body)}catch(_){}
  document.addEventListener('click',function(e){if(plan!=='free')return;var g=e.target.closest&&e.target.closest('[data-go="plans"]');if(!g)return;e.preventDefault();e.stopPropagation();openSx()},true);
  try{if(1)throw 0;/* no automatic seat gates (Ezekiel 12/5) */fetch('/api/founder-seats',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||typeof j.open!=='boolean')return;window.__seatsLeft=j.open?Math.max(0,(j.cap||40)-(j.taken||0)):0})}catch(_){}
 })();
