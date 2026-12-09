@@ -164,6 +164,8 @@
      (matched to place when it has a value), else just before the first "what to do" style heading if that sits mid-article,
      else at about 40% of the paragraphs; pillars get a second card at about 80%. Only between top-level blocks of the
      article body, so never inside a list, quote or table, and never right under the title. */
+  /* Ezekiel Dec 9: the first screen of every check leads with the money, centered and prominent */
+  var HERO = { hidden: ['You may be owed money right now.', 'Take the 30-second check to see if you\'re owed money you don\'t know about.'], roof: ['Is your roof damage costing you money?', 'Take the 30-second roof check.'], water: ['Water damage you may be owed for?', 'Take the 30-second water check.'], letter: ['Got a letter from your insurance company?', 'Take the 30-second check to see what it may mean for you.'] };
   var INL = { roof: '30-second roof check', water: '30-second water check', letter: '30-second letter check', hidden: '30-second check: claims you didn\'t know you had' };
   function normCheck(c) {
     if (!c || !Array.isArray(c.steps) || !c.steps.length) return null;
@@ -202,6 +204,7 @@
     '.ctq-lb{flex:1;min-width:0;font:800 13px/1.3 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#8F5400}' +
     '.ctq-pg{flex:none;display:flex;gap:4px}.ctq-pg i{display:block;width:16px;height:5px;border-radius:3px;background:#ECE2CC}.ctq-pg i.on{background:#F5A524}' +
     '.ctq .cts-x{width:40px;height:40px;margin:-8px -6px -8px 0;background:transparent;font-size:24px;line-height:40px;color:#5b4a2a}.ctq .cts-x:hover{background:#F3E7CC}' +
+    '.ctq-hero{text-align:center;margin:2px 0 12px}.ctq-hero b{display:block;font:800 23px/1.2 Inter,sans-serif;color:#14161A;letter-spacing:-.01em}.ctq-hero span{display:block;margin-top:4px;font:600 14.5px/1.4 Inter,sans-serif;color:#8F5400}@media(max-width:400px){.ctq-hero b{font-size:20px}}' +
     '.ctq-n{margin:0 0 2px;font:700 13px/1.3 Inter,sans-serif;color:#7a6a4a}' +
     '.ctq-q{margin:0 0 10px;font:800 17px/1.3 Inter,sans-serif;color:#14161A}' +
     '.ctq .cts-o button{background:#fff;font-size:14px}.ctq .cts-ck{background:#fff}' +
@@ -217,8 +220,10 @@
     function chipsOf() { var o = []; set.steps.forEach(function (s) { var v = ans[s.k]; if (Array.isArray(v)) o = o.concat(v); else if (v) o.push(v); }); return o; }
     function draw(keep) {
       var top = el.getBoundingClientRect().top, done = step >= N, s = set.steps[Math.min(step, N - 1)], A = asst(), h = '';
-      h += '<div class="ctq-hd"><span class="ctq-lb">' + esc(set.label) + '</span><span class="ctq-pg" aria-hidden="true">' + set.steps.map(function (x, i) { return '<i' + (i <= step ? ' class="on"' : '') + '></i>'; }).join('') + '</span>' +
+      if (step === 0) { var HH = HERO[set.kind] || [set.label, '']; h += '<div class="ctq-hero"><b>' + esc(HH[0]) + '</b>' + (HH[1] ? '<span>' + esc(HH[1]) + '</span>' : '') + '</div>'; }
+      h += '<div class="ctq-hd"><span class="ctq-lb">' + (step === 0 ? '' : esc(set.label)) + '</span><span class="ctq-pg" aria-hidden="true">' + set.steps.map(function (x, i) { return '<i' + (i <= step ? ' class="on"' : '') + '></i>'; }).join('') + '</span>' +
         (step > 0 ? '<button type="button" class="cts-x" data-x aria-label="Close the check">&times;</button>' : '') + '</div><div class="ctq-bd" aria-live="polite">';
+      if (done) { setTimeout(fin, 0); }
       if (!done) {
         h += '<div class="ctq-n">Question ' + (step + 1) + ' of ' + N + '</div><div class="ctq-q" id="' + uid + 'q' + step + '">' + esc(s.q) + '</div>';
         if (s.multi) {
@@ -241,6 +246,8 @@
       if (keep) { var now = el.getBoundingClientRect().top; if (now < 0 || top < 0) window.scrollBy(0, now - Math.max(70, Math.min(top, 120))); }
     }
     function reset() { step = 0; ans = {}; draw(true); }
+    var finQ = 0;
+    function fin() { if (finQ) return; finQ = 1; var a = {}; set.steps.forEach(function (x) { a[x.k] = ans[x.k] || (x.multi ? [] : ''); }); var extra = { src: 'inline', label: set.label }; if (set.writer) extra.steps = set.steps.map(function (x) { return x.q; }); var st = mkStarter(set.kind, a, qOf(set, ans), extra); reset(); finQ = 0; sendStarter(st); }
     function onEv(e) {
       var t = e.target.closest('button,input'); if (!t || !el.contains(t)) return;
       var s = set.steps[Math.min(step, N - 1)];
@@ -415,6 +422,7 @@
           h += '<div class="cts-o' + (long ? ' one' : '') + '">' + s.o.map(function (o, i) { return '<button type="button" data-o="' + i + '"' + (ans[s.k] === o ? ' class="on"' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>';
         }
       } else {
+        setTimeout(handoff, 0); return;
         var q = opener(kind, ans);
         h += '<div class="cts-sum">' + chips().map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>';
         h += '<div class="cts-as"><img src="' + esc(A.photo) + '" alt="" onerror="this.onerror=null;this.src=\'/assets/assistant.webp\'"><div><small>' + esc(A.name) + ' has a question for you</small><p>' + esc(q) + '</p></div></div>';
