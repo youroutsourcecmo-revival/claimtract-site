@@ -82,7 +82,7 @@
       '.ctl-x{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;flex:none}' +
       '.ctl-body{flex:1;min-height:0;display:flex;gap:12px;padding:4px 12px 8px;overflow:hidden}' +
       /* Esther, always on the left */
-      '.ctl-es{display:none!important;flex:0 0 200px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}' +
+      '.ctl-es img{display:none!important}.ctl-es{flex:0 0 200px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}' +
       '.ctl-es img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #F5A524;flex:none;background:#222}' +
       '.ctl-bub{position:relative;background:#fff;color:#14161A;border-radius:4px 14px 14px 14px;padding:8px 10px;font-size:13px;line-height:1.4;min-height:40px}' +
       '.ctl-bub .cur{display:inline-block;width:6px;height:13px;margin-left:1px;background:#F5A524;vertical-align:-2px;animation:ctlb 1s steps(1) infinite}@keyframes ctlb{50%{opacity:0}}' +
