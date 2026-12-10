@@ -301,7 +301,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   <p class="sub">Every morning you wake up with the same question: where's the next claim coming from? So you beg roofers, buy shared leads, knock doors. Meanwhile her water heater leaks, the carpet smells musty, and she Googles it. She finds the plumber, the restoration company, the attorney. Everyone but you.</p>
   <p class="sub">But that's not a you problem. It's a system problem, and the fix is a system. ClaimTract is the Public Adjuster Visibility System, already built with your name and license on it. You talk about a claim for a minute, and it becomes the answer homeowners are searching for. Every page gets a Facebook and Instagram push. How many claims will you chase before you let them find you?</p>
   <h2 class="cl cl1">Homeowners already search the problems you solve. Now they find you.</h2>
-  <div class="hcta"><a class="go js-rail" href="#rail">Try the whole system for $1</a><a class="slk js-tostory" href="#story">Watch one claim find you two more</a></div>
+  <div class="hcta"><a class="go js-rail" href="#rail">Try the whole system for $1</a><a class="slk js-tostory" href="#story">See how it works</a></div>
  </div>
  <div class="vis"><div class="stage" data-w="330" data-h="300" role="img" aria-label="A homeowner searches her problem and finds a roofer, an attorney and a plumber. Not you.">
   <div class="hcard" aria-hidden="true" style="position:relative">
@@ -311,28 +311,24 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
  </div></div>
 </section>
 
-<!-- 2 STORY VIDEO: framed, full width -->
+<!-- 2 HOW IT WORKS: full-screen video -->
 <section class="s dk" id="story" data-anim="watch">
  <div class="copy">
-  <p class="eb">See the system work</p>
-  <h2>Watch one claim find you two more.</h2>
+  <p class="eb">The Public Adjuster Visibility System</p>
+  <h2>How It Works</h2>
+  <p class="svs">Your claim photos and a few seconds of your voice go in. Pages homeowners find come out, under your name and license.</p>
   <div class="svw">
-   <video id="storyV" playsinline preload="metadata" poster="/assets/video/vsl3-poster.jpg" src="/assets/video/vsl3.mp4" aria-label="Watch one claim find you two more."></video>
-   <button type="button" class="svp" aria-label="Play the video, 4 minutes 5 seconds, sound on"><span class="pill">&#9654; Watch (4:05) &middot; sound on</span></button>
+   <video id="storyV" playsinline preload="metadata" poster="/assets/video/vsl3-poster.jpg" src="/assets/video/vsl3.mp4?v=4" aria-label="How It Works"></video>
+   <button type="button" class="svp" aria-label="Play the video, 4 minutes 7 seconds, sound on"><span class="pill">&#9654; Watch (4:07) &middot; sound on</span></button>
    <div class="sve" role="group" aria-label="Video finished">
     <button type="button" class="svx" aria-label="Close">&times;</button>
     <a class="go js-rail" href="#rail">Start my $1 trial →</a>
     <button type="button" class="sva">&#8635; Watch again</button>
    </div>
   </div>
-  <h2 class="cl">You didn't chase either homeowner. They found you.</h2>
-  <ul class="svl">
-   <li>Sally searches her problem and finds your answer.</li>
-   <li>Jane finds you on her own, checks your license, and sends her brother.</li>
-   <li>Two appointments tomorrow, and your pages are still working.</li>
-  </ul>
-  <p class="svq"><b>What would your business look like if every claim turned into two more?</b></p>
   <a class="go js-rail" href="#rail">Start my $1 trial →</a>
+  <h2 class="cl svc">You talk once. Your pages keep working.</h2>
+  <p class="svq"><b>What would your business look like if every claim turned into two more?</b></p>
  </div>
 </section>
 
@@ -874,7 +870,7 @@ html{scroll-snap-type:none}
 #story{display:block;text-align:center}
 #story .copy{padding-right:0;margin:0 auto;max-width:1100px}
 #story h2,#story .copy h2.cl{margin-left:auto!important;margin-right:auto!important;max-width:22ch}
-#story .svw{position:relative;width:100%;max-width:min(1060px,calc((var(--vh) - 230px) * 16 / 9));min-width:min(100%,300px);aspect-ratio:16/9;margin:14px auto 6px;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#story .svw{position:relative;width:100%;max-width:min(1060px,calc((var(--vh) - 400px) * 16 / 9));min-width:min(100%,300px);aspect-ratio:16/9;margin:14px auto 6px;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 #story video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 #story .svp{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7%;background:linear-gradient(180deg,rgba(14,23,38,0) 50%,rgba(14,23,38,.45));cursor:pointer;-webkit-tap-highlight-color:transparent;border:0}
 #story .pill{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--gold);color:#111;font:800 16px/1 Inter,sans-serif;box-shadow:0 0 0 0 rgba(245,165,36,.7),0 10px 26px rgba(0,0,0,.45);animation:pu 2s infinite;transition:transform .15s}
@@ -890,8 +886,14 @@ html{scroll-snap-type:none}
 #story .svl li::before{content:"";position:absolute;left:0;top:.16em;width:17px;height:17px;border-radius:50%;background:var(--gold)}
 #story .svl li::after{content:"";position:absolute;left:6px;top:calc(.16em + 3px);width:4px;height:8px;border:solid #111;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #story .svq{margin:6px 0 8px}
+#story{display:flex!important;flex-direction:column;justify-content:center}
+#story h2{margin-bottom:2px}
+#story .svs{margin:4px auto 0;max-width:46ch;font-size:17px;line-height:1.4;color:#D6DCE5}
+#story .svc{margin-top:18px}
+#story .copy>.go{margin-top:8px}
+
 @media (max-width:899px){#story .svw{border-radius:12px;margin-left:calc(var(--pad) * -.5);margin-right:calc(var(--pad) * -.5);width:calc(100% + var(--pad));max-width:none}#story .pill{font-size:15px;min-height:42px;padding:0 18px}#story .sve .go{font-size:15px}}
-@media (min-width:900px){#story{padding-left:6vw;padding-right:6vw}#story .svw{max-width:min(1060px,calc((var(--vh) - 390px) * 16 / 9))}#story .svl li{font-size:16.5px}}
+@media (min-width:900px){#story{padding-left:6vw;padding-right:6vw}#story .svw{max-width:min(1060px,calc((var(--vh) - 440px) * 16 / 9))}#story .svl li{font-size:16.5px}}
 html.ct-story-on #ez{opacity:0!important;pointer-events:none!important}
 /* how it works list */
 .hw{list-style:none;padding:0;margin:6px 0 4px;counter-reset:hw}
