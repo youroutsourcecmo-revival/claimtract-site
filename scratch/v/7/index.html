@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1726">
+<title>ClaimTract · The Public Adjuster Visibility System</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--vh:100svh;--navy:#0E1726;--navy2:#16233A;--paper:#F5F3EE;--ink:#111;--gold:#F5A524;--org:#B4570F;--mut:#5B6472;--pad:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--navy)}
+body{font:400 15px/1.45 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* ---------- sections: phone = visual on top, copy below ---------- */
+.s{position:relative;display:flex;flex-direction:column;gap:14px;padding:40px var(--pad) 34px;isolation:isolate;overflow:hidden}
+.s.lt{background:var(--paper);color:var(--ink)}
+.s.dk{background:var(--navy);color:#fff}
+.s+.s::before{content:"";position:absolute;left:0;right:0;top:0;height:36px;z-index:1;pointer-events:none}
+.s.lt+.s.lt::before,.s.dk+.s.dk::before{display:none}
+.s.lt+.s.dk::before{background:linear-gradient(var(--paper),transparent)}
+.s.dk+.s.lt::before{background:linear-gradient(var(--navy),transparent)}
+.bg{position:absolute;inset:0;z-index:-1}
+.bg video{width:100%;height:100%;object-fit:cover;display:block}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,23,38,.74),rgba(14,23,38,.86) 55%,rgba(14,23,38,.95))}
+.vis{position:relative;flex:none;height:clamp(250px,44svh,350px)}
+.vis.auto{height:auto}
+.stage{position:absolute;left:50%;top:50%;transform-origin:50% 50%;transform:translate(-50%,-50%) scale(var(--k,1))}
+.copy{position:relative;z-index:2;max-width:560px}
+.eb{font:800 13px/1.2 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--org);margin:0 0 6px}
+.dk .eb{color:var(--gold)}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:0 0 8px}
+h1{font-size:26px}
+h2{font-size:22px}
+.pw{font-weight:700;font-size:16.5px;line-height:1.3;margin:0 0 8px;color:var(--gold)}
+.copy p{margin:0 0 8px;color:#2B3038}
+.dk .copy p{color:#D6DCE5}
+.copy p.q{font-weight:800;color:var(--ink)}
+.dk .copy p.q{color:#fff}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--gold);color:#111;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(245,165,36,.35);margin:6px 0 2px;white-space:nowrap}
+.go:active{transform:scale(.97)}
+.ill{position:absolute;top:-24px;right:0;z-index:8;font:700 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:rgba(17,17,17,.72);color:#fff}
+.lt .ill{background:rgba(17,17,17,.08);color:#5B6472}
+.logo{display:flex;align-items:center;gap:8px}
+.logo img.shd{width:30px;height:auto}
+.logo img.wmk{width:130px;height:auto}
+/* ---------- wide: zigzag ---------- */
+@media (min-width:900px){
+ :root{--pad:6vw}
+ .s{flex-direction:row;align-items:center;gap:5vw;min-height:100vh;padding:64px var(--pad)}
+ .s .vis{flex:1 1 50%;height:min(78vh,620px)}
+ .s .vis.auto{height:auto;display:flex;justify-content:center}
+ .s .copy{flex:1 1 50%}
+ .s.flip{flex-direction:row-reverse}
+ h1{font-size:clamp(32px,2.4vw + 12px,52px)}
+ h2{font-size:clamp(26px,1.6vw + 12px,42px)}
+ body{font-size:17px}
+ .pw{font-size:20px}
+ .eb{font-size:14px}
+ #hero .logo{position:absolute;left:var(--pad);top:28px}
+ #hero .logo img.wmk{width:160px}
+}
+/* ---------- phone mockup ---------- */
+.ph{width:250px;height:510px;border-radius:40px;background:#0B0B0D;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #3A3A3C}
+.ph.sh{height:430px}
+.ph .sc{position:relative;width:100%;height:100%;border-radius:31px;background:#fff;overflow:hidden;color:#111;font-size:13px}
+.ph .isl{position:absolute;top:9px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000;z-index:5}
+.ph .st{display:flex;justify-content:space-between;padding:12px 22px 0 26px;height:40px;font-weight:700;font-size:13px}
+.sbar{margin:6px 12px 0;padding:10px 12px;border-radius:22px;box-shadow:0 1px 6px rgba(32,33,36,.25);display:flex;gap:8px;align-items:flex-start;min-height:44px;font-size:14px;line-height:1.3;color:#202124;background:#fff}
+.sbar svg{flex:none;margin-top:2px}
+.car{display:inline-block;width:1.5px;height:15px;background:#1a73e8;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.tabs{display:flex;gap:16px;margin:10px 16px 0;padding-bottom:6px;border-bottom:1px solid #E8EAED;font-size:13px;color:#5f6368}
+.tabs b{color:#1a73e8;box-shadow:0 6px 0 -4px #1a73e8}
+.res{list-style:none;margin:0 12px}
+.res li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid #F1F3F4;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s,background 1s,border-color 1s}
+.res li.on{opacity:1;transform:none}
+.fv{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+.rt{min-width:0}
+.rt b{display:block;font-weight:600;font-size:14px;color:#1a0dab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt span{display:block;font-size:13px;color:#5f6368;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res li.you{border:1.5px solid #34A853;border-radius:12px;padding:8px;margin:4px 0;background:#E8F5E9}
+.res li.you .fv{background:#34A853}
+.res li.you .rt b{color:#111;white-space:normal;line-height:1.25}
+.res li.you .rt b span,.res li.you .rt i span,.idc span span,.mp span span{display:inline;white-space:normal;font:inherit;color:inherit;margin:0}
+.res li.you .rt i{display:block;font-style:normal;font-weight:700;font-size:12.5px;color:#166534;margin-top:2px}
+/* hcard (search card) */
+.hcard{position:relative;width:320px;background:rgba(255,255,255,.97);border-radius:18px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.18);color:#111}
+.hcard .sbar{margin:0 0 6px}
+.hl{list-style:none}
+.hl li{display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 12px;margin-top:6px;border-radius:10px;background:#F1F3F4;font-weight:700;font-size:14px;opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .35s}
+.hl li.on{opacity:1;transform:none}
+.hl li small{font-weight:600;color:#5f6368;font-size:12.5px}
+.hl li.nu{background:#fff;border:1.5px dashed #b9bec6;justify-content:center}
+.hl li.nu i{font-style:normal;color:#E11D2E;font-weight:900;font-size:22px}
+/* s3 flow */
+.flow{position:relative;width:340px;margin-top:30px;display:flex;flex-direction:column;gap:12px}
+.fr{display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.fr.on{opacity:1;transform:none}
+.bub{flex:0 0 150px;padding:9px 11px;border-radius:18px 18px 18px 4px;background:#fff;color:#202124;font-size:12.5px;line-height:1.3;box-shadow:0 8px 20px rgba(0,0,0,.3);display:flex;gap:6px}
+.bub svg{flex:none;margin-top:1px}
+.arr{flex:none;width:30px;height:16px}
+.mp{flex:1;min-width:0;padding:8px 10px;border-radius:10px;background:#16233A;border:1px solid rgba(245,165,36,.55);color:#fff;font-size:12.5px;line-height:1.25}
+.mp b{display:block;font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.mp span{color:#F5C451;font-weight:700;font-size:12px}
+.fcap{margin-top:6px;text-align:center;font-weight:800;font-size:15px;color:#F5C451}
+.lines{list-style:none;margin:6px 0 10px;display:grid;gap:6px}
+.lines li{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.07);border-left:3px solid var(--gold);color:#fff;font-size:14.5px;line-height:1.38}
+/* s4 compare */
+.cmp{display:flex;gap:24px;align-items:flex-start}
+.cmp .ph{width:180px;height:380px;border-radius:32px;padding:8px}
+.cmp .ph .sc{border-radius:25px;font-size:12px}
+.cmp .ph .isl{width:60px;height:18px;margin-left:-30px;top:7px}
+.cmp .ph .st{padding:9px 16px 0 18px;height:32px;font-size:12px}
+.dead{background:#1B1F27!important;color:#5f6672!important}
+.dead .blk{margin:8px 12px 0;border-radius:6px;background:#2A2F39}
+.dead .st{color:#5f6672}
+.cmp .ph.off{filter:saturate(.3);box-shadow:0 20px 40px rgba(0,0,0,.2),inset 0 0 0 2px #3A3A3C}
+.idc{margin:6px 10px 0;padding:10px;border-radius:12px;background:#111;color:#fff}
+.idc small{display:block;font:800 11px/1 Inter;color:#F5A524;letter-spacing:.06em}
+.idc b{display:block;font-size:14px;margin-top:4px;line-height:1.2}
+.idc span{display:block;font-size:12px;color:#cbd2da;margin-top:2px}
+.act{list-style:none;margin:6px 10px 0}
+.act li{display:flex;gap:8px;align-items:center;padding:8px;margin-top:6px;border-radius:12px;background:#F1F3F4;font-size:12px;line-height:1.25;opacity:0;transform:translateY(-8px);transition:all .4s cubic-bezier(.2,.8,.3,1.2)}
+.act li.on{opacity:1;transform:none}
+.act li i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:12px}
+.act li b{display:block;font-size:12px}
+/* s5 steps */
+.steps{position:relative;width:320px;padding-left:34px}
+.stp{position:relative;display:flex;gap:10px;align-items:center;padding:10px 12px;margin-bottom:12px;border-radius:14px;background:rgba(255,255,255,.96);color:#111;font-weight:700;font-size:14px;line-height:1.28;box-shadow:0 10px 24px rgba(0,0,0,.3);opacity:0;transform:translateX(10px);transition:all .45s}
+.stp.on{opacity:1;transform:none}
+.stp.hi{box-shadow:0 0 0 3px #F5A524,0 10px 24px rgba(0,0,0,.3)}
+.stp i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:900;font-size:15px}
+.stp+.stp::before{content:"";position:absolute;left:29px;top:-12px;width:2px;height:12px;background:#F5A524}
+.loop{position:absolute;left:0;top:28px;bottom:40px;width:34px}
+.loop path{stroke:#F5A524;stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+/* s6 chart */
+.chart{position:relative;width:360px;height:290px;background:#fff;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.08);padding:12px}
+.chart svg{display:block;width:336px;height:266px;overflow:visible}
+.chart .ln2{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2.2s ease}
+.chart.on .ln2{stroke-dashoffset:0}
+.chart .lb{opacity:0;transition:opacity .5s 1.6s}
+.chart.on .lb{opacity:1}
+/* s7 tile */
+.tile{position:relative;width:300px;height:300px;border-radius:28px;background:linear-gradient(160deg,#1C2B47,#0E1726);border:1px solid rgba(245,165,36,.4);box-shadow:0 30px 60px rgba(0,0,0,.45);display:grid;place-items:center;overflow:hidden}
+.tile .ic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:20px;opacity:.13}
+.tile .ic svg{width:100%;height:auto;stroke:#fff;stroke-width:1.6;fill:none}
+.tile .n{position:relative;text-align:center;font:900 132px/0.9 Inter,sans-serif;letter-spacing:-.04em;color:#F5A524;text-shadow:0 10px 40px rgba(245,165,36,.35)}
+.tile .n small{display:block;font:800 18px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-top:10px}
+/* s8 books + quote */
+.bq{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.bk2{display:flex;gap:clamp(14px,3vw,28px);align-items:flex-end;justify-content:center}
+.bk{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#111}
+.bk .cv{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:clamp(112px,13vw,180px);aspect-ratio:2/3;padding:12px 11px;border-radius:4px 10px 10px 4px;box-shadow:inset 6px 0 0 rgba(0,0,0,.25),0 18px 34px rgba(0,0,0,.28);overflow:hidden;transform:rotate(-3deg);transition:transform .25s}
+.bk:nth-child(2) .cv{transform:rotate(3deg)}
+.bk:hover .cv{transform:rotate(0) translateY(-4px)}
+.bk .c1{background:linear-gradient(160deg,#0f2a1c,#061510);color:#7CFFB0}
+.bk .c2{background:linear-gradient(160deg,#F5A524,#B45309);color:#1b1205}
+.bk .cv b{font:900 clamp(15px,1.7vw,22px)/1.05 Inter,sans-serif;letter-spacing:-.01em}
+.bk .cv small{font:600 clamp(9.5px,.85vw,12px)/1.3 Inter,sans-serif;opacity:.9}
+.bk .cv em{font:800 clamp(9.5px,.85vw,12px)/1 Inter,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase}
+.bk .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.bk .az{font:800 13px/1 Inter,sans-serif;color:#B45309}
+.qc{max-width:380px;padding:14px 16px;border-radius:16px;background:#111;color:#fff;font:800 17px/1.3 Inter,sans-serif;letter-spacing:-.01em;box-shadow:0 14px 30px rgba(0,0,0,.18);position:relative}
+.qc::before{content:"\201C";position:absolute;left:12px;top:-18px;font:900 54px/1 Georgia,serif;color:#F5A524}
+@media(max-width:899px){.bk .cv small{display:none}}
+/* s9 ladder */
+.lad{width:100%;max-width:420px;display:grid;gap:8px;margin:0 auto}
+.rung{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px solid #E6E1D7;box-shadow:0 6px 16px rgba(0,0,0,.05)}
+.rung .pr{flex:none;min-width:92px;font:900 26px/1 Inter,sans-serif;letter-spacing:-.02em;color:#111}
+.rung .pr small{display:block;font:700 12px/1.2 Inter;color:#5B6472;letter-spacing:0;margin-top:3px}
+.rung .lb{font-size:13.5px;line-height:1.3;color:#3A4049}
+.rung .lb b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9A5300;margin-bottom:2px}
+.rung.now{background:#111;border-color:#111}
+.rung.now .pr{color:#F5A524}.rung.now .pr small,.rung.now .lb{color:#D6DCE5}.rung.now .lb b{color:#F5C451}
+.rung.fd{border-color:#9A5300;background:#FFF9ED}
+.terms{padding:10px 12px;border-radius:12px;background:#EAE6DD;font-weight:600;font-size:14px;color:#2B3038!important}
+/* curiosity drawers */
+.drw{margin:12px 0 4px}
+.dhd{display:flex;justify-content:flex-end}
+.dx{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 6px;color:#5B6472;font-weight:700;font-size:13px}
+.dx svg{transition:transform .25s}
+.drw.cl .dx svg{transform:rotate(180deg)}
+.drw.cl .fqs{display:none}
+.fq{border-radius:12px;background:#fff;margin-bottom:6px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fq>button{width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:6px 12px;text-align:left;font-weight:700;font-size:14.5px;color:#111}
+.fq>button::before{content:"+";flex:none;width:22px;height:22px;border-radius:50%;background:#FFF1DC;color:#B4570F;display:grid;place-items:center;font-weight:800;transition:transform .25s}
+.fq.op>button::before{transform:rotate(45deg)}
+.fq .a{display:none;padding:0 12px 12px 44px;font-size:14px;color:#3A4049;line-height:1.45}
+.fq .a p{margin:0 0 6px}
+.fq .a p.q{color:#111}
+.fq.op .a{display:block}
+/* lock screen */
+.lk{background:linear-gradient(160deg,#1E2A44,#3A2B4E 60%,#6B3A3A)!important;color:#fff!important}
+.lk .date{text-align:center;margin-top:14px;font-size:14px;font-weight:600;opacity:.85}
+.lk .clock{text-align:center;font:300 64px/1 Inter;letter-spacing:-.02em;margin-top:2px}
+.nt{margin:10px 10px 0;padding:10px;border-radius:16px;background:rgba(255,255,255,.9);color:#111;font-size:13px;line-height:1.3;display:flex;gap:8px;opacity:0;transform:translateY(-14px) scale(.96);transition:all .4s cubic-bezier(.2,.8,.3,1.2)}
+.nt.on{opacity:1;transform:none}
+.nt i{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff;font-size:13px}
+.nt b{display:block;font-size:13px}
+.nt.call{background:rgba(30,30,32,.92);color:#fff;align-items:center}
+.nt.call .bt{margin-left:auto;display:flex;gap:6px}
+.nt.call>div{flex:1;min-width:0}.nt.call .who{display:block;font-style:normal}
+.nt.call .bt u{width:24px;height:24px;border-radius:50%;display:block}
+.buzz{animation:bz .12s linear 8}
+@keyframes bz{25%{transform:rotate(-4deg) translateX(-3px)}75%{transform:rotate(4deg) translateX(3px)}}
+/* footer */
+.ft{background:var(--navy);color:#9AA3B2;padding:22px var(--pad) calc(26px + env(safe-area-inset-bottom,0px));font-size:13px;line-height:1.5;text-align:center}
+.ft p{margin:0 0 4px}
+/* review switch (desktop only) */
+.dvsw{position:fixed;left:12px;top:12px;z-index:60;display:inline-flex;gap:2px;background:rgba(17,17,17,.88);border-radius:99px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.dvsw button{min-height:40px;padding:0 14px;border-radius:99px;color:#F5C451;font:800 13px/1 Inter,sans-serif;letter-spacing:.04em}
+.dvsw button.on{background:#F5C451;color:#111}
+html.inph .dvsw{display:none}@media (max-width:1099px){.dvsw{display:none}}
+@media (min-width:1100px){#hero .logo{top:70px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>if(window.top!==window.self&&/[?&]inph=1/.test(location.search))document.documentElement.classList.add("inph")</script>
+<div class="dvsw" role="tablist" aria-label="View"><button type="button" class="on" data-d="dt">DESKTOP</button><button type="button" data-d="ip">&#8599; IPHONE WINDOW</button></div>
+
+<!-- 1 HERO -->
+<section class="s dk flip" id="hero" data-anim="hero">
+ <div class="bg"><video autoplay muted loop playsinline preload="metadata" poster="/assets/bg-ceiling.jpg"><source src="/assets/bg-ceiling.webm" type="video/webm"><source src="/assets/bg-ceiling.mp4" type="video/mp4"></video></div>
+ <div class="logo" role="img" aria-label="ClaimTract"><img class="shd" src="/assets/ct-shield.png" alt=""><img class="wmk" src="/assets/ct-wordmark.png" alt=""></div>
+ <div class="vis"><div class="stage" data-w="270" data-h="450" role="img" aria-label="A homeowner searches: water heater leaking, carpet smells musty. Your page shows up with your name and license number."><span class="ill">Illustration</span>
+  <div class="ph sh" aria-hidden="true"><div class="sc"><div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div>
+   <div class="sbar"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#5f6368" stroke-width="2.4" fill="none"/><path d="M15 15l6 6" stroke="#5f6368" stroke-width="2.4"/></svg><span class="ty" data-q="water heater leaking, carpet smells musty"></span><i class="car"></i></div>
+   <div class="tabs"><b>All</b><span>Maps</span><span>News</span><span>Images</span></div>
+   <ul class="res">
+    <li class="you"><span class="fv">✓</span><span class="rt"><b><span data-k="fullN">Your Name</span>, Licensed Public Adjuster</b><i>Lic. <span data-k="lic">on file</span></i></span></li>
+    <li><span class="fv" style="background:#1a73e8">P</span><span class="rt"><b>24/7 Plumbing</b><span>Plumber · Open now</span></span></li>
+    <li><span class="fv" style="background:#0f766e">W</span><span class="rt"><b>Water Restoration Co.</b><span>Restoration</span></span></li>
+    <li><span class="fv" style="background:#b45309">L</span><span class="rt"><b>Claim Law Group</b><span>Attorney</span></span></li>
+   </ul>
+  </div></div>
+ </div></div>
+ <div class="copy">
+  <p class="eb">The Public Adjuster Visibility System</p>
+  <h1>Every claim you work finds you the next one.</h1>
+  <p class="pw">ClaimTract gets public adjusters found when homeowners Google the problems they solve.</p>
+  <p>Every morning you wake up with the same question: where's the next claim coming from? Meanwhile her water heater leaks, the carpet smells musty, and she Googles it. She finds the plumber, the restoration company, the attorney. Everyone but you.</p>
+  <p class="q">What if she found you instead?</p>
+  <a class="go js-build" href="/free/build/">Start my $1 trial →</a>
+ </div>
+</section>
+
+<!-- 2 HARD TRUTH -->
+<section class="s lt" id="truth" data-anim="truth">
+ <div class="vis"><div class="stage" data-w="330" data-h="270" role="img" aria-label="Search results: a roofer, a plumber, an attorney, and an empty slot with a question mark."><span class="ill">Illustration</span>
+  <div class="hcard" aria-hidden="true">
+   <div class="sbar"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#5f6368" stroke-width="2.4" fill="none"/><path d="M15 15l6 6" stroke="#5f6368" stroke-width="2.4"/></svg><span>ceiling stain after storm</span></div>
+   <ul class="hl"><li>Roofer <small>Ad</small></li><li>Plumber <small>Open now</small></li><li>Attorney <small>4.9 ★</small></li><li class="nu"><i>?</i></li></ul>
+  </div>
+ </div></div>
+ <div class="copy">
+  <h2>The problem isn't finding claims. The problem is homeowners can't find you.</h2>
+  <p>So you beg roofers for referrals, buy leads shared with four other adjusters, and knock doors after the damage is old news. That works until the roofer sends the claim to someone else. If your leads depend on a roofer texting you back, you don't have a business. You have a favor. But visibility can be built into a system.</p>
+  <p class="q">What if you never had to wonder again?</p>
+  <a class="go js-build" href="/free/build/">Start my $1 trial →</a>
+ </div>
+</section>
+
+<!-- 3 SHE FINDS YOU -->
+<section class="s dk flip" id="finds" data-anim="finds">
+ <div class="bg"><video muted loop playsinline preload="none" data-src="/assets/bg/kitchen-night.mp4" poster="/assets/bg/kitchen-night.jpg"></video></div>
+ <div class="vis"><div class="stage" data-w="340" data-h="370" role="img" aria-label="Three homeowner searches, each leading to a page with your name and license. Not a roof leak. Still your claim."><span class="ill">Illustration</span>
+  <div class="flow" aria-hidden="true">
+   <div class="fr"><span class="bub"><svg width="13" height="13" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#5f6368" stroke-width="2.6" fill="none"/><path d="M15 15l6 6" stroke="#5f6368" stroke-width="2.6"/></svg>water heater leaking, carpet smells musty</span><svg class="arr" viewBox="0 0 30 16"><path d="M2 8h22M18 3l6 5-6 5" stroke="#F5A524" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="mp"><b data-k="fullN">Your Name</b><span>Lic. <span data-k="lic">on file</span></span></span></div>
+   <div class="fr"><span class="bub"><svg width="13" height="13" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#5f6368" stroke-width="2.6" fill="none"/><path d="M15 15l6 6" stroke="#5f6368" stroke-width="2.6"/></svg>AC line leaking in attic, ceiling stain</span><svg class="arr" viewBox="0 0 30 16"><path d="M2 8h22M18 3l6 5-6 5" stroke="#F5A524" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="mp"><b data-k="fullN">Your Name</b><span>Lic. <span data-k="lic">on file</span></span></span></div>
+   <div class="fr"><span class="bub"><svg width="13" height="13" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#5f6368" stroke-width="2.6" fill="none"/><path d="M15 15l6 6" stroke="#5f6368" stroke-width="2.6"/></svg>shower leaking into next room carpet</span><svg class="arr" viewBox="0 0 30 16"><path d="M2 8h22M18 3l6 5-6 5" stroke="#F5A524" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="mp"><b data-k="fullN">Your Name</b><span>Lic. <span data-k="lic">on file</span></span></span></div>
+   <p class="fcap">Not a roof leak. Still your claim.</p>
+  </div>
+ </div></div>
+ <div class="copy">
+  <h2>She searches her problem. Not your title.</h2>
+  <p>Most homeowners have never heard of a public adjuster. They search the leak, the smell and the stain. Those are claims you already know cold.</p>
+  <ul class="lines">
+   <li>Her water heater leaks. The carpet smells musty. She Googles it. She finds you.</li>
+   <li>Her AC condensate line leaks in the attic and stains the ceiling. It's not a roof leak, but she finds you.</li>
+   <li>The shower pan leaks into the next room's carpet. She finds you.</li>
+  </ul>
+  <p class="q">When she searches, who does she find?</p>
+  <a class="go js-build" href="/free/build/">Start my $1 trial →</a>
+ </div>
+</section>
+
+<!-- 4 NOT A WEBSITE -->
+<section class="s lt" id="system" data-anim="system">
+ <div class="vis"><div class="stage" data-w="400" data-h="390" role="img" aria-label="Left: an empty, dark website. Right: the same phone lit up with your name, license and activity: a call, a message, a page opened.">
+  <div class="cmp" aria-hidden="true">
+   <div class="ph off"><div class="sc dead"><div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div>
+    <div class="blk" style="height:70px"></div><div class="blk" style="height:12px;width:70%"></div><div class="blk" style="height:12px;width:85%"></div><div class="blk" style="height:12px;width:55%"></div><div class="blk" style="height:90px"></div><div class="blk" style="height:12px;width:75%"></div>
+   </div></div>
+   <div class="ph"><div class="sc"><div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div>
+    <div class="idc"><small>CLAIMTRACT</small><b data-k="fullN">Your Name</b><span>Lic. <span data-k="lic">on file</span></span></div>
+    <ul class="act">
+     <li><i style="background:#34A853">☎</i><span><b>Call</b>Homeowner · <span data-k="city">your city</span></span></li>
+     <li><i style="background:#1a73e8">✉</i><span><b>Message</b>Is this about my ceiling?</span></li>
+     <li><i style="background:#B4570F">↗</i><span><b>Page opened</b>Water heater leak</span></li>
+    </ul>
+   </div></div>
+  </div>
+ </div></div>
+ <div class="copy">
+  <h2>This isn't a website.</h2>
+  <p>You know five adjusters who paid for a website and still beg for leads. A website sits there waiting. A system works. ClaimTract is already built, with your name and license on it, around the claims you work. It gives Google and the other search engines every reason to show you when a homeowner searches her problem.</p>
+  <p class="q">Why start from a blank page again?</p>
+  <a class="go js-build" href="/free/build/">Start my $1 trial →</a>
+ </div>
+</section>
+
+<!-- 5 HOW IT WORKS -->
+<section class="s dk flip" id="how" data-anim="how">
+ <div class="bg"><video muted loop playsinline preload="none" data-src="/assets/bg/truck-photos.mp4" poster="/assets/bg/truck-photos.jpg"></video></div>
+ <div class="vis"><div class="stage" data-w="330" data-h="330" role="img" aria-label="Four steps that loop: snap photos and talk for a minute; the system turns it into answers homeowners search for; published under your name and license; a Facebook and Instagram post points to it.">
+  <div class="steps" aria-hidden="true">
+   <svg class="loop" viewBox="0 0 34 240" preserveAspectRatio="none"><path d="M30 230 C 4 230, 4 230, 4 200 L4 30 C4 6, 4 6, 30 6"/><path d="M22 0 L31 6 L22 12" style="animation:none;stroke-dasharray:none"/></svg>
+   <div class="stp"><i style="background:#E11D2E">●</i>Snap photos and talk for a minute</div>
+   <div class="stp"><i style="background:#7c3aed">✦</i>The system turns it into answers homeowners search for</div>
+   <div class="stp"><i style="background:#34A853">✓</i>Published under your name and license</div>
+   <div class="stp"><i style="background:linear-gradient(135deg,#1877F2 50%,#DD2A7B 50%)">↗</i>A Facebook and Instagram post points to it</div>
+  </div>
+ </div></div>
+ <div class="copy">
+  <h2>You talk. The system does the heavy lifting.</h2>
+  <p>You don't have to become a marketer. After a claim, talk for a minute about what you saw. Every page gets a Facebook and Instagram push: people show up, Google notices, and it shows that page to more homeowners with the same problem. Nobody can promise a spot on Google.</p>
+  <p class="q">But what if every claim you already work became your next lead?</p>
+  <a class="go js-build" href="/free/build/">Start my $1 trial →</a>
+ </div>
+</section>
+
+<!-- 6 COMPOUNDING -->
+<section class="s lt" id="stack" data-anim="stack">
+ <div class="vis"><div class="stage" data-w="360" data-h="290" role="img" aria-label="Illustration, not a forecast. Shared leads and door knocking go back to zero every morning. ClaimTract: every claim stacks on the last, rising over time.">
+  <div class="chart" aria-hidden="true">
+   <span class="ill" style="top:8px;right:8px">Illustration, not a forecast</span>
+   <svg viewBox="0 0 336 266">
+    <line x1="8" y1="240" x2="330" y2="240" stroke="#D5D0C5" stroke-width="1"/>
+    <text x="8" y="258" font-size="12" fill="#5B6472" font-family="Inter">Time</text>
+    <path class="ln2" d="M8 240 L28 214 L30 240 L50 212 L52 240 L72 216 L74 240 L94 210 L96 240 L116 214 L118 240 L138 212 L140 240 L160 216 L162 240 L182 211 L184 240 L204 214 L206 240 L226 212 L228 240 L248 215 L250 240 L270 212 L272 240 L292 214 L294 240 L314 212 L316 240" stroke="#9AA0A6" stroke-width="2" fill="none" stroke-linejoin="round"/>
+    <path class="ln2" d="M8 236 C 120 234, 200 226, 250 180 S 310 90, 326 44" stroke="#B4570F" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle class="lb" cx="326" cy="44" r="5" fill="#B4570F" stroke="#fff" stroke-width="2"/>
+    <g class="lb" font-family="Inter" font-size="13" fill="#111"><text x="12" y="70" font-weight="800">ClaimTract:</text><text x="12" y="87">every claim stacks on the last</text></g>
+    <g class="lb" font-family="Inter" font-size="13" fill="#3A4049"><text x="12" y="178" font-weight="800">Shared leads &amp; door knocking:</text><text x="12" y="195">back to zero every morning</text></g>
+   </svg>
+  </div>
+ </div></div>
+ <div class="copy">
+  <h2>Most marketing disappears. Claims don't.</h2>
+  <p>Door knocking ends when you stop knocking. Leads end when you stop buying. You're renting visibility. ClaimTract builds it. A claim makes pages. Pages get fuel. Fuel gets you found. Found gets you claims.</p>
+  <p class="q">Would you rather start over every month, or build something that gets bigger every time you do your job?</p>
+  <a class="go js-build" href="/free/build/">Start my $1 trial →</a>
+ </div>
+</section>
+
+<!-- 7 THE SIZE OF IT -->
+<section class="s dk flip" id="size" data-anim="size">
+ <div class="bg"><video muted loop playsinline preload="none" data-src="/assets/bg/couch-reading.mp4" poster="/assets/bg/couch-reading.jpg"></video></div>
+ <div class="vis"><div class="stage" data-w="300" data-h="300" role="img" aria-label="75 tools.">
+  <div class="tile" aria-hidden="true">
+   <div class="ic">
+    <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 11l8-4M8 13l8 4"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M3 8l9 6 9-6M3 6h18v12H3z"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0M12 7v5l3 3"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M14 4l6 6-10 10H4v-6z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 21s-7-5-7-11a7 7 0 0114 0c0 6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>
+   </div>
+   <div class="n">75<small>tools</small></div>
+  </div>
+ </div></div>
+ <div class="copy">
+  <h2>75 tools in the box. One job: more claims.</h2>
+  <p>Most software hands you a blank login and wishes you luck. Yours is already built before you log in. There are 75 tools inside, and they all point the same way: more homeowners finding you, more conversations, more claims. You'll touch a few a day.</p>
+  <p class="q">Ready to step inside a system that's already built for you?</p>
+  <a class="go js-build" href="/free/build/">Start my $1 trial →</a>
+ </div>
+</section>
+
+<!-- 8 BUILT BY ONE OF YOU -->
+<section class="s lt" id="built" data-anim="built">
+ <div class="vis auto"><div class="bq">
+  <div class="bk2">
+   <a class="bk" href="https://a.co/d/0exnVJpZ" target="_blank" rel="noopener" aria-label="Cracking the Matrix on Amazon"><span class="cv c1"><img src="/assets/books/cracking-the-matrix.jpg" alt="" onerror="this.remove()"><b>Cracking the Matrix</b><small>You can't beat the system that decides who gets found, but you can make it choose you</small><em>Ezekiel Guichard</em></span><span class="az">On Amazon ↗</span></a>
+   <a class="bk" href="https://amzn.asia/d/0friLOjP" target="_blank" rel="noopener" aria-label="Sick of Winning on Amazon"><span class="cv c2"><img src="/assets/books/sick-of-winning.jpg" alt="" onerror="this.remove()"><b>Sick of Winning</b><small>Become the answer Google is hunting for</small><em>Ezekiel Guichard</em></span><span class="az">On Amazon ↗</span></a>
+  </div>
+  <blockquote class="qc">If you don't build systems, you'll work for the rest of your life.</blockquote>
+ </div></div>
+ <div class="copy">
+  <h2>Built by a public adjuster, for public adjusters.</h2>
+  <p>Most marketing tools come from people who never fought a supplement. This one was built by a 17-year Florida public adjuster who literally wrote the book on getting found by Google. Two of them. The books explain the game. ClaimTract plays it for you.</p>
+  <p class="q">Would you rather read about it, or have it done?</p>
+  <a class="go js-build" href="/free/build/">Start my $1 trial →</a>
+ </div>
+</section>
+
+<!-- 9 THE OFFER -->
+<section class="s lt flip" id="offer" data-anim="offer">
+ <div class="vis auto">
+  <div class="lad" role="list" aria-label="Pricing">
+   <div class="rung now" role="listitem"><span class="pr">$1</span><span class="lb"><b>Today</b>The whole system, 14 days.</span></div>
+   <div class="rung fd" role="listitem"><span class="pr">$99<small>a month</small></span><span class="lb"><b>Founder price, first 40 only</b>Locked for life.</span></div>
+   <div class="rung" role="listitem"><span class="pr">$299<small>a month</small></span><span class="lb"><b>After the founders</b>The standard price.</span></div>
+  </div>
+ </div>
+ <div class="copy">
+  <h2>One claim can change the math.</h2>
+  <p>You work on contingency. You know what one signed claim pays.</p>
+  <p>The system is worth more than $299 a month. But it was built by a public adjuster for public adjusters, and you work on contingency, so the top price stops at $299.</p>
+  <p class="terms">After 14 days it continues at your price unless you cancel. Cancel before day 14 and you've paid $1.</p>
+  <div class="drw" id="drw">
+   <div class="dhd"><button type="button" class="dx" aria-expanded="true" aria-controls="fqs" aria-label="Close the questions"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button></div>
+   <div class="fqs" id="fqs"></div>
+  </div>
+  <a class="go js-build" href="/free/build/">Start my $1 trial →</a>
+ </div>
+</section>
+
+<!-- 10 CLOSE -->
+<section class="s dk" id="close" data-anim="close">
+ <div class="bg"><video muted loop playsinline preload="none" data-src="/assets/story-door.mp4" poster="/assets/story-door.jpg"></video></div>
+ <div class="vis"><div class="stage" data-w="270" data-h="450" role="img" aria-label="Your phone rings: Homeowner, your city. A message: Found you on Google."><span class="ill">Illustration</span>
+  <div class="ring" aria-hidden="true"><div class="ph sh"><div class="sc lk"><div class="isl"></div><div class="st"><span>9:41</span><span>5G</span></div>
+   <div class="date">Tuesday</div><div class="clock">9:41</div>
+   <div class="nt call"><i style="background:#34A853">☎</i><div><b>Incoming call</b><em class="who">Homeowner · <span data-k="city">your city</span></em></div><span class="bt"><u style="background:#E11D2E"></u><u style="background:#34A853"></u></span></div>
+   <div class="nt"><i style="background:#0f766e">✉</i><div><b>Messages</b>Found you on Google.</div></div>
+  </div></div></div>
+ </div></div>
+ <div class="copy">
+  <h2>Tomorrow, homeowners will search for problems you solve. Will they find you?</h2>
+  <p>Water heaters will leak tomorrow. AC lines will drip. Shower pans will fail. The question isn't whether she searches. She will. Every claim you work holds what she needs to know. ClaimTract turns it into being found.</p>
+  <p class="q">Ready to put every claim to work finding the next one?</p>
+  <a class="go js-build" href="/free/build/">Start my $1 trial →</a>
+ </div>
+</section>
+<footer class="ft">
+ <p>No ranking is promised. Results depend on your market, your claims and your effort.</p>
+ <p>Ezekiel Enterprises LLC, 1837 Haviland Dr, Virginia Beach, VA 23454</p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+/* ---------- personalization (?fn=&ln=&city=&st=&lic=) ---------- */
+var Q=new URLSearchParams(location.search),lead={};try{lead=JSON.parse(localStorage.getItem("ct_lead")||"{}")||{}}catch(e){}
+function g(k){return (Q.get(k)||"").toString().slice(0,80).trim()}
+var fn=g("fn"),ln=g("ln"),city=g("city"),lic=g("lic");
+var full=(fn+" "+ln).trim();
+var V={fullN:full||"Your Name",city:city||"your city",lic:lic||"on file"};
+document.querySelectorAll("[data-k]").forEach(function(e){var k=e.getAttribute("data-k");if(V[k]!=null)e.textContent=V[k]});
+/* one button everywhere: carry the same params v6 carries to /free/build/ */
+var set="roof";try{set=sessionStorage.getItem("ct_set")||Q.get("set")||"roof"}catch(e){}
+if(set!=="water")set="roof";
+var p=new URLSearchParams(location.search);p.delete("view");["lid","fn","ln","lic","city","st","c"].forEach(function(k){if(!p.get(k)&&lead[k])p.set(k,lead[k])});p.set("set",set);
+document.querySelectorAll(".js-build").forEach(function(a){a.href="/free/build/?"+p.toString()});
+
+/* ---------- fit visuals ---------- */
+function fitAll(){document.querySelectorAll(".stage").forEach(function(s){var box=s.parentElement,w=+s.dataset.w,h=+s.dataset.h;var bw=box.clientWidth,bh=box.clientHeight;if(!bw||!bh)return;var ph=innerWidth<900;if(ph)bh=Math.min(350,Math.max(250,innerHeight*.44));var k=Math.min(bw/w,bh/h);k=Math.min(k,ph?1.05:1.3);if(ph)box.style.height=Math.ceil(h*k)+'px';else box.style.height='';s.style.setProperty("--k",Math.max(.2,k).toFixed(3));s.style.width=w+"px";s.style.height=h+"px"})}
+fitAll();addEventListener("resize",fitAll);addEventListener("load",fitAll);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+
+/* ---------- animations ---------- */
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function T(sec){var t=[];sec._t=t;return function(f,ms){t.push(setTimeout(f,RM?0:ms))}}
+function clear(sec){(sec._t||[]).forEach(clearTimeout);sec._t=[]}
+function type(el,txt,ms,later,done){el.textContent="";var i=0;(function n(){if(i>txt.length){done&&done();return}el.textContent=txt.slice(0,i++);later(n,ms)})()}
+function on(list,cls,gap,later,start){[].forEach.call(list,function(e,i){later(function(){e.classList.add(cls||"on")},(start||0)+i*(gap||300))})}
+function reset(sec){sec.querySelectorAll(".on,.hi,.buzz").forEach(function(e){e.classList.remove("on","hi","buzz")})}
+var ANIM={
+ hero:function(s,L){var ty=s.querySelector(".ty");type(ty,ty.dataset.q,40,L,function(){on(s.querySelectorAll(".res li"),"on",300,L,200)})},
+ truth:function(s,L){on(s.querySelectorAll(".hl li"),"on",380,L,300)},
+ finds:function(s,L){on(s.querySelectorAll(".fr"),"on",600,L,300)},
+ system:function(s,L){on(s.querySelectorAll(".act li"),"on",600,L,500)},
+ how:function(s,L){var st=s.querySelectorAll(".stp");on(st,"on",450,L,200);var i=0;function cyc(){st.forEach(function(e){e.classList.remove("hi")});st[i%4].classList.add("hi");i++;L(cyc,1100)}L(cyc,2200)},
+ stack:function(s,L){L(function(){s.querySelector(".chart").classList.add("on")},300)},
+ close:function(s,L){var r=s.querySelector(".ring");L(function(){r.classList.add("buzz")},300);on(s.querySelectorAll(".nt"),"on",700,L,900)}
+};
+function vis(e){var r=e.boundingClientRect,h=innerHeight;var seen=Math.min(r.bottom,h)-Math.max(r.top,0);return seen>=Math.min(h*.45,r.height*.5)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var s=e.target;if(e.isIntersecting&&vis(e)){if(s._on)return;s._on=1;clear(s);reset(s);var bv=s.querySelector(".bg video");if(bv){if(bv.dataset.src&&!bv.src)bv.src=bv.dataset.src;var pl=bv.play();pl&&pl.catch&&pl.catch(function(){})}var f=ANIM[s.dataset.anim];f&&f(s,T(s))}else if(!e.isIntersecting){if(!s._on)return;s._on=0;clear(s);var bv2=s.querySelector(".bg video");bv2&&s.id!=="hero"&&bv2.pause()}})},{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
+document.querySelectorAll(".s").forEach(function(s){io.observe(s)});
+
+/* ---------- curiosity drawers ---------- */
+var F=[
+ ["Do I have to write anything?","No. You talk for a minute; the system writes. Nothing goes live until you approve it.","Can you talk for a minute?"],
+ ["Will my homeowner's name show up online?","Never. Names and addresses stay out of every page, and nothing goes live until you approve it.","Wouldn't you want that control?"],
+ ["Will this get me found on Google?","Nobody can promise a ranking. Every page answers what homeowners search, and every page gets fuel.","Want to be the answer?"],
+ ["Do I have to give up referrals?","No. Keep them; stop depending on them.","What if your phone rang anyway?"],
+ ["What happens after 14 days?","It continues at your price unless you cancel. Cancel before day 14 and you've paid $1.","Ready to step inside a system that's already built for you?"],
+ ["Will anyone tell me how to run my claims?","Never. ClaimTract only helps you get found. Your claims, your analysis and your calls stay yours.","Isn't that how it should be?"]
+];
+var fq=document.getElementById("fqs"),bh=document.querySelector(".js-build").getAttribute("href");
+fq.innerHTML=F.map(function(x,i){return '<div class="fq"><button type="button" aria-expanded="false" aria-controls="fa'+i+'">'+x[0]+'</button><div class="a" id="fa'+i+'"><p>'+x[1]+'</p><p class="q"><b>'+x[2]+'</b></p><a class="go js-build" href="'+bh+'">Start my $1 trial →</a></div></div>'}).join("");
+fq.querySelectorAll(".fq>button").forEach(function(b){b.addEventListener("click",function(){var it=b.parentElement,op=it.classList.contains("op");fq.querySelectorAll(".fq").forEach(function(o){o.classList.remove("op");o.querySelector("button").setAttribute("aria-expanded","false")});if(!op){it.classList.add("op");b.setAttribute("aria-expanded","true");setTimeout(function(){it.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})},30)}})});
+var drw=document.getElementById("drw"),dx=drw.querySelector(".dx");
+dx.addEventListener("click",function(){var cl=drw.classList.toggle("cl");dx.setAttribute("aria-expanded",cl?"false":"true");dx.setAttribute("aria-label",cl?"Open the questions":"Close the questions");if(cl)fq.querySelectorAll(".fq").forEach(function(o){o.classList.remove("op");o.querySelector("button").setAttribute("aria-expanded","false")})});
+})();
+</script>
+<script>/* iPhone companion window: same page, follows the section you're on */
+(function(){var w=document.querySelector('.dvsw');if(!w||document.documentElement.classList.contains('inph'))return;var bc=null;try{bc=new BroadcastChannel('ct-draft')}catch(x){}
+var cur=null;function sec(){var best=null,bd=1e9;document.querySelectorAll('section[id]').forEach(function(s){var d=Math.abs(s.getBoundingClientRect().top-50);if(d<bd){bd=d;best=s.id}});return best}
+function send(){var id=sec();if(id&&id!==cur){cur=id;try{bc&&bc.postMessage({sec:id,path:location.pathname})}catch(x){}}}
+var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(send,200)},{passive:true});
+var win=null,bt=w.querySelectorAll('button');function mark(d){bt.forEach(function(b){b.classList.toggle('on',b.dataset.d===d)})}
+w.querySelector('[data-d=ip]').onclick=function(){win=window.open('/draft/phone/?src='+encodeURIComponent(location.pathname)+'&q='+encodeURIComponent(location.search.replace(/^\?/,'')),'ctPhone','popup=yes,width=470,height=980');if(win)try{win.focus()}catch(x){}mark('ip');setTimeout(function(){cur=null;send()},1500)};
+w.querySelector('[data-d=dt]').onclick=function(){try{win&&win.close()}catch(x){}mark('dt')};})();
+</script>
+</body>
+</html>
