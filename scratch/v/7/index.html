@@ -220,6 +220,20 @@ html.inph .dvsw{display:none}@media (max-width:1099px){.dvsw{display:none}}
 @media (min-width:1100px){#hero .logo{top:70px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="ez-css">#ez{position:fixed;right:calc(var(--vh) * -.1);bottom:calc(2px + env(safe-area-inset-bottom,0px));height:calc(var(--vh) * .64);width:calc(var(--vh) * .64 * .618);z-index:50;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ez video,#ez canvas,#ez img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+#ez canvas,#ez img{display:none}
+#ez.pk canvas{display:block}#ez.pk video{opacity:0}
+#ez.still img{display:block}#ez.still video,#ez.still canvas{display:none}
+#ez .em{position:absolute;left:50%;top:34%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(245,165,36,.7);animation:pu 2s infinite;display:grid;place-items:center}
+#ez .em::after{content:"";margin-left:3px;border-left:9px solid #111;border-top:6px solid transparent;border-bottom:6px solid transparent}
+#ez.talk .em::after{margin:0;border:0;width:9px;height:10px;background:linear-gradient(90deg,#111 0 3px,transparent 3px 6px,#111 6px)}
+#ez.talk .em{animation:none}
+@keyframes pu{70%{box-shadow:0 0 0 10px rgba(245,165,36,0)}100%{box-shadow:0 0 0 0 rgba(245,165,36,0)}}
+#ez::after{content:"";position:absolute;inset:-10px -4px -4px -10px}
+@media (min-width:900px){#ez{width:calc(var(--vh) * .62 * .618);height:calc(var(--vh) * .62);right:0}#ez .em{width:34px;height:34px;margin-left:-17px}}
+@media (min-width:900px) and (max-width:1199px){#ez{width:150px;height:300px}}
+@media (min-width:900px){.s .copy{margin-right:min(200px,11vw)}.s.flip .copy{margin-right:0}.s.flip .vis{margin-right:min(200px,11vw)}}</style>
 </head>
 <body>
 <script>if(window.top!==window.self&&/[?&]inph=1/.test(location.search))document.documentElement.classList.add("inph")</script>
@@ -524,5 +538,26 @@ var win=null,bt=w.querySelectorAll('button');function mark(d){bt.forEach(functio
 w.querySelector('[data-d=ip]').onclick=function(){win=window.open('/draft/phone/?src='+encodeURIComponent(location.pathname)+'&q='+encodeURIComponent(location.search.replace(/^\?/,'')),'ctPhone','popup=yes,width=470,height=980');if(win)try{win.focus()}catch(x){}mark('ip');setTimeout(function(){cur=null;send()},1500)};
 w.querySelector('[data-d=dt]').onclick=function(){try{win&&win.close()}catch(x){}mark('dt')};})();
 </script>
+<div id="ez" role="button" tabindex="0" aria-label="Play Ezekiel's video: why I built this">
+ <video id="ezV" muted loop playsinline autoplay preload="auto"></video>
+ <canvas></canvas>
+ <img src="/assets/ezekiel-black.webp" alt="">
+ <span class="em" aria-hidden="true"></span>
+</div>
+<script>(function(){"use strict";var A="";
+var ez=document.getElementById("ez"),v=document.getElementById("ezV"),cv=ez.querySelector("canvas");
+var UA=navigator.userAgent,saf=/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(UA)||/iP(hone|ad|od)/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+var SRC=saf?{loop:A+"/assets/ezekiel-loop-packed.mp4",intro:A+"/assets/ezekiel-intro-packed.mp4"}:{loop:A+"/assets/ezekiel-loop.webm",intro:A+"/assets/ezekiel-intro.webm"};
+v.crossOrigin="anonymous";v.src=SRC.loop;var pp=v.play();pp&&pp.catch&&pp.catch(function(){});
+if(saf){var cx=cv.getContext("2d"),oc=document.createElement("canvas"),ox=oc.getContext("2d",{willReadFrequently:true}),bad=0;
+ ez.classList.add("pk");
+ (function draw(){requestAnimationFrame(draw);if(v.readyState<2||!v.videoWidth)return;var W2=v.videoWidth,H2=v.videoHeight>>1,k=Math.min(1,260/W2),w=Math.round(W2*k),h=Math.round(H2*k);if(cv.width!==w){cv.width=w;cv.height=h;oc.width=w;oc.height=h*2}
+  try{ox.drawImage(v,0,0,w,h*2);var a=ox.getImageData(0,0,w,h),b=ox.getImageData(0,h,w,h),p=a.data,q=b.data;for(var i=0;i<p.length;i+=4)p[i+3]=q[i];cx.putImageData(a,0,0)}catch(e){if(++bad>3){ez.classList.remove("pk");ez.classList.add("still")}}})()}
+v.addEventListener("error",function(){ez.classList.add("still")});
+var talking=false;
+function toggle(){if(!talking){talking=true;ez.classList.add("talk");v.src=SRC.intro;v.loop=false;v.muted=false;var p=v.play();p&&p.catch&&p.catch(function(){v.muted=true;v.play()})}else{talking=false;ez.classList.remove("talk");v.muted=true;v.loop=true;v.src=SRC.loop;v.play()}}
+v.addEventListener("ended",function(){if(talking)toggle()});
+ez.addEventListener("click",toggle);ez.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
+})();</script>
 </body>
 </html>
