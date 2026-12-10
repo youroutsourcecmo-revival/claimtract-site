@@ -729,7 +729,7 @@ document.querySelectorAll(".drw[data-drw]").forEach(function(drw){var F=D[drw.da
  fq.innerHTML=F.map(function(x,i){return '<div class="fq"><button type="button" aria-expanded="false" aria-controls="'+k+'a'+i+'">'+x[0]+'</button><div class="a" id="'+k+'a'+i+'"><p>'+x[1]+'</p><p class="q"><b>'+x[2]+'</b></p><a class="go js-rail" href="#rail">Start my $1 trial →</a></div></div>'}).join("");
  function shut(){fq.querySelectorAll(".fq").forEach(function(o){o.classList.remove("op");o.querySelector("button").setAttribute("aria-expanded","false")})}
  fq.querySelectorAll(".fq>button").forEach(function(b){b.addEventListener("click",function(){var it=b.parentElement,op=it.classList.contains("op");shut();if(!op){it.classList.add("op");b.setAttribute("aria-expanded","true");setTimeout(function(){it.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})},30)}})});
- var lbl=k==="how"?"steps":"questions";if(k==="math"){drw.classList.add("cl");dx.setAttribute("aria-expanded","false");dx.setAttribute("aria-label","Open the questions")}
+ var lbl=k==="how"?"steps":"questions";if(k==="math"||(k==="how"&&innerWidth<900)){drw.classList.add("cl");dx.setAttribute("aria-expanded","false");dx.setAttribute("aria-label","Open the questions")}
  dx.addEventListener("click",function(){var cl=drw.classList.toggle("cl");dx.setAttribute("aria-expanded",cl?"false":"true");dx.setAttribute("aria-label",(cl?"Open the ":"Close the ")+lbl);if(cl)shut()})});
 
 /* ---------- Ezekiel ---------- */
@@ -1178,6 +1178,65 @@ html.look-on #ez,html.look-on .stb{display:none!important}
 .micv video{display:block;width:100%;aspect-ratio:16/9}
 .micb .go{margin:0}
 @media (min-width:768px){.mic{align-items:center}.micb{border-radius:20px}}
+
+/* ---------- phone density pass (Dec 11): one screen per section, skimmer layer only ---------- */
+@media (max-width:899px){
+ :root{--ez:22%}
+ #ez{height:calc(var(--vh) * .44);width:calc(var(--vh) * .44 * .618);right:calc(var(--vh) * -.08)}
+ .s:not(#hero):not(#story):not(#rail):not(.faq){height:auto;min-height:var(--vh);display:flex;flex-direction:column;padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ .s:not(#hero):not(#story):not(#rail):not(.faq) .vis{flex:1 1 0;height:auto;min-height:0;margin-bottom:10px}
+ .s .copy{flex:0 0 auto}
+ /* body paragraphs and the extra question line go; eyebrow, two headlines, visual and buttons stay */
+ .s .copy>p:not(.eb),#how .hw,#system .tl4,#system .brg p{display:none}
+ h2,html.sh h2,html.xs h2{font-size:22px}
+ h2.cl{margin:8px 0 4px!important}
+ .s .copy .go{margin-top:6px}
+ /* system: bridge button sits with the copy */
+ #system .brg{margin-top:2px;flex:0 0 auto}
+ #system .vis{margin-bottom:6px}
+ /* the look: phone sized to the room it has */
+ #look .vis{padding:0 0 24px}
+ #look .lkph .ph{width:auto;height:calc(var(--vh) - 400px);max-height:420px;aspect-ratio:250/510}
+ #look .lkph{height:auto}
+ /* the math: page stack scales to the room */
+ #math .vis{padding:0;align-items:center}
+ #math .mpre .stk{height:330px;transform:scale(var(--mk,.8));transform-origin:50% 50%}
+ #math .copy .js-math{margin:6px 0 0}
+ /* the app: preview card fills the room */
+ #app .vis{padding:0 0 4px}
+ #app .apw,#app .apfr{height:100%}
+ #app .apw{justify-content:center}
+ #app .apph{height:100%;max-height:420px;min-height:200px}
+ #app .apfr{display:flex;align-items:center;width:100%;min-height:0;flex:1 1 auto}
+ /* hero */
+ #hero{padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+ #hero .vis{height:clamp(170px,calc(var(--vh) - 470px),300px)}
+ #hero h1{font-size:25px}
+ #hero .vis{margin-right:16%}
+ /* the rail: price, video, closing headline, button, terms */
+ #rail{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:24px}
+ #rail .v2q,#rail .fl,#rail .fby,#rail .prc .svq{display:none}
+ #rail .pstrip{margin:4px 0 10px}
+ #rail .v2{margin:0 0 6px}
+ #rail .v2l{text-align:center}
+ #rail .v2w{max-width:none;width:auto;height:calc(var(--vh) * .3);aspect-ratio:540/874}
+ #rail .prc h2.cl{margin-top:6px!important}
+ /* faq */
+ .faq{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ .faq .copy>p.svq{display:none}
+}
+@media (max-width:899px) and (max-height:700px){
+ h1,#hero h1{font-size:23px}
+ h2,html.sh h2,html.xs h2{font-size:20px}
+ h2.cl1,html.sh h2.cl1,html.xs h2.cl1{font-size:21px}
+ #math .mpre .stk{--mk:.62}
+ #hero .logo img.ctlgo{width:132px}
+ #hero .vis{margin-right:0;height:clamp(170px,calc(var(--vh) - 430px),300px)}
+ #rail .v2w{height:calc(var(--vh) * .25)}
+ #rail h2{font-size:20px}
+}
+@media (max-width:899px) and (min-height:800px){#math .mpre .stk{--mk:1}#app .apph{max-height:540px}}
+@media (max-width:899px){#rail .v2p .pill{white-space:nowrap;padding:0 14px;font-size:14px}}
 /* hero story link is a link now */
 .slk{display:inline-flex;align-items:center;text-decoration:underline}
 </style>
