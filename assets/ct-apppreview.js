@@ -30,7 +30,7 @@ document.head.appendChild(s)}
 function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var go=function(){stopChime();var t=ac.currentTime;[[660,0],[990,.12]].forEach(function(n){var a=ac.createOscillator(),g=ac.createGain();a.frequency.value=n[0];g.gain.setValueAtTime(.18,t+n[1]);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+.4);a.connect(g);g.connect(ac.destination);a.start(t+n[1]);a.stop(t+n[1]+.42);osc.push(a)});lg('chime')};
  if(ac.state==='running')go();else{lg('chime-waiting-for-gesture');var p=ac.resume(),late=Date.now();p.then(function(){if(Date.now()-late<500)go()},function(){})}}catch(e){lg('chime-failed')}}
 function stopChime(){osc.forEach(function(a){try{a.stop()}catch(e){}});osc=[]}
-S.card=function(host){css();var b=el('button','apv-card','<img src="/assets/claimtract-logo.png" alt="ClaimTract"><span>These posts run from here. Tap to see.</span>');b.type='button';host.appendChild(b);
+S.card=function(host){css();var b=el('button','apv-card','<img src="/assets/brand/ct-lockup-sm.png" alt="ClaimTract"><span>These posts run from here. Tap to see.</span>');b.type='button';host.appendChild(b);
  var inView=false;if(window.IntersectionObserver)new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.6){if(!inView){inView=true;lg('card-seen');chime()}}else if(e.intersectionRatio<.2)inView=false})},{threshold:[0,.2,.6]}).observe(b);
  b.addEventListener('click',S.open);return b};
 function comp(c,off){var w=v.videoWidth,h=v.videoHeight>>1;if(!w)return;if(off.width!==w){off.width=w;off.height=h*2;c.width=w;c.height=h}

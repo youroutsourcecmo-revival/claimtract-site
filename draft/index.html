@@ -6,7 +6,7 @@
 <script src="/assets/ct-one.js?v=2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A free website for Florida public adjusters | ClaimTract</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>A free website for Florida public adjusters | ClaimTract</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4F4F1;--card:#fff;--tx:#111;--mu:#55585F;--ln:#E1E1DC;--ac:#F5A524;--act:#8F5400;--soft:#FFF3DC;--softl:#F0D49A}
@@ -719,7 +719,7 @@ hero.addEventListener('pointerdown',function(){held=true});addEventListener('poi
     <div class="phone"><div class="scr"><iframe id="w" title="ClaimTract front desk demo" src="/cedric-moore/card/?demo=1" allow="camera; autoplay"></iframe></div></div>
     <button class="reset" id="reset">Start over</button>
    </div>
-   <div class="pc offw"><span class="badge"><i class="dot"></i>LIVE DEMO · YOUR BACK OFFICE, LIVE</span><div class="phone offph"><div class="pn" id="pn" role="status" aria-live="polite"><img src="/assets/ct-shield.png" alt=""><div><div class="pn-t"><b>ClaimTract</b><span>now</span></div><div class="pn-h" id="pnH"></div><div class="pn-b" id="pnB"></div></div></div><div class="scr offscr"><aside class="office" aria-live="polite">
+   <div class="pc offw"><span class="badge"><i class="dot"></i>LIVE DEMO · YOUR BACK OFFICE, LIVE</span><div class="phone offph"><div class="pn" id="pn" role="status" aria-live="polite"><img src="/assets/brand/ct-mark-dark.png" alt=""><div><div class="pn-t"><b>ClaimTract</b><span>now</span></div><div class="pn-h" id="pnH"></div><div class="pn-b" id="pnB"></div></div></div><div class="scr offscr"><aside class="office" aria-live="polite">
     <div class="hd"><span class="mt" id="mt" role="tablist"><button type="button" class="on" data-m="live">Live <i id="mtL">0</i></button><button type="button" data-m="mine">My people <i id="mtM">0</i></button></span><span class="sp"></span><span class="temp">Temp <span class="gauge"><i id="g"></i></span> <b id="tl" class="mono">—</b></span></div>
     <div class="cr-al" id="crAl" role="status"></div><div class="crowd" id="crowd"><div class="cr-h"><b id="crN">0</b> on your pages now <span class="cr-s">Sample activity</span></div><div class="cr-g" id="crG"></div><div class="cr-k"><span><i class="c1"></i>Lukewarm</span><span><i class="c2"></i>Warm</span><span><i class="c3"></i>Hot</span><span><i class="c4"></i>Boiling</span></div><ul class="cr-l" id="crL"></ul></div><div class="cr-sep">This visitor, step by step</div><ul class="feed" id="feed"><li class="empty">Waiting for someone to walk up to your front desk…</li></ul>
     <div class="lead-card" id="lc"><b id="lcN">New lead</b><span class="q" id="lcT"></span><div class="row"><span id="lcP">0 photos</span><span>Referred by: Sally</span></div></div>
@@ -1555,7 +1555,7 @@ function close(how){var b=document.getElementById('ctxB');if(b)b.remove();T('exi
 function show(why){if(!ok())return;shown=true;LS.s('ct_exit_seen',String(Date.now()));var c=document.getElementById('ctxChip');if(c)c.remove();
  var nm=(fn?fn+(ln?' '+ln:''):'Your Name');var b=document.createElement('div');b.id='ctxB';var s;
  if(v==='A'){s='<div id="ctxS" role="dialog" aria-modal="true" aria-label="Your website is waiting"><button id="ctxX" aria-label="Close">&times;</button><div class="ctxk">Built from your license record</div><h2>Your website is waiting'+(fn?', '+esc(fn):'')+'.</h2>'
-  +'<div class="ctxpv"><div class="t"><i></i><i></i><i></i></div><div class="h"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>'+esc(nm)+'</b><small>Licensed Public Adjuster'+(city?' &middot; '+esc(city):'')+'</small><em class="ctxsh"><img src="/assets/ct-shield.png" alt="">License Verified by ClaimTract</em></div></div>'
+  +'<div class="ctxpv"><div class="t"><i></i><i></i><i></i></div><div class="h"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>'+esc(nm)+'</b><small>Licensed Public Adjuster'+(city?' &middot; '+esc(city):'')+'</small><em class="ctxsh"><img src="/assets/brand/ct-mark-dark.png" alt="">License Verified by ClaimTract</em></div></div>'
   +'<div class="a bub"><b>Who works for you, not the insurance company?</b>Imagine a homeowner finding this at 3 a.m.<img class="as" src="/assets/assistant.webp" alt=""></div><div class="r"><span>Trust card</span><span>Your video</span><span>12 answer pages</span><span>Your assistant</span></div></div>'
   +'<p>Homeowners search your name before they call. Your 13-page website is built from your state license record, and nothing goes live until you approve it. No credit card. No clock. Want to see yours?</p>'
   +'<a class="ctxgo" href="'+cta()+'">Show me my website</a><button class="ctxno" type="button">Not right now</button><p style="font-size:12px;color:#777;margin:8px 0 0;text-align:center">Built by Ezekiel, 17 years a Florida public adjuster.</p></div>'}

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0E1726">
 <title>ClaimTract · The Public Adjuster Visibility System</title>
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,7 @@ h2{font-size:22px}
 .ill{position:absolute;top:-24px;right:0;z-index:8;font:700 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:rgba(17,17,17,.72);color:#fff}
 .lt .ill{background:rgba(17,17,17,.08);color:#5B6472}
 .logo{display:flex;align-items:center;gap:8px}
-.logo img.shd{width:30px;height:auto}
+.logo img.ctlgo{width:160px;height:auto;display:block}
 .logo img.wmk{width:130px;height:auto}
 /* ---------- wide: zigzag ---------- */
 @media (min-width:900px){
@@ -62,7 +62,7 @@ h2{font-size:22px}
  .pw{font-size:20px}
  .eb{font-size:14px}
  #hero .logo{position:absolute;left:var(--pad);top:28px}
- #hero .logo img.wmk{width:160px}
+ #hero .logo img.ctlgo{width:190px}
 }
 /* ---------- phone mockup ---------- */
 .ph{width:250px;height:510px;border-radius:40px;background:#0B0B0D;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #3A3A3C}
@@ -242,7 +242,7 @@ html.inph .dvsw{display:none}@media (max-width:1099px){.dvsw{display:none}}
 <!-- 1 HERO -->
 <section class="s dk flip" id="hero" data-anim="hero">
  <div class="bg"><video autoplay muted loop playsinline preload="metadata" poster="/assets/bg-ceiling.jpg"><source src="/assets/bg-ceiling.webm" type="video/webm"><source src="/assets/bg-ceiling.mp4" type="video/mp4"></video></div>
- <div class="logo" role="img" aria-label="ClaimTract"><img class="shd" src="/assets/ct-shield.png" alt=""><img class="wmk" src="/assets/ct-wordmark.png" alt=""></div>
+ <div class="logo" role="img" aria-label="ClaimTract"><img class="ctlgo" src="/assets/brand/ct-lockup-dark-sm.png" alt="ClaimTract" width="800" height="168"></div>
  <div class="vis"><div class="stage" data-w="270" data-h="450" role="img" aria-label="A homeowner searches: water heater leaking, carpet smells musty. Your page shows up with your name and license number."><span class="ill">Illustration</span>
   <div class="ph sh" aria-hidden="true"><div class="sc"><div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div>
    <div class="sbar"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#5f6368" stroke-width="2.4" fill="none"/><path d="M15 15l6 6" stroke="#5f6368" stroke-width="2.4"/></svg><span class="ty" data-q="water heater leaking, carpet smells musty"></span><i class="car"></i></div>

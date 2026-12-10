@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://claimtract.app/assets/cedric-headshot.jpg">
 <meta property="og:url" content="https://claimtract.app/cedric-moore/card/">
 <link rel="manifest" href="/cedric-moore/card/manifest.json">
-<link rel="apple-touch-icon" href="/assets/app-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cedric Moore">
@@ -53,7 +53,7 @@
     function ini(t) { var w = String(t || '').replace(/,.*$/, '').replace(/\b(PA|Jr\.?|Sr\.?|III|II)\b/g, '').trim().split(/\s+/).filter(Boolean); return ((w[0] || '?').charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : '')).toUpperCase() }
     function svg(t) { var i = ini(t); if (!done[i]) done[i] = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#F5A524"/><text x="50" y="50" dy=".35em" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="' + (i.length > 1 ? 40 : 46) + '" fill="#111111">' + i + '</text></svg>'); return done[i] }
     function fix(i) {
-      if (!i || i.tagName !== 'IMG' || /^data:/.test(i.src) || /assistant|ct-shield|poster|\/card\//.test(i.getAttribute('src') || '')) return;
+      if (!i || i.tagName !== 'IMG' || /^data:/.test(i.src) || /assistant|ct-shield|ct-mark|poster|\/card\//.test(i.getAttribute('src') || '')) return;
       var r = parseFloat(getComputedStyle(i).borderTopLeftRadius) || 0, w = i.getBoundingClientRect().width || parseFloat(i.style.width) || 0;
       if (!(r > 0 && (w === 0 || r >= w * 0.4)) && !/headshot/.test(i.getAttribute('src') || '')) return;
       i.src = svg(i.getAttribute('alt') || nm());
@@ -151,7 +151,7 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#17
 <div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">Cedric Moore, PA</div><div style="font-size:13px;color:#4A5561;margin-top:1px">Licensed Public Insurance Adjuster, FL</div><div style="font-size:13px;color:#17212B;margin-top:1px;font-weight:600">License #{{lic}}</div></div>
 <button onClick="{{credClose}}" aria-label="Close" style="flex:none;width:40px;height:40px;border:0;background:#F1F3F2;border-radius:20px;font-size:15px;color:#17212B;cursor:pointer">&#x2715;</button>
 </div>
-<div style="display:flex;align-items:center;gap:8px;margin-top:10px;background:#F4F7F6;border-radius:9px;padding:7px 9px"><img src="/assets/ct-shield.png" alt="" style="width:18px;height:20px;flex:none"><div style="font-size:13px;line-height:1.35">Cedric sent you this page. A ClaimTract-verified, state-licensed public insurance adjuster.</div></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:10px;background:#F4F7F6;border-radius:9px;padding:7px 9px"><img src="/assets/brand/ct-mark.png" alt="" style="width:20px;height:20px;flex:none"><div style="font-size:13px;line-height:1.35">Cedric sent you this page. A ClaimTract-verified, state-licensed public insurance adjuster.</div></div>
 <a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:40px;margin-top:10px;border:1.5px solid {{cP}};color:{{cP}};border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">Check this license with the State &#x2197;</a>
 <a href="tel:+14075550142" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;margin-top:6px;border:1.5px solid {{cP}};color:{{cP}};border-radius:10px;font-size:13px;font-weight:700;text-decoration:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{cP}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>Call Cedric</a>
 <button onClick="{{credToPa}}" style="width:100%;min-height:40px;margin-top:6px;border:0;background:{{cP}};color:#FFFFFF;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>What is a public adjuster?</button>
@@ -180,7 +180,7 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#17
 <div style="display:flex;flex-direction:column;gap:{{nmGap}};min-width:0">
 <div style="display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0"><span style="font-size:{{nmSize}};font-weight:700">Cedric Moore</span><span style="font-size:13px;color:#9FB0BC;overflow:hidden;text-overflow:ellipsis">FL Lic. #{{lic}}</span></div>
 <a href="#verify" onClick="{{credOpenA}}" style="display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:{{cBd}};border:1px solid {{cA}};color:{{cA}};border-radius:14px;padding:{{bdPad}};font-size:{{bdSize}};font-weight:600;text-decoration:none;white-space:nowrap">
-<img src="/assets/ct-shield.png" alt="ClaimTract verified" style="width:19px;height:21px;display:block;flex:none">
+<img src="/assets/brand/ct-mark-dark.png" alt="ClaimTract verified" style="width:21px;height:21px;display:block;flex:none">
 Public Adjuster</a>
 </div>
 <sc-if value="{{shareBtnOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{openShare}}" aria-label="Share" style="margin-left:auto;flex:none;width:{{call}};height:{{call}};border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"></path><path d="M8 11H5v10h14V11h-3"></path></svg></button></sc-if>
@@ -189,7 +189,7 @@ Public Adjuster</a>
 <sc-if value="{{inChat}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;align-items:center;gap:4px;min-height:36px">
 <button onClick="{{credOpen}}" aria-label="Who sent this" style="display:flex;align-items:center;gap:8px;background:transparent;border:0;padding:4px 2px;color:#FFFFFF;cursor:pointer;min-width:0;min-height:36px">
-<img src="/assets/ct-shield.png" alt="" style="width:22px;height:24px;display:block;flex:none">
+<img src="/assets/brand/ct-mark-dark.png" alt="" style="width:24px;height:24px;display:block;flex:none">
 <span style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Cedric Moore, PA</span>
 </button>
 <button onClick="{{popOut}}" aria-label="Pop out" title="Pop out into its own window" class="ctPopBtn" style="margin-left:auto;flex:none;width:36px;height:36px;border:0;background:transparent;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{cA}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></button>
@@ -222,7 +222,7 @@ Public Adjuster</a>
 <div style="font-size:26px;font-weight:800;color:#FFFFFF;margin-top:14px;line-height:1.15">Cedric Moore</div>
 <div style="font-size:14px;color:#C9D1D9;margin-top:4px;line-height:1.4">Licensed Public Insurance Adjuster · Florida</div>
 <div style="font-size:13px;color:#9FB0BC;margin-top:2px">License #{{lic}}</div>
-<a href="#verify" onClick="{{credOpenA}}" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:{{cBd}};border:1px solid {{cA}};color:{{cA}};border-radius:16px;padding:7px 12px;font-size:13px;font-weight:700;text-decoration:none"><img src="/assets/ct-shield.png" alt="" style="width:19px;height:21px;display:block;flex:none">License verified by ClaimTract &#8250;</a>
+<a href="#verify" onClick="{{credOpenA}}" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:{{cBd}};border:1px solid {{cA}};color:{{cA}};border-radius:16px;padding:7px 12px;font-size:13px;font-weight:700;text-decoration:none"><img src="/assets/brand/ct-mark-dark.png" alt="" style="width:21px;height:21px;display:block;flex:none">License verified by ClaimTract &#8250;</a>
 <a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener" style="display:block;margin-top:10px;font-size:13px;color:#C9D1D9;text-decoration:underline">Check this license with the State &#8599;</a>
 <div style="font-size:13px;color:#9FB0BC;margin-top:16px;line-height:1.45;border-top:1px solid rgba(255,255,255,.12);padding-top:12px">Works for you, not the insurance company.</div>
 </div>

@@ -223,13 +223,13 @@
               '<div class="ctl-tx" style="padding-top:8px">' + esc(p.g) + '</div>' +
               '<div class="ctl-gbtn"><button type="button" data-t="learn">Learn more</button></div></div></div>' +
             /* the app: the last slide is the star (Ezekiel Dec 9) */
-            '<div class="ctl-sl" data-k="app"><div class="ctl-as"><img src="/assets/app-192.png" alt="" width="64" height="64"><small>FOR YOU, THE ADJUSTER</small><h3>These posts write themselves. The app does it.</h3><p>You talk into your phone. The app turns it into pages like this one and the posts that bring homeowners to them.</p><button type="button" class="ctl-asb" data-t="app">See the app that gets you found</button></div></div>' +
+            '<div class="ctl-sl" data-k="app"><div class="ctl-as"><img src="/assets/brand/icon-192.png" alt="" width="64" height="64"><small>FOR YOU, THE ADJUSTER</small><h3>These posts write themselves. The app does it.</h3><p>You talk into your phone. The app turns it into pages like this one and the posts that bring homeowners to them.</p><button type="button" class="ctl-asb" data-t="app">See the app that gets you found</button></div></div>' +
           '</div></div>' +
           '<div class="ctl-nav"><button type="button" class="ar" data-d="-1" aria-label="Previous post">&#8249;</button><div class="ctl-dots"><i class="on"></i><i></i><i></i><i></i></div><button type="button" class="ar" data-d="1" aria-label="Next post">&#8250;</button></div>' +
         '</div>' +
       '</div>' +
       '<div class="ctl-toast">Sample. In your app, this goes out with one tap.</div>' +
-      '<button type="button" class="ctl-pv" aria-label="Open the ClaimTract app"><span class="ctl-ph"><span class="ctl-scr"><img src="/assets/ct-shield.png" alt="" width="220" height="240"><img class="wm" src="/assets/ct-wordmark.png" alt="" width="900" height="96"></span></span></button>' +
+      '<button type="button" class="ctl-pv" aria-label="Open the ClaimTract app"><span class="ctl-ph"><span class="ctl-scr"><img src="/assets/brand/ct-emblem-dark-sm.png" alt="" width="240" height="181"><img class="wm" src="/assets/brand/ct-word-dark.png" alt="ClaimTract" width="600" height="127"></span></span></button>' +
       '<button type="button" class="ctl-lip2"><span>You talk about the claim. The app writes about it. See how.</span><i aria-hidden="true">&#8594;</i></button>';
 
     var trk = sheet.querySelector('.ctl-trk'), tabs = sheet.querySelectorAll('.ctl-tabs button'), dots = sheet.querySelectorAll('.ctl-dots i'), cur = 0;
@@ -451,7 +451,7 @@
         '.ctl-star .ctl-rt::-webkit-scrollbar{display:none}' +
         '.ctl-star .ctl-rc{flex:0 0 176px;scroll-snap-align:start;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#1f242c;border:1px solid rgba(255,255,255,.08);color:#fff;text-decoration:none;transition:border-color .2s}' +
         '.ctl-star .ctl-rc:hover{border-color:rgba(245,165,36,.6)}.ctl-star .ctl-rc:focus-visible{outline:2px solid #F5A524;outline-offset:2px}' +
-        '.ctl-star .ctl-ri{display:block;aspect-ratio:16/9;background:#2a2f38 url(/assets/ct-shield.png) center/26% auto no-repeat}' +
+        '.ctl-star .ctl-ri{display:block;aspect-ratio:16/9;background:#2a2f38 url(/assets/brand/ct-mark-dark.png) center/26% auto no-repeat}' +
         '.ctl-star .ctl-ri.ok{background-size:cover;background-position:center}' +
         '.ctl-star .ctl-rc b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:8px 10px 10px;font:700 13.5px/1.3 Inter,sans-serif;min-height:2.6em}' +
         /* the tiny phone: the same dark bezel, notch and logo screen as the corner phone */
@@ -475,8 +475,8 @@
       document.head.appendChild(s);
     }
     var b = document.createElement('div'); b.className = 'ctl-star';
-    b.innerHTML = '<div class="ctl-sc"><img class="ctl-lg" src="/assets/app-192.png" alt="" width="96" height="96"><div class="ctl-st"><small>FOR YOU, THE ADJUSTER</small><h2>These pages wrote themselves from claims.</h2><p>You talk about the claim. The app writes the pages and the posts that bring homeowners to them.</p><button type="button" class="ctl-cta">See the app that runs it</button></div>' +
-      '<button type="button" class="ctl-sp" aria-label="Open the ClaimTract app"><span class="ctl-ph"><span class="ctl-scr"><img src="/assets/ct-shield.png" alt="" width="220" height="240"><img class="wm" src="/assets/ct-wordmark.png" alt="" width="900" height="96"></span></span></button></div>';
+    b.innerHTML = '<div class="ctl-sc"><img class="ctl-lg" src="/assets/brand/icon-192.png" alt="" width="96" height="96"><div class="ctl-st"><small>FOR YOU, THE ADJUSTER</small><h2>These pages wrote themselves from claims.</h2><p>You talk about the claim. The app writes the pages and the posts that bring homeowners to them.</p><button type="button" class="ctl-cta">See the app that runs it</button></div>' +
+      '<button type="button" class="ctl-sp" aria-label="Open the ClaimTract app"><span class="ctl-ph"><span class="ctl-scr"><img src="/assets/brand/ct-emblem-dark-sm.png" alt="" width="240" height="181"><img class="wm" src="/assets/brand/ct-word-dark.png" alt="ClaimTract" width="600" height="127"></span></span></button></div>';
     b.querySelector('.ctl-cta').addEventListener('click', function () { openTake(); });
     b.querySelector('.ctl-sp').addEventListener('click', function () { openTake(); });
     if (gds) gds.parentNode.insertBefore(b, gds); else sec.parentNode.insertBefore(b, sec.nextSibling);

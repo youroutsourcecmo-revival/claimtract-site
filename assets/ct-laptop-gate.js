@@ -17,11 +17,11 @@
   function build(){
     el = document.createElement('div'); el.id = 'ctlg'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Your ClaimTract app lives on your phone');
     el.innerHTML = '<style>#ctlg{position:fixed;inset:0;z-index:2147483000;background:#0F1115;color:#fff;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif;overflow:auto}' +
-      '#ctlg .c{width:100%;max-width:420px;text-align:center}#ctlg img{width:56px;height:auto;margin:0 auto 4px;display:block}#ctlg .tg{display:block;font:500 12px Inter,system-ui,sans-serif;color:#8A8F99;margin:0 0 14px}#ctlg h1{font:800 24px/1.2 Inter,system-ui,sans-serif;margin:0 0 8px}' +
+      '#ctlg .c{width:100%;max-width:420px;text-align:center}#ctlg img{width:76px;height:auto;margin:0 auto 4px;display:block}#ctlg .tg{display:block;font:500 12px Inter,system-ui,sans-serif;color:#8A8F99;margin:0 0 14px}#ctlg h1{font:800 24px/1.2 Inter,system-ui,sans-serif;margin:0 0 8px}' +
       '#ctlg p{font:500 15px/1.45 Inter,system-ui,sans-serif;color:#A9AEB7;margin:0 0 16px}#ctlg .q{display:inline-block;background:#fff;border-radius:16px;padding:10px;line-height:0}' +
       '#ctlg .u{display:block;font:600 13px Inter,system-ui,sans-serif;color:#A9AEB7;margin:10px 0 22px;letter-spacing:.02em}#ctlg .l{border-top:1px solid #2A2D33;padding-top:18px}' +
       '#ctlg .l b{display:block;font:700 15px/1.4 Inter,system-ui,sans-serif;color:#fff;margin-bottom:12px}#ctlg button{min-height:40px;max-height:40px;padding:0 22px;border:0;border-radius:12px;background:#F5A524;color:#111;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}</style>' +
-      '<div class="c"><img src="/assets/ct-shield.png" alt="ClaimTract"><span class="tg">Turn your claims into content.</span><h1>Your ClaimTract app lives on your phone</h1><p>Scan this with your phone\'s camera to open it there.</p>' +
+      '<div class="c"><img src="/assets/brand/ct-emblem-dark-sm.png" alt="ClaimTract"><span class="tg">The Public Adjuster Visibility System</span><h1>Your ClaimTract app lives on your phone</h1><p>Scan this with your phone\'s camera to open it there.</p>' +
       '<div class="q">' + qr() + '</div><span class="u">claimtract.com/free/app</span>' +
       '<div class="l"><b>Want it on your laptop too? That comes with ClaimTract.</b><button type="button" id="ctlgu">See my price</button></div></div>';
     el.querySelector('#ctlgu').onclick = function(){

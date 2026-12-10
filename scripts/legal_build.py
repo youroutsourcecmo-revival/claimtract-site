@@ -35,7 +35,7 @@ def conv(md,slug,name):
         endl(); para.append(inline(l.strip()))
     flush(); endl()
     nav='<div class="nav">'+''.join('<a href="/%s/"%s>%s</a>'%(s,' style="color:#fff"' if s==slug else '',n) for s,n in DOCS)+'</div>'
-    return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>%s | ClaimTract</title><meta name="robots" content="noindex,nofollow">\n<link rel="icon" href="/favicon.ico" sizes="any">\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">\n<style>%s</style></head>\n<body><div class="w">\n%s\n%s\n</div></body></html>\n'%(name,CSS,nav,'\n'.join(out))
+    return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>%s | ClaimTract</title><meta name="robots" content="noindex,nofollow">\n<link rel="icon" href="/favicon.ico?v=3" sizes="any">\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">\n<style>%s</style></head>\n<body><div class="w">\n%s\n%s\n</div></body></html>\n'%(name,CSS,nav,'\n'.join(out))
 for slug,name in DOCS:
     md=open(os.path.join(ROOT,'legal',slug+'.md')).read()
     os.makedirs(os.path.join(ROOT,slug),exist_ok=True)

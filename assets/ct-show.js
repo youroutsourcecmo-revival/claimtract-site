@@ -187,7 +187,7 @@ var CSS=`
 @keyframes tp{50%{transform:translateY(-3px)}}
 .s4-ls{position:absolute;left:10px;right:10px;top:122px;display:flex;flex-direction:column;gap:8px}
 .nt{background:rgba(255,255,255,.85);backdrop-filter:blur(6px);border-radius:14px;padding:9px 11px;display:flex;gap:9px;align-items:center;opacity:0;transform:translateY(-14px);transition:all .45s;box-shadow:0 6px 16px rgba(0,0,0,.08)}
-.nt.in{opacity:1;transform:none}.nt i{flex:none;width:26px;height:26px;border-radius:7px;background:#15171C url(/assets/ct-shield.png) center/70% no-repeat}.nt b{display:block;font:800 11.5px Inter;color:#15171C}.nt span{display:block;font:500 10.5px Inter;color:#55585F}
+.nt.in{opacity:1;transform:none}.nt i{flex:none;width:26px;height:26px;border-radius:7px;background:#15171C url(/assets/brand/ct-mark-dark.png) center/70% no-repeat}.nt b{display:block;font:800 11.5px Inter;color:#15171C}.nt span{display:block;font:500 10.5px Inter;color:#55585F}
 @media (prefers-reduced-motion:reduce){.shm *{transition:none!important;animation:none!important}}
 `;
 var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);

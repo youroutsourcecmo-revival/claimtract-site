@@ -23,8 +23,8 @@ function doc(D,slug,O){O=O||{};var CT=root.CTPage&&root.CTPage.CT;if(!CT)throw n
  var url='https://claimtract.app'+base+slug+'/';
  var about=F.ab?esc(F.ab):TK(CT.pillar.why).replace(' in  because',' because');
  var trust='<div class="sec trs ans-trs" id="trust"><div class="pab"><div class="pab-top">'+(photo?'<span class="pab-ph" role="img" aria-label="'+esc(name)+'" style="background-image:url('+esc(photo)+')"></span>':'<span class="pab-ph">'+ini+'</span>')+
-  '<div class="pab-id"><span class="pab-nm">'+esc(name)+'</span><small>Licensed Public Adjuster &middot; '+esc(city)+', '+esc(st)+'</small><span class="pab-bd'+(D.verified?' ok':'')+'"><img src="/assets/ct-shield.png" alt="">'+(D.verified?'License verified &#10003;':'Licensed public adjuster')+'</span></div><a class="pab-call" href="'+tel+'" aria-label="Call '+esc(fn)+'">&#128222;</a></div>'+
-  (D.verified?'<div class="pab-ok"><img src="/assets/ct-shield.png" alt="">License active &middot; last verified '+esc(D.verifiedOn||'')+'</div>':'')+
+  '<div class="pab-id"><span class="pab-nm">'+esc(name)+'</span><small>Licensed Public Adjuster &middot; '+esc(city)+', '+esc(st)+'</small><span class="pab-bd'+(D.verified?' ok':'')+'"><img src="/assets/brand/ct-mark-dark.png" alt="">'+(D.verified?'License verified &#10003;':'Licensed public adjuster')+'</span></div><a class="pab-call" href="'+tel+'" aria-label="Call '+esc(fn)+'">&#128222;</a></div>'+
+  (D.verified?'<div class="pab-ok"><img src="/assets/brand/ct-mark-dark.png" alt="">License active &middot; last verified '+esc(D.verifiedOn||'')+'</div>':'')+
   '<div class="pab-ab"><h3>About '+esc(fn)+'</h3><p>'+about+'</p></div>'+
   '<div class="pab-g"><div><i>LICENSE #</i><b>'+(esc(lic)||'&mdash;')+'</b></div>'+(F.lsy?'<div><i>LICENSED SINCE</i><b>'+esc(F.lsy)+'</b></div>':'')+'<div><i>LICENSE TYPE</i><b>'+esc(lt)+'</b></div><div><i>LICENSED IN</i><b>'+esc(STN[st]||st)+'</b></div></div>'+
   '<div class="pab-x">'+((S.spec||[]).length?'<i>SERVICES</i><div>'+chips(S.spec)+'</div>':'')+(areas.length?'<i>SERVES</i><div>'+chips(areas)+'</div>':'')+(langs.length?'<i>SPEAKS</i><div>'+chips(langs)+'</div>':'')+'</div>'+
@@ -49,7 +49,7 @@ function doc(D,slug,O){O=O||{};var CT=root.CTPage&&root.CTPage.CT;if(!CT)throw n
  var top='<div class="nv"><div class="nm"><a href="'+base+'" style="color:inherit;text-decoration:none">'+esc(name)+'</a></div><a class="call" href="'+tel+'">&#128222; Call '+esc(fn)+'</a></div>';
  var title=TK(a.title)+' | '+esc(name)+', Public Adjuster',desc=TK(a.short).slice(0,155);
  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="description" content="'+desc+'">'+
-  '<meta name="robots" content="'+(O.index?'index,follow':'noindex,follow')+'"><link rel="canonical" href="'+url+'"><link rel="icon" href="/favicon.ico">'+
+  '<meta name="robots" content="'+(O.index?'index,follow':'noindex,follow')+'"><link rel="canonical" href="'+url+'"><link rel="icon" href="/favicon.ico?v=3">'+
   '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/ct-page.css?v=1209dn"><link rel="stylesheet" href="/assets/ct-answer.css">'+(O.head||'')+'</head><body>'+(O.top||'')+
   '<div class="pv '+esc(S.tpl||'paper')+' ans">'+top+hero+trust+art+faq+rel+share+foot+'</div>'+
   /* in-article check cards (ct-starters.js): the writer's checks for this article, D.qc[slug] (or a.qc / an array in D.qc) */

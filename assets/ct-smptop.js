@@ -51,7 +51,7 @@
     if (a && !a._smp) { a._smp = 1; a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey) return; openApp(e, a.href); }); }
     var pv = document.querySelector('.smp~.pv') || document.querySelector('.pv'); if (!pv || pv.querySelector('.smpk')) return;
     var k = document.createElement('div'); k.className = 'smpk';
-    k.innerHTML = '<button type="button" class="smpk-b" aria-label="Open the ClaimTract app"><span class="smpk-p"><span class="smpk-s"><img src="/assets/ct-shield.png" alt="" width="220" height="240"><img class="wm" src="/assets/ct-wordmark.png" alt="" width="900" height="96"></span></span></button>';
+    k.innerHTML = '<button type="button" class="smpk-b" aria-label="Open the ClaimTract app"><span class="smpk-p"><span class="smpk-s"><img src="/assets/brand/ct-emblem-dark-sm.png" alt="" width="240" height="181"><img class="wm" src="/assets/brand/ct-word-dark.png" alt="ClaimTract" width="600" height="127"></span></span></button>';
     k.querySelector('button').addEventListener('click', function (e) { openApp(e, a ? a.href : '/free/'); });
     pv.appendChild(k);
   }
