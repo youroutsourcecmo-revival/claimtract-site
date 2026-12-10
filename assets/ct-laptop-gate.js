@@ -23,7 +23,7 @@
       '#ctlg .l b{display:block;font:700 15px/1.4 Inter,system-ui,sans-serif;color:#fff;margin-bottom:12px}#ctlg button{min-height:40px;max-height:40px;padding:0 22px;border:0;border-radius:12px;background:#F5A524;color:#111;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}</style>' +
       '<div class="c"><img src="/assets/ct-shield.png" alt="ClaimTract"><span class="tg">Turn your claims into content.</span><h1>Your ClaimTract app lives on your phone</h1><p>Scan this with your phone\'s camera to open it there.</p>' +
       '<div class="q">' + qr() + '</div><span class="u">claimtract.com/free/app</span>' +
-      '<div class="l"><b>Want it on your laptop too? That comes with ClaimTract.</b><button type="button" id="ctlgu">Upgrade</button></div></div>';
+      '<div class="l"><b>Want it on your laptop too? That comes with ClaimTract.</b><button type="button" id="ctlgu">See my price</button></div></div>';
     el.querySelector('#ctlgu').onclick = function(){
       try { if (typeof window.__ctUpgrade === 'function') { upg = true; el.style.display = 'none'; window.__ctUpgrade(); return; } } catch (e) { /* fall through */ }
       location.href = '/free/walk/?app=1';

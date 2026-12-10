@@ -117,7 +117,7 @@
 
   /* Referral Share button: same share sheet the app uses elsewhere; falls back to copying the link. Never opens the card behind it. */
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-act="refshare"]');if(!b)return;e.preventDefault();e.stopPropagation();
-    var url='https://claimtract.com/r/cedric',txt='I use ClaimTract to keep my website growing so homeowners find me. Get your own freemium website here:';
+    var url='https://claimtract.com/r/cedric',txt='I use ClaimTract to keep my website growing so homeowners find me. See how it works:';
     function copied(){if(typeof toast==='function')toast('Link copied','Paste it to every public adjuster you know.');b.lastChild.textContent='Copied';setTimeout(function(){b.lastChild.textContent='Share'},2200)}
     function copy(){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt+' '+url).then(copied,copied);return}}catch(x){}copied()}
     if(navigator.share){navigator.share({title:'ClaimTract',text:txt,url:url}).catch(function(x){if(!x||x.name!=='AbortError')copy()})}else copy()},true);

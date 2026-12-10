@@ -53,7 +53,7 @@
      maker to window.__ctSoonSmp[tab]: it returns sample data when the real answer is empty, or nothing. Buttons on a sample tab save and send nothing. */
   var SMP = window.__ctSoonSmp = window.__ctSoonSmp || {};
   function smpOn() { return !!(window.ctSample && window.ctSample.on(true)); }
-  function isPro() { try { var p = window.__ct.state().plan; return !!p && p !== 'free' && p !== 'trial'; } catch (e) { return false; } }
+  function isPro() { try { var p = window.__ct.state().plan; return !!p && p !== 'free'; } catch (e) { return false; } }
   function iso(h) { return new Date(Date.now() - h * 36e5).toISOString(); }
   window.__ctSoonIso = iso;
   function proOf(j) { return j.pro != null ? j.pro : isPro(); }
@@ -103,7 +103,7 @@
   }
   // helpers every tab uses
   function head(title, helpKey, helpText) { return '<div class="hd"><h2>' + esc(title) + '</h2>' + (helpText ? '<button class="q" data-sx-q="' + helpKey + '" aria-label="Help: ' + esc(title) + '">?</button>' : '') + '</div>' + (helpText && S.q === helpKey ? '<p class="mu">' + esc(helpText) + '</p>' : ''); }
-  function lockCard(txt) { return '<div class="card lock">' + head('Pro', 'lock', txt) + '<div class="row2"><button class="go" data-sx="up">See Pro</button></div></div>'; }
+  function lockCard(txt) { return '<div class="card lock">' + head('Switching on', 'lock', txt) + '<div class="row2"><button class="go" data-sx="up">See my price</button></div></div>'; }
   function tile(n, l) { return '<div class="card"><b data-user>' + esc(n) + '</b><span>' + esc(l) + '</span></div>'; }
   function noData(j) { return '<div class="card"><p class="warn" data-user>' + esc((j && j.error) || 'Could not load') + '</p><div class="row2"><button data-sx="retry">Retry</button></div></div>'; }
   function row(b, small, extra, go) { return '<div class="r"' + (go ? ' data-sx="' + go + '" style="cursor:pointer"' : '') + '><div><b data-user>' + esc(b) + '</b>' + (small ? '<small data-user>' + esc(small) + '</small>' : '') + '</div>' + (extra || '') + '</div>'; }
@@ -129,7 +129,7 @@
       rows.push(['Links', (j.links && j.links.n || 0) + ' links, ' + (j.links && j.links.c || 0) + ' opens', 'links']);
       rows.push(['Report', j.last_report ? j.last_report.headline : 'Monday morning', 'weekly']);
       rows.push(['Course', 'Lessons and progress', 'course']);
-    } else rows.push(['Pro', 'Pages, towns, follow-ups', 'up']);
+    } else rows.push(['Your system', 'Pages, towns, follow-ups', 'up']);
     h += '<div class="card">' + head('Overview', 'glance', 'Everything in one view. Tap a row to open it. Views never ring your phone.') + rows.filter(function (r) { return r[2] !== 'follow' && r[2] !== 'clients' && r[2] !== 'pages' && r[2] !== 'course' || TABS.some(function (x) { return x[0] === r[2]; }); }).map(function (r) { return rowL(r[0], r[1], r[2]); }).join('') + '</div>';
     return h + '<p class="mu" data-user>Alerts waiting: ' + (j.unseen_alerts || 0) + '</p>';
   };

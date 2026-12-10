@@ -45,7 +45,7 @@
     h += '<div class="seg msf">' + [['all', 'All'], ['people', 'My People' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]].map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
     h += filterRow();
     var R = rows();
-    if (!pro) return h.replace(/<div class="seg msf">[\s\S]*$/, '') + '<div class="card" style="padding:14px;text-align:center"><b style="font-size:13px">See every homeowner by name</b><p style="font-size:11px;color:var(--mu);margin:6px 0 10px;line-height:1.45">On freemium you see that someone is talking with your assistant. Pro shows who, the whole conversation, and lets you answer from here.</p><button class="cta" data-go="plans">See Pro</button></div>';
+    if (!pro) return h.replace(/<div class="seg msf">[\s\S]*$/, '') + '<div class="card" style="padding:14px;text-align:center"><b style="font-size:13px">See every homeowner by name</b><p style="font-size:11px;color:var(--mu);margin:6px 0 10px;line-height:1.45">We&rsquo;re switching on your conversations. Soon you&rsquo;ll see who it is, the whole conversation, and answer from here.</p><button class="cta" data-back>Back</button></div>';
     if (list === null) h += '<p class="mse">Loading...</p>';
     else if (tf && real() && !tfIds && (list || []).some(function (t) { return !t._s; })) h += '<p class="mse">Finding everyone tagged ' + esc(tf) + '...</p>';
     else if (!R.length) h += '<p class="mse">' + (tf ? 'Nobody here is tagged ' + esc(tf) + (filt !== 'all' || q ? ' with this filter' : '') + '.' : q ? 'Nothing matches "' + esc(q) + '".' : filt === 'clients' ? 'Tap Move to Clients inside any conversation and that person shows here.' : 'When a homeowner talks to your assistant, the conversation lands here.') + '</p>';
@@ -286,13 +286,13 @@
     function go() {
       var h = window.ctToonEsther({ clips: CALLS, voice: CALLS_VO, side: 'left', label: 'Pro calls' });
       /* Dec 9: her explainer links to the "Your own business number" screen (assets/ct-telnyx.js) */
-      if (h && h.el && window.ctTelnyx) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '&#128081; Your own business number'; b.style.cssText = 'position:absolute;right:4px;bottom:60px;z-index:3;min-height:42px;border:0;border-radius:99px;background:#F5A524;color:#111;font:800 13px Inter,system-ui,sans-serif;padding:0 16px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)'; b.addEventListener('click', function (e) { e.stopPropagation(); try { h.stop(); } catch (_) {} window.ctTelnyx.open(); }); h.el.appendChild(b); }
+      if (h && h.el && window.ctTelnyx) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = 'Your own business number'; b.style.cssText = 'position:absolute;right:4px;bottom:60px;z-index:3;min-height:42px;border:0;border-radius:99px;background:#F5A524;color:#111;font:800 13px Inter,system-ui,sans-serif;padding:0 16px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)'; b.addEventListener('click', function (e) { e.stopPropagation(); try { h.stop(); } catch (_) {} window.ctTelnyx.open(); }); h.el.appendChild(b); }
     }
     if (window.ctToonEsther) go(); else { var sc = document.createElement('script'); sc.src = '/assets/ct-toonesther.js?v=2'; sc.onload = go; document.head.appendChild(sc); }
   }
   function proLock() { var p = st().plan; return p === 'free' || p === 'freemium' || !p && !real(); }
   /* Ezekiel Dec 9 14:44: the crown marks a Pro feature for everyone, Pro users included */
-  function crown() { return '<em class="mtcr" aria-hidden="true">&#128081;</em>'; }
+  function crown() { return ''; }
   (function () { var c = document.createElement('style'); c.textContent = '.mtcall{position:relative}.mtcr{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:13px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4));pointer-events:none}'; document.head.appendChild(c); })();
   /* Contact tags (Ezekiel Dec 9): a small "Tags" chip under the name in a conversation opens a sheet with every tag on this
      person: tags added for him (carrier, documents, contractor chosen, damage, stage, town) can be unchecked to hide them here,
@@ -458,7 +458,7 @@
     if (t.dataset.msclient) {
       var x = list.filter(function (y) { return y.id === t.dataset.msclient; })[0]; if (!x) return;
       if (!real()) { x.kind = 'client'; return refresh(); }
-      raw('POST', '/api/app/messages/' + encodeURIComponent(x.id) + '/client', { signed: true }).then(function (j) { if (j.ok) { x.kind = 'client'; note = ''; } else note = j._s === 403 ? 'Moving people to Clients is part of Pro.' : 'That didn\'t save. Try again.'; refresh(); });
+      raw('POST', '/api/app/messages/' + encodeURIComponent(x.id) + '/client', { signed: true }).then(function (j) { if (j.ok) { x.kind = 'client'; note = ''; } else note = j._s === 403 ? 'That isn\'t switched on for your account yet.' : 'That didn\'t save. Try again.'; refresh(); });
       return;
     }
     if (t.dataset.mpick) { e.stopPropagation(); if (pickDone) return; var k = t.dataset.mpick; pickSel[k] = !pickSel[k]; return refresh(); }
@@ -491,7 +491,7 @@
       var add = function () { th.msgs = th.msgs || []; th.msgs.push(['c', v]); th.last = 'You: ' + v; th.at = 'Now'; note = ''; refresh(); };
       if (!real()) return add();
       t.disabled = true;
-      raw('POST', '/api/app/messages/' + encodeURIComponent(th.id), { text: v }).then(function (j) { if (j.ok) return add(); t.disabled = false; note = j._s === 409 ? (th.name.split(' ')[0] + ' left the chat and has no claim binder yet' + (j.phone ? '. Call ' + j.phone + '.' : '.')) : j._s === 403 ? 'Answering from here is part of Pro.' : 'Not sent. Check your connection and try again.'; refresh(); });
+      raw('POST', '/api/app/messages/' + encodeURIComponent(th.id), { text: v }).then(function (j) { if (j.ok) return add(); t.disabled = false; note = j._s === 409 ? (th.name.split(' ')[0] + ' left the chat and has no claim binder yet' + (j.phone ? '. Call ' + j.phone + '.' : '.')) : j._s === 403 ? 'Answering from here isn\'t switched on for your account yet.' : 'Not sent. Check your connection and try again.'; refresh(); });
       return;
     }
   }, true);

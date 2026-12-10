@@ -72,7 +72,7 @@
     var cb = LN.callbacks || [];
     if (cb.length) h += cb.map(function (c) { return '<div class="lncb"><div class="lntx"><b>Call back' + (c.who ? ': ' + esc(c.who) : '') + '</b><small>' + esc(c.phone || 'She asked for you; her number comes when she leaves it') + ' · asked ' + ago(c.mins) + (c.reminded ? ' · reminded at 8 a.m.' : '') + '</small></div>' + (c.phone ? '<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, '')) + '">Call</a>' : '') + '<button data-lncb="' + esc(c.sid) + '">Called back</button></div>'; }).join('');
     if (smp && window.ctSample) h += '<div class="lne">' + sg + 'A sample homeowner so you can see how it works. ' + window.ctSample.what() + '</div>';
-    if (!pro) h += '<div class="lnp"><span>On Pro you see who it is, everything she did, and you can join her chat.</span><button data-lnup aria-label="See Pro">&#128081;</button></div>';
+    
     el.innerHTML = h + '</div>';
   }
   function load() {

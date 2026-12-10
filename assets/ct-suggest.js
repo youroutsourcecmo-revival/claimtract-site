@@ -3,12 +3,12 @@
 (function(){
  'use strict';
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- function isPro(){try{return !(typeof plan==='undefined'||plan==='free'||plan==='trial')||!!(window.ME&&ME.adjuster&&ME.adjuster.founder)}catch(e){return false}}
+ function isPro(){try{return !(typeof plan==='undefined'||plan==='free')||!!(window.ME&&ME.adjuster&&ME.adjuster.founder)}catch(e){return false}}
  function sheet(html){var o=document.createElement('div');o.className='ctsg';o.style.cssText='position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center';
   o.innerHTML='<div style="background:#fff;color:#111;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));font:14px/1.45 Inter,system-ui;max-height:85vh;overflow:auto">'+html+'</div>';
   o.addEventListener('click',function(e){if(e.target===o||e.target.closest('[data-x]'))o.remove()});document.body.appendChild(o);return o}
  window.ctSuggest=function(key,label,cur){
-  if(!isPro()){var u=sheet('<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:16px">&#128081; Help shape ClaimTract</b><button data-x style="border:0;background:none;font-size:22px;min-width:40px;min-height:40px">&times;</button></div><p style="margin:6px 0 12px">Pro members and founders suggest better words for scripts like this one. When we use yours, every adjuster sees your name under it.</p><button data-up style="width:100%;min-height:44px;border:0;border-radius:99px;background:#F5A524;font:700 15px Inter">See Pro</button>');
+  if(!isPro()){var u=sheet('<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:16px">Help shape ClaimTract</b><button data-x style="border:0;background:none;font-size:22px;min-width:40px;min-height:40px">&times;</button></div><p style="margin:6px 0 12px">Adjusters on ClaimTract suggest better words for scripts like this one. When we use yours, every adjuster sees your name under it.</p><button data-up style="width:100%;min-height:44px;border:0;border-radius:99px;background:#F5A524;font:700 15px Inter">See my price</button>');
    u.querySelector('[data-up]').onclick=function(){u.remove();try{if(typeof go==='function')go('plans');else location.hash='plans'}catch(e){}};return}
   var o=sheet('<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:16px">Suggest better words</b><button data-x style="border:0;background:none;font-size:22px;min-width:40px;min-height:40px">&times;</button></div>'+
    '<small style="color:#666">'+esc(label||key)+'</small>'+(cur?'<p style="margin:8px 0;padding:8px 10px;background:#f6f4ef;border-radius:10px;font-size:13px">'+esc(cur)+'</p>':'')+
@@ -28,7 +28,7 @@
  window.ctSuggestCredit=function(key,el){fetch('/api/app/suggest/credits?key='+encodeURIComponent(key),{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){if(j&&j.by){var s=document.createElement('small');s.style.cssText='display:block;color:#8a7a52;font-size:12px;margin-top:2px';s.textContent='Words by '+j.by+(j.founder?', Founder':'');el.parentNode.insertBefore(s,el.nextSibling)}}).catch(function(){})};
  /* hook the "Your message videos" sheet */
  new MutationObserver(function(){var c=document.getElementById('cvs');if(!c||c.__sg)return;c.__sg=1;
-  c.querySelectorAll('[data-cvi]').forEach(function(r){var k=r.getAttribute('data-cvi'),t=(r.querySelector('b')||{}).textContent||k,a=document.createElement('button');a.type='button';a.textContent=(isPro()?'':'👑 ')+'Suggest better words';
+  c.querySelectorAll('[data-cvi]').forEach(function(r){var k=r.getAttribute('data-cvi'),t=(r.querySelector('b')||{}).textContent||k,a=document.createElement('button');a.type='button';a.textContent='Suggest better words';
    a.style.cssText='display:block;margin:2px 0 8px 2px;border:0;background:none;color:#b27a00;font:600 12px Inter;min-height:32px;cursor:pointer;padding:0';
    a.onclick=function(e){e.stopPropagation();window.ctSuggest('card:'+k,t)};r.parentNode.insertBefore(a,r.nextSibling);window.ctSuggestCredit('card:'+k,a)})}).observe(document.body,{childList:true,subtree:true});
 })();

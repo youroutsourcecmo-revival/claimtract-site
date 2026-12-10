@@ -19,7 +19,7 @@
   var site = window.__ctSite || {};
   /* TODO(server): the live page renderer passes data-starters="1" (ct-page.js / ct-answer.js read D.starters, D.plan or O.starters)
      once the server sends the adjuster's plan. Until then real pages stay off unless one of these is set. */
-  var PRO = SAMPLE || D.plan === 'pro' || D.starters === '1' || site.starters === true || site.plan === 'pro';
+  var PRO = SAMPLE || (!!D.plan && D.plan !== 'free') || D.starters === '1' || site.starters === true || site.plan === 'pro';
   if (!PRO) return;
 
   /* ---------- the four checks (questions only; no opinions; "mold" is allowed in the checks since Dec 9) ---------- */
@@ -660,7 +660,7 @@
       var items = P.map(function (x) { return { q: x.q, said: x.said, section: x.section }; }).concat([{ q: CLOSE_Q[AUD], said: adj ? '' : CLOSE_SAID, section: 'Before you go', cl: 1 }]);
       var ph = String(H.getAttribute('data-phone') || '').replace(/\D/g, ''); if (ph.length === 10) ph = '1' + ph;
       var who = FIRST === 'your adjuster' ? '' : ' ' + FIRST;
-      var ft = adj ? '<a class="ctlpc-go g" href="' + esc(buildHref()) + '" target="_top" data-build>Build my freemium site</a>'
+      var ft = adj ? '<a class="ctlpc-go g" href="' + esc(buildHref()) + '" target="_top" data-build>Build my system</a>'
         : (ph ? '<a class="ctlpc-go" href="tel:+' + ph + '">Call' + esc(who) + '</a><a class="ctlpc-go g" href="sms:+' + ph + '">Text' + esc(who) + '</a>' : '');
       card = document.createElement('section'); card.className = 'ctlpc'; card.setAttribute('aria-label', 'Before you go');
       card.innerHTML = '<h3 class="ctlpc-t">Before you go</h3><p class="ctlpc-s">' + (adj ? 'Check any that are true for you.' : 'Check any that are true for your home. ' + esc(A.name) + ' will ask what happened.') + '</p>' +

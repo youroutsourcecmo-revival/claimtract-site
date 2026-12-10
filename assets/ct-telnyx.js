@@ -61,7 +61,7 @@
     voice_assign_failed: 'Telnyx stopped halfway. Tap Connect this number again and it picks up where it left off.',
     messaging_assign_failed: 'Telnyx stopped halfway. Tap Connect this number again and it picks up where it left off.',
     not_attached: 'Pick your number and connect it first (step 4).',
-    pro_only: 'Your own business number comes with Pro.',
+    pro_only: 'Your own business number isn\'t switched on for your account yet.',
     owner_only: 'Only the account owner can connect the business number.'
   };
   function errText(j) {
@@ -120,7 +120,7 @@
     if (!S.sample) return '';
     var lock = !real() ? freemium() : true;
     return '<div class="tx-ex" style="padding:8px 12px"><span class="tx-smp">SAMPLE</span><small style="display:inline">Made-up numbers so you can try every step. Nothing reaches Telnyx.</small>' +
-      (lock ? ' <button type="button" class="tx-lk" data-tx="up">&#128081; See Pro</button>' : '') + '</div>';
+      (lock ? ' <button type="button" class="tx-lk" data-tx="up">See my price</button>' : '') + '</div>';
   }
   function recBlock() {
     var on = S.s && S.s.recording === 'on';
@@ -188,9 +188,9 @@
     var body = '', y = el.querySelector('.tx-tc') ? el.querySelector('.tx-tc').scrollTop : 0;
     if (S.mode === 'load') body = head() + '<div class="tx-st"><small class="tx-sm">Checking your number...</small></div>';
     else if (S.mode === 'locked') body = head() +
-      '<div class="tx-st"><div class="tx-sh"><b><em class="tx-cr">&#128081;</em> Pro adds your own business number</b></div>' +
+      '<div class="tx-st"><div class="tx-sh"><b>Your own business number</b></div>' +
       '<div class="tx-ck">&#10003; One number for homeowners and carriers, in your own area code</div><div class="tx-ck">&#10003; Calls ring your phone, texts land in Messages</div><div class="tx-ck">&#10003; Every conversation filed in the homeowner\'s claim binder</div><div class="tx-ck">&#10003; Sophia turns carrier calls into new pages, waiting for your thumb</div>' +
-      btn('up', '&#128081; See Pro') + btn('try', 'Try the sample', 'g') + '</div>';
+      btn('up', 'See my price') + btn('try', 'Try the sample', 'g') + '</div>';
     else if (S.mode === 'soon') body = head() + '<div class="tx-st"><div class="tx-sh"><b>Connecting your number opens with the next update</b></div><small class="tx-sm">Everything here is ready on your side. You can sign up with Telnyx and buy your local number now, so it\'s waiting.</small><a class="tx-bt" href="' + SIGNUP + '" target="_blank" rel="noopener">Open Telnyx sign-up &#8599;</a>' + btn('try', 'Try the sample', 'g') + btn('retry', busyL('retry', 'Check again', 'Checking...'), 'g') + '</div>';
     else if (S.mode === 'owner') body = head() + '<div class="tx-st"><div class="tx-sh"><b>Only the account owner can do this</b></div><small class="tx-sm">Ask the person who owns this ClaimTract account to connect the business number.</small>' + btn('close', 'Got it', 'g') + '</div>';
     else if (S.mode === 'fail') body = head() + '<div class="tx-st"><div class="tx-er" role="alert">' + esc(S.err) + '</div>' + btn('retry', busyL('retry', 'Try again', 'Checking...')) + btn('close', 'Close', 'g') + '</div>';
@@ -198,7 +198,7 @@
       body = sampleBar() + head() + (S.s && S.s.webhook === 'attached' && !S.changing ? connectedHtml() : stepsHtml()) + recBlock() + advBlock();
       if (S.changing) body = body.replace('<div class="tx-sh"><i>4</i><b>Pick your number</b></div>', '<div class="tx-sh"><i>4</i><b>Pick your number</b></div><button type="button" class="tx-lk" data-tx="nochange">Keep ' + esc(fmt(S.s.number)) + '</button>');
     }
-    el.innerHTML = '<div class="tx-tb" role="dialog" aria-modal="true" aria-label="Your own business number"><div class="tx-th"><b><em class="tx-cr">&#128081;</em> Your own business number</b><button type="button" class="tx-x" data-tx="close" aria-label="Close">&times;</button></div><div class="tx-tc">' + body + '</div></div>';
+    el.innerHTML = '<div class="tx-tb" role="dialog" aria-modal="true" aria-label="Your own business number"><div class="tx-th"><b>Your own business number</b><button type="button" class="tx-x" data-tx="close" aria-label="Close">&times;</button></div><div class="tx-tc">' + body + '</div></div>';
     var tc = el.querySelector('.tx-tc'); if (tc) tc.scrollTop = y;
     /* an error or a confirmation always shows on screen, never below the fold */
     var fb = tc && (S.err || S.msg || S.conf || S.test) && tc.querySelector('.tx-er,.tx-ok');
@@ -329,7 +329,7 @@
   window.ctTelnyx = { open: open, close: close };
 
   /* Entry: a row at the bottom of "When you take calls" (the phone settings screen) */
-  function rowHtml() { return '<button type="button" class="tnx-row" data-tnxopen="1"><em class="tx-cr" style="font-style:normal;font-size:18px">&#128081;</em><span><b>Your own business number</b><small>Homeowners and carriers call one number. It rings your phone.</small></span><b aria-hidden="true">&#8250;</b></button>'; }
+  function rowHtml() { return '<button type="button" class="tnx-row" data-tnxopen="1"><em class="tx-cr" style="font-style:normal;font-size:18px">&#128222;</em><span><b>Your own business number</b><small>Homeowners and carriers call one number. It rings your phone.</small></span><b aria-hidden="true">&#8250;</b></button>'; }
   function inject() {
     var v = document.querySelectorAll('.view[data-v=callwin] .scr');
     for (var i = 0; i < v.length; i++) if (!v[i].querySelector('[data-tnxopen]')) { addCss(); v[i].insertAdjacentHTML('beforeend', rowHtml()); }

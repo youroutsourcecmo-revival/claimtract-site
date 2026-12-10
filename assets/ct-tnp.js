@@ -9,7 +9,7 @@
   function real() { try { return !!(window.__ct && window.__ct.api) && !/[?&]demo=/.test(location.search) && window.top === window.self; } catch (e) { return false; } }
   function api(m, u, b) { return window.__ct.api(m, u, b); }
   function st() { try { return window.__ct.state(); } catch (e) { return {}; } }
-  function isPro() { var s = st(); return !!s && s.plan && s.plan !== 'free' && s.plan !== 'trial'; }
+  function isPro() { var s = st(); return !!s && s.plan && s.plan !== 'free'; }
   function upgrade() { try { if (typeof window.__ctUpgrade === 'function') window.__ctUpgrade(); else window.__ct.go('plans'); } catch (e) {} }
   function hx(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -55,10 +55,10 @@
   /* ---------- card on Home ---------- */
   function paintCard(w) {
     var pro = isPro();
-    var rows = [['pipe', 'Leads pipeline', 'Every lead, new to won' + (pro ? '' : ' (Pro)'), S.fu ? '<i>' + S.fu + ' to follow up</i>' : ''],
+    var rows = [['pipe', 'Leads pipeline', 'Every lead, new to won' + '', S.fu ? '<i>' + S.fu + ' to follow up</i>' : ''],
       ['lib', 'Knowledge library', pro ? 'Every lesson open' : 'A new lesson weekly', ''],
-      ['rem', 'Homeowner reminders', 'Opt-in, who is due' + (pro ? '' : ' (Pro)'), S.due ? '<i>' + S.due + ' due</i>' : ''],
-      ['web', 'Your other websites', 'Assistant and form' + (pro ? '' : ' (Pro)'), '']];
+      ['rem', 'Homeowner reminders', 'Opt-in, who is due' + '', S.due ? '<i>' + S.due + ' due</i>' : ''],
+      ['web', 'Your other websites', 'Assistant and form' + '', '']];
     w.innerHTML = '<b style="font-size:13px;display:block;margin-bottom:2px">Your toolbox</b>' + rows.map(function (r) { return '<div class="rw" data-tnp="' + r[0] + '"><div style="flex:1;min-width:0"><b>' + r[1] + '</b><small>' + r[2] + '</small></div>' + r[3] + '<span style="color:var(--mu,#999)">&rsaquo;</span></div>'; }).join('');
   }
   setInterval(function () {
@@ -124,7 +124,7 @@
     api('GET', '/api/app/library').then(function (j) {
       if (!j || !j.ok) { shell('lib', '', '<p class="s">' + hx((j && j.error) || 'Could not load') + '</p>'); return; }
       S.lib = j;
-      var sub = (j.pro ? 'Every lesson is open.' : (j.free_left ? 'You have one new lesson to open this week.' : 'You have used this week\'s lesson. A new one opens Monday, or Pro opens them all.')) + ' Ezekiel reads every answer to the first-year question at the bottom.';
+      var sub = (j.pro ? 'Every lesson is open.' : (j.free_left ? 'You have one new lesson to open this week.' : 'You have used this week\'s lesson. A new one opens Monday.')) + ' Ezekiel reads every answer to the first-year question at the bottom.';
       j.lessons = j.lessons || []; j.question = j.question || {};
       var h = j.lessons.map(function (l) {
         var stt = l.open ? (l.read ? 'Read' : 'Open') : (j.pro ? '' : 'Locked');

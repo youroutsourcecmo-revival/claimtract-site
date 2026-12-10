@@ -7,7 +7,7 @@
   'use strict';
   function real() { try { return !!(window.__ct && window.__ct.api) && !/[?&]demo=/.test(location.search) && window.top === window.self; } catch (e) { return false; } }
   function plan() { try { var st = window.__ct.state(), m = st.ME; return (m && m.plan) || (!st.R && st.plan) || (typeof window.plan === 'string' && !m ? window.plan : '') || 'free'; } catch (e) { return 'free'; } }
-  function isPro() { var p = plan(); return p === 'pro' || p === 'founder' || p === 'plus'; }
+  function isPro() { var p = plan(); return p !== 'free'; }
   function upgrade() { try { if (typeof window.__ctUpgrade === 'function') window.__ctUpgrade(); else window.__ct.go('plans'); } catch (e) {} }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function chips(t) { return esc(t).replace(/\[(name|address|phone|email|number|date|link)\]/g, '<i class="cxr">removed</i>'); }
@@ -297,7 +297,7 @@
   function guessKind(l) { l = String(l || '').toLowerCase(); var k = ['roof', 'water', 'wind', 'hurricane', 'fire', 'mold', 'flood', 'lightning', 'theft']; for (var i = 0; i < k.length; i++) if (l.indexOf(k[i]) >= 0) return k[i]; return /leak|pipe|plumb/.test(l) ? 'plumbing leak' : ''; }
   /* in a SAMPLE binder's flow, anything that would write or send is a toast (ct-samples.js guards [data-smprow]); reading, tabs and Back stay live */
   function btn(o) { o = o || {}; var pro = isPro();
-    return '<button type="button" class="ctcc" data-ctcontent data-smpok data-bid="' + esc(o.id) + '" data-bfirst="' + esc(o.first || '') + '" data-blabel="' + esc(o.label || '') + '" data-btown="' + esc(o.town || '') + '"' + (o.sample ? ' data-bsmp="1"' : '') + '>Turn this claim into content' + (pro ? '' : ' <span class="ctccr" aria-label="Pro">&#128081;</span>') + '</button>'; }
+    return '<button type="button" class="ctcc" data-ctcontent data-smpok data-bid="' + esc(o.id) + '" data-bfirst="' + esc(o.first || '') + '" data-blabel="' + esc(o.label || '') + '" data-btown="' + esc(o.town || '') + '"' + (o.sample ? ' data-bsmp="1"' : '') + '>Turn this claim into content' + '' + '</button>'; }
   var css2 = document.createElement('style');
   css2.textContent = '#cex{--bg:#F6F6F2;--tx:#111;--cd:#fff;--ln:#E6E6E0;--mu:#6B6F78;background:#F6F6F2;color:#111}#cex .cxx,#cex .cxh b{color:#111}#cex .cxs{position:static;inset:auto;z-index:auto;display:inline-block}' + /* another screen's .cxs is a full-screen layer; keep the status pills small */
     '.ctcc{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin:8px 0 2px;border:0;border-radius:11px;background:#F5A524;color:#111;font:800 13px Inter,system-ui,sans-serif;cursor:pointer;padding:0 12px}.ctcc .ctccr{display:inline-block;font-size:17px;line-height:1;white-space:nowrap;vertical-align:-2px}';

@@ -181,8 +181,8 @@
   var lip, back, sheet, take, toastT, spoke;
   function makeLip() {
     css();
-    lip = put(mk('button', 'ctl-lip', '<span>Every page comes with 3 freemium posts. See them</span><i aria-hidden="true">&#8593;</i>'));
-    lip.type = 'button'; lip.setAttribute('aria-label', 'Every page comes with 3 freemium posts. See them'); show(lip, 'flex');
+    lip = put(mk('button', 'ctl-lip', '<span>Every page comes with 3 posts. See them</span><i aria-hidden="true">&#8593;</i>'));
+    lip.type = 'button'; lip.setAttribute('aria-label', 'Every page comes with 3 posts. See them'); show(lip, 'flex');
     lip.addEventListener('click', openSheet);
   }
   function lipOn(on) { if (!lip) return; if (on) { lip.style.setProperty('display', 'flex', 'important'); requestAnimationFrame(function () { requestAnimationFrame(function () { lip.classList.add('on'); }); }); } else { lip.classList.remove('on'); } }
@@ -193,11 +193,11 @@
     var d = pageData(), p = posts(d);
     back = put(mk('div', 'ctl-back')); show(back);
     back.addEventListener('click', closeSheet);
-    sheet = put(mk('div', 'ctl-sheet')); sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Your 3 freemium posts for this page'); show(sheet, 'flex');
+    sheet = put(mk('div', 'ctl-sheet')); sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Your 3 posts for this page'); show(sheet, 'flex');
     var fbT = esc(p.fb), igT = esc(p.ig).replace(/(#\w+)/g, '<span class="tg">$1</span>');
     var domain = 'claimtract.app';
     sheet.innerHTML =
-      '<div class="ctl-hd"><b>This page comes with <em>3 freemium posts</em></b><button type="button" class="ctl-x" aria-label="Close">&times;</button></div>' +
+      '<div class="ctl-hd"><b>This page comes with <em>3 posts</em></b><button type="button" class="ctl-x" aria-label="Close">&times;</button></div>' +
       '<div class="ctl-body">' +
         '<div class="ctl-es"><img src="/assets/toon/esther-head.jpg" alt="Esther"><div class="ctl-col"><div class="ctl-bub" aria-live="polite"><span class="t"></span><span class="cur"></span></div><button type="button" class="ctl-ls">&#9654; Listen</button></div></div>' +
         '<div class="ctl-car">' +
@@ -223,7 +223,7 @@
               '<div class="ctl-tx" style="padding-top:8px">' + esc(p.g) + '</div>' +
               '<div class="ctl-gbtn"><button type="button" data-t="learn">Learn more</button></div></div></div>' +
             /* the app: the last slide is the star (Ezekiel Dec 9) */
-            '<div class="ctl-sl" data-k="app"><div class="ctl-as"><img src="/assets/app-192.png" alt="" width="64" height="64"><small>FOR YOU, THE ADJUSTER</small><h3>These posts write themselves. The app does it.</h3><p>You talk into your phone. The freemium app turns it into pages like this one and the posts that bring homeowners to them.</p><button type="button" class="ctl-asb" data-t="app">See the app that gets you found</button></div></div>' +
+            '<div class="ctl-sl" data-k="app"><div class="ctl-as"><img src="/assets/app-192.png" alt="" width="64" height="64"><small>FOR YOU, THE ADJUSTER</small><h3>These posts write themselves. The app does it.</h3><p>You talk into your phone. The app turns it into pages like this one and the posts that bring homeowners to them.</p><button type="button" class="ctl-asb" data-t="app">See the app that gets you found</button></div></div>' +
           '</div></div>' +
           '<div class="ctl-nav"><button type="button" class="ar" data-d="-1" aria-label="Previous post">&#8249;</button><div class="ctl-dots"><i class="on"></i><i></i><i></i><i></i></div><button type="button" class="ar" data-d="1" aria-label="Next post">&#8250;</button></div>' +
         '</div>' +
@@ -396,11 +396,11 @@
       '<div class="ctl-tb"><button type="button" class="ctl-x" aria-label="Close the app">&times;</button>' +
         (add ? '<a class="ctl-go ctl-g2 ctl-add" href="' + esc(appHref()) + '" target="_top">Add to Home Screen</a>'
              : '<button type="button" class="ctl-go ctl-g2 ctl-qb" aria-expanded="false">Put it on my phone</button>') +
-        '<a class="ctl-go" href="' + esc(href) + '" target="_top">Build my freemium site</a></div>' +
+        '<a class="ctl-go" href="' + esc(href) + '" target="_top">Build my system</a></div>' +
       (add ? '' : '<div class="ctl-qpop" hidden><div class="ctl-qr ctl-qr2" aria-label="QR code that opens this on your phone"></div><p>Scan with your phone camera.</p></div>') +
       '<div class="ctl-stage"><div class="ctl-appw"><button type="button" class="ctl-skip" hidden>Skip intro</button><iframe class="ctl-app" src="' + esc(deskApp()) + '" title="The ClaimTract app" allow="autoplay; microphone; clipboard-write; fullscreen"></iframe></div>' +
         '<div class="ctl-ways"><h2>Two ways in</h2>' + way1 +
-          '<div class="ctl-way"><b>2. Keep going right here</b><p>Build your freemium site now, on this screen.</p><a class="ctl-go" href="' + esc(href) + '" target="_top">Build my freemium site</a></div>' +
+          '<div class="ctl-way"><b>2. Keep going right here</b><p>Build your system now, on this screen.</p><a class="ctl-go" href="' + esc(href) + '" target="_top">Build my system</a></div>' +
         '</div></div>' +
       '<button type="button" class="ctl-tx2" aria-label="Close the app">&times;</button>';
     D.removeEventListener('keydown', onKey); D.addEventListener('keydown', onKey);

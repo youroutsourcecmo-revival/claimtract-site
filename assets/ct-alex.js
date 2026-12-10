@@ -9,7 +9,7 @@ function st(){try{return C().state()}catch(e){return {}}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function first(){var M=st().ME,n=M&&(M.first_name||(M.name||'').split(' ')[0]);return n||(st().ME?'':'Cedric')}
 function cn(){var n=first();return n?', '+n:''}
-function pro(){var p=st().plan;return p&&p!=='free'&&p!=='trial'}
+function pro(){var p=st().plan;return p&&p!=='free'}
 
 /* Where things are, what they are, why they matter, and how she'd use them. go = screen to open. */
 var MAP=[
