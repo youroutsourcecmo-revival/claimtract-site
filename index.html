@@ -793,7 +793,7 @@ fq.querySelectorAll(".fq button").forEach(function(b){b.addEventListener("click"
 /* ---------- Ezekiel ---------- */
 var ez=document.getElementById("ez"),v=document.getElementById("ezV"),cv=ez.querySelector("canvas");
 var UA=navigator.userAgent,saf=/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(UA)||/iP(hone|ad|od)/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
-var SRC=saf?{loop:A+"/assets/ezekiel-loop-packed.mp4",intro:A+"/assets/ezekiel-intro-packed.mp4"}:{loop:A+"/assets/ezekiel-loop.webm",intro:A+"/assets/ezekiel-intro.webm"};
+var SRC=saf?{loop:A+"/assets/ezekiel-loop-packed.mp4",intro:A+"/assets/ezekiel-vsl1-packed.mp4"}:{loop:A+"/assets/ezekiel-loop.webm",intro:A+"/assets/ezekiel-vsl1.webm"};
 v.crossOrigin="anonymous";v.src=SRC.loop;var pp=v.play();pp&&pp.catch&&pp.catch(function(){});
 if(saf){var cx=cv.getContext("2d"),oc=document.createElement("canvas"),ox=oc.getContext("2d",{willReadFrequently:true}),bad=0;
  ez.classList.add("pk");
