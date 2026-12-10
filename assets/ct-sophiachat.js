@@ -23,8 +23,14 @@ var OFF='Sophia will answer here once your Pro account is set up.';
 var SOON='Coming to the office tonight';
 
 var css=document.createElement('style');css.id='ctsc-css';css.textContent=
-'.ctsc{flex:1;min-height:0;display:flex;flex-direction:column;background:#EFEAE2;color:#111;font-family:Inter,system-ui,sans-serif}'+
+'.ctsc{position:relative;isolation:isolate;flex:1;min-height:0;display:flex;flex-direction:column;background:#0B0F14;color:#111;font-family:Inter,system-ui,sans-serif}'+
 '.ctsc *{box-sizing:border-box}'+
+/* Dec 10 (founder): Sophia's office backdrop, a silent looping video of Sophia with floating contact bubbles. Behind everything, never takes a tap. */
+'.ctsc-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0B0F14 url(/assets/sophia/office-bg.jpg) center/cover no-repeat}'+
+'.ctsc-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}'+
+'.ctsc-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,15,20,.55),rgba(11,15,20,.80))}'+
+'@media (prefers-reduced-motion:reduce){.ctsc-bg video{display:none}}'+
+'.ctsc>:not(.ctsc-bg){position:relative;z-index:1}'+
 '.ctsc-h{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 4px;padding-top:max(34px,calc(env(safe-area-inset-top,0px) + 6px));background:#fff;border-bottom:1px solid #e5e5e5;flex:none}'+
 '.ctsc-bk{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:0;background:none;border-radius:12px;cursor:pointer;color:#111;padding:0}'+
 '.ctsc-bk svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ctsc-bk:active{background:#f0f0f0}'+
@@ -37,13 +43,13 @@ var css=document.createElement('style');css.id='ctsc-css';css.textContent=
 '.ctsc-p span{min-width:0;display:block}.ctsc-p b{display:block;font-size:13px;line-height:1.2;color:#111;white-space:nowrap}.ctsc-p small{display:block;font-size:13px;line-height:1.25;color:#6B5A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}'+
 '.ctsc-p em{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#E5484D;color:#fff;font:700 13px/22px Inter,system-ui;text-align:center;font-style:normal}.ctsc-p em:empty{display:none}'+
 '.ctsc-m{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}.ctsc-m>*{flex-shrink:0}'+
-'.ctsc-b{max-width:min(84%,560px);padding:7px 10px;border-radius:10px;font-size:14px;line-height:1.4;background:#fff;color:#111;align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.06);white-space:pre-wrap;overflow-wrap:anywhere}'+
-'.ctsc-b.me{background:#D9FDD3;align-self:flex-end}.ctsc-b.tip{background:#FFF6D6}.ctsc-b.ty{color:#666;font-style:italic}'+
+'.ctsc-b{max-width:min(84%,560px);padding:7px 10px;border-radius:10px;font-size:14px;line-height:1.4;background:#fff;color:#111;align-self:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.35);white-space:pre-wrap;overflow-wrap:anywhere}'+
+'.ctsc-b.me{background:#D9FDD3;align-self:flex-end}.ctsc-b.tip{background:#FFF6D6}.ctsc-b.ty{color:#555;font-style:italic}'+
 '.ctsc-b img{display:block;width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px;margin:-3px -6px 5px}'+
 '.ctsc-sys{align-self:center;max-width:90%;padding:4px 10px;border-radius:8px;background:#FFE7B0;color:#5A3A00;font:600 13px/1.35 Inter,system-ui;text-align:center}'+
 '.ctsc-go{display:inline-flex;align-items:center;margin-top:6px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#F5A524;color:#111;font:700 13px Inter,system-ui;cursor:pointer;white-space:normal}'+
-'.ctsc-k{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px 0;background:#EFEAE2;flex:none}.ctsc-k[hidden]{display:none!important}'+
-'.ctsc-k button{min-height:44px;padding:0 13px;border:1px solid #d6d1c8;border-radius:22px;background:#fff;color:#111;font:600 13px Inter,system-ui;cursor:pointer}'+
+'.ctsc-k{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px 0;background:transparent;flex:none}.ctsc-k[hidden]{display:none!important}'+
+'.ctsc-k button{min-height:44px;padding:0 13px;border:1px solid #d6d1c8;border-radius:22px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);color:#111;font:600 13px Inter,system-ui;cursor:pointer}'+
 '.ctsc-f{display:flex;align-items:center;gap:4px;padding:6px 6px;padding-bottom:max(6px,env(safe-area-inset-bottom,0px));background:#F0F0F0;flex:none}.ctsc-f[hidden],.ctsc-off[hidden]{display:none!important}'+
 '.ctsc-f input{flex:1;min-width:0;height:44px;border:0;border-radius:22px;padding:0 14px;font:500 16px Inter,system-ui;background:#fff;color:#111}'+
 '.ctsc-i{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:#444;cursor:pointer;padding:0}'+
@@ -72,10 +78,24 @@ function qsQ(){var q=location.search;if(!/[?&]office=q(&|$)/.test(q))return null
 function samplePages(){try{return (typeof PAGES!=='undefined'&&PAGES.paid)||[]}catch(e){return []}}
 function sampleWaiting(){return 13} /* the same "13 need your OK" the sample Home card shows */
 
+/* Backdrop: the poster shows at once (it is the layer's background); the video plays over it. Reduced motion: poster only, no video. */
+var BGV='/assets/sophia/office-bg.mp4',BGP='/assets/sophia/office-bg.jpg';
+function calm(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+function bgHtml(){return '<div class="ctsc-bg" aria-hidden="true">'+(calm()?'':'<video autoplay muted loop playsinline disablepictureinpicture preload="metadata" poster="'+BGP+'" tabindex="-1"><source src="'+BGV+'" type="video/mp4"></video>')+'</div>'}
+var VIDS=[];
+function vplay(v){if(!v||!v.isConnected||document.hidden||calm())return;v.muted=true;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function vdrop(v){try{v.pause();v.removeAttribute('src');var s=v.querySelector('source');if(s)s.remove();v.load()}catch(e){}if(v.parentNode)v.parentNode.removeChild(v)}
+function vbind(root){var v=root.querySelector('.ctsc-bg video');if(!v)return;v.muted=true;
+ var bad=function(){vdrop(v)};v.addEventListener('error',bad);var s=v.querySelector('source');if(s)s.addEventListener('error',bad);
+ if(VIDS.indexOf(v)<0)VIDS.push(v);vplay(v)}
+/* the office closed (removed from the page) or the page is hidden: pause, to save battery */
+function vsweep(){VIDS=VIDS.filter(function(v){if(!v.isConnected){try{v.pause()}catch(e){}return false}return true})}
+document.addEventListener('visibilitychange',function(){vsweep();VIDS.forEach(function(v){if(document.hidden){try{v.pause()}catch(e){}}else vplay(v)})});
+
 /* The office. index.html shows it full screen (no bottom bar); the back button returns to Home. */
 window.ctSophiaChat=function(){
  var smp=!real();
- return '<div class="ctsc" data-ctsc>'+
+ return '<div class="ctsc" data-ctsc>'+bgHtml()+
   '<div class="ctsc-h"><button type="button" class="ctsc-bk" data-ctscback aria-label="Leave Sophia\'s office">'+I.back+'</button><img src="/assets/sophia-face.jpg" alt=""><div class="t"><b>Sophia\'s office</b><small>Your writer</small></div>'+(smp?'<span class="ctsc-smp">SAMPLE</span>':'')+'</div>'+
   '<div class="ctsc-s" role="toolbar" aria-label="Pinned">'+
    '<button type="button" class="ctsc-p" data-ctscpages>'+I.ok+'<span><b>Pages waiting for your OK</b><small data-ctscpn>'+(smp?'Read and approve':'Checking...')+'</small></span><em data-ctscpc>'+(smp?sampleWaiting():'')+'</em></button>'+
@@ -93,7 +113,7 @@ window.ctSophiaChat=function(){
 
 function claims(){try{if(real()&&window.__ctClaimEngine&&window.__ctClaimEngine.open){window.__ctClaimEngine.open();return}}catch(e){}try{C().go('claims')}catch(e){}}
 function pages(focus){try{if(typeof openSheet==='function'){openSheet();if(focus!=null&&!real()&&typeof pagesFocus==='function')pagesFocus(focus);return}}catch(e){}try{C().go('claims')}catch(e){}}
-function leave(root){var ov=root&&root.closest&&root.closest('.ctsc-ov');if(ov){ov.remove();return}try{C().back()}catch(e){try{C().tab('home')}catch(_){}}}
+function leave(root){try{var v=root&&root.querySelector&&root.querySelector('.ctsc-bg video');if(v)v.pause()}catch(e){}var ov=root&&root.closest&&root.closest('.ctsc-ov');if(ov){ov.remove();return}try{C().back()}catch(e){try{C().tab('home')}catch(_){}}}
 
 function bub(root,t,cls,btn,img){var m=root.querySelector('.ctsc-m');if(!m)return null;var d=document.createElement('div');d.className=cls==='sys'?'ctsc-sys':'ctsc-b'+(cls?' '+cls:'');
  if(img){var im=document.createElement('img');im.src=img;im.alt='';d.appendChild(im)}
@@ -135,7 +155,7 @@ function counts(root){
  }).catch(function(){var pc=root.querySelector('[data-ctscpc]'),pn=root.querySelector('[data-ctscpn]'),wn=root.querySelector('[data-ctscwn]');var n=window.__rvN;
   if(pc)pc.textContent=n?String(n):'';if(pn)pn.textContent='Read and approve';if(wn)wn.textContent='Your live pages'})}
 
-function init(root){if(root.__ctsc)return;root.__ctsc=1;var smp=!real(),session='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),Qo=window.__ctscQ||null,qid=null;window.__ctscQ=null;
+function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);var smp=!real(),session='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),Qo=window.__ctscQ||null,qid=null;window.__ctscQ=null;
  var form=root.querySelector('.ctsc-f'),inp=form.querySelector('input'),btn=form.querySelector('.snd'),busy=false;
  function typing(){form.classList.toggle('typing',!!inp.value.trim())}
  inp.addEventListener('input',typing);
@@ -177,10 +197,10 @@ window.ctSophiaOffice=function(o){o=o||{};window.__ctscQ={qid:String(o.qid||'').
  if(st().plan!=='free'){try{c.tab('sophia')}catch(e){}return}
  if(!real()){var host=document.getElementById('app')||document.body,old=host.querySelector('.ctsc-ov');if(old)old.remove();var ov=document.createElement('div');ov.className='ctsc-ov';ov.innerHTML=window.ctSophiaChat();host.appendChild(ov);return}
  window.__ctscQ=null;try{c.tab('sophia')}catch(e){}};
-css.textContent+='.ctsc-ov{position:absolute;inset:0;z-index:160;display:flex;flex-direction:column;background:#EFEAE2}'+
+css.textContent+='.ctsc-ov{position:absolute;inset:0;z-index:160;display:flex;flex-direction:column;background:#0B0F14}'+
  /* full screen: the app's bottom bar (its own and the global one) steps aside while the office is open; the back button is the way out */
  '#app:has([data-ctsc]) #gnav,.view:has([data-ctsc])>.nav{display:none!important}';
-function scan(){var a=document.querySelectorAll('[data-ctsc]');for(var i=0;i<a.length;i++)init(a[i])}
+function scan(){vsweep();var a=document.querySelectorAll('[data-ctsc]');for(var i=0;i<a.length;i++)init(a[i])}
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan();
 /* if the Sophia tab was drawn before this file loaded, draw it again as the office */
 try{var c=C();if(c&&c.cur&&c.cur()==='sophia'&&st().plan!=='free'&&!document.querySelector('[data-ctsc]'))c.tab('sophia')}catch(e){}
