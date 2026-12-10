@@ -281,8 +281,8 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
 #ez.talk .em{animation:none}
 @keyframes pu{70%{box-shadow:0 0 0 10px rgba(245,165,36,0)}100%{box-shadow:0 0 0 0 rgba(245,165,36,0)}}
 #ez::after{content:"";position:absolute;inset:-10px -4px -4px -10px}
-@media (min-width:900px){#ez{width:calc(var(--vh) * .62 * .618);height:calc(var(--vh) * .62);right:0}#ez .em{width:34px;height:34px;margin-left:-17px}}
-@media (min-width:900px) and (max-width:1199px){#ez{width:150px;height:300px}}
+@media (min-width:900px){#ez{width:calc(var(--vh) * .84 * .618);height:calc(var(--vh) * .84);right:0}#ez .em{width:34px;height:34px;margin-left:-17px}}
+@media (min-width:900px) and (max-width:1199px){#ez{width:calc(var(--vh) * .7 * .618);height:calc(var(--vh) * .7)}}
 @media (min-width:900px){.s .copy{margin-right:min(200px,11vw)}.s.flip .copy{margin-right:0}.s.flip .vis{margin-right:min(200px,11vw)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -314,21 +314,18 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
 <!-- 2 HOW IT WORKS: full-screen video -->
 <section class="s dk" id="story" data-anim="watch">
  <div class="copy">
-  <p class="eb">The Public Adjuster Visibility System</p>
-  <h2>How It Works</h2>
-  <p class="svs">Your claim photos and a few seconds of your voice go in. Pages homeowners find come out, under your name and license.</p>
+  <p class="eb">How It Works</p>
+  <h2>See how the Public Adjuster Visibility System works.</h2>
   <div class="svw">
    <video id="storyV" playsinline preload="metadata" poster="/assets/video/vsl3-poster.jpg" src="/assets/video/vsl3.mp4?v=4" aria-label="How It Works"><track kind="captions" src="/assets/video/vsl3.vtt?v=1" srclang="en" label="English" default></video>
    <button type="button" class="svp" aria-label="Play the video, 4 minutes 7 seconds, sound on"><span class="pill">&#9654; Watch (4:07) &middot; sound on</span></button>
    <div class="sve" role="group" aria-label="Video finished">
     <button type="button" class="svx" aria-label="Close">&times;</button>
-    <a class="go js-rail" href="#rail">Start my $1 trial →</a>
+    <button type="button" class="go js-site">See my 13-page website →</button>
     <button type="button" class="sva">&#8635; Watch again</button>
    </div>
   </div>
-  <a class="go js-rail" href="#rail">Start my $1 trial →</a>
-  <h2 class="cl svc">You talk once. Your pages keep working.</h2>
-  <p class="svq"><b>What would your business look like if every claim turned into two more?</b></p>
+  <button type="button" class="go svsite js-site" aria-hidden="true" tabindex="-1">See my 13-page website →</button>
  </div>
 </section>
 
@@ -778,7 +775,8 @@ s.querySelector('.sva').addEventListener('click',function(){v.currentTime=0;play
 s.querySelector('.svx').addEventListener('click',function(){s.classList.remove('ended','playing');v.controls=false;v.load()});
 v.addEventListener('play',function(){quietEz();on(true);s.classList.add('playing');s.classList.remove('ended')});
 v.addEventListener('pause',function(){on(false)});
-v.addEventListener('ended',function(){on(false);v.controls=false;s.classList.remove('playing');s.classList.add('ended')});
+v.addEventListener('timeupdate',function(){if(v.currentTime>=240&&!s.classList.contains('cta-on')){s.classList.add('cta-on');var c=s.querySelector('.svsite');c.removeAttribute('aria-hidden');c.removeAttribute('tabindex')}});
+v.addEventListener('ended',function(){s.classList.add('cta-on');on(false);v.controls=false;s.classList.remove('playing');s.classList.add('ended')});
 new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!v.paused)v.pause()})},{threshold:0}).observe(s);
 new IntersectionObserver(function(es){es.forEach(function(e){h.classList.toggle('ct-story-near',e.intersectionRatio>=.35)})},{threshold:[0,.35,.6]}).observe(s);
 window.ctPlayStory=function(){play();s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
@@ -870,7 +868,8 @@ html{scroll-snap-type:none}
 #story{display:block;text-align:center}
 #story .copy{padding-right:0;margin:0 auto;max-width:1100px}
 #story h2,#story .copy h2.cl{margin-left:auto!important;margin-right:auto!important;max-width:22ch}
-#story .svw{position:relative;width:100%;max-width:min(1060px,calc((var(--vh) - 400px) * 16 / 9));min-width:min(100%,300px);aspect-ratio:16/9;margin:14px auto 6px;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#story .svw{position:relative;width:100%;max-width:min(1060px,calc((var(--vh) - 280px) * 16 / 9));min-width:min(100%,300px);aspect-ratio:16/9;margin:14px auto 6px;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+@media (max-width:899px){#hero .sub{display:none}}
 #story video::cue{background:rgba(0,0,0,.72);color:#fff;font:600 1em/1.3 Inter,sans-serif}
 #story video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 #story .svp{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7%;background:linear-gradient(180deg,rgba(14,23,38,0) 50%,rgba(14,23,38,.45));cursor:pointer;-webkit-tap-highlight-color:transparent;border:0}
@@ -890,11 +889,11 @@ html{scroll-snap-type:none}
 #story{display:flex!important;flex-direction:column;justify-content:center}
 #story h2{margin-bottom:2px}
 #story .svs{margin:4px auto 0;max-width:46ch;font-size:17px;line-height:1.4;color:#D6DCE5}
-#story .svc{margin-top:18px}
-#story .copy>.go{margin-top:8px}
+#story .svsite{margin-top:14px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .6s,transform .6s,visibility .6s}
+#story.cta-on .svsite{opacity:1;visibility:visible;transform:none}
 
 @media (max-width:899px){#story .svw{border-radius:12px;margin-left:calc(var(--pad) * -.5);margin-right:calc(var(--pad) * -.5);width:calc(100% + var(--pad));max-width:none}#story .pill{font-size:15px;min-height:42px;padding:0 18px}#story .sve .go{font-size:15px}}
-@media (min-width:900px){#story{padding-left:6vw;padding-right:6vw}#story .svw{max-width:min(1060px,calc((var(--vh) - 440px) * 16 / 9))}#story .svl li{font-size:16.5px}}
+@media (min-width:900px){#story{padding-left:6vw;padding-right:6vw}#story .svw{max-width:min(1060px,calc((var(--vh) - 300px) * 16 / 9))}#story .svl li{font-size:16.5px}}
 html.ct-story-on #ez{opacity:0!important;pointer-events:none!important}
 /* how it works list */
 .hw{list-style:none;padding:0;margin:6px 0 4px;counter-reset:hw}
@@ -1313,6 +1312,7 @@ function miss(){res.innerHTML='<p class="lkm">No match for that here. Try your l
 function confirmMe(){PERSON=REC;FALLBACK=false;label();res.innerHTML='<p class="lkm">&#10003; '+PERSON.full.replace(/[<>&]/g,"")+', your system is open.</p>';
  var w=aw();if(PERSON.code){load(function(){nav("mypage")})}else if(loaded&&w){personalize(w);nav("mypage")}else load(function(){nav("mypage")});
  if(!wide())openApp("page","mypage");else{$(".apfr",APP).scrollIntoView({behavior:BEH,block:"center"})}}
+window.ctSite=function(){if(PERSON||FALLBACK){openApp("page","mypage");return}var A=document.getElementById("app");A&&A.scrollIntoView({behavior:BEH,block:"start"});setTimeout(showLookup,500)};
 /* rail "see it": the same app on that exact screen, in the overlay; back returns to the same line, marked Seen */
 $$(".see").forEach(function(b){b.addEventListener("click",function(){var t=b.dataset.see.split(":");openApp("rail",t[1],b)})});
 /* mic stays off: offer Cedric's minute instead */
@@ -1332,5 +1332,6 @@ var MT=document.getElementById("math");function stb(){var r=MT.getBoundingClient
 })();
 </script>
 
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".js-site");if(!b)return;e.preventDefault();var st=document.getElementById("storyV");if(st&&!st.paused)st.pause();if(window.ctSite)window.ctSite()});</script>
 </body>
 </html>
