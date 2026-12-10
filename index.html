@@ -335,6 +335,27 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
  </div>
 </section>
 
+<!-- 2b WATCH THE SYSTEM WORK -->
+<section class="s dk" id="watch" data-anim="watch">
+ <div class="vis wv"><div class="svw">
+  <video id="storyV" playsinline preload="metadata" poster="/assets/video/story-poster.jpg" src="/assets/video/story.mp4" aria-label="Watch one claim find you two more."></video>
+  <button type="button" class="svp" aria-label="Play the video"><i></i></button>
+ </div></div>
+ <div class="copy">
+  <p class="eb">See the system work</p>
+  <h2>Watch one claim find you two more.</h2>
+  <ul class="svl">
+   <li>Sally searches her problem and finds your answer.</li>
+   <li>Your work goes out while you're still in the truck.</li>
+   <li>Jane finds you on her own, checks your license, and sends her brother.</li>
+   <li>Two appointments tomorrow, and your pages are still working.</li>
+  </ul>
+  <h2 class="cl">You talk. The system keeps finding the next homeowner.</h2>
+  <p class="svq"><b>What would two more appointments a week do for you?</b></p>
+  <a class="go js-build" href="/free/build/">Start my $1 trial →</a>
+ </div>
+</section>
+
 <!-- 3 PIVOT -->
 <section class="s dk flip" id="pivot" data-anim="search2">
  <div class="bg"><video muted loop playsinline preload="none" data-src="/assets/bg/kitchen-night.mp4" poster="/assets/bg/kitchen-night.jpg"></video></div>
@@ -818,6 +839,37 @@ document.querySelectorAll(".js-go,[data-go]").forEach(function(a){a.addEventList
 </script>
 <script>/* one voice at a time: Ezekiel's avatar steps aside while any Esther talks, even inside an embedded phone (Ezekiel Dec 9) */(function(){var on=new Map();function paint(){var a=false;on.forEach(function(v){if(v)a=true});var h=document.documentElement;h.classList.toggle('ct-esther-talk',a);h.classList.toggle('ct-esther-far',a);if(a){var z=document.getElementById('ez');if(z)z.querySelectorAll('video,audio').forEach(function(v){if(!v.muted&&!v.paused)v.pause()})}}addEventListener('message',function(e){var d=e.data;if(d&&d.ct==='esther-talk'){on.set(e.source,!!d.on);paint()}});var s=document.createElement('style');s.textContent='html.ct-esther-far #ez,html.ct-esther-far .ez{opacity:0!important;pointer-events:none!important;transition:opacity .35s}#ez,.ez{transition:opacity .35s}';document.head.appendChild(s)})();</script>
 <style id="s4-css">/* Step 4: everything that touches a claim is a source (Ezekiel Dec 9) */.s4l{list-style:none;padding:0;margin:10px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:5px 18px}.s4l li{position:relative;padding-left:15px;font-size:15.5px;line-height:1.3;color:#fff}.s4l li:before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#FF3B3B;box-shadow:0 0 6px rgba(255,59,59,.7)}.s4v{margin:6px 0 10px!important;color:#F5C451!important;font-weight:700}.s4h{margin-top:4px!important}@media(max-width:760px){.s4l{gap:3px 12px;margin:6px 0}.s4l li{font-size:13.5px}}</style>
+<style id="watch-css">/* See the system work: story video beside the copy (Ezekiel Dec 10) */
+#watch .wv{display:flex;align-items:center;justify-content:center;container-type:size}
+#watch .svw{position:relative;width:100%;width:min(100cqw,100cqh * 16 / 9);aspect-ratio:16/9;max-width:100%;max-height:100%;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#watch video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#watch .svp{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(14,23,38,0),rgba(14,23,38,.25));cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;padding:0}
+#watch .svp i{width:72px;height:72px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(245,165,36,.7),0 10px 26px rgba(0,0,0,.4);animation:pu 2s infinite;transition:transform .15s}
+#watch .svp i::after{content:"";margin-left:6px;border-left:22px solid #111;border-top:14px solid transparent;border-bottom:14px solid transparent}
+#watch .svp:active i{transform:scale(.94)}
+#watch.playing .svp{display:none}
+#watch .svl{list-style:none;padding:0;margin:4px 0 2px}
+#watch .svl li{position:relative;padding-left:24px;margin:0 0 5px;font-size:15px;line-height:1.32;color:#D6DCE5}
+#watch .svl li::before{content:"";position:absolute;left:0;top:.18em;width:16px;height:16px;border-radius:50%;background:var(--gold)}
+#watch .svl li::after{content:"";position:absolute;left:5px;top:calc(.18em + 3px);width:4px;height:8px;border:solid #111;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#watch .svq{color:#fff!important;margin:2px 0 6px}
+html.sh #watch .svl li{font-size:14px;line-height:1.28;margin-bottom:3px}
+html.xs #watch .svl li{font-size:13.5px}
+@media (max-width:899px){#watch .vis{flex:1 1 auto;min-height:120px;margin-bottom:8px}}
+@media (min-width:900px){#watch .svp i{width:88px;height:88px}#watch .svl li{font-size:16px;margin-bottom:7px}#watch .svl li::before{width:18px;height:18px}#watch .svl li::after{left:6px;top:calc(.18em + 3px);width:5px;height:9px}}
+html.ct-story-on #ez{opacity:0!important;pointer-events:none!important}
+</style>
+<script>/* one voice at a time: Ezekiel steps aside while the story video plays (Ezekiel Dec 10) */
+(function(){var s=document.getElementById('watch');if(!s)return;var v=document.getElementById('storyV'),b=s.querySelector('.svp'),h=document.documentElement;
+function quietEz(){var z=document.getElementById('ez'),zv=document.getElementById('ezV');if(z&&z.classList.contains('talk')){z.click()}else if(zv&&!zv.muted&&!zv.paused){zv.pause()}}
+function set(on){h.classList.toggle('ct-story-on',on);if(on)s.classList.add('playing')}
+b.addEventListener('click',function(){quietEz();v.controls=true;v.muted=false;if(v.ended)v.currentTime=0;var p=v.play();p&&p.catch&&p.catch(function(){v.muted=true;v.play()})});
+v.addEventListener('play',function(){quietEz();set(true)});
+v.addEventListener('pause',function(){set(false)});
+v.addEventListener('ended',function(){set(false);v.controls=false;s.classList.remove('playing')});
+new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!v.paused)v.pause()})},{threshold:0}).observe(s);
+})();
+</script>
 <script src="/assets/ct-searchlines.js?v=1" defer></script>
 <style id="books-css">/* Ezekiel Dec 9: his two books beside "I literally wrote the book" */
 .who .books{display:flex;align-items:center;justify-content:center}
