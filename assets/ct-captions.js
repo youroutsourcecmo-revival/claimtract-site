@@ -24,7 +24,7 @@
     /* Dec 11: one tenth faster, pauses closed (new files, captions retimed to match) */
     '/assets/pieces/v2/instr-who', '/assets/pieces/v2/instr-what', '/assets/pieces/v2/instr-side', '/assets/pieces/v2/instr-jog', '/assets/pieces/v2/instr-next',
     '/assets/pieces/v2/instr-invite', '/assets/pieces/v2/instr-late', '/assets/pieces/v2/instr-thanks', '/assets/pieces/v2/instr-overview',
-    '/assets/esther/word-v2', '/assets/sample-video-v2', '/assets/toon/card-placeholder-v2', '/assets/toon/esther-welcome-gs-v2', '/assets/sw/sw-s02-v2', '/assets/sw/sw-s11-v2'
+    '/assets/esther/word-v2', '/assets/sample-video-v2', '/assets/toon/card-placeholder-v2', '/assets/toon/esther-welcome-gs-v2', '/assets/sw/sw-s02-v2', '/assets/sw/sw-s11-v2', '/assets/toon/esther-doors-v3'
   ];
   var SET = {}; HAS.forEach(function (k) { SET[k] = 1; });
   /* the visible stand-ins for media that is drawn on a canvas or plays as a separate voice, newest wins */
