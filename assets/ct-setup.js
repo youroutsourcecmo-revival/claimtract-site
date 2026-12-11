@@ -154,15 +154,28 @@
     '#sutoast{position:absolute;left:12px;right:12px;bottom:84px;z-index:60;background:#16181C;color:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:11px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}#sutoast b{font-size:12px}#sutoast.on{opacity:1;transform:none}';
   document.head.appendChild(css);
 })();
-/* Home: a "Finish your setup" card at the top until everything is done */
+/* Home: a "Finish your setup" card under the board until everything required is done (Ezekiel 12/5).
+   Dec 11: a gold light runs around its border; once every required item is checked off it goes away for good
+   (remembered on this device per account). He reopens and changes any item from Settings > Set up. */
 (function () {
   var C = window.__ct; if (!C || !C.V || !C.V.home || !window.__ctSetup) return;
+  var st = document.createElement('style');
+  st.textContent = '@property --ctsua{syntax:"<angle>";inherits:false;initial-value:0deg}' +
+    '.card.ctsu{position:relative;isolation:isolate;border:0!important;background:transparent!important;overflow:hidden}' +
+    '.card.ctsu::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:conic-gradient(from var(--ctsua),rgba(245,165,36,.45) 0deg,rgba(245,165,36,.45) 250deg,#F5A524 300deg,#FFE7B0 330deg,#F5A524 345deg,rgba(245,165,36,.45) 360deg);animation:ctsuspin 2.8s linear infinite}' +
+    '.card.ctsu::after{content:"";position:absolute;inset:1.5px;z-index:-1;border-radius:calc(16px - 1.5px);background:var(--cd,#1A1C21)}' +
+    '@keyframes ctsuspin{to{--ctsua:360deg}}@media (prefers-reduced-motion:reduce){.card.ctsu::before{animation:none;background:#F5A524}}';
+  document.head.appendChild(st);
+  function key() { var s = {}; try { s = C.state() || {}; } catch (e) {} var real = !!(s.R && s.ME) && !/[?&]demo=/.test(location.search); return 'ct_su_done_' + (real ? ((s.ME.adjuster && s.ME.adjuster.id) || 'me') : 'demo'); }
+  function gone() { try { return localStorage.getItem(key()) === '1'; } catch (e) { return false; } }
   var _home = C.V.home;
   C.V.home = function () {
-    var h = _home.apply(this, arguments), L = window.__ctSetup.items(), n = L.filter(function (i) { return i.ok; }).length;
-    if (n >= L.length) return h;
-    var card = '<div class="card row" data-go="setup" style="margin:0 0 8px;border-radius:16px;border-color:var(--gd)"><span class="ic" style="margin:0;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--gd);color:var(--go);font-weight:800;font-size:11px">' + n + '/' + L.length + '</span><div><b>Finish your setup</b><small>Photo, videos, hours, Google. One place.</small></div><span style="color:var(--mu)">&#8250;</span></div>';
-    return h.replace('<div class="scr">', '<div class="scr">' + card);
+    var h = _home.apply(this, arguments); if (gone()) return h.replace('<!--ctsu-->', '');
+    var L = window.__ctSetup.items(), n = L.filter(function (i) { return i.ok; }).length,
+      req = L.filter(function (i) { return i.id !== 'logo'; }), left = req.filter(function (i) { return !i.ok; }).length;
+    if (!left) { try { localStorage.setItem(key(), '1'); } catch (e) {} return h.replace('<!--ctsu-->', ''); }
+    var card = '<div class="card row ctsu" data-go="setup" style="margin:0 0 8px;border-radius:16px"><span class="ic" style="margin:0;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--gd);color:var(--go);font-weight:800;font-size:11px">' + n + '/' + L.length + '</span><div><b>Finish your setup</b><small>Photo, videos, hours, Google. One place.</small></div><span style="color:var(--mu)">&#8250;</span></div>';
+    return h.indexOf('<!--ctsu-->') >= 0 ? h.replace('<!--ctsu-->', card) : h.replace('<div class="scr">', '<div class="scr">' + card);
   };
 })();
 

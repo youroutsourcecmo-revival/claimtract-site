@@ -89,8 +89,11 @@
   function haveG(cb) { if (G && Date.now() - GT < 8000) return cb(G); call('GET', '/api/app/me').then(function (j) { if (j && j.ok && j.google) { G = j.google; GT = Date.now(); cb(G); } }); }
   function homeMount() {
     var v = app.querySelector('.view[data-v="home"]'); if (!v || v.querySelector('#ct-glm-wrap')) return;
-    var at = v.querySelector('#lnow') || v.querySelector('.scr'); if (!at) return;
-    var w = document.createElement('div'); w.id = 'ct-glm-wrap'; (at.id === 'lnow' ? at.parentNode.insertBefore(w, at.nextSibling) : at.insertBefore(w, at.firstChild));
+    var w = document.createElement('div'); w.id = 'ct-glm-wrap';
+    /* Dec 11: sits below Your tools (Ezekiel) */
+    var gr = null; [].some.call(v.querySelectorAll('.scr > p.lb'), function (p) { if (/^\s*Your tools/.test(p.textContent) && p.nextElementSibling && p.nextElementSibling.classList.contains('gr')) { gr = p.nextElementSibling; return true; } return false; });
+    if (gr) { w.style.marginTop = '8px'; gr.parentNode.insertBefore(w, gr.nextSibling); }
+    else { var at = v.querySelector('#lnow') || v.querySelector('.scr'); if (!at) return; (at.id === 'lnow' ? at.parentNode.insertBefore(w, at.nextSibling) : at.insertBefore(w, at.firstChild)); }
     haveG(function (g) { meter(w, g); });
   }
   function artMount() {
