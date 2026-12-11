@@ -508,14 +508,16 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
  </div>
  <div class="copy">
   <p class="eb">Your system, your name</p>
-  <h2>This system has a sample name on it.</h2>
+  <h2 class="tsh">This Public Adjuster Visibility System is built for Your Name, License #, Your City.</h2>
   <div class="tour" id="tour" role="group" aria-label="Tour of your system">
+   <button type="button" class="tx" aria-label="Exit tour" title="Exit tour"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
    <div class="tpb" aria-hidden="true"><i></i></div>
    <div class="tch" role="toolbar" aria-label="Jump to a part of the tour" hidden></div>
-   <div class="tbx" aria-live="polite"><div class="tqr" hidden><span class="tqc"></span><small>Open it on your phone</small></div><p class="ttx"><b class="tti"></b> <span class="tbd"></span></p><p class="tq"><b></b></p><a class="go js-rail tgo" href="#rail" hidden>Start my $1 trial</a></div>
+   <div class="tbx" aria-live="polite"><div class="tqr" hidden><span class="tqa" aria-hidden="true"><em>Put it on your phone</em><svg viewBox="0 0 80 64" width="80" height="64"><path d="M6 6c3 9 1 16 7 22 5 5 9-2 14 3 4 5 1 11 7 15 6 4 13 1 19 3 5 2 9 2 15 1" fill="none" stroke="#E0262B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 41.5l9.5 8.3-11.2 5.6" fill="none" stroke="#E0262B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tqc"></span><small>Start on your phone</small></div><p class="ttx"><b class="tti"></b> <span class="tbd"></span></p><p class="tq"><b></b></p><a class="go js-rail tgo" href="#rail" hidden>Start my $1 trial</a></div>
+   <div class="trs" hidden><button type="button" class="go trg">Take the tour</button><button type="button" class="trz">Start over</button></div>
    <div class="tnv"><button type="button" class="tbk" aria-label="Back one step"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Back</button><span class="tmd"><button type="button" class="tsn" aria-pressed="true" aria-label="Voice on. Tap to mute"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="m" d="M16 9l6 6M22 9l-6 6"/></svg></button><span class="tn">1 of 90</span></span><button type="button" class="tnx" aria-label="Next step">Next<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button></div>
   </div>
-  <h2 class="cl">Yours already has yours.</h2>
+  <h2 class="cl">Walk through it. It's yours.</h2>
   <button type="button" class="go js-openapp">Open my system</button>
   <form class="lku" hidden autocomplete="off">
    <label for="lkq">Your last name or license number</label>
@@ -763,8 +765,9 @@ w.querySelector('[data-d=dt]').onclick=function(){try{win&&win.close()}catch(x){
 <script>/* $1 buttons carry the adjuster's details into the trial builder */
 (function(){var Q=new URLSearchParams(location.search),lead={};try{lead=JSON.parse(localStorage.getItem("ct_lead")||"{}")||{}}catch(e){}
 var set="roof";try{set=sessionStorage.getItem("ct_set")||Q.get("set")||"roof"}catch(e){}if(set!=="water")set="roof";
-function build(){var p=new URLSearchParams(location.search);p.delete("view");["lid","fn","ln","lic","city","st","c"].forEach(function(k){if(!p.get(k)&&lead[k])p.set(k,lead[k])});p.set("set",set);document.querySelectorAll(".js-checkout").forEach(function(a){a.href="/free/build/?"+p.toString()})}
-build();window.ctBuildLinks=build;})();
+function qs(){var p=new URLSearchParams(location.search);p.delete("view");["lid","fn","ln","lic","city","st","c"].forEach(function(k){if(!p.get(k)&&lead[k])p.set(k,lead[k])});p.set("set",set);return p.toString()}
+function build(){var q=qs();document.querySelectorAll(".js-checkout").forEach(function(a){a.href="/free/build/?"+q})}
+build();window.ctBuildLinks=build;window.ctCheckoutURL=function(){return "https://claimtract.com/free/build/?"+qs()};})();
 </script>
 <script>/* one voice at a time: Ezekiel's avatar steps aside while any Esther talks, even inside an embedded phone (Ezekiel Dec 9) */(function(){var on=new Map();function paint(){var a=false;on.forEach(function(v){if(v)a=true});var h=document.documentElement;h.classList.toggle('ct-esther-talk',a);h.classList.toggle('ct-esther-far',a);if(a){var z=document.getElementById('ez');if(z)z.querySelectorAll('video,audio').forEach(function(v){if(!v.muted&&!v.paused)v.pause()})}}addEventListener('message',function(e){var d=e.data;if(d&&d.ct==='esther-talk'){on.set(e.source,!!d.on);paint()}});var s=document.createElement('style');s.textContent='html.ct-esther-far #ez,html.ct-esther-far .ez{opacity:0!important;pointer-events:none!important;transition:opacity .35s}#ez,.ez{transition:opacity .35s}';document.head.appendChild(s)})();</script>
 <style id="s4-css">/* Step 4: everything that touches a claim is a source (Ezekiel Dec 9) */.s4l{list-style:none;padding:0;margin:10px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:5px 18px}.s4l li{position:relative;padding-left:15px;font-size:15.5px;line-height:1.3;color:#fff}.s4l li:before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#FF3B3B;box-shadow:0 0 6px rgba(255,59,59,.7)}.s4v{margin:6px 0 10px!important;color:#F5C451!important;font-weight:700}.s4h{margin-top:4px!important}@media(max-width:760px){.s4l{gap:3px 12px;margin:6px 0}.s4l li{font-size:13.5px}}</style>
@@ -1305,6 +1308,26 @@ html.look-on #ez,html.look-on .stb{display:none!important}
 .tqr{float:right;margin:2px 0 6px 14px;width:92px;text-align:center}
 .tqr svg{display:block;width:92px;height:92px;border-radius:8px}
 .tqr small{display:block;margin-top:5px;font:700 11px/1.25 Inter,system-ui,sans-serif;color:#9AA4B2}
+.tqr{position:relative;margin-left:96px}
+.tqa{position:absolute;right:100%;top:-4px;width:96px;pointer-events:none}
+.tqa em{display:block;font:700 19px/1.02 Caveat,"Comic Sans MS","Comic Neue","Chalkboard SE",cursive;font-style:normal;color:#FF4A4F;transform:rotate(-7deg);text-align:left;margin:0 0 0 -4px}
+.tqa svg{display:block;margin:2px 0 0 8px;width:80px;height:64px}
+/* the Seeds chapter: the big moment, a soft gold glow around the box */
+.tour.gold{box-shadow:0 14px 34px rgba(0,0,0,.18),0 0 0 2px rgba(245,196,81,.75),0 0 26px 4px rgba(245,196,81,.45);animation:tgp 1.8s ease-in-out infinite}
+@keyframes tgp{0%,100%{box-shadow:0 14px 34px rgba(0,0,0,.18),0 0 0 2px rgba(245,196,81,.6),0 0 16px 2px rgba(245,196,81,.3)}50%{box-shadow:0 14px 34px rgba(0,0,0,.18),0 0 0 2px rgba(245,196,81,.95),0 0 32px 8px rgba(245,196,81,.55)}}
+@media (prefers-reduced-motion:reduce){.tour.gold{animation:none}}
+/* exit the tour: X (and Escape); the phone is the visitor's to tap; a compact way back in */
+.tx{position:absolute;top:4px;right:4px;z-index:3;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#262626;color:#C9D1DC;border:0;cursor:pointer}
+.tx:hover{color:#fff;background:rgba(255,255,255,.16)}
+.tch{margin-right:46px}
+.tour.off .tx,.tour.off .tpb,.tour.off .tch,.tour.off .tbx,.tour.off .tnv{display:none!important}
+.tour.off .trs{display:flex!important}
+html.tour-free .apif iframe{pointer-events:auto!important}
+.trs{align-items:center;gap:10px;padding:10px 12px;flex-wrap:wrap}
+.trs .trg{margin:0!important;min-height:44px}
+.trz{min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.08);color:#F5C451;font-weight:800;font-size:15px;border:0;cursor:pointer}
+.tch button.gold{color:#F5C451;border-color:rgba(245,196,81,.5)}
+.tch button.gold.on{background:rgba(245,196,81,.22);box-shadow:0 0 10px rgba(245,196,81,.45)}
 @media (max-width:899px){.tqr{display:none!important}.tch{padding:7px 10px 0}.tch button{min-height:28px;font-size:12px;padding:0 10px}.tnv .tsn{min-height:38px;width:38px}}
 
 .tour{margin:10px 0 4px;border-radius:18px;background:#111;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.18);overflow:hidden;max-width:560px}
@@ -1424,7 +1447,7 @@ var APP=document.getElementById("app"),aph=document.getElementById("apph"),aif=d
 var Q=new URLSearchParams(location.search),lead={};try{lead=JSON.parse(localStorage.getItem("ct_lead")||"{}")||{}}catch(x){}
 function cl(v){return String(v||"").replace(/[<>&"]/g,"").trim().slice(0,60)}
 var REC=null;(function(){var fn=cl(Q.get("fn")||lead.fn),ln=cl(Q.get("ln")||lead.ln),lic=cl(Q.get("lic")||lead.lic),city=cl(Q.get("city")||lead.city),stt=cl(Q.get("st")||lead.st||"FL").toUpperCase().slice(0,2);if(fn&&ln)REC={fn:fn,ln:ln,full:fn+" "+ln,lic:lic,city:city,st:stt,code:""}})();
-var C=Q.get("c");if(C&&/^[A-Za-z0-9_-]{6,40}$/.test(C)){fetch("/api/pages/lead/"+encodeURIComponent(C)).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok)return;REC={fn:cl(d.first),ln:cl(d.last),full:cl(d.full_name||(d.first+" "+d.last)),lic:cl(d.license),city:cl(d.city),st:cl(d.state||"FL"),code:d.code||C};markPA();if(inp&&!inp.value)inp.value=REC.ln}).catch(function(){})}
+var C=Q.get("c");if(C&&/^[A-Za-z0-9_-]{6,40}$/.test(C)){fetch("/api/pages/lead/"+encodeURIComponent(C)).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok)return;REC={fn:cl(d.first),ln:cl(d.last),full:cl(d.full_name||(d.first+" "+d.last)),lic:cl(d.license),city:cl(d.city),st:cl(d.state||"FL"),code:d.code||C};markPA();label();if(inp&&!inp.value)inp.value=REC.ln}).catch(function(){})}
 if(REC&&inp)inp.value=REC.ln;
 /* Dec 11 (founder): the app's crown jewels (full Seeds of inspiration, talking to Sophia) open only for a verified public adjuster.
    Here that means a visitor we can tie to a PA license: arrived from the owner's personal link (REC from the link), or said "Yes, that's me".
@@ -1467,7 +1490,7 @@ function nav(s){screen=s;var w=aw();if(!loaded||!w||!w.__ct)return;try{w.__ct.ta
  if(acap)acap.style.visibility=s==="mypage"?"visible":"hidden"}
 var CH={capture:"claim",pages:"mypage",tools:"tools",posts:"articles"};
 $$(".apchips button",APP).forEach(function(b){b.addEventListener("click",function(){var s=CH[b.dataset.chip];load(function(){nav(s)});nav(s)})});
-function label(){var nm=PERSON?PERSON.full+"'s system":"Sample system";var h=$("h2:not(.cl)",APP),hc=$("h2.cl",APP);if(PERSON){h.textContent="This system already has your name on it.";hc.textContent="Walk through it. It's yours."}who.textContent=nm;anm.textContent=PERSON?PERSON.full+" · preview":"Sample system"}
+function label(){var nm=PERSON?PERSON.full+"'s system":"Sample system";var h=$("h2:not(.cl)",APP),hc=$("h2.cl",APP),P=PERSON||(!FALLBACK&&REC)||null,bits=["Your Name","License #","Your City"];if(P){var lc=String(P.lic||"").replace(/^#+/,"");bits=[P.full];if(lc)bits.push("License #"+lc);if(P.city)bits.push(P.city+(P.st?", "+P.st:""));else if(P.st)bits.push(P.st)}h.textContent="This Public Adjuster Visibility System is built for "+bits.join(", ")+".";hc.textContent="Walk through it. It's yours.";who.textContent=nm;anm.textContent=PERSON?PERSON.full+" · preview":"Sample system"}
 /* fit the framed phone (desktop/iPad) and the card (phone) */
 function fit(){var k,ifH;if(H.classList.contains("app-open")){var ow=wide()?Math.min(390,innerWidth-40):innerWidth,oh=wide()?Math.min(860,innerHeight-40):innerHeight;H.style.setProperty("--opw",ow+"px");H.style.setProperty("--oph",oh+"px");aif.style.transform="none";aif.style.width="100%";aif.style.height="100%";aph.style.width="";aph.style.height="";return}
  if(window.ctTourSize)window.ctTourSize();aif.style.width="390px";var vis=$(".vis",APP),lb=$(".aplb",APP);
@@ -1476,11 +1499,11 @@ function fit(){var k,ifH;if(H.classList.contains("app-open")){var ow=wide()?Math
   var avH=(vis.clientHeight||360)-(lb.offsetHeight||0)-6,cw=($(".apw",APP).clientWidth||340),fw=Math.min(cw,Math.max(250,Math.min(330,Math.round(avH*.82)))),fh=Math.max(170,avH);aph.style.width=fw+"px";aph.style.height=fh+"px";k=(fw-12)/390;ifH=(fh-12)/k}
  aif.style.transform="scale("+k.toFixed(4)+")";aif.style.height=Math.ceil(ifH)+"px"}
 addEventListener("resize",fit);fit();
-new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();label()}})},{rootMargin:"700px 0px"}).observe(APP);
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();label()}})},{rootMargin:"700px 0px"}).observe(APP);label();
 function openApp(m,s,btn){mode=m;seeBtn=btn||null;quietAll();abk.textContent=m==="rail"?"Back to pricing":"Back to the page";label();H.classList.add("app-open");fit();if(s){load(function(){nav(s)});nav(s)}else load();setTimeout(function(){$(".apbk",aph).focus()},60)}
 function closeApp(){if(!H.classList.contains("app-open"))return;H.classList.remove("app-open");fit();var b=seeBtn;seeBtn=null;if(mode==="rail"&&b){b.textContent="Seen ✓";b.classList.add("seen");b.focus({preventScroll:true})}else{var t=$(".tnx",APP);t&&t.offsetParent&&t.focus({preventScroll:true})}mode=null;if(window.ctTourBack)window.ctTourBack()}
 $(".apbk",aph).addEventListener("click",closeApp);$(".apbd",APP).addEventListener("click",closeApp);
-addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!document.getElementById("mic").hidden){micClose();return}if(H.classList.contains("app-open"))closeApp();else if(!LK.hidden)closeLook()});
+addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!document.getElementById("mic").hidden){micClose();return}if(H.classList.contains("app-open"))closeApp();else if(!LK.hidden)closeLook();else if(H.classList.contains("tour-on")&&window.ctTourExit)window.ctTourExit()});
 /* the license lookup: the state record comes back, "Is this you?", then the app opens with their details */
 var ob=$(".js-openapp",APP);
 function showLookup(){ob.hidden=true;form.hidden=false;setTimeout(function(){form.scrollIntoView({behavior:BEH,block:"center"});inp.focus({preventScroll:true})},30)}
@@ -1518,7 +1541,7 @@ mv.addEventListener("timeupdate",function(){if(mv.currentTime>54)mv.pause()});
    A step whose part isn't on screen in this build is skipped. Voice files play only after the visitor has tapped the tour. */
 var TB=$("#tour",APP),tti=$(".tti",TB),tbd=$(".tbd",TB),tq=$(".tq b",TB),tgo=$(".tgo",TB),tbk=$(".tbk",TB),tnx=$(".tnx",TB),tnn=$(".tn",TB),tbx=$(".tbx",TB),tch=$(".tch",TB),tpb=$(".tpb i",TB),tsn=$(".tsn",TB);
 var TS=[{chapter:"",title:"Your board.",read:"This is your office. Everything about getting found lives on this one board.",ask:"",ring:null}];
-var ti=0,tRing=null,tRaf=0,tOn=false,tReady=false,tScene=null,tTok=0,tHeard=false,tLoaded=false,tChips=[];
+var tExited=false,ti=0,tRing=null,tRaf=0,tOn=false,tReady=false,tScene=null,tTok=0,tHeard=false,tLoaded=false,tChips=[];
 function tv(e){if(!e)return null;var r=e.getBoundingClientRect();return r.width>2&&r.height>2?e:null}
 function tdoc(){var w=aw();try{return w&&w.document&&w.document.body?w.document:null}catch(x){return null}}
 function tFind(d,R){if(!d||!R)return [];var L;try{L=[].slice.call(d.querySelectorAll(R.sel)).filter(tv)}catch(x){return []}
@@ -1531,40 +1554,42 @@ function tEls(i){var S=TS[i];return S&&S.ring?tFind(tdoc(),S.ring):[]}
 function NV(l){return ['#gnav [aria-label="'+l+'"]']}
 var SCN={home:[],wrench:[["#wr"]],messages:[NV("Messages")],thread:[NV("Messages"),["[data-msopen=m1]"]],binder:[NV("Messages"),["[data-msopen=m4]"]],
  binderopen:[NV("Messages"),["[data-msopen=m4]"],[".mbh"]],share:[NV("Share")],qr:[NV("Share"),["button","^\\s*show qr\\s*$"]],activity:[NV("Activity")],pages:[NV("Page")],
- viral:[[".card.row","^\\s*your viral engine"]],codes:[[".card.row","^\\s*marketing codes"]]};
+ viral:[[".card.row","^\\s*your viral engine"]],seeds:[["[data-seeds]"]],codes:[[".card.row","^\\s*marketing codes"]]};
 function tTap(d,a){var e=tFind(d,{sel:a[0],text:a[1]})[0];if(e){try{e.click()}catch(x){}}return !!e}
 function tReset(d){var w=aw();if(!d||!w)return;var vh=w.innerHeight;
  function inview(e){var r=e&&e.getBoundingClientRect();return r&&r.width>2&&r.top>=-5&&r.top<vh}
  var b=d.querySelector("#mbp .mbcx");if(inview(b))try{b.click()}catch(x){}
  [].slice.call(d.querySelectorAll(".ssx")).filter(inview).forEach(function(x){try{x.click()}catch(y){}});
  var wx=d.querySelector("#wrs.on .x");if(wx)try{wx.click()}catch(x){}
+ /* the Seeds list (or the teaser strangers see) closes when the tour moves on */
+ [].slice.call(d.querySelectorAll(".ctsd [data-sdx],#ctveil .vx")).slice(0,2).forEach(function(x){try{x.click()}catch(y){}});[].forEach.call(d.querySelectorAll(".ctsd,#ctveil"),function(e){e.remove()});
  ["#shX","#arX"].forEach(function(s){var e=d.querySelector(s);if(inview(e))try{e.click()}catch(x){}});
  try{w.__ct.tab("home")}catch(x){}try{w.scrollTo(0,0)}catch(x){}}
 function tEnter(sc,tok,done){var d=tdoc();if(!d){done();return}tReset(d);tScene=null;var A=(SCN[sc]||[]).slice(),k=0;
  (function nx(){if(tok!==tTok)return;if(k>=A.length){tScene=sc;done();return}var a=A[k++];setTimeout(function(){if(tok!==tTok)return;tTap(tdoc(),a);nx()},k===1?260:420)})()}
 function tPrep(){var d=tdoc();if(!d)return null;var r=d.getElementById("v9tring");if(r)return r;
- var css=d.createElement("style");css.textContent="#v9tring{position:fixed;z-index:2147483647;pointer-events:none;border:3px solid #F5A524;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,12,22,.55),0 0 18px rgba(245,165,36,.65);transition:left .4s,top .4s,width .4s,height .4s;display:none}#v9tring b{position:absolute;left:-14px;top:-14px;min-width:28px;height:28px;padding:0 5px;box-sizing:border-box;border-radius:14px;background:#F5A524;color:#111;font:900 13px/28px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff}html.v9tour .dlv-pop,html.v9tour #ctx-founder{display:none!important}";d.head.appendChild(css);
+ var css=d.createElement("style");css.textContent="#v9tring{position:fixed;z-index:2147483647;pointer-events:none;border:3px solid #F5A524;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,12,22,.55),0 0 18px rgba(245,165,36,.65);transition:left .4s,top .4s,width .4s,height .4s;display:none}#v9tring b{position:absolute;left:-14px;top:-14px;min-width:28px;height:28px;padding:0 5px;box-sizing:border-box;border-radius:14px;background:#F5A524;color:#111;font:900 13px/28px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff}html.v9tour .dlv-pop,html.v9tour #ctx-founder{display:none!important}#v9tring.gold{border-color:#F5C451;animation:v9gp 1.8s ease-in-out infinite}@keyframes v9gp{0%,100%{box-shadow:0 0 0 9999px rgba(8,12,22,.55),0 0 14px 2px rgba(245,196,81,.55)}50%{box-shadow:0 0 0 9999px rgba(8,12,22,.55),0 0 30px 9px rgba(245,196,81,.95)}}@media (prefers-reduced-motion:reduce){#v9tring.gold{animation:none;box-shadow:0 0 0 9999px rgba(8,12,22,.55),0 0 26px 6px rgba(245,196,81,.85)}}";d.head.appendChild(css);
  r=d.createElement("div");r.id="v9tring";r.setAttribute("aria-hidden","true");r.innerHTML="<b>1</b>";d.body.appendChild(r);return r}
 function tScroll(el){var w=aw();if(!w||!el)return;if(w.getComputedStyle(el).position==="fixed"||el.closest("#gnav"))return;var sc=el.parentElement;while(sc&&sc!==w.document.body){var o=w.getComputedStyle(sc).overflowY;if((o==="auto"||o==="scroll")&&sc.scrollHeight>sc.clientHeight+4)break;sc=sc.parentElement}
  if(!sc||sc===w.document.body){var b=el.getBoundingClientRect();if(b.top<60||b.bottom>w.innerHeight-70)w.scrollTo({top:w.scrollY+b.top-Math.max(60,(w.innerHeight-b.height)/2),behavior:BEH});return}
  var r=el.getBoundingClientRect(),sr=sc.getBoundingClientRect(),top=sc.scrollTop+(r.top-sr.top)-Math.max(8,(sc.clientHeight-r.height)/2);sc.scrollTo({top:Math.max(0,top),behavior:BEH})}
-function tFollow(){cancelAnimationFrame(tRaf);if(!tOn)return;(function f(){tRaf=requestAnimationFrame(f);if(!tRing||!tRing.isConnected){tRing=tPrep();if(!tRing)return}var ao=H.classList.contains("app-open"),w=aw();try{w.document.documentElement.classList.toggle("v9tour",!ao)}catch(x){}if(ao||!TS[ti].ring){tRing.style.display="none";return}var r=rects(tEls(ti));if(!r){tRing.style.display="none";return}
+function tFollow(){cancelAnimationFrame(tRaf);if(!tOn||tExited)return;(function f(){tRaf=requestAnimationFrame(f);if(!tRing||!tRing.isConnected){tRing=tPrep();if(!tRing)return}var ao=H.classList.contains("app-open"),w=aw();try{w.document.documentElement.classList.toggle("v9tour",!ao)}catch(x){}if(ao||!TS[ti].ring){tRing.style.display="none";return}var r=rects(tEls(ti));if(!r){tRing.style.display="none";return}
  var p=5,W=w.innerWidth,Hh=w.innerHeight,L=Math.max(3,r.l-p),T=Math.max(3,r.t-p),R=Math.min(W-3,r.r+p),B=Math.min(Hh-3,r.b+p);if(B-T<12||R-L<12){tRing.style.display="none";return}tRing.style.display="block";tRing.style.left=L+"px";tRing.style.top=T+"px";tRing.style.width=(R-L)+"px";tRing.style.height=(B-T)+"px";var bd=tRing.firstChild;bd.style.left=L<16?"6px":"-14px";bd.style.top=T<16?"6px":"-14px"})()}
 /* the voice: one file per step, Ezekiel's voice; silent until the visitor has tapped the tour, and when a file isn't there yet */
 var tAu=new Audio(),tSnd=true;try{tSnd=localStorage.getItem("ct_tour_snd")!=="0"}catch(x){}tAu.preload="none";tAu.addEventListener("error",function(){});
 function tStop(){try{if(!tAu.paused)tAu.pause()}catch(x){}}
 window.ctTourStop=tStop;
-function tPlay(){tStop();var S=TS[ti];if(!tSnd||!tHeard||!tOn||!S||!S.audio)return;try{tAu.src="/"+S.audio.replace(/^\/+/,"");var p=tAu.play();if(p&&p.catch)p.catch(function(){})}catch(x){}}
+function tPlay(){tStop();var S=TS[ti];if(tExited||!tSnd||!tHeard||!tOn||!S||!S.audio)return;try{tAu.src="/"+S.audio.replace(/^\/+/,"");var p=tAu.play();if(p&&p.catch)p.catch(function(){})}catch(x){}}
 function tSndUI(){tsn.setAttribute("aria-pressed",tSnd?"true":"false");tsn.setAttribute("aria-label",tSnd?"Voice on. Tap to mute":"Voice off. Tap to hear it");tsn.classList.toggle("off",!tSnd)}
 tsn.addEventListener("click",function(){tHeard=true;tSnd=!tSnd;try{localStorage.setItem("ct_tour_snd",tSnd?"1":"0")}catch(x){}tSndUI();if(tSnd)tPlay();else tStop()});tSndUI();
 /* chapters: small chips so the depth is visible without tapping ninety times */
-function tBuildChips(){tch.innerHTML="";tChips=[];TS.forEach(function(S,i){if(!S.chapter||(i&&TS[i-1].chapter===S.chapter))return;var b=document.createElement("button");b.type="button";b.textContent=S.chapter;b.dataset.i=i;b.addEventListener("click",function(){tHeard=true;tShow(i,1)});tch.appendChild(b);tChips.push(b)});tch.hidden=!tChips.length}
-function tChipOn(){var on=null;tChips.forEach(function(b){var k=+b.dataset.i<=ti;if(k)on=b});tChips.forEach(function(b){var a=b===on;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"step":"false")});if(on&&tch.scrollWidth>tch.clientWidth){var l=on.offsetLeft-(tch.clientWidth-on.offsetWidth)/2;tch.scrollTo({left:Math.max(0,l),behavior:BEH})}}
+function tBuildChips(){tch.innerHTML="";tChips=[];var seen={};TS.forEach(function(S,i){if(!S.chapter||seen[S.chapter])return;seen[S.chapter]=1;var b=document.createElement("button");b.type="button";b.textContent=S.chapter;b.dataset.i=i;b.dataset.ch=S.chapter;if(S.glow)b.classList.add("gold");b.addEventListener("click",function(){tHeard=true;tShow(i,1)});tch.appendChild(b);tChips.push(b)});tch.hidden=!tChips.length}
+function tChipOn(){var on=null,ch=TS[ti]&&TS[ti].chapter;tChips.forEach(function(b){if(b.dataset.ch===ch)on=b});tChips.forEach(function(b){var a=b===on;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"step":"false")});if(on&&tch.scrollWidth>tch.clientWidth){var l=on.offsetLeft-(tch.clientWidth-on.offsetWidth)/2;tch.scrollTo({left:Math.max(0,l),behavior:BEH})}}
 function tText(i){var S=TS[i];tti.textContent=S.title;tbd.textContent=" "+S.read;tq.textContent=S.ask||"";tq.parentNode.hidden=!S.ask;tgo.hidden=!!S.ring;
  tnn.textContent=(i+1)+" of "+TS.length;tpb.style.width=((i+1)/TS.length*100).toFixed(2)+"%";
- tbk.style.visibility=i>0?"visible":"hidden";var last=i>=TS.length-1;tnx.firstChild.nodeValue=last?"Start over":"Next";tnx.setAttribute("aria-label",last?"Start the tour over":"Next step");tChipOn()}
-function tShow(i,dir,quiet,hops){i=Math.max(0,Math.min(TS.length-1,i));ti=i;var S=TS[i],tok=++tTok;tText(i);if(!quiet)tPlay();
- if(!tReady||!tLoaded)return;tRing=tPrep();if(tRing){tRing.querySelector("b").textContent=i+1;tRing.style.display="none"}if(!S.ring){if(tScene!==(S.scene||"home"))tEnter(S.scene||"home",tok,function(){});return}
+ tbk.style.visibility=i>0?"visible":"hidden";TB.classList.toggle("gold",!!S.glow&&!tExited);var last=i>=TS.length-1;tnx.firstChild.nodeValue=last?"Start over":"Next";tnx.setAttribute("aria-label",last?"Start the tour over":"Next step");tChipOn()}
+function tShow(i,dir,quiet,hops){i=Math.max(0,Math.min(TS.length-1,i));ti=i;if(tExited){tText(i);return}var S=TS[i],tok=++tTok;tText(i);if(!quiet)tPlay();
+ if(!tReady||!tLoaded)return;tRing=tPrep();if(tRing){tRing.querySelector("b").textContent=i+1;tRing.style.display="none";tRing.classList.toggle("gold",!!S.glow)}if(!S.ring){if(tScene!==(S.scene||"home"))tEnter(S.scene||"home",tok,function(){});return}
  function go(){if(tok!==tTok)return;var t0=Date.now();(function look(){if(tok!==tTok)return;var e=tEls(i)[0];if(e){setTimeout(function(){tScroll(e)},40);return}
   if(Date.now()-t0<2600){setTimeout(look,150);return}
   /* this build doesn't show that part: skip it, the way the visitor was going */
@@ -1573,11 +1598,20 @@ function tShow(i,dir,quiet,hops){i=Math.max(0,Math.min(TS.length-1,i));ti=i;var 
 function tStep(dir){tHeard=true;if(dir>0&&ti>=TS.length-1){tShow(0,1);return}tShow(ti+dir,dir)}
 tbk.addEventListener("click",function(){tStep(-1)});tnx.addEventListener("click",function(){tStep(1)});
 TB.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();tStep(1)}else if(e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();tStep(-1)}});
-document.addEventListener("keydown",function(e){if(!tOn||!H.classList.contains("tour-on")||H.classList.contains("app-open")||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tg=t&&t.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;
+document.addEventListener("keydown",function(e){if(!tOn||tExited||!H.classList.contains("tour-on")||H.classList.contains("app-open")||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tg=t&&t.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;
  if(e.key==="ArrowRight"){e.preventDefault();tStep(1)}else if(e.key==="ArrowLeft"){e.preventDefault();tStep(-1)}});
 /* keep the box one height on phones (the tallest step), so Back and Next never jump */
 function tSize(){tbx.style.minHeight="";if(innerWidth>=900)return;var c=tbx.cloneNode(true);c.style.cssText="position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:"+tbx.clientWidth+"px";tbx.parentNode.appendChild(c);var mx=0;TS.forEach(function(S){c.querySelector(".tti").textContent=S.title;c.querySelector(".tbd").textContent=" "+S.read;var q=c.querySelector(".tq");q.hidden=!S.ask;q.querySelector("b").textContent=S.ask||"";c.querySelector(".tgo").hidden=!!S.ring;mx=Math.max(mx,c.offsetHeight)});c.remove();tbx.style.minHeight=mx+"px"}
 window.ctTourSize=tSize;
+/* exit the tour (Ezekiel Dec 11): ring and dimming go, whatever the tour opened in the phone closes, the phone goes home and is theirs to tap */
+var txb=$(".tx",TB),trs=$(".trs",TB),trg=$(".trg",TB),trz=$(".trz",TB);
+function tExit(){if(tExited)return;tExited=true;tTok++;tStop();cancelAnimationFrame(tRaf);if(tRing)tRing.style.display="none";var d=tdoc();try{d&&d.documentElement.classList.remove("v9tour")}catch(x){}try{tReset(d)}catch(x){}tScene=null;
+ /* the phone's own "tap to start" catcher would eat their first tap: it goes, so the first tap lands where they tapped */
+ try{var tg=d&&d.getElementById("tapgo");if(tg){tg.remove();aw().__ctTapped=1}}catch(x){}
+ TB.classList.add("off");TB.classList.remove("gold");H.classList.add("tour-free");trs.hidden=false;fit();setTimeout(function(){trg.focus({preventScroll:true})},30)}
+function tResume(i){tExited=false;tHeard=true;TB.classList.remove("off");H.classList.remove("tour-free");trs.hidden=true;fit();tScene=null;tShow(i,1);if(tOn)tFollow();setTimeout(function(){tnx.focus({preventScroll:true})},30)}
+txb.addEventListener("click",tExit);trg.addEventListener("click",function(){tResume(ti)});trz.addEventListener("click",function(){tResume(0)});
+window.ctTourExit=tExit;
 window.ctTourReady=function(){tReady=true;tRing=tPrep();tScene=null;tShow(ti,1,true);if(tOn)tFollow()};
 window.ctTourBack=function(){if(!tReady)return;tScene=null;setTimeout(function(){tShow(ti,1,true)},120)};
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!tOn)fit();tOn=e.isIntersecting;H.classList.toggle("tour-on",e.isIntersecting&&e.intersectionRatio>.3);if(tOn)tFollow();else{cancelAnimationFrame(tRaf);tStop()}})},{threshold:[0,.3,.6]}).observe(APP);
@@ -1586,9 +1620,9 @@ fetch("tour-steps.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json(
 tText(0);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener("load",fit);
 /* desktop and laptop only: a small code to open the tour on their phone, carrying their own link (their name comes along) */
 (function(){var mq=matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)"),box=$(".tqr",TB),done=false;if(!box)return;
- function url(){return location.origin+location.pathname+location.search+"#app"}
+ function url(){return window.ctCheckoutURL?window.ctCheckoutURL():"https://claimtract.com/free/build/"}
  function draw(){if(done||typeof qrcode!=="function")return;done=true;try{var q=qrcode(0,"M");q.addData(url());q.make();var n=q.getModuleCount(),p="";for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+="M"+c+" "+r+"h1v1h-1z";
-  $(".tqc",box).innerHTML='<svg viewBox="-2 -2 '+(n+4)+' '+(n+4)+'" role="img" aria-label="Code that opens this page on your phone" shape-rendering="crispEdges"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+p+'" fill="#111"/></svg>'}catch(x){done=false}}
+  $(".tqc",box).innerHTML='<svg viewBox="-2 -2 '+(n+4)+' '+(n+4)+'" role="img" aria-label="Code that starts your $1 trial on your phone" shape-rendering="crispEdges"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+p+'" fill="#111"/></svg>'}catch(x){done=false}}
  function show(){var on=mq.matches;box.hidden=!on;if(!on)return;if(typeof qrcode==="function"){draw();return}if(box.dataset.ld)return;box.dataset.ld=1;var s=document.createElement("script");s.src="qr.js";s.onload=draw;document.head.appendChild(s)}
  show();if(mq.addEventListener)mq.addEventListener("change",show)})();
 

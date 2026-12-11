@@ -431,19 +431,69 @@
    "audio": "assets/tour/step-030.mp3"
   },
   {
-   "id": "step-031",
+   "id": "step-031a",
    "n": 31,
-   "chapter": "Home",
+   "part": "a",
+   "chapter": "Seeds",
+   "glow": true,
    "scene": "home",
    "ring": {
     "sel": "button.cta",
     "text": "seeds of inspiration"
    },
    "title": "Seeds of inspiration.",
-   "read": "Questions homeowners are searching, ranked by the cities you work. Tell Sophia what you know, and it becomes your next page.",
-   "ask": "Which question have you answered a hundred times on a doorstep?",
-   "say": "These are the questions homeowners are searching in the cities you work, ranked for you. Tap one, tell Sophia what you know, and your answer becomes the next page they find.",
-   "audio": "assets/tour/step-031.mp3"
+   "read": "The questions homeowners are typing right now, tracked across hundreds of cities. One showed up in 343.",
+   "ask": "Which one would you answer first?",
+   "say": "This is the one I'm proudest of. Seeds of inspiration. These are the questions homeowners are typing into Google right now, and we tracked them across hundreds of cities. One of them showed up in three hundred and forty-three cities. That's not a guess. That's proof people are asking.",
+   "audio": "assets/tour/seeds-1.mp3"
+  },
+  {
+   "id": "step-031b",
+   "n": 31,
+   "part": "b",
+   "chapter": "Seeds",
+   "glow": true,
+   "scene": "seeds",
+   "ring": {
+    "sel": ".ctsd .b, #ctveil > div"
+   },
+   "title": "Every seed shows how many cities ask it.",
+   "read": "The higher the number, the more homeowners are asking. You just pick the one that reminds you of a claim.",
+   "ask": "",
+   "say": "Every seed shows how many cities it was seen in. The higher the number, the more homeowners are asking. You never have to wonder what to write about. You just pick the one that reminds you of a claim.",
+   "audio": "assets/tour/seeds-2.mp3"
+  },
+  {
+   "id": "step-031c",
+   "n": 31,
+   "part": "c",
+   "chapter": "Seeds",
+   "glow": true,
+   "scene": "seeds",
+   "ring": {
+    "sel": ".ctsd .sr, #ctveil p"
+   },
+   "title": "Tap a seed and you walk straight into your writer's office.",
+   "read": "Tell Sophia the claim it brought back, as long as you want. Say \"I'm done\" when you're finished.",
+   "ask": "",
+   "say": "Tap a seed and it walks you straight into your writer's office. Sophia's right there, listening. Tell her about the claim that question brought back. Talk as long as you want. Stop at a light, come back, keep going. When you're finished, just say I'm done.",
+   "audio": "assets/tour/seeds-3.mp3"
+  },
+  {
+   "id": "step-031d",
+   "n": 31,
+   "part": "d",
+   "chapter": "Seeds",
+   "glow": true,
+   "scene": "home",
+   "ring": {
+    "sel": "#gnav [aria-label='Sophia']"
+   },
+   "title": "Sophia titles your page the way homeowners search it and builds the answer pages around it.",
+   "read": "If your story's thin, she asks who, what, where, when, why and how it ended. Unresolved stories stay alive and grow.",
+   "ask": "",
+   "say": "Then Sophia goes to work. She checks how homeowners actually search for that question, titles your page the way they type it, and builds the answer pages around it. If your story's a little thin, she asks you a few questions first. Who, what, where, when, why, and how it ended. And if it hasn't ended yet, your page stays alive and grows with the claim.",
+   "audio": "assets/tour/seeds-4.mp3"
   },
   {
    "id": "step-032",
