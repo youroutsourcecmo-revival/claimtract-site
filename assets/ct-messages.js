@@ -23,9 +23,12 @@
   /* samples in a real account: names written for the demo (Sally, Cedric) swapped for his own */
   function smpList() { var c = JSON.parse(JSON.stringify(SAMPLE)); if (window.ctSample && ctSample.scrub) c = ctSample.scrub(c); return c.map(function (x) { x._s = 1; return x; }); }
   function raw(m, u, b) { var h = { 'X-CT-App': '1' }; if (b) h['Content-Type'] = 'application/json'; return fetch(u, { method: m, credentials: 'include', headers: h, body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j = j || {}; j._s = r.status; return j; }); }); }
+  /* Dec 11: the wrench's Sample data switch (index.html smpOn); Off = no sample conversations, also in the demo */
+  function smpOK() { try { return !window.ctSmpOn || !!window.ctSmpOn(); } catch (e) { return true; } }
+  window.addEventListener('ct-samples', function () { if (loading) return; list = null; open = null; if (!real()) list = smpOK() ? SAMPLE : []; try { bPaint(); } catch (e) {} });
   var list = null, loading = false, filt = 'all', q = '', open = null, pro = true, note = '';
   function load() {
-    if (!real()) { list = SAMPLE; return; }
+    if (!real()) { list = smpOK() ? SAMPLE : []; return; }
     if (loading || list) return; loading = true;
     raw('GET', '/api/app/messages').then(function (j) { if (j._s === 403) pro = false; list = (j && j.ok && j.threads) || []; if (pro && window.ctSample && ctSample.want(!list.length)) list = list.concat(smpList()); loading = false; refresh(); }, function () { list = []; loading = false; refresh(); });
   }
@@ -269,7 +272,7 @@
     if (tgSheet && C.cur && C.cur() !== 'thread') closeSheet();
   }
   function bFetch() {
-    if (!real()) { if (!list) list = SAMPLE; bPaint(); return; }
+    if (!real()) { if (!list) list = smpOK() ? SAMPLE : []; bPaint(); return; }
     if (list === null) { load(); return; } /* first read goes through load(), so an empty account still gets its samples */
     raw('GET', '/api/app/messages').then(function (j) { if (j && j.ok && j.threads) { var keepS = (list || []).filter(function (t) { return t._s; }); list = j.threads.concat(j.threads.length ? [] : keepS); } bPaint(); }, function () {});
   }

@@ -21,7 +21,8 @@
   /* a signed-in account, not the demo */
   function realAcct() { var s = state(); return !!(s.R && s.ME) && !/[?&]demo=/.test(location.search); }
   /* sample rows show when ME.samples is true or the section's own list is empty; ME.samples===false turns them off */
-  function want(empty) { var s = state(), f = s.ME && s.ME.samples; if (f === false) return false; return f === true || !!empty; }
+  /* Dec 11: the wrench's "Sample data" switch wins (window.ctSmpState: true on, false off, null no choice yet) */
+  function want(empty) { var u = null; try { u = window.ctSmpState ? window.ctSmpState() : null; } catch (e) {} if (u === false) return false; if (u === true) return true; var s = state(), f = s.ME && s.ME.samples; if (f === false) return false; return f === true || !!empty; }
 
   /* Floating ToonBee Esther replaces the sheet once her clips are on the site (Ezekiel Dec 9). Falls back to the sheet. */
   var TOON = ['/assets/esther/welcome-1.mp4', '/assets/esther/welcome-2.mp4', '/assets/esther/welcome-3.mp4'];
