@@ -1,6 +1,6 @@
 /* One task a day half sheet (Ezekiel, Dec 7): opened from the daily notification (/free/app/?task=<key>) or window.ctDayTask(key).
    Esther's line on top (Play only if /assets/esther/task-<key>.mp3 loads), that one task's fields, Save. Never chains into the next task.
-   Saves: PUT /api/app/me {profile:{...builder keys}}, POST /api/app/me/photo, the website/door intro videos open ctIntroPieces. A 404 keeps it on this phone. */
+   Saves: PUT /api/app/me {profile:{...builder keys}} (about also saves story, areas also saves service_area: one field each), POST /api/app/me/photo, /api/app/me/cover, /api/app/me/gallery, the website/door intro videos open ctIntroPieces. A 404 keeps it on this phone. */
 (function(){
  'use strict';
  var LINE={
@@ -36,14 +36,14 @@
   if(s.host.length&&!s.host.some(function(x){return hn===x||hn.endsWith('.'+x)}))return null;return u.href}
  var SPECS=['Roof','Wind and hurricane','Water','Fire','Hail','Mold','Theft and vandalism','Commercial'],LANGS=['English','Spanish','Haitian Creole','Portuguese'];
  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
- function me(){try{return (typeof ME!=='undefined'&&ME)||null}catch(e){return null}}
- function real(){try{return typeof R!=='undefined'&&!!R&&!!me()}catch(e){return false}}
+ function me(){try{if(typeof ME!=='undefined'&&ME)return ME}catch(e){}try{return (window.__ct&&window.__ct.state().ME)||null}catch(e){return null}}
+ function real(){try{if(/[?&]demo=/.test(location.search))return false;var s=window.__ct&&window.__ct.state();return !!(s&&s.R&&s.ME)}catch(e){return false}}
  function loc(){try{return JSON.parse(localStorage.getItem('ct_daytask')||'{}')}catch(e){return {}}}
  function keep(o){try{var s=loc();Object.keys(o).forEach(function(k){s[k]=o[k]});localStorage.setItem('ct_daytask',JSON.stringify(s))}catch(e){}}
  function pv(k){var m=me(),p=(m&&m.profile)||{};if(p[k]!=null&&p[k]!=='')return p[k];var s=loc();return s[k]!=null?s[k]:''}
- function name(){var n='';try{n=(typeof fullN==='function'&&fullN())||''}catch(e){}return n.trim()}
- function say(a,b){try{if(typeof toast==='function')return toast(a,b||'')}catch(e){}var t=document.createElement('div');t.textContent=a+(b?' '+b:'');t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;max-width:340px;width:calc(100% - 32px);background:#111;color:#fff;border:1px solid #F5A524;border-radius:14px;padding:12px 14px;font:500 14px/1.4 Inter,sans-serif';document.body.appendChild(t);setTimeout(function(){t.remove()},3000)}
- function hyd(j){try{if(j&&j.ok&&typeof hydrate==='function'&&(j.profile||j.adjuster))hydrate(j)}catch(e){}}
+ function name(){var n='';try{n=(window.__ct&&window.__ct.fullName&&window.__ct.fullName())||''}catch(e){}if(!n){var m=me();n=(m&&m.profile&&m.profile.name)||''}return n.trim()}
+ function say(a,b){try{if(window.__ct&&window.__ct.toast)return window.__ct.toast(a,b||'')}catch(e){}var t=document.createElement('div');t.textContent=a+(b?' '+b:'');t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;max-width:340px;width:calc(100% - 32px);background:#111;color:#fff;border:1px solid #F5A524;border-radius:14px;padding:12px 14px;font:500 14px/1.4 Inter,sans-serif';document.body.appendChild(t);setTimeout(function(){t.remove()},3000)}
+ function hyd(j){try{if(j&&j.ok&&(j.profile||j.adjuster)&&window.__ct&&window.__ct.hydrate)window.__ct.hydrate(j)}catch(e){}}
  /* 404 / demo => kept on this phone; other failures => ask to retry */
  function res(r){return r.json().catch(function(){return {}}).then(function(j){j=j||{};j._s=r.status;if(r.ok&&j.ok==null)j.ok=true;return j})}
  function put(o){if(!real())return Promise.resolve({_s:404});return fetch('/api/app/me',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json','X-CT-App':'1'},body:JSON.stringify({profile:o})}).then(res).catch(function(){return {_s:0}})}
@@ -93,16 +93,16 @@
      if(!r.ok&&(r._s===404||r._s===405)){var fr=new FileReader();fr.onload=function(){window.__suPhoto=fr.result;try{localStorage.setItem('ct_daytask_photo',fr.result)}catch(e){}done(r)};fr.readAsDataURL(b);return}done(r)})})}}
 
   else if(key==='about'){var cnt=function(){var n=(v('ab').match(/\S+/g)||[]).length;$('.ct').textContent=n+' words'};
-   F.innerHTML='<label for="dt_ab">About you (about 250 words)</label><textarea id="dt_ab" maxlength="2600" placeholder="How long you\'ve done this. What kind of claims you take. Why you do it. What a homeowner can expect when they call you.">'+esc(pv('ab')||pv('about'))+'</textarea><div class="ct">0 words</div>';
-   $('#dt_ab').oninput=cnt;cnt();save=function(){saveProfile({ab:v('ab')})}}
+   F.innerHTML='<label for="dt_ab">About you (about 250 words)</label><textarea id="dt_ab" maxlength="2600" placeholder="How long you\'ve done this. What kind of claims you take. Why you do it. What a homeowner can expect when they call you.">'+esc(pv('ab')||pv('about')||pv('story'))+'</textarea><div class="ct">0 words</div>';
+   $('#dt_ab').oninput=cnt;cnt();save=function(){saveProfile({ab:v('ab'),story:v('ab')})}}
 
   else if(key==='areas'){S.spec=arr(pv('specs')).slice();
-   F.innerHTML=inp('ar','Areas you serve',pv('ar')||pv('areas'),'Osceola County, Kissimmee, St. Cloud')+'<small>Cities or counties, separated by commas. Up to 10.</small><div class="lb">What do you specialize in?</div><div class="ch">'+SPECS.map(function(n){return '<button type="button" aria-pressed="'+(S.spec.indexOf(n)>=0)+'">'+esc(n)+'</button>'}).join('')+'</div>';
+   F.innerHTML=inp('ar','Areas you serve',pv('ar')||pv('areas')||pv('service_area'),'Osceola County, Kissimmee, St. Cloud')+'<small>Cities or counties, separated by commas. Up to 10.</small><div class="lb">What do you specialize in?</div><div class="ch">'+SPECS.map(function(n){return '<button type="button" aria-pressed="'+(S.spec.indexOf(n)>=0)+'">'+esc(n)+'</button>'}).join('')+'</div>';
    $('.ch').onclick=function(e){var b=e.target.closest('button');if(!b)return;var n=b.textContent,on=b.getAttribute('aria-pressed')!=='true',i=S.spec.indexOf(n);b.setAttribute('aria-pressed',on);if(on&&i<0)S.spec.push(n);if(!on&&i>=0)S.spec.splice(i,1)};
-   save=function(){saveProfile({ar:v('ar'),specs:S.spec})}}
+   save=function(){saveProfile({ar:v('ar'),service_area:v('ar').slice(0,200),specs:S.spec})}}
 
   else if(key==='office'){var rp=pv('rpl'),lg=arr(pv('langs'));if(!lg.length)lg=['English'];
-   F.innerHTML=inp('hrs','Office hours (optional)',pv('hrs'),'Mon to Sat, 8 AM to 7 PM','maxlength="60"')+'<label for="dt_rpl">How fast you reply</label><select id="dt_rpl">'+[['','Don\'t show'],['Usually replies within an hour'],['Usually replies the same day'],['Answers 24/7 after a storm']].map(function(x){var val=x.length>1?x[0]:x[0];return '<option value="'+esc(val)+'"'+(val===rp?' selected':'')+'>'+esc(x[1]||x[0])+'</option>'}).join('')+'</select>'+
+   F.innerHTML=inp('hrs','Office hours (optional)',pv('hrs')||pv('hours'),'Mon to Sat, 8 AM to 7 PM','maxlength="60"')+'<label for="dt_rpl">How fast you reply</label><select id="dt_rpl">'+[['','Don\'t show'],['Usually replies within an hour'],['Usually replies the same day'],['Answers 24/7 after a storm']].map(function(x){var val=x.length>1?x[0]:x[0];return '<option value="'+esc(val)+'"'+(val===rp?' selected':'')+'>'+esc(x[1]||x[0])+'</option>'}).join('')+'</select>'+
     inp('oad','Office address (optional)',pv('oad'),'123 Main St, Orlando, FL 32801','maxlength="120"')+'<small>Becomes a "Directions to my office" button that opens Google Maps. Leave it blank if you work from home.</small><div class="lb">Languages you speak</div><div class="lg">'+LANGS.map(function(n){return '<label><input type="checkbox" value="'+esc(n)+'"'+(lg.indexOf(n)>=0?' checked':'')+'> '+esc(n)+'</label>'}).join('')+'</div>';
    save=function(){saveProfile({hrs:v('hrs'),rpl:$('#dt_rpl').value,oad:v('oad'),langs:[].slice.call(o.querySelectorAll('.lg input:checked')).map(function(x){return x.value})})}}
 
@@ -127,12 +127,12 @@
     inp('dfs','Your license record link (Florida, optional)',pv('dfs'),'https://licenseesearch.fldfs.com/Licensee/...','inputmode="url" autocapitalize="off" autocomplete="off"')+'<small>Step 1: open the <a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener">Florida licensee search</a> and pull up your own license. Step 2: copy the full web address from the top of your browser and paste it here. It becomes a "Verify my license" button on your page.</small>';
    save=function(){saveProfile({lsy:v('lsy'),dfs:v('dfs')})}}
 
-  else if(key==='photos'){F.innerHTML='<div class="lb">Cover photo</div><button type="button" class="gh" data-cv>Tap to add</button><small>You, your truck, your team, or a storm skyline</small><div class="gl" data-cvp></div><div class="lb">More photos (up to 5)</div><button type="button" class="gh" data-gl>Tap to add up to 5</button><small>Photos of you and your work. Please don\'t include homeowners, their faces or their addresses.</small><div class="gl" data-glp></div>';
+  else if(key==='photos'){F.innerHTML='<div class="lb">Cover photo</div><button type="button" class="gh" data-dcv>Tap to add</button><small>You, your truck, your team, or a storm skyline</small><div class="gl" data-dcvp></div><div class="lb">More photos (up to 5)</div><button type="button" class="gh" data-gl>Tap to add up to 5</button><small>Photos of you and your work. Please don\'t include homeowners, their faces or their addresses.</small><div class="gl" data-glp></div>';
    var th=function(sel,fs){$(sel).innerHTML=fs.map(function(f){return '<i style="background-image:url('+URL.createObjectURL(f)+')"></i>'}).join('')};
-   $('[data-cv]').onclick=function(){pick(false,function(f){S.cover=f;th('[data-cvp]',[f])})};
+   $('[data-dcv]').onclick=function(){pick(false,function(f){S.cover=f;th('[data-dcvp]',[f])})};
    $('[data-gl]').onclick=function(){pick(true,function(fs){S.gal=fs.slice(0,5);th('[data-glp]',S.gal)})};
    save=function(){var q=[];if(S.cover)q.push(['cover',S.cover]);S.gal.forEach(function(f){q.push(['gallery',f])});if(!q.length){M.textContent='Tap to add a cover photo or more photos.';return}busy();var miss=0,last={ok:true};
-    q.reduce(function(p,x){return p.then(function(){return shrink(x[1]).then(function(b){return post('/api/app/me/photo?kind='+x[0],b,b.type||'image/jpeg')}).then(function(r){if(!r.ok){miss++;last=r}})})},Promise.resolve()).then(function(){done(miss?last:{ok:true})})}}
+    q.reduce(function(p,x){return p.then(function(){return shrink(x[1]).then(function(b){return post('/api/app/me/'+x[0],b,b.type||'image/jpeg')}).then(function(r){if(!r.ok){miss++;last=r}})})},Promise.resolve()).then(function(){done(miss?last:{ok:true})})}}
 
   else if(key==='video_intro'){Y.textContent='Record my 5 seconds';save=function(){close();if(typeof window.ctIntroGate==='function')window.ctIntroGate(function(){});else say('Saved on this phone for now','')}}
 

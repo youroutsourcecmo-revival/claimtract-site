@@ -31,17 +31,36 @@
   function hasPhoto() { var m = me(); return !!((m && m.profile && m.profile.photo_url) || window.__suPhoto || ls('ct_su_photo') || !real()); }
   function gfDone() { try { var v = JSON.parse(ls(real() ? 'ct_gfk_' + me().adjuster.id : 'ct_gfk_demo') || 'null'); if (Array.isArray(v)) return v.filter(Boolean).length; } catch (e) {} return real() ? 0 : 2; }
 
+  /* builder items done-state: GET /api/app/me/tasks (real), else the saved profile, else this phone (ct_daytask) */
+  var TK = null; function loadTasks() { if (!real() || TK) return; TK = { done: [] }; raw('GET', '/api/app/me/tasks').then(function (j) { if (j && j.ok && Array.isArray(j.done)) { TK = j; refresh(); } }); }
+  function pf(k) { var m = me(), p = (m && m.profile) || {}; if (p[k] != null && p[k] !== '' && !(Array.isArray(p[k]) && !p[k].length)) return p[k]; try { var d = JSON.parse(ls('ct_daytask') || '{}'); return d[k] != null && d[k] !== '' ? d[k] : ''; } catch (e) { return ''; } }
+  function tdone(k, test) { if (real()) { loadTasks(); if (TK && TK.done && TK.done.indexOf(k) >= 0) return true; } return !!test(); }
+  function anyKey(re) { var m = me(), p = (m && m.profile) || {}, d = {}; try { d = JSON.parse(ls('ct_daytask') || '{}'); } catch (e) {} return Object.keys(p).concat(Object.keys(d)).some(function (k) { return re.test(k) && (p[k] || d[k]); }); }
+  function siteItem() {
+    var m = me(), pg = m && m.page;
+    if (real() && !pg) return { id: 'site', t: 'Build my site', d: 'About two minutes. Your license fills most of it in.', ok: false, fn: 'build' };
+    if (real()) return { id: 'site', t: 'Your website', d: (pg.status === 'live' ? 'Live' : (pg.status || 'Pending')) + ' · ' + String(pg.url || '').replace(/^https?:\/\//, ''), ok: true, go: 'mypage' };
+    return { id: 'site', t: 'Your website', d: 'Live · claimtract.app/cedric-moore · see how it was built', ok: true, fn: 'build' };
+  }
   function items() {
     var m = me(), lic = m && m.license, logo = !!window.__logo || !!(m && (m.logo || (m.profile && (m.profile.logo || m.profile.logo_url))));
-    var vids = SLOTS.filter(function (x) { return vidDone(x.k); }).length;
+    var vids = SLOTS.filter(function (x) { return vidDone(x.k); }).length, R = real();
+    var area = pf('ar') || (m && m.profile && (m.profile.service_area || m.profile.city)) || '';
     return [
-      { id: 'google', t: 'Google account', d: (real() && !(m && m.google)) ? 'Sign in with Google: your laptop login, Meet links and calendar' : 'Signed in · your laptop login, Meet links and calendar', ok: real() ? !!(m && m.google) : true, go: 'edit' },
+      siteItem(),
+      { id: 'google', t: 'Google account', d: (R && !(m && m.google)) ? 'Sign in with Google: your laptop login, Meet links and calendar' : 'Signed in · your laptop login, Meet links and calendar', ok: R ? !!(m && m.google) : true, go: 'edit' },
       { id: 'photo', t: 'Your photo', d: hasPhoto() ? 'On your website, cards and QR' : 'Homeowners want to see who is coming', ok: hasPhoto() },
-      { id: 'lic', t: 'Name and license', d: lic && lic.number ? full() + ' · ' + lic.number + ' · verified' : (real() ? 'Not verified yet' : full() + ' · W123456 · verified'), ok: real() ? !!(lic && lic.verified_at) : true, go: 'edit' },
-      { id: 'logo', t: 'Your logo', d: logo ? 'Added' : 'Optional · your initials show until you add one', ok: logo, go: 'logo' },
-      { id: 'hours', t: 'Working hours', d: (m && m.profile && m.profile.hours) || 'Mon to Fri, 9 AM to 5 PM', ok: real() ? !!(m && m.profile && m.profile.hours) : true, go: 'hours' },
-      { id: 'area', t: 'Service area', d: (m && m.profile && (m.profile.service_area || m.profile.city)) || (real() ? 'Add the counties you work' : 'Duval, St. Johns, Clay'), ok: real() ? !!(m && m.profile && (m.profile.service_area || m.profile.city)) : true, go: 'edit' },
+      { id: 'lic', t: 'Name and license', d: lic && lic.number ? full() + ' · ' + lic.number + ' · verified' : (R ? 'Not verified yet' : full() + ' · W123456 · verified'), ok: R ? !!(lic && lic.verified_at) : true, go: 'edit' },
+      { id: 'badge', opt: 1, t: 'Licensed since and record link', d: tdone('license', function () { return pf('lsy') && pf('dfs'); }) ? 'Badge and "Verify my license" button are on' : 'Optional · a badge and a "Verify my license" button', ok: tdone('license', function () { return pf('lsy') && pf('dfs'); }), task: 'license' },
+      { id: 'logo', opt: 1, t: 'Your logo', d: logo ? 'Added' : 'Optional · your initials show until you add one', ok: logo, go: 'logo' },
+      { id: 'hours', t: 'Working hours', d: (m && m.profile && m.profile.hours) || 'Mon to Fri, 9 AM to 5 PM', ok: R ? !!(m && m.profile && m.profile.hours) : true, go: 'hours' },
+      { id: 'area', t: 'Service area and specialties', d: area ? String(area) : (R ? 'Add the counties you work' : 'Duval, St. Johns, Clay'), ok: R ? !!area : true, task: 'areas' },
+      { id: 'about', opt: 1, t: 'About you', d: (pf('ab') || pf('story')) ? 'Your "About me" section is on' : (R ? 'Optional · turns on your "About me" section' : 'Your "About me" section is on'), ok: R ? !!(pf('ab') || pf('story')) : true, task: 'about' },
+      { id: 'office', opt: 1, t: 'Office, reply speed, languages', d: tdone('office', function () { return pf('oad') || pf('rpl') || pf('hrs'); }) ? 'On your website' : 'Optional · hours line, directions button, languages', ok: tdone('office', function () { return pf('oad') || pf('rpl') || pf('hrs'); }), task: 'office' },
       { id: 'vids', t: 'Your videos', d: vids + ' of 4 recorded · you talk, it attaches', ok: vids === 4 },
+      { id: 'photos', opt: 1, t: 'Cover and more photos', d: tdone('photos', function () { return ls('ct_su_photos') === '1'; }) ? 'Added' : 'Optional · you, your truck, your work', ok: tdone('photos', function () { return ls('ct_su_photos') === '1'; }), task: 'photos' },
+      { id: 'social', opt: 1, t: 'Social links', d: tdone('social', function () { return anyKey(/^so_/); }) ? 'Your icons are on your website' : 'Optional · Facebook, Instagram, Google and more', ok: tdone('social', function () { return anyKey(/^so_/); }), task: 'social' },
+      { id: 'links', opt: 1, t: 'Your link buttons', d: tdone('links', function () { return anyKey(/^lu[0-4]$/); }) ? 'Your buttons are on your website' : 'Optional · reviews, a guide, a booking page', ok: tdone('links', function () { return anyKey(/^lu[0-4]$/); }), task: 'links' },
       { id: 'found', t: 'Get found on Google', d: gfDone() + ' of 5 steps', ok: gfDone() >= 5, go: 'found' },
       { id: 'asst', t: 'Your assistant', d: 'Pick her look and name', ok: true, go: 'asst' }
     ];
@@ -64,12 +83,14 @@
     h += '<div class="card su" style="margin-top:10px">';
     L.forEach(function (i) {
       var isOpen = open === i.id || (i.id === 'vids' && open && open.indexOf('v:') === 0);
-      h += '<div class="sui' + (isOpen ? ' on' : '') + '"><div class="suh" ' + (i.go ? 'data-go="' + i.go + '"' : 'data-su="' + i.id + '"') + '><i class="suk' + (i.ok ? ' ok' : '') + '">' + (i.ok ? '&#10003;' : '') + '</i><div><b>' + i.t + '</b><small>' + esc(i.d) + '</small></div><span class="suc">' + (i.go ? '&#8250;' : (isOpen ? '&#8963;' : '&#8964;')) + '</span></div>';
+      h += '<div class="sui' + (isOpen ? ' on' : '') + '"><div class="suh" ' + (i.go ? 'data-go="' + i.go + '"' : (i.fn || i.task) ? 'data-sua="' + i.id + '"' : 'data-su="' + i.id + '"') + '><i class="suk' + (i.ok ? ' ok' : '') + '">' + (i.ok ? '&#10003;' : '') + '</i><div><b>' + i.t + '</b><small>' + esc(i.d) + '</small></div><span class="suc">' + (i.go || i.fn || i.task ? '&#8250;' : (isOpen ? '&#8963;' : '&#8964;')) + '</span></div>';
       if (isOpen && i.id === 'photo') {
         h += '<div class="sub"><div style="display:flex;gap:12px;align-items:center"><img class="suph" src="' + esc(photoSrc()) + '" alt=""><div style="flex:1"><small style="color:var(--mu);font-size:10.5px;line-height:1.4;display:block">A clear, friendly head-and-shoulders photo. It shows on your website, your cards, your QR code and your printed handout.</small></div></div><button class="cta" data-suphoto style="margin-top:10px">Upload a photo</button></div>';
       }
       if (isOpen && i.id === 'vids') {
-        h += '<div class="sub" style="padding:0"><p class="sus" style="padding:10px 12px 0">Four short videos. Open one, read the script on camera, hit Send. It attaches where it belongs.</p>' + SLOTS.map(slotHtml).join('') + '</div>';
+        h += '<div class="sub" style="padding:0"><p class="sus" style="padding:10px 12px 0">Four short videos. Open one, read the script on camera, hit Send. It attaches where it belongs.</p>' + SLOTS.map(slotHtml).join('') +
+          '<div class="sui"><div class="suh" data-suv="hello"><i class="suk"></i><div><b>Your 5-second card hello</b><small>Closes every card you send</small></div><span class="suc">&#8250;</span></div></div>' +
+          '<div class="sui"><div class="suh" data-suv="pieces"><i class="suk"></i><div><b>Your introduction in short pieces</b><small>Plays on your website and for anyone who scans your door ticket</small></div><span class="suc">&#8250;</span></div></div></div>';
       }
       h += '</div>';
     });
@@ -77,7 +98,22 @@
   }
   function refresh() { var el = document.getElementById('tnpv'); if (el && C.cur && C.cur() === 'setup') el.innerHTML = view(); }
   C.reg('setup', 'Set up', view);
-  window.__ctSetup = { items: items, open: function (id) { open = id; C.go('setup'); } };
+  window.__ctSetup = { items: items, refresh: function () { refresh(); }, open: function (id) { open = id; C.go('setup'); } };
+  function act(id) {
+    var it = items().filter(function (x) { return x.id === id; })[0]; if (!it) return;
+    if (it.fn === 'build') { if (window.ctSiteBuild) window.ctSiteBuild.open(); return; }
+    if (it.task) {
+      if (typeof window.ctDayTask !== 'function') { toast('One moment', 'Try again in a second.'); return; }
+      window.ctDayTask(it.task);
+      /* the sheet saves itself; when it closes, recheck this list */
+      var n = 0, iv = setInterval(function () { if (document.getElementById('dtk') && ++n < 2400) return; clearInterval(iv); if (it.task === 'photos' && !real()) ls('ct_su_photos', '1'); TK = null; refresh(); }, 250);
+    }
+  }
+  function vidExtra(k) {
+    if (k === 'hello') { if (typeof window.ctIntroGate === 'function') window.ctIntroGate(function () {}); else toast('One moment', 'Try again in a second.'); return; }
+    var go = function () { window.ctIntroPieces.open(); };
+    if (window.ctIntroPieces) return go(); var sc = document.createElement('script'); sc.src = '/assets/ct-intro-pieces.js?v=7'; sc.onload = go; document.head.appendChild(sc);
+  }
 
   /* camera */
   function stopRec() { if (rec) { try { rec.mr && rec.mr.state === 'recording' && rec.mr.stop(); } catch (e) {} (rec.st || { getTracks: function () { return []; } }).getTracks().forEach(function (t) { t.stop(); }); clearInterval(rec.tick); } }
@@ -134,8 +170,10 @@
     }; i.click();
   }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-su],[data-surec],[data-sugo],[data-sustop],[data-susend],[data-suphoto]'); if (!t) return;
+    var t = e.target.closest && e.target.closest('[data-sua],[data-suv],[data-su],[data-surec],[data-sugo],[data-sustop],[data-susend],[data-suphoto]'); if (!t) return;
     e.stopPropagation(); e.preventDefault();
+    if (t.dataset.sua != null) return act(t.dataset.sua);
+    if (t.dataset.suv != null) return vidExtra(t.dataset.suv);
     if (t.dataset.su != null) { var id = t.dataset.su; if (id.indexOf('v:') === 0) { stopRec(); rec = null; open = open === id ? 'vids' : id; } else open = open === id ? null : id; refresh(); return; }
     if (t.dataset.surec != null) return startRec(t.dataset.surec);
     if (t.dataset.sugo != null) return go(t.dataset.sugo);
@@ -172,9 +210,9 @@
   C.V.home = function () {
     var h = _home.apply(this, arguments); if (gone()) return h.replace('<!--ctsu-->', '');
     var L = window.__ctSetup.items(), n = L.filter(function (i) { return i.ok; }).length,
-      req = L.filter(function (i) { return i.id !== 'logo'; }), left = req.filter(function (i) { return !i.ok; }).length;
+      req = L.filter(function (i) { return !i.opt; }), left = req.filter(function (i) { return !i.ok; }).length;
     if (!left) { try { localStorage.setItem(key(), '1'); } catch (e) {} return h.replace('<!--ctsu-->', ''); }
-    var card = '<div class="card row ctsu" data-go="setup" style="margin:0 0 8px;border-radius:16px"><span class="ic" style="margin:0;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--gd);color:var(--go);font-weight:800;font-size:11px">' + n + '/' + L.length + '</span><div><b>Finish your setup</b><small>Photo, videos, hours, Google. One place.</small></div><span style="color:var(--mu)">&#8250;</span></div>';
+    var card = '<div class="card row ctsu" data-go="setup" style="margin:0 0 8px;border-radius:16px"><span class="ic" style="margin:0;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--gd);color:var(--go);font-weight:800;font-size:11px">' + n + '/' + L.length + '</span><div><b>Finish your setup</b><small>' + (L[0] && L[0].fn === 'build' && !L[0].ok ? 'Build your site first, then photo, videos, hours.' : 'Your site, photo, videos, hours, Google. One place.') + '</small></div><span style="color:var(--mu)">&#8250;</span></div>';
     return h.indexOf('<!--ctsu-->') >= 0 ? h.replace('<!--ctsu-->', card) : h.replace('<div class="scr">', '<div class="scr">' + card);
   };
 })();
