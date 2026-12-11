@@ -24,6 +24,9 @@
   }
   function standalone() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone; } catch (e) { return false; } }
   if (standalone()) return;
+  /* Dec 11 (founder): inside another page's frame (the sales page's embedded app preview) the pill would sit on the board's top; it shows only in the app itself */
+  var framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  if (framed) return;
   var qs = location.search, popped = /[?&]app=1\b/.test(qs);
   var target = location.origin + '/free/app/?app=1' + (/[?&]demo=1\b/.test(qs) ? '&demo=1' : '');
   var phone = Math.min(screen.width, screen.height) < 760 && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
