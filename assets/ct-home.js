@@ -4,7 +4,7 @@
    Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, save to home screen, Call + Message pairs, drawer questions, and homeowner events.
    Dec 11: the "Tools for your claim" section and rail list are gone (binder is issued when an appointment is set; search = browser find; no printed handout).
-   Include: <script src="/assets/ct-home.js?v=1211sq" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
+   Include: <script src="/assets/ct-home.js?v=1211ow" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';
@@ -207,11 +207,11 @@ function arrive(){var q=new URLSearchParams(location.search),g=q.get('go'),T={sa
 function isSamp(){return document.body.classList.contains('pvmode')||/^\/cedric(-moore)?\//.test(location.pathname)}
 function headUrl(){var e=$('.hsc')||$('.abrk-ph');var m=e&&(e.getAttribute('style')||'').match(/url\(([^)]+)\)/);return m?m[1].replace(/["']/g,''):'/assets/cedric-headshot.jpg'}
 function licTxt(){var t='';[].some.call(document.querySelectorAll('[class*=lic],.hsh-card'),function(e){var m=(e.innerText||'').match(/(Florida|FL)[^\n]{0,30}?\b([A-Z]\d{5,8})\b/);if(m){t='FL License '+m[2];return true}});return t||'FL License W123456'}
-var MX=['/assets/toon/owed-v5.mp4']; /* The Attention Homeowner cartoon (founder, Dec 9: owed-v2, 3:03, gaps removed) is the default everywhere; add more stories here as they're made */
+var MX=['/assets/toon/owed-v6.mp4']; /* The Attention Homeowner cartoon (founder, Dec 9: owed-v2, 3:03, gaps removed) is the default everywhere; add more stories here as they're made */
 /* Dec 9 (founder): after the Attention Homeowner cartoon, EVERY time: Esther's bumper + the adjuster's six intro pieces, in the same frame
    (assets/ct-sandwich.js chain), then whatever came next before. Homeowners: unrecorded pieces skipped, none recorded = straight on.
    Sample and the adjuster's preview: instructional placeholders, labelled "Placeholder: record yours". */
-function swLoad(cb){if(window.ctSandwich&&window.ctSandwich.chain)return cb();var q=swLoad.q=swLoad.q||[];q.push(cb);if(q.length>1)return;var s=document.createElement('script');s.src='/assets/ct-sandwich.js?v=1211sr';s.onload=s.onerror=function(){swLoad.q.splice(0).forEach(function(f){try{f()}catch(e){}})};document.head.appendChild(s)}
+function swLoad(cb){if(window.ctSandwich&&window.ctSandwich.chain)return cb();var q=swLoad.q=swLoad.q||[];q.push(cb);if(q.length>1)return;var s=document.createElement('script');s.src='/assets/ct-sandwich.js?v=1211ow';s.onload=s.onerror=function(){swLoad.q.splice(0).forEach(function(f){try{f()}catch(e){}})};document.head.appendChild(s)}
 function attn(vd,next){if(!vd)return;var ctl=null,box=vd.parentNode;swLoad(function(){}); /* engine loads now so it can unlock its players on the first tap (phones) */
  function mk(){if(ctl||!window.ctSandwich||!ctSandwich.chain||!box||!box.isConnected)return ctl;var md=ctSandwich.mode();if(md==='homeowner'&&SAMPLE)md='sample';ctl=ctSandwich.chain({mount:box,mode:md,name:FIRST==='your adjuster'?'':FIRST,wait:true,onDone:function(){ctl=null;next()}});return ctl}
  vd.addEventListener('play',function(){swLoad(mk)});

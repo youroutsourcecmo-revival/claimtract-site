@@ -2,7 +2,7 @@
    One engine for every player: it notices any video or voice that starts playing (in the page, detached, or drawn on a canvas),
    loads the WebVTT file that sits next to that media file, and draws the line in a dark translucent box near the bottom of what the
    visitor is looking at: the video itself, or the floating Esther / Ezekiel it belongs to. Two short lines max, centered, never on top of a face
-   where avoidable. Videos with captions burned into the picture (pa-v2, owed-v5, share, alex-*) are not listed, so they never get a second set.
+   where avoidable. Videos with captions burned into the picture (pa-v2, owed-v6, share, alex-*) are not listed, so they never get a second set.
    To add a video: put <name>.vtt next to <name>.mp4 (or .mp3) and add its path to HAS below. -packed and -wide copies share the plain name's file.
    A player can point the caption at its own element with media._ctCapAnchor = el. */
 (function () {

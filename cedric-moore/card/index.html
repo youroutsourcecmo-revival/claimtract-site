@@ -470,9 +470,9 @@ Public Adjuster</a>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
 const THEMES = [["Brand", "#17212B", "#F5A524", "#111111", "#F5A524", "#17212B", "#0F161D", "#FBF3E2"], ["Teal", "#0F766E", "#14B8A6", "#06201D", "#5EEAD4", "#0F5F59", "#0F2E2B", "#E6F2F0"], ["Blue", "#1D4ED8", "#60A5FA", "#0B1B3A", "#93C5FD", "#1E3A8A", "#0F1E3D", "#E7EEFD"], ["Green", "#15803D", "#4ADE80", "#052E16", "#86EFAC", "#166534", "#0D2B18", "#E7F6EC"], ["Red", "#B91C1C", "#F87171", "#3B0A0A", "#FCA5A5", "#991B1B", "#3A1212", "#FDECEC"], ["Purple", "#6D28D9", "#A78BFA", "#1E0B47", "#C4B5FD", "#5B21B6", "#24133F", "#F0EBFD"], ["Orange", "#C2410C", "#FB923C", "#3B1604", "#FDBA74", "#9A3412", "#3A1A0B", "#FDF0E7"], ["Gold", "#1F2937", "#F59E0B", "#1F1300", "#FCD34D", "#111827", "#2A2410", "#F3F4F6"]];
 const ROT_MS = 12000;
-/* The "Attention homeowner" video. Dec 9 (founder): the default everywhere is the cartoon /assets/toon/owed-v5.mp4 (3:03, gaps removed).
+/* The "Attention homeowner" video. Dec 9 (founder): the default everywhere is the cartoon /assets/toon/owed-v6.mp4 (3:06: natural pauses kept, 1.10x).
    Swap it here, or per page with ?ahv=/assets/<file>.mp4 (&ahp=<poster>.jpg), for subject-specific versions. */
-const AH_VIDEO = (() => { const d = { src: '/assets/toon/owed-v5.mp4', poster: '/assets/toon/owed.jpg' }; try { const q = new URLSearchParams(location.search); const v = q.get('ahv') || '', pp = q.get('ahp') || ''; if (/^\/[A-Za-z0-9_\/.-]+\.(mp4|webm)$/i.test(v)) d.src = v; if (/^\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i.test(pp)) d.poster = pp; } catch (e) {} return d; })();
+const AH_VIDEO = (() => { const d = { src: '/assets/toon/owed-v6.mp4', poster: '/assets/toon/owed.jpg' }; try { const q = new URLSearchParams(location.search); const v = q.get('ahv') || '', pp = q.get('ahp') || ''; if (/^\/[A-Za-z0-9_\/.-]+\.(mp4|webm)$/i.test(v)) d.src = v; if (/^\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i.test(pp)) d.poster = pp; } catch (e) {} return d; })();
 const AI_URL = "/api/esther/homeowner";
 const AI_SPEAK = "/api/esther/homeowner/speak";
 const HINTS = [["Shingles in the yard", "Stain on a ceiling", "It's an older roof"],
@@ -701,7 +701,7 @@ const AUD = {"A closed closet keeps secrets. That smell may point to brand new w
    One engine for every player: assets/ct-sandwich.js (chain). Homeowners: unrecorded pieces are skipped, and with none recorded the bumper is skipped
    too. The sample (cedric-moore) and the adjuster's own preview show the instructional placeholders, labelled "Placeholder: record yours". */
 const CT_CHAIN = { ctl: null, done: null, cbs: [] };
-function ctSw(cb) { if (window.ctSandwich && window.ctSandwich.chain) return cb(); CT_CHAIN.cbs.push(cb); if (CT_CHAIN.cbs.length > 1) return; const s = document.createElement('script'); s.src = '/assets/ct-sandwich.js?v=1211sr'; const run = () => { CT_CHAIN.cbs.splice(0).forEach((f) => { try { f(); } catch (e) {} }); }; s.onload = run; s.onerror = run; document.head.appendChild(s); }
+function ctSw(cb) { if (window.ctSandwich && window.ctSandwich.chain) return cb(); CT_CHAIN.cbs.push(cb); if (CT_CHAIN.cbs.length > 1) return; const s = document.createElement('script'); s.src = '/assets/ct-sandwich.js?v=1211ow'; const run = () => { CT_CHAIN.cbs.splice(0).forEach((f) => { try { f(); } catch (e) {} }); }; s.onload = run; s.onerror = run; document.head.appendChild(s); }
 function ctChainMake() { const box = document.querySelector('.ctVid'); if (!box || !window.ctSandwich || !window.ctSandwich.chain) return null; const nm = (((document.querySelector('.ctId img') || {}).alt || '') + '').trim().split(/\s+/)[0]; return window.ctSandwich.chain({ mount: box, mode: window.ctSandwich.mode(), name: nm, wait: true, onDone: () => { CT_CHAIN.ctl = null; const f = CT_CHAIN.done; CT_CHAIN.done = null; if (f) f(); } }); }
 function ctChainPrep() { ctSw(() => { if (!CT_CHAIN.ctl) CT_CHAIN.ctl = ctChainMake(); }); }
 function ctChainGo(next) { CT_CHAIN.done = next; ctSw(() => { if (!CT_CHAIN.ctl) CT_CHAIN.ctl = ctChainMake(); if (CT_CHAIN.ctl) CT_CHAIN.ctl.go(); else { CT_CHAIN.done = null; next(); } }); }
@@ -1184,7 +1184,7 @@ class Component extends DCLogic {
     return {
       poster: ah ? AH_VIDEO.poster : '/assets/card/pa-poster.jpg',
       videoTitle: ah ? 'Attention homeowner!' : 'What is a public adjuster?',
-      videoLen: ah ? '3:03' : '1:09',
+      videoLen: ah ? '3:06' : '1:09',
       progress: s.ended ? '100%' : '24%',
       playing: !s.ended, ended: s.ended,
       ahPlaying: ah && !s.ended && !s.intro, paPlaying: !ah && !s.ended && !s.intro, showPoster: !!s.ended,
