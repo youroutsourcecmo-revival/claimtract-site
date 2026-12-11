@@ -27,7 +27,7 @@
     var nm = String(p.name || a.name || '').trim().split(/\s+/);
     var v = { fn: nm[0] || '', ln: nm.slice(1).join(' '), ph: p.phone || '', em: a.email || '', ci: p.city || '', st: 'FL', lt: 'Public adjuster', lic: L.number || '', dfs: L.url || p.dfs || '', lsy: p.lsy || '' };
     var anon = false; try { anon = !!(C && C.anon && C.anon()); } catch (e) {}
-    if (!real()) v = { fn: anon ? 'Your' : 'Cedric', ln: anon ? 'Name' : 'Moore', ph: '4075550142', em: 'cedric@example.com', ci: 'Jacksonville', st: 'FL', lt: 'Public adjuster', lic: 'W123456', dfs: '', lsy: '2012' };
+    if (!real()) v = { fn: anon ? 'Your' : 'Cedric', ln: anon ? 'Name' : 'Moore', ph: '4075550142', em: 'cedric@example.com', ci: (window.ctVisitorCity && window.ctVisitorCity()) || 'Jacksonville', st: 'FL', lt: 'Public adjuster', lic: 'W123456', dfs: '', lsy: '2012' };
     var q = qs();[['fn', 'fn'], ['ln', 'ln'], ['city', 'ci'], ['st', 'st'], ['lic', 'lic'], ['dfs', 'dfs'], ['ph', 'ph'], ['lsy', 'lsy']].forEach(function (x) { var y = q.get(x[0]); if (y && !v[x[1]]) v[x[1]] = y.slice(0, 80); });
     return v;
   }

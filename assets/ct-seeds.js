@@ -1,6 +1,6 @@
 /* Seeds of inspiration (founder, Dec 11): the gold button on Home opens a bottom sheet of questions homeowners are searching right now
    (/free/app/seeds-pa.json, ranked strongest first; t = title with {city}, cities = number of cities it was seen in).
-   {city} becomes the adjuster's own city (real account: profile city; sample: Jacksonville, the sample adjuster's city).
+   {city} becomes the adjuster's own city (real account: profile city; sample: a known visitor's own city (ctVisitorCity), else Jacksonville, the sample adjuster's city).
    Tapping a seed closes the sheet and goes to Sophia with it (window.ctSophiaOffice): her walkthrough with the seed shown at its top, or,
    in the owner's office preview, her office straight into Harvest listening (assets/ct-sophiachat.js).
    Ways out: the X, a tap on the dimmed backdrop, swiping the sheet down, or the phone's Escape key.
@@ -11,7 +11,7 @@
 function C(){return window.__ct||null}
 function st(){try{return C().state()||{}}catch(e){return {}}}
 function real(){var s=st();return !!(s.R&&s.ME)&&!/[?&]demo=/.test(location.search)}
-function city(){if(!real())return 'Jacksonville';var M=st().ME||{},p=M.profile||{},a=M.adjuster||{};
+function city(){if(!real())return (window.ctVisitorCity&&window.ctVisitorCity())||'Jacksonville';var M=st().ME||{},p=M.profile||{},a=M.adjuster||{};
  var c=p.city||a.city||p.area||'';if(!c&&p.service_area)c=String(p.service_area).split(/[,;]/)[0];c=String(c||'').trim();return c||'your city'}
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 var DATA=null,LOADING=null;
