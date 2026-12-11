@@ -1,7 +1,7 @@
 /* ClaimTract homeowner tools for adjuster pages.
    Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, search this page, print a handout, save to home screen, and homeowner events.
-   Include: <script src="/assets/ct-home.js?v=1211u" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
+   Include: <script src="/assets/ct-home.js?v=1211v" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';
@@ -282,7 +282,7 @@ function openWatch(mode){if(!mode&&phoneWrap())return;var old=$('.cth-wp');if(ol
  (function(){var bx=m.querySelector('.cth-wv');if(!bx)return;var I='<svg width="12" height="12" viewBox="0 0 24 24" fill="#06201D" aria-hidden="true" style="margin-right:6px"><path d="M6 4l14 8-14 8z"></path></svg>',L=I+'What is a public insurance adjuster?',B='<svg width="12" height="12" viewBox="0 0 24 24" fill="#06201D" aria-hidden="true" style="margin-right:6px"><path d="M18 4L4 12l14 8z"></path></svg>Back',W=function(h){return '<span style="display:flex;align-items:center;justify-content:center;width:100%;height:28px;border-radius:0 0 10px 10px;background:#14B8A6;color:#06201D">'+h+'</span>'},lp=el('button','cth-lip',W(L));lp.type='button';lp.setAttribute('style','display:flex;align-items:flex-start;width:100%;height:40px;margin:0 0 -12px;border:0;background:transparent;font:700 13px/1 Inter,sans-serif;cursor:pointer;padding:0;align-self:stretch');
   var keep=null,pv=null;lp.onclick=function(){var b=m.querySelector('.cth-wv');if(!b)return;try{if(window.ctSandwich)ctSandwich.close()}catch(e){}
    if(!keep){keep=document.createDocumentFragment();b.querySelectorAll('video').forEach(function(x){try{x.pause()}catch(e){}});while(b.firstChild)keep.appendChild(b.firstChild);
-    pv=document.createElement('video');pv.src='/assets/card/pa.mp4';pv.poster='/assets/card/pa-poster.jpg';pv.controls=true;pv.playsInline=true;pv.setAttribute('playsinline','');pv.style.cssText='width:100%;height:100%;display:block;object-fit:contain;background:#000';b.appendChild(pv);pv.play().catch(function(){});lp.innerHTML=W(B);try{ev('pa_lip',{src:'card'})}catch(e){}}
+    pv=document.createElement('video');pv.src='/assets/card/pa-v2.mp4';pv.poster='/assets/card/pa-poster.jpg';pv.controls=true;pv.playsInline=true;pv.setAttribute('playsinline','');pv.style.cssText='width:100%;height:100%;display:block;object-fit:contain;background:#000';b.appendChild(pv);pv.play().catch(function(){});lp.innerHTML=W(B);try{ev('pa_lip',{src:'card'})}catch(e){}}
    else{try{pv.pause()}catch(e){}b.innerHTML='';b.appendChild(keep);keep=null;pv=null;var ov=b.querySelector('video');if(ov)ov.play().catch(function(){});lp.innerHTML=W(L)}};
   bx.insertAdjacentElement('afterend',lp)})();
  function fin(){reveal();var box=m.querySelector('.cth-wv'),phone=/[?&]embed=1/.test(location.search)||innerWidth<520||(matchMedia('(pointer:coarse)').matches&&innerWidth<820);

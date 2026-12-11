@@ -114,7 +114,7 @@
 var v=document.getElementById('v'),lip=document.getElementById('lip'),main='/assets/toon/owed-v4.mp4',pa=false;
 function tst(t){var e=document.getElementById('toast');e.textContent=t;clearTimeout(tst.t);tst.t=setTimeout(function(){e.textContent=''},2200)}
 document.getElementById('sk').onclick=function(){try{v.currentTime=Math.max(0,(v.duration||0)-0.2)}catch(e){}document.getElementById('acc').scrollIntoView({behavior:'smooth',block:'center'})};
-lip.onclick=function(){pa=!pa;v.src=pa?'/assets/card/pa.mp4':main;if(pa)v.poster='/assets/card/pa-poster.jpg';else v.removeAttribute('poster');v.play().catch(function(){});lip.innerHTML=pa?'&#9664; Back':'&#9654; What is a public insurance adjuster?'};
+lip.onclick=function(){pa=!pa;v.src=pa?'/assets/card/pa-v2.mp4':main;if(pa)v.poster='/assets/card/pa-poster.jpg';else v.removeAttribute('poster');v.play().catch(function(){});lip.innerHTML=pa?'&#9664; Back':'&#9654; What is a public insurance adjuster?'};
 var acc=document.getElementById('acc'),done=document.getElementById('done'),boxes=[].slice.call(document.querySelectorAll('.op input'));
 document.getElementById('accT').onclick=function(){acc.classList.toggle('open');this.setAttribute('aria-expanded',acc.classList.contains('open'))};
 boxes.forEach(function(b){b.onchange=function(){done.disabled=!boxes.some(function(x){return x.checked})}});
