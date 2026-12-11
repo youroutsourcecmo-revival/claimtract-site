@@ -59,14 +59,17 @@
     return h;
   }
   function typing(c) { if (!c.sample) return false; var r = srows().filter(function (x) { return 's' + x.i === c.id; })[0]; return !!(r && r.ty) && !c.joined; }
+  /* Dec 11 (Ezekiel): a tiny face beside each bubble: Esther's headshot on the assistant's, the homeowner's initial in their circle on theirs */
+  function hav(c) { return '<span class="ltav" style="background:' + (c.k || '#2F6FE0') + '">' + esc((c.name || '?').charAt(0)) + '</span>'; }
+  var AAV = '<img class="ltav" src="/assets/esther-face.png" alt="">';
   function convHtml(c) {
     var h = '<div class="ltc"><div class="lth"><button class="ltb" data-ltback aria-label="Back to Live now">&#8249;</button><span class="lta"' + (c.k ? ' style="background:' + c.k + '"' : '') + '>' + esc((c.name || '?').charAt(0)) + '<i></i></span><div><b>' + esc(c.name) + '</b><small>' + esc([c.town, c.topic].filter(Boolean).join(' · ') || 'On your website now') + (c.sample ? ' · Sample' : '') + '</small></div></div><div class="ltm" id="ltm">';
     c.msgs.forEach(function (m) {
       if (m[0] === 'n') h += '<div class="ltnote">' + esc(m[1]) + '</div>';
-      else if (m[0] === 'p') h += '<div class="ltr h"><div class="ltbub"><span class="ltph"><i></i><i></i></span>' + esc(m[1]) + '</div></div>';
-      else h += '<div class="ltr ' + m[0] + '"><div class="ltbub">' + (m[0] === 'a' ? '<small>Your assistant</small>' : '') + esc(m[1]) + '</div></div>';
+      else if (m[0] === 'p') h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltph"><i></i><i></i></span>' + esc(m[1]) + '</div></div>';
+      else h += '<div class="ltr ' + m[0] + '">' + (m[0] === 'a' ? AAV : m[0] === 'h' ? hav(c) : '') + '<div class="ltbub">' + (m[0] === 'a' ? '<small>Your assistant</small>' : '') + esc(m[1]) + '</div></div>';
     });
-    if (typing(c)) h += '<div class="ltr h"><div class="ltbub"><span class="ltty"><i></i><i></i><i></i></span></div></div>';
+    if (typing(c)) h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltty"><i></i><i></i><i></i></span></div></div>';
     if (c.loading) h += '<div class="ltnote">Loading the conversation…</div>';
     h += '</div><div class="ltf">';
     if (c.joined) h += '<div class="ltq"><button data-ltq="Hi, it\'s me. I\'ve been reading along. Do you have a couple of minutes?">Say hi</button><button data-ltq="Would tomorrow morning or afternoon be better for me to come take a look?">Offer a visit</button></div><div class="lts"><input type="text" id="ltin" maxlength="600" placeholder="Type to ' + esc(String(c.name).split(' ')[0]) + '…" aria-label="Type your message"><button data-ltsay aria-label="Send">Send</button></div>';
@@ -121,7 +124,7 @@
     '.ltty{display:inline-flex;gap:2px;vertical-align:middle}.ltty i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;animation:ltty 1.2s infinite}.ltty i:nth-child(2){animation-delay:.2s}.ltty i:nth-child(3){animation-delay:.4s}@keyframes ltty{30%{opacity:1;transform:translateY(-2px)}}' +
     '.ltn{font-size:11.5px;color:var(--mu);margin:8px 2px 0;line-height:1.4}' +
     '.ltc{display:flex;flex-direction:column;background:var(--cd);border:1px solid var(--ln);border-radius:16px;overflow:hidden}.lth{display:flex;align-items:center;gap:9px;padding:6px 10px 6px 4px;border-bottom:1px solid var(--ln)}.lth>div{flex:1;min-width:0}.lth b{display:block;font-size:13.5px}.lth small{display:block;font-size:11.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ltb{flex:none;width:40px;height:40px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}' +
-    '.ltm{display:flex;flex-direction:column;gap:5px;padding:10px;max-height:min(52vh,420px);overflow:auto;background:var(--bg)}.ltr{display:flex}.ltr.me{justify-content:flex-end}.ltbub{max-width:82%;padding:7px 10px;border-radius:14px;font-size:13px;line-height:1.4;background:var(--cd2);word-wrap:break-word}.ltr.h .ltbub{border-bottom-left-radius:4px}.ltr.a .ltbub{background:var(--cd);border:1px solid var(--ln)}.ltr.a small{display:block;font-size:10.5px;color:var(--mu);font-weight:700}.ltr.me .ltbub{background:#F5A524;color:#111;border-bottom-right-radius:4px}' +
+    '.ltav{flex:none;width:22px;height:22px;border-radius:50%;margin:0 6px 0 0;align-self:flex-end;display:grid;place-items:center;color:#fff;font:800 10px/1 Inter,system-ui;object-fit:cover}.ltm{display:flex;flex-direction:column;gap:5px;padding:10px;max-height:min(52vh,420px);overflow:auto;background:var(--bg)}.ltr{display:flex}.ltr.me{justify-content:flex-end}.ltbub{max-width:82%;padding:7px 10px;border-radius:14px;font-size:13px;line-height:1.4;background:var(--cd2);word-wrap:break-word}.ltr.h .ltbub{border-bottom-left-radius:4px}.ltr.a .ltbub{background:var(--cd);border:1px solid var(--ln)}.ltr.a small{display:block;font-size:10.5px;color:var(--mu);font-weight:700}.ltr.me .ltbub{background:#F5A524;color:#111;border-bottom-right-radius:4px}' +
     '.ltph{display:flex;gap:4px;margin-bottom:4px}.ltph i{width:54px;height:40px;border-radius:7px;background:linear-gradient(135deg,#8a7d6b,#5d5447)}.ltnote{align-self:center;font-size:11px;color:var(--mu);text-align:center;padding:2px 8px}' +
     '.ltf{padding:8px 10px 10px;border-top:1px solid var(--ln)}.ltgo{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--go);color:#111;font:800 14px Inter,system-ui;cursor:pointer}.ltgo:disabled{opacity:.6}.ltsm{display:block;font-size:11px;color:var(--mu);text-align:center;margin-top:5px}' +
     '.ltq{display:flex;gap:6px;margin-bottom:6px;overflow-x:auto}.ltq button{flex:none;min-height:36px;padding:0 11px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:inherit;font:700 12px Inter,system-ui;cursor:pointer}' +
