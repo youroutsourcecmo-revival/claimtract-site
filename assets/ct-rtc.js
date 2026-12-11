@@ -56,7 +56,7 @@
     '#ctrtc .rt-sv{height:36px;border:0;border-radius:10px;background:#1E2A36;color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}' +
     '#ctrtc .rt-bar{flex:none;display:flex;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:#17212B}' +
     '#ctrtc .rt-bar button{flex:1;height:40px;min-width:0;padding:0 8px;border:0;border-radius:20px;background:#1E2A36;color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}' +
-    '#ctrtc .rt-bar .red{background:#E5484D}#ctrtc .rt-bar .grn{background:#16A34A}#ctrtc .rt-bar button.off{background:#fff;color:#0B1218}';
+    '#ctrtc .rt-smp{position:absolute;inset:0;display:grid;place-items:center;padding:0 70px 0 10px;text-align:center;color:#9FB0BF;font:600 13px Inter,system-ui,sans-serif}#ctrtc .rt-bar .red{background:#E5484D}#ctrtc .rt-bar .grn{background:#16A34A}#ctrtc .rt-bar button.off{background:#fff;color:#0B1218}';
   function buildUI() {
     if (UI) return UI;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -71,7 +71,7 @@
     UI.body.addEventListener('click', function (e) { if (!S) return; var b = e.target.closest('[data-note]'); if (b) return saveNote(S, b); var p = e.target.closest('[data-ph]'); if (p) { var u2 = p.getAttribute('data-ph'); S.big = S.big === u2 ? '' : u2; paintBody(S); } });
     return UI;
   }
-  function show(name, video) { var u = buildUI(); try { window.scrollTo(0, 0); document.documentElement.style.overflow = 'hidden'; u.d.style.top = '0px'; var hr = u.d.parentNode.getBoundingClientRect(); u.d.style.top = (-hr.top) + 'px'; } catch (e) { /* */ } u.d.className = 'on ' + (video ? 'video' : 'voice'); u.d.querySelector('[data-nm]').textContent = firstName(name).slice(0, 14); u.d.querySelector('[data-av]').textContent = (name || '?').trim().charAt(0).toUpperCase(); u.d.querySelector('[data-sub]').textContent = ''; u.d.querySelector('[data-tm]').textContent = '0:00'; }
+  function show(name, video) { var u = buildUI(), sx = u.d.querySelector('.rt-smp'); if (sx) sx.remove(); try { window.scrollTo(0, 0); document.documentElement.style.overflow = 'hidden'; u.d.style.top = '0px'; var hr = u.d.parentNode.getBoundingClientRect(); u.d.style.top = (-hr.top) + 'px'; } catch (e) { /* */ } u.d.className = 'on ' + (video ? 'video' : 'voice'); u.d.querySelector('[data-nm]').textContent = firstName(name).slice(0, 14); u.d.querySelector('[data-av]').textContent = (name || '?').trim().charAt(0).toUpperCase(); u.d.querySelector('[data-sub]').textContent = ''; u.d.querySelector('[data-tm]').textContent = '0:00'; }
   function status(t, shown) { var u = buildUI(); u.d.querySelector('[data-st]').textContent = shown || t; u.d.setAttribute('data-status', t); }
   function bar(html) { buildUI().bar.innerHTML = html; }
   function hide() { if (!UI) return; try { document.documentElement.style.overflow = ''; } catch (e) { /* */ } UI.d.className = ''; try { UI.rv.srcObject = null; UI.lv.srcObject = null; } catch (e) { /* */ } UI.body.innerHTML = ''; }
@@ -186,10 +186,18 @@
       leave(s, e && e.message === 'unsupported' ? 'Not supported' : (e && e.name === 'NotAllowedError') ? 'Allow ' + (s.video ? 'camera' : 'mic') : (e && e.name === 'NotFoundError') ? 'No microphone' : 'Call failed', 3200);
     });
   }
+  /* SAMPLE (Dec 11): a sample person on the real call screen. No microphone, no camera, no server: it rings, connects, and End closes it. */
+  function sampleGo(s) {
+    var u = buildUI(), vb = u.d.querySelector('.rt-vb'), x = vb.querySelector('.rt-smp');
+    if (!x) { x = document.createElement('div'); x.className = 'rt-smp'; vb.appendChild(x); }
+    x.textContent = 'SAMPLE · ' + firstName(s.name) + '\u2019s camera shows here';
+    status('Calling\u2026', 'Calling ' + firstName(s.name).slice(0, 14) + '\u2026'); inCallBar(s); u.d.classList.toggle('video', s.video);
+    s.pt = setTimeout(function () { if (s.over) return; s.t0 = Date.now(); status('Connected', 'SAMPLE · Connected'); }, 2400);
+  }
   window.CTRTC = {
     sound: sound, stats: T,
     busy: function () { return !!S; },
-    dial: function (ad, o) { if (S) return false; var s = S = sess(ad, o, false); show(s.name, s.video); setInfo(s, o); if (needConsent()) s.ask(); else go(s, o); return true; },
+    dial: function (ad, o) { if (S) return false; var s = S = sess(ad, o, false); show(s.name, s.video); setInfo(s, o); if (o.sample) sampleGo(s); else if (needConsent()) s.ask(); else go(s, o); return true; },
     ring: function (ad, o) { // somebody is calling
       if (S) return false; var s = S = sess(ad, o, true); show(s.name, s.video); setInfo(s, o); status(s.video ? 'Video call' : 'Voice call');
       bar('<button data-a="answerTap" class="grn">Answer</button><button data-a="decline" class="red">Decline</button><button data-a="reply" aria-label="Reply in chat" title="Reply in chat">Reply</button>'); ringStart();
