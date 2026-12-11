@@ -510,8 +510,10 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   <p class="eb">Your system, your name</p>
   <h2>This system has a sample name on it.</h2>
   <div class="tour" id="tour" role="group" aria-label="Tour of your system">
-   <div class="tbx" aria-live="polite"><p class="ttx"><b class="tti"></b> <span class="tbd"></span></p><p class="tq"><b></b></p><a class="go js-rail tgo" href="#rail" hidden>Start my $1 trial</a></div>
-   <div class="tnv"><button type="button" class="tbk" aria-label="Back one step"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Back</button><span class="tn">1 of 14</span><button type="button" class="tnx" aria-label="Next step">Next<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button></div>
+   <div class="tpb" aria-hidden="true"><i></i></div>
+   <div class="tch" role="toolbar" aria-label="Jump to a part of the tour" hidden></div>
+   <div class="tbx" aria-live="polite"><div class="tqr" hidden><span class="tqc"></span><small>Open it on your phone</small></div><p class="ttx"><b class="tti"></b> <span class="tbd"></span></p><p class="tq"><b></b></p><a class="go js-rail tgo" href="#rail" hidden>Start my $1 trial</a></div>
+   <div class="tnv"><button type="button" class="tbk" aria-label="Back one step"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Back</button><span class="tmd"><button type="button" class="tsn" aria-pressed="true" aria-label="Voice on. Tap to mute"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="m" d="M16 9l6 6M22 9l-6 6"/></svg></button><span class="tn">1 of 90</span></span><button type="button" class="tnx" aria-label="Next step">Next<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button></div>
   </div>
   <h2 class="cl">Yours already has yours.</h2>
   <button type="button" class="go js-openapp">Open my system</button>
@@ -1289,6 +1291,22 @@ html.look-on #ez,html.look-on .stb{display:none!important}
  .s .copy>p.svq,#rail .prc .svq,.faq .copy>p.svq{display:block;font-size:15px;line-height:1.3;margin:4px 0 6px}
 }
 /* ---------- the tour box ---------- */
+/* Dec 11 deep tour: progress line, chapter chips, voice button, the desktop QR */
+.tour{position:relative}
+.tpb{height:3px;background:rgba(255,255,255,.08)}.tpb i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s}
+.tch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 14px 0;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.tch::-webkit-scrollbar{display:none}
+.tch button{flex:none;min-height:30px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.07);color:#C9D1DC;font:700 12.5px/1 Inter,system-ui,sans-serif;border:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.tch button.on{background:rgba(245,165,36,.16);color:#F5C451;border-color:rgba(245,165,36,.55)}
+.tch button:hover{color:#fff}
+.tmd{display:inline-flex;align-items:center;gap:4px}
+.tnv .tsn{min-height:40px;width:40px;padding:0;justify-content:center;border-radius:50%;background:rgba(255,255,255,.08);color:#F5C451}
+.tsn .m{display:none}.tsn.off{color:#9AA4B2}.tsn.off .m{display:inline}.tsn.off .w{display:none}
+.tqr{float:right;margin:2px 0 6px 14px;width:92px;text-align:center}
+.tqr svg{display:block;width:92px;height:92px;border-radius:8px}
+.tqr small{display:block;margin-top:5px;font:700 11px/1.25 Inter,system-ui,sans-serif;color:#9AA4B2}
+@media (max-width:899px){.tqr{display:none!important}.tch{padding:7px 10px 0}.tch button{min-height:28px;font-size:12px;padding:0 10px}.tnv .tsn{min-height:38px;width:38px}}
+
 .tour{margin:10px 0 4px;border-radius:18px;background:#111;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.18);overflow:hidden;max-width:560px}
 .tbx{padding:16px 18px 6px}
 .tbx p{margin:0 0 8px!important;color:#D6DCE5!important;font-size:16px;line-height:1.45}
@@ -1344,7 +1362,7 @@ function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function go(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:BEH,block:"start"})}
 /* every $1 button except the rail's jumps to the rail; the hero link jumps to the video */
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".js-rail,.js-tostory");if(!a)return;e.preventDefault();go(a.classList.contains("js-tostory")?"story":"rail")});
-function quietAll(except){try{if(window.ctEz)window.ctEz.pause()}catch(x){}["storyV","v2V"].forEach(function(id){var m=document.getElementById(id);if(m&&m!==except&&!m.paused)m.pause()})}
+function quietAll(except){try{if(window.ctEz)window.ctEz.pause()}catch(x){}try{window.ctTourStop&&window.ctTourStop()}catch(x){}["storyV","v2V"].forEach(function(id){var m=document.getElementById(id);if(m&&m!==except&&!m.paused)m.pause()})}
 
 /* ================= THE LOOK: one of the adjuster's pages, five numbered callouts ================= */
 var LK=document.getElementById("lks"),lf=LK.querySelector("iframe"),cap=LK.querySelector(".lkcap"),ctx=LK.querySelector(".lktx"),cnum=LK.querySelector(".lknum"),cps=LK.querySelector(".lkps"),cend=LK.querySelector(".lkend"),dots=$$(".lkdots i",LK);
@@ -1493,53 +1511,86 @@ $(".micx",MIC).addEventListener("click",micClose);MIC.addEventListener("click",f
 $(".micp",MIC).addEventListener("click",function(){$(".micv",MIC).hidden=false;this.hidden=true;try{if(mv.readyState<1)mv.load();mv.currentTime=40.5}catch(x){}mv.muted=false;var p=mv.play();p&&p.catch&&p.catch(function(){})});
 mv.addEventListener("timeupdate",function(){if(mv.currentTime>54)mv.pause()});
 
-/* ================= THE TOUR: a guided walk through the app's home screen (Ezekiel Dec 11) =================
-   Box on the left (phones: below), the live app on the right (phones: on top). Each step rings one real part of the
-   app's home inside the phone and dims the rest; a step whose part isn't on screen in this build is skipped. */
-var TB=$("#tour",APP),tti=$(".tti",TB),tbd=$(".tbd",TB),tq=$(".tq b",TB),tgo=$(".tgo",TB),tbk=$(".tbk",TB),tnx=$(".tnx",TB),tnn=$(".tn",TB),tbx=$(".tbx",TB);
+/* ================= THE TOUR: a deep, guided walk through the whole app (Ezekiel Dec 11: "I want them to feel the depth") =================
+   Box on the left (phones: below), the live app on the right (phones: on top). Every step lives in tour-steps.json:
+   which screen to open inside the phone, which real part to ring, the box text, and the line Ezekiel's voice says.
+   The page opens each screen by tapping the app's own buttons through the frame; it never changes the app itself.
+   A step whose part isn't on screen in this build is skipped. Voice files play only after the visitor has tapped the tour. */
+var TB=$("#tour",APP),tti=$(".tti",TB),tbd=$(".tbd",TB),tq=$(".tq b",TB),tgo=$(".tgo",TB),tbk=$(".tbk",TB),tnx=$(".tnx",TB),tnn=$(".tn",TB),tbx=$(".tbx",TB),tch=$(".tch",TB),tpb=$(".tpb i",TB),tsn=$(".tsn",TB);
+var TS=[{chapter:"",title:"Your board.",read:"This is your office. Everything about getting found lives on this one board.",ask:"",ring:null}];
+var ti=0,tRing=null,tRaf=0,tOn=false,tReady=false,tScene=null,tTok=0,tHeard=false,tLoaded=false,tChips=[];
 function tv(e){if(!e)return null;var r=e.getBoundingClientRect();return r.width>2&&r.height>2?e:null}
-function tf(d,sel,re){var L=d.querySelectorAll(sel);for(var i=0;i<L.length;i++){if(tv(L[i])&&(!re||re.test(L[i].textContent)))return L[i]}return null}
-var TS=[
- ["Your board.","This is your office. The black board on top is ClaimTract, set up for public adjusters in your state, with the edition you're on. Tap the edition to see what's in it. Homeowners never see this side. They only see what you approve.","Isn't it time your marketing had an office of its own?",function(d){return [tf(d,".ctbd-t")]}],
- ["Your website, live.","Your own address, live right now. Tap it and you see exactly what a homeowner sees: your name, photo and license on every page. Copy the link into any text or email.","Where do you send people today when they ask about you?",function(d){return [tf(d,".ctsb-h")]}],
- ["Your growth chart.","The line climbs with every page you approve, one or two a day. This sample is based on a real 590-page site. Homeowners just find more answers with your name on them.","What would a year of this look like for you?",function(d){return [tf(d,".ctg")]}],
- ["E-E-A-T.","Google weighs Experience, Expertise, Authoritativeness and Trust. These four circles show where your site stands. Tap any letter to learn it. Homeowners feel the same four things when they read you.","Who has more real claim experience than you?",function(d){return [tf(d,".eeat")]}],
- ["Your numbers.","Views, calls, booked visits, QR scans, pages, and your Facebook, Instagram and Google posts, in one place. No reports to read. When a number moves, you see it here first.","Which number would you check first every morning?",function(d){return [tf(d,".ctbd-c")]}],
- ["Finish your setup.","A gold line runs around this card until your setup is done: photo, videos, hours, Google. One place. Once everything is checked off, it goes away.","Ten minutes now, or another month nobody can find you?",function(d){return [tf(d,".card.ctsu")]}],
- ["Ready to send.","Cards waiting after a visit or before an inspection. One tap sends a thank-you or a reminder with your name and license on it. The homeowner gets a card that's easy to pass to a neighbor.","How many neighbors does one happy homeowner know?",function(d){var l=tf(d,".lb",/ready to send/i);if(!l)return [];return [l].concat([].slice.call(d.querySelectorAll(".card.due")).filter(tv))}],
- ["Taking calls.","Tell the system when you're taking calls. While you're on a roof, a homeowner sees when you'll call back instead of a phone that just rings. Override it with one tap.","How many calls went unanswered last week while you were working?",function(d){return [tf(d,".avln")]}],
- ["Homeowners on your site right now.","Who's reading your pages, what they're asking about, and who's typing. The front desk answers them while you work, and you can step in from here.","What would you say to the one typing right now?",function(d){return [tf(d,".ctlc")]}],
- ["Seeds of inspiration.","Questions homeowners are searching, ranked by the cities you work. Tap one and tell Sophia what you know. Your answer becomes the next page they find.","Which question have you answered a hundred times on a doorstep?",function(d){return [tf(d,"button.cta",/seeds of inspiration/i)]}],
- ["Your website, waiting for your OK.","New pages wait here. Read one, change a line, add what you know, then approve. Nothing goes live with your name on it until you say yes.","Shouldn't the last word always be yours?",function(d){return [tf(d,".card.row",/^\s*Your website/i)]}],
- ["The bottom bar.","Home, messages, alerts, share, your pages, the lab and Sophia. Share lives here: your site, a page or your card goes to anyone in one tap.","Who's the first person you'd share it with?",function(d){return [tf(d,"#gnav .nav")||tf(d,".nav")]}],
- ["The wrench.","Your switches live here: explainer videos on or off, sample data on or off, and settings. Turn sample data off and you see only your own numbers.","Want to see it with your own numbers?",function(d){return [tf(d,"#wr")]}],
- ["One more thing.","Inside the app, turn on explainer videos in the wrench and Esther explains every screen. You're never alone.","",null]];
-var ti=0,tRing=null,tRaf=0,tOn=false,tReady=false,tDir=1;
 function tdoc(){var w=aw();try{return w&&w.document&&w.document.body?w.document:null}catch(x){return null}}
-function tEls(i){var d=tdoc();if(!d||!TS[i][3])return [];try{return TS[i][3](d).filter(Boolean)}catch(x){return []}}
-function tAvail(){if(!tReady)return TS.map(function(x,i){return i});return TS.map(function(x,i){return i}).filter(function(i){return !TS[i][3]||tEls(i).length})}
+function tFind(d,R){if(!d||!R)return [];var L;try{L=[].slice.call(d.querySelectorAll(R.sel)).filter(tv)}catch(x){return []}
+ if(R.not)L=L.filter(function(e){return !e.matches(R.not)});if(R.minw)L=L.filter(function(e){return e.getBoundingClientRect().width>=R.minw});
+ if(R.text){var re=new RegExp(R.text,"i");L=L.filter(function(e){return re.test(e.textContent)})}
+ var o=R.all?L:(L[R.nth||0]?[L[R.nth||0]]:[]);if(R.up&&o[0]){var u=R.up==="parent"?o[0].parentElement:o[0].closest(R.up);if(u)o=[u]}
+ if(R.plus&&o.length)o=o.concat([].slice.call(d.querySelectorAll(R.plus)).filter(tv));return o}
+function tEls(i){var S=TS[i];return S&&S.ring?tFind(tdoc(),S.ring):[]}
+/* the screens the tour opens inside the phone, as taps on the app's own buttons */
+function NV(l){return ['#gnav [aria-label="'+l+'"]']}
+var SCN={home:[],wrench:[["#wr"]],messages:[NV("Messages")],thread:[NV("Messages"),["[data-msopen=m1]"]],binder:[NV("Messages"),["[data-msopen=m4]"]],
+ binderopen:[NV("Messages"),["[data-msopen=m4]"],[".mbh"]],share:[NV("Share")],qr:[NV("Share"),["button","^\\s*show qr\\s*$"]],activity:[NV("Activity")],pages:[NV("Page")],
+ viral:[[".card.row","^\\s*your viral engine"]],codes:[[".card.row","^\\s*marketing codes"]]};
+function tTap(d,a){var e=tFind(d,{sel:a[0],text:a[1]})[0];if(e){try{e.click()}catch(x){}}return !!e}
+function tReset(d){var w=aw();if(!d||!w)return;var vh=w.innerHeight;
+ function inview(e){var r=e&&e.getBoundingClientRect();return r&&r.width>2&&r.top>=-5&&r.top<vh}
+ var b=d.querySelector("#mbp .mbcx");if(inview(b))try{b.click()}catch(x){}
+ [].slice.call(d.querySelectorAll(".ssx")).filter(inview).forEach(function(x){try{x.click()}catch(y){}});
+ var wx=d.querySelector("#wrs.on .x");if(wx)try{wx.click()}catch(x){}
+ ["#shX","#arX"].forEach(function(s){var e=d.querySelector(s);if(inview(e))try{e.click()}catch(x){}});
+ try{w.__ct.tab("home")}catch(x){}try{w.scrollTo(0,0)}catch(x){}}
+function tEnter(sc,tok,done){var d=tdoc();if(!d){done();return}tReset(d);tScene=null;var A=(SCN[sc]||[]).slice(),k=0;
+ (function nx(){if(tok!==tTok)return;if(k>=A.length){tScene=sc;done();return}var a=A[k++];setTimeout(function(){if(tok!==tTok)return;tTap(tdoc(),a);nx()},k===1?260:420)})()}
 function tPrep(){var d=tdoc();if(!d)return null;var r=d.getElementById("v9tring");if(r)return r;
- var css=d.createElement("style");css.textContent="#v9tring{position:fixed;z-index:2147483647;pointer-events:none;border:3px solid #F5A524;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,12,22,.55),0 0 18px rgba(245,165,36,.65);transition:left .4s,top .4s,width .4s,height .4s;display:none}#v9tring b{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:#F5A524;color:#111;font:900 14px/28px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff}html.v9tour .dlv-pop{display:none!important}";d.head.appendChild(css);
+ var css=d.createElement("style");css.textContent="#v9tring{position:fixed;z-index:2147483647;pointer-events:none;border:3px solid #F5A524;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,12,22,.55),0 0 18px rgba(245,165,36,.65);transition:left .4s,top .4s,width .4s,height .4s;display:none}#v9tring b{position:absolute;left:-14px;top:-14px;min-width:28px;height:28px;padding:0 5px;box-sizing:border-box;border-radius:14px;background:#F5A524;color:#111;font:900 13px/28px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff}html.v9tour .dlv-pop,html.v9tour #ctx-founder{display:none!important}";d.head.appendChild(css);
  r=d.createElement("div");r.id="v9tring";r.setAttribute("aria-hidden","true");r.innerHTML="<b>1</b>";d.body.appendChild(r);return r}
 function tScroll(el){var w=aw();if(!w||!el)return;if(w.getComputedStyle(el).position==="fixed"||el.closest("#gnav"))return;var sc=el.parentElement;while(sc&&sc!==w.document.body){var o=w.getComputedStyle(sc).overflowY;if((o==="auto"||o==="scroll")&&sc.scrollHeight>sc.clientHeight+4)break;sc=sc.parentElement}
- if(!sc||sc===w.document.body){return}var r=el.getBoundingClientRect(),sr=sc.getBoundingClientRect(),top=sc.scrollTop+(r.top-sr.top)-Math.max(8,(sc.clientHeight-r.height)/2);sc.scrollTo({top:Math.max(0,top),behavior:BEH})}
-function tFollow(){cancelAnimationFrame(tRaf);if(!tOn)return;(function f(){tRaf=requestAnimationFrame(f);if(!tRing||!tRing.isConnected){tRing=tPrep();if(!tRing)return}var ao=H.classList.contains("app-open"),w=aw();try{w.document.documentElement.classList.toggle("v9tour",!ao)}catch(x){}if(ao||!TS[ti][3]){tRing.style.display="none";return}var r=rects(tEls(ti));if(!r){tRing.style.display="none";return}
- var p=6,W=w.innerWidth,Hh=w.innerHeight,L=Math.max(3,r.l-p),T=Math.max(3,r.t-p),R=Math.min(W-3,r.r+p),B=Math.min(Hh-3,r.b+p);if(B-T<12||R-L<12){tRing.style.display="none";return}tRing.style.display="block";tRing.style.left=L+"px";tRing.style.top=T+"px";tRing.style.width=(R-L)+"px";tRing.style.height=(B-T)+"px";var bd=tRing.firstChild;bd.style.left=L<16?"6px":"-14px";bd.style.top=T<16?"6px":"-14px"})()}
-function tShow(i,dir){var A=tAvail();if(A.indexOf(i)<0){var j=i;while(j>=0&&j<TS.length&&A.indexOf(j)<0)j+=dir||1;if(j<0||j>=TS.length)j=A[0];i=j}ti=i;var S=TS[i],n=A.indexOf(i);
- tti.textContent=S[0];tbd.textContent=" "+S[1];tq.textContent=S[2];tq.parentNode.hidden=!S[2];tgo.hidden=!!S[3];tnn.textContent=(n+1)+" of "+A.length;
- tbk.style.visibility=n>0?"visible":"hidden";tnx.firstChild.nodeValue=n<A.length-1?"Next":"Start over";tnx.setAttribute("aria-label",n<A.length-1?"Next step":"Start the tour over");
- var d=tdoc();if(d&&tReady){if(S[3]&&!tEls(i).length){try{aw().__ct.tab("home")}catch(x){}}tRing=tPrep();if(tRing)tRing.querySelector("b").textContent=n+1;var e=tEls(i)[0];if(e)setTimeout(function(){tScroll(e)},30)}}
-function tStep(dir){var A=tAvail(),n=A.indexOf(ti);if(dir>0&&n>=A.length-1){tShow(A[0],1);return}var k=A[Math.max(0,Math.min(A.length-1,n+dir))];tShow(k,dir)}
+ if(!sc||sc===w.document.body){var b=el.getBoundingClientRect();if(b.top<60||b.bottom>w.innerHeight-70)w.scrollTo({top:w.scrollY+b.top-Math.max(60,(w.innerHeight-b.height)/2),behavior:BEH});return}
+ var r=el.getBoundingClientRect(),sr=sc.getBoundingClientRect(),top=sc.scrollTop+(r.top-sr.top)-Math.max(8,(sc.clientHeight-r.height)/2);sc.scrollTo({top:Math.max(0,top),behavior:BEH})}
+function tFollow(){cancelAnimationFrame(tRaf);if(!tOn)return;(function f(){tRaf=requestAnimationFrame(f);if(!tRing||!tRing.isConnected){tRing=tPrep();if(!tRing)return}var ao=H.classList.contains("app-open"),w=aw();try{w.document.documentElement.classList.toggle("v9tour",!ao)}catch(x){}if(ao||!TS[ti].ring){tRing.style.display="none";return}var r=rects(tEls(ti));if(!r){tRing.style.display="none";return}
+ var p=5,W=w.innerWidth,Hh=w.innerHeight,L=Math.max(3,r.l-p),T=Math.max(3,r.t-p),R=Math.min(W-3,r.r+p),B=Math.min(Hh-3,r.b+p);if(B-T<12||R-L<12){tRing.style.display="none";return}tRing.style.display="block";tRing.style.left=L+"px";tRing.style.top=T+"px";tRing.style.width=(R-L)+"px";tRing.style.height=(B-T)+"px";var bd=tRing.firstChild;bd.style.left=L<16?"6px":"-14px";bd.style.top=T<16?"6px":"-14px"})()}
+/* the voice: one file per step, Ezekiel's voice; silent until the visitor has tapped the tour, and when a file isn't there yet */
+var tAu=new Audio(),tSnd=true;try{tSnd=localStorage.getItem("ct_tour_snd")!=="0"}catch(x){}tAu.preload="none";tAu.addEventListener("error",function(){});
+function tStop(){try{if(!tAu.paused)tAu.pause()}catch(x){}}
+window.ctTourStop=tStop;
+function tPlay(){tStop();var S=TS[ti];if(!tSnd||!tHeard||!tOn||!S||!S.audio)return;try{tAu.src="/"+S.audio.replace(/^\/+/,"");var p=tAu.play();if(p&&p.catch)p.catch(function(){})}catch(x){}}
+function tSndUI(){tsn.setAttribute("aria-pressed",tSnd?"true":"false");tsn.setAttribute("aria-label",tSnd?"Voice on. Tap to mute":"Voice off. Tap to hear it");tsn.classList.toggle("off",!tSnd)}
+tsn.addEventListener("click",function(){tHeard=true;tSnd=!tSnd;try{localStorage.setItem("ct_tour_snd",tSnd?"1":"0")}catch(x){}tSndUI();if(tSnd)tPlay();else tStop()});tSndUI();
+/* chapters: small chips so the depth is visible without tapping ninety times */
+function tBuildChips(){tch.innerHTML="";tChips=[];TS.forEach(function(S,i){if(!S.chapter||(i&&TS[i-1].chapter===S.chapter))return;var b=document.createElement("button");b.type="button";b.textContent=S.chapter;b.dataset.i=i;b.addEventListener("click",function(){tHeard=true;tShow(i,1)});tch.appendChild(b);tChips.push(b)});tch.hidden=!tChips.length}
+function tChipOn(){var on=null;tChips.forEach(function(b){var k=+b.dataset.i<=ti;if(k)on=b});tChips.forEach(function(b){var a=b===on;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"step":"false")});if(on&&tch.scrollWidth>tch.clientWidth){var l=on.offsetLeft-(tch.clientWidth-on.offsetWidth)/2;tch.scrollTo({left:Math.max(0,l),behavior:BEH})}}
+function tText(i){var S=TS[i];tti.textContent=S.title;tbd.textContent=" "+S.read;tq.textContent=S.ask||"";tq.parentNode.hidden=!S.ask;tgo.hidden=!!S.ring;
+ tnn.textContent=(i+1)+" of "+TS.length;tpb.style.width=((i+1)/TS.length*100).toFixed(2)+"%";
+ tbk.style.visibility=i>0?"visible":"hidden";var last=i>=TS.length-1;tnx.firstChild.nodeValue=last?"Start over":"Next";tnx.setAttribute("aria-label",last?"Start the tour over":"Next step");tChipOn()}
+function tShow(i,dir,quiet,hops){i=Math.max(0,Math.min(TS.length-1,i));ti=i;var S=TS[i],tok=++tTok;tText(i);if(!quiet)tPlay();
+ if(!tReady||!tLoaded)return;tRing=tPrep();if(tRing){tRing.querySelector("b").textContent=i+1;tRing.style.display="none"}if(!S.ring){if(tScene!==(S.scene||"home"))tEnter(S.scene||"home",tok,function(){});return}
+ function go(){if(tok!==tTok)return;var t0=Date.now();(function look(){if(tok!==tTok)return;var e=tEls(i)[0];if(e){setTimeout(function(){tScroll(e)},40);return}
+  if(Date.now()-t0<2600){setTimeout(look,150);return}
+  /* this build doesn't show that part: skip it, the way the visitor was going */
+  hops=(hops||0)+1;if(hops>6)return;var j=i+(dir<0?-1:1);if(j>=0&&j<TS.length)tShow(j,dir,quiet,hops)})()}
+ if(tScene===S.scene&&tEls(i).length)go();else tEnter(S.scene,tok,go)}
+function tStep(dir){tHeard=true;if(dir>0&&ti>=TS.length-1){tShow(0,1);return}tShow(ti+dir,dir)}
 tbk.addEventListener("click",function(){tStep(-1)});tnx.addEventListener("click",function(){tStep(1)});
-TB.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();tStep(1)}else if(e.key==="ArrowLeft"){e.preventDefault();tStep(-1)}});
+TB.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();tStep(1)}else if(e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();tStep(-1)}});
+document.addEventListener("keydown",function(e){if(!tOn||!H.classList.contains("tour-on")||H.classList.contains("app-open")||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tg=t&&t.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;
+ if(e.key==="ArrowRight"){e.preventDefault();tStep(1)}else if(e.key==="ArrowLeft"){e.preventDefault();tStep(-1)}});
 /* keep the box one height on phones (the tallest step), so Back and Next never jump */
-function tSize(){tbx.style.minHeight="";if(innerWidth>=900)return;var c=tbx.cloneNode(true);c.style.cssText="position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:"+tbx.clientWidth+"px";tbx.parentNode.appendChild(c);var mx=0;TS.forEach(function(S){c.querySelector(".tti").textContent=S[0];c.querySelector(".tbd").textContent=" "+S[1];var q=c.querySelector(".tq");q.hidden=!S[2];q.querySelector("b").textContent=S[2];c.querySelector(".tgo").hidden=!!S[3];mx=Math.max(mx,c.offsetHeight)});c.remove();tbx.style.minHeight=mx+"px"}
+function tSize(){tbx.style.minHeight="";if(innerWidth>=900)return;var c=tbx.cloneNode(true);c.style.cssText="position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:"+tbx.clientWidth+"px";tbx.parentNode.appendChild(c);var mx=0;TS.forEach(function(S){c.querySelector(".tti").textContent=S.title;c.querySelector(".tbd").textContent=" "+S.read;var q=c.querySelector(".tq");q.hidden=!S.ask;q.querySelector("b").textContent=S.ask||"";c.querySelector(".tgo").hidden=!!S.ring;mx=Math.max(mx,c.offsetHeight)});c.remove();tbx.style.minHeight=mx+"px"}
 window.ctTourSize=tSize;
-window.ctTourReady=function(){tReady=true;tRing=tPrep();tShow(ti,1);if(tOn)tFollow();setTimeout(function(){tShow(ti,1)},1500)};
-window.ctTourBack=function(){if(!tReady)return;try{aw().__ct.tab("home")}catch(x){}setTimeout(function(){tShow(ti,1)},120)};
-new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!tOn)fit();tOn=e.isIntersecting;H.classList.toggle("tour-on",e.isIntersecting&&e.intersectionRatio>.3);if(tOn)tFollow();else cancelAnimationFrame(tRaf)})},{threshold:[0,.3,.6]}).observe(APP);
+window.ctTourReady=function(){tReady=true;tRing=tPrep();tScene=null;tShow(ti,1,true);if(tOn)tFollow()};
+window.ctTourBack=function(){if(!tReady)return;tScene=null;setTimeout(function(){tShow(ti,1,true)},120)};
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!tOn)fit();tOn=e.isIntersecting;H.classList.toggle("tour-on",e.isIntersecting&&e.intersectionRatio>.3);if(tOn)tFollow();else{cancelAnimationFrame(tRaf);tStop()}})},{threshold:[0,.3,.6]}).observe(APP);
 $$(".js-totour").forEach(function(b){b.addEventListener("click",function(){go("app");setTimeout(function(){tnx.focus({preventScroll:true})},700)})});
-tShow(0,1);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener("load",fit);
+fetch("tour-steps.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.steps||!j.steps.length)return;TS=j.steps;tLoaded=true;tBuildChips();tSize();tShow(0,1,true)}).catch(function(){});
+tText(0);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener("load",fit);
+/* desktop and laptop only: a small code to open the tour on their phone, carrying their own link (their name comes along) */
+(function(){var mq=matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)"),box=$(".tqr",TB),done=false;if(!box)return;
+ function url(){return location.origin+location.pathname+location.search+"#app"}
+ function draw(){if(done||typeof qrcode!=="function")return;done=true;try{var q=qrcode(0,"M");q.addData(url());q.make();var n=q.getModuleCount(),p="";for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+="M"+c+" "+r+"h1v1h-1z";
+  $(".tqc",box).innerHTML='<svg viewBox="-2 -2 '+(n+4)+' '+(n+4)+'" role="img" aria-label="Code that opens this page on your phone" shape-rendering="crispEdges"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+p+'" fill="#111"/></svg>'}catch(x){done=false}}
+ function show(){var on=mq.matches;box.hidden=!on;if(!on)return;if(typeof qrcode==="function"){draw();return}if(box.dataset.ld)return;box.dataset.ld=1;var s=document.createElement("script");s.src="qr.js";s.onload=draw;document.head.appendChild(s)}
+ show();if(mq.addEventListener)mq.addEventListener("change",show)})();
 
 /* the rail drawer: on phones the trial list and the founder strip live inside it; on desktop they stay where they were */
 (function(){var rd=document.getElementById("rdw");if(!rd)return;var it=$(".fq",rd),bt=$(".rdb",rd),inr=$(".rdin",rd),fl=$("#rail .fl"),fb=$("#rail .fby"),rll=$("#rail .rll"),rlg=$("#rail .rlg");

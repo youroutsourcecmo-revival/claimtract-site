@@ -1,0 +1,1310 @@
+{
+ "version": 1,
+ "voice": {
+  "speed": 1.1,
+  "note": "Render in Ezekiel's voice clone, then speed up by one tenth (1.10x), same as the VSL3 read."
+ },
+ "steps": [
+  {
+   "id": "step-001",
+   "n": 1,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd-t"
+   },
+   "title": "Your board.",
+   "read": "This is your office. Everything about getting found lives on this one board, and homeowners never see this side.",
+   "ask": "Isn't it time your marketing had an office?",
+   "say": "This is your board. I built it so everything about getting found lives in one place, right on your phone. Homeowners never see this side. They only see what you approve.",
+   "audio": "assets/tour/step-001.mp3"
+  },
+  {
+   "id": "step-002",
+   "n": 2,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd .ver"
+   },
+   "title": "Your edition.",
+   "read": "ClaimTract, set up for public adjusters in your state. Tap it to see what's in your version and what's coming next.",
+   "ask": "",
+   "say": "This line tells you which edition you're on, built for public adjusters in your state. Tap it, and Sophia walks you through what's inside and what's coming next.",
+   "audio": "assets/tour/step-002.mp3"
+  },
+  {
+   "id": "step-003",
+   "n": 3,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd button.spk"
+   },
+   "title": "Explainers out loud.",
+   "read": "Tap the speaker and every screen explains itself out loud. You never have to guess what a button does.",
+   "ask": "When did an app last explain itself to you?",
+   "say": "Tap the speaker and every screen explains itself out loud. I learn with my ears, so I built it that way. You never have to guess what a button does.",
+   "audio": "assets/tour/step-003.mp3"
+  },
+  {
+   "id": "step-004",
+   "n": 4,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd [aria-label^='Display']"
+   },
+   "title": "Light or dark.",
+   "read": "Bright sun on a roof or a dark truck at night. One tap switches the whole app so you can read it anywhere.",
+   "ask": "",
+   "say": "Bright sun on a roof, or a dark truck at night. One tap switches the whole app, so you can read it wherever you are.",
+   "audio": "assets/tour/step-004.mp3"
+  },
+  {
+   "id": "step-005",
+   "n": 5,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd [aria-label='Call someone']"
+   },
+   "title": "Call from your board.",
+   "read": "Call a homeowner, a contractor or the carrier from right here. The call lands in the claim's history, so nothing gets lost.",
+   "ask": "",
+   "say": "Call a homeowner, a contractor or the carrier straight from your board. The call lands in the claim's history, so nothing you said gets lost.",
+   "audio": "assets/tour/step-005.mp3"
+  },
+  {
+   "id": "step-006",
+   "n": 6,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd [aria-label='Video call someone']"
+   },
+   "title": "Video call.",
+   "read": "The homeowner points the phone at the ceiling, and you see the damage before you ever drive out.",
+   "ask": "How many wasted drives would that save you?",
+   "say": "Start a video call right from here. The homeowner points the phone at the ceiling, you see what you need, and you decide if the drive is worth it.",
+   "audio": "assets/tour/step-006.mp3"
+  },
+  {
+   "id": "step-007",
+   "n": 7,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctsb-h"
+   },
+   "title": "Your website, live.",
+   "read": "Your own address, live right now. Tap it and you see exactly what a homeowner sees: your name, photo and license on every page.",
+   "ask": "Where do you send people today when they ask about you?",
+   "say": "This is your own website, live right now. Tap it and you see exactly what a homeowner sees. Your name, your photo and your license, on every single page.",
+   "audio": "assets/tour/step-007.mp3"
+  },
+  {
+   "id": "step-008",
+   "n": 8,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctg"
+   },
+   "title": "Your growth chart.",
+   "read": "The line climbs with every page you approve. This sample is modeled on a real 590-page site. Every page is one more door to you.",
+   "ask": "What would a year of this look like for you?",
+   "say": "This line climbs with every page you approve. The sample is modeled on a real site of five hundred and ninety pages. Every page is one more door a homeowner can find you through.",
+   "audio": "assets/tour/step-008.mp3"
+  },
+  {
+   "id": "step-009",
+   "n": 9,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".eeat"
+   },
+   "title": "E-E-A-T.",
+   "read": "Google rewards Experience, Expertise, Authoritativeness and Trust. These four letters show where you stand on each.",
+   "ask": "",
+   "say": "Google rewards four things. Experience, expertise, authority and trust. These four letters show where your website stands on each one, and every page you approve moves them.",
+   "audio": "assets/tour/step-009.mp3"
+  },
+  {
+   "id": "step-010",
+   "n": 10,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".eeat [aria-label='Experience']"
+   },
+   "title": "Experience.",
+   "read": "Your real claims, told your way. Homeowners read what you've actually seen, and Google sees someone who has done the work.",
+   "ask": "Who has more real claim stories than you?",
+   "say": "The first E is experience. Your real claims, told your way. Homeowners read about water and roofs you've actually walked, and Google sees someone who has done the work.",
+   "audio": "assets/tour/step-010.mp3"
+  },
+  {
+   "id": "step-011",
+   "n": 11,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".eeat [aria-label='Expertise']"
+   },
+   "title": "Expertise.",
+   "read": "What you know about policies and the law, in plain words. When homeowners finally understand their situation, they call you.",
+   "ask": "",
+   "say": "The second E is expertise. What you know about policies and the law, explained in plain words. When a homeowner finally understands their own situation, you're the one they call.",
+   "audio": "assets/tour/step-011.mp3"
+  },
+  {
+   "id": "step-012",
+   "n": 12,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".eeat [aria-label='Authoritativeness']"
+   },
+   "title": "Authority.",
+   "read": "When page after page answers the questions in your area, your name becomes the answer.",
+   "ask": "",
+   "say": "A is authority. When page after page answers the questions people in your area are asking, your name becomes the answer. Other sites start pointing to you.",
+   "audio": "assets/tour/step-012.mp3"
+  },
+  {
+   "id": "step-013",
+   "n": 13,
+   "chapter": "Board",
+   "scene": "home",
+   "ring": {
+    "sel": ".eeat [aria-label='Trust']"
+   },
+   "title": "Trust.",
+   "read": "Your license, checked with the state, on every page. Homeowners know you're real before they ever pick up the phone.",
+   "ask": "Would you call a stranger without that?",
+   "say": "T is trust. Your license, checked with the state, shows on every page. Before a homeowner ever picks up the phone, they already know you're real and licensed.",
+   "audio": "assets/tour/step-013.mp3"
+  },
+  {
+   "id": "step-014",
+   "n": 14,
+   "chapter": "Numbers",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd-c"
+   },
+   "title": "Your numbers.",
+   "read": "Eight numbers, one glance. When anything moves, you see it here first, the moment it happens.",
+   "ask": "",
+   "say": "These are your numbers. Eight of them, one glance. When anything moves, a view, a call, a booking, you see it here first, the moment it happens.",
+   "audio": "assets/tour/step-014.mp3"
+  },
+  {
+   "id": "step-015",
+   "n": 15,
+   "chapter": "Numbers",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd-c [aria-label='Page views']"
+   },
+   "title": "Views.",
+   "read": "Every page sends a signal back the moment someone opens it. You watch, live, how many homeowners are reading you.",
+   "ask": "How many people read your work today?",
+   "say": "Every page I build for you sends a signal back the moment someone opens it. So you watch, live, how many homeowners are reading you. No reports. No waiting.",
+   "audio": "assets/tour/step-015.mp3"
+  },
+  {
+   "id": "step-016",
+   "n": 16,
+   "chapter": "Numbers",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd-c [aria-label='Tapped to call']"
+   },
+   "title": "Calls.",
+   "read": "Every tap to call, from any page, shows here the second it happens. You know which pages make the phone ring.",
+   "ask": "",
+   "say": "Every time a homeowner taps to call you from any page, it shows up here the second it happens. You'll know exactly which pages make your phone ring.",
+   "audio": "assets/tour/step-016.mp3"
+  },
+  {
+   "id": "step-017",
+   "n": 17,
+   "chapter": "Numbers",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd-c [aria-label='Booked']"
+   },
+   "title": "Booked.",
+   "read": "Every inspection booked from any page lands here. The homeowner picks the time, and you just show up.",
+   "ask": "",
+   "say": "Every inspection booked from any page lands right here. The homeowner picks a time that suits them, gets a reminder, and you just show up.",
+   "audio": "assets/tour/step-017.mp3"
+  },
+  {
+   "id": "step-018",
+   "n": 18,
+   "chapter": "Numbers",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd-c [aria-label='Marketing code scans']"
+   },
+   "title": "Scans.",
+   "read": "Every scan of your marketing codes, with where and when. Which street, which batch, which morning.",
+   "ask": "Which neighborhood would you go back to first?",
+   "say": "Every time someone scans one of your marketing codes, you see where and when. Which street, which batch, which morning. You stop guessing where to go next.",
+   "audio": "assets/tour/step-018.mp3"
+  },
+  {
+   "id": "step-019",
+   "n": 19,
+   "chapter": "Numbers",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd-c [aria-label='Articles']"
+   },
+   "title": "Pages.",
+   "read": "How many pages carry your name right now. Each one answers a question a homeowner is typing into Google tonight.",
+   "ask": "",
+   "say": "This is how many pages carry your name right now. Each one answers a real question a homeowner is typing into Google tonight.",
+   "audio": "assets/tour/step-019.mp3"
+  },
+  {
+   "id": "step-020",
+   "n": 20,
+   "chapter": "Numbers",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd-c [aria-label='Facebook']"
+   },
+   "title": "Facebook.",
+   "read": "Every page you approve becomes a post for your Facebook page. Neighbors share it, and your name travels.",
+   "ask": "",
+   "say": "Every page you approve turns into a post for your Facebook page. Neighbors share it with neighbors, and your name travels further than you could ever drive.",
+   "audio": "assets/tour/step-020.mp3"
+  },
+  {
+   "id": "step-021",
+   "n": 21,
+   "chapter": "Numbers",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd-c [aria-label='Instagram']"
+   },
+   "title": "Instagram.",
+   "read": "The same story, shaped for Instagram. You see how many went out and how they're doing.",
+   "ask": "",
+   "say": "The same story, shaped for Instagram and ready to go. You see how many went out and how they're doing, right from your board.",
+   "audio": "assets/tour/step-021.mp3"
+  },
+  {
+   "id": "step-022",
+   "n": 22,
+   "chapter": "Numbers",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctbd-c [aria-label='Google']"
+   },
+   "title": "Google.",
+   "read": "Fresh posts on your Google profile tell Google you're open and active, so you show up when people nearby search.",
+   "ask": "",
+   "say": "These are updates for your Google business profile. Fresh posts tell Google you're open and active, so you show up when someone nearby searches for help.",
+   "audio": "assets/tour/step-022.mp3"
+  },
+  {
+   "id": "step-023",
+   "n": 23,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".card.ctsu"
+   },
+   "title": "Finish your setup.",
+   "read": "Photo, videos, hours, Google, in one place. A gold line shows what's left, and the card goes away when you're done.",
+   "ask": "Ten minutes now, or another month nobody can find you?",
+   "say": "Your setup lives in one place. Your photo, your videos, your hours, your Google profile. A gold line shows what's left, and when it's all done, this card simply goes away.",
+   "audio": "assets/tour/step-023.mp3"
+  },
+  {
+   "id": "step-024",
+   "n": 24,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": "p.lb",
+    "text": "ready to send",
+    "plus": ".card.due"
+   },
+   "title": "Ready to send.",
+   "read": "Cards waiting after a visit or before an inspection. One tap and the homeowner gets a card with your name, face and license.",
+   "ask": "",
+   "say": "These cards are waiting for you. One after a visit, one before an inspection. One tap, and the homeowner gets a card with your name, your face and your license on it.",
+   "audio": "assets/tour/step-024.mp3"
+  },
+  {
+   "id": "step-025",
+   "n": 25,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".card.due",
+    "nth": 0
+   },
+   "title": "Thanks for meeting.",
+   "read": "After the visit, a thank-you goes out with your face on it, and it asks them to pass you to a neighbor.",
+   "ask": "How many neighbors does one happy homeowner know?",
+   "say": "After a visit, a thank-you card goes out with your face on it. And it gently asks the homeowner to pass you along to a neighbor who might need you.",
+   "audio": "assets/tour/step-025.mp3"
+  },
+  {
+   "id": "step-026",
+   "n": 26,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".card.due",
+    "nth": 1
+   },
+   "title": "Inspection reminder.",
+   "read": "The day before, the homeowner gets a reminder and what to expect. They're ready when you knock.",
+   "ask": "",
+   "say": "The day before an inspection, the homeowner gets a reminder and a short heads-up on what to expect. They're ready when you knock, and you look like a pro before you arrive.",
+   "audio": "assets/tour/step-026.mp3"
+  },
+  {
+   "id": "step-027",
+   "n": 27,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".avln"
+   },
+   "title": "Taking calls.",
+   "read": "Set when you're taking calls. While you're on a roof, the homeowner sees when you'll call back instead of a phone that just rings.",
+   "ask": "How many calls went unanswered last week?",
+   "say": "Tell the system when you're taking calls. While you're up on a roof, the homeowner sees when you'll call back, instead of a phone that just rings and rings.",
+   "audio": "assets/tour/step-027.mp3"
+  },
+  {
+   "id": "step-028",
+   "n": 28,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".avln button"
+   },
+   "title": "Override.",
+   "read": "Done early, or waiting on an important call? One tap opens your line again. You decide when the phone rings.",
+   "ask": "",
+   "say": "Finished early, or waiting on an important call? One tap overrides your hours. You decide when your phone rings, not the other way around.",
+   "audio": "assets/tour/step-028.mp3"
+  },
+  {
+   "id": "step-029",
+   "n": 29,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctlc"
+   },
+   "title": "Homeowners on your site right now.",
+   "read": "Who's reading your pages this minute and what they're worried about. Your front desk answers them while you work.",
+   "ask": "",
+   "say": "These are homeowners on your website right now, and what they're worried about. Your front desk answers them while you work, and you can step in any time.",
+   "audio": "assets/tour/step-029.mp3"
+  },
+  {
+   "id": "step-030",
+   "n": 30,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".ctlc-b",
+    "nth": 0
+   },
+   "title": "Someone is typing.",
+   "read": "You see the city and the problem before the homeowner finishes the sentence.",
+   "ask": "What would you say to the one typing right now?",
+   "say": "Look, someone is typing right now. You see their city and their problem before they even finish the sentence. Let the front desk handle it, or jump in yourself.",
+   "audio": "assets/tour/step-030.mp3"
+  },
+  {
+   "id": "step-031",
+   "n": 31,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": "button.cta",
+    "text": "seeds of inspiration"
+   },
+   "title": "Seeds of inspiration.",
+   "read": "Questions homeowners are searching, ranked by the cities you work. Tell Sophia what you know, and it becomes your next page.",
+   "ask": "Which question have you answered a hundred times on a doorstep?",
+   "say": "These are the questions homeowners are searching in the cities you work, ranked for you. Tap one, tell Sophia what you know, and your answer becomes the next page they find.",
+   "audio": "assets/tour/step-031.mp3"
+  },
+  {
+   "id": "step-032",
+   "n": 32,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".card.row",
+    "text": "^\\s*Inbox and pipeline"
+   },
+   "title": "Inbox and pipeline.",
+   "read": "Every homeowner conversation, your calendar and your pipeline in one place, with follow-ups that run on their own.",
+   "ask": "",
+   "say": "Every conversation, your calendar and your whole pipeline, in one place. The follow-ups run on their own, so nobody falls through the cracks.",
+   "audio": "assets/tour/step-032.mp3"
+  },
+  {
+   "id": "step-033",
+   "n": 33,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".card.row",
+    "text": "^\\s*Your website"
+   },
+   "title": "Pages waiting for your OK.",
+   "read": "Read one, change a line, then approve. Nothing goes live with your name on it until you say yes.",
+   "ask": "Shouldn't the last word always be yours?",
+   "say": "New pages wait here for your OK. Read one, change a line, add what you know, then approve it. Nothing goes live with your name on it until you say yes.",
+   "audio": "assets/tour/step-033.mp3"
+  },
+  {
+   "id": "step-034",
+   "n": 34,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".card.row",
+    "text": "^\\s*Your viral engine"
+   },
+   "title": "Your viral engine.",
+   "read": "Every card you send, and everyone it reached after that. You watch one homeowner turn into three.",
+   "ask": "",
+   "say": "This is your viral engine. Every card you send, and every person it reached after that. You watch one homeowner turn into three, then into ten.",
+   "audio": "assets/tour/step-034.mp3"
+  },
+  {
+   "id": "step-035",
+   "n": 35,
+   "chapter": "Home",
+   "scene": "viral",
+   "ring": {
+    "sel": ".card.row",
+    "text": "what a shared card"
+   },
+   "title": "What a shared card looks like.",
+   "read": "Mary shares you with Janet. Janet meets you through someone she already trusts.",
+   "ask": "Isn't that how you always got your best claims?",
+   "say": "Mary shares you with her neighbor Janet. Janet meets you through someone she already trusts. That's word of mouth, and now you can see it happen.",
+   "audio": "assets/tour/step-035.mp3"
+  },
+  {
+   "id": "step-036",
+   "n": 36,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".card.row",
+    "text": "^\\s*Marketing codes"
+   },
+   "title": "Marketing codes.",
+   "read": "Your door tickets by neighborhood, with every scan and what homeowners told you happened to their house.",
+   "ask": "",
+   "say": "Your marketing codes, by neighborhood. You see every scan, and what homeowners told you happened to their house. That's where the claims are.",
+   "audio": "assets/tour/step-036.mp3"
+  },
+  {
+   "id": "step-037",
+   "n": 37,
+   "chapter": "Home",
+   "scene": "codes",
+   "ring": {
+    "sel": ".card",
+    "text": "sorry i missed you"
+   },
+   "title": "The door ticket.",
+   "read": "Print it, leave it at the door. The homeowner scans it and meets you on video, on their own time.",
+   "ask": "",
+   "say": "This is the door ticket. Print it and leave it at the door. The homeowner scans it over coffee and meets you on video, on their own time, with no pressure.",
+   "audio": "assets/tour/step-037.mp3"
+  },
+  {
+   "id": "step-038",
+   "n": 38,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": ".card.ctrf"
+   },
+   "title": "Your referrals.",
+   "read": "Send your link to every public adjuster you know. When they sign up, ClaimTract sends you $25 a month.",
+   "ask": "",
+   "say": "Send your link to every public adjuster you know. When they sign up, ClaimTract sends you twenty-five dollars a month. Your friends get found, and you get paid for it.",
+   "audio": "assets/tour/step-038.mp3"
+  },
+  {
+   "id": "step-039",
+   "n": 39,
+   "chapter": "Home",
+   "scene": "home",
+   "ring": {
+    "sel": "p.lb",
+    "text": "right now",
+    "plus": ".card .al"
+   },
+   "title": "Right now.",
+   "read": "Mary opened your website from your text and is reading now. It even tells you the earliest polite time to reach out.",
+   "ask": "",
+   "say": "Right now, Mary opened your website from your text and she's reading. It even tells you the earliest polite time to reach out. You call while you're on her mind.",
+   "audio": "assets/tour/step-039.mp3"
+  },
+  {
+   "id": "step-040",
+   "n": 40,
+   "chapter": "Tools",
+   "scene": "home",
+   "ring": {
+    "sel": ".gr",
+    "up": null,
+    "text": "text a homeowner"
+   },
+   "title": "Your tools.",
+   "read": "Eight tools, one tap each. Things you used to pay someone else for, or did by hand.",
+   "ask": "",
+   "say": "These are your tools. Eight of them, one tap each. Things you used to pay someone else for, or did by hand at the kitchen table.",
+   "audio": "assets/tour/step-040.mp3"
+  },
+  {
+   "id": "step-041",
+   "n": 41,
+   "chapter": "Tools",
+   "scene": "home",
+   "ring": {
+    "sel": ".gr .tl[data-go='letters']"
+   },
+   "title": "Text a homeowner.",
+   "read": "Ready-made texts and letters with your name and website on them. Pick one, change what you like, send.",
+   "ask": "",
+   "say": "Ready-made texts and letters with your name and your website on them. Pick one, change anything you like, and send it.",
+   "audio": "assets/tour/step-041.mp3"
+  },
+  {
+   "id": "step-042",
+   "n": 42,
+   "chapter": "Tools",
+   "scene": "home",
+   "ring": {
+    "sel": ".gr .tl[data-go='qr']"
+   },
+   "title": "QR code.",
+   "read": "Your own code for cards, door tickets or a truck magnet. One scan and the homeowner is on your website.",
+   "ask": "",
+   "say": "Your own code, ready for business cards, door tickets or a magnet on your truck. One scan, and the homeowner is on your website.",
+   "audio": "assets/tour/step-042.mp3"
+  },
+  {
+   "id": "step-043",
+   "n": 43,
+   "chapter": "Tools",
+   "scene": "home",
+   "ring": {
+    "sel": ".gr .tl[data-go='card']"
+   },
+   "title": "Contact card.",
+   "read": "Your digital business card. Homeowners save you to their phone in one tap and pass you on just as easily.",
+   "ask": "",
+   "say": "Your digital business card. Homeowners save you to their phone in one tap, and they can pass you along just as easily.",
+   "audio": "assets/tour/step-043.mp3"
+  },
+  {
+   "id": "step-044",
+   "n": 44,
+   "chapter": "Tools",
+   "scene": "home",
+   "ring": {
+    "sel": ".gr .tl[data-go='book']"
+   },
+   "title": "Bookings.",
+   "read": "Homeowners book themselves into the times you choose. Reminders go out on their own.",
+   "ask": "",
+   "say": "Your inspection calendar. Homeowners book themselves into the times you choose, and the reminders go out on their own.",
+   "audio": "assets/tour/step-044.mp3"
+  },
+  {
+   "id": "step-045",
+   "n": 45,
+   "chapter": "Tools",
+   "scene": "home",
+   "ring": {
+    "sel": ".gr .tl[data-go='setup']"
+   },
+   "title": "Set up.",
+   "read": "Your photo, license, hours, service area and videos. Change one thing here and every page updates.",
+   "ask": "",
+   "say": "Everything about you, in one place. Your photo, license, hours, service area and videos. Change it once here, and every page updates.",
+   "audio": "assets/tour/step-045.mp3"
+  },
+  {
+   "id": "step-046",
+   "n": 46,
+   "chapter": "Tools",
+   "scene": "home",
+   "ring": {
+    "sel": ".gr .tl[data-go='messages']"
+   },
+   "title": "Messages.",
+   "read": "Every text, chat and message from homeowners in one list, so nobody waits.",
+   "ask": "",
+   "say": "Every text, chat and message from homeowners, in one list. Nobody waits, and nothing gets buried.",
+   "audio": "assets/tour/step-046.mp3"
+  },
+  {
+   "id": "step-047",
+   "n": 47,
+   "chapter": "Tools",
+   "scene": "home",
+   "ring": {
+    "sel": ".gr .tl[data-go='tools']"
+   },
+   "title": "Homeowner tools.",
+   "read": "The helpers on your website: read it to me, print a handout, search, save to their home screen.",
+   "ask": "",
+   "say": "These are the helpers on your website for homeowners. Read it to me, print a handout, search, save it to their home screen. Little things that make them trust you.",
+   "audio": "assets/tour/step-047.mp3"
+  },
+  {
+   "id": "step-048",
+   "n": 48,
+   "chapter": "Tools",
+   "scene": "home",
+   "ring": {
+    "sel": ".gr .tl[data-go='insights']"
+   },
+   "title": "What's working.",
+   "read": "Which pages bring calls, which cities read you, which cards get shared. You do more of what works.",
+   "ask": "",
+   "say": "This shows which pages bring calls, which cities read you, and which cards get shared. So you do more of what works, and less of what doesn't.",
+   "audio": "assets/tour/step-048.mp3"
+  },
+  {
+   "id": "step-049",
+   "n": 49,
+   "chapter": "Bottom bar",
+   "scene": "home",
+   "ring": {
+    "sel": "#gnav .nav"
+   },
+   "title": "The bottom bar.",
+   "read": "Seven buttons, always there. Wherever you are in the app, you're one tap from anything.",
+   "ask": "",
+   "say": "This bar is always at the bottom. Seven buttons. Wherever you are in the app, you're one tap away from anything.",
+   "audio": "assets/tour/step-049.mp3"
+  },
+  {
+   "id": "step-050",
+   "n": 50,
+   "chapter": "Bottom bar",
+   "scene": "home",
+   "ring": {
+    "sel": "#gnav [aria-label='Messages']"
+   },
+   "title": "Messages.",
+   "read": "Every homeowner conversation. The small number shows who's waiting on you.",
+   "ask": "",
+   "say": "Every homeowner conversation lives here. The little number tells you how many are waiting on you.",
+   "audio": "assets/tour/step-050.mp3"
+  },
+  {
+   "id": "step-051",
+   "n": 51,
+   "chapter": "Bottom bar",
+   "scene": "home",
+   "ring": {
+    "sel": "#gnav [aria-label='Activity']"
+   },
+   "title": "Activity.",
+   "read": "Everything that happened, in order: opens, scans, bookings, carrier mail.",
+   "ask": "",
+   "say": "Activity is everything that happened, in order. Who opened your website, who scanned a code, who booked, and what the carrier sent.",
+   "audio": "assets/tour/step-051.mp3"
+  },
+  {
+   "id": "step-052",
+   "n": 52,
+   "chapter": "Bottom bar",
+   "scene": "home",
+   "ring": {
+    "sel": "#gnav [aria-label='Share']"
+   },
+   "title": "Share.",
+   "read": "Your website, a page or your card, to anyone in one tap.",
+   "ask": "",
+   "say": "Share is where your website, a page or your card goes out to anyone, in one tap.",
+   "audio": "assets/tour/step-052.mp3"
+  },
+  {
+   "id": "step-053",
+   "n": 53,
+   "chapter": "Bottom bar",
+   "scene": "home",
+   "ring": {
+    "sel": "#gnav [aria-label='Page']"
+   },
+   "title": "Page.",
+   "read": "Everything on your website for homeowners, and your social accounts, in one place.",
+   "ask": "",
+   "say": "Page holds everything on your website for homeowners, plus your social accounts, in one place.",
+   "audio": "assets/tour/step-053.mp3"
+  },
+  {
+   "id": "step-054",
+   "n": 54,
+   "chapter": "Bottom bar",
+   "scene": "home",
+   "ring": {
+    "sel": "#gnav [aria-label='Lab']"
+   },
+   "title": "Lab.",
+   "read": "The Founders Lab: the first forty adjusters shape what gets built next. Send me an idea directly.",
+   "ask": "",
+   "say": "The Lab is the Founders Lab. The first forty adjusters shape what gets built next, and you can send me an idea directly.",
+   "audio": "assets/tour/step-054.mp3"
+  },
+  {
+   "id": "step-055",
+   "n": 55,
+   "chapter": "Bottom bar",
+   "scene": "home",
+   "ring": {
+    "sel": "#gnav [aria-label='Sophia']"
+   },
+   "title": "Sophia.",
+   "read": "Your writer. Tell her what you know, out loud, and she turns it into pages for you to approve.",
+   "ask": "",
+   "say": "Sophia is your writer. Tell her what you know, out loud, the way you'd tell a homeowner, and she turns it into pages for you to approve.",
+   "audio": "assets/tour/step-055.mp3"
+  },
+  {
+   "id": "step-056",
+   "n": 56,
+   "chapter": "Messages",
+   "scene": "messages",
+   "ring": {
+    "sel": ".mtfc",
+    "all": true
+   },
+   "title": "Tags.",
+   "read": "Homeowners are tagged for you: water, roof, carrier, city, booked, won. Tap a tag to see just those.",
+   "ask": "Which list would you open first after a storm?",
+   "say": "Every homeowner is tagged for you. Water, roof, which carrier, which city, booked, won. Tap a tag and you see just those people.",
+   "audio": "assets/tour/step-056.mp3"
+  },
+  {
+   "id": "step-057",
+   "n": 57,
+   "chapter": "Messages",
+   "scene": "messages",
+   "ring": {
+    "sel": ".card.msr"
+   },
+   "title": "Every conversation.",
+   "read": "Homeowners and clients in one list. A colored dot tells you who's waiting for you.",
+   "ask": "",
+   "say": "Homeowners and clients, in one list. A colored dot tells you who's waiting on you, so the right person gets your time first.",
+   "audio": "assets/tour/step-057.mp3"
+  },
+  {
+   "id": "step-058",
+   "n": 58,
+   "chapter": "Messages",
+   "scene": "thread",
+   "ring": {
+    "sel": ".mtc"
+   },
+   "title": "A real conversation.",
+   "read": "Mary wrote at night about her kitchen ceiling. Your assistant answered, asked for a photo and told her when you'd reply.",
+   "ask": "Who answers your homeowners at 9:42 at night?",
+   "say": "Mary wrote late at night about water in her kitchen ceiling. Your assistant answered, asked for a photo, and told her when you'd get back to her. You were asleep.",
+   "audio": "assets/tour/step-058.mp3"
+  },
+  {
+   "id": "step-059",
+   "n": 59,
+   "chapter": "Messages",
+   "scene": "thread",
+   "ring": {
+    "sel": ".mtcall",
+    "nth": 0
+   },
+   "title": "Call Mary.",
+   "read": "One tap calls her. You already know her street, her damage and what she said.",
+   "ask": "",
+   "say": "One tap calls Mary. Before she even says hello, you already know her street, her damage and everything she told your assistant.",
+   "audio": "assets/tour/step-059.mp3"
+  },
+  {
+   "id": "step-060",
+   "n": 60,
+   "chapter": "Messages",
+   "scene": "thread",
+   "ring": {
+    "sel": ".mtgc"
+   },
+   "title": "Her tags.",
+   "read": "Kitchen, water, Ponte Vedra. Tags fill in as she talks, so she lands in the right list.",
+   "ask": "",
+   "say": "As Mary talks, her tags fill in. Kitchen, water, her city. She lands in the right list without you typing a thing.",
+   "audio": "assets/tour/step-060.mp3"
+  },
+  {
+   "id": "step-061",
+   "n": 61,
+   "chapter": "Messages",
+   "scene": "thread",
+   "ring": {
+    "sel": "button.ghost",
+    "text": "move to clients"
+   },
+   "title": "Move to Clients.",
+   "read": "When she signs, one tap moves her to Clients, and her claim binder opens.",
+   "ask": "",
+   "say": "When Mary signs, one tap moves her to your clients, and her claim binder opens, ready for the paperwork.",
+   "audio": "assets/tour/step-061.mp3"
+  },
+  {
+   "id": "step-062",
+   "n": 62,
+   "chapter": "Claim binder",
+   "scene": "binder",
+   "ring": {
+    "sel": ".mtn",
+    "nth": 0
+   },
+   "title": "The whole claim, in order.",
+   "read": "Every call, meeting and letter on Sally's claim, in order. The lock means only you and Sophia see it.",
+   "ask": "",
+   "say": "This is Sally's claim, from the day she signed. Every call, every meeting, every letter, in order. The lock means only you and Sophia ever see these notes.",
+   "audio": "assets/tour/step-062.mp3"
+  },
+  {
+   "id": "step-063",
+   "n": 63,
+   "chapter": "Claim binder",
+   "scene": "binder",
+   "ring": {
+    "sel": ".mdc",
+    "nth": 0
+   },
+   "title": "Her documents.",
+   "read": "Her declarations and the carrier's letters, filed in the claim. Tap one to open it.",
+   "ask": "",
+   "say": "Her declarations page and the carrier's letters are filed right in the claim. Tap one and it opens. No digging through a truck full of folders.",
+   "audio": "assets/tour/step-063.mp3"
+  },
+  {
+   "id": "step-064",
+   "n": 64,
+   "chapter": "Claim binder",
+   "scene": "binder",
+   "ring": {
+    "sel": ".ctbec"
+   },
+   "title": "Became an article.",
+   "read": "A voice note about Sally's cabinets became a page on your website, with nothing private in it.",
+   "ask": "How many stories like that are sitting in your files?",
+   "say": "A voice note about Sally's swollen kitchen cabinets became a page on your website, with nothing private in it. Your real work feeds your website while you work.",
+   "audio": "assets/tour/step-064.mp3"
+  },
+  {
+   "id": "step-065",
+   "n": 65,
+   "chapter": "Claim binder",
+   "scene": "binder",
+   "ring": {
+    "sel": ".mbh"
+   },
+   "title": "Pull down for the binder.",
+   "read": "Pull down from the top of any client's conversation and the full claim binder opens.",
+   "ask": "",
+   "say": "Pull down from the top of any client's conversation, and the full claim binder opens.",
+   "audio": "assets/tour/step-065.mp3"
+  },
+  {
+   "id": "step-066",
+   "n": 66,
+   "chapter": "Claim binder",
+   "scene": "binderopen",
+   "ring": {
+    "sel": "#mbp button",
+    "text": "^\\s*master\\s*$",
+    "up": "parent"
+   },
+   "title": "One tab per claim.",
+   "read": "Sally has three claims. Each gets its own tab, and Master holds them all.",
+   "ask": "",
+   "say": "Sally has three claims. Wind, kitchen and air conditioning. Each one gets its own tab, and Master holds them all together.",
+   "audio": "assets/tour/step-066.mp3"
+  },
+  {
+   "id": "step-067",
+   "n": 67,
+   "chapter": "Claim binder",
+   "scene": "binderopen",
+   "ring": {
+    "sel": "#mbp .mbdl",
+    "all": true
+   },
+   "title": "Call the carrier.",
+   "read": "The claims line and the desk adjuster, one tap each. Every call is noted in the claim.",
+   "ask": "",
+   "say": "The carrier's claims line and the desk adjuster are right here, one tap each. And every call gets noted in the claim.",
+   "audio": "assets/tour/step-067.mp3"
+  },
+  {
+   "id": "step-068",
+   "n": 68,
+   "chapter": "Claim binder",
+   "scene": "binderopen",
+   "ring": {
+    "sel": "#mbp .ppwrow"
+   },
+   "title": "Letter of representation.",
+   "read": "Signed on her phone, dated and filed. Need another one? She signs it from her couch.",
+   "ask": "",
+   "say": "Her letter of representation was signed on her phone, dated and filed. Need another one? Tap, and she signs it from her couch.",
+   "audio": "assets/tour/step-068.mp3"
+  },
+  {
+   "id": "step-069",
+   "n": 69,
+   "chapter": "Claim binder",
+   "scene": "binderopen",
+   "ring": {
+    "sel": "#mbp [aria-label='Scan a document']",
+    "up": "parent"
+   },
+   "title": "Add anything.",
+   "read": "Scan a document, take a photo, add a file or record a voice note. It lands in the right claim.",
+   "ask": "",
+   "say": "Scan a document, take a photo, add a file, or record a voice note. Whatever it is, it lands in the right claim, in the right order.",
+   "audio": "assets/tour/step-069.mp3"
+  },
+  {
+   "id": "step-070",
+   "n": 70,
+   "chapter": "Claim binder",
+   "scene": "binderopen",
+   "ring": {
+    "sel": "#mbp [aria-label='Share the claim binder']"
+   },
+   "title": "Share the binder.",
+   "read": "Send the binder to the homeowner, a contractor or an attorney in one tap.",
+   "ask": "",
+   "say": "Send the claim binder to the homeowner, a contractor or an attorney in one tap. Everyone sees the same file.",
+   "audio": "assets/tour/step-070.mp3"
+  },
+  {
+   "id": "step-071",
+   "n": 71,
+   "chapter": "Share",
+   "scene": "share",
+   "ring": {
+    "sel": ".cpb",
+    "up": "parent"
+   },
+   "title": "Your link.",
+   "read": "Your website address, ready to copy into any text, email or post.",
+   "ask": "",
+   "say": "This is your website address, ready to copy into any text, email or post.",
+   "audio": "assets/tour/step-071.mp3"
+  },
+  {
+   "id": "step-072",
+   "n": 72,
+   "chapter": "Share",
+   "scene": "share",
+   "ring": {
+    "sel": "a.og"
+   },
+   "title": "What the homeowner sees.",
+   "read": "This is what shows on their phone when you share: your name, your face, license verified and a video.",
+   "ask": "Would you open that if a neighbor sent it?",
+   "say": "This is exactly what shows up on a homeowner's phone when you share. Your name, your face, license verified, and a short video. It looks like someone they can trust.",
+   "audio": "assets/tour/step-072.mp3"
+  },
+  {
+   "id": "step-073",
+   "n": 73,
+   "chapter": "Share",
+   "scene": "share",
+   "ring": {
+    "sel": "a.rxb",
+    "all": true
+   },
+   "title": "Text or email.",
+   "read": "Send it by text or email straight from here. It goes from you, not from a company.",
+   "ask": "",
+   "say": "Send it by text or by email, straight from here. It comes from you, not from some company they've never heard of.",
+   "audio": "assets/tour/step-073.mp3"
+  },
+  {
+   "id": "step-074",
+   "n": 74,
+   "chapter": "Share",
+   "scene": "share",
+   "ring": {
+    "sel": "button",
+    "text": "^\\s*show qr\\s*$"
+   },
+   "title": "Show your QR.",
+   "read": "Standing in a driveway? Show your code and they scan it right off your screen.",
+   "ask": "",
+   "say": "Standing in a driveway? Show your code, and the homeowner scans it right off your screen. You're on their phone before you leave.",
+   "audio": "assets/tour/step-074.mp3"
+  },
+  {
+   "id": "step-075",
+   "n": 75,
+   "chapter": "Share",
+   "scene": "qr",
+   "ring": {
+    "sel": "canvas",
+    "not": ".qci canvas",
+    "minw": 80
+   },
+   "title": "Your QR code.",
+   "read": "Your code, ready to save or print. Every scan shows up in your numbers.",
+   "ask": "",
+   "say": "This is your code, ready to save or print. And every scan shows up in your numbers, so you know it's working.",
+   "audio": "assets/tour/step-075.mp3"
+  },
+  {
+   "id": "step-076",
+   "n": 76,
+   "chapter": "Share",
+   "scene": "qr",
+   "ring": {
+    "sel": "button.ghost",
+    "text": "put this code on every door"
+   },
+   "title": "On every door.",
+   "read": "Turn this code into door tickets for a whole neighborhood, and see which doors answered.",
+   "ask": "",
+   "say": "Turn this same code into door tickets for a whole neighborhood, and see exactly which doors answered.",
+   "audio": "assets/tour/step-076.mp3"
+  },
+  {
+   "id": "step-077",
+   "n": 77,
+   "chapter": "Activity",
+   "scene": "activity",
+   "ring": {
+    "sel": ".al",
+    "text": "mary opened"
+   },
+   "title": "Mary opened your website.",
+   "read": "She opened your text and she's reading now. It tells you the earliest polite time to reach out.",
+   "ask": "",
+   "say": "Mary opened your text and she's reading your website right now. It even tells you the earliest polite time to reach out.",
+   "audio": "assets/tour/step-077.mp3"
+  },
+  {
+   "id": "step-078",
+   "n": 78,
+   "chapter": "Activity",
+   "scene": "activity",
+   "ring": {
+    "sel": ".al",
+    "text": "email from the carrier"
+   },
+   "title": "Mail from the carrier.",
+   "read": "A supplement request from the carrier, filed into the right claim on its own.",
+   "ask": "",
+   "say": "A supplement request came in from the carrier, and it filed itself into the right claim. Nothing sits in an inbox waiting for you to find it.",
+   "audio": "assets/tour/step-078.mp3"
+  },
+  {
+   "id": "step-079",
+   "n": 79,
+   "chapter": "Activity",
+   "scene": "activity",
+   "ring": {
+    "sel": ".al",
+    "text": "booked an inspection"
+   },
+   "title": "An inspection was booked.",
+   "read": "James booked Tuesday at ten, and his prep page went out on its own.",
+   "ask": "",
+   "say": "James booked an inspection for Tuesday at ten, and his prep page already went out. He knows what to have ready.",
+   "audio": "assets/tour/step-079.mp3"
+  },
+  {
+   "id": "step-080",
+   "n": 80,
+   "chapter": "Website",
+   "scene": "pages",
+   "ring": {
+    "sel": ".card",
+    "text": "^\\s*social accounts"
+   },
+   "title": "Social accounts.",
+   "read": "Connect Facebook, Instagram and Google once. Every page you approve can go out to all three.",
+   "ask": "",
+   "say": "Connect Facebook, Instagram and Google once. From then on, every page you approve can go out to all three.",
+   "audio": "assets/tour/step-080.mp3"
+  },
+  {
+   "id": "step-081",
+   "n": 81,
+   "chapter": "Website",
+   "scene": "pages",
+   "ring": {
+    "sel": ".card",
+    "text": "^\\s*certified policy request"
+   },
+   "title": "Certified policy request.",
+   "read": "One tap writes the letter asking the carrier for the certified policy, ready to mail.",
+   "ask": "",
+   "say": "One tap writes the letter asking the carrier for the certified policy. It's ready to print and mail.",
+   "audio": "assets/tour/step-081.mp3"
+  },
+  {
+   "id": "step-082",
+   "n": 82,
+   "chapter": "Website",
+   "scene": "pages",
+   "ring": {
+    "sel": ".card",
+    "text": "^\\s*contractors"
+   },
+   "title": "Contractors.",
+   "read": "The homeowner picks a contractor, and the contractor sends you photos.",
+   "ask": "",
+   "say": "The homeowner picks a contractor they trust, and that contractor sends you the photos. You get the evidence without the drive.",
+   "audio": "assets/tour/step-082.mp3"
+  },
+  {
+   "id": "step-083",
+   "n": 83,
+   "chapter": "Website",
+   "scene": "pages",
+   "ring": {
+    "sel": ".card",
+    "text": "save to home screen"
+   },
+   "title": "Homeowner tools.",
+   "read": "Switch on what homeowners get on your website. Each one makes you easier to trust and to call.",
+   "ask": "",
+   "say": "These switches decide what homeowners get on your website. Each one makes you a little easier to trust, and a little easier to call.",
+   "audio": "assets/tour/step-083.mp3"
+  },
+  {
+   "id": "step-084",
+   "n": 84,
+   "chapter": "Website",
+   "scene": "pages",
+   "ring": {
+    "sel": "button.tg[aria-label='Save to home screen']",
+    "up": "parent"
+   },
+   "title": "Save to home screen.",
+   "read": "Your website becomes an app on the homeowner's phone, with your face on the icon.",
+   "ask": "",
+   "say": "Your website becomes an app on the homeowner's phone. When something happens to their house, you're already there on the screen.",
+   "audio": "assets/tour/step-084.mp3"
+  },
+  {
+   "id": "step-085",
+   "n": 85,
+   "chapter": "Website",
+   "scene": "pages",
+   "ring": {
+    "sel": "button.tg[aria-label='3 a.m. mode']",
+    "up": "parent"
+   },
+   "title": "3 a.m. mode.",
+   "read": "A calm page after dark, for the homeowner standing in water at three in the morning.",
+   "ask": "",
+   "say": "Three a.m. mode is a calm page after dark, for the homeowner standing in water at three in the morning. It tells them what to do right now.",
+   "audio": "assets/tour/step-085.mp3"
+  },
+  {
+   "id": "step-086",
+   "n": 86,
+   "chapter": "Website",
+   "scene": "pages",
+   "ring": {
+    "sel": "button.tg[aria-label='Read it to me']",
+    "up": "parent"
+   },
+   "title": "Read it to me.",
+   "read": "Any page, read out loud. Some homeowners would rather listen than read.",
+   "ask": "",
+   "say": "Any page, read out loud. Some homeowners would rather listen than read, and now they can.",
+   "audio": "assets/tour/step-086.mp3"
+  },
+  {
+   "id": "step-087",
+   "n": 87,
+   "chapter": "Settings",
+   "scene": "home",
+   "ring": {
+    "sel": "#wr"
+   },
+   "title": "The wrench.",
+   "read": "Your switches and settings live here, and a direct line to me if something's broken.",
+   "ask": "",
+   "say": "The wrench holds your switches and settings. And if anything ever breaks, it's a direct line to me.",
+   "audio": "assets/tour/step-087.mp3"
+  },
+  {
+   "id": "step-088",
+   "n": 88,
+   "chapter": "Settings",
+   "scene": "wrench",
+   "ring": {
+    "sel": "#wrs .xpr",
+    "nth": 0
+   },
+   "title": "Explainer videos.",
+   "read": "Turn on explainer videos and Esther explains every screen to you.",
+   "ask": "",
+   "say": "Turn on explainer videos, and Esther explains every screen as you go. You're never on your own.",
+   "audio": "assets/tour/step-088.mp3"
+  },
+  {
+   "id": "step-089",
+   "n": 89,
+   "chapter": "Settings",
+   "scene": "wrench",
+   "ring": {
+    "sel": "#wrs .xpr",
+    "nth": 1
+   },
+   "title": "Sample data.",
+   "read": "Turn sample data off and you see only your own homeowners and your own numbers.",
+   "ask": "Want to see it with your own numbers?",
+   "say": "Turn sample data off, and you see only your own homeowners and your own numbers. Everything you just saw, with your name and your work.",
+   "audio": "assets/tour/step-089.mp3"
+  },
+  {
+   "id": "step-090",
+   "n": 90,
+   "chapter": "Settings",
+   "scene": "home",
+   "ring": null,
+   "title": "That's your system.",
+   "read": "Every screen you just saw is already built and already has room for your name.",
+   "ask": "Ready to put yours on it?",
+   "say": "That's your system. Every screen you just saw is already built, and it already has room for your name on it. It's ready when you are.",
+   "audio": "assets/tour/step-090.mp3"
+  }
+ ]
+}
