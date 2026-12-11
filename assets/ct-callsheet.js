@@ -72,7 +72,7 @@
     return L.map(function (p) {
       var nb = !p.claim, sub = [p.topic, p.town].filter(Boolean).join(' · ');
       var h = '<button type="button" class="cs-r' + (nb ? ' cs-nb' : '') + '" data-csp="' + esc(p.key) + '" aria-label="' + esc((nb ? '' : (kind === 'video' ? 'Video call ' : 'Call ')) + p.name) + '"><span class="cs-a">' + esc(ini(p.name)) + '</span><span class="cs-x"><b>' + (p.sample ? TAG() : '') + esc(p.name) + '</b><small>' + esc(nb ? 'No claim binder yet' + (sub ? ' · ' + sub : '') : (sub || 'Her claim binder')) + '</small></span><span class="cs-t">' + ago(p.mins) + '</span><span class="cs-g">' + svg(kind === 'video' ? VD : PH, 18) + '</span></button>';
-      if (nb && openNote === p.key) h += '<div class="cs-n">Calls ring inside her claim binder, and ' + esc(first(p.name)) + ' doesn\'t have one yet. Open her in Who\'s looking and tap Assign claim binder, then ring her from here.</div>';
+      if (nb && openNote === p.key) h += '<div class="cs-n">Calls ring inside her claim binder, and ' + esc(first(p.name)) + ' doesn\'t have one yet. Open her in Who\'s looking and tap Set appointment. Her claim binder comes with the appointment, then ring her from here.</div>';
       return h;
     }).join('');
   }

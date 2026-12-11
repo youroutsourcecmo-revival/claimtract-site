@@ -140,7 +140,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
     {id:10,who:'system',kind:'event',text:'Cedric inspected and took 3 claims: roof, kitchen and A/C',at:t(30)},
     {id:11,who:'adjuster',kind:'msg',text:'One more picture would help with your kitchen claim.',at:t(1)},
     {id:12,who:'adjuster',kind:'request',ref:1,text:'Open the cabinet under the sink and take a picture pointing up at the bottom of the sink.',at:t(1)}],
-   photos:[{id:'p1',at:t(97.6),who:'homeowner',url:'/assets/bg/bg-roof-table.jpg'}],letters:[{id:'l1',at:t(29),who:'adjuster',url:'/free/app/sample-doc.html'}],
+   photos:[{id:'p1',at:t(97.6),who:'homeowner',url:'/assets/claimphotos/ceiling2.jpg'}],letters:[{id:'l1',at:t(29),who:'adjuster',url:'/free/app/sample-doc.html'}],
    requests:[{id:1,status:'open'}],request:{id:1},calls:[{who:'Sample Mutual claims line',notes:'Three claims opened, one desk adjuster for all',at:t(28)}],
    items:[{room:'Bedroom',item:'Ceiling drywall',notes:'Stained and soft near the light',at:t(29)}],voice_notes:[]};
   SS={ok:true,stories:[],scans:[{id:'l1',label:'Letter of representation',state:'done'}],permission:{on:true,text:'Cedric may share my story with my name and address taken out.'}};
@@ -149,16 +149,16 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
      "See what <name> sees" preview (assets/ct-hoview.js). It reads the person, claim, appointment and their chat from this
      browser (ct_hov), and shows a binder that was just issued: one claim, nothing from the adjuster's side (no notes, no call log, no paperwork). */
   var PV=null;if(Q.get('pv')==='1'){try{PV=JSON.parse(localStorage.getItem('ct_hov')||'null')}catch(e){}}
-  if(PV&&PV.first){var af=PV.adj||'Cedric',hf=PV.first,tl=[],k=0,pin=PV.at?new Date(PV.at).getTime():n,tt=function(m){return new Date(pin-m*6e4).toISOString()},L=(PV.msgs||[]).slice(-14);
+  if(PV&&PV.first){var af=PV.adj||'Cedric',hf=PV.first,tl=[],k=0,PVph='',pin=PV.at?new Date(PV.at).getTime():n,tt=function(m){return new Date(pin-m*6e4).toISOString()},L=(PV.msgs||[]).slice(-14);
    L.forEach(function(m,i){var w=m[0]==='h'?'homeowner':m[0]==='a'?'assistant':m[0]==='c'?'adjuster':'',x=String(m[1]||'');if(!w)return;
-    if(/^\[photo\]/.test(x)||(m[0]==='h'&&/^Sent \d+ photo/.test(x))){tl.push({id:++k,who:'homeowner',kind:'photo',ref:'p1',text:'Photo you sent',at:tt(L.length-i+3)});return}
+    if(/^\[photo\]/.test(x)||(m[0]==='h'&&/^Sent \d+ photo/.test(x))){if(!PVph&&m[2]&&m[2].length)PVph=[].concat(m[2])[0];tl.push({id:++k,who:'homeowner',kind:'photo',ref:'p1',text:'Photo you sent',at:tt(L.length-i+3)});return}
     x=x.replace(/^(\[[a-z]+\])+/,'');if(!x)return;tl.push({id:++k,who:w,kind:'msg',text:x,src:w==='assistant'?'esther-handoff':'',at:tt(L.length-i+3)})});
    tl.push({id:++k,who:'system',kind:'event',text:af+' took your claim. This chat is now your claim binder.',at:tt(2)});
    if(PV.appt)tl.push({id:++k,who:'system',kind:'event',text:'Appointment set: '+PV.appt,at:tt(2)});
    tl.push({id:++k,who:'assistant',kind:'msg',src:'esther-handoff',text:"Hi "+hf+", I'm Esther, "+af+"'s assistant. I'm right here in this chat any time "+af+" is out on a roof or with an insurance company. Ask me anything about your claim.",at:tt(1)});
    SCL={'sample':{title:PV.claim||'Your claim',carrier:'',number:'',loss_date:'',stands:PV.appt?'Appointment set':'Claim binder issued'}};
    SD={ok:true,id:'sample',name:hf,adjuster:{name:PV.adjFull||af,first:af,phone:'',slug:'',photo:PV.photo||''},claim:SCL.sample,timeline:tl,
-    photos:tl.some(function(m){return m.kind==='photo'})?[{id:'p1',at:tt(5),who:'homeowner',url:'/assets/bg/bg-roof-table.jpg'}]:[],letters:[],requests:[],request:null,calls:[],items:[],voice_notes:[],
+    photos:tl.some(function(m){return m.kind==='photo'})?[{id:'p1',at:tt(5),who:'homeowner',url:PVph||(/roof|shingle|wind|hail/i.test(PV.claim||'')?'/assets/claimphotos/roof1.jpg':'/assets/claimphotos/ceiling.jpg')}]:[],letters:[],requests:[],request:null,calls:[],items:[],voice_notes:[],
     appointment:PV.appt?{label:PV.appt,with:af}:null};
    SS={ok:true,stories:[],scans:[],permission:{on:true,text:af+' may share my story with my name and address taken out.'}};SCT={ok:false}}
   var bn=document.createElement('div');bn.textContent=PV&&PV.first?'SAMPLE of '+PV.first+'’s claim binder. Nothing is sent.':'SAMPLE claim binder. Nothing is sent.';
@@ -221,7 +221,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 
  function bubble(m,reqs){var me=m.who==='homeowner',cls='b'+(m.kind==='event'?' sy':me?' me':m.who==='assistant'?' es':''),t='<small>'+esc(clock(m.at))+'</small>';
   if(m.kind==='voice')return '<div class="'+cls+'"><audio controls preload="none" src="/api/binder/story/voice/'+Number(m.ref)+'?'+QS+'"></audio>'+t+'</div>';
-  if(m.kind==='photo'){var p=D.photos.concat(D.letters).filter(function(x){return x.id===m.ref})[0];if(p)return '<div class="'+cls+'"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(m.text)+'</a>'+t+'</div>'}
+  if(m.kind==='photo'){var p=D.photos.concat(D.letters).filter(function(x){return x.id===m.ref})[0];if(p){if(D.photos.indexOf(p)>=0)return '<div class="'+cls+'"><a href="'+esc(p.url)+'" target="_blank" rel="noopener" aria-label="'+esc(m.text)+'" style="display:block;min-height:0;margin:3px 0 2px"><img src="'+esc(p.url)+'" alt="" loading="lazy" style="display:block;width:180px;max-width:100%;height:135px;object-fit:cover;border-radius:10px"></a>'+esc(m.text)+t+'</div>';return '<div class="'+cls+'"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(m.text)+'</a>'+t+'</div>'}}
   if(m.kind==='request'){var r=reqs[m.ref]||{},open=D.request&&D.request.id===m.ref;return '<div class="b rq" data-r="'+Number(m.ref)+'"><span data-user>'+esc(m.text)+'</span>'+(open?'<button type="button" data-act="snap">Photo</button><button type="button" data-act="later">Not now</button>':'<small>'+(r.status==='sent'?'Sent':'Later')+'</small>')+'</div>'}
   var face=m.src==='esther-handoff'?'<img src="'+esc((D.handoff&&D.handoff.esther&&D.handoff.esther.face_url)||'/assets/esther-face.png')+'" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:6px">':m.src==='sophia-intro'||m.src==='office-hours'||m.src==='handoff'?'<img src="/assets/sophia-face.jpg" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:6px">':'';
   var aw=m.away&&m.away.general?'<small style="display:block;font-weight:700;opacity:.8">'+esc(m.away.label||'General information')+(m.away.corrected?' \u00b7 Corrected':'')+'</small>':'';

@@ -3,14 +3,15 @@
    The demo shows the two SAMPLE claim binders on the Claim binders screen.
    Lane C (Dec 2): "Claim binders" in the Back office (free/app), Pro. A card on Today under Who's looking: the claims you took, what is new in each, and one claim open in full:
    the binder link to copy and send yourself, her timeline, your message box, "Ask for a photo", the claim facts and "where it stands", her photos and letters.
-   "Assign claim binder" (from Who's looking) turns one of your widget chats into her claim binder. Real mode only (signed in). Sends nothing to anyone; you send the link. */
+   Dec 11 (founder rule): a claim binder is issued only when an appointment is set (Set appointment in Messages, Live now or Who's looking;
+   ct-livetab.js window.ctApptMade). There is no separate assign button. */
 (function () {
   'use strict';
   function real() { try { return !!(window.__ct && window.__ct.api) && !/[?&]demo=/.test(location.search) && window.top === window.self; } catch (e) { return false; } }
   function api(m, u, b) { return window.__ct.api(m, u, b); }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ago(iso) { var m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60e3)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; }
-  var L = null, pro = true, openId = null, one = null, msg = '', form = null, busy = false, last = 0;
+  var L = null, pro = true, openId = null, one = null, msg = '', busy = false, last = 0;
   var DEFAULT_REQ = 'Open the cabinet under the sink and take a picture pointing up at the bottom of the sink.';
   var css = document.createElement('style');
   css.textContent = '.cbw{margin:0 0 10px}.cbw .cbc{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:10px 11px}' +
@@ -42,13 +43,13 @@
     if (SMP) return SMP;
     SMP = [
       { id: 'smp-c1', sample: 1, name: 'Linda Perez', title: 'Kitchen water', last_activity: 'She sent a letter from her insurance company', open_request: true, unseen: 2,
-        d: { id: 'smp-c1', name: 'Linda Perez', link: location.origin + '/binder/?c=sample', request: 1, photos: [], letters: [], files: [],
+        d: { id: 'smp-c1', name: 'Linda Perez', link: location.origin + '/binder/?c=sample', request: 1, photos: [{ url: '/assets/claimphotos/ceiling3.jpg' }, { url: '/assets/claimphotos/sink-cabinet.jpg' }, { url: '/assets/claimphotos/kitchen-floor.jpg' }], letters: [], files: [],
           claim: { title: 'Kitchen water', carrier: 'Citizens', contractor: 'Dry Fast Restoration', offered: ['Marsh Point Roofing'], stage: 'Contacted', town: 'Winter Park', loss: ['Water', 'Kitchen'], docs: ['Declarations'], number: 'SMP-20417', policy_no: 'HO3-555-0142', desk_adjuster: 'Dana Ruiz, (800) 555-0142', ia: 'Mark Ellis, (407) 555-0190', loss_date: 'Nov 30', stands: 'Estimate sent. Waiting on their review.' },
-          timeline: [{ who: 'homeowner', text: 'Water came through the kitchen ceiling last night. There is a brown ring now.', at: iso(50) }, { who: 'assistant', text: 'Thank you, Linda. Could you snap a photo of the ring from where you are standing?', at: iso(49.9) }, { who: 'homeowner', kind: 'photo', at: iso(49.8) }, { who: 'adjuster', text: 'Your claim binder is ready. Keep every letter from your insurance company in here.', at: iso(30) }, { who: 'homeowner', text: 'A letter from my insurance company came today. I put a photo of it in my binder.', at: iso(2) }] } },
+          timeline: [{ who: 'homeowner', text: 'Water came through the kitchen ceiling last night. There is a brown ring now.', at: iso(50) }, { who: 'assistant', text: 'Thank you, Linda. Could you snap a photo of the ring from where you are standing?', at: iso(49.9) }, { who: 'homeowner', kind: 'photo', url: '/assets/claimphotos/ceiling3.jpg', at: iso(49.8) }, { who: 'adjuster', text: 'Your claim binder is ready. Keep every letter from your insurance company in here.', at: iso(30) }, { who: 'homeowner', text: 'A letter from my insurance company came today. I put a photo of it in my binder.', at: iso(2) }] } },
       { id: 'smp-c2', sample: 1, name: 'Robert Hayes', title: 'Roof after the storm', last_activity: 'Inspection Thursday at 10', open_request: false, unseen: 0,
-        d: { id: 'smp-c2', name: 'Robert Hayes', link: location.origin + '/binder/?c=sample', request: 0, photos: [], letters: [], files: [],
+        d: { id: 'smp-c2', name: 'Robert Hayes', link: location.origin + '/binder/?c=sample', request: 0, photos: [{ url: '/assets/claimphotos/roof1.jpg' }, { url: '/assets/claimphotos/roof3.jpg' }, { url: '/assets/claimphotos/roof7.jpg' }], letters: [], files: [],
           claim: { title: 'Roof after the storm', carrier: 'Citizens', contractor: 'Marsh Point Roofing', offered: [], stage: 'Booked', town: 'Orlando', loss: ['Wind', 'Roof'], docs: ['Declarations'], number: 'SMP-31882', policy_no: 'HO3-555-0177', desk_adjuster: '', ia: '', loss_date: 'Dec 2', stands: 'Inspection Thursday at 10.' },
-          timeline: [{ who: 'homeowner', text: 'A few shingles came off after the storm. The carrier is sending someone Thursday.', at: iso(80) }, { who: 'adjuster', text: 'I will be there Thursday at 10 so someone is on your side.', at: iso(70) }] } }
+           timeline: [{ who: 'homeowner', text: 'A few shingles came off after the storm. The carrier is sending someone Thursday.', at: iso(80) }, { who: 'homeowner', kind: 'photo', url: '/assets/claimphotos/roof1.jpg', at: iso(79.9) }, { who: 'adjuster', text: 'I will be there Thursday at 10 so someone is on your side.', at: iso(70) }] } }
     ];
     return SMP;
   }
@@ -166,7 +167,7 @@
     var n = L.reduce(function (a, c) { return a + (c.unseen || 0); }, 0);
     var smp = L.length && L[0].sample, sg = window.ctSample ? window.ctSample.tag : '';
     var h = '<div class="cbh"><b>Claim binders</b><small>' + (L.length ? L.length + (L.length === 1 ? ' claim' : ' claims') + (n ? ', ' + n + ' new' : '') : 'none yet') + '</small></div>';
-    if (!L.length && !form) h += '<div class="cbe">When you assign a claim binder, her front desk chat becomes her claim binder: your messages, the timeline, her letters and a photo request she answers from under the sink. Open someone in Who\'s looking and tap Assign claim binder.</div>';
+    if (!L.length) h += '<div class="cbe">When you set an appointment, her front desk chat becomes her claim binder: your messages, the timeline, her letters and a photo request she answers from under the sink. Open someone in Messages or Who\'s looking and tap Set appointment.</div>';
     if (smp && window.ctSample) h += '<div class="cbe">' + sg + 'Sample claim binders so you can see how it works. Yours replace them. ' + window.ctSample.what() + '</div>';
     h += tagFilterHtml();
     var shown = tagShown();
@@ -175,7 +176,6 @@
       h += '<div class="cbr" data-cb="' + c.id + '"><div class="cbx"><b>' + (c.sample ? sg : '') + esc(c.name) + ' · ' + esc(c.title) + '</b><small>' + esc(c.last_activity) + '</small></div>' + (c.open_request ? '<span class="cbq">PHOTO ASKED</span>' : '') + (c.unseen ? '<span class="cbn">' + c.unseen + '</span>' : '') + '</div>';
       if (openId === c.id && one) h += c.sample ? detail(one).replace('<div class="cbd" data-cbd>', '<div class="cbd" data-smprow>') : detail(one);
     });
-    if (form) h += formHtml();
     if (msg) h += '<div class="cbm">' + esc(msg) + '</div>';
     return h;
   }
@@ -187,7 +187,7 @@
     if (window.__ctClaimEngine && window.__ctClaimEngine.button) h += window.__ctClaimEngine.button({ id: d.id, first: String(d.name || '').split(' ')[0], label: f.title || '', town: f.town || '', sample: /^smp-/.test(String(d.id)) }) + '<p class="cbsw">Sophia watches every binder. New photos, voice notes and letters become answer pages waiting for your thumb.</p>';
     h += '<a href="/api/app/esther-plan/claim/' + esc(d.id) + '" style="display:flex;align-items:center;min-height:40px;font:700 14px Inter,system-ui;color:inherit">Her chat</a><a href="/api/app/schedule" style="display:flex;align-items:center;min-height:40px;font:700 14px Inter,system-ui;color:inherit">Schedule</a>'; h += '<a class="cbstory" href="/api/app/binder-story/' + esc(d.id) + '" style="display:flex;align-items:center;min-height:40px;font:700 14px Inter,system-ui;color:inherit">Story and scans</a>'; /* binder-story */
     h += '<div class="cbb"><button type="button" data-cbcopy>Copy link</button><a href="' + esc(d.link) + '" target="_blank" rel="noopener"' + (/^smp-/.test(String(d.id)) ? ' data-smpok' : '') + '>See it as she does</a></div>';
-    h += '<div class="cbt" data-cbt>' + d.timeline.slice(-40).map(function (m) { var who = m.who === 'homeowner' ? (d.name || 'She') : m.who === 'adjuster' ? 'You' : m.who === 'system' ? '' : 'Assistant'; return '<div' + (m.id != null ? ' id="m' + esc(m.id) + '"' : '') + (window.CTBecame ? window.CTBecame.attr(m) : '') + (m.private ? ' style="opacity:.7"' : '') + '>' + (m.private ? '<small>Private</small> ' : '') + (m.handed_off ? '<small>Sophia has it</small> ' : '') + (m.away && m.away.general ? '<small>' + (m.away.corrected ? 'Corrected' : 'General information') + '</small> ' : '') + (who ? '<b>' + esc(who) + ':</b> ' : '') + esc(m.kind === 'photo' ? '[a photo or letter]' : m.text) + ' <small>' + ago(m.at) + '</small>' + (m.away && m.away.general && !m.away.corrected ? ' <button type="button" data-cbcorr="' + esc(m.id) + '" style="font-size:13px;padding:2px 8px;border-radius:99px">Correct</button>' : '') + '</div>'; }).join('') + '</div>';
+    h += '<div class="cbt" data-cbt>' + d.timeline.slice(-40).map(function (m) { var who = m.who === 'homeowner' ? (d.name || 'She') : m.who === 'adjuster' ? 'You' : m.who === 'system' ? '' : 'Assistant'; return '<div' + (m.id != null ? ' id="m' + esc(m.id) + '"' : '') + (window.CTBecame ? window.CTBecame.attr(m) : '') + (m.private ? ' style="opacity:.7"' : '') + '>' + (m.private ? '<small>Private</small> ' : '') + (m.handed_off ? '<small>Sophia has it</small> ' : '') + (m.away && m.away.general ? '<small>' + (m.away.corrected ? 'Corrected' : 'General information') + '</small> ' : '') + (who ? '<b>' + esc(who) + ':</b> ' : '') + (m.kind === 'photo' && m.url ? '<img src="' + esc(m.url) + '" alt="Her photo" loading="lazy" style="display:block;width:132px;height:99px;object-fit:cover;border-radius:10px;margin:3px 0">' : esc(m.kind === 'photo' ? '[a photo or letter]' : m.text)) + ' <small>' + ago(m.at) + '</small>' + (m.away && m.away.general && !m.away.corrected ? ' <button type="button" data-cbcorr="' + esc(m.id) + '" style="font-size:13px;padding:2px 8px;border-radius:99px">Correct</button>' : '') + '</div>'; }).join('') + '</div>';
     if (d.photos.length || d.letters.length) h += '<div class="cbp">' + d.photos.concat(d.letters).slice(-12).map(function (p) { return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener"><img src="' + esc(p.url) + '" alt="Her photo or letter" loading="lazy"></a>'; }).join('') + '</div>';
     if (d.binder_email) h += '<p><span class="k">Binder email (CC it once on the carrier thread; replies land here, your eyes only):</span><br><input type="text" readonly value="' + esc(d.binder_email) + '" data-cbmail aria-label="Binder email"></p><div class="cbb"><button type="button" data-cbmailcopy data-sig="' + esc((d.reply_all_signature && d.reply_all_signature.block) || '') + '">Copy for carrier emails</button></div>';
     if (d.files && d.files.length) h += '<div class="cbt">' + d.files.slice(-12).map(function (f) { return '<div><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a> <small>' + (f.who === 'adjuster' ? 'You' : esc(d.name || 'She')) + ' · ' + Math.max(1, Math.round((f.bytes || 0) / 1024)) + ' KB · ' + ago(f.at) + '</small></div>'; }).join('') + '</div>';
@@ -198,11 +198,6 @@
     h += '<div class="cbf"><label>Claim</label><input data-cbi="title" value="' + esc(f.title || '') + '" maxlength="80"><label>Insurance company</label><input data-cbi="carrier" value="' + esc(f.carrier || '') + '" maxlength="60"><label>Claim number</label><input data-cbi="claim_no" value="' + esc(f.number || '') + '" maxlength="40"><label>Policy number</label><input data-cbi="policy_no" value="' + esc(f.policy_no || '') + '" maxlength="40"><label>Desk adjuster</label><input data-cbi="desk_adjuster" value="' + esc(f.desk_adjuster || '') + '" maxlength="80"><label>Field adjuster</label><input data-cbi="ia" value="' + esc(f.ia || '') + '" maxlength="80"><label>Date of loss</label><input data-cbi="loss_date" value="' + esc(f.loss_date || '') + '" maxlength="30"><label>Where it stands (she sees this)</label><input data-cbi="stands" value="' + esc(f.stands || '') + '" maxlength="200">';
     h += '<div class="cbb"><button type="button" data-cbsave>Save the facts</button></div></div>' + tagRowHtml(d) + '</div>';
     return h;
-  }
-  function formHtml() {
-    return '<div class="cbd cbf"><p><b>Claim binder for ' + esc(form.name || 'her') + '</b><br><span class="k">Her front desk chat and photos become the start of her binder. You can fill in the rest later.</span></p>' +
-      '<label>What the claim is (e.g. Kitchen water)</label><input data-cbf="title" maxlength="80" value="' + esc(form.title || '') + '"><label>Insurance company</label><input data-cbf="carrier" maxlength="60"><label>Claim number</label><input data-cbf="claim_no" maxlength="40">' +
-      '<div class="cbb"><button type="button" class="pri" data-cbgo>Assign claim binder</button><button type="button" data-cbno>Not now</button></div></div>';
   }
   /* Dec 9 (founder): claim binders are Pro, not freemium. Freemium gets the homeowner chat. A freemium account still sees the Claim binders
      screen: a crowned Pro card on top (See Pro opens Plans) and the two SAMPLE binders under it, so the adjuster feels what Pro adds.
@@ -224,7 +219,7 @@
     api('GET', '/api/app/claim-binders.json').then(function (j) {
       busy = false;
       if (j && j.__s === 403) { pro = false; L = smpOn() ? smpList() : []; paint(); return; }
-      if (!j || !j.ok) return; pro = true; L = j.claims || []; if (!L.length && !form && smpOn()) L = smpList(); loadAllTags(); if (openId) return open(openId, true); paint();
+      if (!j || !j.ok) return; pro = true; L = j.claims || []; if (!L.length && smpOn()) L = smpList(); loadAllTags(); if (openId) return open(openId, true); paint();
     }).catch(function () { busy = false; });
   }
   window.__ctBinderData = function (id) { return one && String(one.id) === String(id) ? one : null; };
@@ -234,10 +229,9 @@
     openId = id; return api('GET', '/api/app/claim-binders/' + id + '.json').then(function (j) { if (j && j.ok) { one = j; if (!quiet) msg = ''; var a = document.activeElement, h = host(); if (!(a && h && h.contains(a) && a.tagName !== 'BUTTON')) paint(); } });
   }
   function after(j, ok) { msg = j && j.ok ? ok || '' : (j && j.error) || 'That did not work. Try again.'; return open(openId, true).then(function () { paint(); load(true); }); }
-  window.addEventListener('ct-claim-take', function (e) { form = { sid: e.detail.sid, name: e.detail.name ? e.detail.name.split(' ')[0] + '\'s' : '', title: '' }; msg = ''; place(); paint(); var h = host(); if (h) h.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
   window.addEventListener('ct-claim-open', function (e) { place(); open(e.detail.id).then(function () { var h = host(); if (h) h.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('#cbind [data-cb],#cbind [data-cbcall],#cbind [data-cbcopy],#cbind [data-cbsend],#cbind [data-cbask],#cbind [data-cbsave],#cbind [data-cbgo],#cbind [data-cbno]'); if (!t) return;
+    var t = e.target.closest && e.target.closest('#cbind [data-cb],#cbind [data-cbcall],#cbind [data-cbcopy],#cbind [data-cbsend],#cbind [data-cbask],#cbind [data-cbsave]'); if (!t) return;
     e.preventDefault(); var h = host(), v;
     if ((v = t.getAttribute('data-cb'))) { if (openId === v) { openId = null; one = null; return paint(); } one = null; return open(v).then(paint); }
     if (t.hasAttribute('data-cbcall')) { if (window.CTOfficeCalls) window.CTOfficeCalls.dial(openId, (one && one.name) || 'Her', t.getAttribute('data-cbcall') === 'video'); return; }
@@ -245,14 +239,6 @@
     if (t.hasAttribute('data-cbsend')) { var ta = h.querySelector('[data-cbsay]'), tx = ta.value.trim(); if (!tx) return; if (window.__cbcorr) { var rid = window.__cbcorr; window.__cbcorr = null; return api('POST', '/api/app/claim-binders/' + openId + '/away-correct', { reply_id: rid, t: tx }).then(function (j) { return after(j, 'Your correction stands under her answer.'); }); } var pv = h.querySelector('[data-cbpriv]'), priv = !!(pv && pv.checked); return api('POST', '/api/app/claim-binders/' + openId + '/say', { t: tx, share: !priv }).then(function (j) { return after(j, priv ? 'Saved. Only you and Sophia see it.' : 'Sent. She sees it in her claim binder.'); }); }
     if (t.hasAttribute('data-cbask')) { return api('POST', '/api/app/claim-binders/' + openId + '/request', { t: h.querySelector('[data-cbreq]').value }).then(function (j) { return after(j, 'Asked. She sees a photo request in her claim binder.'); }); }
     if (t.hasAttribute('data-cbsave')) { var b = {}; [].forEach.call(h.querySelectorAll('[data-cbi]'), function (i) { b[i.getAttribute('data-cbi')] = i.value; }); return api('POST', '/api/app/claim-binders/' + openId + '/info', b).then(function (j) { return after(j, 'Saved.'); }); }
-    if (t.hasAttribute('data-cbno')) { form = null; return paint(); }
-    if (t.hasAttribute('data-cbgo')) {
-      var body = { sid: form.sid }; [].forEach.call(h.querySelectorAll('[data-cbf]'), function (i) { body[i.getAttribute('data-cbf')] = i.value; });
-      return api('POST', '/api/app/claim-binders/take', body).then(function (j) {
-        if (j && (j.ok || j.__s === 409)) { form = null; msg = j.ok ? 'Claim taken. Copy her link below and send it to her yourself.' : 'You already took this claim.'; openId = j.id; return api('GET', '/api/app/claim-binders.json').then(function (l) { if (l && l.ok) L = l.claims; return open(j.id, true).then(paint); }); }
-        msg = (j && j.error) || 'Could not assign the claim binder.'; paint();
-      });
-    }
   }, true);
   function boot() { if (!document.body) return setTimeout(boot, 200); new MutationObserver(function () { place(); }).observe(document.body, { childList: true, subtree: true }); setInterval(function () { place(); if (real()) load(false); }, 10000); place(); }
   boot();

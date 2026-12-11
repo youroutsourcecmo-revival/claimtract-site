@@ -1,5 +1,5 @@
 /* North Star 27: "Live" / "My people" in the Back office (free/app), Pro. Real mode only (signed in).
-   Live = strangers. My people = homeowners he has engaged: inspection scheduled, asked to join (or joined), claim binder assigned, or sent something.
+   Live = strangers. My people = homeowners he has engaged: inspection scheduled, asked to join (or joined), claim binder issued (with an appointment), or sent something.
    Needs the patched ct-whos.js (draws both lists) and ct-livenow.js (leaves My people out of Live now). Reads only existing routes:
    whos-looking.json, claim-binders.json, live-now/<sid>.json, claim-binders/<id>.json. Pop-ups: Live activity is light, a message from
    someone on My people is dark with a gold edge; tapping it opens her conversation on My people. Sends nothing unless he taps Send. */
@@ -28,7 +28,7 @@
   function strangers() { return everyone().filter(function (p) { return !engaged(p); }); }
   function mineSid(sid) { return everyone().some(function (p) { return p.sid === sid && engaged(p); }); }
   function next(p) {
-    if (p.claim || p.signed) return 'Claim binder assigned';
+    if (p.claim || p.signed) return 'Claim binder issued';
     if (p.inspection) return 'Inspection ' + p.inspection;
     if (p.joined) return "You're in her chat";
     if (p.offered) return 'Asked to join';

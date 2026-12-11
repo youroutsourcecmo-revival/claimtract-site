@@ -1,6 +1,6 @@
 /* Lane C (Dec 2): "Who's looking" in the Back office (free/app), under Live now on Today. Real mode only (signed in). Reads GET /api/app/whos-looking.json.
    Freemium: that someone is there, how warm, how long ago, whether it is a return visit. Pro: who (name and number when she gave them), town, what it is about,
-   her visits, the referral chain, her trail in plain English, the row actions (Schedule a new business inspection, Assign claim binder, Alert me about her, Ask to join, Send her something) and the Hot buttons.
+   her visits, the referral chain, her trail in plain English, the row actions (Set appointment, Alert me about her, Ask to join, Send her something) and the Hot buttons.
    Views are silent. A chime plays only for the alerts the server says ring (a person you turned on, a HOT one, a Hot button match). Nothing is texted or emailed; what you send goes into her front desk chat. */
 (function () {
   'use strict';
@@ -9,7 +9,7 @@
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ago(m) { return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; }
   function upgrade() { try { if (typeof window.__ctUpgrade === 'function') window.__ctUpgrade(); else window.__ct.go('plans'); } catch (e) {} }
-  var D = null, open = null, hotOpen = false, busy = false, msg = '', insp = '', inspAt = '', last = 0, timer = null;
+  var D = null, open = null, hotOpen = false, busy = false, msg = '', last = 0, timer = null;
   var css = document.createElement('style');
   css.textContent = '.wlw{margin:0 0 10px}.wlw .wlc{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:10px 11px}' +
     '.wlw .wlh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.wlw .wlh b{font-size:13px}.wlw .wlh small{margin-left:auto;color:var(--mu);font-size:13px}' +
@@ -68,15 +68,16 @@
     }
     return h;
   }
+  /* Dec 11 (founder rule): a claim binder is issued only when an appointment is set. One button, Set appointment: it opens the
+     New appointment card on Bookings, prefilled (ct-livetab.js window.ctLiveTab.appt); saving it issues her claim binder. */
   function actions(p) {
-    var bind = p.claim ? '<button type="button" class="on" data-wlclaim-open="' + p.claim + '">Open her claim binder</button>' : (p.sid && !p.signed ? '<button type="button" data-wltake="' + p.sid + '" data-wlname="' + esc(p.name || '') + '">Assign claim binder</button>' : '');
-    if (p.signed) return '<div class="wlb">' + bind + '</div>';
-    var h = '<div class="wlb"><button type="button" class="' + (p.inspection ? 'on' : '') + '" data-wlinsp="' + p.key + '"' + (p.sample ? ' data-smpok' : '') + '>' + (p.inspection ? 'Inspection scheduled' : 'Schedule a new business inspection') + '</button>' + bind +
+    var bind = p.claim ? '<button type="button" class="on" data-wlclaim-open="' + p.claim + '">Open her claim binder</button>' : '';
+    if (p.signed) return bind ? '<div class="wlb">' + bind + '</div>' : '';
+    var h = '<div class="wlb">' + (bind || '<button type="button" class="' + (p.inspection ? 'on' : '') + '" data-wlappt="' + p.key + '"' + (p.sample ? ' data-smpok' : '') + '>' + (p.inspection ? 'Change appointment' : 'Set appointment') + '</button>') +
       '<button type="button" class="' + (p.alert ? 'on' : '') + '" data-wlalert="' + p.key + '" aria-pressed="' + p.alert + '">' + (p.alert ? 'Alert on for her' : 'Alert me about her') + '</button>';
     if (p.live && !p.joined && !p.asked) h += p.offered ? '<button type="button" class="on" disabled>Asked to join</button>' : '<button type="button" data-wlask="' + p.sid + '">Ask to join</button>';
     if (p.live) h += '<select data-wlsend="' + p.key + '" aria-label="Send her something"><option value="">Send her something</option>' + (D.sendable || []).map(function (s) { return '<option value="' + s.id + '">' + esc(s.label) + '</option>'; }).join('') + '</select>';
     h += '</div>';
-    if (insp === p.key) h += '<div class="wlb"><input type="datetime-local" data-wlwhen aria-label="Inspection day and time" value="' + esc(inspAt) + '"><button type="button" class="on" data-wlinspsave="' + p.key + '">Save</button></div><div class="wln">' + (p.live ? 'She sees the time in her chat.' : 'She is not at the front desk now, so tell her the time yourself.') + '</div>';
     if (!p.live) h += '<div class="wln">Ask to join and Send her something open while she is at your front desk.</div>';
     return h;
   }
@@ -114,19 +115,17 @@
     if (!ln) return; if (!host) { host = document.createElement('div'); host.id = 'wlook'; host.className = 'wlw'; ln.parentNode.insertBefore(host, ln.nextSibling); paint(); load(true); }
   }
   document.addEventListener('click', function (e) {
-    var tk = e.target.closest && e.target.closest('#wlook [data-wltake],#wlook [data-wlclaim-open]');
-    if (tk) { e.preventDefault(); if (tk.getAttribute('data-wltake')) window.dispatchEvent(new CustomEvent('ct-claim-take', { detail: { sid: tk.getAttribute('data-wltake'), name: tk.getAttribute('data-wlname') } })); else window.dispatchEvent(new CustomEvent('ct-claim-open', { detail: { id: tk.getAttribute('data-wlclaim-open') } })); return; }
-    var t = e.target.closest && e.target.closest('#wlook [data-wl],#wlook [data-wlalert],#wlook [data-wlinsp],#wlook [data-wlinspsave],#wlook [data-wlask],#wlook [data-wlhottoggle],#wlook [data-wlclaim],#wlook [data-wlwordsave]'); if (!t) return;
+    var tk = e.target.closest && e.target.closest('#wlook [data-wlclaim-open]');
+    if (tk) { e.preventDefault(); window.dispatchEvent(new CustomEvent('ct-claim-open', { detail: { id: tk.getAttribute('data-wlclaim-open') } })); return; }
+    var t = e.target.closest && e.target.closest('#wlook [data-wl],#wlook [data-wlalert],#wlook [data-wlappt],#wlook [data-wlask],#wlook [data-wlhottoggle],#wlook [data-wlclaim],#wlook [data-wlwordsave]'); if (!t) return;
     e.preventDefault();
     var k;
-    if (/^smp/.test(t.getAttribute('data-wlalert') || t.getAttribute('data-wlinspsave') || '') || (t.hasAttribute('data-wlask') && /^smp/.test(open || ''))) { if (window.ctSample) window.ctSample.toast(); return; }
-    if ((k = t.getAttribute('data-wl'))) { if (k === 'up') return upgrade(); open = open === k ? null : k; insp = ''; inspAt = ''; msg = ''; return paint(); }
+    if (/^smp/.test(t.getAttribute('data-wlalert') || t.getAttribute('data-wlappt') || '') || (t.hasAttribute('data-wlask') && /^smp/.test(open || ''))) { if (window.ctSample) window.ctSample.toast(); return; }
+    if ((k = t.getAttribute('data-wl'))) { if (k === 'up') return upgrade(); open = open === k ? null : k; msg = ''; return paint(); }
     if ((k = t.getAttribute('data-wlalert'))) { var cur = (D.people.filter(function (p) { return p.key === k; })[0] || {}).alert; return api('POST', '/api/app/whos-looking/' + k + '/alert', { on: !cur }).then(function (j) { msg = j.ok ? '' : (j.error || 'Could not change that.'); load(true); }); }
-    if ((k = t.getAttribute('data-wlinsp'))) { insp = insp === k ? '' : k; msg = ''; return paint(); }
-    if ((k = t.getAttribute('data-wlinspsave'))) { if (!inspAt) { msg = 'Pick a day and time first.'; return paint(); } var ip = (D.people || []).filter(function (p) { return p.key === k; })[0] || {}, ia = inspAt; return act('/api/app/whos-looking/' + k + '/inspection', { at: inspAt }, function (j) { insp = ''; inspAt = '';
-      /* Dec 11 rule: an appointment issues the claim binder (ct-livetab.js window.ctApptMade, the one path) */
-      if (ip.sid && !ip.claim && !ip.signed && window.ctApptMade) window.ctApptMade({ sid: ip.sid, name: ip.name, date: ia.slice(0, 10), time: ia.slice(11, 16), skipInsp: 1, topic: ip.topic }).then(function (r) { if (r && r.ok) { msg = 'Saved. ' + (ip.name ? ip.name.split(' ')[0] + '\'s' : 'Her') + ' claim binder is issued.'; paint(); last = 0; load(true); } });
-      return j.in_her_chat ? 'Saved. It is in her chat.' : 'Saved to her trail.'; }); }
+    if ((k = t.getAttribute('data-wlappt'))) { var ip = (D.people || []).filter(function (p) { return p.key === k; })[0] || {}; msg = '';
+      if (!window.ctLiveTab || !window.ctLiveTab.appt) { msg = 'Appointments open in Bookings.'; return paint(); }
+      return window.ctLiveTab.appt({ name: ip.name || '', address: ip.town || '', phone: ip.phone || '', sid: ip.sid || '', topic: ip.topic || '', whoKey: k }); }
     if ((k = t.getAttribute('data-wlask'))) return act('/api/app/live-now/' + k + '/offer', {}, function () { return 'Your assistant asks her at the next pause.'; });
     if (t.hasAttribute('data-wlhottoggle')) { hotOpen = !hotOpen; return paint(); }
     var hb = D.hot_buttons;
@@ -142,10 +141,9 @@
     var k = t.getAttribute('data-wlsend'), item = t.value;
     if (k && item) { t.value = ''; act('/api/app/whos-looking/' + k + '/send', { item: item }, function () { return 'Sent. It shows when her chat is open.'; }); }
   }, true);
-  document.addEventListener('input', function (e) { if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-wlwhen')) inspAt = e.target.value; }, true);
   window.__ctMineOpen = function () { return open; };
   window.addEventListener('ct-mine', function (e) {
-    var k = e.detail && e.detail.open; if (k) { open = k; insp = ''; msg = ''; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); last = 0; load(true); }
+    var k = e.detail && e.detail.open; if (k) { open = k; msg = ''; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); last = 0; load(true); }
     var a = document.activeElement; if (D && !(a && a.closest && a.closest('#wlook') && /^(INPUT|SELECT)$/.test(a.tagName))) paint();
   });
   function boot() { if (!document.body) return setTimeout(boot, 200); new MutationObserver(function () { if (real()) place(); }).observe(document.body, { childList: true, subtree: true }); setInterval(function () { if (real()) { place(); load(false); } }, 10000); if (real()) place(); }

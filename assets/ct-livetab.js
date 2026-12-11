@@ -18,6 +18,15 @@
 
   /* ---------- sample ---------- */
   function pool() { return window.__lcPool || []; }
+  /* Dec 11: real-looking photos for each sample claim (assets/claimphotos), picked by what the claim is about */
+  var PH = '/assets/claimphotos/';
+  function photosFor(t, n) {
+    t = String(t || '').toLowerCase();
+    var L = /roof leak|ceiling/.test(t) ? ['ceiling.jpg', 'ceiling2.jpg', 'ceiling3.jpg'] : /kitchen/.test(t) ? ['ceiling3.jpg', 'kitchen-floor.jpg', 'sink-cabinet.jpg'] :
+      /a\/c/.test(t) ? ['ceiling.jpg', 'wet-floor.jpg'] : /pipe|laundry|water|leak/.test(t) ? ['wet-floor.jpg', 'kitchen-floor.jpg', 'sink-cabinet.jpg'] :
+      /hail/.test(t) ? ['roof4.jpg', 'roof2.jpg', 'roof7.jpg'] : ['roof1.jpg', 'roof3.jpg', 'roof7.jpg'];
+    return L.slice(0, Math.max(1, Math.min(L.length, n || 2))).map(function (f) { return PH + f; });
+  }
   function srows() { var S = window.__lcS && window.__lcS.rows; return (S && S.length ? S : [{ i: 0, a: 0, ty: 1 }, { i: 1, a: 1 }, { i: 2, a: 3 }]).filter(function (r) { return pool()[r.i]; }); }
   function sconv(i) {
     if (D['s' + i]) return D['s' + i];
@@ -27,7 +36,7 @@
       ['a', 'I\'m sorry, ' + n + '. You\'re in the right place. When did you first notice it?'],
       ['h', /water|leak|pipe|ceiling|laundry/.test(t) ? 'Last night. There\'s a stain now and the floor by it feels soft.' : 'After the storm Tuesday. Some shingles are in the yard.'],
       ['a', 'That helps. Could you send a photo or two? Your adjuster reads every word of this.'],
-      ['p', o.s || 'Sent 2 photos']];
+      ['p', /photo/i.test(o.s || '') ? o.s : 'Sent 2 photos', photosFor(t, +((/(\d+) photo/i.exec(o.s || '') || [])[1]) || 2)]];
     return (D['s' + i] = { id: 's' + i, sample: 1, name: n, town: o.c, topic: t, k: o.k, msgs: M, joined: false });
   }
   /* ---------- real ---------- */
@@ -67,7 +76,7 @@
     var h = '<div class="ltc"><div class="lth"><button class="ltb" data-ltback aria-label="Back to Live now">&#8249;</button><span class="lta"' + (c.k ? ' style="background:' + c.k + '"' : '') + '>' + esc((c.name || '?').charAt(0)) + '<i></i></span><div><b>' + esc(c.name) + '</b><small>' + esc([c.town, c.topic].filter(Boolean).join(' · ') || 'On your website now') + (c.sample ? ' · Sample' : '') + '</small></div>' + (c.binder ? '<button class="ltbn" data-ltbinder aria-label="Open ' + esc(String(c.name).split(' ')[0]) + '\'s claim binder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Binder</button>' : '') + '</div><div class="ltm" id="ltm">';
     c.msgs.forEach(function (m) {
       if (m[0] === 'n') h += m[2] === 'binder' ? '<button class="ltnote ltnb" data-ltbinder>' + esc(m[1]) + ' &#8250;</button>' : '<div class="ltnote' + (m[2] === 'appt' ? ' ltna' : '') + '">' + esc(m[1]) + '</div>';
-      else if (m[0] === 'p') h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltph"><i></i><i></i></span>' + esc(m[1]) + '</div></div>';
+      else if (m[0] === 'p') h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltph">' + (m[2] && m[2].length ? m[2].map(function (u) { return '<img src="' + esc(u) + '" alt="Photo she sent" loading="lazy">'; }).join('') : '<i></i><i></i>') + '</span>' + esc(m[1]) + '</div></div>';
       else h += '<div class="ltr ' + m[0] + '">' + (m[0] === 'a' ? AAV : m[0] === 'h' ? hav(c) : '') + '<div class="ltbub">' + (m[0] === 'a' ? '<small>Your assistant</small>' : '') + esc(m[1]) + '</div></div>';
     });
     if (typing(c)) h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltty"><i></i><i></i><i></i></span></div></div>';
@@ -88,7 +97,7 @@
 
   /* open Messages on the Live now tab, optionally with one conversation open */
   function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { html: html, count: count, open: openLive };
+  window.ctLiveTab = { html: html, count: count, open: openLive, appt: function (o) { return apptFor(o); } };
 
   /* actions */
   function post(what, body) { var c = cur(); if (!c) return; return C.api('POST', '/api/app/live-now/' + encodeURIComponent(c.sid) + '/' + what, body || {}).then(function (j) { if (!j || !j.ok) toast('Not sent', (j && (j.why || j.error)) || 'Try again.'); c.t = 0; rconv(c.sid); }).catch(function () { toast('Not sent', 'Check your connection and try again.'); }); }
@@ -154,6 +163,13 @@
     form = a ? JSON.parse(JSON.stringify(a)) : { name: String(c.name || ''), address: c.addr || (c.town ? c.town + ', FL' : ''), phone: c.phone || '', date: tomorrow(), time: '10:00', kind: 'in_person', convId: c.id, sid: c.sid || '', topic: c.topic || '', sample: !!c.sample };
     C.go('book'); setTimeout(function () { var f = document.getElementById('lap'), sc = f && f.closest('.scr'); if (sc) sc.scrollTop += f.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }, 80);
   }
+  /* Set appointment from anywhere else (Messages conversation, Who's looking): the same New appointment card on Bookings, prefilled.
+     o = { name, address, phone, sid, topic, sample, msgId (Messages conversation), whoKey (Who's looking person) } */
+  function apptFor(o) {
+    o = o || {}; fromConv = null;
+    form = { name: String(o.name || ''), address: o.address || '', phone: o.phone || '', date: tomorrow(), time: '10:00', kind: 'in_person', sid: o.sid || '', topic: o.topic || '', sample: !!o.sample, msgId: o.msgId || '', whoKey: o.whoKey || '' };
+    C.go('book'); setTimeout(function () { var f = document.getElementById('lap'), sc = f && f.closest('.scr'); if (sc) sc.scrollTop += f.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }, 80);
+  }
   function binderOpen(c) {
     if (!c || !c.binder) return;
     if (c.sample) { if (window.__ctMsg && window.__ctMsg.openBinder) window.__ctMsg.openBinder(c.binder); return; }
@@ -163,15 +179,20 @@
   window.ctApptMade = function (o) {
     o = o || {}; var first = String(o.name || 'them').split(' ')[0];
     if (o.sample || !real()) {
-      var id = 'ap-' + String(o.convId || o.name || Date.now()).replace(/\W/g, '');
+      var id = o.msgId || 'ap-' + String(o.convId || o.name || Date.now()).replace(/\W/g, '');
       if (window.__ctMsg && window.__ctMsg.client) window.__ctMsg.client({ id: id, name: o.name || 'Homeowner', city: (o.address || '').replace(/,\s*FL$/, ''), topic: o.topic, msgs: o.msgs || [], appt: o.label || '' });
       return Promise.resolve({ ok: true, id: id, first: first });
     }
-    if (!o.sid) return Promise.resolve({ ok: false, why: 'No conversation to attach the binder to.' });
     var at = o.date + 'T' + o.time;
-    var insp = o.skipInsp ? Promise.resolve() : C.api('GET', '/api/app/whos-looking.json').then(function (j) { var p = ((j && j.people) || []).filter(function (x) { return String(x.sid) === String(o.sid); })[0]; if (p && p.key) return C.api('POST', '/api/app/whos-looking/' + p.key + '/inspection', { at: at }); }).catch(function () {});
+    /* Who's looking: someone who never chatted has no conversation to hold a binder; the appointment still saves to her trail */
+    if (!o.sid && o.whoKey) return C.api('POST', '/api/app/whos-looking/' + o.whoKey + '/inspection', { at: at }).then(function (j) { return { ok: !!(j && j.ok), noBinder: true, first: first, why: j && (j.why || j.error) }; }, function () { return { ok: false, why: 'Check your connection and try again.' }; });
+    if (!o.sid) return Promise.resolve({ ok: false, why: 'No conversation to attach the binder to.' });
+    var insp = o.skipInsp ? Promise.resolve() : o.whoKey ? C.api('POST', '/api/app/whos-looking/' + o.whoKey + '/inspection', { at: at }).catch(function () {}) : C.api('GET', '/api/app/whos-looking.json').then(function (j) { var p = ((j && j.people) || []).filter(function (x) { return String(x.sid) === String(o.sid); })[0]; if (p && p.key) return C.api('POST', '/api/app/whos-looking/' + p.key + '/inspection', { at: at }); }).catch(function () {});
     var take = o.skipTake ? Promise.resolve({ ok: true }) : C.api('POST', '/api/app/claim-binders/take', { sid: o.sid, title: o.topic ? cap(o.topic) : 'Inspection', carrier: '', claim_no: '' });
-    return Promise.all([insp, take]).then(function (r) { var j = r[1] || {}; return { ok: !!(j.ok || j.__s === 409), id: j.id, first: first, why: j.why || j.error }; }, function () { return { ok: false, why: 'Check your connection and try again.' }; });
+    return Promise.all([insp, take]).then(function (r) { var j = r[1] || {}, ok = !!(j.ok || j.__s === 409);
+      /* a Messages conversation moves to Clients with its binder */
+      if (ok && o.msgId) C.api('POST', '/api/app/messages/' + encodeURIComponent(o.msgId) + '/client', { signed: true }).then(function () { try { if (window.__ctMsg && window.__ctMsg.reload) window.__ctMsg.reload(); } catch (e) {} }).catch(function () {});
+      return { ok: ok, id: j.id, first: first, why: j.why || j.error }; }, function () { return { ok: false, why: 'Check your connection and try again.' }; });
   };
   function backTo(id) { if (C.cur && C.cur() === 'book') { try { C.back(); } catch (x) {} } openId = id; if (C.cur && C.cur() === 'messages') paint(); else openLive(id); }
   function readForm() { var f = document.getElementById('lap'); if (!f || !form) return; [].forEach.call(f.querySelectorAll('[data-lapf]'), function (i) { form[i.getAttribute('data-lapf')] = i.value; }); }
@@ -197,13 +218,16 @@
         var back = fromConv; fromConv = null;
         return backTo(back || c.id);
       }
-      toast('Appointment set', again ? 'It\'s updated on your calendar.' : first + ' is in Clients now, with a claim binder.');
+      toast('Appointment set', again ? 'It\'s updated on your calendar.' : r.noBinder ? 'It\'s on your calendar.' : first + ' is in Clients now, with a claim binder.');
+      /* from a Messages conversation: back to it, the claim binder open; from Who's looking: back where he was */
+      if (a.msgId && window.__ctMsg && window.__ctMsg.openBinder && (a.sample || !real())) return window.__ctMsg.openBinder(a.msgId);
+      if (a.msgId || a.whoKey) { try { C.back(); } catch (x) {} return; }
       if (C.cur && C.cur() === 'book') C.render('book');
     };
     if (again) return done({ ok: true, id: c.binder });
-    if (!a.sample && real()) { var msgs0 = c ? c.msgs : []; return window.ctApptMade({ sid: a.sid, name: a.name, date: a.date, time: a.time, topic: a.topic, msgs: msgs0 }).then(done); }
-    var msgs = (c ? c.msgs : []).map(function (m) { return m[0] === 'me' ? ['c', m[1]] : m[0] === 'p' ? ['h', '[photo]'] : [m[0], m[1]]; }).concat([['n', 'Appointment set · ' + a.label]]);
-    window.ctApptMade({ sample: 1, convId: a.convId || a.name, name: a.name, address: a.address, topic: a.topic, msgs: msgs, label: a.label }).then(done);
+    if (!a.sample && real()) { var msgs0 = c ? c.msgs : []; return window.ctApptMade({ sid: a.sid, name: a.name, date: a.date, time: a.time, topic: a.topic, msgs: msgs0, msgId: a.msgId, whoKey: a.whoKey }).then(done); }
+    var msgs = (c ? c.msgs : []).map(function (m) { return m[0] === 'me' ? ['c', m[1]] : m[0] === 'p' ? ['h', '[photo]', m[2] || []] : [m[0], m[1]]; }).concat([['n', 'Appointment set · ' + a.label]]);
+    window.ctApptMade({ sample: 1, convId: a.convId || a.name, msgId: a.msgId, name: a.name, address: a.address, topic: a.topic, msgs: msgs, label: a.label }).then(done);
   }
   /* Bookings: the New appointment card and (sample) the appointments made here, at the top of Coming up */
   function formHtml() {
@@ -233,11 +257,11 @@
   hookBook(); setTimeout(hookBook, 0);
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return; var x;
-    if (t.closest('[data-lapx]')) { e.stopPropagation(); var back = form && form.convId && fromConv; form = null; if (back) { fromConv = null; return backTo(back); } return C.render('book'); }
+    if (t.closest('[data-lapx]')) { e.stopPropagation(); var back = form && form.convId && fromConv, away = form && (form.msgId || form.whoKey); form = null; if (back) { fromConv = null; return backTo(back); } if (away) { try { C.back(); } catch (x) {} return; } return C.render('book'); }
     if ((x = t.closest('[data-lapk]'))) { e.stopPropagation(); readForm(); form.kind = x.getAttribute('data-lapk'); [].forEach.call(x.parentNode.children, function (b) { b.classList.toggle('on', b === x); }); return; }
     if ((x = t.closest('[data-lapsave]'))) { e.stopPropagation(); return saveForm(x); }
     if (t.closest('[data-lapnew]')) { e.stopPropagation(); fromConv = null; form = { name: '', address: '', phone: '', date: tomorrow(), time: '10:00', kind: 'in_person', sample: !real() }; C.render('book'); setTimeout(function () { var i = document.querySelector('#lap [data-lapf=name]'); if (i) i.focus(); }, 60); return; }
-    if ((x = t.closest('[data-lapedit]'))) { e.stopPropagation(); var a = APPTS.filter(function (y) { return y.id === x.getAttribute('data-lapedit'); })[0]; if (!a) return; if (a.convId && D[a.convId]) return openLive(a.convId); fromConv = null; form = JSON.parse(JSON.stringify(a)); return C.render('book'); }
+    if ((x = t.closest('[data-lapedit]'))) { e.stopPropagation(); var a = APPTS.filter(function (y) { return y.id === x.getAttribute('data-lapedit'); })[0]; if (!a) return; if (a.convId && D[a.convId]) return openLive(a.convId); if (a.msgId && window.__ctMsg) return window.__ctMsg.openBinder(a.msgId); fromConv = null; form = JSON.parse(JSON.stringify(a)); return C.render('book'); }
   }, true);
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 'ltin') { var c = cur(); if (c) c.draft = e.target.value; } });
 
@@ -254,7 +278,7 @@
     '.ltn{font-size:11.5px;color:var(--mu);margin:8px 2px 0;line-height:1.4}' +
     '.ltc{display:flex;flex-direction:column;background:var(--cd);border:1px solid var(--ln);border-radius:16px;overflow:hidden}.lth{display:flex;align-items:center;gap:9px;padding:6px 10px 6px 4px;border-bottom:1px solid var(--ln)}.lth>div{flex:1;min-width:0}.lth b{display:block;font-size:13.5px}.lth small{display:block;font-size:11.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ltb{flex:none;width:40px;height:40px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}' +
     '.ltav{flex:none;width:22px;height:22px;border-radius:50%;margin:0 6px 0 0;align-self:flex-end;display:grid;place-items:center;color:#fff;font:800 10px/1 Inter,system-ui;object-fit:cover}.ltm{display:flex;flex-direction:column;gap:5px;padding:10px;max-height:min(52vh,420px);overflow:auto;background:var(--bg)}.ltr{display:flex}.ltr.me{justify-content:flex-end}.ltbub{max-width:82%;padding:7px 10px;border-radius:14px;font-size:13px;line-height:1.4;background:var(--cd2);word-wrap:break-word}.ltr.h .ltbub{border-bottom-left-radius:4px}.ltr.a .ltbub{background:var(--cd);border:1px solid var(--ln)}.ltr.a small{display:block;font-size:10.5px;color:var(--mu);font-weight:700}.ltr.me .ltbub{background:#F5A524;color:#111;border-bottom-right-radius:4px}' +
-    '.ltph{display:flex;gap:4px;margin-bottom:4px}.ltph i{width:54px;height:40px;border-radius:7px;background:linear-gradient(135deg,#8a7d6b,#5d5447)}.ltnote{align-self:center;font-size:11px;color:var(--mu);text-align:center;padding:2px 8px}' +
+    '.ltph{display:flex;gap:4px;margin-bottom:4px}.ltph i,.ltph img{width:54px;height:40px;border-radius:7px;background:linear-gradient(135deg,#8a7d6b,#5d5447);object-fit:cover;display:block;flex:none}.ltnote{align-self:center;font-size:11px;color:var(--mu);text-align:center;padding:2px 8px}' +
     '.ltf{padding:8px 10px 10px;border-top:1px solid var(--ln)}.ltgo{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--go);color:#111;font:800 14px Inter,system-ui;cursor:pointer}.ltgo:disabled{opacity:.6}.ltsm{display:block;font-size:11px;color:var(--mu);text-align:center;margin-top:5px}' +
     '.ltq{display:flex;gap:6px;margin-bottom:6px;overflow-x:auto}.ltq button{flex:none;min-height:36px;padding:0 11px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:inherit;font:700 12px Inter,system-ui;cursor:pointer}' +
     '.lts{display:flex;gap:6px}.lts input{flex:1;min-width:0;min-height:42px;border:1px solid var(--ln);border-radius:21px;background:var(--bg);color:inherit;font:15px Inter,system-ui;padding:0 14px;outline:none}.lts button{flex:none;min-height:42px;padding:0 14px;border:0;border-radius:21px;background:var(--go);color:#111;font:800 13px Inter,system-ui;cursor:pointer}' +

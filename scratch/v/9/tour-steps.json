@@ -920,13 +920,12 @@
    "scene": "thread",
    "ring": {
     "sel": "button.ghost",
-    "text": "move to clients"
+    "text": "set appointment"
    },
-   "title": "Move to Clients.",
-   "read": "When she signs, one tap moves her to Clients, and her claim binder opens.",
+   "title": "Set appointment.",
+   "read": "Set her appointment and it goes on your calendar. Her claim binder opens with it, and she moves to Clients.",
    "ask": "",
-   "say": "When Mary signs, one tap moves her to your clients, and her claim binder opens, ready for the paperwork.",
-   "audio": "assets/tour/step-061.mp3"
+   "say": "Tap Set appointment and pick a day. Mary's visit goes on your calendar, her claim binder opens with it, and she moves to your clients."
   },
   {
    "id": "step-062",
