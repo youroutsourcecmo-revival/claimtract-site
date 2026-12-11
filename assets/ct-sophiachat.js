@@ -21,9 +21,9 @@
    parts in the same session; only her last answer shows. Drafts still wait for the adjuster's OK (server side).
    Photos: the office has no photo route yet, so EYES takes the picture, shows it, and says so plainly (with a way to Your claims).
    Speech to words: the phone's own (Web Speech). No speech-to-text on this phone: the message box opens instead.
-   Crown jewel (Dec 11): in the sample only a verified public adjuster (window.ctPA) can talk to her. Anyone else sees the room and can pull
-   down the sample conversations, but every dock button, Send and Done shows the lock note ("Sophia works for licensed public adjusters...")
-   with Verify my license (window.ctVerify). Real accounts are always open.
+   Dec 11 (owner, later): the office is not switched on yet. Tapping Sophia anywhere plays her walkthrough (index.html tab override) for
+   everyone; the office opens only in the owner's hidden preview (/free/app/?demo=1&office=1, window.ctOfficeOk). A seed tapped outside the
+   preview opens the walkthrough with the seed shown at its top (window.ctSophiaWalk).
    Sample (?demo=1 or the /free frame): scripted replies with the same typing -> glass bubble; no mic or camera permission is ever asked. */
 (function(){
 'use strict';
@@ -110,13 +110,6 @@ var css=document.createElement('style');css.id='ctsc-css';css.textContent=
 '#app:has([data-ctsc]) #gnav,.view:has([data-ctsc])>.nav{display:none!important}'+
 'body:has([data-ctsc]) #wr,body:has([data-ctsc]) .dlv-pop{display:none!important}'+
 /* the lock note (crown jewel), unchanged */
-'.ctsc>.ctsc-lk{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;background:rgba(0,0,0,.5);padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}'+
-'.ctsc-lk .c{position:relative;width:100%;max-width:520px;margin:0 auto;background:#fff;color:#111;border-radius:18px;padding:16px 14px 12px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.4)}'+
-'.ctsc-lk .c>svg{width:28px;height:28px;stroke:#9A6200;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 6px}'+
-'.ctsc-lk p{margin:0 30px 12px;font:600 14px/1.4 Inter,system-ui;color:#2A2D33}'+
-'.ctsc-lk .v{width:100%;min-height:46px;border:0;border-radius:23px;background:#F5A524;color:#111;font:800 15px Inter,system-ui;cursor:pointer}'+
-'.ctsc-lk .n{width:100%;min-height:44px;margin-top:4px;border:0;background:none;color:#5C6170;font:600 14px Inter,system-ui;cursor:pointer}'+
-'.ctsc-lk .x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:#F2F3F5;color:#333;font:400 22px/40px Inter,system-ui;cursor:pointer;padding:0}'+
 '.ctsc-ov{position:absolute;inset:0;z-index:160;display:flex;flex-direction:column;background:#0B0F14}';
 document.head.appendChild(css);
 
@@ -135,7 +128,6 @@ var I={
  flag:SV('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
  send:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.5-7.5a1 1 0 0 0 0-1.8L3.4 3.6a.9.9 0 0 0-1.3 1l2 6.4 9 1-9 1-2 6.4a.9.9 0 0 0 1.3 1z"/></svg>'
 };
-var LKI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 function qsQ(){var q=location.search;if(!/[?&]office=q(&|$)/.test(q))return null;var m=q.match(/[?&]qid=([^&]+)/);return {qid:m?decodeURIComponent(m[1]).slice(0,80):''}}
 var SAMPLE_Q='Before I write the Mandarin ceiling page, was the AC drain line replaced or only cleared?';
 function samplePages(){try{return (typeof PAGES!=='undefined'&&PAGES.paid)||[]}catch(e){return []}}
@@ -260,16 +252,8 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
  function clearRoom(){m.innerHTML='';tyEl=null}
  function show(th){stopAll();clearRoom();cur=th;(th.msgs||[]).forEach(function(x){row(x,false)});scrollEnd()}
 
- /* ---- crown-jewel lock (sample, not verified) ---- */
- function locked(){return !real()&&!(typeof window.ctPA==='function'&&window.ctPA())}
- function lockOff(){var l=root.querySelector('.ctsc-lk');if(l)l.remove()}
- function lockNote(){try{ta.blur()}catch(_){}if(root.querySelector('.ctsc-lk'))return;var l=document.createElement('div');l.className='ctsc-lk';l.setAttribute('role','dialog');l.setAttribute('aria-modal','true');l.setAttribute('aria-label','Verify your license');
-  l.innerHTML='<div class="c"><button type="button" class="x" data-lkx aria-label="Close">&times;</button>'+LKI+'<p>Sophia works for licensed public adjusters. Verify your license to talk to her.</p><button type="button" class="v" data-lkv>Verify my license</button><button type="button" class="n" data-lkx>Not now</button></div>';
-  var t0=Date.now();l.addEventListener('click',function(e){e.stopPropagation();if(e.target===l&&Date.now()-t0<500)return;if(e.target===l||e.target.closest('[data-lkx]'))return lockOff();if(e.target.closest('[data-lkv]')){lockOff();if(typeof window.ctVerify==='function')window.ctVerify()}});
-  root.appendChild(l);try{l.querySelector('[data-lkv]').focus({preventScroll:true})}catch(_){}}
- document.addEventListener('ctpa',function(){if(root.isConnected){lockOff();ta.readOnly=false}});
- if(locked())ta.readOnly=true;
- function gate(e){if(!locked())return false;if(e){e.preventDefault();e.stopPropagation()}lockNote();return true}
+ /* Dec 11 (owner, later): no lock inside the office any more. The office itself opens only where window.ctOfficeOk() allows it
+    (the owner's preview for now); everyone else gets Sophia's walkthrough, so nothing here asks anyone to verify. */
 
  /* ---- sending ---- */
  var SMP_N=0;
@@ -309,8 +293,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
  function closeKeys(){form.hidden=true;try{ta.blur()}catch(_){}dockOn(null)}
  ta.addEventListener('input',grow);
  ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit()}});
- ta.addEventListener('focus',function(){if(locked()){ta.blur();lockNote()}});
- function submit(){if(locked()){lockNote();return}var v=ta.value.trim();if(!v||busy)return;ta.value='';grow();var me=say({r:'me',t:v});var sd=cur.seed;ask(v,{kind:sd?'seed':'keys',meEl:me,seed:sd})}
+ function submit(){var v=ta.value.trim();if(!v||busy)return;ta.value='';grow();var me=say({r:'me',t:v});var sd=cur.seed;ask(v,{kind:sd?'seed':'keys',meEl:me,seed:sd})}
  form.addEventListener('submit',function(e){e.preventDefault();submit()});
  function dockOn(k){[].forEach.call(dock.querySelectorAll('.ctsc-d'),function(b){b.classList.toggle('on',b.dataset.ctscd===k)})}
 
@@ -408,11 +391,10 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
  var cy=null;hs.addEventListener('touchstart',function(e){var t=e.touches[0];cy=(hsL.scrollTop>0&&e.target.closest('.ls'))?null:t.clientY},{passive:true});
  hs.addEventListener('touchmove',function(e){if(cy==null)return;var d=e.touches[0].clientY-cy;if(d<0){hs.classList.add('drag');hs.style.transform='translateY('+d+'px)';if(e.cancelable)e.preventDefault()}},{passive:false});
  hs.addEventListener('touchend',function(e){if(cy==null)return;var d=(e.changedTouches[0]||{}).clientY-cy;cy=null;hs.classList.remove('drag');hs.style.transform='';if(d<-60)hsShow(false)});
- document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!root.isConnected)return;if(root.querySelector('.ctsc-lk'))return lockOff();if(hsOpen)return hsShow(false)});
+ document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!root.isConnected)return;if(hsOpen)return hsShow(false)});
 
  /* ---- one tap handler ---- */
- var GATED=['data-ctscd','data-ctschvdone','data-ctscagain','data-ctschvagain'];
- root.addEventListener('click',function(e){var t=e.target.closest('button,[data-ctschsx]');if(!t||!root.contains(t)||t.closest('.ctsc-lk'))return;
+ root.addEventListener('click',function(e){var t=e.target.closest('button,[data-ctschsx]');if(!t||!root.contains(t))return;
   if(t.hasAttribute('data-ctscback')){e.preventDefault();if(hsOpen)return hsShow(false);if(cur!==fresh)return backToFresh();return leave(root)}
   if(t.hasAttribute('data-ctschsx')){e.preventDefault();return hsShow(false)}
   if(t.hasAttribute('data-ctscsnd')){e.preventDefault();return setMute(!muted)}
@@ -424,7 +406,6 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
   if(t.hasAttribute('data-ctschvx')){e.preventDefault();return hvCancel()}
   if(t.hasAttribute('data-ctsckbx')){e.preventDefault();return closeKeys()}
   if(t.hasAttribute('data-ctscstop')){e.preventDefault();return stopSpeak()}
-  if(GATED.some(function(a){return t.hasAttribute(a)})&&gate(e))return;
   if(t.hasAttribute('data-ctscd')){e.preventDefault();var k=t.getAttribute('data-ctscd');
    if(k==='keys'){if(!form.hidden)return closeKeys();return openKeys()}
    if(k==='speak')return speakOn?stopSpeak():startSpeak();
@@ -434,7 +415,6 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
   if(t.hasAttribute('data-ctschvagain')){e.preventDefault();return harvest(null)}
   if(t.hasAttribute('data-ctscagain')){e.preventDefault();var p=pend;if(!p||busy)return;pend=null;var b=t.closest('.ctsc-sys');if(b)b.remove();return ask(p.text,p.o)}
  });
- form.querySelector('.snd').addEventListener('click',function(e){if(gate(e))return});
  function stopAll(){stopSpeak();if(hv)hvStop();try{speechSynthesis.cancel()}catch(e){}}
  root.__stopAll=stopAll;
  /* leaving the app tab while listening: stop the mic */
@@ -461,14 +441,14 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
 
 /* Open the office: optionally with a seed (Harvest) or Sophia's question. Paid: the Sophia tab. Sample: the office over the sample app
    (its back arrow closes it). Real freemium: the office isn't theirs yet, so nothing opens here. */
-window.ctSophiaOffice=function(o){o=o||{};window.__ctscQ={qid:o.qid!=null?String(o.qid).slice(0,80):null,seed:String(o.seed||'').slice(0,200)};var c=C();if(!c)return;
+window.ctSophiaOffice=function(o){o=o||{};if(!(window.ctOfficeOk&&window.ctOfficeOk())){if(typeof window.ctSophiaWalk==='function')window.ctSophiaWalk(o.seed||'');return}window.__ctscQ={qid:o.qid!=null?String(o.qid).slice(0,80):null,seed:String(o.seed||'').slice(0,200)};var c=C();if(!c)return;
  if(st().plan!=='free'){try{c.tab('sophia')}catch(e){}return}
  if(!real()){var host=document.getElementById('app')||document.body,old=host.querySelector('.ctsc-ov');if(old)old.remove();var ov=document.createElement('div');ov.className='ctsc-ov';ov.innerHTML=window.ctSophiaChat();host.appendChild(ov);return}
  window.__ctscQ=null;try{c.tab('sophia')}catch(e){}};
 function scan(){vsweep();var a=document.querySelectorAll('[data-ctsc]');for(var i=0;i<a.length;i++)init(a[i])}
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan();
 /* if the Sophia tab was drawn before this file loaded, draw it again as the office */
-try{var c=C();if(c&&c.cur&&c.cur()==='sophia'&&st().plan!=='free'&&!document.querySelector('[data-ctsc]'))c.tab('sophia')}catch(e){}
+try{var c=C();if(c&&c.cur&&c.cur()==='sophia'&&st().plan!=='free'&&window.ctOfficeOk&&window.ctOfficeOk()&&!document.querySelector('[data-ctsc]'))c.tab('sophia')}catch(e){}
 /* ?office=q&qid=<id>: Sophia called the adjuster in with a question; open the office once the app has drawn */
-(function(){var q=qsQ();if(!q)return;var n=0;(function w(){var c=C(),S=st();if(c&&c.cur&&c.cur()&&!(S.R&&!S.ME)){if(S.R&&S.plan==='free')return;setTimeout(function(){window.ctSophiaOffice(q)},S.R?0:600);return}if(++n<80)setTimeout(w,150)})()})();
+(function(){var q=qsQ();if(!q||!(window.ctOfficeOk&&window.ctOfficeOk()))return;var n=0;(function w(){var c=C(),S=st();if(c&&c.cur&&c.cur()&&!(S.R&&!S.ME)){if(S.R&&S.plan==='free')return;setTimeout(function(){window.ctSophiaOffice(q)},S.R?0:600);return}if(++n<80)setTimeout(w,150)})()})();
 })();

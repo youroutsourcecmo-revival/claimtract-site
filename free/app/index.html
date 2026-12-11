@@ -1217,7 +1217,9 @@ V.alert=function(){var a=ALERTS[ALI]||ALERTS[0],k=a[a.length-1],d=AL_D[k]||{src:
  (d.up?'<div class="note">'+I('shield',14)+'<span>'+d.up+'</span></div>':'')+
  '<div style="display:grid;gap:8px;margin-top:12px">'+d.acts.map(function(x,j){return '<button class="'+(j?'ghost':'cta')+'" data-ala="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></div>'};
 window.__ct={top:function(t){return top(t)},toast:function(a,b){toast(a,b)},curEl:function(){return cur},apiRaw:function(){return api.apply(null,arguments)},V:V,render:function(n){render(n)},cur:function(){return cur&&cur.dataset.v},tab:tab,go:go,back:back,api:function(m,u,b){return api(m,u,b)},reg:function(n,t,f){V[n]=function(){return top(t)+'<div class="scr" id="tnpv">'+f()+'</div>'}},help:HELP,state:function(){return {R:(typeof R!=='undefined'&&R)||null,ME:(typeof ME!=='undefined'&&ME)||null,plan:plan}}};
-/* Dec 11 (founder): the two crown jewels (the full Seeds of inspiration list and talking to Sophia) open only for a VERIFIED public adjuster.
+/* Dec 11 (founder): ctPA() = a VERIFIED public adjuster. Later the same day it only decides whose name the sample wears (ctAnon below);
+   Seeds now follow ctLinked() and Sophia's office ctOfficeOk(). Original note:
+   the two crown jewels (the full Seeds of inspiration list and talking to Sophia) open only for a VERIFIED public adjuster.
    Verified = a real signed-in account (it passed the license gate at signup), a demo opened with the owner's personal code (?c= resolved,
    window.__demoLead), or a visitor the sales page identified (owner's personal link, or "Yes, that's me" in its license lookup): the sales page
    sets sessionStorage ct_pa_ok=1, which this same-origin app shares for the rest of the visit, and calls ctPAok() to unlock what is open.
@@ -1226,6 +1228,22 @@ window.ctPA=function(){try{if(typeof R!=='undefined'&&R&&typeof ME!=='undefined'
 window.ctPAok=function(){window.__ctPAok=1;try{sessionStorage.setItem('ct_pa_ok','1')}catch(e){}try{document.dispatchEvent(new Event('ctpa'))}catch(e){}};
 window.ctVerify=function(){try{if(window.parent!==window&&typeof window.parent.ctVerifyLicense==='function'){window.parent.ctVerifyLicense();return}}catch(e){}
  var u='/scratch/v/9/#verify';try{window.top.location.href=u}catch(e){location.href=u}};
+/* Dec 11 (founder, later): Seeds of inspiration show ONLY for a visitor who came on a system-assigned tracking link from Ezekiel (?c= code,
+   ?lid= or fn+ln link params, here or on the sales page around this frame, or what such a link left on this phone: ct_lead / ct_lead_ref)
+   and for real signed-in accounts. Everyone else never sees the Seeds button. "Yes, that's me" alone does not open them (it still puts the
+   visitor's own name on the sample, ctPA above). ctLinked() answers it; html.ct-linked shows the button. */
+window.ctLinked=function(){try{var dm=/[?&]demo=/.test(location.search)||(function(){try{return window.top!==window.self}catch(e){return true}})();if(!dm)return true;if(window.__demoLead)return true;if(sessionStorage.getItem('ct_link_ok')==='1')return true;
+ var li=function(q){q=new URLSearchParams(q||'');return !!(q.get('c')||q.get('lid')||(q.get('fn')&&q.get('ln')))},ok=li(location.search);
+ if(!ok)try{if(window.parent!==window)ok=li(window.parent.location.search)}catch(e){}
+ if(!ok){var L=JSON.parse(localStorage.getItem('ct_lead')||'{}')||{};ok=!!(L.lid||(L.fn&&L.ln))||!!localStorage.getItem('ct_lead_ref')}
+ if(ok)sessionStorage.setItem('ct_link_ok','1');return ok}catch(e){return false}};
+function ctMarkLinked(){try{document.documentElement.classList.toggle('ct-linked',!!window.ctLinked())}catch(e){}}
+ctMarkLinked();document.addEventListener('ctpa',ctMarkLinked);
+(function(){var st=document.createElement('style');st.textContent='html:not(.ct-linked) [data-seeds],html:not(.ct-linked) div:has(>[data-seeds]){display:none!important}';document.head.appendChild(st)})();
+/* Sophia's office is not switched on yet (owner, Dec 11): tapping Sophia, anywhere, plays her walkthrough for everyone. The office opens only
+   in the owner's hidden preview: /free/app/?demo=1&office=1 (the flag stays for the visit). Paid real accounts get the office when the owner
+   says so: then ctOfficeOk() becomes "paid ($1+) real account, or the preview". */
+window.ctOfficeOk=function(){try{if(/[?&]office=1(&|$)/.test(location.search))sessionStorage.setItem('ct_office','1');return sessionStorage.getItem('ct_office')==='1'}catch(e){return /[?&]office=1(&|$)/.test(location.search)}};
 
 var PAGES={free:[{k:'MAIN ARTICLE',t:'Public adjuster vs. insurance adjuster: who works for you, and who doesn\'t',c:'Your website',st:'pend',a:['What is a public adjuster?','What is an independent adjuster, and who does it work for?','What is a property adjuster?','What is recoverable depreciation?','How much does a public adjuster charge?','When is it too late to hire a public adjuster?','Independent adjuster vs. public adjuster: what\'s the difference?','Desk adjuster vs. field adjuster: who decides your claim?','What is a supplemental insurance claim?','What not to tell your home insurance adjuster','What is the appraisal clause in homeowners insurance?','Should I hire a public adjuster?']}],
  paid:[{k:'CLAIM',t:'Water through the ceiling: what one Mandarin family did next',c:'Water · Mandarin',st:'need',a:['Will insurance pay for a ceiling leak from the AC?','Is mold covered after a slow leak?','How long does water damage take to show?','Do I have to keep the wet drywall?','Who pays for drying out the house?']},
@@ -2293,8 +2311,16 @@ V.doors=function(){var pro=(typeof plan!=='undefined'&&plan!=='free')||false,u=t
 (function(){var _tab=tab;
  function closeWalk(){var f=document.getElementById('wlk');if(f&&/at=price/.test(f.src)){f.remove();return}if(f)f.remove();stack=[];render('home')}
  window.addEventListener('message',function(e){if(e&&e.data&&e.data.ct==='walk_close')closeWalk()});document.addEventListener('click',function(e){if(document.getElementById('wlk')&&e.target.closest('[data-tab]')){if(e.target.closest('[data-tab="sophia"]')){e.preventDefault();e.stopImmediatePropagation();try{track('walk_putaway',{})}catch(_){}if(typeof window.ctGenieBack==='function')window.ctGenieBack(closeWalk);else closeWalk();return}var f=document.getElementById('wlk');if(f)f.remove()}},true);
- tab=function(n){if(n==='sophia'&&plan==='free'&&!document.getElementById('wlk')){var host=document.getElementById('app')||document.body,f=document.createElement('iframe');f.id='wlk';var _pr=document.createElement('i');_pr.style.cssText='position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top)';host.appendChild(_pr);var _sat=parseInt(getComputedStyle(_pr).paddingTop)||0;_pr.remove();var _j=window.__ctJump;window.__ctJump=null;f.src='/free/walk/?app=1&sat='+_sat+(window.__uid?'&uid='+encodeURIComponent(window.__uid):'')+(_j&&_j.from?'&from='+encodeURIComponent(_j.from):'')+'&t='+Date.now();f.allow='autoplay; fullscreen';f.title='Sophia walkthrough';var _vs=document.querySelectorAll('.view'),_v=_vs[_vs.length-1],nv=(_v&&_v.querySelector('.nav'))||document.querySelector('.nav'),ar=host.getBoundingClientRect(),nb=nv?Math.round(nv.getBoundingClientRect().height):52;if(!nb||nb<40)nb=52;f.setAttribute('style','position:absolute;left:0;right:0;top:0;bottom:'+nb+'px;width:100%;height:calc(100% - '+nb+'px);border:0;z-index:95;background:#000');host.appendChild(f);if(typeof track==='function')try{track('walk_open',{})}catch(_){};return}
+ tab=function(n){if(n==='sophia'&&!window.ctOfficeOk()&&document.getElementById('wlk'))return;if(n==='sophia'&&!window.ctOfficeOk()&&!document.getElementById('wlk')){var host=document.getElementById('app')||document.body,f=document.createElement('iframe');f.id='wlk';var _pr=document.createElement('i');_pr.style.cssText='position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top)';host.appendChild(_pr);var _sat=parseInt(getComputedStyle(_pr).paddingTop)||0;_pr.remove();var _j=window.__ctJump;window.__ctJump=null;f.src='/free/walk/?app=1&sat='+_sat+(window.__uid?'&uid='+encodeURIComponent(window.__uid):'')+(_j&&_j.from?'&from='+encodeURIComponent(_j.from):'')+'&t='+Date.now();f.allow='autoplay; fullscreen';f.title='Sophia walkthrough';var _vs=document.querySelectorAll('.view'),_v=_vs[_vs.length-1],nv=(_v&&_v.querySelector('.nav'))||document.querySelector('.nav'),ar=host.getBoundingClientRect(),nb=nv?Math.round(nv.getBoundingClientRect().height):52;if(!nb||nb<40)nb=52;f.setAttribute('style','position:absolute;left:0;right:0;top:0;bottom:'+nb+'px;width:100%;height:calc(100% - '+nb+'px);border:0;z-index:95;background:#000');host.appendChild(f);if(typeof track==='function')try{track('walk_open',{})}catch(_){};seedTop(host,f);return}
   return _tab.apply(this,arguments)};
+ /* a Seed of inspiration tapped before the office is open: the walkthrough plays, with the seed shown at its top for a few seconds */
+ function seedTop(host,f){var q=window.__ctSeedQ;window.__ctSeedQ='';if(!q)return;var b=document.createElement('div');b.id='wlkseed';b.setAttribute('role','status');
+  b.style.cssText='position:absolute;left:10px;right:10px;top:calc(66px + env(safe-area-inset-top));z-index:96;display:flex;align-items:center;gap:8px;padding:9px 6px 9px 12px;border-radius:14px;background:#FFF8E6;color:#2A2D33;border:1px solid #F0DDB0;box-shadow:0 8px 24px rgba(0,0,0,.3);font:600 13px/1.35 Inter,system-ui;transition:opacity .4s';
+  b.innerHTML='<span style="flex:1;min-width:0"><small style="display:block;font:800 10px Inter;letter-spacing:.08em;color:#9A6200">YOUR SEED</small></span><button type="button" aria-label="Close" style="flex:none;width:36px;height:36px;border:0;border-radius:50%;background:#F2E6C8;color:#333;font:400 20px/36px Inter;cursor:pointer;padding:0">&times;</button>';
+  var sp=b.querySelector('span');sp.appendChild(document.createTextNode('\u201c'+q.replace(/[.?!\s]+$/,'')+'?\u201d Watch how Sophia turns a question like this into pages with your name on them.'));
+  var gone=function(){if(!b.parentNode)return;b.style.opacity='0';setTimeout(function(){b.remove()},400)};b.querySelector('button').onclick=gone;host.appendChild(b);setTimeout(gone,9000);
+  var iv=setInterval(function(){if(!f.isConnected){clearInterval(iv);b.remove()}},500)}
+ window.ctSophiaWalk=function(seed){window.__ctSeedQ=String(seed||'').slice(0,200);window.__ctJump={from:'seed'};var fw=document.getElementById('wlk');if(fw)fw.remove();tab('sophia')};
  /* Nov 25: every upgrade button opens Sophia (the walkthrough), never a second checkout */
  openSx=function(from){if(document.getElementById('wlk'))return;try{track('upgrade_tap',{badge:'sophia',from:from||'plans'})}catch(_){}window.__ctJump={from:typeof from==='string'&&from?from:'plans'};tab('sophia')};
  /* Dec 10 (founder, corrected): every crown opens Sophia's walkthrough from the beginning, Sophia talking first; the founder-seat pill
@@ -2405,7 +2431,7 @@ boot();
 <script src="/assets/ct-inbox.js?v=1210sys" defer></script>
 <script src="/assets/ct-contractors.js?v=1210sys" defer></script>
 <script src="/assets/ct-sophiapool.js?v=3" defer></script>
-<script src="/assets/ct-sophiachat.js?v=7" defer></script><script src="/assets/ct-seeds.js?v=2" defer></script><!-- Dec 9: paid Sophia button opens her chat -->
+<script src="/assets/ct-sophiachat.js?v=8" defer></script><script src="/assets/ct-seeds.js?v=3" defer></script><!-- Dec 9: paid Sophia button opens her chat -->
 <script src="/assets/ct-lanek.js?v=2" defer></script>
 <script src="/assets/ct-assistant.js?v=1" defer></script>
 <script src="/assets/ct-suggest.js?v=1210sys" defer></script>
