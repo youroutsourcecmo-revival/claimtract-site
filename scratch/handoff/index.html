@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Client hand-off viewer (Dec 11). Left: the adjuster's real app (/free/app/?demo=1) open on Mary Collins's conversation.
+     Right: Mary's phone (mary.html). Tapping "Move to Clients" in the app tells this page (assets/ct-messages.js sends
+     'moved-to-client'), and Mary's phone moves on. Sample only: nothing is sent, saved or texted. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Move to Clients: both phones</title>
+<link rel="icon" href="/favicon-32.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F6F3EC;color:#17212B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{flex:none;padding:10px 14px 6px;display:flex;flex-direction:column;align-items:center;gap:7px}
+h1{font:800 18px/1.2 Inter,sans-serif;text-align:center}
+.seg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
+.seg button{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid #DDD6C8;background:#fff;color:#17212B;font-weight:700;font-size:14px}
+.seg button.on{background:#17212B;border-color:#17212B;color:#F5C451}
+.seg.wi button{min-height:34px;font-size:13px;border-style:dashed}
+.seg.wi button.on{border-style:solid}
+.mtog{display:none}
+.sh{display:none}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:stretch;gap:44px;padding:4px 10px 0}
+.col{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.lbl{flex:none;font:800 12px/1.2 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#9A5300;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lbl small{display:block;font-weight:600;letter-spacing:0;text-transform:none;color:#5B6472;font-size:12px;margin-top:2px}
+.fr{flex:none;padding:10px;border-radius:46px;background:#0B0B0D;box-shadow:0 24px 50px rgba(0,0,0,.28),inset 0 0 0 2px #3A3A3C;box-sizing:content-box}
+.sc{position:relative;overflow:hidden;width:100%;height:100%;border-radius:36px;background:#000}
+.sc iframe{position:absolute;left:0;top:0;width:390px;border:0;background:#000;transform-origin:0 0}
+.flash{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;background:#F5C451;color:#111;font:800 13px Inter,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap;pointer-events:none;animation:fl 2.6s forwards}
+@keyframes fl{0%{opacity:0;transform:translate(-50%,-8px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+footer{flex:none;padding:8px 12px 10px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.cap{width:100%;max-width:820px;min-height:94px;background:#fff;border:1px solid #E6E1D7;border-radius:16px;padding:10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.05);max-height:26vh;overflow-y:auto}
+.cap small{display:block;font:800 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9A5300;margin-bottom:3px}
+.cap p{font-size:15px;line-height:1.45}
+.hear{margin-top:7px;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:999px;border:1.5px solid #0F766E;background:#E6F2F0;color:#0F766E;font-weight:800;font-size:13.5px}
+.hear.no{border-color:#DDD6C8;background:#F6F3EC;color:#5B6472;cursor:default}
+.nav{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.nav button{min-height:42px;padding:0 18px;border-radius:999px;font-weight:800;font-size:15px;border:1.5px solid #DDD6C8;background:#fff;color:#17212B}
+.nav .nx{background:#17212B;border-color:#17212B;color:#F5C451;min-width:110px}
+.nav button:disabled{opacity:.4;cursor:default}
+.nav .so{font-size:13px;min-height:36px;padding:0 12px;color:#5B6472}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:#DDD6C8}.dots i.on{background:#9A5300;width:18px;border-radius:4px}
+/* phones and small tablets: one phone at a time, no phone inside a phone */
+@media (max-width:767px){
+ header{padding:8px 8px 4px;gap:5px}
+ h1{font-size:15px}
+ .seg button{min-height:34px;padding:0 11px;font-size:13px}
+ .seg.wi button{min-height:32px;font-size:12px;padding:0 9px}
+ .mtog{display:flex}
+ .lg{display:none}.sh{display:inline}
+ .seg{flex-wrap:nowrap;gap:5px}
+ .mtog button{min-height:30px;font-size:12.5px}
+ .cap{min-height:76px}.cap p{font-size:13.5px}.cap small{font-size:10.5px}
+ .nav{flex-wrap:nowrap;gap:6px}.nav button{min-height:38px;padding:0 12px}.nav .nx{min-width:84px}.nav .so{min-height:34px;padding:0 9px;font-size:12px}.dots{gap:3px}.dots i{width:6px;height:6px}.dots i.on{width:12px}
+ .stage{gap:0;padding:2px 8px 0}
+ .col.off{display:none}
+ .lbl{display:none}
+ .fr{padding:0;border-radius:18px;background:#000;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+ .sc{border-radius:18px}
+ footer{padding:6px 8px 8px;gap:5px}
+ .cap{padding:8px 11px;border-radius:14px;max-height:24vh}
+ .cap p{font-size:14px;line-height:1.4}
+ .nav button{min-height:40px;padding:0 14px;font-size:14px}
+ .nav .so{min-height:34px}
+}
+@media (max-width:767px) and (max-height:700px){h1{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <h1>Move to Clients, seen from both phones</h1>
+  <div class="seg" id="trk" role="group" aria-label="Pick a story">
+   <button type="button" data-t="s1"><span class="lg">1. She's already in the chat</span><span class="sh">1. In the chat</span></button>
+   <button type="button" data-t="s2"><span class="lg">2. The adjuster texts her a link</span><span class="sh">2. Texted a link</span></button>
+   <button type="button" data-t="wi">What if...</button>
+  </div>
+  <div class="seg wi" id="wi" role="group" aria-label="What if" hidden>
+   <button type="button" data-t="e1"><span class="lg">She never saves it</span><span class="sh">Never saves</span></button>
+   <button type="button" data-t="e2"><span class="lg">She gets a new phone</span><span class="sh">New phone</span></button>
+   <button type="button" data-t="e3"><span class="lg">She signs the letter</span><span class="sh">Signs</span></button>
+  </div>
+  <div class="seg mtog" id="mtog" role="group" aria-label="Which phone">
+   <button type="button" data-p="a">Adjuster's phone</button>
+   <button type="button" data-p="m">Mary's phone</button>
+  </div>
+ </header>
+ <main class="stage" id="stage">
+  <div class="col" id="colA"><div class="lbl">Cedric's phone<small>the adjuster's app</small></div><div class="fr" id="frA"><div class="sc"><iframe id="ifA" title="The adjuster's app, sample" src="about:blank"></iframe></div></div></div>
+  <div class="col" id="colM"><div class="lbl">Mary's phone<small>the homeowner</small></div><div class="fr" id="frM"><div class="sc"><iframe id="ifM" title="Mary's phone, sample" src="about:blank"></iframe></div></div></div>
+ </main>
+ <footer>
+  <div class="cap" role="status" aria-live="polite"><small id="cnum">Step 1</small><p id="ctx"></p><div id="hearw"></div></div>
+  <div class="nav"><button type="button" id="bk">Back</button><span class="dots" id="dots"></span><button type="button" class="nx" id="nx">Next</button><button type="button" class="so" id="so"><span class="lg">Start over</span><span class="sh">Restart</span></button></div>
+ </footer>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},H=document.documentElement;
+var ifA=$('ifA'),ifM=$('ifM'),wide=function(){return innerWidth>=768};
+function at(daysAgo,h,m){var d=new Date();d.setDate(d.getDate()-daysAgo);d.setHours(h,m,0,0);return d.toISOString()}
+var E='esther-handoff';
+/* Mary's story, the same one the app's sample shows (assets/ct-messages.js, Mary Collins) */
+var BASE=[
+ {who:'homeowner',text:'Hi, water is coming through my kitchen ceiling. Who should I call first?',at:at(2,21,31)},
+ {who:'assistant',src:E,text:"I'm Cedric's assistant. Is the water still coming in right now, or has it stopped?",at:at(2,21,31)},
+ {who:'homeowner',text:"It stopped. There's a brown ring and the paint is bubbling.",at:at(2,21,33)},
+ {who:'assistant',src:E,text:"Thank you, Mary. Could you snap a photo of the ring from where you're standing? Cedric looks at every photo personally.",at:at(2,21,33)},
+ {who:'homeowner',kind:'photo',ref:'p1',text:'Photo of the kitchen ceiling',at:at(2,21,40)},
+ {who:'assistant',src:E,text:'I can get Cedric a photo of that ceiling tonight. Cedric usually answers quickly, but please allow up to 24 hours, in case Cedric is on a roof or meeting with an insurance company.',at:at(2,21,42)}];
+var MOVED=[{who:'system',kind:'event',text:'Cedric took your claim. This chat is now your claim binder.',at:at(0,9,40)},
+ {who:'adjuster',text:"Mary, it's Cedric. I looked at your photo and I'm taking your claim. I'll see you Friday between 10 and 12. From now on, this chat is where you and I talk.",at:at(0,9,41)}];
+var HI={who:'assistant',src:E,text:"Hi, I'm Esther, Cedric's assistant. I'm right here in this chat any time Cedric is out on a roof or with an insurance company. Ask me anything about your claim.",at:at(0,9,41)};
+var SAVE={who:'assistant',src:E,text:"First, let's put Cedric one tap away. Save this chat to your home screen. I'll show you how.",at:at(0,9,42)};
+var OPENED={who:'assistant',src:E,text:"You did it, Mary. Now pull down the Claim binder bar at the top. That's everything your adjuster needs to keep track of, every turn and corner of your claim.",at:at(0,9,44)};
+var NUDGE={who:'assistant',src:E,text:"Good morning, Mary. No rush: your claim binder works right here in your browser too. When you're ready, save it to your home screen so Cedric is one tap away. Want me to show you how?",at:at(-1,9,5)};
+var SHEET="Mary, two taps and Cedric is on your home screen, right next to your other apps. No download. Tap it any time and you're right back in this chat.";
+var SHEET2="Here it is again, Mary. Two taps and Cedric is one tap away from now on.";
+var LETTER={who:'adjuster',text:"Mary, here's my letter of representation. It lets me speak with Sample Mutual for you. Read it, then sign with your finger right here.",at:at(-2,10,1)};
+var SIGNED=[{who:'system',kind:'event',text:'Letter of representation signed on your phone',at:at(-2,10,5)},
+ {who:'assistant',src:'esther-handoff',text:"Esther: Congratulations, Mary, it's signed. From here on, Sophia from Cedric's office helps you with your claim, and I'm never far.",at:at(-2,10,5)},
+ {who:'assistant',src:'sophia-intro',text:"Sophia: Hi Mary, I'm Sophia. I keep your claim moving with Cedric. Ask me anything, any time.",at:at(-2,10,5)}];
+var NEWP={who:'assistant',src:E,text:"Welcome back, Mary. Everything is right where you left it. Save this to your new phone's home screen so Cedric stays one tap away.",at:at(-3,8,30)};
+function M(){var a=[];for(var i=0;i<arguments.length;i++)a=a.concat(arguments[i]);return a}
+var HELLO='Hi, I’m Esther, Cedric’s assistant.';
+
+/* each step: what Mary's phone shows (st), the words under the phones (cap), which taps on Mary's phone move it on (adv) */
+function tail(br){return [
+ {st:{screen:'web',browser:br,grab:true,msgs:M(BASE,MOVED,HI)},hear:1,cap:'Esther introduces herself in the same chat, right under Cedric’s welcome.'},
+ {st:{screen:'web',browser:br,grab:true,msgs:M(BASE,MOVED,HI,SAVE),sheet:true,est:SHEET},adv:['saved'],cap:'Esther asks Mary to save the chat to her home screen, and the save sheet slides up with Esther’s note on top. Its steps match the phone she’s holding. Tap “I already saved it” (or Next). Tap Cancel to see what happens if she doesn’t.'},
+ {st:{screen:'home'},adv:['tapIcon'],cap:'Saved. Cedric is now an icon on Mary’s home screen, next to her other apps. Tap the new icon.'},
+ {st:{screen:'web',browser:false,grab:true,msgs:M(BASE,MOVED,HI,SAVE,OPENED)},cap:'The icon opens her chat full screen: no browser bar, just like an app. Esther tells Mary where her claim binder lives.'},
+ {st:{screen:'web',browser:false,grab:true,open:true,msgs:M(BASE,MOVED,HI,SAVE,OPENED)},cap:'Mary pulls down her claim binder: everything her adjuster needs to keep track of, every turn and corner of her claim. She pushes it back up and she’s in the chat again. That’s the whole hand-off.'}]}
+var T={
+ s1:M([{st:{screen:'web',browser:true,grab:false,msgs:BASE},wait:1,cap:'Mary is chatting with Cedric’s assistant on Cedric’s website. Cedric’s phone shows the very same conversation. Tap “Move to Clients” on Cedric’s phone (or tap Next).'},
+  {st:{screen:'web',browser:true,grab:true,msgs:M(BASE,MOVED)},cap:'Cedric tapped Move to Clients. A note lands in Mary’s chat: Cedric took her claim, and this chat is now her claim binder. Cedric’s welcome comes right after, and the Claim binder bar appears at the top.'}],tail(true)),
+ s2:M([{st:{screen:'lock'},wait:1,cap:'Mary isn’t on Cedric’s website right now. Her phone is in her pocket. Tap “Move to Clients” on Cedric’s phone (or tap Next).'},
+  {st:{screen:'lock',note:true},adv:['tapNote'],cap:'Cedric texts Mary the link to her claim binder. The text lands on her lock screen. Tap the text.'},
+  {st:{screen:'sms'},adv:['tapLink'],back:['smsBack'],cap:'Her Messages app opens on Cedric’s text. Tap the link.'},
+  {st:{screen:'web',browser:true,grab:true,msgs:M(BASE,MOVED)},cap:'The link opens her same chat in her phone’s browser. Everything she told the assistant is still there, with Cedric’s welcome at the bottom and the Claim binder bar at the top.'}],tail(true)),
+ e1:[{st:{screen:'web',browser:true,grab:true,msgs:M(BASE,MOVED,HI,SAVE)},cap:'What if Mary taps Cancel and never saves it? Nothing breaks. Her chat and claim binder keep working right in her phone’s browser, and Cedric still reaches her here.'},
+  {st:{screen:'web',browser:true,grab:true,msgs:M(BASE,MOVED,HI,SAVE,NUDGE)},cap:'The next morning, Esther nudges her once, kindly, in the chat.'},
+  {st:{screen:'web',browser:true,grab:true,msgs:M(BASE,MOVED,HI,SAVE,NUDGE),sheet:true,est:SHEET2},adv:['saved'],cap:'Mary says yes, and the same save sheet comes back. Tap “I already saved it” (or Next) to see the home screen.'},
+  {st:{screen:'home'},adv:['tapIcon'],cap:'Saved after all. Tap the icon to open her chat full screen.'},
+  {st:{screen:'web',browser:false,grab:true,open:true,msgs:M(BASE,MOVED,HI,SAVE,NUDGE)},cap:'Full screen, claim binder pulled down. Same chat, same binder, now one tap away.'}],
+ e2:[{st:{screen:'newp'},adv:['npSend'],cap:'What if Mary gets a new phone? She opens Cedric’s link (or claimtract.com) and types the phone number Cedric has for her. Tap “Text me a code”.'},
+  {st:{screen:'newp',code:true},adv:['npOpen'],back:['npBack'],cap:'A 6-number code comes by text. She types it in. Tap “Open my claim binder”.'},
+  {st:{screen:'web',browser:true,grab:true,open:true,msgs:M(BASE,MOVED,HI,SAVE,OPENED,NEWP)},cap:'Her claim binder is back with every message, photo and letter. In the chat behind it, Esther welcomes her back and asks her to save it to the new phone’s home screen.'}],
+ e3:[{st:{screen:'web',browser:false,grab:true,signCard:true,msgs:M(BASE,MOVED,HI,SAVE,OPENED,LETTER)},adv:['tapSign'],cap:'The signing moment. Cedric sends the letter of representation to Mary’s claim binder. Tap “Read and sign”.'},
+  {st:{screen:'sign'},adv:['signed'],back:['signX'],next:{screen:'sign',inked:true},cap:'Mary reads Cedric’s letter, checks her name and signs with her finger. The story box is checked, and she can uncheck it. Sign in the white box and tap Sign (or tap Next).'},
+  {st:{screen:'web',browser:false,grab:true,signed:true,msgs:M(BASE,MOVED,HI,SAVE,OPENED,LETTER,SIGNED)},cap:'Signed. Esther hands Mary to Sophia, one line each, once. From here on Sophia helps her with the claim.'},
+  {st:{screen:'web',browser:false,grab:true,signed:true,open:true,msgs:M(BASE,MOVED,HI,SAVE,OPENED,LETTER,SIGNED)},cap:'The signed copy is locked in her claim binder, under Documents, and Cedric has the same copy.'}]
+};
+var trk='s1',step=0,phone='a',mReady=false,aReady=false,moved=false;
+
+/* ---------- left: the adjuster's real app, open on Mary's conversation */
+function aw(){try{return ifA.contentWindow}catch(x){return null}}
+function guard(w){if(!w||w.__hog)return;w.__hog=1;var d=w.document;
+ function say(){try{w.__ct&&w.__ct.toast&&w.__ct.toast('Sample only','In your own system this goes out for real.')}catch(x){}}
+ w.open=function(){say();return null};
+ try{Object.defineProperty(w.navigator,'share',{configurable:true,value:function(){say();return Promise.resolve()}})}catch(x){}
+ var of=w.fetch&&w.fetch.bind(w);if(of)w.fetch=function(u,o){var m=String((o&&o.method)||(u&&u.method)||'GET').toUpperCase();if(m!=='GET'&&m!=='HEAD'){return Promise.resolve(new w.Response(JSON.stringify({ok:false,preview:true}),{status:200,headers:{'Content-Type':'application/json'}}))}return of(u,o)};
+ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^#|^javascript:/i.test(h))return;var u;try{u=new URL(h,w.location.href)}catch(x){return}
+  if(u.origin!==w.location.origin||a.target==='_blank'||!/^\/free\/app\//.test(u.pathname)){e.preventDefault();e.stopImmediatePropagation();say()}},true);
+ d.addEventListener('submit',function(e){e.preventDefault()},true)}
+function openMary(){var w=aw();if(!w||!w.__ct)return;try{w.__ctTapped=1;var tg=w.document.getElementById('tapgo');if(tg)tg.remove();var sp=w.document.getElementById('spl');if(sp){sp.classList.add('off');sp.style.display='none'}}catch(x){}try{w.__ct.tab('home');w.__ct.go('messages')}catch(x){}
+ var n=0,iv=setInterval(function(){var el=w.document.querySelector('[data-msopen="m1"]');if(el||++n>40){clearInterval(iv);if(el)el.click()}},100)}
+function loadA(){aReady=false;moved=false;try{localStorage.setItem('ct_spl_done',String(Date.now()))}catch(x){}ifA.src='/free/app/?demo=1&tap=1&ho='+Date.now() /* tap=1: no intro plays by itself; its tap-to-start cover is lifted in openMary */}
+ifA.addEventListener('load',function(){if(ifA.getAttribute('src')==='about:blank')return;var w=aw();if(!w)return;guard(w);var n=0,iv=setInterval(function(){n++;if((w.__ct&&w.__ct.go)||n>80){clearInterval(iv);aReady=true;setTimeout(openMary,300)}},100)});
+function tapMove(){var w=aw(),b=null;try{b=w&&w.document.querySelector('[data-msclient="m1"]')}catch(x){}if(b){b.click();return true}return false}
+
+/* ---------- right: Mary's phone */
+function mw(){try{return ifM.contentWindow}catch(x){return null}}
+ifM.src='mary.html';
+
+/* ---------- moving through the steps */
+function cur(){return T[trk][step]}
+function paint(){var s=cur(),L=T[trk].length;
+ $('cnum').textContent=({s1:'Story 1',s2:'Story 2',e1:'What if: she never saves it',e2:'What if: a new phone',e3:'What if: she signs'})[trk]+' · Step '+(step+1)+' of '+L;
+ $('ctx').textContent=s.cap;
+ $('hearw').innerHTML=s.hear?'<button type="button" class="hear" id="hear"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Hear Esther say hello</button> <span style="font-size:12.5px;color:#5B6472">Only her first sentence is recorded so far.</span>':'';
+ $('bk').disabled=step===0;$('nx').textContent=step===L-1?'Done':'Next';
+ $('dots').innerHTML=T[trk].map(function(_,i){return '<i class="'+(i===step?'on':'')+'"></i>'}).join('');
+ [].forEach.call(document.querySelectorAll('#trk button'),function(b){b.classList.toggle('on',b.dataset.t===trk||(b.dataset.t==='wi'&&!$('wi').hidden))});
+ [].forEach.call(document.querySelectorAll('#wi button'),function(b){b.classList.toggle('on',b.dataset.t===trk)});
+ var w=mw();if(mReady&&w&&w.mary)w.mary.set(s.st);
+ fit()}
+function go(i){var L=T[trk].length;step=Math.max(0,Math.min(L-1,i));paint()}
+function next(){var s=cur();
+ if(s.wait&&!moved){if(tapMove())return;}
+ if(step===T[trk].length-1){$('wi').hidden=false;flash(trk==='s1'||trk==='s2'?'That’s the whole hand-off. Try a What if above.':'Pick another What if, or a story above.');paint();return}
+ if(s.next){var w=mw();if(w&&w.mary)w.mary.set(s.next);setTimeout(function(){go(step+1)},450);return}
+ go(step+1)}
+function pick(t){trk=t;step=0;if((t==='s1'||t==='s2')&&moved){loadA()}if(t!=='s1'&&t!=='s2')show('m');paint()}
+$('nx').onclick=next;$('bk').onclick=function(){go(step-1)};
+$('so').onclick=function(){loadA();step=0;paint();show('a')};
+$('trk').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.t==='wi'){$('wi').hidden=!$('wi').hidden;paint();return}pick(b.dataset.t)});
+$('wi').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.dataset.t)});
+$('hearw').addEventListener('click',function(e){if(e.target.closest('#hear'))hear()});
+
+/* Esther's real voice: "Hi, I'm Esther, Cedric's assistant." from her recorded lines (assets/card/esther.mp4, the card page's sprite) */
+var au=null;
+function hear(){var b=$('hear');if(!b)return;if(!au){au=new Audio('/assets/card/esther.mp4');au.preload='auto'}
+ var A=464.609,D=2.12;b.textContent='Playing...';
+ function play(){try{au.currentTime=A}catch(x){}au.play().then(function(){setTimeout(function(){au.pause();var h=$('hear');if(h)h.innerHTML='Hear it again'},D*1000+150)}).catch(function(){var h=$('hear');if(h)h.textContent='Tap again to play'})}
+ if(au.readyState>=1)play();else{au.addEventListener('loadedmetadata',play,{once:true});au.load()}}
+
+/* messages from the two phones */
+addEventListener('message',function(e){if(e.origin!==location.origin)return;var d=e.data||{};
+ if(d.ct==='moved-to-client'&&d.id==='m1'){moved=true;if((trk==='s1'||trk==='s2')&&step===0){flash('Mary was moved to Clients');go(1);if(!wide())setTimeout(function(){show('m')},900)}return}
+ if(!d.ho)return;
+ if(d.ho==='ready'){mReady=true;paint();return}
+ var s=cur();
+ if(d.ho==='cancelSheet'){trk='e1';step=0;$('wi').hidden=false;paint();return}
+ if(s.adv&&s.adv.indexOf(d.ho)>=0){go(step+1);return}
+ if(s.back&&s.back.indexOf(d.ho)>=0){go(step-1);return}
+ var w=mw();if(w&&w.mary)w.mary.toast('In this sample, tap Next below the phones to go on.')});
+function flash(t){if(!t)return;var f=$('frM').querySelector('.sc'),el=document.createElement('div');el.className='flash';el.textContent=t;f.appendChild(el);setTimeout(function(){el.remove()},2700)}
+
+/* phones: show one at a time */
+function show(p){phone=p;$('colA').classList.toggle('off',p!=='a');$('colM').classList.toggle('off',p!=='m');[].forEach.call(document.querySelectorAll('#mtog button'),function(b){b.classList.toggle('on',b.dataset.p===p)});fit()}
+$('mtog').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.p)});
+
+/* fit both phones to the room the page leaves them (same scaling as the tour on /scratch/v/9/) */
+function fit(){var st=$('stage'),sw=st.clientWidth-20,sh=st.clientHeight-4;
+ [[ifA,$('frA'),$('colA')],[ifM,$('frM'),$('colM')]].forEach(function(x){var f=x[0],fr=x[1],col=x[2],w,h;
+  if(wide()){var lb=col.querySelector('.lbl'),ih=Math.max(300,Math.min(780,sh-(lb.offsetHeight||30)-6-20));w=Math.round(ih*390/844);var maxw=Math.floor((sw-44)/2)-20;if(w>maxw){w=maxw;ih=Math.round(w*844/390)}h=ih}
+  else{w=Math.min(sw,440);h=Math.max(200,sh-2)}
+  fr.style.width=w+'px';fr.style.height=h+'px';var k=w/390;f.style.transform='scale('+k.toFixed(4)+')';f.style.height=Math.ceil(h/k)+'px'})}
+addEventListener('resize',fit);
+show(wide()?'a':'a');loadA();paint();
+})();
+</script>
+</body>
+</html>

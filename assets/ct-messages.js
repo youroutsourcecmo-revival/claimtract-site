@@ -255,6 +255,8 @@
     h += '<div class="mti"><input id="mti" placeholder="Message ' + esc(t.name.split(' ')[0]) + '" autocomplete="off"><button class="cta" data-mssend="' + esc(t.id) + '">Send</button></div>';
     return h;
   }
+  /* Dec 11: tells a page that shows the app inside it (the client hand-off viewer, /scratch/handoff/) that this person just moved to Clients. Nothing else listens. */
+  function movedHook(x) { var d = { id: x.id, name: x.name }; try { window.dispatchEvent(new CustomEvent('ct:moved-to-client', { detail: d })); } catch (e) {} try { if (window.parent !== window) window.parent.postMessage({ ct: 'moved-to-client', id: d.id, name: d.name }, location.origin); } catch (e) {} }
   function refresh() { var el = (C.cur && document.querySelector('.view[data-v="' + C.cur() + '"] #tnpv')) || document.getElementById('tnpv'); if (!el || !C.cur) return; if (C.cur() === 'messages') el.innerHTML = view(); else if (C.cur() === 'thread') { el.innerHTML = tviewS(); var c = el.querySelector('.mtc'); if (c) { c.scrollTop = c.scrollHeight; var pb = estB === 'chat' && c.querySelector('.ctbec.pul'); if (pb) estInView(pb.closest('.mtn') || pb); } estMount(el); } }
 
   /* Messages tab badge (Ezekiel Dec 9): a count of unread homeowner conversations on the Messages icon, on every screen. */
@@ -461,8 +463,8 @@
     if (t.dataset.msopen) { binTab = 0; open = t.dataset.msopen; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; return C.go('thread'); }
     if (t.dataset.msclient) {
       var x = list.filter(function (y) { return y.id === t.dataset.msclient; })[0]; if (!x) return;
-      if (!real()) { x.kind = 'client'; return refresh(); }
-      raw('POST', '/api/app/messages/' + encodeURIComponent(x.id) + '/client', { signed: true }).then(function (j) { if (j.ok) { x.kind = 'client'; note = ''; } else note = j._s === 403 ? 'That isn\'t switched on for your account yet.' : 'That didn\'t save. Try again.'; refresh(); });
+      if (!real()) { x.kind = 'client'; movedHook(x); return refresh(); }
+      raw('POST', '/api/app/messages/' + encodeURIComponent(x.id) + '/client', { signed: true }).then(function (j) { if (j.ok) { x.kind = 'client'; note = ''; movedHook(x); } else note = j._s === 403 ? 'That isn\'t switched on for your account yet.' : 'That didn\'t save. Try again.'; refresh(); });
       return;
     }
     if (t.dataset.mpick) { e.stopPropagation(); if (pickDone) return; var k = t.dataset.mpick; pickSel[k] = !pickSel[k]; return refresh(); }

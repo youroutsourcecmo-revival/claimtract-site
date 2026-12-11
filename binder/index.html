@@ -172,7 +172,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  window.addEventListener('resize',size);
 
  /* ---------- claim tabs: only claims this phone has already opened with their own links, same adjuster */
- function claims(){if(SAMPLE)return [{c:'sample',title:'Roof leak'},{c:'sample-kit',title:'Kitchen water'},{c:'sample-ac',title:'A/C'}];var list=[];try{list=JSON.parse(localStorage.getItem('ct_cbs')||'[]')}catch(e){}if(!Array.isArray(list))list=[];
+ function claims(){if(SAMPLE)return Object.keys(SCL).map(function(c){return {c:c,title:SCL[c].title}});var list=[];try{list=JSON.parse(localStorage.getItem('ct_cbs')||'[]')}catch(e){}if(!Array.isArray(list))list=[];
   var me={c:C,k:K,title:D.claim.title,adj:D.adjuster.slug},i=list.map(function(x){return x&&x.c}).indexOf(C);if(i<0)list.push(me);else list[i]=me;
   list=list.filter(Boolean).slice(-8);try{localStorage.setItem('ct_cbs',JSON.stringify(list));localStorage.setItem('ct_cb',JSON.stringify({c:C,k:K}))}catch(e){}
   return list.filter(function(x){return x.adj===D.adjuster.slug})}
@@ -285,6 +285,8 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
     in-app call as the Call button; the flag comes off the address so a reload never calls again. Sample: the Call button's sample note. */
  (function(){var dq=Q.get('dial');if(!dq)return;try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]dial=[^&]*/,'').replace(/^&/,'?')+location.hash)}catch(e){}
   var n=0,t=setInterval(function(){if(++n>60)return clearInterval(t);if(!D||(!SAMPLE&&!window.CTRTC))return;clearInterval(t);dial(dq==='video')},250)})();
+ /* Dec 11, sample only: lets the client hand-off viewer (/scratch/handoff/) swap in its own sample homeowner and open or close the binder. A real claim binder never has this. */
+ if(SAMPLE)window.ctBinderSample={data:function(){return {D:SD,S:SS,CL:SCL}},redraw:function(){SCUR=SCL[SCUR]?SCUR:Object.keys(SCL)[0];SD.claim=SCL[SCUR]||SD.claim;drawn='';paintTabs();return load()},open:function(on){show(!!on)}};
  load();setInterval(function(){if(!document.hidden&&!rec)load()},12000);
 })();
 </script>

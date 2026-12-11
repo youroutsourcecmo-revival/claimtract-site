@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Mary's phone inside the client hand-off viewer (/scratch/handoff/). Sample only: nothing is sent or saved.
+     Her chat and claim binder are the real homeowner binder page (/binder/?c=sample) with the viewer's sample story put in.
+     The save-to-home-screen sheet is the real assets/ct-install.js. The lock screen, the Messages app, the home screen,
+     the new-phone screen and her signing screen are drawn here (none of those exist on her side of the app yet). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mary's phone</title>
+<script src="/assets/ct-install.js?v=2" data-title="Save Cedric to your home screen" data-sub="Keep your adjuster one tap away." defer></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#F2F5F7;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column}
+.sb{flex:none;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:600 14px/1 -apple-system,Inter,sans-serif;color:#fff;position:relative;z-index:5}
+.sb.dk{color:#111}
+.sb i{display:inline-flex;gap:5px;align-items:center}
+.scr{position:absolute;inset:30px 0 0;display:flex;flex-direction:column}
+.scr.full{inset:0}
+/* lock screen */
+#lock{background:linear-gradient(160deg,#1E3A5F 0%,#0F766E 55%,#0B1F2A 100%);inset:0;padding-top:30px;align-items:center}
+.lkt{margin-top:56px;font:700 76px/1 -apple-system,Inter,sans-serif;letter-spacing:-2px}
+.lkd{margin-top:8px;font:600 17px/1.2 -apple-system,Inter,sans-serif;opacity:.9}
+.nt{width:calc(100% - 24px);margin-top:28px;display:flex;gap:10px;align-items:flex-start;text-align:left;border:0;border-radius:20px;padding:12px 14px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;animation:ntin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes ntin{from{transform:translateY(-30px);opacity:0}}
+.nt .ic{flex:none;width:38px;height:38px;border-radius:9px;background:#34C759;display:grid;place-items:center}
+.nt div{flex:1;min-width:0}
+.nt b{display:flex;justify-content:space-between;font-size:15px}.nt b small{font-weight:400;opacity:.8;font-size:13px}
+.nt p{font-size:15px;line-height:1.3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lkw{margin-top:28px;font-size:14px;opacity:.75;text-align:center;padding:0 30px;line-height:1.4}
+.lkh{position:absolute;bottom:10px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff;opacity:.9}
+/* Messages app */
+#sms{background:#fff;color:#111}
+.smh{flex:none;display:grid;grid-template-columns:60px 1fr 60px;align-items:center;padding:4px 6px 8px;border-bottom:1px solid #E5E5EA;background:#F7F7F9}
+.smh button{border:0;background:none;color:#007AFF;font-size:17px;height:44px;display:flex;align-items:center;gap:2px;padding:0 6px}
+.smw{display:flex;flex-direction:column;align-items:center;gap:3px}
+.smw span{width:44px;height:44px;border-radius:50%;background:center/cover url(/assets/cedric-headshot.jpg) #C7C7CC}
+.smw b{font-size:12px;font-weight:500}
+.smb{flex:1;min-height:0;overflow-y:auto;padding:12px 12px;display:flex;flex-direction:column;gap:6px}
+.smd{align-self:center;font-size:12px;color:#8E8E93;margin:6px 0}
+.bb{align-self:flex-start;max-width:78%;background:#E9E9EB;color:#111;border-radius:18px;padding:8px 12px;font-size:16px;line-height:1.3}
+.bb a{color:#007AFF;text-decoration:underline;word-break:break-all;cursor:pointer}
+.lp{align-self:flex-start;width:78%;border-radius:16px;overflow:hidden;background:#E9E9EB;border:0;text-align:left;color:#111;padding:0}
+.lp i{display:block;height:92px;background:#000 center/cover url(/assets/claimphotos/ceiling.jpg)}
+.lp b{display:block;padding:8px 12px 0;font-size:14px}.lp small{display:block;padding:0 12px 10px;font-size:13px;color:#6B6B70}
+.smi{flex:none;display:flex;gap:8px;align-items:center;padding:8px 10px 18px;border-top:1px solid #E5E5EA}
+.smi span{flex:1;height:36px;border:1px solid #C7C7CC;border-radius:18px;padding:0 14px;display:flex;align-items:center;color:#8E8E93;font-size:16px}
+/* browser bar + the real binder */
+#web{background:#000}
+.ab{flex:none;display:flex;align-items:center;gap:8px;padding:4px 10px 8px;background:#1C1C1E}
+.ab span{flex:1;min-width:0;height:36px;border-radius:12px;background:#2C2C2E;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;color:#E5E5EA}
+.ab button{flex:none;border:0;background:none;color:#0A84FF;font-size:15px;height:36px;padding:0 4px}
+#bfr{flex:1;min-height:0;width:100%;border:0;background:#000;display:block}
+/* home screen */
+#home{inset:0;padding-top:30px;background:linear-gradient(200deg,#3B2F63 0%,#1E3A5F 50%,#0F766E 100%)}
+.hg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px;padding:26px 18px 0}
+.ap{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:#fff;font-size:12px;min-width:0}
+.ap i{display:block;width:62px;height:62px;border-radius:15px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ap em{font-style:normal;max-width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap.me i{background:#fff center/cover url(/apple-touch-icon.png);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,196,81,.9)}50%{box-shadow:0 0 0 10px rgba(245,196,81,0)}}
+.ap.me i.new{animation:drop .5s cubic-bezier(.2,.8,.2,1),pulse 1.6s ease-in-out .5s infinite}
+@keyframes drop{from{transform:scale(.2);opacity:0}}
+.hdock{position:absolute;left:12px;right:12px;bottom:22px;height:86px;border-radius:28px;background:rgba(255,255,255,.2);display:flex;justify-content:space-around;align-items:center}
+.hdock i{display:block;width:58px;height:58px;border-radius:14px}
+.hint{margin:26px 22px 0;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.35);font-size:14px;line-height:1.4;text-align:center}
+/* new phone: get her binder back */
+#newp{background:#000;color:#F2F5F7}
+.np{flex:1;min-height:0;overflow-y:auto;padding:22px 20px;display:flex;flex-direction:column;gap:12px}
+.np img{width:60px;height:60px;border-radius:50%;object-fit:cover;align-self:center}
+.np h1{font-size:21px;text-align:center;line-height:1.25}
+.np p{font-size:15px;line-height:1.45;color:#B8C2CC;text-align:center}
+.np label{font:700 13px Inter,sans-serif;color:#B8C2CC}
+.np input{height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.1);color:#F2F5F7;font:600 18px Inter,sans-serif;padding:0 14px;width:100%}
+.np .cd{display:flex;gap:8px;justify-content:center}.np .cd input{width:44px;text-align:center;padding:0}
+.np .go{height:48px;border:0;border-radius:24px;background:#0F766E;color:#fff;font:700 16px Inter,sans-serif}
+.np .lk{border:0;background:none;color:#7FF0DC;font:700 14px Inter,sans-serif;min-height:44px}
+/* her signing screen (same look as the adjuster's sign screen in assets/ct-paperwork.js) */
+#sign{background:#0B0D10;color:#E9EDEF;inset:30px 0 0}
+.ppwfh{flex:none;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 4px;border-bottom:1px solid #2A2E35}.ppwfh div{flex:1;min-width:0}.ppwfh b{display:block;font:700 15px Inter,system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ppwfh small{display:block;font-size:13px;color:#A9AEB7}
+.ppwxb{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font:400 28px/1 Inter,system-ui}
+.ppwfb{flex:1;min-height:0;overflow-y:auto;padding:10px 12px}
+.ppwpg{background:#fff;color:#15171C;border-radius:8px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.25);margin-bottom:12px}
+.ppwpgh{display:flex;align-items:center;gap:6px;margin-bottom:8px}.ppwpgh b{flex:1;font-size:14px}.ppwpgh small{font-size:13px;color:#5F646D}.ppwpg p{font-size:13px;line-height:1.45;color:#5F646D;margin:0 0 10px}
+.ppwpg i{display:block;height:7px;border-radius:4px;background:#E7E5DF;margin:9px 0}.ppwpg i.s{width:62%}
+.ppwlbl{display:block;font:700 13px Inter,system-ui;margin:0 0 6px}
+.ppwin{width:100%;height:44px;border-radius:10px;border:1px solid #3A3F45;background:#15181C;color:#E9EDEF;font:600 15px Inter,sans-serif;padding:0 12px;margin-bottom:10px}
+.ppwpadh{display:flex;align-items:center;justify-content:space-between;font:700 13px Inter,system-ui}.ppwclr{min-height:44px;min-width:56px;border:0;background:none;color:#F5A524;font:700 13px Inter,system-ui}
+.ppwpad{display:block;width:100%;height:140px;border:2px dashed #B9B5AA;border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+.stry{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:13px;line-height:1.4;color:#C9CED6}.stry input{width:22px;height:22px;flex:none;accent-color:#0F766E;margin-top:1px}
+.ppwff{flex:none;display:flex;gap:8px;padding:8px 12px 14px;border-top:1px solid #2A2E35}
+.ppwff button{flex:1;min-height:44px;border-radius:12px;font:700 14px Inter,system-ui}
+.ppwcan{border:1px solid #3A3F45;background:transparent;color:inherit}
+.ppwgo{flex:1.4!important;border:0;background:#F5A524;color:#111}
+.sgn{flex:none;margin:0 12px 8px;font-size:13px;color:#FDBA74;min-height:18px}
+/* a letter waiting for her signature (new: her binder has no signing card yet) */
+.sc{position:absolute;left:10px;right:10px;bottom:62px;z-index:4;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid rgba(245,165,36,.6);border-radius:16px;padding:10px 12px;background:rgba(30,24,12,.92);color:#F2F5F7;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:ntin .4s}
+.sc span{flex:1;min-width:0}.sc b{display:block;font-size:15px}.sc small{display:block;font-size:13px;color:#D8C9A8;margin-top:2px}
+.sc em{flex:none;font-style:normal;font-weight:800;font-size:14px;background:#F5A524;color:#111;border-radius:999px;padding:9px 14px}
+/* the one-line toast inside her phone */
+#toast{position:absolute;left:12px;right:12px;bottom:84px;z-index:50;background:rgba(20,22,26,.94);color:#fff;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+<div class="ph">
+ <div class="sb" id="sb"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.5" y="2.5" width="17" height="7" rx="1.5" fill="currentColor"/><path d="M24.5 4v4" stroke-width="2"/></svg></i></div>
+
+ <section class="scr" id="lock" hidden>
+  <div class="lkt">9:41</div><div class="lkd" id="lkd">Thursday</div>
+  <button type="button" class="nt" id="ntf" hidden data-ev="tapNote"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.6 21l4.2-2.2c1 .3 2.1.4 3.2.4 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span><div><b>Cedric Moore <small>now</small></b><p>Hi Mary, it's Cedric Moore. I'm taking your claim. Here's your claim binder, where you and I talk from now on.</p></div></button>
+  <p class="lkw" id="lkw">Mary's phone is in her pocket. Nothing yet.</p>
+  <i class="lkh"></i>
+ </section>
+
+ <section class="scr" id="sms" hidden>
+  <div class="smh"><button type="button" data-ev="smsBack" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"/></svg></button><div class="smw"><span></span><b>Cedric Moore &rsaquo;</b></div><span></span></div>
+  <div class="smb">
+   <div class="smd">Text Message<br>Today 9:41 AM</div>
+   <div class="bb">Hi Mary, it's Cedric Moore. I'm taking your claim. Here's your claim binder, where you and I talk from now on. Save it to your home screen when it opens.</div>
+   <button type="button" class="lp" data-ev="tapLink"><i></i><b>Your claim binder</b><small>claimtract.com</small></button>
+   <div class="bb"><a data-ev="tapLink">claimtract.com/binder/mary-collins</a></div>
+  </div>
+  <div class="smi"><span>Text Message</span></div>
+ </section>
+
+ <section class="scr" id="web" hidden>
+  <div class="ab" id="ab"><span><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M2 6V4a4 4 0 0 1 8 0v2h1v8H1V6h1zm2 0h4V4a2 2 0 0 0-4 0v2z"/></svg>claimtract.com</span></div>
+  <iframe id="bfr" title="Mary's chat and claim binder" src="about:blank"></iframe>
+  <button type="button" class="sc" id="signcard" data-ev="tapSign" hidden><span><b>Letter of representation</b><small>From Cedric · read it and sign with your finger</small></span><em>Read and sign</em></button>
+ </section>
+
+ <section class="scr" id="home" hidden>
+  <div class="hg" id="hg"></div>
+  <p class="hint" id="hhint">Tap the new icon. It opens Mary's claim binder full screen, like an app.</p>
+  <div class="hdock"><i style="background:#34C759"></i><i style="background:#0A84FF"></i><i style="background:#FF9F0A"></i><i style="background:#8E8E93"></i></div>
+ </section>
+
+ <section class="scr" id="newp" hidden>
+  <div class="ab"><span><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M2 6V4a4 4 0 0 1 8 0v2h1v8H1V6h1zm2 0h4V4a2 2 0 0 0-4 0v2z"/></svg>claimtract.com</span></div>
+  <div class="np" id="np1">
+   <img src="/assets/cedric-headshot.jpg" alt="">
+   <h1>Open your claim binder</h1>
+   <p>New phone? Type the number Cedric has for you. We'll text you a code, and your claim binder comes right back, every message and photo.</p>
+   <label for="npn">Your phone number</label><input id="npn" inputmode="tel" value="(904) 555-0187" autocomplete="off">
+   <button type="button" class="go" data-ev="npSend">Text me a code</button>
+  </div>
+  <div class="np" id="np2" hidden>
+   <img src="/assets/cedric-headshot.jpg" alt="">
+   <h1>Type the code</h1>
+   <p>We texted a 6-number code to (904) 555-0187.</p>
+   <div class="cd"><input value="4" aria-label="Code number 1"><input value="8" aria-label="Code number 2"><input value="2" aria-label="Code number 3"><input value="9" aria-label="Code number 4"><input value="1" aria-label="Code number 5"><input value="6" aria-label="Code number 6"></div>
+   <button type="button" class="go" data-ev="npOpen">Open my claim binder</button>
+   <button type="button" class="lk" data-ev="npBack">Wrong number? Go back</button>
+  </div>
+ </section>
+
+ <section class="scr" id="sign" hidden>
+  <div class="ppwfh"><button type="button" class="ppwxb" data-ev="signX" aria-label="Close">&times;</button><div><b>Letter of representation</b><small>From Cedric Moore · sign with your finger</small></div></div>
+  <div class="ppwfb">
+   <div class="ppwpg"><div class="ppwpgh"><b>Letter of representation</b><small>Page 1 of 2</small></div><p>Cedric's own letter shows here. This sample page holds no terms.</p><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>
+   <div class="ppwpg"><div class="ppwpgh"><b>Letter of representation</b><small>Page 2 of 2</small></div><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div>
+   <label class="ppwlbl" for="sgnm">Your full name</label><input id="sgnm" class="ppwin" value="Mary Collins" autocomplete="off">
+   <div class="ppwpadh"><span>Sign with your finger</span><button type="button" class="ppwclr" data-ev="signClr">Clear</button></div><canvas class="ppwpad" id="pad" aria-label="Signature box"></canvas>
+   <label class="stry"><input type="checkbox" checked><span>It's okay to use my story, without my name or address, to help other homeowners.</span></label>
+  </div>
+  <p class="sgn" id="sgn" role="status"></p>
+  <div class="ppwff"><button type="button" class="ppwcan" data-ev="signX">Not now</button><button type="button" class="ppwgo" data-ev="signGo">Sign</button></div>
+ </section>
+
+ <div id="toast" hidden></div>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},ST={},bw=null,bReady=false,bq=[],sheetOn=false,progClose=false,KEY='ctInstall:/scratch';
+var DAY=new Date();$('lkd').textContent=DAY.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+function tell(ev,x){try{parent.postMessage({ho:ev,x:x||null},location.origin)}catch(e){}}
+function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},2600)}
+/* home screen icons: plain colored squares stand in for her other apps */
+var APPS=[['#FF3B30','Calendar'],['#FFCC00','Notes'],['#34C759','Maps'],['#5856D6','Podcasts'],['#FF9500','Books'],['#0A84FF','Weather'],['#AF52DE','Photos'],['#8E8E93','Settings']];
+$('hg').innerHTML=APPS.map(function(a){return '<span class="ap"><i style="background:'+a[0]+'"></i><em>'+a[1]+'</em></span>'}).join('')+'<button type="button" class="ap me" data-ev="tapIcon" aria-label="Open My claim binder"><i class="new"></i><em>My claim binder</em></button>';
+
+/* ---------- the real binder page, with the viewer's sample story put in */
+function bLoad(){if(bw)return;var f=$('bfr');f.src='/binder/?c=sample';f.addEventListener('load',function(){var n=0,iv=setInterval(function(){var w;try{w=f.contentWindow}catch(e){}if((w&&w.ctBinderSample)||++n>80){clearInterval(iv);bw=w;bReady=!!(w&&w.ctBinderSample);var q=bq;bq=[];q.forEach(function(fn){fn()})}},100)})}
+function withB(fn){if(bReady)fn();else{bq.push(fn);bLoad()}}
+function iso(daysAgo,h,m){var d=new Date();d.setDate(d.getDate()-daysAgo);d.setHours(h,m,0,0);return d.toISOString()}
+function paintBinder(s){withB(function(){var w=bw,B=w.ctBinderSample.data(),D=B.D,S=B.S,CL=B.CL;
+ Object.keys(CL).forEach(function(k){if(k!=='sample')delete CL[k]});
+ CL.sample={title:'Kitchen ceiling',carrier:'Sample Mutual',number:s.signed?'SM-0000004':'',loss_date:'Dec 9',stands:s.signed?'Letter of representation signed. Cedric opens the claim with Sample Mutual next.':'Cedric took your claim. Inspection Friday, 10 to 12.'};
+ D.name='Mary';D.photos=[{id:'p1',at:iso(2,21,40),who:'homeowner',url:'/assets/claimphotos/ceiling.jpg'}];
+ D.letters=s.signed?[{id:'l1',at:(s.msgs[s.msgs.length-1]||{}).at||iso(0,10,5),who:'adjuster',url:'/free/app/sample-doc.html'}]:[];
+ D.requests=[];D.request=null;D.calls=[];D.items=[];D.voice_notes=[];
+ D.timeline=s.msgs.map(function(m,i){return {id:i+1,who:m.who,kind:m.kind||'msg',text:m.text,ref:m.ref,src:m.src,at:m.at}});
+ S.scans=s.signed?[{id:'l1',label:'Letter of representation, signed',state:'done'}]:[];S.permission={on:true,text:'Cedric may share my story with my name and address taken out.'};
+ var d=w.document,g=d.getElementById('grab');if(g)g.style.display=s.grab?'':'none';
+ var cc=d.getElementById('ctrc');if(cc)cc.style.display='none'; /* the sample's roofing contractors belong to the binder's own roof sample, not Mary's kitchen */
+ w.ctBinderSample.redraw().then(function(){w.ctBinderSample.open(!!s.open);var t=d.getElementById('talk');if(t)t.scrollTop=t.scrollHeight})})}
+
+/* ---------- the save sheet: the real ct-install.js, Esther's note on top */
+function sheet(on,est){if(on){if(sheetOn)return;sheetOn=true;try{window.ctInstall.reset()}catch(e){}var go=function(){if(!window.ctInstall)return setTimeout(go,100);window.ctInstall.open(est);watch()};go()}
+ else if(sheetOn){var x=document.querySelector('[role=dialog] [data-a=x]');if(x){progClose=true;x.click()}sheetOn=false}}
+function watch(){var iv=setInterval(function(){if(document.querySelector('[role=dialog][aria-label]'))return;clearInterval(iv);var was=sheetOn;sheetOn=false;if(progClose){progClose=false;return}if(!was)return;var saved=false;try{saved=localStorage.getItem(KEY)==='saved'}catch(e){}tell(saved?'saved':'cancelSheet')},250)}
+
+/* ---------- signature pad */
+var pad=$('pad'),px=null,ink=false,drawing=false;
+function padSize(){var r=pad.getBoundingClientRect();if(!r.width)return;var k=window.devicePixelRatio||1;pad.width=r.width*k;pad.height=r.height*k;px=pad.getContext('2d');px.setTransform(k,0,0,k,0,0);px.lineWidth=2.6;px.lineCap='round';px.lineJoin='round';px.strokeStyle='#111';ink=false}
+function pt(e){var r=pad.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+pad.addEventListener('pointerdown',function(e){e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(x){}drawing=true;ink=true;var p=pt(e);px.beginPath();px.moveTo(p[0],p[1]);px.lineTo(p[0]+.1,p[1]+.1);px.stroke();$('sgn').textContent=''});
+pad.addEventListener('pointermove',function(e){if(!drawing)return;var p=pt(e);px.lineTo(p[0],p[1]);px.stroke()});
+['pointerup','pointercancel'].forEach(function(t){pad.addEventListener(t,function(){drawing=false})});
+function squiggle(){if(!px)padSize();if(!px)return;var w=pad.getBoundingClientRect().width;px.beginPath();px.moveTo(20,90);for(var i=0;i<=60;i++){var x=20+i*(Math.min(w,300)-40)/60;px.lineTo(x,80-Math.sin(i/4)*22-(i%9)*1.2)}px.stroke();ink=true}
+
+/* ---------- one state at a time, set by the viewer */
+var SCR=['lock','sms','web','home','newp','sign'];
+window.mary={set:function(s){ST=s;
+ SCR.forEach(function(k){$(k).hidden=k!==s.screen});
+ var sb=$('sb');sb.className='sb'+(s.screen==='sms'?' dk':'');sb.style.background=s.screen==='web'&&!s.browser?'#121417':s.screen==='web'||s.screen==='newp'?'#1C1C1E':s.screen==='sign'?'#0B0D10':'transparent';
+ $('ntf').hidden=!s.note;$('lkw').textContent=s.note?'A text just came in. Tap it.':'Mary\'s phone is in her pocket. Nothing yet.';
+ if(s.screen==='web'){$('ab').hidden=!s.browser;$('signcard').hidden=!s.signCard;$('web').classList.toggle('full',false);paintBinder(s)}
+ if(s.screen==='newp'){$('np1').hidden=!!s.code;$('np2').hidden=!s.code}
+ if(s.screen==='sign'){setTimeout(function(){padSize();if(s.inked)squiggle()},30)}
+ if(s.screen==='home'){var i=document.querySelector('.ap.me i');i.classList.remove('new');void i.offsetWidth;i.classList.add('new')}
+ sheet(!!s.sheet,s.est||'');
+ if(s.screen!=='web')bLoad()},
+ toast:toast};
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ev]');if(!t)return;var ev=t.getAttribute('data-ev');
+ if(ev==='signClr'){padSize();return}
+ if(ev==='signGo'){if(!ink){$('sgn').textContent='Sign in the white box with your finger first.';return}tell('signed');return}
+ if(ev==='npSend'){tell('npSend');return}
+ tell(ev)});
+addEventListener('resize',function(){if(ST.screen==='sign')padSize()});
+bLoad();
+tell('ready');
+})();
+</script>
+</body>
+</html>
