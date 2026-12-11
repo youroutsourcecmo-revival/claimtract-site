@@ -1,0 +1,702 @@
+{
+"source": "BlogScoreboard gravity, cleaned",
+"count": 116,
+"seeds": [
+{
+"id": 674983,
+"t": "How does a hail and wind roof insurance claim work in {city}",
+"cities": 343,
+"seen": 1009
+},
+{
+"id": 674982,
+"t": "Will insurance replace electronics damaged in a house fire in {city}",
+"cities": 174,
+"seen": 1842
+},
+{
+"id": 674984,
+"t": "Basement flooded in {city} what do I do first",
+"cities": 160,
+"seen": 739
+},
+{
+"id": 674987,
+"t": "Mold after water damage in {city} how to stop it spreading",
+"cities": 138,
+"seen": 507
+},
+{
+"id": 674985,
+"t": "Mold after storm water damage in {city} what to do",
+"cities": 133,
+"seen": 612
+},
+{
+"id": 674988,
+"t": "What water damage does homeowners insurance not cover in {city}",
+"cities": 129,
+"seen": 412
+},
+{
+"id": 675005,
+"t": "Roof damaged in storm should I tarp it before adjuster comes in {city}",
+"cities": 107,
+"seen": 135
+},
+{
+"id": 674990,
+"t": "Water damage in my house what should I do first in {city}",
+"cities": 106,
+"seen": 346
+},
+{
+"id": 674986,
+"t": "Heavy rain got into my business building who pays for water damage in {city}",
+"cities": 103,
+"seen": 594
+},
+{
+"id": 674993,
+"t": "How fast do I need to act after water damage in {city}",
+"cities": 98,
+"seen": 252
+},
+{
+"id": 674999,
+"t": "Mold growing in carpet after water leak in {city}",
+"cities": 91,
+"seen": 197
+},
+{
+"id": 674992,
+"t": "Power surge damaged equipment in my building is it covered in {city}",
+"cities": 81,
+"seen": 279
+},
+{
+"id": 674991,
+"t": "Hail damage to siding and roof what will insurance cover in {city}",
+"cities": 78,
+"seen": 324
+},
+{
+"id": 675001,
+"t": "Frozen pipe burst water damage in {city} first 48 hours what to do",
+"cities": 76,
+"seen": 171
+},
+{
+"id": 936848,
+"t": "Is There a Deadline to File a Property Insurance Claim in Florida?",
+"cities": 71,
+"seen": 449
+},
+{
+"id": 674994,
+"t": "How to file a hurricane damage claim after the storm in {city}",
+"cities": 71,
+"seen": 244
+},
+{
+"id": 674989,
+"t": "How long do I have to file a property insurance claim in {city}",
+"cities": 70,
+"seen": 398
+},
+{
+"id": 675002,
+"t": "Water damage insurance claim how to get it approved in {city}",
+"cities": 69,
+"seen": 166
+},
+{
+"id": 674997,
+"t": "Mold in attic after roof leak what do I do in {city}",
+"cities": 66,
+"seen": 237
+},
+{
+"id": 674996,
+"t": "How to tell if my roof siding or windows have hail damage in {city}",
+"cities": 65,
+"seen": 240
+},
+{
+"id": 675000,
+"t": "Storm damaged my HVAC unit is it covered in {city}",
+"cities": 64,
+"seen": 187
+},
+{
+"id": 675008,
+"t": "Pipes burst from freezing in {city} what do I do now",
+"cities": 64,
+"seen": 120
+},
+{
+"id": 675013,
+"t": "Carpet smells after water damage in {city} can it be saved",
+"cities": 57,
+"seen": 88
+},
+{
+"id": 675003,
+"t": "Sewage backup in house what happens next in {city}",
+"cities": 54,
+"seen": 157
+},
+{
+"id": 675009,
+"t": "Tree fell on my house how to file insurance claim in {city}",
+"cities": 54,
+"seen": 105
+},
+{
+"id": 675010,
+"t": "What happens after water damage mitigation before rebuild in {city}",
+"cities": 53,
+"seen": 96
+},
+{
+"id": 675020,
+"t": "Water damage on ceiling in {city} who do I call first",
+"cities": 51,
+"seen": 66
+},
+{
+"id": 675006,
+"t": "Storm damaged my electrical system will insurance cover repairs in {city}",
+"cities": 50,
+"seen": 134
+},
+{
+"id": 675007,
+"t": "Roof damaged by wind and hail what do I do in {city}",
+"cities": 49,
+"seen": 127
+},
+{
+"id": 675025,
+"t": "When does insurance pay recoverable depreciation on a roof claim in {city}",
+"cities": 47,
+"seen": 59
+},
+{
+"id": 675011,
+"t": "Pipe burst in my house what should I do first in {city}",
+"cities": 45,
+"seen": 95
+},
+{
+"id": 675016,
+"t": "Water extraction first 24 hours what happens in {city}",
+"cities": 43,
+"seen": 74
+},
+{
+"id": 675017,
+"t": "Can I hire a public adjuster after I already filed a claim in {city}",
+"cities": 43,
+"seen": 70
+},
+{
+"id": 675022,
+"t": "Mold after hurricane water damage will insurance cover it in {city}",
+"cities": 40,
+"seen": 61
+},
+{
+"id": 675019,
+"t": "How to document water damage for an insurance claim in {city}",
+"cities": 38,
+"seen": 67
+},
+{
+"id": 675024,
+"t": "Water damage cleanup checklist for homeowners in {city}",
+"cities": 35,
+"seen": 60
+},
+{
+"id": 675031,
+"t": "Is it safe to go back in my house after a fire in {city}",
+"cities": 35,
+"seen": 48
+},
+{
+"id": 675004,
+"t": "How to protect my hurricane insurance claim from being lowballed in {city}",
+"cities": 34,
+"seen": 136
+},
+{
+"id": 675014,
+"t": "Roof hail damage claim how to get a fair payout in {city}",
+"cities": 33,
+"seen": 86
+},
+{
+"id": 675030,
+"t": "What does a public adjuster do for me in {city}",
+"cities": 33,
+"seen": 52
+},
+{
+"id": 675018,
+"t": "Mistakes to avoid on a business property insurance claim in {city}",
+"cities": 32,
+"seen": 69
+},
+{
+"id": 675021,
+"t": "How to file a roof insurance claim after a storm in {city}",
+"cities": 32,
+"seen": 63
+},
+{
+"id": 675029,
+"t": "How to keep my wind damage claim from being denied in {city}",
+"cities": 32,
+"seen": 54
+},
+{
+"id": 675026,
+"t": "What to do after property damage before calling insurance in {city}",
+"cities": 31,
+"seen": 55
+},
+{
+"id": 675028,
+"t": "Sump pump failed in power outage after windstorm is flooding covered in {city}",
+"cities": 31,
+"seen": 55
+},
+{
+"id": 675032,
+"t": "Flood insurance vs water damage coverage in {city} what is the difference",
+"cities": 30,
+"seen": 48
+},
+{
+"id": 675023,
+"t": "Storm damaged my gutters can I claim it on insurance in {city}",
+"cities": 28,
+"seen": 60
+},
+{
+"id": 675027,
+"t": "ACV vs RCV roof claim in {city} what is the difference",
+"cities": 28,
+"seen": 55
+},
+{
+"id": 675036,
+"t": "Should I hire a public adjuster for my insurance claim in {city}",
+"cities": 28,
+"seen": 40
+},
+{
+"id": 675015,
+"t": "How to file a claim for rain and flood damage at home in {city}",
+"cities": 26,
+"seen": 78
+},
+{
+"id": 936862,
+"t": "Can A Public Adjuster Help With A Business Interruption Insurance Claim",
+"cities": 26,
+"seen": 50
+},
+{
+"id": 675047,
+"t": "What affects the cost of a water damage restoration quote in {city}",
+"cities": 26,
+"seen": 31
+},
+{
+"id": 675049,
+"t": "Water damage in high rise condo who pays in {city}",
+"cities": 26,
+"seen": 30
+},
+{
+"id": 675034,
+"t": "Water damage restoration vs rebuild in {city} what is the difference",
+"cities": 24,
+"seen": 45
+},
+{
+"id": 675041,
+"t": "Sewage backed up in my house is it safe to stay in {city}",
+"cities": 23,
+"seen": 36
+},
+{
+"id": 675042,
+"t": "Smoke vs soot damage what should insurance pay for in {city}",
+"cities": 23,
+"seen": 34
+},
+{
+"id": 936867,
+"t": "Tornado Damage Claims: What Insurance Covers & What It Won\u2019t",
+"cities": 22,
+"seen": 44
+},
+{
+"id": 675054,
+"t": "Smell won't go away after water extraction in {city} what next",
+"cities": 22,
+"seen": 26
+},
+{
+"id": 675058,
+"t": "Corroded pipe leaked and damaged my house is it covered in {city}",
+"cities": 22,
+"seen": 24
+},
+{
+"id": 675037,
+"t": "Does homeowners insurance cover typhoon damage in {city}",
+"cities": 21,
+"seen": 39
+},
+{
+"id": 675040,
+"t": "Who has to fix water damage in my apartment in {city}",
+"cities": 21,
+"seen": 38
+},
+{
+"id": 675043,
+"t": "What does additional living expense coverage pay for after a loss in {city}",
+"cities": 21,
+"seen": 34
+},
+{
+"id": 675048,
+"t": "What happens during water damage restoration step by step in {city}",
+"cities": 21,
+"seen": 31
+},
+{
+"id": 675033,
+"t": "How does a public adjuster get me more money on my claim in {city}",
+"cities": 20,
+"seen": 45
+},
+{
+"id": 675050,
+"t": "Replacement cost vs actual cash value on a home claim in {city}",
+"cities": 20,
+"seen": 27
+},
+{
+"id": 936871,
+"t": "How to protect your vacation home",
+"cities": 20,
+"seen": 27
+},
+{
+"id": 675059,
+"t": "Sudden plumbing leak what do I do first in {city}",
+"cities": 20,
+"seen": 24
+},
+{
+"id": 675060,
+"t": "Water main break damaged my house who is responsible in {city}",
+"cities": 20,
+"seen": 24
+},
+{
+"id": 675063,
+"t": "Can I clean up water damage myself or need a pro in {city}",
+"cities": 20,
+"seen": 23
+},
+{
+"id": 675065,
+"t": "Can wet drywall be saved after water damage in {city}",
+"cities": 20,
+"seen": 22
+},
+{
+"id": 674998,
+"t": "Lightning power surge fried my electronics will insurance pay in {city}",
+"cities": 19,
+"seen": 225
+},
+{
+"id": 675061,
+"t": "Business insurance claim denied what are my options in {city}",
+"cities": 19,
+"seen": 24
+},
+{
+"id": 675069,
+"t": "Air conditioner leaked and caused water damage what do I do in {city}",
+"cities": 19,
+"seen": 20
+},
+{
+"id": 675071,
+"t": "How does a public adjuster figure out what my claim is worth in {city}",
+"cities": 19,
+"seen": 19
+},
+{
+"id": 675038,
+"t": "How much does water damage restoration cost in {city}",
+"cities": 18,
+"seen": 38
+},
+{
+"id": 675039,
+"t": "Supply line leak caused water damage what should I do in {city}",
+"cities": 18,
+"seen": 38
+},
+{
+"id": 675044,
+"t": "How do I prove I owned items lost in a claim in {city}",
+"cities": 18,
+"seen": 33
+},
+{
+"id": 675051,
+"t": "Insurance claim stuck in {city} how does the appraisal process work",
+"cities": 18,
+"seen": 27
+},
+{
+"id": 675052,
+"t": "Water damaged kitchen cabinets dry them or replace them in {city}",
+"cities": 18,
+"seen": 27
+},
+{
+"id": 675062,
+"t": "Hail dented my garage door what do I do in {city}",
+"cities": 18,
+"seen": 23
+},
+{
+"id": 675056,
+"t": "Public adjuster vs insurance adjuster in {city} whose side are they on",
+"cities": 17,
+"seen": 25
+},
+{
+"id": 675057,
+"t": "Basement flooded plumbing what to check in {city}",
+"cities": 17,
+"seen": 25
+},
+{
+"id": 675064,
+"t": "Hailstorm just hit in {city} what should I do right away",
+"cities": 17,
+"seen": 22
+},
+{
+"id": 675067,
+"t": "Can I still use electronics that got wet in a water loss in {city}",
+"cities": 16,
+"seen": 22
+},
+{
+"id": 675075,
+"t": "First steps to take right after water damage at home in {city}",
+"cities": 16,
+"seen": 17
+},
+{
+"id": 675053,
+"t": "What does flood insurance cover in a flooded basement in {city}",
+"cities": 15,
+"seen": 26
+},
+{
+"id": 675066,
+"t": "Signs I need water damage restoration in {city} right now",
+"cities": 15,
+"seen": 22
+},
+{
+"id": 675072,
+"t": "Sewer backup damage do I need an endorsement to claim it in {city}",
+"cities": 15,
+"seen": 19
+},
+{
+"id": 675076,
+"t": "Fireworks damaged my roof what do I do in {city}",
+"cities": 15,
+"seen": 17
+},
+{
+"id": 675079,
+"t": "Will homeowners insurance pay for tree removal in {city}",
+"cities": 15,
+"seen": 16
+},
+{
+"id": 936878,
+"t": "Public Adjuster Insights: Navigating {city}\u2019s Insurance Claim Process",
+"cities": 14,
+"seen": 24
+},
+{
+"id": 675068,
+"t": "How to file a wildfire insurance claim after losing my home in {city}",
+"cities": 14,
+"seen": 21
+},
+{
+"id": 675070,
+"t": "Rebuilding my kitchen after a fire what to expect in {city}",
+"cities": 14,
+"seen": 19
+},
+{
+"id": 675080,
+"t": "Neighbors tree fell in my yard who pays in {city}",
+"cities": 14,
+"seen": 16
+},
+{
+"id": 674995,
+"t": "Storm damage insurance claim how does it work in {city}",
+"cities": 13,
+"seen": 240
+},
+{
+"id": 675035,
+"t": "Basement flooded how fast will mold grow in {city}",
+"cities": 13,
+"seen": 44
+},
+{
+"id": 936879,
+"t": "Would You Like A Little Mold With That Insurance Claim",
+"cities": 13,
+"seen": 19
+},
+{
+"id": 675073,
+"t": "Tornado damaged my house can a public adjuster help in {city}",
+"cities": 13,
+"seen": 18
+},
+{
+"id": 675045,
+"t": "Roof is leaking right now in {city} what do I do",
+"cities": 12,
+"seen": 33
+},
+{
+"id": 936883,
+"t": "What Makes A Good Public Adjusting Firm",
+"cities": 12,
+"seen": 28
+},
+{
+"id": 675074,
+"t": "Condo loss assessment charged to me is it covered in {city}",
+"cities": 12,
+"seen": 18
+},
+{
+"id": 675077,
+"t": "How does structural drying work after water damage in {city}",
+"cities": 12,
+"seen": 16
+},
+{
+"id": 675078,
+"t": "Should I accept the first offer from my insurance company in {city}",
+"cities": 12,
+"seen": 16
+},
+{
+"id": 675082,
+"t": "What should homeowners do right after a hailstorm in {city}",
+"cities": 12,
+"seen": 15
+},
+{
+"id": 675012,
+"t": "Is it worth hiring a public adjuster for my claim in {city}",
+"cities": 11,
+"seen": 94
+},
+{
+"id": 675046,
+"t": "Fire at my business what are the steps to recover in {city}",
+"cities": 11,
+"seen": 33
+},
+{
+"id": 675055,
+"t": "What to expect during fire damage restoration in {city}",
+"cities": 11,
+"seen": 25
+},
+{
+"id": 675081,
+"t": "Mold found during my insurance claim in {city} what now",
+"cities": 11,
+"seen": 15
+},
+{
+"id": 675084,
+"t": "HOA or condo association getting my insurance claim denied in {city}",
+"cities": 11,
+"seen": 13
+},
+{
+"id": 675085,
+"t": "How long does water damage restoration take in {city}",
+"cities": 11,
+"seen": 13
+},
+{
+"id": 675087,
+"t": "Burst pipe claim what will the insurance adjuster look for in {city}",
+"cities": 11,
+"seen": 12
+},
+{
+"id": 675088,
+"t": "How to dispute an underpaid insurance claim in {city}",
+"cities": 11,
+"seen": 12
+},
+{
+"id": 936887,
+"t": "What Happens After the Insurance Inspection on Your Claim",
+"cities": 11,
+"seen": 12
+},
+{
+"id": 936889,
+"t": "Fallen Tree Insurance Claims: How to Handle Fallen Tree Claim Disputes",
+"cities": 11,
+"seen": 12
+},
+{
+"id": 675089,
+"t": "Is it safe to stay home after water or fire damage in {city}",
+"cities": 11,
+"seen": 11
+},
+{
+"id": 675090,
+"t": "Do I need a dehumidifier after water damage in {city}",
+"cities": 11,
+"seen": 11
+}
+]
+}
