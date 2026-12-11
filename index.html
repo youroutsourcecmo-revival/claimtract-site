@@ -1923,8 +1923,23 @@ function fmt(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 function pages(mf){return Math.round(13+587*mf/12)}
 function show(mf){var mi=Math.min(12,Math.floor(mf+1e-6)),p=pages(mf),lo=pages(Math.max(0,mi));B[0].textContent=fmt(Math.round(4*mf));B[1].textContent=fmt(p);if(M)M.textContent=mi;
  for(var i=13;i<N;i++){D[i].className=i<p?(i>=lo&&mf<12?"dn dw":"dn"):""}}
+var vis=false;
+/* Dec 12 (founder): every so often a lit dot pops forward as a tiny article page (titles from Seeds of inspiration), fades in, holds, fades out; up to 2 at a time; they live forever, so nothing "disappears" abruptly */
+var W=S.querySelector(".tyw"),TT=["How does a hail and wind roof claim work?", "Will insurance replace electronics damaged in a house fire?", "Basement flooded. What do I do first?", "Roof damaged in a storm. Should I tarp it before the adjuster comes?", "Water damage in my house. What should I do first?", "Frozen pipe burst. What do I do in the first 48 hours?", "How long do I have to file a property insurance claim?", "Storm damaged my AC unit. Is it covered?", "Carpet smells after water damage. Can it be saved?", "Sewage backed up in the house. Is it safe to stay?", "Tree fell on my house. How do I file a claim?", "Water stain on the ceiling. Who do I call first?", "When does insurance pay recoverable depreciation on a roof?", "Can I hire a public adjuster after I already filed?", "Is it safe to go back in my house after a fire?", "How do I keep my hurricane claim from being lowballed?", "ACV vs. RCV on a roof claim: what's the difference?", "Smoke vs. soot damage: what should insurance pay for?", "Smell won't go away after water extraction. What next?", "Air conditioner leaked and stained the ceiling. What do I do?", "My claim is stuck. How does the appraisal process work?", "Water-damaged kitchen cabinets: dry them or replace them?", "Public adjuster vs. insurance adjuster: whose side are they on?", "Hail dented my garage door. What do I do?", "Should I accept the first offer from my insurance company?", "A pipe burst and the drywall is soaked. Can it be saved?", "Hairline cracks in the stucco after a storm. Is that covered?", "Roof is leaking right now. What do I do?", "How do I prove I owned items lost in a claim?", "How do I dispute an underpaid insurance claim?", "Neighbor's tree fell in my yard. Who pays?", "What does additional living expense pay for after a loss?"],ti=Math.floor(Math.random()*TT.length),pops=[],pt=0;
+function popOne(){if(pops.length>=2)return;var lit=[];D.forEach(function(d,i){if(d.className&&d.className.indexOf("dw")<0&&!d._pop)lit.push(i)});if(!lit.length)return;
+ var wr=W.getBoundingClientRect(),gr=G.getBoundingClientRect(),i,d,r,tries=0;
+ do{i=lit[Math.floor(Math.random()*lit.length)];d=D[i];r=d.getBoundingClientRect();tries++}while(tries<12&&pops.some(function(p){return Math.abs(p._y-(r.top-wr.top))<gr.height*.4}));
+ var c=document.createElement("div");c.className="tya";c.innerHTML='<span class="tyah"><i></i><i></i><i></i></span><b></b><span class="tyal"></span><span class="tyal" style="width:68%"></span>';c.querySelector("b").textContent=TT[ti++%TT.length];W.appendChild(c);
+ var cx=r.left-wr.left+r.width/2,cy=r.top-wr.top+r.height/2,cw=c.offsetWidth,ch=c.offsetHeight,gl=gr.left-wr.left,gw=gr.width;
+ var x=Math.max(gl,Math.min(gl+gw-cw,cx-cw/2)),up=cy-ch-16>gr.top-wr.top-ch*.6,y=up?cy-ch-16:cy+16;
+ c.style.left=x+"px";c.style.top=y+"px";c.classList.add(up?"tyu":"tyb");c.style.setProperty("--ax",(cx-x)+"px");c._y=cy;c._d=d;
+ d._pop=1;d.classList.add("dz");pops.push(c);requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add("in")})});
+ c._t=setTimeout(function(){c.classList.remove("in");d.classList.remove("dz");setTimeout(function(){c.remove();d._pop=0;pops=pops.filter(function(p){return p!==c})},900)},3600)}
+function popLoop(){if(!vis||document.hidden){pt=0;return}popOne();pt=setTimeout(popLoop,1900)}
+function popStart(){if(!pt)pt=setTimeout(popLoop,600)}
+function popStop(){clearTimeout(pt);pt=0;pops.forEach(function(c){clearTimeout(c._t);c._d.classList.remove("dz");c._d._pop=0;c.remove()});pops=[]}
 var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-if(RM){show(12);return}
+if(RM){show(12);new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis&&!pops.length){popOne()}})},{threshold:.25}).observe(S);return}
 var LEAD=500,STEP=700,TOT=LEAD+12*STEP;
 var run=false,raf=0,last=0,el=0,done=false;
 function paint(){var t=el-LEAD;show(t<0?0:Math.min(12,t/STEP))}
@@ -1933,10 +1948,20 @@ function start(){if(run||done)return;run=true;last=0;raf=requestAnimationFrame(f
 function stop(){run=false;cancelAnimationFrame(raf)}
 function reset(){done=false;el=0;show(0)}
 reset();
-var vis=false;new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting&&e.intersectionRatio>=.1;if(e.isIntersecting&&e.intersectionRatio>=.25&&!document.hidden)start();else if(!e.isIntersecting||e.intersectionRatio<.1){stop();if(!e.isIntersecting&&done)reset()}})},{threshold:[0,.1,.25,.5]}).observe(S);
-document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else if(vis)start()});
+new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting&&e.intersectionRatio>=.1;if(e.isIntersecting&&e.intersectionRatio>=.25&&!document.hidden){start();popStart()}else if(!e.isIntersecting||e.intersectionRatio<.1){stop();popStop();if(!e.isIntersecting&&done)reset()}})},{threshold:[0,.1,.25,.5]}).observe(S);
+document.addEventListener("visibilitychange",function(){if(document.hidden){stop();popStop()}else if(vis){start();popStart()}});
 })();</script>
 <style>
+.tyw{position:relative}
+.tyd i.dz{background:#fff!important;transform:scale(1.7)!important;box-shadow:0 0 0 3px rgba(245,196,81,.55),0 0 14px rgba(245,196,81,.8)}
+.tya{position:absolute;z-index:3;width:min(64%,236px);box-sizing:border-box;padding:7px 10px 9px;border-radius:9px;background:#fff;color:#1F2733;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.tya.in{opacity:1;transform:none}
+.tya:after{content:"";position:absolute;left:calc(var(--ax) - 6px);width:12px;height:12px;background:#fff;transform:rotate(45deg)}
+.tya.tyu:after{bottom:-5px}.tya.tyb:after{top:-5px}
+.tyah{display:flex;gap:3px;margin-bottom:5px}.tyah i{display:block;width:5px;height:5px;border-radius:50%;background:#D5DAE1}
+.tya b{display:block;font:800 12px/1.25 Inter,system-ui,sans-serif;margin-bottom:6px}
+.tyal{display:block;height:4px;border-radius:2px;background:#E3E7EC;margin-top:4px;width:100%}
+@media (min-width:900px){.tya b{font-size:13.5px}.tya{padding:9px 12px 11px}}
 .tyd{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;width:100%}
 .tyd i{display:block;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.08);transition:background .3s,transform .3s}
 .tyd i.sd{background:#F5C451}
