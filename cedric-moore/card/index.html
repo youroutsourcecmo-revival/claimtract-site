@@ -394,7 +394,7 @@ Public Adjuster</a>
 <div aria-label="Typing" style="background:#FFFFFF;border:1px solid #E1E6E4;border-radius:14px 14px 14px 4px;padding:11px 13px;display:flex;gap:4px"><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite"></span><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite 0.15s"></span><span style="width:7px;height:7px;border-radius:4px;background:#7A838E;animation:ctDot 1s infinite 0.3s"></span></div>
 </div>
 </sc-if>
-<div style="display:flex;justify-content:flex-end;gap:8px">
+<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px">
 <sc-for list="{{flowOpts}}" as="op" hint-placeholder-count="2">
 <button onClick="{{op.pick}}" style="min-width:72px;min-height:38px;border:1.5px solid {{cP}};background:#FFFFFF;color:{{cPd}};border-radius:19px;font-size:14px;font-weight:700;padding:6px 16px;cursor:pointer;animation:ctIn 0.35s ease both;animation-delay:{{op.d}}">{{op.label}}</button>
 </sc-for>
@@ -672,6 +672,15 @@ const CHK_ASK = ["You said that ever since a storm, you've wondered about your r
 const LIP_DRILL = ['what', 'when', 'done', 'mark', 'photo'];
 const LIP_ASK = { what: 'What happened?', when: 'When did it happen? A rough guess is fine.', done: 'What did you do about it, to stop it or keep it from getting worse? Nothing yet is a fine answer too.', mark: 'Is there still a mark you can see?', photo: 'Can you send me a photo of it?' };
 const LIP_ACK = ['Thank you.', 'Got it.', 'That helps.', 'Thanks for telling me.'];
+/* Door ticket (founder, Dec 11): a homeowner who scanned the adjuster's door ticket lands in this chat (ct-home.js sends {kind:'door'}).
+   The adjuster is up on a roof or in a crawlspace, so no phone tag: Esther takes a few taps (what happened, when), a photo and a phone number,
+   and all of it waits in the adjuster's Live now. Typing works at every step too. */
+const DOOR_HI = "Cedric left this on your door because a lot of homes around here have damage the insurance company should pay for, and most owners never find out. What happened at your house?";
+const DOOR_STEPS = [
+  { k: 'what', o: ['Roof or a leak', 'Water inside', 'Storm damage', 'Something else'] },
+  { k: 'when', t: 'Got it. When did you first notice it? A rough guess is fine.', o: ['This week', 'This month', 'This year', 'Longer ago'] },
+  { k: 'photo', t: 'That helps. Can you send me a photo of it?', o: [] } /* the chat's own photo row: camera, library, Not now (Not now goes on to the phone number) */
+];
 function lipFirst(st) { const said = String(st.said || '').replace(/[.?!\s]+$/, '').trim(); return (said ? 'You said yes to ' + said + '.' : 'You said yes when I asked, "' + String(st.q || '').trim().slice(0, 200) + '"') + ' ' + LIP_ASK.what; }
 const STARTER_LABEL = { roof: 'the 30-second roof check', water: 'the water check', letter: 'the letter check', hidden: "the claims-you-didn't-know-you-had check" };
 const REVEAL = (() => { const m = location.search.match(/[?&]reveal=(\d+)/); return m ? +m[1] : 15; })();
@@ -729,6 +738,7 @@ class Component extends DCLogic {
   hush() { try { this.q = []; clearTimeout(this.stopT); clearInterval(this.watchT); this.spg = (this.spg || 0) + 1; if (this.au) this.au.pause(); if (this.au2) this.au2.pause(); this.playing = false; } catch (e) {} }
   dur(text) { const a = AUD[text]; return a ? a[1] : Math.max(1.5, text.split(' ').length * 0.33); }
   flowGo(key, tk) {
+    if (key === 'contact' && this.door) { this.doorContact(); return; } /* door ticket: phone number, then first name, then done */
     if (key === 'contact') { this.ctStep(); return; } /* after the photo: first name, email, try for Cedric, then last name and phone */
     const node = TREE.nodes[key]; let at = 0;
     this.setState({ flowOpts: [], busy: true, flowEnd: null, want: null });
@@ -896,7 +906,7 @@ class Component extends DCLogic {
       .then((j) => { if (!j || !j.sid) throw 0; go(String(j.sid).slice(0, 80), norm(j.thread || j.messages), j.name, true); })
       .catch(() => { if (!mine()) go(null, [], null, false); });
   }
-  gotPhoto(f) { let u = ''; try { u = URL.createObjectURL(f); } catch (e) {} this.photos = (this.photos || []).concat([f]); this.setState({ want: null, flowEnd: null, flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: '', img: u }]) }); try { if (!CT_DEMO && window.ctSendPhoto) { if (!this.sid) this.sid = ctLiveSid(); window.ctSendPhoto(f, this.sid); } } catch (e) {} if (this.cedIn) ctPost({ ev: 'msg', t: '[Photo sent]' }); else this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue(), true); }
+  gotPhoto(f) { let u = ''; try { u = URL.createObjectURL(f); } catch (e) {} this.photos = (this.photos || []).concat([f]); this.setState({ want: null, flowEnd: null, flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: '', img: u }]) }); try { if (!CT_DEMO && window.ctSendPhoto) { if (!this.sid) this.sid = ctLiveSid(); window.ctSendPhoto(f, this.sid); } } catch (e) {} if (this.cedIn) ctPost({ ev: 'msg', t: '[Photo sent]' }); else if (this.door && this.door.i === 2) { ctPost({ ev: 'msg', t: '[Photo sent]' }); this.hush(); setTimeout(() => this.flowGo('contact'), 400); } /* door ticket: photo in, on to the phone number */ else this.aiTurn((this.picN = (this.picN || 0) + 1) > 1 ? '[Photo ' + this.picN + ' sent]' : '[Photo sent]', () => this.rescue(), true); }
   camPanel(html) {
     const old = document.querySelector('.ctCamP'); if (old) old.remove();
     const b = document.querySelector('[aria-label="Take or send a photo"]'); const row = b && b.parentElement; const foot = row && row.parentElement;
@@ -941,6 +951,8 @@ class Component extends DCLogic {
     if (next === '__ced_no') { const p = this.cedPrev || {}; const line = "No problem. Let's keep going."; this.setState({ flowOpts: [], thread: (this.state.thread || []).concat([{ me: true, t: label }]) }); ctPost({ ev: 'join', yes: 0 });
       setTimeout(() => { this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: line }]), want: p.want || null, wantNext: p.wantNext === undefined ? null : p.wantNext, flowEnd: p.flowEnd || null, flowOpts: p.flowOpts || [] }); this.say(line); ctPost({ ev: 'reply', t: line }); }, 700); return; }
     if (next === '__else') { this.hush(); const line = "Got it. Tell me what's going on, in your own words."; this.setState({ flowOpts: [], line: 'Something else is going on at my home.', thread: (this.state.thread || []).concat([{ me: true, t: label }, { me: false, t: line }]) }); this.say(line); ctPost({ ev: 'reply', t: line }); return; }
+    if (next === '__door:a') { this.doorNext(label); return; }
+    if (next === '__nocam' && this.door) { this.flowPick(label, 'contact'); return; }
     if (next === '__cam') { this.openCam(); return; }
     if (next === '__nocam') { this.setState({ want: null, flowEnd: null, flowOpts: [] }); this.aiTurn('Not right now.', () => this.rescue()); return; }
     if (next === null) { this.aiTurn(label, () => this.rescue()); return; }
@@ -1018,6 +1030,7 @@ class Component extends DCLogic {
   ciEnd() {
     if (this.ciLip === 1) return this.ctReach();
     if (this.ciLip === 2) return this.ctDone();
+    if (this.ciLip === 3) return this.doorDone();
     this.ciRun = false; const v = this.ciOrig; const before = (this.state.thread || []).length;
     const s = this.state;
     if (s.line && this.ai !== false && !s.busy) this.aiTurn(v, () => (s.want || (s.flowOpts || []).some((o) => o[1])) ? this.sendTypedScripted(v) : this.rescue());
@@ -1066,6 +1079,7 @@ class Component extends DCLogic {
     if (this.cedIn) { this.setState({ thread: (this.state.thread || []).concat([{ me: true, t: v }]) }); ctPost({ ev: 'msg', t: v, toCed: 1 }); return; }
     if (this.wantsHuman(v)) { this.askHuman(v); return; }
     if (this.isLater(v) && this.state.want !== 'contact' && this.state.want !== 'text') { this.later(v); return; }
+    if (this.door && this.door.i < 2 && !this.state.busy) { this.doorNext(v); return; }
     if (this.lipD && this.lipD.i < this.lipD.steps.length && !this.state.busy) { this.lipNext(v); return; }
     const s = this.state; const w = s.want;
     if (s.line && this.ai !== false && !s.busy) { this.aiTurn(v, () => (s.want || (s.flowOpts || []).some((o) => o[1])) ? this.sendTypedScripted(v) : this.rescue()); return; }
@@ -1086,6 +1100,26 @@ class Component extends DCLogic {
       setTimeout(() => { if (this.tk === tk) this.setState({ flowTyping: true }); }, 400);
       setTimeout(() => { if (this.tk !== tk) return; this.setState({ flowTyping: false, flowOpts: opts, thread: (this.state.thread || []).concat([{ me: false, t: nudge }]) }); this.say(nudge); }, 1500);
     }
+  }
+  doorNext(v) { const D = this.door; const nx = DOOR_STEPS[++D.i]; this.hush(); const tk = (this.tk = (this.tk || 0) + 1);
+    ctPost({ ev: 'msg', t: v });
+    this.setState({ flowOpts: [], want: null, flowEnd: null, thread: (this.state.thread || []).concat([{ me: true, t: v }]) });
+    if (!nx) return;
+    setTimeout(() => { if (this.tk === tk) this.setState({ flowTyping: true }); }, 300);
+    setTimeout(() => { if (this.tk !== tk) return; const ph = nx.k === 'photo'; const opts = nx.o.map((x) => Array.isArray(x) ? x : [x, '__door:a']);
+      this.setState(Object.assign({ flowTyping: false, flowOpts: opts, thread: (this.state.thread || []).concat([{ me: false, t: nx.t }]) }, ph ? { want: 'photo', wantNext: 'contact', flowEnd: 'camera' } : {})); this.say(nx.t); ctPost({ ev: 'reply', t: nx.t }); }, 1000); }
+  doorContact() {
+    this.door.i = 3; this.ciDone = true; this.ciLip = 3; this.ctLast = ''; this.ctPhone = '';
+    const q = [['phone', "Thank you. What's the best number so Cedric can reach you?"]];
+    if (!this.hoName) q.push(['first', 'And your first name, so Cedric knows who to ask for?']);
+    this.ciQ = q; this.ciRun = true; this.setState({ busy: false, want: null, wantNext: null, flowEnd: null, flowOpts: [] });
+    setTimeout(() => this.ciAsk(), 500);
+  }
+  doorDone() {
+    this.ciRun = false; this.ciLip = 0; const tk = (this.tk = (this.tk || 0) + 1);
+    if (this.ctPhone) ctPost({ ev: 'msg', t: (this.hoName ? this.hoName + ' ' : '') + this.ctPhone, name: this.hoName || '' });
+    const t = (this.hoName ? 'Thank you, ' + this.hoName + '. ' : 'Thank you. ') + "Cedric will see this as soon as they're off the roof" + (this.ctPhone ? ' and will call you at that number.' : '.');
+    setTimeout(() => { if (this.tk !== tk) return; this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: t }]) }); this.say(t); ctPost({ ev: 'reply', t: t }); setTimeout(() => { if (this.tk === tk) this.flowGo('video', tk); }, this.dur(t) * 1000 + 450); }, 450);
   }
   lipNext(v) { const D = this.lipD; const key = D.steps[D.i]; D.i++; if (D.i >= D.steps.length) this.lipD = null; this.hush(); const tk = (this.tk = (this.tk || 0) + 1);
     ctPost({ ev: 'msg', t: v });
@@ -1117,6 +1151,9 @@ class Component extends DCLogic {
     if (!this.rs) { this.rs = true; if (/[?&]resume=1/.test(location.search)) { try { const o = JSON.parse(localStorage.getItem('ct_chat_' + ADJ) || 'null'); if (o && Date.now() - o.at < 86400000) { this.sid = o.sid; CT_LIVE.sid = o.sid; this.ai = o.ai; this.picN = o.picN; this.cedIn = o.cedIn; setTimeout(() => this.setState(Object.assign({ hidden: true }, o.st)), 0); } } catch (e) {} } }
     if (!this.stx) { this.stx = true; this.stSeen = {};
       const apply = (st) => { try { if (!st || !st.q || GUIDE) return; const id = String(st.id || st.q); if (this.stSeen[id]) return; this.stSeen[id] = true; this.starter = st;
+        if (st.kind === 'door') { this.door = { i: 0 }; this.nameAsked = true; this.nameWait = null; this.unlock(); this.hush(); const o0 = DOOR_STEPS[0].o.map((x) => [x, '__door:a']);
+          this.setState({ open: 8, line: 'Cedric left a door ticket at my house.', topicAsk: DOOR_HI, flow: true, hidden: true, chk: [], thread: [], flowOpts: o0, flowEnd: null, flowTyping: false, want: null }); this.say("Hi, I'm Cedric's AI assistant."); this.say(DOOR_HI);
+          ctPost({ ev: 'tap', items: ['Door ticket'] }); ctPost({ ev: 'reply', t: DOOR_HI }); try { document.documentElement.classList.add('ctShow'); } catch (e) {} return; }
         const LIP = st.kind === 'lip'; this.lipD = null; this.lipPhoto = false;
         const q = LIP ? lipFirst(st) : String(st.q).slice(0, 300); const A = st.answers || {}; const bits = []; Object.keys(A).forEach((k) => { const v = A[k]; if (Array.isArray(v)) v.forEach((x) => { if (x) bits.push(String(x)); }); else if (v) bits.push(String(v)); });
         const ASKK = st.kind === 'ask'; /* Dec 11: a Message button or drawer question on the page (ct-home.js ctMessage) */
@@ -1171,11 +1208,11 @@ class Component extends DCLogic {
       lblEven: !ah || rot % 2 === 0, lblOdd: ah && rot % 2 === 1,
       noneOpen: s.open < 0,
       notHidden: !(s.hidden || s.scrolledDown) && s.open < 0, hiddenV: !!(s.hidden || s.scrolledDown) && s.open < 0,
-      preChat: s.open < 0, inChat: s.open >= 0, camChip: s.want === 'photo' && s.wantNext === null && !s.busy, openCamera: () => this.openCam(),
+      preChat: s.open < 0, inChat: s.open >= 0, camChip: s.want === 'photo' && (s.wantNext === null || !!this.door) && !s.busy, openCamera: () => this.openCam(),
       ahSrc: AH_VIDEO.src, ahPoster: AH_VIDEO.poster,
       subOff: !(s.chk || []).length, subOffS: (s.chk || []).length ? 'false' : 'true', subOp: (s.chk || []).length ? '1' : '0.45', subCur: (s.chk || []).length ? 'pointer' : 'default', subChk: () => this.subChk(), laterPre: () => this.later(''),
-      laterChip: !GUIDE && !this.cedIn && s.want === 'photo' && !s.busy, laterGo: () => this.later('Not now'),
-      camLabel: CT_DEVICE === 'phone' ? 'Take a photo' : 'Take or choose a photo', libChip: CT_DEVICE === 'phone' && s.want === 'photo' && s.wantNext === null && !s.busy, openLib: () => this.pickFile(false),
+      laterChip: !GUIDE && !this.cedIn && s.want === 'photo' && !s.busy, laterGo: () => (this.door && this.door.i === 2 ? (ctPost({ ev: 'msg', t: 'No photo yet' }), this.flowPick('Not now', 'contact')) : this.later('Not now')),
+      camLabel: CT_DEVICE === 'phone' ? 'Take a photo' : 'Take or choose a photo', libChip: CT_DEVICE === 'phone' && s.want === 'photo' && (s.wantNext === null || !!this.door) && !s.busy, openLib: () => this.pickFile(false),
       hoChip: CT_DEVICE === 'desktop' && !CT_DEMO && !GUIDE && !this.cedIn && s.want === 'photo' && !s.busy && !(s.thread || []).some((m) => m.ho), hoBar: CT_DEVICE === 'desktop' && !CT_DEMO && !GUIDE && !this.cedIn && !(s.thread || []).some((m) => m.ho), hoGo: () => this.hoOffer(false),
       photoRow: s.want === 'photo' && !s.busy && (s.wantNext === null || !GUIDE || (CT_DEVICE === 'desktop' && !CT_DEMO && !GUIDE && !this.cedIn && !(s.thread || []).some((m) => m.ho))), lic: LIC, genie: !!s.genie,
       credOn: !!s.cred, credOpen: () => this.setState({ cred: true }), credOpenA: (e) => { try { e && e.preventDefault && e.preventDefault(); } catch (x) {} this.setState({ cred: true }); }, credClose: () => this.setState({ cred: false }), credToPa: () => { this.hush(); this.setState({ cred: false, vm: 'pa', vmOut: false }); },
