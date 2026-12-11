@@ -24,7 +24,7 @@ function pulse(){var t=tabEl();if(!t)return;t.classList.remove('gpul');void t.of
 var busy=false;
 /* Dec 9 (founder): inside the sample claim binder (the sample page's Claim binder tile) the photoreal intro never plays; cartoon Esther speaks there instead (ct-messages.js) */
 function inBinder(){try{var f=window.frameElement;return !!(f&&f.title==='Claim binder')}catch(e){return false}}
-function intro(){if(busy||seen()||document.getElementById('sgx'))return;if(inBinder())return;var tb=tabEl();if(tb&&!tb.classList.contains('nup'))return;busy=true;try{sessionStorage.setItem('ct_sx_once','1')}catch(e){}
+function intro(){if(busy||seen()||document.getElementById('sgx'))return;if(inBinder())return;busy=true;/* Dec 12: plays for every plan (the old free-plan gate never matched once plans changed) */try{sessionStorage.setItem('ct_sx_once','1')}catch(e){}
  /* Dec 11 (founder): Esther's "Welcome to your app" plays in the corner toast (ct-esthertoast.js) instead of Sophia's video.
     At her "Watch this" the benefits wall fills the app, and when she's done it folds away and the Sophia tab pulses. */
  /* Dec 12 (founder): Sophia's own welcome, full screen, then the genie (Esther's toast version kept below, switched off) */
