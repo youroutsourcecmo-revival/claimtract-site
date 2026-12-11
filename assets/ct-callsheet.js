@@ -1,3 +1,5 @@
+/* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Call and video from the top of Home (owner approved Dec 11). The phone and video icons on the black board's top row open one compact sheet:
    his people, most recent first. Tap a name and it rings her inside her claim binder, the same way "Call her" / "Video" do in the binder
    (CTOfficeCalls.dial, assets/ct-office-calls.js, on the ct-rtc.js call engine). Someone without a claim binder can't be rung yet: there is no

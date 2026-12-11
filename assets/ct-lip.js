@@ -1,3 +1,5 @@
+/* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* ct-lip.js: "let the sample page be the show" (Ezekiel Dec 8).
    Sample site only (ct-home.js data-sample="1"). On the first scroll movement a slim lip peeks up and stays out for the visit:
    "Every page comes with 3 free posts. See them". Tap = half sheet with Esther on the left and a swipeable carousel of the

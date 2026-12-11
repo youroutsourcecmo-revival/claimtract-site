@@ -1,3 +1,5 @@
+/* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Floating ToonBee Esther (Ezekiel, Dec 9): green-screen cartoon clips keyed live on a canvas, with her voice on top.
    She floats in, says her line once, and leaves. Replaces the HumanBot Esthers one by one.
    ctToonEsther({ clips: ['/a.mp4', '/b.mp4'], voice: '/line.mp3', side: 'left'|'right', host: document, onEnd: fn })

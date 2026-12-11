@@ -1,3 +1,5 @@
+/* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Card sandwich (Ezekiel, Dec 9): every homeowner card plays, in one player, no second page, no gaps:
    1. Esther's opener for that card (/assets/esther/card-<type>.mp4, skipped if the file isn't there),
    2. the adjuster's own piece(s) from the six-piece recorder (ct-intro-pieces.js), back to back,

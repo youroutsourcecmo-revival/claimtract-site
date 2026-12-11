@@ -1,3 +1,5 @@
+/* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Corner Esther: a green-screen clip keyed live on a canvas, standing in the lower-right corner.
    Works on every phone (no alpha-video support needed). Ezekiel 11/29.
    ctEstherClip({src, poster, host, id, onEnd}) -> element; el.stop() removes it. */
