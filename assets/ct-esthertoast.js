@@ -18,8 +18,17 @@
   'use strict';
   if (window.ctEstherToast) return;
 
-  /* video or voice path the page plays today -> the toast that replaces it. Empty until the new voice files are approved. */
+  /* video or voice path the page plays today -> the toast that replaces it (founder approved all six, Dec 11) */
+  var E = '/assets/esther/', TV = '?v=1';
+  function T(n, title) { return { audio: E + n + '.mp3' + TV, vtt: E + n + '.vtt' + TV, title: title }; }
   var TOASTS = {
+    '/assets/toon/esther-late-v2.mp4': T('late-v3', 'Running late'),         /* homeowner running-late card */
+    '/assets/esther/late-v3.mp3': T('late-v3', 'Running late'),
+    '/assets/esther/thanks.mp3': T('thanks', 'Thank you'),                    /* homeowner thank-you card */
+    '/assets/toon/esther-welcome-gs-v2.mp4': T('welcome-video', 'Your welcome video'),   /* app: share card's welcome-video step */
+    '/assets/sophia-tools-v8-sp.mp4': T('welcome-app', 'Welcome to your app'),          /* app intro (ct-genie) + app preview card */
+    '/assets/sophia-found-v2.mp4': T('google-profile', 'Google profile'),               /* app: Get found kit */
+    '/assets/door-avatar-v2.mp4': T('door-pitch', 'Marketing codes')                    /* app: door-ticket lesson */
   };
 
   var FACE = '/assets/toon/esther-head.jpg';
@@ -191,6 +200,7 @@
       if (!ended && o.onClose) try { o.onClose(); } catch (e) {}
     }
     el.stop = function () { finish(false); };
+    el.audio = au;   /* callers that sync things to her words read el.audio.currentTime */
     cur = el.stop;
 
     function setPP() { var p = au.paused; pp.innerHTML = p ? ICON.play : ICON.pause; pp.setAttribute('aria-label', p ? 'Play' : 'Pause'); }

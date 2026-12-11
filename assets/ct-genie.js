@@ -25,6 +25,17 @@ var busy=false;
 /* Dec 9 (founder): inside the sample claim binder (the sample page's Claim binder tile) the photoreal intro never plays; cartoon Esther speaks there instead (ct-messages.js) */
 function inBinder(){try{var f=window.frameElement;return !!(f&&f.title==='Claim binder')}catch(e){return false}}
 function intro(){if(busy||seen()||document.getElementById('sgx'))return;if(inBinder())return;var tb=tabEl();if(tb&&!tb.classList.contains('nup'))return;busy=true;try{sessionStorage.setItem('ct_sx_once','1')}catch(e){}
+ /* Dec 11 (founder): Esther's "Welcome to your app" plays in the corner toast (ct-esthertoast.js) instead of Sophia's video.
+    At her "Watch this" the benefits wall fills the app, and when she's done it folds away and the Sophia tab pulses. */
+ var TT=window.ctEstherToast,ts=TT&&TT.lookup(SRC);if(ts){var g=null,gw=null,te=null,fin=false,
+   wall=function(){if(g||fin)return;g=mk();var h=Math.round(g.A.height-navH()),b=document.createElement('div');b.style.cssText='position:absolute;left:0;right:0;top:0;height:'+h+'px;background:#fff;z-index:0';g.d.insertBefore(b,g.c);
+    var w=document.createElement('div');w.style.cssText='position:absolute;left:0;right:0;top:0;height:'+h+'px;z-index:1;overflow:hidden';g.d.insertBefore(w,g.c);if(window.ctWall){gw=ctWall(w,{behind:1,fill:1,wrap:1,step:400});gw.show()}},
+   end=function(){if(fin)return;fin=true;mark();var rm=function(){if(g&&g.d.parentNode)g.d.remove();busy=false;pulse()};if(gw){try{gw.hide(rm)}catch(e){rm()}setTimeout(rm,1500)}else rm()};
+  te=TT.play({audio:ts.audio,vtt:ts.vtt,title:ts.title,onEnd:end,onClose:end});
+  var au=te&&te.audio;if(!au){busy=false;return}
+  au.addEventListener('timeupdate',function(){if(au.currentTime>=5.9)wall()});
+  try{window.ctLog&&window.ctLog('video_play',{what:'welcome-app toast'})}catch(e){}
+  return}
  var o=mk(),v=document.createElement('video');v.src=SRC;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
  var bar=document.createElement('div');bar.className='gb';bar.innerHTML='<button data-g="snd" style="display:none">Tap for sound</button><button data-g="skip">Skip</button>';o.d.appendChild(bar);
  var raf=null,gone=false,fc=document.createElement('canvas'),fx=fc.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d',{willReadFrequently:true}),W8=null;

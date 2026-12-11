@@ -32,7 +32,7 @@
     fetch(TOON[0], { method: 'HEAD' }).then(function (r) {
       if (!r.ok) return done(false);
       function go() { mark(); window.ctToonEsther({ clips: TOON, voice: MP3, side: 'right', label: 'Welcome to your back office' }); done(true); }
-      if (window.ctToonEsther) go(); else { var sc = document.createElement('script'); sc.src = '/assets/ct-toonesther.js?v=3'; sc.onload = go; sc.onerror = function () { done(false); }; document.head.appendChild(sc); }
+      if (window.ctToonEsther) go(); else { var sc = document.createElement('script'); sc.src = '/assets/ct-toonesther.js?v=4'; sc.onload = go; sc.onerror = function () { done(false); }; document.head.appendChild(sc); }
     }, function () { done(false); });
   }
   function intro(force) {

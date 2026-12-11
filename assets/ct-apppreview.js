@@ -3,9 +3,10 @@
    ctAppPreview.open()      real app on its logo screen + "Tap here"; tap = Sophia video over the app, then the benefits list.
    ctAppPreview.close()     back to the article, scroll position untouched. One sound at a time.
    The sound effect is a short chime made in code (1815: source or make a short one). */
+(function(){try{if(window.ctEstherToast||document.getElementById('cetst-js'))return;var s=document.createElement('script');s.id='cetst-js';s.src='/assets/ct-esthertoast.js?v=2';(document.head||document.documentElement).appendChild(s)}catch(e){}})();
 (function(){
 var VID='/assets/sophia-tools-v8-sp.mp4?v=1',APP='/free/app/?tap=1&id=preview',WALL='/assets/ct-wall.js?v=1210sys',
- AT=6.4 /* s: where the live app starts the same list; her "Watch this" is just before it */;
+ AT=6.4 /* s: where the live app starts the same list; her "Watch this" is just before it (Esther's toast: 5.8 s) */;
 var S=window.ctAppPreview={log:[]},ac=null,osc=[],o=null,v=null,raf=0,mo=null,prevOv='';
 function lg(x){S.log.push(x)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
@@ -48,6 +49,9 @@ var fo=null;
 function lift(d){var w=d.defaultView;Array.prototype.forEach.call(d.querySelectorAll('body *'),function(e){var f=parseFloat(w.getComputedStyle(e).fontSize);if(f&&f<13)e.style.setProperty('font-size','13px','important')})}
 function floorText(fr){try{var d=fr.contentDocument;lift(d);fo=new MutationObserver(function(){lift(d)});fo.observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']})}catch(e){lg('app-unreachable')}}
 function play(){stopChime();var tap=o.querySelector('.apv-tap'),fr=o.querySelector('iframe');tap.remove();appReady(fr);floorText(fr);o.classList.add('dim');
+ /* Dec 11 (founder): Esther's "Welcome to your app" in the corner toast replaces Sophia's video; the list starts at her "Watch this" */
+ var TT=window.ctEstherToast,ts=TT&&TT.lookup(VID);if(ts){o.classList.add('tst');S.te=TT.play({audio:ts.audio,vtt:ts.vtt,title:ts.title,onEnd:function(){S.te=null;lg('toast-ended');runList()},onClose:function(){S.te=null;runList()}});
+  var au=S.te&&S.te.audio;if(au)au.addEventListener('timeupdate',function(){if(au.currentTime>=AT)runList()});else runList();lg('toast-playing');return}
  var c=el('canvas');c.setAttribute('aria-hidden','true');o.appendChild(c);var off=document.createElement('canvas');
  v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=VID;
  v.addEventListener('playing',function(){lg('video-playing')},{once:true});v.addEventListener('timeupdate',function(){if(v&&v.currentTime>=AT)runList()});
@@ -58,5 +62,5 @@ S.open=function(){if(o)return;css();stopChime();lg('open');prevOv=document.docum
  o=el('div','');o.id='apv';o.setAttribute('role','dialog');o.setAttribute('aria-label','Your app');
  o.innerHTML='<iframe title="Your ClaimTract app" src="'+APP+'" tabindex="-1"></iframe><div class="apv-list"></div><button type="button" class="apv-tap">Tap here</button><button type="button" class="apv-x" aria-label="Close">&#10005;</button>';
  document.body.appendChild(o);o.querySelector('.apv-tap').addEventListener('click',play);o.querySelector('.apv-x').addEventListener('click',S.close)};
-S.close=function(){if(!o)return;stopChime();cancelAnimationFrame(raf);if(mo){mo.disconnect();mo=null}if(fo){fo.disconnect();fo=null}if(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}v=null}o.remove();o=null;document.documentElement.style.overflow=prevOv;lg('closed')};
+S.close=function(){if(!o)return;stopChime();if(S.te){var t=S.te;S.te=null;try{t.stop()}catch(e){}}cancelAnimationFrame(raf);if(mo){mo.disconnect();mo=null}if(fo){fo.disconnect();fo=null}if(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}v=null}o.remove();o=null;document.documentElement.style.overflow=prevOv;lg('closed')};
 })();

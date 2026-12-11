@@ -623,7 +623,7 @@ function eeatPlay(k){var x=EEAT.filter(function(y){return y[0]===k})[0],f=EEAT_F
   var dur=0,t0=Date.now();if(k==='t'){var m=new Audio();m.preload='metadata';m.onloadedmetadata=function(){dur=m.duration||0};m.src=vo}
   function go(){var h=window.ctToonEsther({clips:clips,voice:vo,side:'right',label:x[2],onEnd:function(){if(window.__eeatH===h)window.__eeatH=null;
     if(k==='t'&&(!dur||(Date.now()-t0)/1000>=dur-1.5))eeatCard(x,'<p>Want to go deeper? It all comes from Ezekiel Guichard\'s book, written from seventeen years as a Florida public adjuster.</p>',eeatBookBtn())}});window.__eeatH=h}
-  if(window.ctToonEsther)go();else{var sc=document.createElement('script');sc.src='/assets/ct-toonesther.js?v=3';sc.onload=go;document.head.appendChild(sc)}})}
+  if(window.ctToonEsther)go();else{var sc=document.createElement('script');sc.src='/assets/ct-toonesther.js?v=4';sc.onload=go;document.head.appendChild(sc)}})}
 function eeatOpen(k){var x=EEAT.filter(function(y){return y[0]===k})[0];if(!x)return;try{if(typeof track==='function')track('eeat_tap',{k:k})}catch(_){}
  if(tog.xp)return eeatPlay(k);
  var o=eeatCard(x,'<p>'+EEAT_W[k]+'</p>','<button class="go" data-eeap="1">&#9654; Play anyway</button>'+(k==='t'?eeatBookBtn('ghost'):''));o.__k=k}
@@ -1017,7 +1017,7 @@ function ctIntroGate(next){var o=document.getElementById('igate');if(o)o.remove(
  (document.getElementById('app')||document.body).appendChild(o);try{track('intro_gate',{})}catch(_){}
  var inp=o.querySelector('input'),msg=o.querySelector('.m'),yb=o.querySelector('.y');
  var pv=o.querySelector('.av video');pv&&pv.addEventListener('play',function(){var ex=document.getElementById('ctx-welcome');if(ex&&ex.stop)ex.stop();o.classList.remove('esth');try{track('intro_sample_play',{})}catch(_){}});
- (function(){var stage=document.getElementById('app')||document.body;o.classList.add('esth');if(window.ctEstherClip){var e=ctEstherClip({src:'/assets/toon/esther-welcome-gs-v2.mp4?v=2',poster:'/assets/toon/esther-welcome-gs.jpg',host:o,id:'ctx-welcome',bottom:'calc(66px + env(safe-area-inset-bottom))',onEnd:function(){o.classList.remove('esth')}});var x=e.querySelector('.x');x&&x.addEventListener('click',function(){o.classList.remove('esth')});try{track('esther_welcome_play',{})}catch(_){}}})();
+ (function(){var stage=document.getElementById('app')||document.body;o.classList.add('esth');if(window.ctEstherClip){var e=ctEstherClip({src:'/assets/toon/esther-welcome-gs-v2.mp4?v=2',poster:'/assets/toon/esther-welcome-gs.jpg',host:o,id:'ctx-welcome',bottom:'calc(66px + env(safe-area-inset-bottom))',onEnd:function(){o.classList.remove('esth');o.style.paddingBottom=''},onClose:function(){o.classList.remove('esth');o.style.paddingBottom=''}});var x=e.querySelector('.x');if(e.audio){o.style.transition='padding .3s';var er=e.getBoundingClientRect(),gr=o.getBoundingClientRect();if(er.height)o.style.paddingBottom=Math.max(0,Math.round(gr.bottom-er.top+22))+'px'}x&&x.addEventListener('click',function(){o.classList.remove('esth')});try{track('esther_welcome_play',{})}catch(_){}}})();
  o.addEventListener('click',function(e){
   if(e.target.closest('.y')){var fn0='';try{fn0=((typeof fullN==='function'&&fullN())||'').split(' ')[0]}catch(_){}
    var rec=function(){window.ctPrompter.open({scripts:[{t:'Your 5-second hello',words:"Hi, I'm {first}, your public adjuster. I'm looking forward to helping you."}],first:fn0,onDone:function(b,mt){yb.textContent='Saving...';yb.disabled=true;var fd=new FormData();fd.append('video',b,'intro.'+(/mp4/.test(mt)?'mp4':'webm'));
@@ -2182,13 +2182,15 @@ try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/free/app/
   box.addEventListener('click',function(e){var b=e.target.closest('[data-sf]');if(!b)return;e.stopPropagation();if(b.dataset.sf==='mute'){vid.muted=!vid.muted;b.textContent=vid.muted?'Unmute':'Mute'}else stop()})}
  function draw(){var W=vid.videoWidth,H=vid.videoHeight>>1;if(!W||!H)return;if(off.width!==W){off.width=W;off.height=H*2;cv.width=W;cv.height=H}ox.drawImage(vid,0,0);var c=ox.getImageData(0,0,W,H),m=ox.getImageData(0,H,W,H),p=c.data,q=m.data;for(var i=0;i<p.length;i+=4)p[i+3]=q[i];cx.putImageData(c,0,0)}
  function loop(){if(!vid||vid.paused||vid.ended){raf=null;return}try{draw()}catch(e){}raf=requestAnimationFrame(loop)}
- function stop(){var was=box&&box.classList.contains('on');if(vid){try{vid.pause()}catch(e){}}if(box)box.classList.remove('on');if(was){try{localStorage.setItem(K,'1')}catch(e){}}}
- function play(){el();if(!vid){vid=document.createElement('video');vid.src=SRC;vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='auto';vid.style.display='none';box.appendChild(vid);
+ function stop(){if(tst){var t0=tst;tst=null;try{t0.stop()}catch(e){}}var was=box&&box.classList.contains('on');if(vid){try{vid.pause()}catch(e){}}if(box)box.classList.remove('on');if(was){try{localStorage.setItem(K,'1')}catch(e){}}}
+ var tst=null; /* Dec 11 (founder): Esther's voice in the corner toast replaces Sophia's video here (ct-esthertoast.js) */
+ function play(){var T=window.ctEstherToast,sp=T&&T.lookup(SRC);if(sp){stop();tst=T.play({audio:sp.audio,vtt:sp.vtt,title:sp.title,onEnd:function(){tst=null;try{localStorage.setItem(K,'1')}catch(e){}},onClose:function(){tst=null;try{localStorage.setItem(K,'1')}catch(e){}}});return}
+  el();if(!vid){vid=document.createElement('video');vid.src=SRC;vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='auto';vid.style.display='none';box.appendChild(vid);
    vid.addEventListener('playing',function(){box.classList.add('on');if(!raf)loop()});vid.addEventListener('ended',function(){try{localStorage.setItem(K,'1')}catch(e){}setTimeout(function(){box.classList.remove('on')},500)})}
   vid.muted=false;try{vid.currentTime=0}catch(e){}var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){vid.muted=true;var b=box.querySelector('[data-sf=mute]');if(b)b.textContent='Unmute';vid.play().catch(function(){})})}
  window.ctSofiaFound=play;window.ctSofiaFoundStop=stop;
  var _f=V.found;V.found=function(){var h=_f.apply(this,arguments);if(!tog.xp)return h;setTimeout(play,500);
-  var btn='<button class="ghost" onclick="ctSofiaFound()" style="margin:0 0 8px;width:100%">'+I('play',13)+'Sophia explains why this matters (54 s)</button>';var i=h.indexOf('<div class="scr">');return i<0?h:h.slice(0,i+17)+btn+h.slice(i+17)};
+  var btn='<button class="ghost" onclick="ctSofiaFound()" style="margin:0 0 8px;width:100%">'+I('play',13)+(window.ctEstherToast&&ctEstherToast.lookup(SRC)?'Esther explains why this matters (49 s)':'Sophia explains why this matters (54 s)')+'</button>';var i=h.indexOf('<div class="scr">');return i<0?h:h.slice(0,i+17)+btn+h.slice(i+17)};
  document.addEventListener('click',function(e){if(e.target.closest('[data-back],[data-go]')&&!e.target.closest('#sfs'))stop()},true);
 })();
 
@@ -2241,7 +2243,8 @@ function ctQrCards(D){var q=null;try{q=qrcode(0,'M');q.addData(D.url);q.make()}c
 (function(){var VID='/assets/door-lesson-v2.mp4',AV='/assets/door-avatar-v2.mp4',TK_HB='9PscEUzKXkqg',av=null,vv=null,raf=null,cv,cx,off,ox,ended={v:0,a:0};
  function tkUrl(b){if(b==null)b=window.TKB||0;var u=(typeof R!=='undefined'&&R&&ME)?(pageUrl()||'https://claimtract.com/'):'https://claimtract.com/cedric-moore/';return u+(u.indexOf('?')<0?'?':'&')+'s=ticket'+(b>0?'&b='+(b+1):'')}
  function tkQr(b){if(!window.qrcode)return qrSvg(13);try{var q=qrcode(0,'M');q.addData(tkUrl(b));q.make();var n=q.getModuleCount(),d='';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';return '<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><rect width="'+n+'" height="'+n+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>'}catch(e){return qrSvg(13)}}
- function close(){raf=null;try{document.querySelectorAll('#tko .tkv iframe').forEach(function(x){x.remove()})}catch(e){}if(vv){try{vv.pause()}catch(e){}}if(av){try{av.pause()}catch(e){}}var o=document.getElementById('tko');if(o){o.classList.remove('in');setTimeout(function(){o.remove()},400)}vv=av=null}
+ var tst=null; /* Dec 11 (founder): Esther's door-ticket pitch plays in the corner toast instead of the avatar video */
+ function close(){if(tst){var t0=tst;tst=null;try{t0.stop()}catch(e){}}raf=null;try{document.querySelectorAll('#tko .tkv iframe').forEach(function(x){x.remove()})}catch(e){}if(vv){try{vv.pause()}catch(e){}}if(av){try{av.pause()}catch(e){}}var o=document.getElementById('tko');if(o){o.classList.remove('in');setTimeout(function(){o.remove()},400)}vv=av=null}
  function maybeEnd(){var o=document.getElementById('tko');if(!o)return;if(ended.v)o.classList.add('done');if(ended.v||ended.a)o.classList.add('how');if(ended.a){var a=o.querySelector('.tka');if(a)a.style.opacity='0'}}
  function draw(){var W=av.videoWidth,H=av.videoHeight>>1;if(!W||!H)return;if(off.width!==W){off.width=W;off.height=H*2;cv.width=W;cv.height=H}ox.drawImage(av,0,0);var c=ox.getImageData(0,0,W,H),m=ox.getImageData(0,H,W,H),p=c.data,q=m.data;for(var i=0;i<p.length;i+=4)p[i+3]=q[i];cx.putImageData(c,0,0)}
  function loop(){if(!av||av.paused||av.ended){raf=null;return}try{draw()}catch(e){}raf=requestAnimationFrame(loop)}
@@ -2249,7 +2252,7 @@ function ctQrCards(D){var q=null;try{q=qrcode(0,'M');q.addData(D.url);q.make()}c
   o.innerHTML='<video src="'+VID+'" poster="/assets/door-lesson.jpg" muted playsinline preload="auto"></video><div class="tkq">'+tkQr()+'</div><div class="tkcap">This code goes on every door hanger.</div>'+
    '<div class="tka"><canvas width="180" height="415"></canvas></div><button class="tkx" aria-label="Close">&#215;</button><button class="tksk">Skip &rsaquo;</button><button class="tkhb" data-go="tkhow">How to use this</button>'+'<div class="tkarr" aria-hidden="true"><b>Tap to see what your homeowner sees</b><svg viewBox="0 0 230 120"><path fill="#EF3B3B" d="M8 50Q100 104 176 46L184 60Q100 122 8 52Z"/><path fill="#EF3B3B" d="M162 22L222 34L192 84Z"/></svg></div>'+'<div class="tkv"><small>What your homeowner sees</small><button class="tkvx" aria-label="Back to the code">&#215;</button></div>';
   host.appendChild(o);requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('in')})});
-  o.querySelector('.tkx').addEventListener('click',function(e){e.stopPropagation();close()});o.querySelector('.tksk').addEventListener('click',function(e){e.stopPropagation();try{vv&&vv.pause()}catch(_){}try{av&&av.pause()}catch(_){}ended.v=ended.a=1;maybeEnd();try{window.ctLog&&window.ctLog('video_skip',{what:'marketing code lesson'})}catch(_){}});
+  o.querySelector('.tkx').addEventListener('click',function(e){e.stopPropagation();close()});o.querySelector('.tksk').addEventListener('click',function(e){e.stopPropagation();if(tst){var t1=tst;tst=null;try{t1.stop()}catch(_){}}try{vv&&vv.pause()}catch(_){}try{av&&av.pause()}catch(_){}ended.v=ended.a=1;maybeEnd();try{window.ctLog&&window.ctLog('video_skip',{what:'marketing code lesson'})}catch(_){}});
   o.querySelector('.tkhb').addEventListener('click',function(){setTimeout(close,50)});
   /* tap the big code: open the real page a homeowner lands on after scanning (the cartoon plays) (Ezekiel 11/27) */
   var kvb=o.querySelector('.tkv');
@@ -2258,7 +2261,9 @@ function ctQrCards(D){var q=null;try{q=qrcode(0,'M');q.addData(D.url);q.make()}c
   vv=o.querySelector('video');vv.addEventListener('ended',function(){ended.v=1;maybeEnd()});
   vv.addEventListener('timeupdate',function(){if(vv&&vv.duration&&vv.duration-vv.currentTime<8)o.classList.add('how')});
   var pv=vv.play();if(pv&&pv.catch)pv.catch(function(){});
-  var holder=o.querySelector('.tka');cv=holder.querySelector('canvas');cx=cv.getContext('2d');off=document.createElement('canvas');ox=off.getContext('2d',{willReadFrequently:true});
+  var holder=o.querySelector('.tka'),T=window.ctEstherToast,sp=T&&T.lookup(AV);
+  if(sp){holder.style.display='none';tst=T.play({audio:sp.audio,vtt:sp.vtt,title:sp.title,onEnd:function(){tst=null;ended.a=1;maybeEnd()},onClose:function(){tst=null;ended.a=1;maybeEnd()}});return}
+  cv=holder.querySelector('canvas');cx=cv.getContext('2d');off=document.createElement('canvas');ox=off.getContext('2d',{willReadFrequently:true});
   av=document.createElement('video');av.src=AV;av.playsInline=true;av.setAttribute('playsinline','');av.preload='auto';av.style.display='none';holder.appendChild(av);
   av.addEventListener('error',function(){holder.style.display='none'});av.addEventListener('playing',function(){if(!raf)loop()});av.addEventListener('ended',function(){ended.a=1;maybeEnd()});
   var pa=av.play();if(pa&&pa.catch)pa.catch(function(){av.muted=true;av.play().catch(function(){})})}
@@ -2438,8 +2443,8 @@ boot();
  var tm=null;document.addEventListener('scroll',function(){b.classList.add('hid');clearTimeout(tm);tm=setTimeout(function(){b.classList.remove('hid')},700)},true);
  setInterval(paint,1500)})();</script>
 <style>.xpr{width:100%;display:flex;align-items:center;gap:10px;border:1px solid rgba(127,127,127,.25);border-radius:12px;background:transparent;color:inherit;font:600 13px Inter,system-ui,sans-serif;padding:11px 12px;margin:0 0 10px;cursor:pointer;text-align:left}.xpr i{flex:none;width:34px;height:20px;border-radius:99px;background:#555;position:relative;transition:background .2s}.xpr i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}.xpr.on i{background:#F5A524}.xpr.on i::after{transform:translateX(14px)}.xpr b{font-weight:800}</style><!-- CT-XP-FAB -->
-<script src="/assets/ct-esther-clip.js?v=7" defer></script>
-<script src="/assets/ct-wall.js?v=1210sys" defer></script><script src="/assets/ct-genie.js?v=1211sq" defer></script><!-- CT-GENIE -->
+<script src="/assets/ct-esther-clip.js?v=8" defer></script>
+<script src="/assets/ct-wall.js?v=1210sys" defer></script><script src="/assets/ct-genie.js?v=1211et" defer></script><!-- CT-GENIE -->
 <script src="/assets/ct-laptop-gate.js?v=1210sys" defer></script><!-- 2225 free app is phone-only -->
 <script src="/assets/ct-crew.js?v=4" defer></script><!-- 2030 Pro team logins -->
 <script src="/assets/ct-scoreboard.js?v=1211np" defer></script><!-- Dec 9: Home growth curve, live chat feed, referral share -->
@@ -2457,7 +2462,7 @@ boot();
 <script src="/assets/ct-assistant.js?v=1" defer></script>
 <script src="/assets/ct-suggest.js?v=1211np" defer></script>
 <script src="/assets/ct-stylesheet.js?v=1" defer></script>
-<script src="/assets/ct-daytask.js?v=9" defer></script><script src="/assets/ct-intro-pieces.js?v=1211sp" defer></script><script src="/assets/ct-sandwich.js?v=1211ow" defer></script>
+<script src="/assets/ct-daytask.js?v=9" defer></script><script src="/assets/ct-intro-pieces.js?v=1211sp" defer></script><script src="/assets/ct-sandwich.js?v=1211et" defer></script>
 <script src="/assets/ct-lock.js?v=2" defer></script>
 <script src="/assets/ct-became.js?v=1" defer></script>
 <script src="/assets/ct-telnyx.js?v=1211np" defer></script>

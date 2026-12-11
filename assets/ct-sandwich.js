@@ -26,9 +26,9 @@
     alt: the card's own cartoon (the one its homeowner page plays) when there is no /assets/esther/card-<type>.mp4 yet. ===== */
  var CARD_PIECES={
   before: {opener:'card-before-v2', pieces:['who','what','side','next','invite']},  // Before the appointment
-  late:   {opener:'card-late',   pieces:['who','late'],   alt:'/assets/toon/esther-late-v2.mp4'},   // Running late
+  late:   {opener:'card-late',   pieces:['who','late'],   alt:'/assets/esther/late-v3.mp3'},   // alt = Esther's running-late voice (toast, Dec 11)   // Running late
   check:  {opener:'card-check',  pieces:['who','side','next','invite']},         // Checking in
-  thanks: {opener:'card-thanks', pieces:['who','thanks']},   // Thanks for meeting (Dec 11: no Alex fallback; homeowners only meet Esther)
+  thanks: {opener:'card-thanks', pieces:['who','thanks'], alt:'/assets/esther/thanks.mp3'},   // Thanks for meeting (Dec 11: no Alex fallback; homeowners only meet Esther)
   shared: {opener:'card-shared', pieces:['who','what','side','jog','invite']},   // Shared card (a stranger)
   scan:   {opener:'card-scan',   pieces:['who','what','side','jog','invite']}    // Marketing code scan (a stranger at the door)
  };
@@ -100,7 +100,7 @@
   if(haveClose)s.push({kind:'esther',label:'Esther',src:CLOSER,share:true});
   s.push({kind:'end',label:'Share'});
   return s}
- function isVid(x){return x&&x.src&&x.kind!=='slate'&&x.kind!=='end'&&x.kind!=='done'}
+ function isVid(x){return x&&x.src&&x.kind!=='slate'&&x.kind!=='end'&&x.kind!=='done'&&!toastOf(x)}
 
  /* ===== ATTENTION CHAIN: bumper + the six pieces, then the page's next step ===== */
  var ATTENTION={src:'/assets/toon/owed-v6.mp4',poster:'/assets/toon/owed.jpg'};
@@ -135,7 +135,12 @@
  function steps(){var h=[],last=null;seq.forEach(function(x,i){if(x.kind==='done')return;if(x.label===last&&x.kind!=='esther'){h[h.length-1].i.push(i);return}last=x.label;h.push({t:x.label,i:[i]})});
   return h.map(function(g){var on=g.i.indexOf(at)>=0,done=g.i[g.i.length-1]<at;return '<span class="'+(on?'on':done?'done':'')+'">'+esc(g.t)+'</span>'}).join('')}
 
- function clearT(){clearTimeout(timer);clearInterval(slateT);clearInterval(stallT);cancelAnimationFrame(raf);timer=slateT=stallT=null;raf=0}
+ function clearT(){clearTimeout(timer);clearInterval(slateT);clearInterval(stallT);cancelAnimationFrame(raf);timer=slateT=stallT=null;raf=0;if(TST){var t=TST;TST=null;try{t.stop()}catch(e){}}}
+ /* Esther's voice-only clips (ct-esthertoast.js, Dec 11): her talking face plays in the corner toast; the frame shows her face, never an empty player */
+ var TST=null;function toastOf(x){var T=window.ctEstherToast;return x&&x.kind==='esther'&&T&&T.lookup(x.src)}
+ function talk(x,sp){var st=stage();st.insertAdjacentHTML('beforeend','<div class="sw-slate sw-est"><img src="/assets/toon/esther-head.jpg" alt=""><p>Esther is talking</p></div><button type="button" class="sw-next" data-sw="next">Next &rsaquo;</button>');
+  for(var j=at+1;j<seq.length;j++){if(isVid(seq[j])&&!toastOf(seq[j])){load(V[cur],seq[j]);break}}
+  var te=window.ctEstherToast.play({audio:sp.audio,vtt:sp.vtt,title:sp.title,onEnd:function(){if(TST===te){TST=null;if(seq[at]===x)next()}},onClose:function(){if(TST===te){TST=null;var p=stage()&&stage().querySelector('.sw-est p');if(p)p.textContent='Tap Next to go on'}}});TST=te}
  function stage(){return root&&root.querySelector('.sw-stage')}
  function paint(){if(!root)return;root.querySelector('.sw-steps').innerHTML=steps();root.dataset.step=String(at);root.dataset.kind=seq[at]?seq[at].kind:'';
   /* a sideways placeholder carries its own "Piece 1 of 6" label at the top: the step labels step aside while it plays, so they never sit on it (Dec 9) */
@@ -169,6 +174,7 @@
   if(root&&root.style.display!=='none'&&isVid(seq[at])){var v=V[cur];if(v&&!v.paused){v.pause();tap(v)}}},true);
 
  function play(i){if(!root)return;clearT();at=i;var x=seq[i];if(!x)return;if(x.share)SHARED=true;paint();chrome();var st=stage();
+  var sp=toastOf(x);if(sp){V.forEach(function(v){v.pause();v.style.visibility='hidden'});return talk(x,sp)}
   if(!isVid(x)){V.forEach(function(v){v.pause();v.style.visibility='hidden'});if(x.kind==='done')return finish();if(x.kind==='end')return end();return slate(x)}
   var v=V[cur];if(v._x!==x){var o=V[1-cur];if(o._x===x){cur=1-cur;v=o}else load(v,x)}
   var other=V[1-cur];

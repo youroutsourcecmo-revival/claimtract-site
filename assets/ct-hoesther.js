@@ -1,5 +1,5 @@
 /* Esther toast (Dec 11): a clip declared in ct-esthertoast.js plays as a voice + talking-face toast instead of a video */
-(function(){try{if(window.ctEstherToast||document.getElementById('cetst-js'))return;var s=document.createElement('script');s.id='cetst-js';s.src='/assets/ct-esthertoast.js?v=1';(document.head||document.documentElement).appendChild(s)}catch(e){}})();
+(function(){try{if(window.ctEstherToast||document.getElementById('cetst-js'))return;var s=document.createElement('script');s.id='cetst-js';s.src='/assets/ct-esthertoast.js?v=2';(document.head||document.documentElement).appendChild(s)}catch(e){}})();
 /* Homeowner binder: Esther explains each button once, ever (server-tracked). Text card until her video exists. */
 (function(){
  'use strict';

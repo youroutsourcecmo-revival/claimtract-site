@@ -1,7 +1,7 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
 (function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1211sq';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Esther toast (Dec 11): a clip declared in ct-esthertoast.js plays as a voice + talking-face toast instead of a video */
-(function(){try{if(window.ctEstherToast||document.getElementById('cetst-js'))return;var s=document.createElement('script');s.id='cetst-js';s.src='/assets/ct-esthertoast.js?v=1';(document.head||document.documentElement).appendChild(s)}catch(e){}})();
+(function(){try{if(window.ctEstherToast||document.getElementById('cetst-js'))return;var s=document.createElement('script');s.id='cetst-js';s.src='/assets/ct-esthertoast.js?v=2';(document.head||document.documentElement).appendChild(s)}catch(e){}})();
 /* Corner Esther: a green-screen clip keyed live on a canvas, standing in the lower-right corner.
    Works on every phone (no alpha-video support needed). Ezekiel 11/29.
    ctEstherClip({src, poster, host, id, onEnd}) -> element; el.stop() removes it. */
@@ -30,7 +30,7 @@
  window.ctEstherClip=function(o){
   o=o||{};
   /* toast switch: o.toast = {audio, vtt, title}, or the clip is listed in ct-esthertoast.js (loaded with the page) */
-  var T=window.ctEstherToast,sp=o.toast||(T&&T.lookup(o.src));if(sp&&T){if(o.id){var o0=document.getElementById(o.id);if(o0&&o0.stop)o0.stop()}var te=T.play({audio:sp.audio,vtt:sp.vtt,title:sp.title,onEnd:o.onEnd});if(te&&o.id)te.id=o.id;return te||document.createElement('div')}
+  var T=window.ctEstherToast,sp=o.toast||(T&&T.lookup(o.src));if(sp&&T){if(o.id){var o0=document.getElementById(o.id);if(o0&&o0.stop)o0.stop()}var te=T.play({audio:sp.audio,vtt:sp.vtt,title:sp.title,onEnd:o.onEnd,onClose:o.onClose});if(te&&o.id)te.id=o.id;return te||document.createElement('div')}
   css();var host=o.host||document.getElementById('app')||document.body;
   if(o.id){var old=document.getElementById(o.id);if(old&&old.stop)old.stop()}
   var CW=o.cw||360,CH=o.ch||360;var el=document.createElement('div');el.className='ctx-e'+(o.side==='left'?' lft':'');if(o.id)el.id=o.id;if(o.bottom)el.style.bottom=o.bottom;if(o.width)el.style.width=o.width;el.style.aspectRatio=CW+'/'+CH;
