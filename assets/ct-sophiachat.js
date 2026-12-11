@@ -18,7 +18,10 @@
    to Sophia through the same chat route with the seed: {message:'Seed of inspiration: "<title>"\n\n<words>', session, seed}. Over 1000
    characters it goes in parts in the same session; only her last answer shows. X throws it away. No mic, or no speech-to-text on this
    phone: the message box opens with the seed attached, so they can type it. Drafts still wait for the adjuster's OK (server side, unchanged).
-   Sample: the wave moves on its own, no mic is asked for, nothing is sent. */
+   Sample: the wave moves on its own, no mic is asked for, nothing is sent.
+   Dec 11 (founder): talking to Sophia is a crown jewel. In the sample, only a verified public adjuster (window.ctPA, index.html) can use the
+   office. Anyone else still sees the room and the scripted sample, but typing, the mic, a photo, a starter chip, Done or Send shows a lock note
+   ("Sophia works for licensed public adjusters...") with "Verify my license" (window.ctVerify) and "Not now". Real accounts are always open. */
 (function(){
 'use strict';
 function C(){return window.__ct||null}
@@ -73,6 +76,14 @@ var css=document.createElement('style');css.id='ctsc-css';css.textContent=
 '.ctsc-hv .dn{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#F5A524;color:#111;font:800 14px Inter,system-ui;cursor:pointer}'+
 '.ctsc-b .sd{display:block;margin-top:5px;padding:6px 8px;border-left:3px solid #F5A524;background:#FFF8E6;border-radius:6px;font-weight:700;font-size:13px;line-height:1.35}'+
 '.ctsc-seedtag{display:flex;align-items:center;gap:6px;padding:4px 10px;background:#FFF8E6;border-top:1px solid #F0DDB0;font:600 12px/1.3 Inter,system-ui;color:#6B5A2E;flex:none}.ctsc-seedtag[hidden]{display:none!important}.ctsc-seedtag span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctsc-seedtag button{flex:none;width:32px;height:32px;border:0;background:none;font:400 20px/32px Inter;color:#6B5A2E;cursor:pointer;padding:0}'+
+'body:has(.ctsc-lk) #wr,body:has(.ctsc-lk) .dlv-pop{display:none!important}'+
+'.ctsc>.ctsc-lk{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;background:rgba(0,0,0,.5);padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}'+
+'.ctsc-lk .c{position:relative;width:100%;max-width:520px;margin:0 auto;background:#fff;color:#111;border-radius:18px;padding:16px 14px 12px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.4)}'+
+'.ctsc-lk .c>svg{width:28px;height:28px;stroke:#9A6200;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 6px}'+
+'.ctsc-lk p{margin:0 30px 12px;font:600 14px/1.4 Inter,system-ui;color:#2A2D33}'+
+'.ctsc-lk .v{width:100%;min-height:46px;border:0;border-radius:23px;background:#F5A524;color:#111;font:800 15px Inter,system-ui;cursor:pointer}'+
+'.ctsc-lk .n{width:100%;min-height:44px;margin-top:4px;border:0;background:none;color:#5C6170;font:600 14px Inter,system-ui;cursor:pointer}'+
+'.ctsc-lk .x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:#F2F3F5;color:#333;font:400 22px/40px Inter,system-ui;cursor:pointer;padding:0}'+
 '.ctsc-off{padding:12px 14px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px));background:#F0F0F0;color:#444;font-size:13px;line-height:1.4;text-align:center;border-top:1px solid #e5e5e5;flex:none}';
 document.head.appendChild(css);
 
@@ -177,7 +188,22 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);var smp=!rea
  var form=root.querySelector('.ctsc-f'),inp=form.querySelector('input'),btn=form.querySelector('.snd'),busy=false;
  function typing(){form.classList.toggle('typing',!!inp.value.trim())}
  inp.addEventListener('input',typing);
+ /* crown-jewel lock (sample, not verified) */
+ function locked(){return !real()&&!(typeof window.ctPA==='function'&&window.ctPA())}
+ var LKI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+ function lockOff(){var l=root.querySelector('.ctsc-lk');if(l)l.remove()}
+ function lockNote(){try{inp.blur()}catch(_){}if(root.querySelector('.ctsc-lk'))return;var l=document.createElement('div');l.className='ctsc-lk';l.setAttribute('role','dialog');l.setAttribute('aria-modal','true');l.setAttribute('aria-label','Verify your license');
+  l.innerHTML='<div class="c"><button type="button" class="x" data-lkx aria-label="Close">&times;</button>'+LKI+'<p>Sophia works for licensed public adjusters. Verify your license to talk to her.</p><button type="button" class="v" data-lkv>Verify my license</button><button type="button" class="n" data-lkx>Not now</button></div>';
+  var t0=Date.now();l.addEventListener('click',function(e){e.stopPropagation();if(e.target===l&&Date.now()-t0<500)return;if(e.target===l||e.target.closest('[data-lkx]'))return lockOff();if(e.target.closest('[data-lkv]')){lockOff();if(typeof window.ctVerify==='function')window.ctVerify()}});
+  root.appendChild(l);try{l.querySelector('[data-lkv]').focus({preventScroll:true})}catch(_){}}
+ document.addEventListener('ctpa',function(){if(root.isConnected){lockOff();inp.readOnly=false}});
+ if(locked())inp.readOnly=true; /* no phone keyboard for a locked visitor; a tap shows the lock note */
+ var LOCKS=['data-ctscst','data-ctschvdone','data-ctschvagain','data-ctschvsend','data-ctscmic','data-ctscatt'];
+ function gate(e){if(!locked())return false;e.preventDefault();e.stopPropagation();lockNote();return true}
+ inp.addEventListener('click',function(e){gate(e)});inp.addEventListener('focus',function(){if(locked()){inp.blur();lockNote()}});
  root.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!root.contains(t))return;
+  if(t.closest('.ctsc-lk'))return;
+  if((t.classList.contains('snd')||LOCKS.some(function(a){return t.hasAttribute(a)}))&&gate(e))return;
   if(t.hasAttribute('data-ctscback')){e.preventDefault();return leave(root)}
   if(t.hasAttribute('data-ctscclaims')){e.preventDefault();return claims()}
   if(t.hasAttribute('data-ctscpages')){e.preventDefault();var P=samplePages(),i=-1;P.forEach(function(p,k){if(i<0&&p.st==='need')i=k});return pages(smp&&t.classList.contains('ctsc-go')&&i>=0?i:null)}
@@ -191,7 +217,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);var smp=!rea
   if(t.hasAttribute('data-ctscseedx')){e.preventDefault();seed='';seedTag();return}
   if(t.hasAttribute('data-ctscmic')||t.hasAttribute('data-ctscatt')){e.preventDefault();return toast(SOON,t.hasAttribute('data-ctscmic')?'Voice notes for Sophia. Type your message for now.':'Photos for Sophia. Add photos inside Your claims for now.')}
  });
- form.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();if(!v||busy)return;inp.value='';typing();chips(root,false);
+ form.addEventListener('submit',function(e){e.preventDefault();if(locked()){lockNote();return}var v=inp.value.trim();if(!v||busy)return;inp.value='';typing();chips(root,false);
   if(seed){if(smp){bub(root,v,'me');setTimeout(function(){bub(root,'This is the sample office. In your own office this goes to Sophia with the seed, and she drafts pages for your OK.','tip')},500);return}return sendSeed(v,seed)}
   if(smp){bub(root,v,'me');setTimeout(function(){bub(root,'This is the sample office. In your own office I answer every message here, and turn what you tell me into pages.','tip')},500);return}
   busy=true;btn.disabled=true;

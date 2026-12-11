@@ -1308,14 +1308,19 @@ var APP=document.getElementById("app"),aph=document.getElementById("apph"),aif=d
 var Q=new URLSearchParams(location.search),lead={};try{lead=JSON.parse(localStorage.getItem("ct_lead")||"{}")||{}}catch(x){}
 function cl(v){return String(v||"").replace(/[<>&"]/g,"").trim().slice(0,60)}
 var REC=null;(function(){var fn=cl(Q.get("fn")||lead.fn),ln=cl(Q.get("ln")||lead.ln),lic=cl(Q.get("lic")||lead.lic),city=cl(Q.get("city")||lead.city),stt=cl(Q.get("st")||lead.st||"FL").toUpperCase().slice(0,2);if(fn&&ln)REC={fn:fn,ln:ln,full:fn+" "+ln,lic:lic,city:city,st:stt,code:""}})();
-var C=Q.get("c");if(C&&/^[A-Za-z0-9_-]{6,40}$/.test(C)){fetch("/api/pages/lead/"+encodeURIComponent(C)).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok)return;REC={fn:cl(d.first),ln:cl(d.last),full:cl(d.full_name||(d.first+" "+d.last)),lic:cl(d.license),city:cl(d.city),st:cl(d.state||"FL"),code:d.code||C};if(inp&&!inp.value)inp.value=REC.ln}).catch(function(){})}
+var C=Q.get("c");if(C&&/^[A-Za-z0-9_-]{6,40}$/.test(C)){fetch("/api/pages/lead/"+encodeURIComponent(C)).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok)return;REC={fn:cl(d.first),ln:cl(d.last),full:cl(d.full_name||(d.first+" "+d.last)),lic:cl(d.license),city:cl(d.city),st:cl(d.state||"FL"),code:d.code||C};markPA();if(inp&&!inp.value)inp.value=REC.ln}).catch(function(){})}
 if(REC&&inp)inp.value=REC.ln;
+/* Dec 11 (founder): the app's crown jewels (full Seeds of inspiration, talking to Sophia) open only for a verified public adjuster.
+   Here that means a visitor we can tie to a PA license: arrived from the owner's personal link (REC from the link), or said "Yes, that's me".
+   The flag lives in sessionStorage (shared with the same-origin app frame) for the rest of the visit; ctPAok() unlocks what is open in the app. */
+var PAOK=false;function markPA(){PAOK=true;try{sessionStorage.setItem("ct_pa_ok","1")}catch(x){}var w=aw();try{w&&w.ctPAok&&w.ctPAok()}catch(x){}}
+if(REC)markPA();
 var PERSON=null,FALLBACK=false,loaded=false,pend=[],mode=null,seeBtn=null,screen="mypage",wide=function(){return innerWidth>=768};
 function aw(){try{return aif.contentWindow}catch(x){return null}}
 function srcFor(){return "/free/app/?demo=1&tap=1"+(PERSON&&PERSON.code?"&c="+encodeURIComponent(PERSON.code):"")}
 function load(cb){if(cb)pend.push(cb);if(aif.dataset.src===srcFor()){if(loaded)flush();return}loaded=false;aif.dataset.src=srcFor();try{localStorage.setItem("ct_spl_done",String(Date.now()))}catch(x){}aif.src=srcFor()}
 function flush(){var q=pend;pend=[];q.forEach(function(f){try{f()}catch(x){}})}
-aif.addEventListener("load",function(){if(aif.getAttribute("src")==="about:blank")return;var w=aw();guard(w);var n=0,iv=setInterval(function(){n++;if((w.__ct&&w.__ct.go)||n>60){clearInterval(iv);if(/\/free\/app\/?$/.test(w.location.pathname)){personalize(w);loaded=true;nav(screen);flush()}}},100)});
+aif.addEventListener("load",function(){if(aif.getAttribute("src")==="about:blank")return;var w=aw();guard(w);if(PAOK)try{sessionStorage.setItem("ct_pa_ok","1")}catch(x){}var n=0,iv=setInterval(function(){n++;if((w.__ct&&w.__ct.go)||n>60){clearInterval(iv);if(/\/free\/app\/?$/.test(w.location.pathname)){personalize(w);loaded=true;nav(screen);flush()}}},100)});
 /* preview guard: nothing in the app sends a real email or text, publishes, calls or books */
 function guard(w){if(!w||w.__v9g)return;w.__v9g=1;var d=w.document;
  var lastU=0;["pointerdown","keydown","touchstart"].forEach(function(t){d.addEventListener(t,function(){lastU=Date.now()},true)});
@@ -1368,9 +1373,12 @@ form.addEventListener("submit",function(e){e.preventDefault();var q=norm(inp.val
   var dd=$$("dd",res);dd[0].textContent=REC.full;dd[1].textContent=REC.lic||"On file with the state";dd[3].textContent=REC.city?REC.city+", "+REC.st:REC.st;
   $(".lky",res).onclick=confirmMe;$(".lkn2",res).onclick=miss}else miss()});
 function miss(){res.innerHTML='<p class="lkm">No match for that here. Try your license number.</p><div class="lkb"><button type="button" class="go lkf">Open Cedric\'s system instead</button></div>';$(".lkf",res).onclick=function(){FALLBACK=true;PERSON=null;label();res.innerHTML='<p class="lkm">Cedric\'s system is open. Want yours? Try your license number above.</p>';if(!wide())openApp("page","mypage");else nav("mypage")};inp.select()}
-function confirmMe(){PERSON=REC;FALLBACK=false;label();res.innerHTML='<p class="lkm">&#10003; '+PERSON.full.replace(/[<>&]/g,"")+', your system is open.</p>';
+function confirmMe(){PERSON=REC;FALLBACK=false;markPA();label();res.innerHTML='<p class="lkm">&#10003; '+PERSON.full.replace(/[<>&]/g,"")+', your system is open.</p>';
  var w=aw();if(PERSON.code){load(function(){nav("mypage")})}else if(loaded&&w){personalize(w);nav("mypage")}else load(function(){nav("mypage")});
  if(!wide())openApp("page","mypage");else{$(".apfr",APP).scrollIntoView({behavior:BEH,block:"center"})}}
+/* the app's "Verify my license" (locked Seeds or Sophia's office): close the app overlay and run this lookup */
+window.ctVerifyLicense=function(){closeApp();APP.scrollIntoView({behavior:BEH,block:"start"});setTimeout(showLookup,500)};
+if(location.hash==="#verify")setTimeout(window.ctVerifyLicense,700);
 window.ctSite=function(){if(PERSON||FALLBACK){openApp("page","mypage");return}var A=document.getElementById("app");A&&A.scrollIntoView({behavior:BEH,block:"start"});setTimeout(showLookup,500)};
 /* rail "see it": the same app on that exact screen, in the overlay; back returns to the same line, marked Seen */
 $$(".see").forEach(function(b){b.addEventListener("click",function(){var t=b.dataset.see.split(":");openApp("rail",t[1],b)})});
