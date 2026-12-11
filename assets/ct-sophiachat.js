@@ -32,7 +32,7 @@ function st(){try{return C().state()||{}}catch(e){return {}}}
 function real(){var s=st();return !!(s.R&&s.ME)&&!/[?&]demo=/.test(location.search)}
 function uid(){var M=st().ME||{};return String(M.id||M.adjuster_id||(M.adjuster&&M.adjuster.id)||(M.profile&&M.profile.email)||'me')}
 function toast(a,b){try{C().toast(a,b||'')}catch(e){}}
-var OFF='Sophia will answer here once your Pro account is set up.';
+var OFF='Sophia will answer here once your account is set up.';
 var FACE='/assets/sophia-face.jpg';
 
 var css=document.createElement('style');css.id='ctsc-css';css.textContent=

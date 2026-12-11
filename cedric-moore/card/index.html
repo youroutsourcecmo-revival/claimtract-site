@@ -556,7 +556,7 @@ const GUIDE_STEPS = {
   s1: { ask: (fn) => (fn ? 'Hi ' + fn + '. ' : 'Hi there. ') + "I see you're choosing the look of your website. Do you lean light or dark?", opts: [['Light', 'light'], ['Dark', 'dark'], ["What's the difference?", 'q:diff']], tip: 'Pick light or dark. Light reads easiest on most phones; dark feels urgent. You can switch any time.' },
   s2: { ask: () => "Now the voice your pages speak in. Which one sounds most like you at the kitchen table?", opts: [['Thorough', 'thorough'], ['Straight to the point', 'straight'], ['Step by step', 'steps'], ['Story-led', 'story'], ['Help me choose', 'q:voice']], tip: 'Pick the voice that sounds like you talking to a homeowner. Every page you publish will use it, and you can change it later.' },
   s3: { ask: () => "Tell me about you. This is what homeowners see on your page. Want a hand with any of it?", opts: [['What goes in my About?', 'q:about'], ['Why the phone number?', 'q:phone'], ['Is my license checked?', 'q:license']], tip: 'Fill in your name, the phone homeowners should call, your email and the area you serve. Your license details come from the state record.' },
-  s4: { ask: () => "Two quick agreements and you'll see your page. Want the short version of each?", opts: [['Short version', 'q:consent'], ["I'm ready", 'agree']], tip: 'Tick both boxes yourself: one is texts and calls about your free page, the other is the terms. Nothing is ticked for you.' },
+  s4: { ask: () => "Two quick agreements and you'll see your page. Want the short version of each?", opts: [['Short version', 'q:consent'], ["I'm ready", 'agree']], tip: 'Tick both boxes yourself: one is texts and calls about your page, the other is the terms. Nothing is ticked for you.' },
   s5: { ask: () => "This is your private preview. Nobody sees it until you approve it. Want me to point out what homeowners use most?", opts: [['Show me', 'q:tour'], ['Where do I approve?', 'approve']], tip: "Look it over. Tap Make changes to fix anything, or Approve and go live when it's right." },
   done: { ask: (fn) => (fn ? 'Nice work, ' + fn + '. ' : 'Nice work. ') + "Your page is on its way. Next, put your back office on your phone. Want the two taps?", opts: [['Show me', 'q:pwa']], tip: 'Open your back office on your phone and add it to your home screen. That is where your leads land.' }
 };
@@ -566,20 +566,20 @@ const GUIDE_ANS = {
   about: "Two or three sentences in your own words: how long you've been licensed, the areas you serve, and why you do this work. Homeowners want to know who's on their side. You can also talk it out later in your back office and it gets written for you. Want to start with how long you've been licensed?",
   phone: "That's the number homeowners tap to call you from your page. Use the phone you actually answer, ideally your cell. It's never shown anywhere but your own pages. Is that your cell?",
   license: "Yes. Your page carries a License Verified badge that opens your record on the state's own site, so a homeowner can check you in one tap. That's what makes a stranger trust you. Anything else on this step?",
-  consent: "The first box lets ClaimTract text and call you about your free page. The second is the terms of use and privacy. Both are required, and neither is ticked for you. Ready to tick them?",
+  consent: "The first box lets ClaimTract text and call you about your page. The second is the terms of use and privacy. Both are required, and neither is ticked for you. Ready to tick them?",
   tour: "Three things homeowners use most: the call button at the top, the answer pages to the questions they type at night, and the assistant in the corner who takes their story and photos for you. Want to approve it?",
   pwa: "On iPhone: open your back office in Safari, tap Share, then Add to Home Screen. On Android: open it in Chrome, tap the three dots, then Install app. Then turn on notifications so leads reach you. Want me to stay with you while you do it?"
 };
 const SALES_HI = (fn) => (fn ? 'Hi ' + fn + '. ' : 'Hi there. ');
 const SALES_STEPS = {
   hero: { ask: (fn) => SALES_HI(fn) + "I'm the ClaimTract assistant. Want to see the website we'd build for you, with your name and license on it?", opts: [['Show me my website', 'go:build'], ['What is ClaimTract?', 'q:what'], ['What does it cost?', 'q:cost']] },
-  lab: { ask: (fn) => SALES_HI(fn) + "That phone is the real front desk your homeowners get. Tap a box like you're the homeowner and watch your back office light up. Want to know what happens to her number?", opts: [['Where does her number go?', 'q:lead'], ['Do I get this on freemium?', 'q:widgetfree']] },
+  lab: { ask: (fn) => SALES_HI(fn) + "That phone is the real front desk your homeowners get. Tap a box like you're the homeowner and watch your back office light up. Want to know what happens to her number?", opts: [['Where does her number go?', 'q:lead'], ['Is this included?', 'q:widgetfree']] },
   story: { ask: (fn) => SALES_HI(fn) + "This is how a homeowner goes from a leak at 11 at night to your phone. Want to see the page she'd find with your name on it?", opts: [['Show me my page', 'go:build'], ['How does she find me?', 'q:found']] },
-  engine: { ask: (fn) => SALES_HI(fn) + "The Claim Engine turns one claim's photos and your voice into about a dozen pages and posts. Want to know how much talking it takes?", opts: [['How much work is it?', 'q:work'], ["Is that freemium or Pro?", 'q:pro']] },
-  radar: { ask: (fn) => SALES_HI(fn) + "That's who's looking: you see a homeowner the moment she's reading about you. Want to know what freemium shows you versus Pro?", opts: [['Freemium vs Pro', 'q:radar'], ['Will I get buzzed all day?', 'q:quiet']] },
-  why: { ask: (fn) => SALES_HI(fn) + "No more waiting on roofers and plumbers to hand you scraps. Want your own page that brings homeowners to you?", opts: [['Show me my page', 'go:build'], ['Why is it freemium?', 'q:whyfree']] },
+  engine: { ask: (fn) => SALES_HI(fn) + "The Claim Engine turns one claim's photos and your voice into about a dozen pages and posts. Want to know how much talking it takes?", opts: [['How much work is it?', 'q:work'], ['Is it included?', 'q:pro']] },
+  radar: { ask: (fn) => SALES_HI(fn) + "That's who's looking: you see a homeowner the moment she's reading about you. Want to know what it shows you?", opts: [['What does it show me?', 'q:radar'], ['Will I get buzzed all day?', 'q:quiet']] },
+  why: { ask: (fn) => SALES_HI(fn) + "No more waiting on roofers and plumbers to hand you scraps. Want your own page that brings homeowners to you?", opts: [['Show me my page', 'go:build'], ['Why a page of my own?', 'q:whyfree']] },
   oldnew: { ask: (fn) => SALES_HI(fn) + "Same adjuster, two ways to work. Which week sounds more like yours right now?", opts: [['The waiting week', 'q:waiting'], ['Show me the new way', 'go:build']] },
-  binder: { ask: (fn) => SALES_HI(fn) + "Once you take the claim, her chat becomes her claim binder, so you never drive back for one photo. The claim binder is a Pro tool. Want to see how it works?", opts: [['How the claim binder works', 'q:binder']] },
+  binder: { ask: (fn) => SALES_HI(fn) + "Once you take the claim, her chat becomes her claim binder, so you never drive back for one photo. The claim binder comes with your system. Want to see how it works?", opts: [['How the claim binder works', 'q:binder']] },
   app: { ask: (fn) => SALES_HI(fn) + "Those are a few of the tools in your back office. Want me to tell you which ones adjusters use first?", opts: [['Which ones first?', 'q:first'], ['How many tools?', 'q:tools']] },
   calc: { ask: (fn) => SALES_HI(fn) + "Move the sliders with your own numbers. It's an estimate, not a promise. Want to know where the numbers come from?", opts: [['Where do they come from?', 'q:calc']] },
   demo: { ask: (fn) => SALES_HI(fn) + "That's the back office on a phone. Tap around. Want to see yours with your name on it?", opts: [['See my website', 'go:build']] },
@@ -588,8 +588,8 @@ const SALES_STEPS = {
   roof: { ask: (fn) => SALES_HI(fn) + "Type a question a homeowner would ask at midnight and see your answer page come up. Want to know how many pages you start with?", opts: [['How many pages?', 'q:pages']] },
   assistant: { ask: (fn) => SALES_HI(fn) + "That's the assistant on your website. She answers homeowners while you're on a roof. Want to know what she says to them?", opts: [['What does she say?', 'q:asst']] },
   how: { ask: (fn) => SALES_HI(fn) + "Three steps and your website is live. Want to start now? It takes about ten minutes.", opts: [['Start my website', 'go:build']] },
-  pricing: { ask: (fn) => SALES_HI(fn) + "Freemium is yours for good. The Founders Lab is 40 seats at $99 a month for life. Want to know which fits you?", opts: [['Which fits me?', 'q:fit'], ['Take a Lab seat', 'go:pricing'], ['See my website first', 'go:build']] },
-  end: { ask: (fn) => SALES_HI(fn) + "No credit card and no sales call. Want to see your website right now?", opts: [['See my website', 'go:build']] },
+  pricing: { ask: (fn) => SALES_HI(fn) + "Try the whole system for $1 for 14 days. The first 40 founders lock $99 a month for life. Want to know which fits you?", opts: [['Which fits me?', 'q:fit'], ['Take a Lab seat', 'go:pricing'], ['See my website first', 'go:build']] },
+  end: { ask: (fn) => SALES_HI(fn) + "No sales call. Want to see your website right now?", opts: [['See my website', 'go:build']] },
   /* sample-page lip (ct-starters.js, Dec 11): the adjuster tapped Yes on a yes/no question about the section; Alex's one job is the freemium build */
   /* sample-page check card or side tab (ct-starters.js, Dec 11): the adjuster's answers ride in as ?starter=; Alex opens with the line built from them */
   check: { ask: (fn) => { try { const q = new URLSearchParams(location.search).get('starter'); const o = q ? JSON.parse(q) : null; if (o && o.q) return String(o.q).slice(0, 300); } catch (e) {} return "Pages like this, with your name and license on them, are how homeowners find you. Want me to build yours?"; }, opts: [['Build my site', 'go:build']] },
@@ -598,32 +598,32 @@ const SALES_STEPS = {
 };
 const SALES_ANS = {
   what: "ClaimTract gives you a website built from your state license record, an app for your phone, and an AI assistant that answers homeowners while you're on a roof. Homeowners find you, check your license and reach out on their own. Want to see yours?",
-  cost: "Your website, back office and about 50 tools are freemium: no credit card, no clock. Pro, where Sophia turns your claims into pages, is offered inside the app, by Sophia. Want to start with the freemium website?",
+  cost: "$1 for 14 days gets you the whole system: your website, your back office, Sophia turning your claims into pages, and every tool. Then the first 40 founders lock $99 a month for life. Want to start with your website?",
   lead: "Straight into your back office: her answers, her photos, her name and number, and the whole chat, so you call her already knowing her story. Want to try it from the homeowner's side?",
-  widgetfree: "Yes. Every plan gets the front desk on every page. Freemium sees that someone is in it and gets every lead that converts. Pro sees who she is, who sent her, and can step into the chat. Want to see your page?",
+  widgetfree: "Yes. Your front desk is on every page. You see who she is, who sent her, every lead that converts, and you can step into the chat. Want to see your page?",
   found: "She types her problem into Google at night, like a check that's too low. Your answer page comes up with your face, your video and your License Verified badge, and she taps to call or tells your assistant what happened. Want to see your page?",
   work: "Upload a claim's photos and talk over them for 10 to 30 seconds each, like you're explaining it to the homeowner. Sophia writes, you approve with your thumb. You can start from files you already closed. How many closed claims are sitting on your drives?",
-  pro: "The Claim Engine is Pro, offered inside the app, by Sophia. Your website and back office stay freemium either way. Want to see the website first?",
-  radar: "Freemium shows that someone is at your front desk, how warm she is, and every lead that converts. Pro shows her name, who referred her, when she comes back, and lets you offer to talk. Which would you rather know?",
+  pro: "Yes. The Claim Engine is part of your system, and your $1 trial includes one full claim turned into pages and posts. Want to see the website first?",
+  radar: "It shows that someone is at your front desk, how warm she is, her name, who referred her, when she comes back, and every lead that converts, and it lets you offer to talk. Which would you rather know?",
   quiet: "No. Views stay silent. You only hear about the ones you choose and the ones that turn hot. When she asks for a real person you get a sound and a red badge until you call back. Doesn't that sound like the right amount?",
-  whyfree: "Because you shouldn't have to beg for somebody else's business, and a page of your own is where that stops. The freemium website is yours for good. Pro is there when you want Sophia writing from your claims. Want yours?",
+  whyfree: "Because you shouldn't have to beg for somebody else's business, and a page of your own is where that stops. Your website and Sophia writing from your claims come together, $1 for the first 14 days. Want yours?",
   waiting: "That's most adjusters' week, and it's not your fault: nobody sends public adjusters work. A page that gets found changes that. Want to see the page we'd build for you?",
-  binder: "The claim binder is her chat with you. Once you take the claim, the same chat holds your messages, her photos and letters, your photo requests, and voice and video calls, on her phone and in your Back office. It comes with Pro; freemium gives you the chat itself. Which would save you more trips?",
+  binder: "The claim binder is her chat with you. Once you take the claim, the same chat holds your messages, her photos and letters, your photo requests, and voice and video calls, on her phone and in your Back office. It comes with your system. Which would save you more trips?",
   first: "Most start with three: the share card with their video, the QR code for door hangers, and the appointment text. They take two minutes and homeowners pass them around. Want to see them in your back office?",
-  tools: "About 50 on freemium and more on Pro, from your website and QR codes to the assistant, bookings and who's looking. The best way to see them is your own back office. Want to start?",
+  tools: "About 75, from your website and QR codes to the assistant, bookings and who's looking. The best way to see them is your own back office. Want to start?",
   calc: "Your own inputs, and a baseline from Ezekiel's own pages, about 100 real views a day across 590 pages. It's an estimate, never a promise. Want to see what your first pages look like?",
   ezekiel: "He spent 17 years as a Florida public adjuster and never chased storms; he found the claims homeowners didn't know they had. He built this so adjusters stop begging for leads. Want to hear it from him? His video is on this page.",
   books: "Become the answer Google is hunting for, and make the system choose you. In your back office that's your answer pages, your License Verified badge, your face and your video on every page. Want yours?",
-  pages: "Freemium starts you with a 13-page website: your home page, a pillar article and twelve answer pages. Pro adds about a dozen more for every claim you talk through. Want to see yours?",
+  pages: "You start with a 13-page website: your home page, a pillar article and twelve answer pages. Then about a dozen more for every claim you talk through. Want to see yours?",
   asst: "She greets homeowners by your name, asks what happened and what they did about it, asks for a picture from a safe spot, then gets their name and number to you. She never gives legal or coverage advice; that's yours. Want to try her?",
-  fit: "If you want to be found and see who's looking, freemium. If you want Sophia turning every claim into pages and posts, Pro. If you want everything for $99 for life and a direct line to Ezekiel, a Lab seat, while the 40 last. Which sounds like you?"
+  fit: "It's one system, so the only choice is your price. Try it for $1 for 14 days. Take a Lab seat while the 40 last and $99 a month is locked for life, with a direct line to Ezekiel. Which sounds like you?"
 };
 function salesReply(step, v) {
   const s = (v || '').toLowerCase();
   if (/\b(price|cost|pay|much|\$|dollar|card|charge|bill)\w*/.test(s)) return SALES_ANS.cost;
   if (/\b(free|freemium|catch)\b/.test(s)) return SALES_ANS.whyfree;
   if (/\b(founder|lab|seat|40|99)\b/.test(s)) return SALES_ANS.fit;
-  if (/\b(cancel|contract|commit|lock)\w*/.test(s)) return "No contract. Cancel any time and your freemium website stays yours. Founders keep $99 for life as long as they stay. Want to start with the freemium website?";
+  if (/\b(cancel|contract|commit|lock)\w*/.test(s)) return "No contract. Cancel before day 14 and you've paid $1. Founders keep $99 for life as long as they stay. Want to start with your website?";
   if (/\b(widget|chat|assistant|ai)\b/.test(s)) return SALES_ANS.asst;
   if (/\b(write|writing|article|page|blog|content|seo|google)\w*/.test(s)) return SALES_ANS.work;
   if (/\b(lead|leads|homeowner|client|claim|claims)\b/.test(s)) return SALES_ANS.found;
@@ -647,7 +647,7 @@ if (GUIDE && GUIDE.mode === 'sales' && GUIDE.pn) {
 }
 function guideReply(step, v) {
   const s = (v || '').toLowerCase(); const S = GUIDE_STEPS[step] || GUIDE_STEPS.s1;
-  if (/\b(price|cost|pay|paid|card|charge|free|freemium|catch)\b/.test(s)) return "Your website and back office are freemium: no credit card and no clock. If you ever want Sophia writing pages from your claims, Pro is offered inside the app, by Sophia. For now, " + S.tip.charAt(0).toLowerCase() + S.tip.slice(1);
+  if (/\b(price|cost|pay|paid|card|charge|free|freemium|catch)\b/.test(s)) return "Your $1 trial gives you the whole system for 14 days, Sophia writing pages from your claims included. For now, " + S.tip.charAt(0).toLowerCase() + S.tip.slice(1);
   if (/\b(light|dark|color|colour|look|theme)\b/.test(s)) return GUIDE_ANS.diff;
   if (/\b(voice|tone|sound|style|write|writing)\b/.test(s)) return GUIDE_ANS.voice;
   if (/\b(about|bio|story)\b/.test(s)) return GUIDE_ANS.about;

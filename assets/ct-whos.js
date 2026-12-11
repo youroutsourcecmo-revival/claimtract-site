@@ -51,7 +51,7 @@
   function row(p) {
     var t = p.tag ? '<span class="wlt h' + p.heat + '">' + p.tag + '</span>' : '<span class="wlt">SEEN</span>';
     var sg = p.sample && window.ctSample ? window.ctSample.tag : '';
-    if (!D.pro) return '<div class="wlr" data-wl="up">' + t + '<div class="wlx"><b>' + sg + 'Someone ' + (p.live ? 'walked up to your front desk' : 'was at your front desk') + (p.came_back ? ' (came back)' : '') + '</b><small>Pro shows who it is</small></div><time>' + ago(p.mins) + '</time></div>';
+    if (!D.pro) return '<div class="wlr" data-wl="up">' + t + '<div class="wlx"><b>' + sg + 'Someone ' + (p.live ? 'walked up to your front desk' : 'was at your front desk') + (p.came_back ? ' (came back)' : '') + '</b><small>ClaimTract shows who it is</small></div><time>' + ago(p.mins) + '</time></div>';
     var sub = [p.topic, p.visits > 1 ? p.visits + ' visits' : '', p.photos ? p.photos + (p.photos === 1 ? ' photo' : ' photos') : ''].filter(Boolean).join(' · ');
     var h = '<div class="wlr" data-wl="' + p.key + '">' + t + '<div class="wlx"><b>' + sg + esc(who(p)) + (p.alert ? ' &#128276;' : '') + (p.signed ? ' (hired you)' : '') + '</b><small>' + esc(sub || 'At your front desk now') + '</small></div><time>' + ago(p.mins) + '</time></div>';
     if (mineTab()) {

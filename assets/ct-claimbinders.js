@@ -204,7 +204,7 @@
      Real: the server answers 403 for freemium. Demo: the demo's plan switch (freemium unless switched to Pro). */
   function freeAcct() { if (real()) return !pro; try { var p = window.__ct.state().plan; return !p || p === 'free'; } catch (e) { return false; } }
   function upHtml() {
-    return '<div class="cbup"><div class="cbh"><b>Claim binders</b></div><p>Pro adds the claim binder. The day you take a claim, her chat with you becomes her claim binder: your messages, the timeline, her photos and letters, and photo requests she answers from home, on both phones. How many drive-backs for one picture would that save you?</p><div class="cbb"><button type="button" class="pri" data-go="plans" data-smpok>See my price</button></div></div>';
+    return '<div class="cbup"><div class="cbh"><b>Claim binders</b></div><p>Your system includes the claim binder. The day you take a claim, her chat with you becomes her claim binder: your messages, the timeline, her photos and letters, and photo requests she answers from home, on both phones. How many drive-backs for one picture would that save you?</p><div class="cbb"><button type="button" class="pri" data-go="plans" data-smpok>See my price</button></div></div>';
   }
   function paint() {
     var h = host(); if (!h) return; if (L === null) { h.innerHTML = ''; return; }

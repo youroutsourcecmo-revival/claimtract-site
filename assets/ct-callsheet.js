@@ -78,7 +78,7 @@
       return h;
     }).join('');
   }
-  function upHtml() { return '<div class="cs-up">Calls inside the claim binder are part of Pro: you ring her, she answers on her phone, no phone number needed.<button type="button" data-go="plans" data-cspro="1">See my price</button></div>'; }
+  function upHtml() { return '<div class="cs-up">Calls inside the claim binder are part of your system: you ring her, she answers on her phone, no phone number needed.<button type="button" data-go="plans" data-cspro="1">See my price</button></div>'; }
   function paint() {
     if (!O) return; var b = O.querySelector('[data-csb]'); if (!b) return;
     var showUp = real() && !pro;
@@ -130,7 +130,7 @@
   function callsExplain() {
     try { localStorage.setItem('ct_calls_esther', String(Date.now())); } catch (e) {}
     function go() {
-      var h = window.ctToonEsther({ clips: CALLS, voice: CALLS_VO, side: 'left', label: 'Pro calls' });
+      var h = window.ctToonEsther({ clips: CALLS, voice: CALLS_VO, side: 'left', label: 'Calls' });
       if (h && h.el && window.ctTelnyx) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = 'Your own business number'; b.style.cssText = 'position:absolute;right:4px;bottom:60px;z-index:3;min-height:42px;border:0;border-radius:99px;background:#F5A524;color:#111;font:800 13px Inter,system-ui,sans-serif;padding:0 16px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)'; b.addEventListener('click', function (e) { e.stopPropagation(); try { h.stop(); } catch (_) {} window.ctTelnyx.open(); }); h.el.appendChild(b); }
     }
     if (window.ctToonEsther) go(); else { var sc = document.createElement('script'); sc.src = '/assets/ct-toonesther.js?v=3'; sc.onload = go; document.head.appendChild(sc); }
