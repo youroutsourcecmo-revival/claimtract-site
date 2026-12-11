@@ -73,8 +73,7 @@ function openSheet(){if(document.querySelector('.ctiv'))return;
   '<p>They open the whole system, set up with sample data, with a welcome note from you first. Nothing of yours goes with it.</p>'+
   '<label for="ctivm">Your message</label><textarea id="ctivm" rows="4">'+esc(defaultMsg())+'</textarea>'+
   '<label>Your link</label><div class="lk"><span>'+esc(link.replace(/^https:\/\//,''))+'</span><button type="button" data-iv="copylink">Copy link</button></div>'+
-  '<div class="two">'+(canShare?'<button class="go2 sx" type="button" data-iv="share">Share</button>':'')+'<button class="go2'+(canShare?'':' sx')+'" type="button" data-iv="copyall">Copy message and link</button></div>'+
-  '<div class="fs">Founders: 4 paying adjusters you invited cover your seat. Every one past 4 earns you money.</div></div>';
+  '<div class="two">'+(canShare?'<button class="go2 sx" type="button" data-iv="share">Share</button>':'')+'<button class="go2'+(canShare?'':' sx')+'" type="button" data-iv="copyall">Copy message and link</button></div>'+'</div>';
  (document.getElementById('app')||document.body).appendChild(o);requestAnimationFrame(function(){o.classList.add('in')});
  function cl(){o.classList.remove('in');setTimeout(function(){o.remove()},250)}
  function msg(){return (o.querySelector('#ctivm').value||'').trim()}

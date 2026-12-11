@@ -41,7 +41,8 @@
   }
 
   var root = null;
-  function close() { try { window.__ctSetup && window.__ctSetup.refresh && setTimeout(window.__ctSetup.refresh, 250); } catch (e) {} if (root) { root.style.opacity = '0'; var r = root; setTimeout(function () { r.remove(); }, 220); root = null; } }
+  var AU = null;
+  function close() { try { if (AU) { AU.pause(); AU = null; } } catch (e) {} try { window.__ctSetup && window.__ctSetup.refresh && setTimeout(window.__ctSetup.refresh, 250); } catch (e) {} if (root) { root.style.opacity = '0'; var r = root; setTimeout(function () { r.remove(); }, 220); root = null; } }
 
   var EST = '';
   function build() {
@@ -89,7 +90,7 @@
       build();
     },
     /* Finish your setup, job one (Ezekiel Dec 11): opens on any device, with Esther's note on top */
-    open: function (esther) { if (root) return; EST = esther || ''; build(); },
+    open: function (esther) { if (root) return; EST = esther || ''; build(); /* Dec 12 (founder): Esther says her line out loud, unless explainers are switched off */ if (EST) { try { if (localStorage.getItem('ct_exp_off') !== '1') { AU = new Audio('/assets/esther/save-home.mp3?v=1'); var pp = AU.play(); if (pp && pp.catch) pp.catch(function () {}); } } catch (e) {} } },
     isSaved: function () { return saved(); },
     soon: function (ms) { setTimeout(function () { window.ctInstall.show(); }, ms || 6000); },
     reset: function () { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {} }
