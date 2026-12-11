@@ -1,5 +1,5 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
-(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=3';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Card sandwich (Ezekiel, Dec 9): every homeowner card plays, in one player, no second page, no gaps:
    1. Esther's opener for that card (/assets/esther/card-<type>.mp4, skipped if the file isn't there),
    2. the adjuster's own piece(s) from the six-piece recorder (ct-intro-pieces.js), back to back,
@@ -33,7 +33,7 @@
   scan:   {opener:'card-scan',   pieces:['who','what','side','jog','invite']}    // Marketing code scan (a stranger at the door)
  };
  /* The founder's instructional video for each piece: adjuster preview only, shown as "Placeholder: record yours". Never homeowners. */
- var INSTR='/assets/pieces/instr-';
+ var INSTR='/assets/pieces/v2/instr-';   /* v2 (Dec 11): one tenth faster, pauses closed */
  var CLOSER='/assets/esther/share.mp4';   /* Esther's closing share reminder: the last clip of every chain */
  var SHARE_ASK='Please share this with every homeowner you know.';
  /* short names for the card row line ("Ends with your hello, license ... clips") */
@@ -104,7 +104,7 @@
 
  /* ===== ATTENTION CHAIN: bumper + the six pieces, then the page's next step ===== */
  var ATTENTION={src:'/assets/toon/owed-v4.mp4',poster:'/assets/toon/owed.jpg'};
- var BUMPER='/assets/esther/word.mp4';
+ var BUMPER='/assets/esther/word-v2.mp4';
  var CHAIN_PIECES=['who','what','side','jog','next','invite'];
  /* After the landscape cartoon the placeholders play LANDSCAPE (founder, Dec 9): instr-<piece>-wide.mp4, 1280x720, the founder on the left,
     a mock phone teleprompter with that piece's words on the right. The adjuster's own pieces are recorded sideways too. */

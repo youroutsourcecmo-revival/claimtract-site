@@ -1,5 +1,5 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
-(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=3';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* ClaimTract Messages: Live + My People + Clients in one place, like iPhone Messages (ruling Dec 4).
    Red dot = new lead (My People), yellow = client. One evergreen chat per homeowner, the assistant's lines included.
    Real mode reads /api/app/messages (Atlas); the sample shows made-up homeowners. */

@@ -90,7 +90,7 @@
   } catch (e) { /* the default look stays */ }
 })();
 </script>
-<script src="/assets/ct-personal.js?v=3"></script><script src="/assets/ct-captions.js?v=1" id="ctcap-js"></script>
+<script src="/assets/ct-personal.js?v=3"></script><script src="/assets/ct-captions.js?v=3" id="ctcap-js"></script>
 </head>
 <body>
 <x-dc>
@@ -692,7 +692,7 @@ const AUD = {"A closed closet keeps secrets. That smell may point to brand new w
    One engine for every player: assets/ct-sandwich.js (chain). Homeowners: unrecorded pieces are skipped, and with none recorded the bumper is skipped
    too. The sample (cedric-moore) and the adjuster's own preview show the instructional placeholders, labelled "Placeholder: record yours". */
 const CT_CHAIN = { ctl: null, done: null, cbs: [] };
-function ctSw(cb) { if (window.ctSandwich && window.ctSandwich.chain) return cb(); CT_CHAIN.cbs.push(cb); if (CT_CHAIN.cbs.length > 1) return; const s = document.createElement('script'); s.src = '/assets/ct-sandwich.js?v=13'; const run = () => { CT_CHAIN.cbs.splice(0).forEach((f) => { try { f(); } catch (e) {} }); }; s.onload = run; s.onerror = run; document.head.appendChild(s); }
+function ctSw(cb) { if (window.ctSandwich && window.ctSandwich.chain) return cb(); CT_CHAIN.cbs.push(cb); if (CT_CHAIN.cbs.length > 1) return; const s = document.createElement('script'); s.src = '/assets/ct-sandwich.js?v=14'; const run = () => { CT_CHAIN.cbs.splice(0).forEach((f) => { try { f(); } catch (e) {} }); }; s.onload = run; s.onerror = run; document.head.appendChild(s); }
 function ctChainMake() { const box = document.querySelector('.ctVid'); if (!box || !window.ctSandwich || !window.ctSandwich.chain) return null; const nm = (((document.querySelector('.ctId img') || {}).alt || '') + '').trim().split(/\s+/)[0]; return window.ctSandwich.chain({ mount: box, mode: window.ctSandwich.mode(), name: nm, wait: true, onDone: () => { CT_CHAIN.ctl = null; const f = CT_CHAIN.done; CT_CHAIN.done = null; if (f) f(); } }); }
 function ctChainPrep() { ctSw(() => { if (!CT_CHAIN.ctl) CT_CHAIN.ctl = ctChainMake(); }); }
 function ctChainGo(next) { CT_CHAIN.done = next; ctSw(() => { if (!CT_CHAIN.ctl) CT_CHAIN.ctl = ctChainMake(); if (CT_CHAIN.ctl) CT_CHAIN.ctl.go(); else { CT_CHAIN.done = null; next(); } }); }
@@ -732,11 +732,11 @@ class Component extends DCLogic {
     if (key === 'contact') { this.ctStep(); return; } /* after the photo: first name, email, try for Cedric, then last name and phone */
     const node = TREE.nodes[key]; let at = 0;
     this.setState({ flowOpts: [], busy: true, flowEnd: null, want: null });
-    node.esther.forEach((line) => {
-      setTimeout(() => { if (this.tk === tk) this.setState({ flowTyping: true }); }, at);
-      at += 1100;
+    /* Dec 11 (founder: gaps between Esther's lines sounded broken): typing dots only before her first line; each next line starts as the last one ends */
+    node.esther.forEach((line, i) => {
+      if (i === 0) { setTimeout(() => { if (this.tk === tk) this.setState({ flowTyping: true }); }, at); at += 1100; }
       setTimeout(() => { if (this.tk !== tk) return; this.setState({ flowTyping: false, thread: (this.state.thread || []).concat([{ me: false, t: line }]) }); this.say(line); }, at);
-      at += this.dur(line) * 1000 + 450;
+      at += this.dur(line) * 1000 + 100;
     });
     setTimeout(() => {
       if (this.tk !== tk) return;
@@ -783,9 +783,8 @@ class Component extends DCLogic {
     let at = 0; this.setState({ flowTyping: false });
     if (!this.state.muted && this.spk !== false) parts.forEach((line) => { if (!AUD[line]) this.voiceFor(line).catch(() => {}); });
     parts.forEach((line, i) => {
-      if (i > 0) { setTimeout(() => { if (this.tk === tk) this.setState({ flowTyping: true }); }, at); at += 900; }
       setTimeout(() => { if (this.tk !== tk) return; this.setState({ flowTyping: false, thread: (this.state.thread || []).concat([{ me: false, t: line }]) }); this.say(line); }, at);
-      at += this.dur(line) * 1000 + 350;
+      at += this.dur(line) * 1000 + 100;
     });
     setTimeout(() => {
       if (this.tk !== tk) return;
@@ -1148,7 +1147,7 @@ class Component extends DCLogic {
     return {
       poster: ah ? AH_VIDEO.poster : '/assets/card/pa-poster.jpg',
       videoTitle: ah ? 'Attention homeowner!' : 'What is a public adjuster?',
-      videoLen: ah ? '3:03' : '1:33',
+      videoLen: ah ? '3:07' : '1:12',
       progress: s.ended ? '100%' : '24%',
       playing: !s.ended, ended: s.ended,
       ahPlaying: ah && !s.ended && !s.intro, paPlaying: !ah && !s.ended && !s.intro, showPoster: !!s.ended,

@@ -64,7 +64,7 @@
  window.ctDayTask=function(key){
   if(KEYS.indexOf(key)<0)return;var old=document.getElementById('dtk');if(old)old.remove();
   /* the website and door intro videos are one introduction now, recorded in 6 short pieces (plus 2 for special moments) */
-  if(key==='video_site'||key==='video_door'){var go=function(){try{if(typeof track==='function')track('daytask_open',{task:key})}catch(_){}window.ctIntroPieces.open()};if(window.ctIntroPieces)return go();var sc=document.createElement('script');sc.src='/assets/ct-intro-pieces.js?v=7';sc.onload=go;document.head.appendChild(sc);return}
+  if(key==='video_site'||key==='video_door'){var go=function(){try{if(typeof track==='function')track('daytask_open',{task:key})}catch(_){}window.ctIntroPieces.open()};if(window.ctIntroPieces)return go();var sc=document.createElement('script');sc.src='/assets/ct-intro-pieces.js?v=8';sc.onload=go;document.head.appendChild(sc);return}
   var o=document.createElement('div');o.id='dtk';var S={soc:0,socv:{},head:null,cover:null,gal:[],vid:null,spec:[]};
   var first=name().split(' ')[0]||'',last=name().split(' ').slice(1).join(' '),city=String(pv('city')||pv('area')||'');
   o.innerHTML='<style>'+CSS+'</style><div class="b"><div class="es"><img src="/assets/esther-face.png" alt="Esther"><p>'+esc(LINE[key])+'</p><button type="button" class="pl" hidden>&#9654; Play</button><button type="button" class="xx" aria-label="Close">&times;</button></div><div class="f"></div><div class="m"></div><div class="r"><button type="button" class="y">Save</button></div></div>';

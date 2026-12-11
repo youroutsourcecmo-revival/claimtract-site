@@ -20,7 +20,11 @@
     '/assets/sophia-found', '/assets/sophia-full', '/assets/sophia-tools-v6', '/assets/door-avatar', '/assets/sample-video',
     '/assets/sw/sw-s01', '/assets/sw/sw-s02', '/assets/sw/sw-s03', '/assets/sw/sw-s04', '/assets/sw/sw-s05', '/assets/sw/sw-s06', '/assets/sw/sw-s07a',
     '/assets/sw/sw-s07b', '/assets/sw/sw-s07b-v2', '/assets/sw/sw-s08', '/assets/sw/sw-s09', '/assets/sw/sw-s10', '/assets/sw/sw-s11',
-    '/assets/sw/ez-demo-1-wind-wave', '/assets/sw/ez-demo-2-disposal-wave', '/assets/sw/ez-demo-3-dryout-wave'
+    '/assets/sw/ez-demo-1-wind-wave', '/assets/sw/ez-demo-2-disposal-wave', '/assets/sw/ez-demo-3-dryout-wave',
+    /* Dec 11: one tenth faster, pauses closed (new files, captions retimed to match) */
+    '/assets/pieces/v2/instr-who', '/assets/pieces/v2/instr-what', '/assets/pieces/v2/instr-side', '/assets/pieces/v2/instr-jog', '/assets/pieces/v2/instr-next',
+    '/assets/pieces/v2/instr-invite', '/assets/pieces/v2/instr-late', '/assets/pieces/v2/instr-thanks', '/assets/pieces/v2/instr-overview',
+    '/assets/esther/word-v2', '/assets/sample-video-v2', '/assets/toon/card-placeholder-v2', '/assets/toon/esther-welcome-gs-v2', '/assets/sw/sw-s02-v2', '/assets/sw/sw-s11-v2'
   ];
   var SET = {}; HAS.forEach(function (k) { SET[k] = 1; });
   /* the visible stand-ins for media that is drawn on a canvas or plays as a separate voice, newest wins */

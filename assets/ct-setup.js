@@ -114,7 +114,7 @@
   function vidExtra(k) {
     if (k === 'hello') { if (typeof window.ctIntroGate === 'function') window.ctIntroGate(function () {}); else toast('One moment', 'Try again in a second.'); return; }
     var go = function () { window.ctIntroPieces.open(); };
-    if (window.ctIntroPieces) return go(); var sc = document.createElement('script'); sc.src = '/assets/ct-intro-pieces.js?v=7'; sc.onload = go; document.head.appendChild(sc);
+    if (window.ctIntroPieces) return go(); var sc = document.createElement('script'); sc.src = '/assets/ct-intro-pieces.js?v=8'; sc.onload = go; document.head.appendChild(sc);
   }
 
   /* camera */

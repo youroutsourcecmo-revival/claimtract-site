@@ -286,7 +286,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
 @media (min-width:900px){.s .copy{margin-right:min(200px,11vw)}.s.flip .copy{margin-right:0}.s.flip .vis{margin-right:min(200px,11vw)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="/assets/ct-captions.js?v=1" id="ctcap-js"></script>
+<script src="/assets/ct-captions.js?v=3" id="ctcap-js"></script>
 </head>
 <body>
 <script>if(window.top!==window.self&&/[?&]inph=1/.test(location.search))document.documentElement.classList.add("inph")</script>
@@ -1642,7 +1642,10 @@ function tCover(w,L0,r){var d=w.document,cx=Math.max(4,Math.min(w.innerWidth-4,(
 var tAu=new Audio(),tSnd=true;try{tSnd=localStorage.getItem("ct_tour_snd")!=="0"}catch(x){}tAu.preload="none";tAu.addEventListener("error",function(){});
 function tStop(){try{if(!tAu.paused)tAu.pause()}catch(x){}}
 window.ctTourStop=tStop;
-function tPlay(){tStop();try{window.ctCtrStop&&window.ctCtrStop()}catch(x){}var S=TS[ti];if(tExited||!tSnd||!tHeard||!tOn||!S||!S.audio)return;try{tAu.src="/"+S.audio.replace(/^\/+/,"");var p=tAu.play();if(p&&p.catch)p.catch(function(){})}catch(x){}}
+function tPlay(){tStop();try{window.ctCtrStop&&window.ctCtrStop()}catch(x){}var S=TS[ti];if(tExited||!tSnd||!tHeard||!tOn||!S||!S.audio)return;try{tAu.src="/"+S.audio.replace(/^\/+/,"");var p=tAu.play();if(p&&p.catch)p.catch(function(){})}catch(x){}
+ /* Dec 11: warm the next step's voice so Next starts talking at once (no load gap) */
+ try{var N=TS[ti+1];if(N&&N.audio){tPre=tPre||new Audio();tPre.preload="auto";tPre.src="/"+N.audio.replace(/^\/+/,"");tPre.load()}}catch(x){}}
+var tPre=null;
 function tSndUI(){tsn.setAttribute("aria-pressed",tSnd?"true":"false");tsn.setAttribute("aria-label",tSnd?"Voice on. Tap to mute":"Voice off. Tap to hear it");tsn.classList.toggle("off",!tSnd)}
 tsn.addEventListener("click",function(){tHeard=true;tSnd=!tSnd;try{localStorage.setItem("ct_tour_snd",tSnd?"1":"0")}catch(x){}tSndUI();if(tSnd)tPlay();else tStop()});tSndUI();
 /* chapters: small chips so the depth is visible without tapping ninety times */
