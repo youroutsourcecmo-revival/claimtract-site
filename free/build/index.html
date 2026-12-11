@@ -164,7 +164,7 @@ try{var q=new URLSearchParams(location.search);
  var LC=q.get('c');if(LC&&/^[A-Za-z0-9_-]{6,40}$/.test(LC)){S.lead=LC;S.lid=S.lid||('c:'+LC);fetch('/api/pages/lead/'+encodeURIComponent(LC)).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok)return;
   var M={fn:d.first,ln:d.last,ci:d.city,st:d.state||'FL',lic:d.license,dfs:d.dfs_url,ph:d.phone,em:d.email,lsy:d.licensed_since,ar:(d.areas||[]).join(', ')};
   Object.keys(M).forEach(function(k){var e=$(k);if(e&&M[k]&&!e.value)e.value=String(M[k]).slice(0,k==='ar'?200:80)});
-  if(d.firm&&$('firm')&&!$('firm').value)$('firm').value=d.firm;track('lead_prefill',LC);
+  if(d.firm&&$('firm')&&!$('firm').value)$('firm').value=d.firm;track('lead_prefill',LC);try{lpvSync()}catch(_){}
   fetch('/api/pages/lead/'+encodeURIComponent(LC)+'/confirm').then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(c){var sb=c&&(c.starter_bio||'');if(sb&&$('ab')&&!$('ab').value.trim())$('ab').value=String(sb).slice(0,2600);try{mineCard()}catch(_){}});
   if(document.body.classList.contains('pvmode')||S.pvmode)try{render()}catch(_){} }).catch(function(){})}
 }catch(e){}
@@ -210,6 +210,7 @@ function lpvSync(){var l=$('lpv');if(!l)return;var fn=($('fn')&&$('fn').value||'
  var im=l.querySelector('.lpv-h img'),av=l.querySelector('.lpv-h .lpv-ini');var src=S.headUrl||null;
  if(src){if(av)av.remove();if(im){im.src=src;im.style.display=''}}else{if(im)im.style.display='none';if(!av){av=document.createElement('span');av.className='lpv-ini';av.style.cssText='width:42px;height:42px;border-radius:50%;background:#E9A53F;color:#111;display:grid;place-items:center;font:800 15px Inter,sans-serif;flex:none';l.querySelector('.lpv-h').insertBefore(av,l.querySelector('.lpv-h div'))}av.textContent=(fn.charAt(0)+(ln.charAt(0)||'')).toUpperCase()}}
 ['fn','ln','ci'].forEach(function(k){var e=$(k);if(e)e.addEventListener('input',lpvSync)});
+try{lpvSync()}catch(_){} /* Dec 12: a visitor who came on their own link sees their own name in the preview from the first screen, not the sample adjuster's */
 (function(){var f=$('fHead');if(f)f.addEventListener('change',function(){if(f.files&&f.files[0]){try{S.headUrl=URL.createObjectURL(f.files[0])}catch(_){}lpvSync()}})})();
 function mineCard(){try{lpvSync()}catch(_){}if($('mine'))return;var s3=$('s3'),g=s3&&s3.querySelector('.grid');if(!g)return;
  var L=[['Name',['fn','ln']],['License',['lic']],['Type',['lt']],['City',['ci']],['State',['st']],['Mobile',['ph']],['Email',['em']]];
