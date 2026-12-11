@@ -2,13 +2,13 @@
    One engine for every player: it notices any video or voice that starts playing (in the page, detached, or drawn on a canvas),
    loads the WebVTT file that sits next to that media file, and draws the line in a dark translucent box near the bottom of what the
    visitor is looking at: the video itself, or the floating Esther / Ezekiel it belongs to. Two short lines max, centered, never on top of a face
-   where avoidable. Videos with captions burned into the picture (pa-v2, owed-v4, share, alex-*) are not listed, so they never get a second set.
+   where avoidable. Videos with captions burned into the picture (pa-v2, owed-v5, share, alex-*) are not listed, so they never get a second set.
    To add a video: put <name>.vtt next to <name>.mp4 (or .mp3) and add its path to HAS below. -packed and -wide copies share the plain name's file.
    A player can point the caption at its own element with media._ctCapAnchor = el. */
 (function () {
   'use strict';
   if (window.__ctCap) return; window.__ctCap = 1;
-  var V = 2;
+  var V = 3;
   var HAS = [
     '/assets/esther/binder-chat', '/assets/esther/binder-master', '/assets/esther/binder-tools', '/assets/esther/calls-voice', '/assets/esther/posts-voice',
     '/assets/esther/eeat-voice', '/assets/esther/eeat-authority-voice', '/assets/esther/eeat-experience-voice', '/assets/esther/eeat-expertise-voice', '/assets/esther/eeat-trust-voice',
@@ -24,10 +24,10 @@
     /* Dec 11: one tenth faster, pauses closed (new files, captions retimed to match) */
     '/assets/pieces/v3/instr-who', '/assets/pieces/v3/instr-what', '/assets/pieces/v3/instr-side', '/assets/pieces/v3/instr-jog', '/assets/pieces/v3/instr-next',
     '/assets/pieces/v3/instr-invite', '/assets/pieces/v3/instr-late', '/assets/pieces/v3/instr-thanks', '/assets/pieces/v3/instr-overview',
-    '/assets/esther/word-v2', '/assets/sample-video-v2', '/assets/toon/card-placeholder-v2', '/assets/toon/esther-welcome-gs-v2', '/assets/sw/sw-s02-v2', '/assets/sw/sw-s11-v2', '/assets/toon/esther-doors-v5',
-    '/assets/video/vsl2-v2', '/assets/ezekiel-vsl1-v2', '/assets/ezekiel-versions-v2', '/assets/door-avatar-v2', '/assets/sophia-found-v2', '/assets/sophia-full-v2', '/assets/sophia-tools-v7',
-    '/assets/toon/ezekiel-founders-v2', '/assets/toon/esther-late-v2', '/assets/esther/card-before-v2',
-    '/assets/esther/binder-chat-v2', '/assets/esther/binder-master-v4', '/assets/esther/binder-tools-v2', '/assets/esther/calls-voice-v4', '/assets/esther/posts-voice-v2',
+    '/assets/esther/word-v2', '/assets/sample-video-v2', '/assets/toon/card-placeholder-v2', '/assets/toon/esther-welcome-gs-v2', '/assets/sw/sw-s02-v2', '/assets/sw/sw-s11-v2', '/assets/toon/esther-doors-v6-sp',
+    '/assets/video/vsl2-v2', '/assets/ezekiel-vsl1-v2', '/assets/ezekiel-versions-v3-sp', '/assets/door-avatar-v2', '/assets/sophia-found-v2', '/assets/sophia-full-v2', '/assets/sophia-tools-v8-sp',
+    '/assets/toon/ezekiel-founders-v3-sp', '/assets/toon/esther-late-v2', '/assets/esther/card-before-v2',
+    '/assets/esther/binder-chat-v2', '/assets/esther/binder-master-v4', '/assets/esther/binder-tools-v3-sp', '/assets/esther/calls-voice-v5-sp', '/assets/esther/posts-voice-v2',
     '/assets/esther/eeat-voice-v2', '/assets/esther/eeat-authority-voice-v2', '/assets/esther/eeat-experience-voice-v2', '/assets/esther/eeat-expertise-voice-v2', '/assets/esther/eeat-trust-voice-v2',
     '/assets/sw/sw-s01-v2', '/assets/sw/sw-s03-v2', '/assets/sw/sw-s04-v2', '/assets/sw/sw-s05-v2', '/assets/sw/sw-s06-v2', '/assets/sw/sw-s07a-v2', '/assets/sw/sw-s07b-v3',
     '/assets/sw/sw-s08-v2', '/assets/sw/sw-s09-v2', '/assets/sw/sw-s10-v2',

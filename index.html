@@ -286,7 +286,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
 @media (min-width:900px){.s .copy{margin-right:min(200px,11vw)}.s.flip .copy{margin-right:0}.s.flip .vis{margin-right:min(200px,11vw)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="/assets/ct-captions.js?v=1211sp" id="ctcap-js"></script>
+<script src="/assets/ct-captions.js?v=1211sq" id="ctcap-js"></script>
 </head>
 <body>
 <script>if(window.top!==window.self&&/[?&]inph=1/.test(location.search))document.documentElement.classList.add("inph")</script>
@@ -318,8 +318,8 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   <p class="eb">How It Works</p>
   <h2>See how the Public Adjuster Visibility System works.</h2>
   <div class="svw">
-   <video id="storyV" playsinline preload="metadata" poster="/assets/video/vsl3-poster.jpg" src="/assets/video/vsl3-v2.mp4" aria-label="How It Works"><track kind="captions" src="/assets/video/vsl3-v2.vtt" srclang="en" label="English" default></video>
-   <button type="button" class="svp" aria-label="Play the video, 4 minutes 5 seconds, sound on"><span class="pill">&#9654; Watch (4:05) &middot; sound on</span></button>
+   <video id="storyV" playsinline preload="metadata" poster="/assets/video/vsl3-poster.jpg" src="/assets/video/vsl4-sp.mp4" aria-label="How It Works"><track kind="captions" src="/assets/video/vsl4-sp.vtt" srclang="en" label="English" default></video>
+   <button type="button" class="svp" aria-label="Play the video, 4 minutes 4 seconds, sound on"><span class="pill">&#9654; Watch (4:04) &middot; sound on</span></button>
    <div class="sve" role="group" aria-label="Video finished">
     <button type="button" class="svx" aria-label="Close">&times;</button>
     <button type="button" class="go js-site">See my 13-page website →</button>
@@ -832,7 +832,7 @@ s.querySelector('.sva').addEventListener('click',function(){v.currentTime=0;play
 s.querySelector('.svx').addEventListener('click',function(){user=true;s.classList.remove('ended','playing');v.controls=false;v.load()});
 v.addEventListener('play',function(){if(auto)return;quietEz();on(true);s.classList.add('playing');s.classList.remove('ended')});
 v.addEventListener('pause',function(){on(false)});
-v.addEventListener('timeupdate',function(){if(v.currentTime>=238.5&&!s.classList.contains('cta-on')){s.classList.add('cta-on');var c=s.querySelector('.svsite');c.removeAttribute('aria-hidden');c.removeAttribute('tabindex')}});
+v.addEventListener('timeupdate',function(){if(v.currentTime>=237.4&&!s.classList.contains('cta-on')){s.classList.add('cta-on');var c=s.querySelector('.svsite');c.removeAttribute('aria-hidden');c.removeAttribute('tabindex')}});
 v.addEventListener('ended',function(){autoOn(false);s.classList.add('cta-on');on(false);v.controls=false;s.classList.remove('playing');s.classList.add('ended')});
 new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!v.paused)v.pause()})},{threshold:0}).observe(s);
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.5)autoStart();else if(auto&&!v.paused&&e.intersectionRatio<.3)v.pause()})},{threshold:[0,.3,.5,.75]}).observe(v);

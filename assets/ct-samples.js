@@ -1,5 +1,5 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
-(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1211sp';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1211sq';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* ClaimTract: samples in a new real account (owner-approved Dec 7).
    Empty sections show the demo samples, each tagged SAMPLE. Nothing done with a sample is sent or saved.
    Esther explains it once (localStorage ct_samples_seen); "What's SAMPLE?" reopens her line. */

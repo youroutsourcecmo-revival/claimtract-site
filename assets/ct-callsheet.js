@@ -1,5 +1,5 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
-(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1211sp';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1211sq';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Call and video from the top of Home (owner approved Dec 11). The phone and video icons on the black board's top row open one compact sheet:
    his people, most recent first. Tap a name and it rings her inside her claim binder, the same way "Call her" / "Video" do in the binder
    (CTOfficeCalls.dial, assets/ct-office-calls.js, on the ct-rtc.js call engine). Someone without a claim binder can't be rung yet: there is no
@@ -124,7 +124,7 @@
   }
 
   /* Same first-tap rule as the call buttons in Messages (Dec 9): the first tap on a call button, on this phone, plays ToonBee Esther's Pro calls explainer once */
-  var CALLS = ['/assets/esther/calls-1.mp4', '/assets/esther/calls-2.mp4', '/assets/esther/calls-3.mp4'], CALLS_VO = '/assets/esther/calls-voice-v4.mp3', callsOk = null;
+  var CALLS = ['/assets/esther/calls-1.mp4', '/assets/esther/calls-2.mp4', '/assets/esther/calls-3.mp4'], CALLS_VO = '/assets/esther/calls-voice-v5-sp.mp3', callsOk = null;
   try { fetch(CALLS[0], { method: 'HEAD' }).then(function (r) { callsOk = r.ok; return r.ok && fetch(CALLS_VO, { method: 'HEAD' }); }).then(function (r) { if (r && !r.ok) callsOk = false; }, function () { callsOk = false; }); } catch (e) { callsOk = false; }
   function callsSeen() { if (callsOk !== true) return true; try { return !!localStorage.getItem('ct_calls_esther'); } catch (e) { return true; } }
   function callsExplain() {
