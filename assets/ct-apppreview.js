@@ -4,7 +4,7 @@
    ctAppPreview.close()     back to the article, scroll position untouched. One sound at a time.
    The sound effect is a short chime made in code (1815: source or make a short one). */
 (function(){
-var VID='/assets/sophia-tools-v6.mp4?v=1',APP='/free/app/?tap=1&id=preview',WALL='/assets/ct-wall.js?v=1210sys',
+var VID='/assets/sophia-tools-v7.mp4?v=1',APP='/free/app/?tap=1&id=preview',WALL='/assets/ct-wall.js?v=1210sys',
  AT=6.4 /* s: where the live app starts the same list; her "Watch this" is just before it */;
 var S=window.ctAppPreview={log:[]},ac=null,osc=[],o=null,v=null,raf=0,mo=null,prevOv='';
 function lg(x){S.log.push(x)}

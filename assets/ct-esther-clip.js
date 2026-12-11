@@ -1,5 +1,5 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
-(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=3';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1211sp';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Esther toast (Dec 11): a clip declared in ct-esthertoast.js plays as a voice + talking-face toast instead of a video */
 (function(){try{if(window.ctEstherToast||document.getElementById('cetst-js'))return;var s=document.createElement('script');s.id='cetst-js';s.src='/assets/ct-esthertoast.js?v=1';(document.head||document.documentElement).appendChild(s)}catch(e){}})();
 /* Corner Esther: a green-screen clip keyed live on a canvas, standing in the lower-right corner.

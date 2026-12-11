@@ -1,5 +1,5 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
-(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=3';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1211sp';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Esther toast (Dec 11): a clip declared in ct-esthertoast.js plays as a voice + talking-face toast instead of a video */
 (function(){try{if(window.ctEstherToast||document.getElementById('cetst-js'))return;var s=document.createElement('script');s.id='cetst-js';s.src='/assets/ct-esthertoast.js?v=1';(document.head||document.documentElement).appendChild(s)}catch(e){}})();
 /* ct-lip.js: "let the sample page be the show" (Ezekiel Dec 8).
@@ -284,7 +284,7 @@
   function feStop() { if (!fe) return; try { fe.pl && fe.pl.stop(); } catch (e) {} var el = fe.el; fe = null; el.style.opacity = '0'; el.style.transform = 'translateY(14px)'; setTimeout(function () { try { el.remove(); } catch (e) {} }, 450); try { D.documentElement.classList.remove('ct-esther-talk'); document.documentElement.classList.remove('ct-esther-talk'); } catch (e) {} }
   function floatEsther(sh) {
     if (feDone || fe || avOff()) return;
-    var C1 = '/assets/esther/posts-1.mp4', C2 = '/assets/esther/posts-2.mp4', VO = '/assets/esther/posts-voice.mp3';
+    var C1 = '/assets/esther/posts-1.mp4', C2 = '/assets/esther/posts-2.mp4', VO = '/assets/esther/posts-voice-v2.mp3';
     var TT = window.ctEstherToast, TS = TT && (TT.lookup(C1) || TT.lookup(VO));
     if (TS) { feDone = true; TT.play({ audio: TS.audio, vtt: TS.vtt, title: TS.title || 'Your posts', host: D.body }); return; }
     W.fetch(C1, { method: 'HEAD' }).then(function (r) { if (!r.ok) throw 0; return W.fetch(VO, { method: 'HEAD' }).then(function (a) { return a.ok; }); }).then(function (hasVo) {

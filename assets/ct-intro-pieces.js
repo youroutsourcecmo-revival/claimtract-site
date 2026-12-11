@@ -1,5 +1,5 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
-(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=3';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1211sp';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Introduction in 6 short pieces, plus 2 for special moments (8 in all) (Ezekiel, Dec 7; new lines Dec 9): window.ctIntroPieces.open().
    Each piece: the adjuster's own words (or the suggested text), Edit, Watch (the founder's instructional video), Record through ctPrompter.
    Edits: PUT /api/app/me {profile:{intro_pieces:{who,what,side,jog,next,invite,late,thanks}}}; 404/failure keeps them on this phone.
@@ -12,7 +12,7 @@
    solicitation wording as deceptive. Recordings under removed keys are no longer used. */
 (function(){
  'use strict';
- var IV='/assets/pieces/v2/instr-';
+ var IV='/assets/pieces/v3/instr-';
  var P=[
   {k:'who',n:'Who you are',t:"Hi, I'm {first}."},
   {k:'what',n:'What you are',t:function(w){return "I'm a licensed public insurance adjuster"+(w.license?', license '+w.license:'')+(w.city?(w.license?', here in ':' here in ')+w.city:'')+'.'}},

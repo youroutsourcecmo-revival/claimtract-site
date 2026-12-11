@@ -54,6 +54,6 @@ function doc(D,slug,O){O=O||{};var CT=root.CTPage&&root.CTPage.CT;if(!CT)throw n
   '<div class="pv '+esc(S.tpl||'paper')+' ans">'+top+hero+trust+art+faq+rel+share+foot+'</div>'+
   /* in-article check cards (ct-starters.js): the writer's checks for this article, D.qc[slug] (or a.qc / an array in D.qc) */
   (function(){var Q=a.qc||(D.qc&&(Array.isArray(D.qc)?D.qc:D.qc[slug]));return Q?'<script type="application/json" id="ct-qc">'+JSON.stringify(Q).replace(/</g,'\\u003c')+'</script>':''})()+
-  '<script src="/assets/ct-footer.js?v=1211m" defer></script><script src="/assets/ct-hero.js?v=1207h" defer></script><script src="/assets/ct-home.js?v=1211n" data-slug="'+esc(ps)+'" data-first="'+esc(fn)+'" data-name="'+esc(name)+'" data-phone="'+esc(d)+'"'+(((D.plan&&D.plan!=='free')||D.starters===true||O.starters)?' data-starters="1"':'')+' defer></script>'+(O.body||'')+'</body></html>'}
+  '<script src="/assets/ct-footer.js?v=1211m" defer></script><script src="/assets/ct-hero.js?v=1207h" defer></script><script src="/assets/ct-home.js?v=1211sp" data-slug="'+esc(ps)+'" data-first="'+esc(fn)+'" data-name="'+esc(name)+'" data-phone="'+esc(d)+'"'+(((D.plan&&D.plan!=='free')||D.starters===true||O.starters)?' data-starters="1"':'')+' defer></script>'+(O.body||'')+'</body></html>'}
 root.CTAnswer={doc:doc,slugs:function(){return root.CTPage.CT.articles.map(function(a){return a.slug})}};
 })(typeof window!=='undefined'?window:globalThis);

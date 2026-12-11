@@ -1,5 +1,5 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
-(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=3';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1211sp';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* ClaimTract Messages: Live + My People + Clients in one place, like iPhone Messages (ruling Dec 4).
    Red dot = new lead (My People), yellow = client. One evergreen chat per homeowner, the assistant's lines included.
    Real mode reads /api/app/messages (Atlas); the sample shows made-up homeowners. */
@@ -164,9 +164,9 @@
      pause / replay / x. The row sits in the flow, so it never covers tabs, rows, the tool bar or the message bar.
      If the browser refuses sound, the row shows "Tap to hear Esther" and no frozen Esther. She leaves when her voice ends. */
   var EST = {
-    tools: { k: 'ct_bt_tools', vo: '/assets/esther/binder-tools.mp3', ln: 'what these buttons do' },
-    master: { k: 'ct_bt_master', vo: '/assets/esther/binder-master.mp3', ln: 'what Master does' },
-    chat: { k: 'ct_bt_chat', vo: '/assets/esther/binder-chat.mp3', ln: 'why this chat matters' }
+    tools: { k: 'ct_bt_tools', vo: '/assets/esther/binder-tools-v2.mp3', ln: 'what these buttons do' },
+    master: { k: 'ct_bt_master', vo: '/assets/esther/binder-master-v4.mp3', ln: 'what Master does' },
+    chat: { k: 'ct_bt_chat', vo: '/assets/esther/binder-chat-v2.mp3', ln: 'why this chat matters' }
   };
   var EST_CLIP = '/assets/esther/welcome-3.mp4';
   var estB = null, estAu = null, estPlay = false, estBlk = false, estHas = {}, estMem = {}, estCv = null, estV = null, estRaf = 0, estT = 0;
@@ -307,7 +307,7 @@
   setTimeout(bFetch, 1500); bPoll = setInterval(function () { if (!document.hidden) bFetch(); }, 60000);
 
   /* Pro crowns on the call and video-call buttons (Ezekiel Dec 9): tiny crown while he's on freemium */
-  var CALLS = ['/assets/esther/calls-1.mp4', '/assets/esther/calls-2.mp4', '/assets/esther/calls-3.mp4'], CALLS_VO = '/assets/esther/calls-voice.mp3';
+  var CALLS = ['/assets/esther/calls-1.mp4', '/assets/esther/calls-2.mp4', '/assets/esther/calls-3.mp4'], CALLS_VO = '/assets/esther/calls-voice-v4.mp3';
   var callsOk = null;
   function callsSeen() { if (callsOk === false) return true; try { return !!localStorage.getItem('ct_calls_esther'); } catch (_) { return true; } }
   (function () { try { fetch(CALLS[0], { method: 'HEAD' }).then(function (r) { callsOk = r.ok; return r.ok && fetch(CALLS_VO, { method: 'HEAD' }); }).then(function (r) { if (r && !r.ok) callsOk = false; }, function () { callsOk = false; }); } catch (_) { callsOk = false; } })();

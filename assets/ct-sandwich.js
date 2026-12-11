@@ -1,5 +1,5 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
-(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=3';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
+(function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1211sp';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Card sandwich (Ezekiel, Dec 9): every homeowner card plays, in one player, no second page, no gaps:
    1. Esther's opener for that card (/assets/esther/card-<type>.mp4, skipped if the file isn't there),
    2. the adjuster's own piece(s) from the six-piece recorder (ct-intro-pieces.js), back to back,
@@ -25,16 +25,16 @@
     Change it here. Piece keys: who, what, side, jog, next, invite, plus the two special-moment pieces late and thanks.
     alt: the card's own cartoon (the one its homeowner page plays) when there is no /assets/esther/card-<type>.mp4 yet. ===== */
  var CARD_PIECES={
-  before: {opener:'card-before', pieces:['who','what','side','next','invite']},  // Before the appointment
-  late:   {opener:'card-late',   pieces:['who','late'],   alt:'/assets/toon/esther-late.mp4'},   // Running late
+  before: {opener:'card-before-v2', pieces:['who','what','side','next','invite']},  // Before the appointment
+  late:   {opener:'card-late',   pieces:['who','late'],   alt:'/assets/toon/esther-late-v2.mp4'},   // Running late
   check:  {opener:'card-check',  pieces:['who','side','next','invite']},         // Checking in
-  thanks: {opener:'card-thanks', pieces:['who','thanks'], alt:'/assets/toon/alex-thanks.mp4'},   // Thanks for meeting
+  thanks: {opener:'card-thanks', pieces:['who','thanks'], alt:'/assets/toon/alex-thanks-v2.mp4'},   // Thanks for meeting
   shared: {opener:'card-shared', pieces:['who','what','side','jog','invite']},   // Shared card (a stranger)
   scan:   {opener:'card-scan',   pieces:['who','what','side','jog','invite']}    // Marketing code scan (a stranger at the door)
  };
  /* The founder's instructional video for each piece: adjuster preview only, shown as "Placeholder: record yours". Never homeowners. */
- var INSTR='/assets/pieces/v2/instr-';   /* v2 (Dec 11): one tenth faster, pauses closed */
- var CLOSER='/assets/esther/share.mp4';   /* Esther's closing share reminder: the last clip of every chain */
+ var INSTR='/assets/pieces/v3/instr-';   /* v2 (Dec 11): one tenth faster, pauses closed */
+ var CLOSER='/assets/esther/share-v2.mp4';   /* Esther's closing share reminder: the last clip of every chain */
  var SHARE_ASK='Please share this with every homeowner you know.';
  /* short names for the card row line ("Ends with your hello, license ... clips") */
  var LINE_NAME={who:'hello',what:'license',side:'whose side',jog:'memory jog',next:'what to expect',invite:'invitation',late:'running late',thanks:'thank you'};
@@ -104,7 +104,7 @@
 
  /* ===== ATTENTION CHAIN: bumper + the six pieces, then the page's next step ===== */
  var ATTENTION={src:'/assets/toon/owed-v4.mp4',poster:'/assets/toon/owed.jpg'};
- var BUMPER='/assets/esther/word-v2.mp4';
+ var BUMPER='/assets/esther/word-v2.mp4?v=2';
  var CHAIN_PIECES=['who','what','side','jog','next','invite'];
  /* After the landscape cartoon the placeholders play LANDSCAPE (founder, Dec 9): instr-<piece>-wide.mp4, 1280x720, the founder on the left,
     a mock phone teleprompter with that piece's words on the right. The adjuster's own pieces are recorded sideways too. */

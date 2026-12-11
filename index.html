@@ -286,7 +286,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
 @media (min-width:900px){.s .copy{margin-right:min(200px,11vw)}.s.flip .copy{margin-right:0}.s.flip .vis{margin-right:min(200px,11vw)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="/assets/ct-captions.js?v=3" id="ctcap-js"></script>
+<script src="/assets/ct-captions.js?v=1211sp" id="ctcap-js"></script>
 </head>
 <body>
 <script>if(window.top!==window.self&&/[?&]inph=1/.test(location.search))document.documentElement.classList.add("inph")</script>
@@ -318,8 +318,8 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   <p class="eb">How It Works</p>
   <h2>See how the Public Adjuster Visibility System works.</h2>
   <div class="svw">
-   <video id="storyV" playsinline preload="metadata" poster="/assets/video/vsl3-poster.jpg" src="/assets/video/vsl3.mp4?v=4" aria-label="How It Works"><track kind="captions" src="/assets/video/vsl3.vtt?v=1" srclang="en" label="English" default></video>
-   <button type="button" class="svp" aria-label="Play the video, 4 minutes 7 seconds, sound on"><span class="pill">&#9654; Watch (4:07) &middot; sound on</span></button>
+   <video id="storyV" playsinline preload="metadata" poster="/assets/video/vsl3-poster.jpg" src="/assets/video/vsl3-v2.mp4" aria-label="How It Works"><track kind="captions" src="/assets/video/vsl3-v2.vtt" srclang="en" label="English" default></video>
+   <button type="button" class="svp" aria-label="Play the video, 4 minutes 5 seconds, sound on"><span class="pill">&#9654; Watch (4:05) &middot; sound on</span></button>
    <div class="sve" role="group" aria-label="Video finished">
     <button type="button" class="svx" aria-label="Close">&times;</button>
     <button type="button" class="go js-site">See my 13-page website →</button>
@@ -589,8 +589,8 @@ window.ctCtrStop=stop})();</script>
    <div class="v2">
     <p class="v2l">Part 2 · What happens to everything you've already done? (2 min)</p>
     <div class="v2w">
-     <video id="v2V" playsinline preload="none" poster="/assets/video/vsl2-poster.jpg" src="/assets/video/vsl2.mp4" aria-label="Part 2: What happens to everything you've already done?"></video>
-     <button type="button" class="v2p" aria-label="Play part 2, 2 minutes"><span class="pill">&#9654; Play (2:04)</span></button>
+     <video id="v2V" playsinline preload="none" poster="/assets/video/vsl2-poster.jpg" src="/assets/video/vsl2-v2.mp4" aria-label="Part 2: What happens to everything you've already done?"></video>
+     <button type="button" class="v2p" aria-label="Play part 2, 2 minutes"><span class="pill">&#9654; Play (1:50)</span></button>
     </div>
     <p class="v2q">I'm not promising you rankings. I'm not promising a phone that rings every time you publish. I'm giving you professional-grade infrastructure, practical tools for the field, and a way to turn your experience into something that keeps working long after the claim is closed.</p>
    </div>
@@ -785,7 +785,7 @@ document.querySelectorAll(".drw[data-drw]").forEach(function(drw){var F=D[drw.da
 /* ---------- Ezekiel ---------- */
 var ez=document.getElementById("ez"),v=document.getElementById("ezV"),cv=ez.querySelector("canvas");
 var UA=navigator.userAgent,saf=/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(UA)||/iP(hone|ad|od)/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
-var SRC=saf?{loop:A+"/assets/ezekiel-loop-packed.mp4",intro:A+"/assets/ezekiel-vsl1-packed.mp4"}:{loop:A+"/assets/ezekiel-loop.webm",intro:A+"/assets/ezekiel-vsl1.webm"};
+var SRC=saf?{loop:A+"/assets/ezekiel-loop-packed.mp4",intro:A+"/assets/ezekiel-vsl1-v2-packed.mp4"}:{loop:A+"/assets/ezekiel-loop.webm",intro:A+"/assets/ezekiel-vsl1-v2.webm"};
 v.crossOrigin="anonymous";v.src=SRC.loop;var pp=v.play();pp&&pp.catch&&pp.catch(function(){});
 if(saf){var cx=cv.getContext("2d"),oc=document.createElement("canvas"),ox=oc.getContext("2d",{willReadFrequently:true}),bad=0;
  ez.classList.add("pk");
@@ -832,7 +832,7 @@ s.querySelector('.sva').addEventListener('click',function(){v.currentTime=0;play
 s.querySelector('.svx').addEventListener('click',function(){user=true;s.classList.remove('ended','playing');v.controls=false;v.load()});
 v.addEventListener('play',function(){if(auto)return;quietEz();on(true);s.classList.add('playing');s.classList.remove('ended')});
 v.addEventListener('pause',function(){on(false)});
-v.addEventListener('timeupdate',function(){if(v.currentTime>=240&&!s.classList.contains('cta-on')){s.classList.add('cta-on');var c=s.querySelector('.svsite');c.removeAttribute('aria-hidden');c.removeAttribute('tabindex')}});
+v.addEventListener('timeupdate',function(){if(v.currentTime>=238.5&&!s.classList.contains('cta-on')){s.classList.add('cta-on');var c=s.querySelector('.svsite');c.removeAttribute('aria-hidden');c.removeAttribute('tabindex')}});
 v.addEventListener('ended',function(){autoOn(false);s.classList.add('cta-on');on(false);v.controls=false;s.classList.remove('playing');s.classList.add('ended')});
 new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!v.paused)v.pause()})},{threshold:0}).observe(s);
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.5)autoStart();else if(auto&&!v.paused&&e.intersectionRatio<.3)v.pause()})},{threshold:[0,.3,.5,.75]}).observe(v);
