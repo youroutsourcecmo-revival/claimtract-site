@@ -5,7 +5,7 @@
    The sound effect is a short chime made in code (1815: source or make a short one). */
 (function(){try{if(window.ctEstherToast||document.getElementById('cetst-js'))return;var s=document.createElement('script');s.id='cetst-js';s.src='/assets/ct-esthertoast.js?v=2';(document.head||document.documentElement).appendChild(s)}catch(e){}})();
 (function(){
-var VID='/assets/sophia-tools-v8-sp.mp4?v=1',APP='/free/app/?tap=1&id=preview',WALL='/assets/ct-wall.js?v=1210sys',
+var VID='/assets/sophia-tools-v8-sp.mp4?v=1',APP='/free/app/?tap=1&id=preview',WALL='/assets/ct-wall.js?v=1212c',
  AT=6.4 /* s: where the live app starts the same list; her "Watch this" is just before it (Esther's toast: 5.8 s) */;
 var S=window.ctAppPreview={log:[]},ac=null,osc=[],o=null,v=null,raf=0,mo=null,prevOv='';
 function lg(x){S.log.push(x)}

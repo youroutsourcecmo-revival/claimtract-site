@@ -8,7 +8,7 @@ small{font-size:12px}.tag{font:700 10px Inter;letter-spacing:.08em;color:#F5A524
 <div class="tag">SCRATCH · TOOL WALL AS A LIVE LAYER · NOT LIVE IN THE APP YET</div>
 <div class="fr" id="fr"><video id="v" src="/assets/sophia-tools-v4.mp4" playsinline preload="auto" style="display:none"></video><canvas id="cv"></canvas><button class="go" id="go">&#9654; Tap to play</button></div>
 <small>The wall comes in after the logo and the office shot, then fades before the genie pour.</small>
-<script src="/assets/ct-wall.js?v=1210sys"></script>
+<script src="/assets/ct-wall.js?v=1212c"></script>
 <script>
 var v=document.getElementById('v'),fr=document.getElementById('fr'),W=null,cv=document.getElementById('cv'),cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d',{willReadFrequently:true}),raf=null;
 function draw(){var w=v.videoWidth,h=v.videoHeight>>1;if(w){if(off.width!==w){off.width=w;off.height=h*2;cv.width=w;cv.height=h}ox.drawImage(v,0,0);var c=ox.getImageData(0,0,w,h),m=ox.getImageData(0,h,w,h),a=c.data,b=m.data;for(var i=0;i<a.length;i+=4)a[i+3]=b[i];cx.putImageData(c,0,0)}if(!v.paused&&!v.ended)raf=requestAnimationFrame(draw)}
