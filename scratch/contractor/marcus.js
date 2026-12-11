@@ -24,9 +24,9 @@ function item(x){var I=S.ITEMS[x],h='';
  return h+'<span class="fl">&#10003; '+esc(S.FILED)+'</span>'}
 function bubbles(list){return list.map(function(m){
  if(m.sy)return '<div class="b sy">'+esc(m.t)+'</div>';
- var me=m.who==='m',body=m.item?item(m.item):m.gitem?'<span class="gi">From Gloria, shared by Cedric</span><img src="'+S.GPHOTO+'" alt="Photo of the bedroom ceiling">Bedroom ceiling by the window':esc(m.t);
+ var me=m.who==='m',body=m.cvn?'<span class="gi">Voice note from Cedric</span><div class="vn"><i>&#9654;</i><s></s><span>0:22</span></div><div class="vw">“'+esc(S.CSAID)+'”</div>':m.item?item(m.item):m.gitem?'<span class="gi">From Gloria, shared by Cedric</span><img src="'+S.GPHOTO+'" alt="Photo of the bedroom ceiling">Bedroom ceiling by the window':esc(m.t);
  return '<div class="b'+(me?' me':'')+'">'+body+(m.at?'<small>'+esc(m.at)+'</small>':'')+(m.filed?'<span class="fl">&#10003; '+esc(m.filed)+'</span>':'')+'</div>'}).join('')}
-function paintTalk(){var direct=ST.k>=S.DIRECT,list=th==='g'&&direct?S.gloriaMarcus(ST.k):S.marcusCedric(ST.k,sent(),S.gdec(ST.k,ST.gdec));
+function paintTalk(){var direct=ST.k>=S.DIRECT,list=th==='g'&&direct?S.gloriaMarcus(ST.k):S.marcusCedric(ST.k,sent(),S.gdec(ST.k,ST.gdec),ST.cvs);
  var p=$('talk');p.innerHTML='<div class="day">Today</div>'+bubbles(list.concat(extra[th]));p.scrollTop=p.scrollHeight}
 function paintHead(){var g=th==='g';
  $('hav').innerHTML=g?'<span class="av">GG</span>':CED;$('hnm').textContent=g?'Gloria Grant':'Cedric Moore';

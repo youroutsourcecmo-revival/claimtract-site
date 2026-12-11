@@ -51,6 +51,7 @@ function ctrHtml(picked){var h='<div style="font:800 13px Inter;margin:12px 0 4p
 
 /* the chat buttons: Cedric / Marcus (new) */
 function hook(w){var d=w.document,st=d.createElement('style');
+ if(/[?&]embed=1/.test(location.search)){var ap=d.querySelector('.app'),fb=ap&&ap.firstElementChild;if(fb&&/SAMPLE/.test(fb.textContent))fb.style.display='none'}
  st.textContent='#cthr{flex:none;display:flex;gap:4px;padding:4px 8px;background:#0B0C0E;border-bottom:1px solid rgba(255,255,255,.12)}#cthr button{flex:1 1 0;min-width:0;height:40px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#D6DEE4;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:6px}#cthr button.on{background:rgba(45,212,191,.22);border-color:rgba(94,234,212,.6);color:#fff}#cthr img,#cthr i{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;font:700 10px/22px Inter;font-style:normal;background:#4A3A12;color:#F5A524;text-align:center}';
  d.head.appendChild(st);
  var nav=d.createElement('nav');nav.id='cthr';nav.hidden=true;nav.setAttribute('aria-label','Chats on this claim');
@@ -78,6 +79,7 @@ function paintBinder(){withB(function(){var w=bw,B=w.ctBinderSample.data(),D=B.D
   msgs=[{who:'adjuster',kind:'msg',text:'Gloria, the insurance adjuster is coming Friday at 1 to look at all three claims.',at:iso(1,15,20)},
    {who:'homeowner',kind:'msg',text:'Thank you. Water came in again last night by the bedroom window.',at:iso(1,19,2)},
    {who:'adjuster',kind:'msg',text:'Gloria, I need a roofer to put a tarp on the roof. Pull down your claim binder and pick one of three roofers, or choose your own.',at:iso(0,9,30)}];
+  if(k<S.OFFER)msgs.pop();
   if(k>=S.PICKED)msgs.push({who:'system',kind:'event',text:'You picked Bayline Roofing. Only they got your number and address.',at:iso(0,9,42)});
   /* only what Cedric shared from Bayline reaches her */
   if(k>=S.GSEES){var dd=S.dec(k,ST.dec);
@@ -88,15 +90,17 @@ function paintBinder(){withB(function(){var w=bw,B=w.ctBinderSample.data(),D=B.D
   if(k>=S.GADD){D.photos.push({id:'g9',at:iso(0,12,58),who:'homeowner',url:S.GPHOTO});msgs.push({who:'homeowner',kind:'photo',ref:'g9',text:'Photo of the bedroom ceiling by the window',at:iso(0,12,58)});
    msgs.push({who:'system',kind:'event',text:'Sent to Cedric only. Cedric decides if Bayline sees it.',at:iso(0,12,58)});
    var gg=S.gdec(k,ST.gdec);if(gg)msgs.push({who:'system',kind:'event',text:gg==='share'?'Cedric shared your photo with Bayline Roofing.':'Cedric kept your photo with your claim.',at:iso(0,13,5)})}
+  if(S.cvSent(k,ST.cvs)&&ST.cvg)msgs.push({who:'adjuster',kind:'msg',text:'Voice note, written out: \u201c'+S.CSAID+'\u201d',at:iso(0,13,20)});
+  if(k>=S.TEAM)msgs.push({who:'system',kind:'event',text:'Cedric called out DryRight Restoration for the water. Eric Lund is on the way at 2:10 PM. Only Eric got your number and address.',at:iso(0,13,40)});
   if(direct)msgs.push({who:'system',kind:'event',text:'Cedric let you and Marcus from Bayline Roofing talk directly. Cedric sees that chat too.',at:iso(0,11,0)})}
  D.timeline=msgs.map(function(m,i){m.id=i+1;return m});
  SS.scans=[{id:'l1',label:'Letter of representation, signed',state:'done'}].concat(SS_extra);SS.stories=[];SS.permission={on:true,text:'Cedric may share my story with my name and address taken out.'};
  var nav=d.getElementById('cthr');if(nav){nav.hidden=!direct;[].forEach.call(nav.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-th')===th)})}
  var cb=d.getElementById('cbk');if(cb)cb.style.display=th==='m'?'none':'';
- var cc=d.getElementById('ctrc');if(cc)cc.innerHTML=ctrHtml(k>=S.PICKED);
+ var cc=d.getElementById('ctrc');if(cc)cc.innerHTML=k<S.OFFER?'':ctrHtml(k>=S.PICKED);
  w.ctBinderSample.redraw().then(function(){var t=d.getElementById('talk');if(t)t.scrollTop=t.scrollHeight;if(ST._open!==undefined){w.ctBinderSample.open(ST._open);delete ST._open}})})}
 
-window.ph={set:function(s){var was=ST.k;ST=s;if(s.k!==was){th=s.k>=S.DIRECT?'m':'c';ST._open=s.k<=S.PICKED}paintBinder()},toast:toast};
+window.ph={set:function(s){var was=ST.k;ST=s;if(s.k!==was){th=s.k>=S.DIRECT?'m':'c';ST._open=s.k>=S.OFFER&&s.k<=S.PICKED}paintBinder()},toast:toast};
 bLoad();
 tell('ready');
 })();

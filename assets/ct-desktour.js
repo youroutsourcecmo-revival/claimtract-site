@@ -1,6 +1,6 @@
 /* Desktop guided tour (Ezekiel Dec 11): on a laptop the left card beside the phone is where the adjuster learns and interacts.
-   Esther's face and her search stay at the top; under them, the same 93-stop tour as the sales page (/scratch/v/9/), with chapter chips,
-   Ezekiel's voice, "N of 93", Back and Next. A gold ring sits on the part of the phone being explained.
+   Esther's face and her search stay at the top; under them, the same 94-stop tour as the sales page (/scratch/v/9/), with chapter chips,
+   Ezekiel's voice, "N of 94", Back and Next. A gold ring sits on the part of the phone being explained.
    Same engine as v9, adapted: the app is on this page (not in a frame), so the tour taps the app's own buttons directly.
    The X only stops the guide (ring and dimming go, the phone goes home and is theirs); the box and the counter stay; Next, Back or a chapter resumes.
    Tapping inside the phone or using Esther's search also stops the guide, without undoing what they opened.

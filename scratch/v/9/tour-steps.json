@@ -1353,6 +1353,20 @@
    "ask": "Ready to put yours on it?",
    "say": "That's your system. Every screen you just saw is already built, and it already has room for your name on it. It's ready when you are.",
    "audio": "assets/tour/step-090.mp3"
+  },
+  {
+   "id": "step-094",
+   "n": 94,
+   "chapter": "Contractors",
+   "scene": "home",
+   "ring": null,
+   "page": "#ctr",
+   "go": "See your contractors",
+   "title": "Your contractors",
+   "read": "When your client picks a contractor, everything the contractor sends comes straight to you, filed to the claim. You decide what your client sees.",
+   "ask": "Why chase paperwork when the people on the job can hand it to you?",
+   "say": "When your client picks a contractor, everything the contractor sends comes straight to you, filed to the claim. You decide what your client sees. Why chase paperwork when the people on the job can hand it to you?",
+   "audio": "assets/tour/step-094.mp3"
   }
  ]
 }

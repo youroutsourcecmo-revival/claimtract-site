@@ -42,13 +42,13 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
 .who b,.who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who b{font-size:16px}.who small{font-size:13px;color:#B8C2CC}
 .hd button{flex:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#7FF0DC;display:inline-flex;align-items:center;gap:5px;padding:0 9px}
-.hd button svg{width:16px;height:16px}
+.hd button{height:36px;padding:0 10px;font-size:14px}.hd button svg{display:none}
 #thr{flex:none;display:flex;gap:4px;padding:4px 8px;background:#0B0C0E;border-bottom:1px solid rgba(255,255,255,.12)}
 #thr button{flex:1 1 0;min-width:0;height:40px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#D6DEE4;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:6px}
 #thr button.on{background:rgba(45,212,191,.22);border-color:rgba(94,234,212,.6);color:#fff}
 #thr img,#thr i{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;font:700 10px/22px Inter;font-style:normal;background:#2A2E36;color:#F5A524}
-#grab{flex:none;width:100%;height:36px;border-radius:0;background:#0F766E;color:#fff;touch-action:none;z-index:3;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;font-size:13.5px}
-#grab svg{flex:none;transition:transform .2s}#grab[aria-expanded=true] svg{transform:rotate(180deg)}
+#grab{flex:none;width:100%;height:32px;font-weight:700;border-radius:0;background:#0F766E;color:#fff;touch-action:none;z-index:3;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;font-size:14px}
+#grab svg{display:none}#grab[aria-expanded=true] svg{transform:rotate(180deg)}
 .stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden}
 #talk{flex:1;min-height:0;overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:4px}
 #talk>*{flex:none}
@@ -56,7 +56,7 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
 .b{max-width:85%;align-self:flex-start;border-radius:14px;padding:5px 10px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2)}
 .b.me{align-self:flex-end;background:rgba(45,212,191,.22);border-color:rgba(94,234,212,.42)}
 .b.sy{align-self:center;max-width:94%;text-align:center;background:rgba(96,165,250,.18);border-color:rgba(147,197,253,.32);font-size:13px}
-.b small{font-size:12px;opacity:.8;margin-left:8px}
+.b small{font-size:13px;opacity:.8;margin-left:8px}
 .b .nm{display:block;font-size:12px;font-weight:700;color:#7FF0DC;margin-bottom:1px}
 .ph3{display:grid;grid-template-columns:repeat(3,64px);gap:3px;margin:3px 0}.ph3 img{width:64px;height:64px;border-radius:8px;object-fit:cover;display:block}
 .vn{display:flex;align-items:center;gap:8px;margin:2px 0}.vn i{width:28px;height:28px;border-radius:50%;background:#7FF0DC;color:#062;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}.vn s{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.4);min-width:80px;text-decoration:none}
@@ -136,9 +136,11 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
 .nsgo{width:100%;height:48px;border-radius:12px;background:#2F7BF6;color:#fff;font-size:17px;font-weight:600}
 .cx2{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;background:transparent;color:#3C3C43;font:400 26px/1 Inter;padding:0}
 #toast{position:absolute;left:12px;right:12px;bottom:120px;z-index:50;background:rgba(20,22,26,.96);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
+.embed .bn{display:none}
 </style>
 </head>
 <body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=' embed'</script>
 <div class="ph">
  <div class="sbar" id="sbar"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.5" y="2.5" width="17" height="7" rx="1.5" fill="currentColor"/><path d="M24.5 4v4" stroke-width="2"/></svg></i></div>
 
@@ -166,7 +168,7 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
    <button type="button" data-ev="call" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</button>
    <button type="button" data-ev="video" aria-label="Video call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-4v12l-6-4z"/></svg>Video</button></header>
   <nav id="thr" aria-label="Chats on this claim" hidden><button type="button" data-th="c"><img src="/assets/cedric-headshot.jpg" alt="">Cedric · adjuster</button><button type="button" data-th="g"><i>GG</i>Gloria · homeowner</button></nav>
-  <button type="button" id="grab" data-ev="grab" aria-expanded="false" aria-controls="binder"><span>Gloria Grant · Wind · CL-0417-22</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button type="button" id="grab" data-ev="grab" aria-expanded="false" aria-controls="binder"><span>Claim binder · Gloria Grant</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="stage" id="stage">
    <main id="talk" aria-live="polite"></main>
    <div class="askb" id="askb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span id="askt"></span></div>

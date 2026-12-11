@@ -1,13 +1,17 @@
 /* Contractor binder mock-up (Dec 11, founder's rules): the one sample story all three phones draw from.
    Rule: everything Marcus sends goes to Cedric only, and everything Gloria sends goes to Cedric only. Cedric decides who else sees it.
-   Steps: 0 offer · 1 picked (Marcus's text + Cedric's alert) · 2 Marcus's card · 3 save + alerts · 4 lock-screen alerts
+   Steps: (Cedric picks three roofers in Settings › Contractors, then, all +1:) 0 offer · 1 picked (Marcus's text + Cedric's alert) · 2 Marcus's card · 3 save + alerts · 4 lock-screen alerts
           5 the binder · 6 photos + estimate · 7 voice note from the truck · 8 Cedric decides · 9 Gloria sees what Cedric shared
-          10 Gloria adds a photo, Cedric decides · 11 Marcus sees what Cedric shared · 12 direct chat switch (optional, off) · 13 on.
+          10 it all filed itself into Cedric's Drive · 11 Gloria adds a photo, Cedric decides · 12 Marcus sees what Cedric shared
+          13 Cedric's voice note to Marcus (Gloria too, if Cedric wants) · 14 the claim's team: Eric from DryRight joins, room for more
+          15 direct chat switch (optional, off) · 16 on.
    Sample only: nothing is sent, saved or texted. */
 (function(){
 'use strict';
 var S={
- OFFER:0,PICKED:1,CARD:2,SAVE:3,ALERTS:4,OPEN:5,SEND:6,VOICE:7,ROUTE:8,GSEES:9,GADD:10,MSEES:11,SWITCH:12,DIRECT:13,
+ CPICK:0,OFFER:1,PICKED:2,CARD:3,SAVE:4,ALERTS:5,OPEN:6,SEND:7,VOICE:8,ROUTE:9,GSEES:10,DRIVE:11,GADD:12,MSEES:13,CVOICE:14,TEAM:15,SWITCH:16,DIRECT:17,
+ /* step 0: Cedric picks three roofers for Gloria from Settings › Contractors (the app's own screen) */
+ ROOF:[{id:'bay',n:'Bayline Roofing',w:'roofing · your contractor · Jacksonville'},{id:'tide',n:'Tidewater Roof & Tarp',w:'roofing · shared directory · Jacksonville'},{id:'marsh',n:'Marsh Point Roofing',w:'roofing · shared directory · Orlando'}],
  INTRO:'Hey, it’s Cedric. I want to introduce you to Gloria. I gave her your name, along with a few others, and she chose you. Please take good care of my client. If you have any questions or concerns, follow the steps here to keep everything in one place.',
  WHY:'Cedric can help you get paid the right amount. Every photo, estimate and note you add here helps the claim.',
  ASK:'Upload photos, documents, estimates, anything Cedric needs to know.',
@@ -23,6 +27,18 @@ var S={
  ORDER:['cam','scan','mic'],
  ASKS:[['cam','Photos of the back slope'],['scan','Your repair estimate'],['mic','Anything Cedric needs to know']],
  FILED:'Filed to Gloria’s Wind claim · sent to Cedric',
+ /* everything files itself into the adjuster's own Drive, by claim, source and type */
+ DROOT:'Drive › ClaimTract › Gloria Grant · Wind',
+ DSUB:{cam:'Bayline Roofing › Photos',scan:'Bayline Roofing › Estimates',mic:'Bayline Roofing › Voice notes',g:'Gloria › Photos',cv:'Cedric › Voice notes'},
+ dpath:function(x){return S.DROOT+' › '+S.DSUB[x]},
+ /* Cedric's voice note to Marcus (and Gloria, if Cedric adds her) */
+ CSAID:'Marcus, when you tarp, check the flashing above the bedroom window. Gloria’s ceiling is dripping right there. I’m getting a water mitigation company out today.',
+ cvSent:function(k,c){return k>S.CVOICE||(k===S.CVOICE&&!!c)},
+ /* the claim's team: every contractor around Gloria's claim, each with their own chat, Share or Keep, and Drive folder */
+ CREW:[{i:'MR',n:'Marcus Reyes',co:'Bayline Roofing',w:'roof · Wind',st:'Tarp Thursday 9 AM'},
+  {i:'EL',n:'Eric Lund',co:'DryRight Restoration',w:'water mitigation · Wind',st:'On the way · 2:10 PM',nw:1},
+  {i:'LO',n:'Luis Ortega',co:'Coastal Air & Heat',w:'HVAC · HVAC claim',st:'Report Monday'},
+  {i:'+',n:'Kitchen cabinets',co:'',w:'Kitchen claim',st:'2 offered · waiting on Gloria to pick',wait:1}],
  DEF:{cam:'share',scan:'share',mic:'keep'},
  /* what Marcus has sent by step k (taps = buttons tapped during steps 6 and 7) */
  sent:function(k,taps){taps=taps||[];if(k<S.SEND)return [];if(k===S.SEND)return ['cam','scan'].filter(function(x){return taps.indexOf(x)>=0});
@@ -32,11 +48,12 @@ var S={
  /* Gloria's photo: shared with Marcus? */
  gdec:function(k,g){if(k<S.GADD)return null;if(k===S.GADD)return g||null;return g||'share'},
  /* Marcus and Cedric's chat, the same on both phones. who: 'm' Marcus, 'c' Cedric */
- marcusCedric:function(k,sent,gd){var a=[];if(k<S.OPEN)return a;
+ marcusCedric:function(k,sent,gd,cvs){var a=[];if(k<S.OPEN)return a;
   a.push({sy:1,t:'Gloria Grant picked Bayline Roofing. This is your claim binder for her Wind claim. No app, no sign-in.'});
   a.push({who:'c',t:'Marcus, thanks for taking Gloria’s roof. Before the insurance adjuster comes Friday at 1, send me photos of the back slope and your estimate. Everything you add here comes to me and helps the claim.',at:'9:44 AM'});
   (sent||[]).forEach(function(x){a.push({who:'m',item:x,at:x==='cam'?'10:12 AM':x==='scan'?'10:31 AM':'11:52 AM'})});
   if(k>=S.MSEES&&gd==='share'){a.push({who:'c',gitem:1,at:'1:05 PM'});a.push({who:'c',t:'Marcus, Gloria sent this from inside. Water came in by the bedroom window again. Check the flashing above that window when you tarp.',at:'1:06 PM'})}
+  if(S.cvSent(k,cvs))a.push({who:'c',cvn:1,at:'1:20 PM'});
   if(k>=S.DIRECT)a.push({sy:1,t:'Cedric let you and Gloria talk directly. Cedric sees that chat too.'});
   return a},
  /* Gloria and Marcus's direct chat (only once Cedric turns it on) */
