@@ -13,13 +13,13 @@
     '/assets/esther/binder-chat', '/assets/esther/binder-master', '/assets/esther/binder-tools', '/assets/esther/calls-voice', '/assets/esther/posts-voice',
     '/assets/esther/eeat-voice', '/assets/esther/eeat-authority-voice', '/assets/esther/eeat-experience-voice', '/assets/esther/eeat-expertise-voice', '/assets/esther/eeat-trust-voice',
     '/assets/esther/card-before', '/assets/esther/word',
-    '/assets/toon/esther-welcome-gs', '/assets/toon/ezekiel-founders', '/assets/toon/esther-late', '/assets/toon/esther-doors', '/assets/toon/card-placeholder',
+    '/assets/toon/esther-welcome-gs', '/assets/toon/ezekiel-founders', '/assets/toon/esther-late', '/assets/toon/esther-doors', '/assets/toon/esther-doors-v2', '/assets/toon/card-placeholder',
     '/assets/pieces/instr-who', '/assets/pieces/instr-what', '/assets/pieces/instr-side', '/assets/pieces/instr-jog', '/assets/pieces/instr-next',
     '/assets/pieces/instr-invite', '/assets/pieces/instr-late', '/assets/pieces/instr-thanks', '/assets/pieces/instr-overview',
     '/assets/ezekiel-vsl1', '/assets/ezekiel-intro', '/assets/ezekiel-versions', '/assets/video/vsl2',
     '/assets/sophia-found', '/assets/sophia-full', '/assets/sophia-tools-v6', '/assets/door-avatar', '/assets/sample-video',
     '/assets/sw/sw-s01', '/assets/sw/sw-s02', '/assets/sw/sw-s03', '/assets/sw/sw-s04', '/assets/sw/sw-s05', '/assets/sw/sw-s06', '/assets/sw/sw-s07a',
-    '/assets/sw/sw-s07b', '/assets/sw/sw-s08', '/assets/sw/sw-s09', '/assets/sw/sw-s10', '/assets/sw/sw-s11',
+    '/assets/sw/sw-s07b', '/assets/sw/sw-s07b-v2', '/assets/sw/sw-s08', '/assets/sw/sw-s09', '/assets/sw/sw-s10', '/assets/sw/sw-s11',
     '/assets/sw/ez-demo-1-wind-wave', '/assets/sw/ez-demo-2-disposal-wave', '/assets/sw/ez-demo-3-dryout-wave'
   ];
   var SET = {}; HAS.forEach(function (k) { SET[k] = 1; });
