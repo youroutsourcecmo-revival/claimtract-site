@@ -809,7 +809,7 @@ w.querySelector('[data-d=dt]').onclick=function(){try{win&&win.close()}catch(x){
 <script>/* $1 buttons carry the adjuster's details into the trial builder */
 (function(){var Q=new URLSearchParams(location.search),lead={};try{lead=JSON.parse(localStorage.getItem("ct_lead")||"{}")||{}}catch(e){}
 var set="roof";try{set=sessionStorage.getItem("ct_set")||Q.get("set")||"roof"}catch(e){}if(set!=="water")set="roof";
-function qs(){var p=new URLSearchParams(location.search);p.delete("view");["lid","fn","ln","lic","city","st","c"].forEach(function(k){if(!p.get(k)&&lead[k])p.set(k,lead[k])});p.set("set",set);return p.toString()}
+function qs(){var p=new URLSearchParams(location.search);p.delete("view");["lid","fn","ln","lic","city","st","c"].forEach(function(k){if(!p.get(k)&&lead[k])p.set(k,lead[k])});p.set("set",set);try{var rf=p.get("ref")||localStorage.getItem("ct_ref");if(rf){p.set("ref",rf);localStorage.setItem("ct_ref",rf)}}catch(e){}return p.toString()}
 function build(){var q=qs();document.querySelectorAll(".js-checkout").forEach(function(a){a.href="/free/build/?"+q})}
 build();window.ctBuildLinks=build;window.ctCheckoutURL=function(){return "https://claimtract.com/free/build/?"+qs()};})();
 </script>

@@ -213,6 +213,19 @@
       "status": "deployed",
       "id": "suggest-better-words",
       "deployed_on": "2026-12-07"
+    },
+    {
+      "title": "Share ClaimTract with another adjuster",
+      "desc": "Send another adjuster the whole system with sample data and a welcome note from you. Your invite rides along to their $1 trial.",
+      "status": "deployed",
+      "id": "share-claimtract-with-an-adjuster",
+      "deployed_on": "2026-12-11"
+    },
+    {
+      "title": "Founder seat at no charge with 4 referrals",
+      "desc": "While 4 adjusters you invited stay on a paid plan, your founder seat costs you nothing.",
+      "status": "coming",
+      "id": "founder-seat-four-referrals"
     }
   ]
 }

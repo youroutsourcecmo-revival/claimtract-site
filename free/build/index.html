@@ -158,7 +158,7 @@ function track(e,s){try{window.__ctT&&window.__ctT(e,s)}catch(x){}}
 /* prefill from the link we text them */
 try{var q=new URLSearchParams(location.search);
  [['fn','fn'],['ln','ln'],['city','ci'],['st','st'],['lic','lic'],['dfs','dfs'],['ph','ph'],['lsy','lsy']].forEach(function(p){var v=q.get(p[0]);if(v)$(p[1]).value=v.slice(0,80)});
- S.lid=q.get('lid')||'';S.ref=(q.get('ref')||'').slice(0,80);
+ S.lid=q.get('lid')||'';S.ref=(q.get('ref')||(function(){try{return localStorage.getItem('ct_ref')||''}catch(e){return ''}})()).slice(0,80);/* invited by another adjuster: the sample app keeps their code */
  var LC=q.get('c');if(LC&&/^[A-Za-z0-9_-]{6,40}$/.test(LC)){S.lead=LC;S.lid=S.lid||('c:'+LC);fetch('/api/pages/lead/'+encodeURIComponent(LC)).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok)return;
   var M={fn:d.first,ln:d.last,ci:d.city,st:d.state||'FL',lic:d.license,dfs:d.dfs_url,ph:d.phone,em:d.email,lsy:d.licensed_since,ar:(d.areas||[]).join(', ')};
   Object.keys(M).forEach(function(k){var e=$(k);if(e&&M[k]&&!e.value)e.value=String(M[k]).slice(0,k==='ar'?200:80)});
