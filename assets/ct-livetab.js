@@ -22,7 +22,8 @@
   function sconv(i) {
     if (D['s' + i]) return D['s' + i];
     var o = pool()[i] || {}, t = o.t || 'water', n = o.n || 'She';
-    var M = [['h', 'Hi. We have ' + t + ' at our place in ' + o.c + '. Not sure if insurance covers it.'],
+    /* o.m: a pool entry may carry its own conversation (the client hand-off viewer, /scratch/handoff/, uses it for Mary) */
+    var M = o.m ? o.m.slice() : [['h', 'Hi. We have ' + t + ' at our place in ' + o.c + '. Not sure if insurance covers it.'],
       ['a', 'I\'m sorry, ' + n + '. You\'re in the right place. When did you first notice it?'],
       ['h', /water|leak|pipe|ceiling|laundry/.test(t) ? 'Last night. There\'s a stain now and the floor by it feels soft.' : 'After the storm Tuesday. Some shingles are in the yard.'],
       ['a', 'That helps. Could you send a photo or two? Your adjuster reads every word of this.'],

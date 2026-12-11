@@ -191,7 +191,8 @@ function withB(fn){if(bReady)fn();else{bq.push(fn);bLoad()}}
 function iso(daysAgo,h,m){var d=new Date();d.setDate(d.getDate()-daysAgo);d.setHours(h,m,0,0);return d.toISOString()}
 function paintBinder(s){withB(function(){var w=bw,B=w.ctBinderSample.data(),D=B.D,S=B.S,CL=B.CL;
  Object.keys(CL).forEach(function(k){if(k!=='sample')delete CL[k]});
- CL.sample={title:'Kitchen ceiling',carrier:'Sample Mutual',number:s.signed?'SM-0000004':'',loss_date:'Dec 9',stands:s.signed?'Letter of representation signed. Cedric opens the claim with Sample Mutual next.':'Cedric took your claim. Inspection Friday, 10 to 12.'};
+ CL.sample={title:'Kitchen ceiling',carrier:'Sample Mutual',number:s.signed?'SM-0000004':'',loss_date:'Dec 9',stands:s.signed?'Letter of representation signed. Cedric opens the claim with Sample Mutual next.':s.appt?'Appointment set: '+s.appt:'Cedric took your claim.'};
+ D.appointment=s.appt?{label:s.appt,with:'Cedric'}:null; /* Your appointment card at the top of her chat (binder/index.html) */
  D.name='Mary';D.photos=[{id:'p1',at:iso(2,21,40),who:'homeowner',url:'/assets/claimphotos/ceiling.jpg'}];
  D.letters=s.signed?[{id:'l1',at:(s.msgs[s.msgs.length-1]||{}).at||iso(0,10,5),who:'adjuster',url:'/free/app/sample-doc.html'}]:[];
  D.requests=[];D.request=null;D.calls=[];D.items=[];D.voice_notes=[];
