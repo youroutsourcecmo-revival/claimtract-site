@@ -99,9 +99,9 @@
       for(var j=0;j<fs.length;j++){var f=fs[j],bs=f.querySelectorAll('.ctlc-b:not(.ctlc-out)');
         if(RM){f.innerHTML=window.ctLcRows();continue}
         /* the one that was typing now shows what they did; everyone gets a minute older */
-        for(var b=0;b<bs.length;b++){var r=ST.rows[b+1];if(!r)continue;bs[b].classList.remove('ctlc-nw','ctlc-in');var sm=bs[b].querySelector('small');if(sm)sm.innerHTML=stHtml(r,POOL[r.i])+'<time>'+ago(r.a)+'</time>'}
+        for(var b=0;b<bs.length;b++){var r=ST.rows[b+1];if(!r)continue;bs[b].classList.remove('ctlc-nw','ctlc-in','ctlc-typ');var sm=bs[b].querySelector('small');if(sm)sm.innerHTML=stHtml(r,POOL[r.i])+'<time>'+ago(r.a)+'</time>'}
         if(bs.length>=3){var old=bs[bs.length-1];old.classList.add('ctlc-out');setTimeout(function(o){return function(){if(o.parentNode)o.parentNode.removeChild(o)}}(old),520)}
-        f.insertAdjacentHTML('afterbegin',row(nr,'ctlc-in ctlc-nw'))}
+        f.insertAdjacentHTML('afterbegin',row(nr,'ctlc-in ctlc-nw ctlc-typ'))}
       var ns=document.querySelectorAll('[data-lcn]');for(var c=0;c<ns.length;c++)ns[c].textContent=ST.rows.length}
     setTimeout(tick,6000+Math.random()*3000)}
   setTimeout(tick,6000+Math.random()*3000);
@@ -112,7 +112,7 @@
     if(!n){t='No one on your site right&nbsp;now';f='<div class="ctrl-e">When a homeowner arrives on your site, you see it here.</div>'}
     else if(!pro){t='Someone is on your site right&nbsp;now';f='<div class="ctlc-b ctlc-nw"><span class="ctlc-a" style="background:#3A3F49">?</span><div><b>A homeowner is on your site</b><small><span>Pro shows who it is</span><time>now</time></small></div></div>'}
     else{t='<b>'+n+'</b> '+(n===1?'homeowner':'homeowners')+' on your site right&nbsp;now';f=live.slice(0,3).map(function(r,j){var nm=r.who||(r.topic?String(r.topic).charAt(0).toUpperCase()+String(r.topic).slice(1):'A homeowner'),tp=r.who&&r.topic?r.topic:'',m=+r.mins||0;
-      return '<div class="ctlc-b'+(j===0?' ctlc-nw':'')+'" data-lcsid="'+esc(r.sid||'')+'" role="button" tabindex="0"><span class="ctlc-a" style="background:'+POOL[j%POOL.length].k+'">'+esc(String(nm).charAt(0))+'</span><div><b>'+esc(nm)+(r.town?' <span>· '+esc(r.town)+'</span>':'')+(tp?' <em>'+esc(tp)+'</em>':'')+'</b><small><span>'+(r.asked?'Asked for you':r.photos?r.photos+' photo'+(r.photos>1?'s':''):'Reading your site')+'</span><time>'+(m<1?'now':m+'m')+'</time></small></div></div>'}).join('')}
+      return '<div class="ctlc-b'+(j===0?' ctlc-nw':'')+(r.typing?' ctlc-typ':'')+'" data-lcsid="'+esc(r.sid||'')+'" role="button" tabindex="0"><span class="ctlc-a" style="background:'+POOL[j%POOL.length].k+'">'+esc(String(nm).charAt(0))+'</span><div><b>'+esc(nm)+(r.town?' <span>· '+esc(r.town)+'</span>':'')+(tp?' <em>'+esc(tp)+'</em>':'')+'</b><small><span>'+(r.asked?'Asked for you':r.photos?r.photos+' photo'+(r.photos>1?'s':''):'Reading your site')+'</span><time>'+(m<1?'now':m+'m')+'</time></small></div></div>'}).join('')}
     var sig=n+'|'+pro+'|'+f;for(var i=0;i<cs.length;i++){var c=cs[i];if(c.__rlc===sig)continue;c.__rlc=sig;var tt=c.querySelector('[data-rlct]'),ff=c.querySelector('[data-rlcf]'),d=c.querySelector('.ctlc-d');if(tt)tt.innerHTML=t;if(ff)ff.innerHTML=f;if(d)d.classList.toggle('off',!n)}}
   window.addEventListener('ct-ln',rlcFill);new MutationObserver(function(){if(document.querySelector('[data-rlc]'))rlcFill()}).observe(document.documentElement,{childList:true,subtree:true});
 
