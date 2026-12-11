@@ -315,7 +315,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
 <!-- 2 HOW IT WORKS: full-screen video -->
 <section class="s dk" id="story" data-anim="watch">
  <div class="copy">
-  <p class="eb">How It Works</p>
+  <p class="eb"><span data-p="How it works for {full}">How It Works</span></p>
   <h2>See how the Public Adjuster Visibility System works.</h2>
   <div class="svw">
    <video id="storyV" playsinline preload="metadata" poster="/assets/video/vsl3-poster.jpg" src="/assets/video/vsl3.mp4?v=4" aria-label="How It Works"><track kind="captions" src="/assets/video/vsl3.vtt?v=1" srclang="en" label="English" default></video>
@@ -368,7 +368,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   </div></div>
  </div></div>
  <div class="copy">
-  <p class="eb">How it works</p>
+  <p class="eb"><span data-p="How it works in {city}">How it works</span></p>
   <h2>Your words become the pages they find.</h2>
   <ol class="hw">
    <li>Upload photos from a current or past claim.</li>
@@ -412,7 +412,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   </div>
  </div>
  <div class="copy">
-  <p class="eb">The system</p>
+  <p class="eb"><span data-p="{full}&#39;s system">The system</span></p>
   <h2>This isn't about having a website.</h2>
   <p>Google can't send a homeowner to an answer that has nowhere to live. Every page you approve is published on your site, under your name and license, where homeowners can find it and come back to it. Then the tools turn a visitor into a call, so nobody has to hunt for your number or wonder whether you're licensed.</p>
   <ul class="s4l tl4"><li>License verified with the state</li><li>A front desk that answers while you're on a roof</li><li>Call and text in one tap</li><li>Your phone tells you when someone opens your page</li></ul>
@@ -435,7 +435,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   </button>
  </div>
  <div class="copy">
-  <p class="eb">The page she found</p>
+  <p class="eb"><span data-p="The page she found in {city}">The page she found</span></p>
   <h2>She never saw a homepage.</h2>
   <p>Nobody lands on your whole website. They land on one page, the one that answers what they typed. So each page carries your license, checked with the state, a front desk that answers, a tap to call or text, and a place to send a picture of the damage. You won't read it. Just look at what's built in.</p>
   <h2 class="cl">She landed on one answer, and everything she needed was on it.</h2>
@@ -449,9 +449,9 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
  <div class="vis mtv">
   <div class="mpre" aria-hidden="false">
    <div class="stk" role="img" aria-label="Thirteen pages built on day one">
-    <div class="pg" style="top:0;transform:rotate(-4deg);opacity:1"><b>PAGE 13</b><h5>Should I hire a public adjuster?</h5><i></i><i></i><i style="width:70%"></i></div>
-    <div class="pg" style="top:40px;transform:rotate(2deg);opacity:1"><b>PAGE 7</b><h5>What is recoverable depreciation?</h5><i></i><i></i><i style="width:60%"></i></div>
-    <div class="pg" style="top:80px;opacity:1;transform:none"><b>PAGE 1</b><h5>Public adjuster vs. insurance adjuster: who works for you</h5><i></i><i></i><i style="width:80%"></i></div>
+    <div class="pg" style="top:0;transform:rotate(-4deg);opacity:1"><b>PAGE 13</b><h5>Should I hire a public adjuster?</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:70%"></i></div>
+    <div class="pg" style="top:40px;transform:rotate(2deg);opacity:1"><b>PAGE 7</b><h5>What is recoverable depreciation?</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:60%"></i></div>
+    <div class="pg" style="top:80px;opacity:1;transform:none"><b>PAGE 1</b><h5>Public adjuster vs. insurance adjuster: who works for you</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:80%"></i></div>
     <div class="cnt" style="opacity:1;transform:none">13<small>on day one</small></div>
    </div>
   </div>
@@ -464,7 +464,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   </figure>
  </div>
  <div class="copy">
-  <p class="eb">Your starting point</p>
+  <p class="eb"><span data-p="Your starting point, {fn}">Your starting point</span></p>
   <h2>13 pages, yours, today.</h2>
   <p>Thirteen pages are built the day you sign up, with your name, photo and license. Then one or two more a day, each answering one question a homeowner is typing. Your old claim files feed it too, so it doesn't run dry. Do the math in your head, then tap.</p>
   <button type="button" class="go js-math">Check my math</button>
@@ -482,7 +482,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
  <div class="vis tyv">
   <div class="tyw" role="img" aria-label="600 dots, one for each answer page, filling in month by month. Month 0 is today: 13 starter pages. Each month adds 4 claims. 4 claims a month for 12 months is 48 claims. 48 claims at about 12 answer pages each is about 600 answers.">
    <div class="tyd" aria-hidden="true"></div>
-   <p class="tyk" aria-hidden="true"><span class="tyl"><i class="dt"></i>1 answer page</span><span class="tyl"><i class="dt sd"></i>Your 13 starter pages</span></p>
+   <p class="tyk" aria-hidden="true"><span class="tyl"><i class="dt"></i>1 answer page</span><span class="tyl"><i class="dt sd"></i><span data-p="{fn}&#39;s 13 starter pages">Your 13 starter pages</span></span></p>
    <p class="tyq" aria-hidden="true"><span>4 claims × 12 months = <b>48 claims</b></span><span>48 claims × 12 pages = <b>about 600 answers</b></span></p>
    <div class="yrc tyc" aria-hidden="true">
     <div><span>Claims</span><b data-to="48">48</b></div>
@@ -492,7 +492,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   </div>
  </div>
  <div class="copy">
-  <p class="eb">This year</p>
+  <p class="eb"><span data-p="{full}&#39;s first year">This year</span></p>
   <h2>Let's just say you worked 4 claims a month.</h2>
   <p>Each claim might turn into 5 answer pages. It might be 10, or 15. Nobody knows. But let's just say, hypothetically, each claim becomes 12. 4 claims a month is 48 claims a year. 48 claims at 12 pages each is about 600 answers. You approve every page, and you never write a word. So how many answers would be out there with your name on them by this time next year?</p>
   <h2 class="cl">48 claims. About 600 answers.</h2>
@@ -504,12 +504,12 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
  <div class="vis wbv">
   <div class="wbw" role="img" aria-label="A slowly turning ball of answer pages, linked to each other like Wikipedia around your name, licensed public adjuster. Real homeowner questions come into focus one at a time, such as: A pipe burst and the drywall is soaked. Can it be saved? Pages keep getting updated with voice notes, letters and appraisals, and new pages keep linking in. 600 plus pages, all linked. Above it, a search bar types: AC leaked and stained the ceiling. Who do I call first?">
    <div class="wbq" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="wbx"><span class="wbt"></span><i class="wbk"></i></span></div>
-   <div class="wbn" aria-hidden="true"><canvas></canvas><div class="wme"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="#F5A524"/><path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#0E1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Your name</b><small>Licensed PA</small></span></div></div>
+   <div class="wbn" aria-hidden="true"><canvas></canvas><div class="wme"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="#F5A524"/><path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#0E1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b data-p="{full}">Your name</b><small data-p="Licensed PA · #{lic}">Licensed PA</small></span></div></div>
    <p class="wbc" aria-hidden="true"><b>600+</b> pages <i>·</i> all linked</p>
   </div>
  </div>
  <div class="copy">
-  <p class="eb">A year from now</p>
+  <p class="eb"><span data-p="{full}, a year from now">A year from now</span></p>
   <h2>600 pages, all connected.</h2>
   <p>A year from now, more than 600 answers, all linked like Wikipedia. How many people do you know with a 600-page website for their trade? That's not a website anymore. That's a library. And it's alive. Every voice note, letter and appraisal keeps it growing. Now imagine somebody googling, "AC leaked and stained the ceiling. Who do I call first?"</p>
   <h2 class="cl">Not a website. A library.</h2>
@@ -529,7 +529,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   </div>
  </div>
  <div class="copy">
-  <p class="eb">Year two</p>
+  <p class="eb"><span data-p="{full}&#39;s year two">Year two</span></p>
   <h2>Year two starts with 600 answers already working.</h2>
   <p>You start year two with 600 answers already working, and you're still building. If each answer brought you just one signed claim, what would your business look like?</p>
   <h2 class="cl">What would your business look like?</h2>
@@ -544,7 +544,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   </div>
  </div>
  <div class="copy">
-  <p class="eb">The good problem</p>
+  <p class="eb"><span data-p="The good problem, {fn}">The good problem</span></p>
   <h2>No more waking up wondering where the next claim is.</h2>
   <p>Nobody can promise a number, and we won't. But pages stack, and each one is another place a homeowner can find you. Keep going and someday the calendar's full. You pick the claims worth your Saturday and pass on the rest.</p>
   <h2 class="cl">Wake up deciding which one you want.</h2>
@@ -592,7 +592,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
 <section class="s dk" id="ctr" data-anim="ctr">
  <div class="vis ctv"><iframe class="ctf" title="Three phones: the roofer, the public adjuster and the homeowner, tap through the sample" data-src="/scratch/contractor/?embed=1&amp;navy=1" loading="lazy" allow="autoplay"></iframe></div>
  <div class="copy">
-  <p class="eb">Your contractors</p>
+  <p class="eb"><span data-p="{fn}&#39;s contractors">Your contractors</span></p>
   <h2>Your contractors are already taking the photos.</h2>
   <p>Right now those photos, estimates and notes sit in a roofer's phone or get buried in a text thread, and you chase them for weeks. But when your client picks a contractor in ClaimTract, that contractor gets a card from you, saves the binder to their home screen, and sends everything straight to you. You decide what your client sees. Every piece is filed to the claim and becomes content for the claim story your website tells. Why chase paperwork when the people on the job can hand it to you?</p>
   <p class="ctr6">Now imagine you have 600 pages out there working 20 or 30 claims a month. Would a system like this take a ton of work off your hands, so you could focus on what you do best: inspecting property, writing up claims and dealing with insurance companies?</p>
@@ -635,7 +635,7 @@ window.ctCtrStop=stop})();</script>
 <!-- 10 RAIL + OFFER -->
 <section class="s dk" id="rail" data-anim="rail">
  <div class="rlh">
-  <p class="eb">Start for $1</p>
+  <p class="eb"><span data-p="Start for $1, {fn}">Start for $1</span></p>
   <h2>$1 for 14 days. Everything you just touched.</h2>
  </div>
  <div class="pstrip" role="list" aria-label="Pricing">
@@ -706,7 +706,7 @@ window.ctCtrStop=stop})();</script>
 <!-- 11 FAQ + CLOSE -->
 <section class="s dk faq" id="faq" data-anim="faq">
  <div class="copy">
-  <p class="eb">Questions adjusters ask</p>
+  <p class="eb"><span data-p="Questions {stN} adjusters ask">Questions adjusters ask</span></p>
   <h2>You bring the claims. The system brings the next homeowner.</h2>
   <div class="drw" data-drw="faq">
    <div class="dhd"><span class="dlb">Questions</span><button type="button" class="dx" aria-expanded="true" aria-label="Close the questions"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button></div>
@@ -1637,7 +1637,7 @@ function nav(s){screen=s;var w=aw();if(!loaded||!w||!w.__ct)return;try{w.__ct.ta
  if(acap)acap.style.visibility=s==="mypage"?"visible":"hidden"}
 var CH={capture:"claim",pages:"mypage",tools:"tools",posts:"articles"};
 $$(".apchips button",APP).forEach(function(b){b.addEventListener("click",function(){var s=CH[b.dataset.chip];load(function(){nav(s)});nav(s)})});
-function label(){var nm=PERSON?PERSON.full+"'s system":"Sample system";var h=$("h2:not(.cl)",APP),hc=$("h2.cl",APP),P=PERSON||(!FALLBACK&&REC)||null,bits=["Your Name","License #","Your City"];if(P){var lc=String(P.lic||"").replace(/^#+/,"");bits=[P.full];if(lc)bits.push("License #"+lc);if(P.city)bits.push(P.city+(P.st?", "+P.st:""));else if(P.st)bits.push(P.st)}h.textContent="This Public Adjuster Visibility System is built for "+bits.join(", ")+".";hc.textContent="Walk through it. It's yours.";who.textContent=nm;if(who.parentNode)who.parentNode.style.display=P?"none":"";anm.textContent=P?(P.full||"Your")+"'s system":"Sample system"}
+function label(){var nm=PERSON?PERSON.full+"'s system":"Sample system";var h=$("h2:not(.cl)",APP),hc=$("h2.cl",APP),P=PERSON||(!FALLBACK&&REC)||null,bits=["Your Name","License #","Your City"];if(P){var lc=String(P.lic||"").replace(/^#+/,"");bits=[P.full];if(lc)bits.push("License #"+lc);if(P.city)bits.push(P.city+(P.st?", "+P.st:""));else if(P.st)bits.push(P.st)}h.textContent="This Public Adjuster Visibility System is built for "+bits.join(", ")+".";if(P){try{window.dispatchEvent(new CustomEvent("ctme",{detail:P}))}catch(x){}}hc.textContent="Walk through it. It's yours.";who.textContent=nm;if(who.parentNode)who.parentNode.style.display=P?"none":"";anm.textContent=P?(P.full||"Your")+"'s system":"Sample system"}
 /* fit the framed phone (desktop/iPad) and the card (phone) */
 function fit(){var k,ifH;if(H.classList.contains("app-open")){var ow=wide()?Math.min(390,innerWidth-40):innerWidth,oh=wide()?Math.min(860,innerHeight-40):innerHeight;H.style.setProperty("--opw",ow+"px");H.style.setProperty("--oph",oh+"px");aif.style.transform="none";aif.style.width="100%";aif.style.height="100%";aph.style.width="";aph.style.height="";return}
  if(window.ctTourSize)window.ctTourSize();aif.style.width="390px";var vis=$(".vis",APP),lb=$(".aplb",APP);
@@ -1929,7 +1929,7 @@ var W=S.querySelector(".tyw"),TT=["How does a hail and wind roof claim work?", "
 function popOne(){if(pops.length>=2)return;var lit=[];D.forEach(function(d,i){if(d.className&&d.className.indexOf("dw")<0&&!d._pop)lit.push(i)});if(!lit.length)return;
  var wr=W.getBoundingClientRect(),gr=G.getBoundingClientRect(),i,d,r,tries=0;
  do{i=lit[Math.floor(Math.random()*lit.length)];d=D[i];r=d.getBoundingClientRect();tries++}while(tries<12&&pops.some(function(p){return Math.abs(p._y-(r.top-wr.top))<gr.height*.4}));
- var c=document.createElement("div");c.className="tya";c.innerHTML='<span class="tyah"><i></i><i></i><i></i></span><b></b><span class="tyal"></span><span class="tyal" style="width:68%"></span>';c.querySelector("b").textContent=TT[ti++%TT.length];W.appendChild(c);
+ var c=document.createElement("div");c.className="tya";c.innerHTML='<span class="tyah"><i></i><i></i><i></i></span><b></b><em class="tyby"></em><span class="tyal"></span><span class="tyal" style="width:68%"></span>';var me=window.ctMe;c.querySelector(".tyby").textContent=me&&me.full?me.full+(me.lic?" · License #"+me.lic:", Licensed PA"):"Your name, Licensed PA";c.querySelector("b").textContent=TT[ti++%TT.length];W.appendChild(c);
  var cx=r.left-wr.left+r.width/2,cy=r.top-wr.top+r.height/2,cw=c.offsetWidth,ch=c.offsetHeight,gl=gr.left-wr.left,gw=gr.width;
  var x=Math.max(gl,Math.min(gl+gw-cw,cx-cw/2)),up=cy-ch-16>gr.top-wr.top-ch*.6,y=up?cy-ch-16:cy+16;
  c.style.left=x+"px";c.style.top=y+"px";c.classList.add(up?"tyu":"tyb");c.style.setProperty("--ax",(cx-x)+"px");c._y=cy;c._d=d;
@@ -2080,19 +2080,39 @@ var run=false,raf=0,last=0,lastDraw=0,nextG=1800,nextF=1400,el=0,QS=900,QC=55;
 function frame(ts){if(!run)return;var dt=last?Math.min(ts-last,60):16;last=ts;el+=dt;now+=dt;rotY+=dt*.00011;
  if(now>=nextF){focus();nextF=now+3200+rnd()*1600}
  if(now>=nextG){grow();nextG=now+1700+rnd()*900;CB.textContent=fmt(pages)}
- QE.textContent=QT.slice(0,Math.max(0,Math.min(QT.length,Math.floor((el-QS)/QC))));
+ var QX=window.ctQT||QT;QE.textContent=QX.slice(0,Math.max(0,Math.min(QX.length,Math.floor((el-QS)/QC))));
  if(ts-lastDraw>=31){lastDraw=ts;draw()}
  raf=requestAnimationFrame(frame)}
 function start(){if(run||RM)return;run=true;last=0;raf=requestAnimationFrame(frame)}
 function stop(){run=false;cancelAnimationFrame(raf)}
 function redraw(){if(size()){nodes.forEach(proj);draw()}}
-if(RM){QE.textContent=QT;CB.textContent="600+"}else{CB.textContent="600";QE.textContent=""}
+if(RM){QE.textContent=window.ctQT||QT;CB.textContent="600+"}else{CB.textContent="600";QE.textContent=""}
 var rt=0;function relay(){clearTimeout(rt);rt=setTimeout(redraw,120)}
 if(window.ResizeObserver)new ResizeObserver(relay).observe(N);addEventListener("resize",relay);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relay);
 var vis=false;new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting&&e.intersectionRatio>=.1;if(vis&&!document.hidden){if(!W)redraw();start()}else{stop();if(!e.isIntersecting)el=0}})},{threshold:[0,.1,.25]}).observe(S);
 document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else if(vis)start()});
 redraw();
+})();</script>
+<style>.pgby{display:block;margin:2px 0 4px;font:700 10px/1.2 Inter,system-ui,sans-serif;color:#9A5300}
+.tyby{display:block;font:italic 600 10.5px/1.2 Inter,system-ui,sans-serif;color:#9A5300;margin:-2px 0 4px}</style>
+<script>/* Dec 12 (founder): one place that knows who this page is for (link, record, or "yes, that's me") and writes it into every section.
+   Each [data-p] keeps its own words as the fallback; a template only fills in when every detail it needs is known. */
+(function(){var ST={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+function cl(v){return String(v||"").replace(/[<>&"]/g,"").trim().slice(0,60)}
+function norm(p){if(!p)return null;var fn=cl(p.fn||p.first),ln=cl(p.ln||p.last),full=cl(p.full)||(fn+" "+ln).trim();if(!fn&&full)fn=full.split(" ")[0];if(!full)return null;var st=cl(p.st||"").toUpperCase().slice(0,2);
+ return {fn:fn,ln:ln,full:full,lic:cl(p.lic||p.license).replace(/^#+/,""),city:cl(p.city),st:st,stN:ST[st]||""}}
+function apply(P){if(!P)return;window.ctMe=P;try{localStorage.setItem("ct_me",JSON.stringify(P))}catch(e){}
+ if(P.city)window.ctQT="AC leaked and stained the ceiling. Who do I call first in "+P.city+"?";
+ document.querySelectorAll("[data-p]").forEach(function(e){var t=e.getAttribute("data-p"),ok=true;var out=t.replace(/\{(\w+)\}/g,function(m,k){if(!P[k])ok=false;return P[k]||""});if(ok)e.textContent=out.replace(/&#39;/g,"'")});
+ var V={fullN:P.full,full:P.full,firstC:P.fn+", ",first:P.fn,stateName:P.stN||null,city:P.city||null};
+ document.querySelectorAll("[data-k]").forEach(function(e){var k=e.getAttribute("data-k");if(V[k])e.textContent=V[k]});
+ var h1=document.querySelector("#hero h1");if(h1&&!h1.querySelector("[data-k]")&&/^\s*Every claim/.test(h1.textContent))h1.textContent=P.fn+", every claim you work finds you the next one."}
+var Q=new URLSearchParams(location.search),P=null;
+if(Q.get("fn")&&Q.get("ln"))P=norm({fn:Q.get("fn"),ln:Q.get("ln"),lic:Q.get("lic"),city:Q.get("city"),st:Q.get("st")});
+if(!P){try{P=norm(JSON.parse(localStorage.getItem("ct_me")||"null"))}catch(e){}}
+apply(P);
+addEventListener("ctme",function(e){var n=norm(e.detail);if(n)apply(n)});
 })();</script>
 </body>
 </html>
