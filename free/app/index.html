@@ -1356,6 +1356,36 @@ function swap(root){if(!ME||!root||(!R&&!window.__demoLead))return;var fn=firstN
  (root.querySelectorAll?root.querySelectorAll('.smp'):[]).forEach(function(e){e.remove()});
  (root.querySelectorAll?root.querySelectorAll('.note'):[]).forEach(function(e){if(/Sample only/.test(e.textContent)){var s=e.querySelector('span');if(s)s.textContent='Checkout opens on a secure Stripe page. $1 today, cancel anytime.'}})}
 if(R||(DEMO&&QS.get('c')))new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)swap(n)});if(m.type==='characterData')swap(m.target.parentNode)})}).observe(document.body,{childList:true,subtree:true});
+/* Dec 11 (founder): "Your Name" for strangers. In the sample, a visitor who is NOT verified (window.ctPA: real account, the owner's personal
+   link, or "Yes, that's me") sees the sample adjuster as "Your Name": license "Your license #", web address claimtract.com/your-name and a
+   neutral silhouette, never the Cedric Moore name or headshot. ONE helper (ctAnon) does it for every screen, by the same text walk as swap().
+   Originals are kept on each node, so verifying mid-visit ('ctpa') puts the sample back at once and the verified details take over. */
+var ANON_SIL='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#D5D8DE"/><circle cx="32" cy="25" r="11" fill="#9EA4AE"/><path d="M11 60c2-12 11-19 21-19s19 7 21 19z" fill="#9EA4AE"/></svg>');
+function anonOn(){try{return DEMO&&!(typeof window.ctPA==='function'&&window.ctPA())}catch(e){return false}}
+function anonText(v){var cap=function(s,i){var pre=s.slice(0,i).replace(/\s+$/,'');return !pre||/[.!?:"“(]$/.test(pre)};
+ v=v.split('claimtract.com/cedric-moore').join('claimtract.com/your-name').split('claimtract.app/cedric-moore').join('claimtract.app/your-name').split('cedric@in.claimtract.app').join('your alerts address').split('cedric-moore').join('your-name').split('cedricmoore').join('yourname').replace(/\/cedric\b/g,'/your-name');
+ v=v.split('Cedric Moore').join('Your Name').split('Lic. W123456').join('Your license #').split('W123456').join('Your license #');
+ v=v.replace(/,\s*Cedric\b(?=\s*[.!?]|\s*$)/g,'').replace(/\b(Hi|Hey|Hello|Thanks|Thank you),? Cedric\b/g,'$1').replace(/\b(I'm|I am|this is|This is|it's|It's) Cedric\b/g,'$1 your adjuster');
+ v=v.replace(/Cedric['’]s\b/g,function(m,i,s){return cap(s,i)?'Your':'your'}).replace(/\bCedric\b/g,function(m,i,s){return cap(s,i)?'The adjuster':'the adjuster'});
+ return v}
+function ctAnon(root){if(!root||!anonOn())return;
+ if(root.nodeType===3){root=root.parentNode;if(!root)return}
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(function(n){var v=n.nodeValue;if(v==='CM'){var p=n.parentNode;n.__ctO=v;n.nodeValue='';if(p&&p.style){p.__ctBg=p.style.backgroundImage;p.style.backgroundImage='url("'+ANON_SIL+'")';p.style.backgroundSize='cover'}return}
+  if(!/Cedric|cedric|W123456/.test(v))return;var o=v;v=anonText(v);if(v!==o){if(n.__ctO==null)n.__ctO=o;n.nodeValue=v}});
+ var q=root.querySelectorAll?root:document;
+ [].forEach.call(q.querySelectorAll('img[src*="cedric-headshot"]'),function(e){e.__ctO=e.getAttribute('src');e.src=ANON_SIL});
+ [].forEach.call(q.querySelectorAll('[style*="cedric-headshot"]'),function(e){e.__ctBg=e.style.backgroundImage;e.style.backgroundImage='url("'+ANON_SIL+'")'});
+ [].forEach.call(q.querySelectorAll('input[value*="Cedric"],textarea'),function(e){if(!/Cedric|W123456/.test(e.value))return;e.__ctV=e.value;e.value=anonText(e.value)});
+ [].forEach.call(q.querySelectorAll('iframe[src^="/cedric-moore/"]'),function(f){if(f.__ctO!=null)return;var s=f.getAttribute('src');if(/[?&]fn=/.test(s))return;f.__ctO=s;f.src=s+(s.indexOf('?')<0?'?':'&')+'fn=Your%20Name&lic=Your%20license%20%23&city=Jacksonville&st=FL'})}
+function ctAnonUndo(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(function(n){if(n.__ctO!=null){n.nodeValue=n.__ctO;n.__ctO=null}});
+ [].forEach.call(document.querySelectorAll('img,iframe,[style],input,textarea'),function(e){if(e.__ctO!=null){e.setAttribute('src',e.__ctO);e.__ctO=null}if(e.__ctBg!=null){e.style.backgroundImage=e.__ctBg;e.__ctBg=null}if(e.__ctV!=null){e.value=e.__ctV;e.__ctV=null}})}
+function anonCss(on){[].forEach.call(document.querySelectorAll('style'),function(st){if(on){if(st.__ctO!=null||st.textContent.indexOf('cedric-headshot')<0)return;st.__ctO=st.textContent;st.textContent=st.textContent.replace(/url\(\s*['"]?\/assets\/cedric-headshot\.jpg['"]?\s*\)/g,'url("'+ANON_SIL+'")')}else if(st.__ctO!=null){st.textContent=st.__ctO;st.__ctO=null}})}
+window.ctAnon=ctAnon;
+if(DEMO){new MutationObserver(function(ms){if(!anonOn())return;ms.forEach(function(m){if(m.type==='characterData'){ctAnon(m.target);return}m.addedNodes.forEach(function(n){if(n.nodeType===1||n.nodeType===3)ctAnon(n)})})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+ document.addEventListener('ctpa',function(){ctAnonUndo();anonCss(false)});
+ var anonGo=function(){if(!anonOn())return;ctAnon(document.body);anonCss(true);setTimeout(function(){if(anonOn())anonCss(true)},1500)};if(document.readyState!=='loading')anonGo();else document.addEventListener('DOMContentLoaded',anonGo)}
 
 function hydrate(me){ME=me;if(ME&&!ME.adjuster)ME.adjuster={name:ME.name||'',email:ME.email||''};if(ME&&!ME.profile)ME.profile={name:ME.name||''};try{if(R&&!window.__ctId){window.__ctId=1;var _v=localStorage.getItem('ct_vid');if(_v)fetch('/api/taps',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitor:_v,session:'app',events:[{ev:'identify',page:location.pathname,ts:Date.now(),what:String(me.id||me.slug||me.email_hash||'')}]}),keepalive:true}).catch(function(){})}}catch(_){}plan=(me.plan&&me.plan!=='free')?me.plan:'trial';var st=me.settings||{};
  if(st.theme&&st.theme!==THEME){THEME=st.theme;try{localStorage.setItem('ct_theme',THEME)}catch(e){}applyTheme()}
