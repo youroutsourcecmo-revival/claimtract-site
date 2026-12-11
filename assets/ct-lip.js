@@ -431,13 +431,13 @@
     if (!document.getElementById('ctl-star-css')) {
       var s = document.createElement('style'); s.id = 'ctl-star-css';
       s.textContent = '.ctl-star{margin:8px auto 4px;padding:0 16px;max-width:1072px;box-sizing:border-box}.ctl-star *{box-sizing:border-box}' +
-        '.ctl-star .ctl-sc{position:relative;overflow:hidden;display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:20px;row-gap:20px;align-items:center;padding:22px;border:1.5px solid rgba(245,165,36,.6);border-radius:18px;background:radial-gradient(120% 90% at 100% 100%,#1d2430 0%,#14161A 55%);color:#fff;font-family:Inter,system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.18)}' +
-        '.ctl-star .ctl-lg{width:96px;height:96px;border-radius:22px;flex:none}' +
-        '.ctl-star .ctl-st{min-width:0;display:flex;flex-direction:column;gap:8px}' +
+        '.ctl-star .ctl-sc{position:relative;overflow:hidden;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:16px;row-gap:12px;align-items:center;padding:16px 18px;border:1.5px solid rgba(245,165,36,.6);border-radius:18px;background:radial-gradient(120% 90% at 100% 100%,#1d2430 0%,#14161A 55%);color:#fff;font-family:Inter,system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.18)}' +
+        '.ctl-star .ctl-lg{width:72px;height:72px;border-radius:17px;flex:none}' +
+        '.ctl-star .ctl-st{min-width:0;display:flex;flex-direction:column;gap:5px}' +
         '.ctl-star small{font:800 13px Inter,sans-serif;letter-spacing:.08em;color:#F5A524}' +
-        '.ctl-star h2{margin:0;font:900 clamp(22px,3.2vw,32px)/1.15 Inter,sans-serif;color:#fff}' +
-        '.ctl-star .ctl-st p{margin:0;font-size:15px;line-height:1.5;color:#cfd3da;max-width:620px}' +
-        '.ctl-star .ctl-cta{align-self:flex-start;min-height:56px;padding:0 26px;margin-top:6px;border:0;border-radius:14px;background:#F5A524;color:#17212B;font:800 17px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(245,165,36,.3)}' +
+        '.ctl-star h2{margin:0;font:900 clamp(19px,2.6vw,26px)/1.15 Inter,sans-serif;color:#fff}' +
+        '.ctl-star .ctl-st p{margin:0;font-size:14px;line-height:1.45;color:#cfd3da;max-width:620px}' +
+        '.ctl-star .ctl-cta{align-self:flex-start;width:auto;height:40px;min-height:40px;padding:0 16px;margin-top:4px;border:0;border-radius:10px;background:#F5A524;color:#17212B;font:700 14px Inter,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(245,165,36,.25)}' +
         '.ctl-star .ctl-cta:hover{filter:brightness(1.06)}.ctl-star .ctl-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
         /* related articles row: leaves the lower-right corner to the phone */
         '.ctl-star .ctl-rel{grid-column:1/-1;min-width:0;margin-right:118px;scroll-margin-top:90px}' +
@@ -469,7 +469,7 @@
         '.ctl-hid{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;opacity:0!important;pointer-events:none!important}' +
         /* floating pieces (side tab, Esther, the homeowner tool rail) step aside only while they would sit on the block's button, phone or cards */
         'html.ctl-dg-tab .cts-tab,html.ctl-dg-fab .ctw-fab,html.ctl-dg-rail .cth-rail{opacity:0!important;pointer-events:none!important;transition:opacity .2s!important}html.ctl-dg-rail .cth-rail *{pointer-events:none!important}html.ctl-dg-qr .cth-qrr{opacity:0!important;pointer-events:none!important;transition:opacity .2s!important}' +
-        '@media (max-width:640px){.ctl-star{padding:0 12px}.ctl-star .ctl-sc{grid-template-columns:minmax(0,1fr);row-gap:16px;padding:18px 16px 78px}.ctl-star .ctl-lg{width:64px;height:64px;border-radius:16px}.ctl-star .ctl-st{gap:8px}.ctl-star .ctl-cta{align-self:stretch;width:100%}' +
+        '@media (max-width:640px){.ctl-star{padding:0 12px}.ctl-star .ctl-sc{grid-template-columns:minmax(0,1fr);row-gap:10px;padding:14px 14px 70px}.ctl-star .ctl-lg{width:44px;height:44px;border-radius:11px}.ctl-star .ctl-st{gap:5px}.ctl-star .ctl-cta{align-self:flex-start;width:auto}' +
           '.ctl-star .ctl-rel{margin:0 -16px}.ctl-star .ctl-rh{padding:0 16px}.ctl-star .ctl-rt{padding:2px 16px 4px;scroll-padding:0 16px}.ctl-star .ctl-rc{flex-basis:156px}' +
           '.ctl-star .ctl-sp{right:14px;bottom:-60px;width:58px;height:124px}.ctl-star .ctl-sp .ctl-ph{border-radius:14px;padding:3px}.ctl-star .ctl-sp .ctl-scr{border-radius:11px;gap:4px}.ctl-star .ctl-sp .ctl-scr:before{top:4px;height:6px}}';
       document.head.appendChild(s);

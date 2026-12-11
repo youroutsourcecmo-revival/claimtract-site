@@ -39,7 +39,7 @@ window.CTExplain={play:play,stop:stop,back:back,resolve:resolve};
 if(document.head)css();else document.addEventListener('DOMContentLoaded',css);
 /* arriving from the pricing rail */
 var qs=new URLSearchParams(location.search);if(qs.get('from')==='pricing'){
- var T={top:'body',trust:'.pab',hero:'.hero2,.hv',about:'.abt,.hs',article:'.cta-art',answers:'.ans',tools:'.cth-sec',contact:'footer,.cta'};
+ var T={top:'body',trust:'.pab',hero:'.hero2,.hv',about:'.abt,.hs',article:'.cta-art',answers:'.ans',contact:'footer,.cta'};
  function go(){var sel=T[qs.get('to')]||'body',el=document.querySelector(sel);if(el&&sel!=='body')el.scrollIntoView({behavior:'smooth',block:'start'});
   back('Back to pricing','/free/#'+(qs.get('back')||'pricing'))}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,400)});else setTimeout(go,400)}

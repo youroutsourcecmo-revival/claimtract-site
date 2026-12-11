@@ -596,6 +596,12 @@
     alexFp.querySelector('.ctlpSp-tl').addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; try { if (window.__ctT) window.__ctT('alex_' + a.getAttribute('data-t'), { q: st.q }); } catch (x) {} });
     try { if (window.__ctT) window.__ctT('lip_yes_alex', { q: st.q }); } catch (e) {}
   }
+  /* Dec 11: the page's Message buttons and drawer questions (ct-home.js ctMessage) open the right assistant:
+     Alex on sample pages (the reader is an adjuster), Esther on real pages. st.alex is Alex's opening line; st.msg is the reader's typed text. */
+  window.__ctAsk = function (st) {
+    if (AUD === 'adjuster') { st.audience = 'adjuster'; if (st.alex) st.q = st.alex; openAlex(st, 'check'); }
+    else sendStarter(st);
+  };
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d || !d.ct || d.ev !== 'guide' || !alexIf || e.source !== alexIf.contentWindow) return;
     if (d.act === 'go:build' || d.act === 'go:pricing') { var h = buildHref(); try { (window.top || window).location.href = h; } catch (x) { location.href = h; } }

@@ -1050,6 +1050,8 @@ class Component extends DCLogic {
       this.setState(Object.assign({}, { thread: (this.state.thread || []).concat([{ ced: true, t: x.text, url: url, go: x.go || 'Open', video: video }]) })); };
     go(); }
   cedSay(t) { if (!this.cedIn || !t) return; this.setState({ thread: (this.state.thread || []).concat([{ ced: true, t: t }]) }); }
+  /* Dec 11: the reader typed a question in a page drawer; it goes in as their first message (Esther and Alex alike) */
+  firstMsg(m) { let n = 0; const go = () => { try { const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]') || document.querySelector('textarea[aria-label^="Message "]'); if (!el) { if (n++ < 30) setTimeout(go, 150); return; } el.value = String(m).slice(0, 500); this.sendTyped(); } catch (e) {} }; setTimeout(go, 450); }
   sendTyped() {
     let v = ''; try { const el = document.querySelector('[aria-label="Message Cedric\'s assistant"]'); v = (el.value || '').trim(); if (v) el.value = ''; } catch (e) {}
     if (!v) return; if (this.state.taH && this.state.taH !== '38px') this.setState({ taH: '38px' });
@@ -1107,6 +1109,7 @@ class Component extends DCLogic {
     if (GUIDE && !this.gd) { this.gd = true; this.gStep = GUIDE.step; this.gFn = GUIDE.fn; try { document.documentElement.classList.add('ctShow', 'ctGuide'); } catch (e) {}
       const GS = GUIDE.mode === 'sales' ? SALES_STEPS : GUIDE_STEPS; this.GS = GS; const S = GS[this.gStep] || GS[Object.keys(GS)[0]]; const a = S.ask(this.gFn);
       setTimeout(() => { this.unlock(); this.setState({ open: 8, line: 'guide', flow: true, hidden: true, chk: [], thread: [{ me: false, t: a }], flowOpts: S.opts.map((o) => [o[0], '__g:' + o[1]]) }); }, 0);
+      if (STARTER && STARTER.msg) this.firstMsg(STARTER.msg);
       window.addEventListener('message', (e) => { const d = e.data; if (!d || !d.ct || d.ev !== 'gstep') return; this.gStep = d.step; if (d.fn) this.gFn = d.fn; const S2 = (this.GS || GUIDE_STEPS)[d.step]; if (!S2) return; if (this.gLastAsk === d.step) return; this.gLastAsk = d.step; const a2 = S2.ask(this.gFn); this.setState({ thread: (this.state.thread || []).concat([{ me: false, t: a2 }]), flowOpts: S2.opts.map((o) => [o[0], '__g:' + o[1]]) }); }); }
     if (TOPIC && !STARTER && !this.tpc) { this.tpc = true; const ask = (TOPIC.ov && TOPIC.ov.length ? TOPIC.ov[Math.floor(Math.random() * TOPIC.ov.length)] : "Looks like you were reading about " + TOPIC.t + ".") + " If you're here about something else, just tell me.";
       setTimeout(() => { this.unlock(); this.setState({ open: 8, line: "I was reading Cedric's article about " + TOPIC.t + ".", topicAsk: ask, flow: true, hidden: true, chk: [], thread: [{ me: false, t: NAME_ASK }], flowOpts: [] }); this.nameWait = 'topic'; ctPost({ ev: 'tap', items: ['Reading about ' + TOPIC.t] }); try { document.documentElement.classList.add('ctShow'); } catch (e) {} }, 0); }
@@ -1116,13 +1119,15 @@ class Component extends DCLogic {
       const apply = (st) => { try { if (!st || !st.q || GUIDE) return; const id = String(st.id || st.q); if (this.stSeen[id]) return; this.stSeen[id] = true; this.starter = st;
         const LIP = st.kind === 'lip'; this.lipD = null; this.lipPhoto = false;
         const q = LIP ? lipFirst(st) : String(st.q).slice(0, 300); const A = st.answers || {}; const bits = []; Object.keys(A).forEach((k) => { const v = A[k]; if (Array.isArray(v)) v.forEach((x) => { if (x) bits.push(String(x)); }); else if (v) bits.push(String(v)); });
-        const line = LIP ? 'While reading ' + (st.section ? 'the part about "' + String(st.section).slice(0, 120) + '"' : 'the article') + ', I tapped Yes to: ' + String(st.q).slice(0, 200) : 'I took ' + (STARTER_LABEL[st.kind] || (st.label ? 'the ' + String(st.label).toLowerCase().slice(0, 60) : 'a quick check')) + ' on the page' + (bits.length ? ': ' + bits.join('; ').slice(0, 400) : '') + '.';
+        const ASKK = st.kind === 'ask'; /* Dec 11: a Message button or drawer question on the page (ct-home.js ctMessage) */
+        const line = ASKK ? 'I tapped Message' + (st.section ? ' on "' + String(st.section).slice(0, 140) + '"' : '') + (st.title && st.title !== st.section ? ' while reading "' + String(st.title).slice(0, 140) + '"' : '') + '.' : LIP ? 'While reading ' + (st.section ? 'the part about "' + String(st.section).slice(0, 120) + '"' : 'the article') + ', I tapped Yes to: ' + String(st.q).slice(0, 200) : 'I took ' + (STARTER_LABEL[st.kind] || (st.label ? 'the ' + String(st.label).toLowerCase().slice(0, 60) : 'a quick check')) + ' on the page' + (bits.length ? ': ' + bits.join('; ').slice(0, 400) : '') + '.';
         if (LIP) { const dr = LIP_DRILL.filter((k) => k !== 'what'); /* one order for every Esther drill, whatever an older page sent */ this.lipD = { i: 0, steps: dr }; bits.push('Yes: ' + String(st.q).slice(0, 160)); }
         this.nameAsked = true; this.nameWait = null; this.unlock(); this.hush();
         const cur = this.state;
         if (cur.flow && cur.open >= 0 && (cur.thread || []).length) this.setState({ thread: (cur.thread || []).concat([{ me: false, t: q }]), flowOpts: [], want: null, flowEnd: null, flowTyping: false });
         else this.setState({ open: 8, line: line, topicAsk: q, flow: true, hidden: true, chk: [], thread: [], flowOpts: [], flowEnd: null, flowTyping: false, want: null });
-        ctPost({ ev: 'tap', items: [LIP ? 'Lip question' : 'Check: ' + (STARTER_LABEL[st.kind] || st.label || 'starter')].concat(bits.slice(0, 6)) });
+        ctPost({ ev: 'tap', items: [ASKK ? 'Message: ' + String(st.section || st.title || 'page').slice(0, 120) : LIP ? 'Lip question' : 'Check: ' + (STARTER_LABEL[st.kind] || st.label || 'starter')].concat(bits.slice(0, 6)) });
+        if (st.msg) this.firstMsg(st.msg);
         try { document.documentElement.classList.add('ctShow'); } catch (e) {} } catch (e) {} };
       this.stApply = apply;
       window.addEventListener('message', (e) => { const d = e.data; if (!d || !d.ct || d.ev !== 'starter' || !d.starter) return; apply(d.starter); });
