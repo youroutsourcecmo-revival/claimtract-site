@@ -30,7 +30,7 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
 .nt .ic{flex:none;width:38px;height:38px;border-radius:9px;background:#34C759;display:grid;place-items:center}
 .nt div{flex:1;min-width:0}
 .nt b{display:flex;justify-content:space-between;font-size:15px}.nt b small{font-weight:400;opacity:.8;font-size:13px}
-.nt p{font-size:15px;line-height:1.3;margin-top:2px}
+.nt p{font-size:15px;line-height:1.3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nt p u{color:#BFE3FF}
 .lkw{margin-top:28px;font-size:14px;opacity:.8;text-align:center;padding:0 30px;line-height:1.4}
 .lkh{position:absolute;bottom:10px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff;opacity:.9}
@@ -102,27 +102,58 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
 #call small{display:block;margin-top:auto;font-size:13px;color:#B8C2CC;max-width:280px}
 #call .end{margin-top:16px;width:66px;height:66px;border-radius:50%;background:#DC2626;color:#fff;font-size:26px;padding:0}
 #call .cx{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:400 26px/1 Inter;padding:0}
-/* ---------- the card Marcus gets when Gloria picks Bayline (opens from the text, before the binder) */
-#card{background:#000;overflow-y:auto}
-.cdh{flex:none;padding:8px 12px 6px;text-align:center}.cdh b{display:block;font-size:17px}.cdh small{display:block;font-size:13px;color:#B8C2CC}
-.vid{position:relative;margin:4px 12px 0;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#111 center/cover;border:1px solid rgba(255,255,255,.16);display:block;width:calc(100% - 24px);height:auto;padding:0;color:#fff}
-.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.75))}
-.vid .pl{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff;display:grid;place-items:center}
-.vid .vl{position:absolute;left:10px;bottom:8px;right:10px;text-align:left;font-size:14px;font-weight:800}.vid .vl small{display:block;font-weight:600;font-size:12px;opacity:.85}
-.vid .vt{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;text-align:left;font:600 13px/1.4 Inter,sans-serif;background:rgba(0,0,0,.78);border-radius:10px;padding:6px 9px}
-.vid,.who2{flex:none}
-.who2{display:flex;gap:10px;align-items:center;margin:8px 12px 0;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
-.who2 img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}.who2 div{flex:1;min-width:0}.who2 b{display:block;font-size:15px}.who2 small{display:block;font-size:13px;color:#B8C2CC}
-.lv{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font:800 12px Inter,sans-serif;color:#86EFAC}
-.who2 a{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#7FF0DC;display:grid;place-items:center}
-.toon{aspect-ratio:16/7;background:#F4E7C8 url(/assets/esther-face.png) 12px 50%/auto 78% no-repeat;color:#111}
-.toon::before{display:none}.toon .pl{left:auto;right:14px;margin:-24px 0 0;width:48px;height:48px;background:#0F766E;border:0}
-.toon .vl{left:40%;top:50%;bottom:auto;transform:translateY(-50%);right:68px;font-size:14px}.toon .vl small{opacity:.7}
-.cta{flex:none;margin:10px 12px 0;height:54px;border-radius:14px;background:#16A34A;color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px)}
-.cta2{flex:none;margin:8px 12px 14px;height:46px;border-radius:14px;background:transparent;border:1.5px solid #7FF0DC;color:#7FF0DC;font-size:15px;width:calc(100% - 24px)}
-.why{flex:none;margin:6px 14px 0;font-size:14px;line-height:1.4;font-weight:700;color:#FDE68A;text-align:center}
-.cnote{flex:none;margin:4px 12px 0;font-size:12px;color:#B8C2CC;text-align:center}
-.cta2{margin-top:10px!important}
+/* ---------- the text from Cedric's business number: iOS Messages, light (the roofer's own phone, not ClaimTract) */
+.sbar.lt{background:#fff!important;color:#000}
+#msgs{background:#fff;color:#000;font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
+.imh{flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:2px 6px 6px;background:rgba(246,246,246,.94);border-bottom:.5px solid #D1D1D6}
+.imh .bk{height:40px;padding:0;background:none;color:#007AFF;display:flex;align-items:center;font-weight:400;font-size:17px}
+.imh .ct{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.imh .ct img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.imh .ct span{font-size:11px;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.imh .ct span::after{content:" \203A";color:#8E8E93}
+.imt{flex:1;min-height:0;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+.imd{align-self:center;font-size:11px;color:#8E8E93;margin-bottom:4px;text-align:center}.imd b{font-weight:600}
+.imb{align-self:flex-start;max-width:78%;background:#E9E9EB;color:#000;border-radius:18px;padding:7px 12px;font-size:16px;line-height:1.3}
+.imb a{color:#007AFF;text-decoration:underline;cursor:pointer}
+.lp{align-self:flex-start;width:78%;display:flex;gap:10px;align-items:center;background:#E9E9EB;border-radius:18px;padding:9px 10px 9px 12px;height:auto;color:#000;font-weight:400;text-align:left}
+.lp div{flex:1;min-width:0}.lp b{display:block;font-size:14px;line-height:1.25;font-weight:600}
+.lp small{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:12px;color:#8E8E93}.lp small img{width:14px;height:14px;border-radius:3px}
+.lp>img{flex:none;width:52px;height:52px;border-radius:8px;object-fit:cover;object-position:50% 25%}
+.imr{align-self:flex-start;font-size:11px;color:#8E8E93;margin:2px 0 0 12px}
+.imc{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px 24px;background:#fff}
+.imc i{flex:none;width:32px;height:32px;border-radius:50%;background:#E9E9EB;color:#8E8E93;display:grid;place-items:center;font:400 22px/1 -apple-system,Inter;font-style:normal}
+.imc span{flex:1;height:34px;border:1px solid #D1D1D6;border-radius:17px;padding:0 12px;display:flex;align-items:center;color:#C7C7CC;font-size:16px}
+/* ---------- the card the link opens, in the phone's browser. The real ClaimTract card (cedric-moore/card): navy name bar,
+   16:9 video, gold lip under it, light page. Brand theme colors. */
+#card{background:#F6F5F1;color:#17212B}
+.sf{flex:none;display:flex;justify-content:center;padding:2px 10px 5px;background:#fff;border-bottom:.5px solid #D1D1D6}
+.sf span{display:flex;align-items:center;gap:4px;font:500 13px/1 -apple-system,Inter,sans-serif;color:#000;background:#EEEEF0;border-radius:9px;padding:6px 14px}
+.sf svg{color:#3C3C43}
+.cpg{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.cnv{display:flex;gap:10px;align-items:center;background:#17212B;color:#fff;padding:8px 12px}
+.cnv img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #F5A524;flex:none}
+.cnv div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.cnv p{display:flex;align-items:baseline;gap:6px;white-space:nowrap}.cnv p b{font-size:17px}.cnv p small{font-size:13px;color:#9FB0BC}
+.cnv a,.cvf{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:#0F161D;border:1px solid #F5A524;color:#F5A524;border-radius:14px;padding:3px 10px 3px 6px;font-size:13px;font-weight:600;white-space:nowrap;text-decoration:none}
+.cnv a img,.cvf img{width:21px;height:21px;border:0;border-radius:0}
+.cvd{position:relative;display:block;width:100%;aspect-ratio:16/9;height:auto;padding:0;border-radius:0;background:#000 url(/assets/cedric-headshot.jpg) 50% 24%/cover;color:#fff}
+.cvd.es{background:#F4E7C8 url(/assets/esther-face.png) 50% 50%/auto 92% no-repeat}
+.cvd .pl{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff;display:grid;place-items:center}
+.cvd .tm{position:absolute;right:8px;bottom:8px;font:600 12px Inter,sans-serif;background:rgba(0,0,0,.6);border-radius:6px;padding:2px 6px}
+.cvd .vt{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;text-align:left;font:600 13px/1.4 Inter,sans-serif;background:rgba(0,0,0,.8);border-radius:10px;padding:6px 9px}
+.clp{display:flex;align-items:stretch;background:#F5A524}
+.clp button{flex:1;min-width:0;height:36px;border-radius:0;background:transparent;color:#111;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 4px}
+.cls{padding:10px 12px 10px;display:flex;flex-direction:column;gap:8px}
+.ceh{text-align:center;display:flex;flex-direction:column;gap:3px}
+.ceh small{font-size:12px;font-weight:700;letter-spacing:.12em;color:#B45309}
+.ceh b{font-size:20px;line-height:1.2}
+.ceh p{font-size:14px;line-height:1.4;color:#5A6470}
+.cfx{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;background:#fff;border:1px solid #E4E1D8;border-radius:12px;padding:8px 10px;font-size:13px}
+.cfx span{display:block;color:#5A6470;font-size:12px}.cfx .w{grid-column:1/-1}
+.cfx .cvf{grid-column:1/-1;justify-self:start;margin-top:2px}
+.cft{position:sticky;bottom:0;z-index:2;display:flex;flex-direction:column;gap:6px;padding:8px 12px 10px;background:#fff;border-top:1px solid #E4E1D8;box-shadow:0 -2px 8px rgba(23,33,43,.08)}
+.cgo{height:48px;border-radius:12px;background:#16A34A;color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.cno{font-size:12px;line-height:1.2;color:#5A6470;text-align:center;margin-top:-2px}
+.cbn{height:44px;border-radius:12px;background:#17212B;color:#F5A524;font-size:15px;width:100%}
 .askb{flex:none;display:flex;gap:6px;align-items:center;padding:5px 10px;background:rgba(245,165,36,.14);border-top:1px solid rgba(245,165,36,.4);color:#FDE68A;font-size:13px;font-weight:700;line-height:1.3}
 .askb svg{flex:none}
 .gi{display:block;font-size:12px;font-weight:800;color:#FDE68A;margin-bottom:3px}
@@ -146,21 +177,39 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
 
  <section class="scr" id="lock" hidden>
   <div class="lkt">9:42</div><div class="lkd" id="lkd">Thursday</div>
-  <button type="button" class="nt" id="ntf" hidden data-ev="tapNote"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.6 21l4.2-2.2c1 .3 2.1.4 3.2.4 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span><div><b>Cedric Moore <small>now</small></b><p>Gloria Grant picked Bayline Roofing for her roof claim with Cedric Moore, public adjuster. Open your card: <u id="lnk"></u></p></div></button>
+  <button type="button" class="nt" id="ntf" hidden data-ev="tapNote"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.6 21l4.2-2.2c1 .3 2.1.4 3.2.4 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span><div><b>Cedric Moore · ClaimTract <small>now</small></b><p id="ntp"></p></div></button>
   <div id="alerts" hidden></div><p class="lkw" id="lkw">The roofer is up on another roof. Nothing yet.</p>
   <i class="lkh"></i>
  </section>
 
 
+ <section class="scr" id="msgs" hidden>
+  <header class="imh"><button type="button" class="bk" data-ev="imBack" aria-label="Back"><svg width="13" height="21" viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2.5 10.5 11 19"/></svg></button><div class="ct"><img src="/assets/cedric-headshot.jpg" alt=""><span>Cedric Moore · ClaimTract</span></div><span></span></header>
+  <div class="imt">
+   <p class="imd"><b>Text Message</b><br>Today 9:42 AM</p>
+   <div class="imb"><span id="imx"></span><a data-ev="openLink" id="iml"></a></div>
+   <button type="button" class="lp" data-ev="openLink"><div><b id="ltl"></b><small><img src="/favicon-32.png" alt="">claimtract.com</small></div><img src="/assets/cedric-headshot.jpg" alt=""></button>
+  </div>
+  <div class="imc"><i>+</i><span>Text Message</span></div>
+ </section>
+
  <section class="scr" id="card" hidden>
-  <div class="bn">MOCK-UP of a coming feature. Nothing is sent.</div>
-  <div class="cdh"><b>Gloria Grant picked you</b><small>Bayline Roofing &middot; roof, Wind claim &middot; Atlantic Beach</small></div>
-  <button type="button" class="vid" id="intro" data-ev="intro" style="background-image:url(/assets/cedric-headshot.jpg);background-position:50% 22%" aria-label="Play Cedric's intro video"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="vl">From Cedric<small>A 30-second hello, recorded once by Cedric</small></span></button>
-  <p class="why" id="why"></p>
-  <div class="who2"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore</b><small>Public adjuster &middot; FL license W000000</small><span class="lv">&#10003; License verified</span><small>(407) 555-0142</small></div><a data-ev="callCed" aria-label="Call Cedric"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a></div>
-  <button type="button" class="vid toon" data-ev="toon" aria-label="Play How this works"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="vl">How this works (1 min)<small>A short cartoon</small></span></button>
-  <button type="button" class="cta" data-ev="callGlo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call Gloria</button><p class="cnote">Rings inside ClaimTract and is logged to Gloria&#8217;s claim.</p>
-  <button type="button" class="cta2" data-ev="openBinder">Open the claim binder</button>
+  <div class="sf"><span><svg width="11" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V7a6 6 0 0 1 12 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V7a4 4 0 0 0-8 0z"/></svg>claimtract.com</span></div>
+  <div class="cpg" id="cpg">
+   <div class="cnv"><img src="/assets/cedric-headshot.jpg" alt="Cedric Moore"><div><p><b>Cedric Moore</b><small>FL Lic. #W000000</small></p><a data-ev="verify"><img src="/assets/brand/ct-mark-dark.png" alt="">Public Adjuster</a></div></div>
+   <button type="button" class="cvd" id="intro" data-ev="intro" aria-label="Play Cedric's intro video"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="tm">From Cedric · 0:30</span></button>
+   <div class="clp"><button type="button" data-ev="toon"><svg width="12" height="12" viewBox="0 0 24 24" fill="#111"><path d="M6 4l14 8-14 8z"/></svg><span id="lpt">How this works · Esther, 1 min</span></button></div>
+   <div class="cls">
+    <div class="ceh"><small>BAYLINE ROOFING · YOU WERE PICKED</small><b>Gloria Grant picked you for her roof.</b><p id="why"></p></div>
+    <div class="cfx"><div><span>Homeowner</span>Gloria Grant</div><div><span>Claim</span>Wind · roof and ceiling</div><div class="w"><span>Address</span>2214 Seaside Ave, Atlantic Beach</div><div><span>Job</span>Tarp, then repair estimate</div><div><span>Insurance adjuster visit</span>Fri 1:00 PM</div><a class="cvf" data-ev="verify"><img src="/assets/brand/ct-mark-dark.png" alt="">License verified by ClaimTract &#8250;</a></div>
+
+   </div>
+   <div class="cft">
+    <button type="button" class="cgo" data-ev="callGlo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call Gloria, the homeowner</button>
+    <p class="cno">Rings inside ClaimTract. Your number stays private.</p>
+    <button type="button" class="cbn" data-ev="openBinder">Open the claim binder</button>
+   </div>
+  </div>
  </section>
  <section class="scr" id="bind" hidden>
   <div class="bn">MOCK-UP of a coming feature. Nothing is sent.</div>

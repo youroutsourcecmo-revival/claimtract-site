@@ -1,15 +1,15 @@
 /* Contractor binder mock-up (Dec 11, founder's rules): the one sample story all three phones draw from.
    Rule: everything Marcus sends goes to Cedric only, and everything Gloria sends goes to Cedric only. Cedric decides who else sees it.
-   Steps: (Cedric picks three roofers in Settings › Contractors, then, all +1:) 0 offer · 1 picked (Marcus's text + Cedric's alert) · 2 Marcus's card · 3 save + alerts · 4 lock-screen alerts
-          5 the binder · 6 photos + estimate · 7 voice note from the truck · 8 Cedric decides · 9 Gloria sees what Cedric shared
-          10 it all filed itself into Cedric's Drive · 11 Gloria adds a photo, Cedric decides · 12 Marcus sees what Cedric shared
-          13 Cedric's voice note to Marcus (Gloria too, if Cedric wants) · 14 the claim's team: Eric from DryRight joins, room for more
-          15 direct chat switch (optional, off) · 16 on.
+   Steps (index = voice slot vo-NN minus 1): 0 Cedric picks three roofers in Settings › Contractors · 1 offer · 2 picked: a text from Cedric's
+          business number lands on Marcus's lock screen (+ Cedric's alert) · 3 the text in Marcus's Messages, link preview · 4 the link opens
+          Marcus's card in his phone's browser · 5 save + alerts · 6 lock-screen alerts · 7 the binder · 8 photos + estimate · 9 voice note
+          from the truck · 10 Cedric decides · 11 Gloria sees what Cedric shared · 12 it all filed itself into Cedric's Drive · 13 Gloria adds
+          a photo, Cedric decides · 14 Marcus sees what Cedric shared · 15 Cedric's voice note · 16 the claim's team · 17 direct chat switch · 18 on.
    Sample only: nothing is sent, saved or texted. */
 (function(){
 'use strict';
 var S={
- CPICK:0,OFFER:1,PICKED:2,CARD:3,SAVE:4,ALERTS:5,OPEN:6,SEND:7,VOICE:8,ROUTE:9,GSEES:10,DRIVE:11,GADD:12,MSEES:13,CVOICE:14,TEAM:15,SWITCH:16,DIRECT:17,
+ CPICK:0,OFFER:1,PICKED:2,THREAD:3,CARD:4,SAVE:5,ALERTS:6,OPEN:7,SEND:8,VOICE:9,ROUTE:10,GSEES:11,DRIVE:12,GADD:13,MSEES:14,CVOICE:15,TEAM:16,SWITCH:17,DIRECT:18,
  /* step 0: Cedric picks three roofers for Gloria from Settings › Contractors (the app's own screen) */
  ROOF:[{id:'bay',n:'Bayline Roofing',w:'roofing · your contractor · Jacksonville'},{id:'tide',n:'Tidewater Roof & Tarp',w:'roofing · shared directory · Jacksonville'},{id:'marsh',n:'Marsh Point Roofing',w:'roofing · shared directory · Orlando'}],
  INTRO:'Hey, it’s Cedric. I want to introduce you to Gloria. I gave her your name, along with a few others, and she chose you. Please take good care of my client. If you have any questions or concerns, follow the steps here to keep everything in one place.',
@@ -19,6 +19,9 @@ var S={
  GPHOTO:'/assets/claimphotos/ceiling2.jpg',
  ADDR:'2214 Seaside Ave, Atlantic Beach, FL 32233',
  LINK:'claimtract.com/c/bayline-cl041722',
+ /* the text ClaimTract sends from Cedric's business number the second Gloria picks Bayline (one text, one link, no app) */
+ TEXT:'Hi, it’s Cedric Moore, public adjuster. Gloria Grant picked Bayline Roofing for her wind claim. Here’s everything you need: ',
+ LTITLE:'Cedric Moore · Gloria Grant’s roof',
  SAID:'I’m in the truck, can’t type. The insurance adjuster just called me about the ridge. They want to know if the decking is soft all the way across. It is, about twelve feet. I’ll put it in the estimate.',
  ITEMS:{
   cam:{k:'cam',label:'Roof photos, 3',short:'the roof photos',doc:'Roof photos, 3'},

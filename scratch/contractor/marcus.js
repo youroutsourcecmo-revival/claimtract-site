@@ -3,7 +3,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)},S=window.CTS,ST={k:-1,taps:[]},open=false,th='c',extra={c:[],g:[]},recT=0,sheetOn=false,progClose=false,KEY='ctInstall:/scratch';
 var CED='<img class="av" src="/assets/cedric-headshot.jpg" alt="">';
-$('lkd').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});$('lnk').textContent=S.LINK;
+$('lkd').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});$('ntp').textContent=S.TEXT+S.LINK;$('imx').textContent=S.TEXT;$('iml').textContent=S.LINK;$('ltl').textContent=S.LTITLE;
 $('why').textContent=S.WHY;$('askt').textContent=S.ASK;
 function tell(ev,x){try{parent.postMessage({cx:'mar',ev:ev,x:x||null},location.origin)}catch(e){}}
 function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},2600)}
@@ -11,6 +11,8 @@ function hint(){toast('In this mock-up, tap Next below the phones.')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function say(t){var e=$('say');e.textContent=t||'';e.hidden=!t}
 function sent(){return S.sent(ST.k,ST.taps)}
+/* the gold lip swaps the card's video between Cedric's hello and Esther's How this works, like the real card */
+function esther(on){var v=$('intro');if(!v)return;v.classList.toggle('es',on);var vt=v.querySelector('.vt');if(vt)vt.remove();v.querySelector('.tm').textContent=on?'How this works · 1:00':'From Cedric · 0:30';v.setAttribute('aria-label',on?'Play How this works':'Play Cedric’s intro video');$('lpt').textContent=on?'Back to Cedric’s hello':'How this works · Esther, 1 min'}
 
 /* lock-screen alerts about his claim only */
 var ICON='<span class="ic"></span>';
@@ -56,11 +58,11 @@ function watch(){var iv=setInterval(function(){if(document.querySelector('[role=
 window.ph={set:function(s){var was=ST.k;ST=s;var k=s.k;
  if(k!==was){extra={c:[],g:[]};th=k>=S.DIRECT?'g':'c';$('kinds').hidden=true;$('call').hidden=true;say('');clearInterval(recT);
   [].forEach.call(document.querySelectorAll('#lip button'),function(b){b.classList.remove('on')});
-  var vt=document.querySelector('.vt');if(vt)vt.remove();$('card').scrollTop=0}
- var lock=k<S.CARD||k===S.ALERTS;$('lock').hidden=!lock;$('card').hidden=k!==S.CARD;$('bind').hidden=k<S.SAVE||k===S.ALERTS;
- $('sbar').style.background=lock?'transparent':'#121417';
+  var vt=document.querySelector('.vt');if(vt)vt.remove();$('cpg').scrollTop=0;esther(false)}
+ var lock=k<S.THREAD||k===S.ALERTS;$('lock').hidden=!lock;$('msgs').hidden=k!==S.THREAD;$('card').hidden=k!==S.CARD;$('bind').hidden=k<S.SAVE||k===S.ALERTS;
+ $('sbar').style.background=lock?'transparent':'#121417';$('sbar').classList.toggle('lt',k===S.THREAD||k===S.CARD);
  $('ntf').hidden=k!==S.PICKED;$('alerts').hidden=k!==S.ALERTS;
- $('lkw').textContent=k===S.PICKED?'A text from you just came in, the moment the homeowner picked. Tap it.':k===S.ALERTS?'Alerts come for this claim only. Tap one.':'The roofer is up on another roof. Nothing yet.';
+ $('lkw').textContent=k===S.PICKED?'A text from you just came in, the second the homeowner picked. Tap it.':k===S.ALERTS?'Alerts come for this claim only. Tap one.':'The roofer is up on another roof. Nothing yet.';
  $('nsh').hidden=true;sheet(k===S.SAVE);
  if(k>=S.SAVE&&k!==S.ALERTS){if(k!==was)show(false);paint()}},
  toast:toast};
@@ -75,7 +77,7 @@ function tool(t){var k=ST.k;
  if(t==='mic'){var b=document.querySelector('[data-tool=mic]');if(b.classList.contains('on'))return;b.classList.add('on');var n=0,words=S.SAID.split(' ');
   recT=setInterval(function(){n++;say('Recording 0:'+('0'+Math.round(n*38/14)).slice(-2)+'  “'+words.slice(0,Math.ceil(words.length*n/14)).join(' ')+'…”');
    if(n>=14){clearInterval(recT);b.classList.remove('on');say('');tell('sent','mic')}},170)}}
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ev],[data-tool],[data-kind],[data-th],#send');if(!t){if(e.target.closest&&e.target.closest('#lock,#card'))hint();return}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ev],[data-tool],[data-kind],[data-th],#send');if(!t){if(e.target.closest&&e.target.closest('#lock,#card,#msgs'))hint();return}
  if(t.dataset.tool)return tool(t.dataset.tool);
  if(t.dataset.kind){$('kinds').hidden=true;if(t.dataset.kind==='Estimate'){toast('Estimate scanned, 3 pages');tell('sent','scan')}else toast('In this mock-up, tap Estimate.');return}
  if(t.dataset.th){th=t.dataset.th;paint();return}
@@ -86,10 +88,11 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(ev==='callGlo'||ev==='callCed'||ev==='call'||ev==='video'){var gg=ev==='callGlo'||((ev==='call'||ev==='video')&&th==='g');
   $('cav').innerHTML=gg?'<span class="av">GG</span>':'<img src="/assets/cedric-headshot.jpg" alt="">';$('cnm').textContent=gg?'Gloria Grant':'Cedric Moore';$('ckind').textContent=(ev==='video'?'Video call':'Calling')+'…';$('call').hidden=false;return}
  if(ev==='hang'){$('call').hidden=true;return}
- if(ev==='intro'){var iv=$('intro'),vt=iv.querySelector('.vt');if(!vt){var c=document.createElement('span');c.className='vt';c.textContent='“'+S.INTRO+'”';iv.appendChild(c)}else vt.remove();return}
- if(ev==='toon'){toast('Esther’s one-minute cartoon shows how this binder works: chat with Cedric, send photos, scans and voice notes, all filed to the claim.');return}
+ if(ev==='imBack'||ev==='verify'){toast(ev==='verify'?'Cedric’s Florida license, checked by ClaimTract against the State’s records.':'In this mock-up, tap the link.');return}
+ if(ev==='intro'){if($('intro').classList.contains('es')){esther(false);return}var iv=$('intro'),vt=iv.querySelector('.vt');if(!vt){var c=document.createElement('span');c.className='vt';c.textContent='“'+S.INTRO+'”';iv.appendChild(c)}else vt.remove();return}
+ if(ev==='toon'){var on=!$('intro').classList.contains('es');esther(on);if(on)toast('Esther’s one-minute cartoon: how the claim binder works. Chat with Cedric, send photos, scans and voice notes, all filed to the claim.');return}
  if(ev==='nshx'){$('nsh').hidden=true;toast('In this mock-up, tap “Turn on alerts”, or tap Next.');return}
- if(/^(tapNote|openBinder|alertsOn|tapAlert)$/.test(ev)){tell(ev);return}
+ if(/^(tapNote|openLink|openBinder|alertsOn|tapAlert)$/.test(ev)){tell(ev);return}
  hint()});
 $('msg').addEventListener('keydown',function(e){if(e.key==='Enter')$('send').click()});
 tell('ready');

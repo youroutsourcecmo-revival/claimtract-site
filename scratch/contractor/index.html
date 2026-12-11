@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Contractor binder MOCK-UP (Dec 11). A coming feature, not before launch. Three phones: the roofer (marcus.html),
+<!-- Contractor binder MOCK-UP (Dec 11; Dec 11 pm: the roofer gets a real text, then the card in the browser). A coming feature, not before launch. Three phones: the roofer (marcus.html),
      you the adjuster (cedric.html), the homeowner (gloria.html, her real binder page with sample data).
      Labels and captions say roles, never the sample names (names live only inside the phone screens).
      Same presentation as the hand-off viewer (/scratch/handoff/): caption + Back / Next under the phones. Nothing is sent. -->
@@ -129,7 +129,7 @@ var wide=function(){return innerWidth>=(/[?&]embed=1/.test(location.search)?880:
 function nar(){document.documentElement.classList.toggle('nar',!wide())}nar();
 var EMB=/[?&]embed=1/.test(location.search);
 if(EMB)P.forEach(function(p){var f=$('if-'+p);f.src=f.getAttribute('data-src')+'?embed=1'});
-/* Ezekiel's voice, one file per step (assets/contractor/vo-01.mp3 … vo-14.mp3). Silent until the visitor's first tap,
+/* Ezekiel's voice, one file per step: step N plays assets/contractor/vo-NN.mp3 (vo-01 … vo-19). Silent until the visitor's first tap,
    and silent (captions still show) when a file isn't there yet. Voice on/off like the tour's. */
 var au=new Audio(),snd=true,heard=false;try{snd=localStorage.getItem('ct_ctr_snd')!=='0'}catch(x){}au.preload='none';au.addEventListener('error',function(){});
 function vStop(){try{if(!au.paused)au.pause()}catch(x){}}
@@ -140,8 +140,9 @@ function tap(){if(!heard){heard=true}}
 var T=[
  {fo:'ced',adv:[],cap:'It starts on your phone. The homeowner’s roof needs a tarp. In Settings › Contractors, you check three roofers for the Wind claim: Bayline from your own list, and two from the directory other adjusters share. On <b>your phone</b>, tap the three, then Send (or tap Next).'},
  {fo:'glo',adv:['glo:pick'],flash:['glo','3 roofers sent'],cap:'The three land in the homeowner’s claim binder as contractor cards, your pick on top. Only the one she picks gets her number and address. On <b>the homeowner’s phone</b>, tap “I pick this one” on Bayline Roofing (or tap Next).'},
- {fo:'mar',adv:['mar:tapNote'],flash:['mar','The homeowner picked Bayline'],flash2:['ced','The roofer has been told'],cap:'The wow moment. The second the homeowner taps Bayline, two things happen at once: a text from you lands on the roofer’s lock screen, and your chat shows the roofer has been told. On <b>the roofer’s phone</b>, tap the text.'},
- {fo:'mar',adv:['mar:openBinder'],cap:'The text opens the roofer’s card. On top, your own intro video (tap it to read what you say), and right under it why uploading pays: you can help the roofer get paid the right amount. Then your license with a License verified mark, Esther’s one-minute cartoon, and a big button to call the homeowner that rings inside the app. Tap “Open the claim binder”.'},
+ {fo:'mar',adv:['mar:tapNote'],flash:['mar','New text from you'],flash2:['ced','The roofer has been told'],cap:'The wow moment. The second the homeowner taps Bayline, the roofer gets a text from you, not an app. It comes from your business number with your name on it, and your chat shows the roofer has been told. On <b>the roofer’s phone</b>, tap the text.'},
+ {fo:'mar',adv:['mar:openLink'],cap:'The text opens in the roofer’s own Messages, like any other text: who you are, who picked them, and one link with a preview of your card. Nothing to download, no sign-in. On <b>the roofer’s phone</b>, tap the link.'},
+ {fo:'mar',adv:['mar:openBinder'],cap:'The link opens the roofer’s card in the phone’s browser, built like your homeowners’ cards: your intro video (tap it), Esther’s one-minute How this works on the gold bar, your verified license, and a big button that calls the homeowner inside ClaimTract. Tap “Open the claim binder”.'},
  {fo:'mar',adv:['mar:alertsOn'],cap:'First time in, the binder asks the roofer to save it to the home screen (the same save sheet the homeowner gets), then to turn on alerts. Tap “I already saved it”, then “Turn on alerts” (or tap Next).'},
  {fo:'mar',adv:['mar:tapAlert'],cap:'From now on, the roofer’s alerts are about this claim only: a payment on its way, a question from the insurance company. Nothing else. Tap an alert.'},
  {fo:'mar',adv:[],cap:'The roofer’s claim binder, one tap from the home screen. On top: your face, name and license, with Call and Video. The gold line above the buttons says it plainly: upload photos, documents, estimates, anything you need to know. The green claim bar pulls down the job, like the homeowner’s. Tap Next.'},
@@ -194,7 +195,7 @@ addEventListener('message',function(e){if(e.origin!==location.origin)return;var 
  if(d.ev==='cvsend'&&k===S.CVOICE&&!cvs){cvs=true;push();flash('mar','Voice note from you');if(cvg)flash('glo','Voice note from you');setTimeout(function(){if(k===S.CVOICE)go(S.TEAM,1)},1700);return}
  if(d.ev==='switchOff'&&k>=S.DIRECT){go(S.SWITCH);return}
  if(s.adv.indexOf(key)>=0){go(k+1,1);return}
- if(/^(openBinder|alertsOn|tapAlert|switchOn|switchOff|dec|gdec|sent|cvg|cvsend|cpk|csend)$/.test(d.ev)){var w2=win(d.cx);if(w2&&w2.ph)w2.ph.toast('In this mock-up, tap Next below the phones.');return}
+ if(/^(openLink|openBinder|alertsOn|tapAlert|switchOn|switchOff|dec|gdec|sent|cvg|cvsend|cpk|csend)$/.test(d.ev)){var w2=win(d.cx);if(w2&&w2.ph)w2.ph.toast('In this mock-up, tap Next below the phones.');return}
  var w3=win(d.cx);if(w3&&w3.ph)w3.ph.toast('In this mock-up, tap Next below the phones.')});
 
 /* one phone at a time on narrow screens */
