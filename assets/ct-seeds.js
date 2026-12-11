@@ -63,6 +63,19 @@ function open(){if(!ok())return;var host=document.getElementById('app')||documen
  b.addEventListener('touchstart',ts,{passive:true});b.addEventListener('touchmove',tm,{passive:false});b.addEventListener('touchend',te);b.addEventListener('touchcancel',te);
  try{if(typeof track==='function')track('seeds_open',{})}catch(_){}}
 window.ctSeeds=open;
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-seeds]');if(!t)return;e.preventDefault();e.stopPropagation();open()},true);
+function veil(){var o=document.getElementById('ctveil');if(o){o.remove()}
+ o=document.createElement('div');o.id='ctveil';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+ o.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,12,20,.6)';
+ o.innerHTML='<div style="width:100%;max-width:520px;background:linear-gradient(160deg,#141a26,#0b0f17);color:#d9dee7;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.5);font-family:Inter,system-ui,sans-serif">'+
+ '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><b style="font-size:17px;color:#F5A524;letter-spacing:.3px">Seeds of inspiration</b><button type="button" class="vx" aria-label="Close" style="width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:20px">&times;</button></div>'+
+ '<div aria-hidden="true" style="filter:blur(4px);opacity:.55;user-select:none;margin:4px 0 12px;font-size:14px;line-height:1.5">How does a hail and wind roof claim work in&hellip;<br>Basement flooded, what do I&hellip;<br>Will insurance replace electronics after&hellip;<br>What water damage does insurance not&hellip;</div>'+
+ '<p style="margin:0 0 6px;font-size:15px;line-height:1.45">Not everyone sees this list.</p>'+
+ '<p style="margin:0 0 14px;font-size:14px;line-height:1.45;color:#aab2c0">What homeowners in hundreds of cities are typing tonight, ranked by how many cities ask. It opens for public adjusters inside ClaimTract.</p>'+
+ '<div style="display:flex;gap:10px;align-items:center"><a class="vgo" href="/scratch/v/9/#rail" target="_top" style="flex:1;text-align:center;min-height:46px;line-height:46px;border-radius:999px;background:#F5A524;color:#111;font-weight:800;text-decoration:none">Start my $1 trial</a><button type="button" class="vx" style="min-height:46px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:#cfd6e0;font-weight:700">Not now</button></div></div>';
+ document.body.appendChild(o);
+ function cls(){o.remove();document.removeEventListener('keydown',kd)} function kd(e){if(e.key==='Escape')cls()}
+ o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.vx'))cls()});document.addEventListener('keydown',kd);
+ try{if(typeof track==='function')track('seeds_veil',{})}catch(_){}}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-seeds]');if(!t)return;e.preventDefault();e.stopPropagation();if(!document.documentElement.classList.contains('ct-linked')){veil();return}open()},true);
 if(ok())load();document.addEventListener('ctpa',function(){if(ok())load()});
 })();

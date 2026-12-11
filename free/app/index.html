@@ -1262,7 +1262,7 @@ window.ctLinked=function(){try{var dm=/[?&]demo=/.test(location.search)||(functi
  if(ok)sessionStorage.setItem('ct_link_ok','1');return ok}catch(e){return false}};
 function ctMarkLinked(){try{document.documentElement.classList.toggle('ct-linked',!!window.ctLinked())}catch(e){}}
 ctMarkLinked();document.addEventListener('ctpa',ctMarkLinked);
-(function(){var st=document.createElement('style');st.textContent='html:not(.ct-linked) [data-seeds],html:not(.ct-linked) div:has(>[data-seeds]){display:none!important}';document.head.appendChild(st)})();
+(function(){var st=document.createElement('style');st.textContent='html:not(.ct-linked) [data-seeds]{background:linear-gradient(135deg,#2a2f3a,#1a1e27)!important;color:#9aa3b2!important;animation:none!important;box-shadow:inset 0 0 0 1px rgba(245,165,36,.35)!important;letter-spacing:.2px}html:not(.ct-linked) [data-seeds] svg{opacity:.55}html:not(.ct-linked) [data-seeds]::after{content:"\\1F512";margin-left:8px;font-size:13px;filter:grayscale(1);opacity:.8}';document.head.appendChild(st)})();
 /* Sophia's office is not switched on yet (owner, Dec 11): tapping Sophia, anywhere, plays her walkthrough for everyone. The office opens only
    in the owner's hidden preview: /free/app/?demo=1&office=1 (the flag stays for the visit). Paid real accounts get the office when the owner
    says so: then ctOfficeOk() becomes "paid ($1+) real account, or the preview". */
@@ -2454,7 +2454,7 @@ boot();
 <script src="/assets/ct-inbox.js?v=1210sys" defer></script>
 <script src="/assets/ct-contractors.js?v=1210sys" defer></script>
 <script src="/assets/ct-sophiapool.js?v=3" defer></script>
-<script src="/assets/ct-sophiachat.js?v=8" defer></script><script src="/assets/ct-seeds.js?v=3" defer></script><!-- Dec 9: paid Sophia button opens her chat -->
+<script src="/assets/ct-sophiachat.js?v=8" defer></script><script src="/assets/ct-seeds.js?v=4" defer></script><!-- Dec 9: paid Sophia button opens her chat -->
 <script src="/assets/ct-lanek.js?v=2" defer></script>
 <script src="/assets/ct-assistant.js?v=1" defer></script>
 <script src="/assets/ct-suggest.js?v=1210sys" defer></script>
