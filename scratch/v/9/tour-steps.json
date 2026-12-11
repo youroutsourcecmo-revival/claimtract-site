@@ -1125,8 +1125,7 @@
    "chapter": "Share",
    "scene": "qr",
    "ring": {
-    "sel": "canvas",
-    "not": ".qci canvas",
+    "sel": ".qci canvas",
     "minw": 80
    },
    "title": "Your QR code.",
