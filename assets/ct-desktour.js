@@ -69,14 +69,17 @@ while(wrap.firstChild)BOX.appendChild(wrap.firstChild);
 H.classList.add("ctdt");
 var TB=BOX,tti=$(".tti",TB),tbd=$(".tbd",TB),tq=$(".tq b",TB),tbk=$(".tbk",TB),tnx=$(".tnx",TB),tnn=$(".tn",TB),tbx=$(".tbx",TB),tch=$(".tch",TB),tpb=$(".tpb i",TB),tsn=$(".tsn",TB);
 /* "Hi The adjuster" (the sample's stand-in name) reads wrong: no name, just "Hi, where to?" */
-var fn=$(".dkfn",BOX);function fixName(){if(!fn)return;var v=(fn.textContent||"").trim(),bad=!v||/^(the adjuster|your name|your|adjuster)$/i.test(v);var b=fn.parentNode,first=b&&b.firstChild;if(first&&first.nodeType===3)first.nodeValue=bad?"Hi":"Hi ";fn.style.display=bad?"none":""}
-if(fn){fixName();new MutationObserver(fixName).observe(fn,{childList:true,characterData:true,subtree:true})}
+/* on the delivery page (a signed-in adjuster, not the sample) the name is theirs: first name from their account, never the sample's "Cedric"; none yet = "Hi, where to?" */
+function st(){try{return window.__ct&&window.__ct.state&&window.__ct.state()}catch(x){return null}}
+function realName(){var s=st();if(!s||!s.R)return null;var M=s.ME,p=M&&M.profile||{},n=(p.first_name||"").trim();if(!n){var f="";try{f=window.__ct.fullName()}catch(x){}n=(f||p.name||(M&&M.name)||"").trim().split(/\s+/)[0]||""}return n}
+var fn=$(".dkfn",BOX);function fixName(){if(!fn)return;var rn=realName();if(rn!==null&&(fn.textContent||"").trim()!==rn){fn.textContent=rn;return}var v=(fn.textContent||"").trim(),bad=!v||/^(the adjuster|your name|your|adjuster)$/i.test(v);var b=fn.parentNode,first=b&&b.firstChild;if(first&&first.nodeType===3)first.nodeValue=bad?"Hi":"Hi ";fn.style.display=bad?"none":""}
+if(fn){fixName();new MutationObserver(fixName).observe(fn,{childList:true,characterData:true,subtree:true});var fnN=0,fnI=setInterval(function(){fixName();if(++fnN>90)clearInterval(fnI)},1000)}
 /* the phone code card: measured so the box never runs under it */
 function qrRoom(){var q=$(".dlv-qr"),h=q&&q.offsetParent?q.offsetHeight+12:0;H.style.setProperty("--dkqh",h+"px")}
 setInterval(qrRoom,1500);addEventListener("resize",qrRoom);
 
-/* the Seeds teaser for visitors opens on the whole window; on the desktop it belongs inside the phone, like every other sheet */
-new MutationObserver(function(ms){if(!MQ.matches)return;ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.id==="ctveil"&&n.parentNode===document.body){n.style.position="absolute";n.style.zIndex="400";APP.appendChild(n)}})})}).observe(document.body,{childList:true});
+/* the Seeds teaser for visitors and the tokens sheet open on the whole window; on the desktop they belong inside the phone, like every other sheet */
+new MutationObserver(function(ms){if(!MQ.matches)return;ms.forEach(function(m){m.addedNodes.forEach(function(n){if((n.id==="ctveil"||(n.classList&&n.classList.contains("tks")))&&n.parentNode===document.body){n.style.position="absolute";n.style.zIndex="400";APP.appendChild(n)}})})}).observe(document.body,{childList:true});
 
 /* ---------- the engine ---------- */
 var TS=[{chapter:"",title:"Your board.",read:"This is your office. Everything about getting found lives on this one board.",ask:"",ring:null}];
@@ -105,7 +108,7 @@ function tReset(){var A=appR();
  var b=$("#mbp .mbcx");if(inview(b))try{b.click()}catch(x){}
  [].slice.call(document.querySelectorAll(".ssx")).filter(inview).forEach(function(x){try{x.click()}catch(y){}});
  var wx=$("#wrs.on .x");if(wx)try{wx.click()}catch(x){}
- [].slice.call(document.querySelectorAll(".ctsd [data-sdx],#ctveil .vx")).slice(0,2).forEach(function(x){try{x.click()}catch(y){}});[].forEach.call(document.querySelectorAll(".ctsd,#ctveil"),function(e){e.remove()});
+ [].slice.call(document.querySelectorAll(".ctsd [data-sdx],#ctveil .vx")).slice(0,2).forEach(function(x){try{x.click()}catch(y){}});[].forEach.call(document.querySelectorAll(".ctsd,#ctveil,#app>.tks"),function(e){e.remove()});
  ["#shX","#arX"].forEach(function(s){var e=$(s);if(inview(e))try{e.click()}catch(x){}});
  [].slice.call(document.querySelectorAll('.sbx,[data-a="x"],[role=dialog] [aria-label="Close"],[role=dialog] [aria-label="Close this"]')).filter(vis).forEach(function(x){try{x.click()}catch(y){}});
  [].forEach.call(document.querySelectorAll(".ssh"),function(e){if(own(e)&&e.getBoundingClientRect().height>2)try{e.dispatchEvent(new MouseEvent("click",{bubbles:true}))}catch(y){}});
@@ -119,10 +122,11 @@ function tScroll(el){if(!el||getComputedStyle(el).position==="fixed"||el.closest
  if(!sc||sc===APP||sc===document.body)return;
  var r=el.getBoundingClientRect(),sr=sc.getBoundingClientRect(),k=sr.height/(sc.clientHeight||sr.height)||1,top=sc.scrollTop+(r.top-sr.top)/k-Math.max(8,(sc.clientHeight-r.height/k)/2);sc.scrollTo({top:Math.max(0,top),behavior:BEH})}
 function splashUp(){var s=document.getElementById("spl");return !!(s&&!s.classList.contains("off")&&s.getBoundingClientRect().height>2)}
-var wasSpl=false;
-function running(){return !tExited&&tReady&&wide()&&!document.hidden}
+var wasSpl=false,wasLive=true;
+function live(){var s=st();return !s||!s.R||!!s.ME}
+function running(){return !tExited&&tReady&&wide()&&!document.hidden&&live()}
 var tWhy="";
-function tFollow(){cancelAnimationFrame(tRaf);(function f(){tRaf=requestAnimationFrame(f);H.classList.toggle("ctdt-run",running());if(!running()){ringOff();return}tPrep();var su=splashUp();if(su!==wasSpl){wasSpl=su;if(!su){tScene=null;tShow(ti,1,true)}}if(su){ringOff();return}
+function tFollow(){cancelAnimationFrame(tRaf);(function f(){tRaf=requestAnimationFrame(f);var lv=live();if(lv!==wasLive){wasLive=lv;if(lv&&!tExited&&tLoaded){tScene=null;tShow(ti,1,true)}}H.classList.toggle("ctdt-run",running());if(!running()){ringOff();return}tPrep();var su=splashUp();if(su!==wasSpl){wasSpl=su;if(!su){tScene=null;tShow(ti,1,true)}}if(su){ringOff();return}
  if(!TS[ti].ring){ringOff();return}var L0=tEls(ti),r=rects(L0);if(!r){ringOff();return}
  if(tCover(L0,r)){tWhy="cover";ringOff();return}tWhy="ok";
  var A=appR(),p=5,L=Math.max(3,r.l-A.left-p),T=Math.max(3,r.t-A.top-p),R=Math.min(A.width-3,r.r-A.left+p),B=Math.min(A.height-3,r.b-A.top+p);if(B-T<12||R-L<12){ringOff();return}
@@ -152,7 +156,7 @@ function tText(i){var S=TS[i];tti.textContent=S.title;tbd.textContent=" "+S.read
  tnn.textContent=(i+1)+" of "+TS.length;tpb.style.width=((i+1)/TS.length*100).toFixed(2)+"%";
  tbk.style.visibility=i>0?"visible":"hidden";TB.classList.toggle("gold",!!S.glow&&!tExited);var last=i>=TS.length-1;tnx.firstChild.nodeValue=last?"Start over":"Next";tnx.setAttribute("aria-label",last?"Start the tour over":"Next step");tChipOn()}
 function tShow(i,dir,quiet,hops){i=Math.max(0,Math.min(TS.length-1,i));ti=i;if(tExited){tText(i);return}var S=TS[i],tok=++tTok;tText(i);if(!quiet)tPlay();
- if(!tReady||!tLoaded||!wide()||splashUp())return;tPrep();tRing.firstChild.textContent=i+1;ringOff();tRing.classList.toggle("gold",!!S.glow);if(!S.ring){if(tScene!==(S.scene||"home"))tEnter(S.scene||"home",tok,function(){});return}
+ if(!tReady||!tLoaded||!wide()||splashUp()||!live())return;tPrep();tRing.firstChild.textContent=i+1;ringOff();tRing.classList.toggle("gold",!!S.glow);if(!S.ring){if(tScene!==(S.scene||"home"))tEnter(S.scene||"home",tok,function(){});return}
  function go(){if(tok!==tTok)return;var t0=Date.now();(function look(){if(tok!==tTok)return;var e=tEls(i)[0];if(e){setTimeout(function(){tScroll(e)},40);return}
   if(Date.now()-t0<2600){setTimeout(look,150);return}
   /* this build doesn't show that part: skip it, the way they were going */
