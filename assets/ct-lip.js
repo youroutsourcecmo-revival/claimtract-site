@@ -4,7 +4,7 @@
    Facebook, Instagram and Google Business posts written from the page being viewed. A second lip on the sheet,
    "The freemium app writes it all": the app (demo mode) takes over the screen and plays its own welcome (logo, Sophia, the
    countdown of what's included). Beside it, "Two ways in": QR on a laptop or desktop, Add to Home Screen on a phone or tablet,
-   and Build my freemium site. Dec 9: the carousel's last slide is the app, and a big adjuster block sits before the homeowner guides. Inside the builder preview (an iframe) everything draws in the
+   and Build my site. Dec 9: the carousel's last slide is the app, and a big adjuster block sits before the homeowner guides. Inside the builder preview (an iframe) everything draws in the
    builder page itself, so the sheet and the app take the whole screen. */
 (function () {
   'use strict';

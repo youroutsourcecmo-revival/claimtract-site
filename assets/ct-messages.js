@@ -15,8 +15,8 @@
       msgs: [['h', 'Gloria sent me. My water heater leaked into the garage.'], ['a', 'Thanks for reaching out, Jane. When did you first notice the water?'], ['h', 'Saturday morning.']] },
     { id: 'm3', name: 'Mike Brennan', city: 'Neptune Beach', at: 'Yesterday', kind: 'lead', unread: 0, live: 0, last: 'You: Thursday at 10 works. See you then.',
       msgs: [['h', 'A few shingles came off after the storm. Here\'s the roof from the yard.'], ['h', '[photo]'], ['c', 'Thanks Mike. I can come out Thursday at 10 for a free inspection. Does that work?'], ['h', 'Yes.'], ['c', 'Thursday at 10 works. See you then.']] },
-    { id: 'm4', bin: { go: 'claim', claim: 'Wind, kitchen, HVAC', carrier: 'Citizens', no: 'CL-0417-22', policy: 'HO3 · Policy 55-120-884', desk: ['Dana Ruiz', 'Desk adjuster', '(800) 555-0142 x318', 'druiz@carrier-sample.com'], claimsLine: '(800) 555-0100', steps: [], calls: [['Mon', 'Claims line', 'Three claims opened, one desk adjuster for all']], docs: ['Letter of representation, signed', 'Declarations, 6 pages', 'Policy, full copy'], paper: { 'Letter of representation': 'Jan 14' }, mail: [{ id: 'mx1', from: 'Citizens', subj: 'General correspondence', at: 'Mar 12' }], tabs: [{ k: 'Wind', loss: 'Roof and ceiling, wind', no: 'CL-0417-22', ia: ['Mark Ellis', 'Independent adjuster', '(904) 555-0190'], steps: [['Letter of representation signed', 1], ['Roof photos', 1], ['Insurance adjuster visit Fri 1:00 PM', 0], ['Estimate sent', 0]], calls: [['Mon', 'Mark Ellis', 'Visit Friday at 1, will look at all three']], docs: ['Roof photos, 24'] }, { k: 'Kitchen', loss: 'Water, kitchen ceiling and cabinets', no: 'CL-0417-23', ia: ['Mark Ellis', 'Independent adjuster', '(904) 555-0190'], steps: [['Letter of representation signed', 1], ['Leak photos', 1], ['Moisture readings', 0], ['Estimate sent', 0]], calls: [], docs: ['Kitchen photos, 11'] }, { k: 'HVAC', loss: 'HVAC, wind damage to condenser', no: 'CL-0417-24', ia: ['Mark Ellis', 'Independent adjuster', '(904) 555-0190'], steps: [['Letter of representation signed', 1], ['HVAC tech report', 0], ['Estimate sent', 0]], calls: [], docs: [] }] }, name: 'Gloria Grant', city: 'Atlantic Beach', at: 'Mon', kind: 'client', unread: 1, live: 0, last: 'The insurance adjuster is coming Friday at 1.',
-      msgs: [['n', 'Jan 14 · Letter of representation signed on your phone, 3 claims'], ['c', 'Gloria, your claim binder is ready. Scan every page of your declarations, front and back.'], ['h', '[doc]Declarations, 6 pages'], ['n', 'Jan 15 · You called Citizens claims line, 18 min. Three claims opened, one desk adjuster for all.'], ['n', 'Jan 22 · Google Meet with Gloria, 32 min. Transcript saved.'], ['h', '[ask][doc]Letter from Citizens, 2 pages'], ['n', 'Feb 3 · Voice note to Sophia, 2:41. Kitchen cabinets swelling at the toe kick.', { art: 3 }], ['n', 'Mar 10 · You called Dana Ruiz, desk adjuster, 12 min. Supplement under review.'], ['h', 'Done. The insurance adjuster is coming Friday at 1.'], ['c', '[pick]']] },
+    { id: 'm4', bin: { go: 'claim', claim: 'Wind, kitchen, HVAC', carrier: 'Citizens', no: 'CL-0417-22', policy: 'HO3 · Policy 55-120-884', desk: ['Dana Ruiz', 'Desk adjuster', '(800) 555-0142 x318', 'druiz@carrier-sample.com'], claimsLine: '(800) 555-0100', steps: [], calls: [['Mon', 'Claims line', 'Three claims opened, one desk adjuster for all']], docs: ['Letter of representation, signed', 'Declarations, 6 pages', 'Policy, full copy'], paper: { 'Letter of representation': 'Jan 14' }, mail: [{ id: 'mx1', from: 'Citizens', subj: 'General correspondence', at: 'Mar 12' }], tabs: [{ k: 'Wind', loss: 'Roof and ceiling, wind', no: 'CL-0417-22', ia: ['Mark Ellis', 'Independent adjuster', '(904) 555-0190'], ctr: 'pick', steps: [['Letter of representation signed', 1], ['Roof photos', 1], ['Insurance adjuster visit Fri 1:00 PM', 0], ['Estimate sent', 0]], calls: [['Mon', 'Mark Ellis', 'Visit Friday at 1, will look at all three']], docs: ['Roof photos, 24'] }, { k: 'Kitchen', loss: 'Water, kitchen ceiling and cabinets', no: 'CL-0417-23', ia: ['Mark Ellis', 'Independent adjuster', '(904) 555-0190'], ctr: { wait: 'water mitigation', n: 2 }, steps: [['Letter of representation signed', 1], ['Leak photos', 1], ['Moisture readings', 0], ['Estimate sent', 0]], calls: [], docs: ['Kitchen photos, 11'] }, { k: 'HVAC', loss: 'HVAC, wind damage to condenser', no: 'CL-0417-24', ia: ['Mark Ellis', 'Independent adjuster', '(904) 555-0190'], ctr: ['Luis Ortega', 'HVAC pro · Coastal Air & Heat', '(904) 555-0153'], steps: [['Letter of representation signed', 1], ['HVAC tech report', 0], ['Estimate sent', 0]], calls: [], docs: [] }] }, name: 'Gloria Grant', city: 'Atlantic Beach', at: 'Mon', kind: 'client', picked: ['Bayline Roofing'], unread: 1, live: 0, last: 'The insurance adjuster is coming Friday at 1.',
+      msgs: [['n', 'Jan 14 · Letter of representation signed on your phone, 3 claims'], ['c', 'Gloria, your claim binder is ready. Scan every page of your declarations, front and back.'], ['h', '[doc]Declarations, 6 pages'], ['n', 'Jan 15 · You called Citizens claims line, 18 min. Three claims opened, one desk adjuster for all.'], ['n', 'Jan 22 · Google Meet with Gloria, 32 min. Transcript saved.'], ['h', '[ask][doc]Letter from Citizens, 2 pages'], ['n', 'Feb 3 · Voice note to Sophia, 2:41. Kitchen cabinets swelling at the toe kick.', { art: 3 }], ['n', 'Mar 10 · You called Dana Ruiz, desk adjuster, 12 min. Supplement under review.'], ['c', '[pick]'], ['n', 'Gloria picked Bayline Roofing. Only they got her number and address. Logged: 3 offered, 1 chosen by Gloria.'], ['h', 'Done. The insurance adjuster is coming Friday at 1.']] },
     { id: 'm5', bin: { go: 'articles', claim: 'Water, kitchen and hall', carrier: 'Universal', no: 'UP-88213', steps: [['Letter of representation signed', 1], ['Estimate sent', 1], ['First payment received', 1], ['Supplement sent', 1], ['Supplement paid', 0]], calls: [['Nov 28', 'Desk adjuster', 'Supplement received, review 10 to 14 days']], docs: ['Letter of representation, signed', 'Estimate', 'Supplement', 'Payment letter'], paper: { 'Letter of representation': 'Oct 30' } }, name: 'Tom and Rita Vance', city: 'Mandarin', at: 'Nov 28', kind: 'client', unread: 0, live: 0, last: 'You: The supplement went in today.',
       msgs: [['c', 'The supplement went in today.']] }
   ];
@@ -108,19 +108,39 @@
         '<button class="mbex" data-mbex="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Export the whole claim</button>';
       var c = b.tabs[binTab - 1];
       return bar + '<div class="mbg">' + esc(c.loss) + ' · ' + esc(b.carrier) + ' · Claim ' + esc(c.no) + '</div>' +
-        '<p class="mbl">Adjusters</p>' + (c.ia ? cl(c.ia[0], c.ia[1].toLowerCase(), c.ia[2]) : '') + (b.desk ? cl(b.desk[0], 'desk adjuster', b.desk[2]) : '') +
+        '<p class="mbl">Adjusters</p>' + (c.ia ? cl(c.ia[0], c.ia[1].toLowerCase(), c.ia[2]) : '') + (b.desk ? cl(b.desk[0], 'desk adjuster', b.desk[2]) : '') + ctrHtml(t, c, cl) +
         '<p class="mbl">Where it stands</p>' + c.steps.map(function (x) { return stepRow(t, x); }).join('') +
         (c.calls.length ? '<p class="mbl">Call log</p>' + c.calls.map(function (x) { return '<div class="mbr"><span><b>' + esc(x[0]) + ', ' + esc(x[1]) + '</b> ' + esc(x[2]) + '</span></div>'; }).join('') : '') +
-        '<p class="mbl">Documents</p>' + dl(c.docs);
+        '<p class="mbl">Documents</p>' + dl(c.docs) + prHtml(t, c);
     }
     return '<div class="mbg">' + esc(b.claim) + ' · ' + esc(b.carrier) + ' · Claim ' + esc(b.no) + '</div>' +
       '<p class="mbl">Where it stands</p>' + b.steps.map(function (x) { return stepRow(t, x); }).join('') +
       ppw(t, 's:' + t.id, b.paper) +
       '<p class="mbl">Call log</p>' + b.calls.map(function (x) { return '<div class="mbr"><span><b>' + esc(x[0]) + ', ' + esc(x[1]) + '</b> ' + esc(x[2]) + '</span></div>'; }).join('') +
-      '<p class="mbl">Documents</p>' + b.docs.map(function (x) { return '<div class="mbr"><span>' + esc(x) + '</span></div>'; }).join('');
+      '<p class="mbl">Documents</p>' + b.docs.map(function (x) { return '<div class="mbr"><span>' + esc(x) + '</span></div>'; }).join('') + prHtml(t, null);
   }
-  var rec = null, recT = 0, recChunks = [], pendVN = null, binTab = 0, docOpen = null, pickSel = {}, pickDone = 0, askDone = 0;
-  var PICKS = [['Bayline Roofing', 'Cedric\'s pick'], ['Tidewater Roof & Tarp', 'Used by 6 adjusters near Gloria'], ['Marsh Point Roofing', 'Used by 3 adjusters near Gloria']];
+  /* CONTRACTOR on each claim tab (Ezekiel Dec 11): the contractor she picked, styled like the adjuster rows, with the round call button
+     and their light link when one exists. Not picked yet: "Waiting on <her> to pick", no call button. Calling only; messaging is on the Roadmap. */
+  function ctrHtml(t, c, cl) {
+    var f = t.name.split(' ')[0], v = c.ctr, rows = [];
+    if (!v) return '';
+    if (v === 'pick') { if (pickDone) PICKS.forEach(function (x, i) { if (pickSel[i]) rows.push([x[2] || x[0], 'roofer · ' + x[0], x[3] || '', x[4]]); }); else v = { wait: 'roofer', n: PICKS.length }; }
+    else if (Array.isArray(v)) rows.push(v);
+    var h = '<p class="mbl">Contractor</p>';
+    if (!rows.length) return h + '<div class="mbr"><span><b>Waiting on ' + esc(f) + ' to pick</b><br><small style="color:var(--mu)">' + (v && v.n ? v.n + ' ' : '') + esc((v && v.wait) || 'contractor') + (v && v.n > 1 ? ' companies' : '') + ' offered. Only the one ' + esc(f) + ' picks gets her number.</small></span></div>';
+    return h + rows.map(function (r) { var x = cl(r[0], r[1], r[2]); return r[3] ? x.replace('<small style="color:var(--mu)">' + esc(r[2]) + '</small>', '<small style="color:var(--mu)">' + esc(r[2]) + ' · <a href="' + esc(r[3]) + '" target="_blank" rel="noopener" style="color:var(--go)">Light link</a></small>') : x; }).join('');
+  }
+  /* Certified policy request inside the claim (Ezekiel Dec 11), prefilled from this claim, sending from this claim's own address (ct-lanek.js draws it) */
+  function prHtml(t, c) {
+    if (!window.ctPolicyReq) return '';
+    var b = t.bin || {}, k = (t._s || !real() ? 's:' : 'r:') + t.id + ':' + (c ? c.k : 'one'), pol = String(b.policy || '').replace(/^.*Policy\s*/i, '');
+    if (prOpen !== k) return '<div class="mbr" data-mbpr="' + esc(k) + '" role="button" style="cursor:pointer"><span><b>Certified policy request</b> draft it from this claim</span><span>&#8250;</span></div>';
+    var no = c ? c.no : b.no;
+    return window.ctPolicyReq.html({ key: k, sample: !!(t._s || !real()), claim: (c ? c.k + ' · ' : '') + (no ? 'Claim ' + no : ''), claimNo: no || '', insured: t.name, carrier: b.carrier || '', policy: pol, from: fwdAddr(t), adjuster: first(),
+      onSave: function () { var d = c ? c.docs : b.docs; if (d && d.indexOf('Certified policy request, draft') < 0) d.unshift('Certified policy request, draft'); refresh(); } });
+  }
+  var rec = null, recT = 0, recChunks = [], pendVN = null, binTab = 0, docOpen = null, pickSel = { 0: 1 }, pickDone = 1, askDone = 0, prOpen = null;
+  var PICKS = [['Bayline Roofing', 'Cedric\'s pick', 'Tony Reyes', '(904) 555-0131', '/free/app/contractor.html'], ['Tidewater Roof & Tarp', 'Used by 6 adjusters near Gloria', 'Dale Hutchins', '(904) 555-0147'], ['Marsh Point Roofing', 'Used by 3 adjusters near Gloria', 'Ana Whitfield', '(904) 555-0162']];
   function askIdx(t) { var m = t.msgs || []; for (var i = 0; i < m.length; i++) if (String(m[i][1]).indexOf('[ask]') === 0) return i; return -1; }
   function pickIdx(t) { var m = t.msgs || []; for (var i = 0; i < m.length; i++) if (m[i][1] === '[pick]') return i; return -1; }
   function curT() { return (list || []).filter(function (x) { return x.id === open; })[0]; }
@@ -448,7 +468,7 @@
     /* Ezekiel Dec 9: first tap on a crowned call button (phone or video) plays floating ToonBee Esther explaining the Pro calls, once */
     var cx = e.target.closest && e.target.closest('[data-mscall],[data-mbt="meet"]');
     if (cx && !callsSeen()) { e.stopPropagation(); e.preventDefault(); callsExplain(); return; }
-    var t = e.target.closest && e.target.closest('[data-mbes],[data-msf],[data-msopen],[data-msclient],[data-mssend],[data-mbo],[data-mbx],[data-mscall],[data-mbt],[data-mbvn],[data-mbfwd],[data-mbtab],[data-mbdial],[data-mbdoc],[data-mdvx],[data-mdva],[data-mbjump],[data-mbex],[data-mpick],[data-mpdone],[data-masel],[data-maact],[data-mah],[data-maback]'); if (!t) return;
+    var t = e.target.closest && e.target.closest('[data-mbes],[data-msf],[data-msopen],[data-msclient],[data-mssend],[data-mbo],[data-mbx],[data-mscall],[data-mbt],[data-mbvn],[data-mbfwd],[data-mbtab],[data-mbpr],[data-mbdial],[data-mbdoc],[data-mdvx],[data-mdva],[data-mbjump],[data-mbex],[data-mpick],[data-mpdone],[data-masel],[data-maact],[data-mah],[data-maback]'); if (!t) return;
     if (t.dataset.masel) { e.stopPropagation(); aSel = +t.dataset.masel; aRead = aSel; aOpen = 2; return refresh(); }
     if (t.dataset.maback) { e.stopPropagation(); aRead = -1; return refresh(); }
     if (t.dataset.mah) { e.stopPropagation(); aOpen = aOpen === 2 ? 1 : 2; return refresh(); }
@@ -484,6 +504,7 @@
       if (th2) { th2.msgs = th2.msgs || []; th2.msgs.push(['n', 'You called ' + pp[0] + ', ' + pp[1] + (binTab && th2.bin.tabs ? ' (' + th2.bin.tabs[binTab - 1].k + ')' : '') + ', ' + tm + '. Type your notes below.']); }
       bOpen = false; refresh(); try { location.href = 'tel:' + pp[2].replace(/[^0-9+]/g, ''); } catch (x) {} return;
     }
+    if (t.dataset.mbpr) { e.stopPropagation(); prOpen = prOpen === t.dataset.mbpr ? null : t.dataset.mbpr; bOpen = true; return refresh(); }
     if (t.dataset.mbtab) { e.stopPropagation(); binTab = +t.dataset.mbtab; bOpen = true; if (!estSeen('master')) return estShow('master'); return refresh(); }
     if (t.dataset.mbfwd) {
       var ad = fwdAddr(curT()), onT = binTab > 0;

@@ -551,7 +551,7 @@
     return L;
   }
   /* sample pages: Yes on a lip opens Alex, the ClaimTract sales assistant (the card in guide=sales mode, step "lip"), whose one job
-     is the freemium build. "Build my freemium site" in that chat goes to the builder, carrying the sample's prefill. */
+     is the freemium build. "Build my site" in that chat goes to the builder, carrying the sample's prefill. */
   function buildHref() {
     try { if (window.parent !== window) { var a = window.parent.document.querySelector('.pvbar a'); if (a) return a.href; } } catch (e) {}
     var Q = new URLSearchParams(location.search), keep = new URLSearchParams();

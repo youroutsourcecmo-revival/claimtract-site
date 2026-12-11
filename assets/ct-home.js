@@ -2,7 +2,7 @@
    Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, save to home screen, Call + Message pairs, drawer questions, and homeowner events.
    Dec 11: the "Tools for your claim" section and rail list are gone (binder is issued at Move to Clients; search = browser find; no printed handout).
-   Include: <script src="/assets/ct-home.js?v=1211m" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
+   Include: <script src="/assets/ct-home.js?v=1211n" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';
@@ -157,7 +157,7 @@ function helpful(){var a=$('.cta-art');if(!a||$('.cth-help'))return;var k='ct_he
  var b=el('div','cth cth-help','<div style="max-width:1100px;margin:18px auto 0;padding:14px 18px;border:1px solid rgba(128,128,128,.25);border-radius:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:600 15px Inter,sans-serif"><span>Did this help?</span><button type="button" data-h="yes" style="border:1px solid #ccc;background:#fff;border-radius:99px;padding:7px 16px;font:700 14px Inter;cursor:pointer">Yes</button><button type="button" data-h="no" style="border:1px solid #ccc;background:#fff;border-radius:99px;padding:7px 16px;font:700 14px Inter;cursor:pointer">Not really</button><span class="cth-hm" style="font-weight:500;color:#666"></span></div>');
  a.appendChild(b);if(done){b.querySelector('.cth-hm').textContent='Thanks for letting '+FIRST+' know.';b.querySelectorAll('button').forEach(function(x){x.remove()})}
  b.addEventListener('click',function(e){var h=e.target.dataset&&e.target.dataset.h;if(!h)return;var v=$('.cta-art .vb.on');ev('page_helpful',{answer:h,article:v?v.getAttribute('data-vb'):'main'});try{localStorage.setItem(k,h)}catch(_){}
-  b.querySelector('.cth-hm').textContent=h==='yes'?'Thanks for letting '+FIRST+' know.':'Thanks. Text '+FIRST+' your question and get a straight answer.';b.querySelectorAll('button').forEach(function(x){x.remove()})})}
+  b.querySelector('.cth-hm').textContent=h==='yes'?'Thanks for letting '+FIRST+' know.':'Thanks. Message '+FIRST+' your question and get a straight answer.';b.querySelectorAll('button').forEach(function(x){x.remove()})})}
 
 /* homeowner events */
 function events(){var q=new URLSearchParams(location.search),src=q.get('s')||(q.get('qr')?'qr':(document.referrer?'referral':'direct'));
@@ -450,9 +450,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ;(function(){if(window.__ctSnaps||document.querySelector('script[src*="ct-snaps.js"]'))return;var s=document.createElement('script');s.src='/assets/ct-snaps.js?v=1207b';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
 /* sample site only: the "3 free posts" lip, its sheet and the app takeover (Ezekiel Dec 8) */
-;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1211m';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
+;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1211n';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 /* conversation starters (Pro, Dec 11): the slim gold side tab with a 3-question check that opens the chat with the assistant's first question. ct-starters.js decides Pro vs not. */
-;(function(){if(window.__ctStarters||document.querySelector('script[src*="ct-starters.js"]')||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-starters.js?v=1211m';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
+;(function(){if(window.__ctStarters||document.querySelector('script[src*="ct-starters.js"]')||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-starters.js?v=1211n';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
 /* desktop mouse-over law (Ezekiel Dec 8): every tap target lifts a little, gets a soft shadow and a gold ring; prose links get a gold underline. Mouse only, so phones never stick; reduced motion = color only. */
 ;(function(){if(document.getElementById('ct-hover-law')||/^\/free\//.test(location.pathname))return;var z=document.createElement('style');z.id='ct-hover-law';z.textContent='@media (hover:hover) and (pointer:fine){'+

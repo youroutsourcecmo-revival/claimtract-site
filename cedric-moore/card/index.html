@@ -591,9 +591,9 @@ const SALES_STEPS = {
   end: { ask: (fn) => SALES_HI(fn) + "No credit card and no sales call. Want to see your website right now?", opts: [['See my website', 'go:build']] },
   /* sample-page lip (ct-starters.js, Dec 11): the adjuster tapped Yes on a yes/no question about the section; Alex's one job is the freemium build */
   /* sample-page check card or side tab (ct-starters.js, Dec 11): the adjuster's answers ride in as ?starter=; Alex opens with the line built from them */
-  check: { ask: (fn) => { try { const q = new URLSearchParams(location.search).get('starter'); const o = q ? JSON.parse(q) : null; if (o && o.q) return String(o.q).slice(0, 300); } catch (e) {} return "Pages like this, with your name and license on them, are how homeowners find you. Want me to build yours?"; }, opts: [['Build my freemium site', 'go:build']] },
+  check: { ask: (fn) => { try { const q = new URLSearchParams(location.search).get('starter'); const o = q ? JSON.parse(q) : null; if (o && o.q) return String(o.q).slice(0, 300); } catch (e) {} return "Pages like this, with your name and license on them, are how homeowners find you. Want me to build yours?"; }, opts: [['Build my site', 'go:build']] },
   /* Ezekiel Dec 9: Alex's first line answers the exact lip the adjuster checked; ct-starters.js sends that line as starter.alex */
-  lip: { ask: (fn) => { try { const q = new URLSearchParams(location.search).get('starter'); const o = q ? JSON.parse(q) : null; if (o && o.alex) return String(o.alex).slice(0, 300); } catch (e) {} return "Every page like this can carry your name and license. Want me to build yours?"; }, opts: [['Build my freemium site', 'go:build']] }
+  lip: { ask: (fn) => { try { const q = new URLSearchParams(location.search).get('starter'); const o = q ? JSON.parse(q) : null; if (o && o.alex) return String(o.alex).slice(0, 300); } catch (e) {} return "Every page like this can carry your name and license. Want me to build yours?"; }, opts: [['Build my site', 'go:build']] }
 };
 const SALES_ANS = {
   what: "ClaimTract gives you a website built from your state license record, an app for your phone, and an AI assistant that answers homeowners while you're on a roof. Homeowners find you, check your license and reach out on their own. Want to see yours?",

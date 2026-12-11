@@ -27,26 +27,59 @@
   function soLoad(){Promise.all([api('GET','/api/app/social/status'),api('GET','/api/app/alive/top-posts')]).then(function(a){SO.st=a[0]&&a[0].__s===200?a[0]:{providers:[]};SO.top=a[1]&&a[1].__s===200?a[1]:null;paint('social',soBody)})}
   V.social=function(){soLoad();return top('Social accounts')+'<div class="scr"><div class="lk">'+soBody()+'</div></div>'};
 
-  /* ---- K275: certified policy request */
-  var PR={claims:[],letter:null};
-  function prBody(){return '<div class="card" style="padding:12px"><b>Request a certified copy of the policy</b><select data-prc><option value="">Pick the claim</option>'+PR.claims.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name||c.title||c.id)+'</option>'}).join('')+'</select><input data-prins placeholder="Insured (homeowner) name" maxlength="80"><input data-prco placeholder="Insurance company" maxlength="80"><input data-prpol placeholder="Policy number (if you have it)" maxlength="40"><button type="button" class="bt go" data-prgo style="margin-top:10px">Write the letter</button></div>'+
-    (PR.letter?'<pre>'+esc(PR.letter)+'</pre><button type="button" class="bt go" data-prcopy>Copy the letter</button> <span style="font-size:11px;color:var(--mu)">A draft for you to send certified, return receipt requested. Nothing was sent.</span>':'')}
-  V.policyreq=function(){api('GET','/api/app/claim-binders.json').then(function(j){if(j&&j.ok){PR.claims=j.claims||[];paint('policyreq',prBody)}});return top('Certified policy request')+'<div class="scr"><div class="lk">'+prBody()+'</div></div>'};
+  /* ---- K275: certified policy request. Ezekiel Dec 11: it lives inside each claim of the claim binder, prefilled from that claim,
+     and shows the claim's own email address it sends from. One of everything: no standalone screen, no Tools card.
+     window.ctPolicyReq.html(o) draws it; ct-messages.js (sample binder) and the real open claim binder below both use it. Drafting only. */
+  var PQ={};
+  function prState(k,o){var s=PQ[k]||(PQ[k]={ins:o.insured||'',co:o.carrier||'',pol:o.policy||'',letter:null,saved:0});s.o=o;return s}
+  function prLetter(s){var o=s.o||{},d=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),me=(C_.fullName&&C_.fullName())||o.adjuster||'';
+    return d+'\n\n'+(s.co||'Insurance company')+'\nClaims Department\n\nRe: Request for a certified copy of the policy\nInsured: '+s.ins+(s.pol?'\nPolicy number: '+s.pol:'')+(o.claimNo?'\nClaim number: '+o.claimNo:'')+
+      '\n\nI represent '+s.ins+' on this claim. Please send a certified copy of the complete policy in effect on the date of loss, including the declarations page and every form and endorsement.'+
+      (o.from?'\n\nPlease send it by email to '+o.from+', or by mail to my office.':'\n\nPlease send it to my office.')+'\n\nThank you,\n'+(me||'Your public adjuster')+'\nPublic adjuster for '+s.ins}
+  function prInner(k){var s=PQ[k],o=s.o||{};
+    var h='<div class="prh"><b>Certified policy request</b><button type="button" class="prx" data-mbpr="'+esc(k)+'" data-prx aria-label="Close the policy request">&times;</button></div>'+
+      (o.claim?'<div class="prm">'+esc(o.claim)+'</div>':'')+(o.from?'<div class="prm">Sends from <b>'+esc(o.from)+'</b></div>':'')+
+      '<label>Insured<input data-prf="ins" value="'+esc(s.ins)+'" maxlength="80" placeholder="Homeowner name"></label><label>Insurance company<input data-prf="co" value="'+esc(s.co)+'" maxlength="80" placeholder="Insurance company"></label><label>Policy number<input data-prf="pol" value="'+esc(s.pol)+'" maxlength="40" placeholder="If you have it"></label>';
+    if(!s.letter)h+='<div class="prb"><button type="button" class="bt go" data-prgo>Write the letter</button></div>';
+    else h+='<pre>'+esc(s.letter)+'</pre><div class="prb"><button type="button" class="bt go" data-prcopy>Copy</button>'+(o.onSave?'<button type="button" class="bt" data-prsave'+(s.saved?' disabled':'')+'>'+(s.saved?'Saved as a draft':'Save as a draft')+'</button>':'')+'<button type="button" class="bt" data-prredo>Write it again</button></div>';
+    return h+'<p class="prn">A draft. Nothing is sent from here.</p>'}
+  window.ctPolicyReq={html:function(o){var k=String(o.key);prState(k,o);return '<div class="lkpr" data-prk="'+esc(k)+'">'+prInner(k)+'</div>'}};
+  function prPaint(k){var el=document.querySelector('.lkpr[data-prk="'+k.replace(/"/g,'')+'"]');if(el)el.innerHTML=prInner(k)}
+  css.textContent+='.lkpr{border:1px solid var(--ln,#2A2E36);border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px}.lkpr .prh{display:flex;align-items:center;gap:8px}.lkpr .prh b{flex:1;font-size:14px}.lkpr .prx{width:36px;height:36px;border-radius:10px;border:1px solid var(--ln,#2A2E36);background:transparent;color:inherit;font:400 20px/1 Inter;cursor:pointer}'+
+   '.lkpr .prm{font-size:12px;color:var(--mu,#A9AEB7);margin:2px 0;overflow-wrap:anywhere}.lkpr .prm b{color:inherit;font-weight:700}.lkpr label{display:block;font-size:11.5px;color:var(--mu,#A9AEB7);margin-top:6px}.lkpr input{display:block;width:100%;box-sizing:border-box;border:1px solid var(--ln,#2A2E36);background:transparent;color:var(--tx,inherit);border-radius:9px;padding:7px 9px;font:16px Inter;margin-top:3px}'+
+   '.lkpr pre{white-space:pre-wrap;font:12.5px/1.45 Inter;background:var(--cd,#16191E);border:1px solid var(--ln,#2A2E36);border-radius:10px;padding:8px;margin:8px 0 0;max-height:260px;overflow:auto}.lkpr .prb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.lkpr .bt{border:1px solid var(--ln,#2A2E36);background:transparent;color:inherit;border-radius:99px;min-height:36px;padding:0 12px;font:700 12.5px Inter;cursor:pointer}.lkpr .bt.go{background:#F5A524;color:#111;border-color:#F5A524}.lkpr .bt[disabled]{opacity:.6}.lkpr .prn{margin:6px 0 0;font-size:11px;color:var(--mu,#A9AEB7)}'+
+   '.lkprr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ln,#2A2E36);cursor:pointer;font-size:13px}.lkprr b{flex:1}.lkprr small{color:var(--mu,#A9AEB7)}';
+  document.addEventListener('input',function(e){var i=e.target.closest&&e.target.closest('.lkpr [data-prf]');if(!i)return;var k=i.closest('.lkpr').dataset.prk;if(PQ[k])PQ[k][i.dataset.prf]=i.value});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.lkpr [data-prgo],.lkpr [data-prcopy],.lkpr [data-prsave],.lkpr [data-prredo]');if(!t)return;e.stopPropagation();var k=t.closest('.lkpr').dataset.prk,s=PQ[k];if(!s)return;var o=s.o||{};
+    if(t.hasAttribute('data-prredo')){s.letter=null;s.saved=0;prPaint(k);return}
+    if(t.hasAttribute('data-prcopy')){try{navigator.clipboard.writeText(s.letter).then(function(){say('Copied','Paste it into your email or print it.')},function(){say('Copy didn\'t work','Press and hold the letter to copy it.')})}catch(x){}return}
+    if(t.hasAttribute('data-prsave')){s.saved=1;try{o.onSave&&o.onSave()}catch(x){}say('Saved as a draft','It sits in this claim. Nothing was sent.');prPaint(k);return}
+    if(!s.ins.trim()||!s.co.trim()){say('Add the insured and the insurance company','');return}
+    if(o.sample){s.letter=prLetter(s);prPaint(k);return}
+    t.textContent='Writing...';api('POST','/api/app/alive/policy-requests/letter',{claim_label:o.claim||'',insured:s.ins,insurer:s.co,policy_number:s.pol,claim_number:o.claimNo||'',from_email:o.from||''}).then(function(j){if(j&&j.ok&&j.letter){s.letter=j.letter}else{s.letter=prLetter(s)}prPaint(k)},function(){s.letter=prLetter(s);prPaint(k)})},true);
+  /* the real open claim binder (ct-claimbinders.js, [data-cbd]): one row per claim, opens the same request in place */
+  var PRC=null,PRCt=0,PROPEN={};
+  function prClaims(){if(PRC&&Date.now()-PRCt<30000)return Promise.resolve(PRC);PRCt=Date.now();return api('GET','/api/app/claim-binders.json').then(function(j){PRC=(j&&j.ok&&j.claims)||[];return PRC})}
+  function prMount(){var d=document.querySelector('[data-cbd]');if(!d)return;var r=d.previousElementSibling,id=r&&r.dataset&&r.dataset.cb;if(!id||/^smp-/.test(id))return;
+    var a=document.activeElement;if(a&&a.closest&&a.closest('.lkprw'))return;
+    prClaims().then(function(L){var c=(L||[]).filter(function(x){return String(x.id)===String(id)})[0];if(!c||!document.body.contains(d))return;var f=c.facts||c.claim||{};
+      var k='r:'+id,o={key:k,claim:[c.title||f.title,(c.number||f.number||c.claim_no)?'Claim '+(c.number||f.number||c.claim_no):''].filter(Boolean).join(' · '),claimNo:c.number||f.number||c.claim_no||'',insured:c.name||'',carrier:c.carrier||f.carrier||'',policy:c.policy_no||f.policy_no||'',from:c.forward_email||c.fwd_email||c.inbox||f.forward_email||''};
+      var w=d.querySelector('.lkprw');if(!w){w=document.createElement('div');w.className='lkprw';d.appendChild(w)}
+      var h=PROPEN[k]?window.ctPolicyReq.html(o):'<div class="lkprr" data-mbpr="'+esc(k)+'" role="button"><b>Certified policy request</b><small>Draft it from this claim</small><span>&rsaquo;</span></div>';
+      if(w.dataset.h!==h){w.dataset.h=h;w.innerHTML=h}})}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.lkprw [data-mbpr]');if(!t)return;e.stopPropagation();var k=t.dataset.mbpr;PROPEN[k]=!PROPEN[k];var w=t.closest('.lkprw');if(w)w.dataset.h='';prMount()},true);
+  setInterval(function(){try{prMount()}catch(x){}},1500);
+  /* old links to the standalone screen land in the claim binders instead */
+  V.policyreq=function(){setTimeout(function(){try{C_.go('binders')}catch(x){}},0);return top('Certified policy request')+'<div class="scr"><div class="lk"><p class="s">Certified policy requests live inside each claim of the claim binder.</p><button type="button" class="bt go" data-go="binders">Open the claim binders</button></div></div>'};
 
   function wrapTools(){var o=V.tools;if(!o||o.__lk)return;V.tools=function(){var h=o.apply(this,arguments);
       var card=function(go,t,s){return '<div class="card" data-go="'+go+'" role="button" style="display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:10px;cursor:pointer"><b style="flex:1;font-size:14px">'+t+'</b><small style="color:var(--mu)">'+s+'</small><span style="color:var(--mu)">›</span></div>'};
-      return h.replace('<div class="scr">','<div class="scr">'+card('social','Social accounts','Facebook, Instagram, Google')+card('policyreq','Certified policy request','One tap, a letter ready to mail'))};V.tools.__lk=1}
+      return h.replace('<div class="scr">','<div class="scr">'+card('social','Social accounts','Facebook, Instagram, Google'))};V.tools.__lk=1}
   wrapTools();setTimeout(wrapTools,1900);
 
-  document.addEventListener('change',function(e){var s=e.target.closest&&e.target.closest('.lk [data-prc]');if(!s)return;var c=PR.claims.filter(function(x){return String(x.id)===s.value})[0];if(!c)return;
-    var f=function(sel,v){var el=document.querySelector('.lk '+sel);if(el&&!el.value&&v)el.value=v};f('[data-prins]',c.name);f('[data-prco]',c.carrier||(c.facts&&c.facts.carrier));f('[data-prpol]',c.policy_no)});
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.lk [data-sodis],.lk [data-sofresh],.lk [data-prgo],.lk [data-prcopy]');if(!t)return;
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.lk [data-sodis],.lk [data-sofresh]');if(!t)return;
     if(t.dataset.sodis){api('POST','/api/app/social/'+encodeURIComponent(t.dataset.sodis)+'/disconnect',{}).then(function(){say('Disconnected','');soLoad()});return}
     if(t.hasAttribute('data-sofresh')){var d=new Date(),m=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2);api('POST','/api/app/alive/top-posts/fresh',{month:m}).then(function(j){SO.fresh=j&&j.ok?j:{drafts:[]};paint('social',soBody)});return}
-    if(t.hasAttribute('data-prgo')){var g=function(s){return ((document.querySelector('.lk '+s)||{}).value||'').trim()},sel=document.querySelector('.lk [data-prc]'),lbl=sel&&sel.selectedIndex>0?sel.options[sel.selectedIndex].text:'';
-      if(!lbl||!g('[data-prins]')||!g('[data-prco]')){say('Pick the claim and fill the names','');return}
-      api('POST','/api/app/alive/policy-requests/letter',{claim_label:lbl,insured:g('[data-prins]'),insurer:g('[data-prco]'),policy_number:g('[data-prpol]')}).then(function(j){if(j.ok){PR.letter=j.letter;paint('policyreq',prBody)}else say('No letter yet',j.error||'Try again.')});return}
-    if(t.hasAttribute('data-prcopy')&&PR.letter){try{navigator.clipboard.writeText(PR.letter).then(function(){say('Copied','')})}catch(x){}}
   });
 
   /* ---- K296: a camera photo on the wrench report */
