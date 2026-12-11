@@ -175,12 +175,12 @@ document.addEventListener('click',function(e){var mb=$('mbp');if(mb&&!mb.contain
  if(ev==='none')return;
  if(ev==='hint'||ev==='tool'){hint();return}
  if(ev==='intro'){toast('Your recordings get a new slot: “Your intro for contractors.” Record it once; every contractor a client picks sees it.');return}
- if(ev==='see'){tell('see');toast('Gloria’s phone shows her own claim binder: only what you shared.');return}
+ if(ev==='see'){tell('see');toast('The homeowner’s phone shows her own claim binder: only what you shared.');return}
  if(ev==='sheet'){scr='gl';sheet=true;paint();return}
  if(ev==='close'&&scr==='dr'){scr='gl';sheet=true;paint();return}
  if(ev==='close'||ev==='openGloria'){sheet=false;scr='gl';paint();return}
  if(ev==='drive'){scr='dr';sheet=false;paint();return}
- if(ev==='team'){if(k<S.TEAM){toast('The whole team fills in as Gloria picks contractors. Tap Next below the phones.');return}scr='tm';sheet=false;paint();return}
+ if(ev==='team'){if(k<S.TEAM){toast('The whole team fills in as the homeowner picks contractors. Tap Next below the phones.');return}scr='tm';sheet=false;paint();return}
  if(ev==='tchat'){toast(t.dataset.n+' has their own chat with you, their own Share or Keep, and their own Drive folder, the same as Marcus.');return}
  if(ev==='addc'){toast('Add a contractor: offer Gloria two or three, or add one she already uses. Each gets their own card and claim binder.');return}
  if(ev==='cback'){scr='gl';sheet=false;paint();return}

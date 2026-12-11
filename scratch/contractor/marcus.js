@@ -60,7 +60,7 @@ window.ph={set:function(s){var was=ST.k;ST=s;var k=s.k;
  var lock=k<S.CARD||k===S.ALERTS;$('lock').hidden=!lock;$('card').hidden=k!==S.CARD;$('bind').hidden=k<S.SAVE||k===S.ALERTS;
  $('sbar').style.background=lock?'transparent':'#121417';
  $('ntf').hidden=k!==S.PICKED;$('alerts').hidden=k!==S.ALERTS;
- $('lkw').textContent=k===S.PICKED?'A text from Cedric just came in, the moment Gloria picked. Tap it.':k===S.ALERTS?'Alerts come for this claim only. Tap one.':'Marcus is up on another roof. Nothing yet.';
+ $('lkw').textContent=k===S.PICKED?'A text from you just came in, the moment the homeowner picked. Tap it.':k===S.ALERTS?'Alerts come for this claim only. Tap one.':'The roofer is up on another roof. Nothing yet.';
  $('nsh').hidden=true;sheet(k===S.SAVE);
  if(k>=S.SAVE&&k!==S.ALERTS){if(k!==was)show(false);paint()}},
  toast:toast};
