@@ -173,7 +173,7 @@ function done(){if(DONE)return;DONE=true;ss(KD,'1');ss(KP,'0');lg('watched_all')
 /* Dec 9 (founder): seven minutes is too long to wait for the offer. The pill shows from the first second and opens the payment rail;
    the show keeps playing behind it and the x returns to it where it was. The rail lists only what Pro adds, and its $1 button is the same
    checkout as the end of the show (the only two places it appears). */
-/* Dec 10 (founder): no freemium. One price ladder; the tool lists are gone ("75 tools. One job: more claims."). */
+/* Dec 10 (founder): no freemium. One price ladder; the tool lists are gone ("94 tools. One job: more claims."). */
 function railBuild(){var r=$('rail');if(r.__b)return;r.__b=1;var p299=CK==='plain_299',href=p299?PRO_GO:$('buy').href,
  bt='<a class="go rb" '+(p299?'data-rpro':'data-rbuy')+' href="'+href+'" target="_top">'+(p299?'Continue at $299 a month &rarr;':'Start my $1 trial &rarr;')+'</a>';
  var L=[['Today','$1','','The whole system, 14 days'],['Founder price, first 40 only','$99','a month','Locked for life'],['After the founders','$299','a month','The standard price']];
@@ -181,7 +181,7 @@ function railBuild(){var r=$('rail');if(r.__b)return;r.__b=1;var p299=CK==='plai
  '<div class="lad">'+L.map(function(x,i){return '<div class="lr'+((p299?i===2:i===0)?' on':'')+'"><small>'+x[0]+'</small><b>'+x[1]+(x[2]?'<em>'+x[2]+'</em>':'')+'</b><span>'+x[3]+'</span></div>'}).join('')+'</div>'+
  '<p class="lw">The system is worth more than $299 a month. But it was built by a public adjuster for public adjusters, and you work on contingency, so the top price stops at $299.</p>'+
  (p299?'':'<p class="lt">After 14 days it continues at your price unless you cancel. Cancel before day 14 and you&rsquo;ve paid $1.</p>')+
- '<p class="l75">75 tools. One job: more claims.</p>'+bt.replace('class="go rb"','class="go rb rb2"')+'</div></div>';
+ '<p class="l75">94 tools. One job: more claims.</p>'+bt.replace('class="go rb"','class="go rb rb2"')+'</div></div>';
  r.innerHTML=h}
 /* Start Pro: follow the server's redirect to checkout; if it isn't set up (anything but a redirect), say so instead of a dead button */
 function proSoon(){[].forEach.call(document.querySelectorAll('[data-rpro]'),function(x){x.removeAttribute('href');x.removeAttribute('data-rpro');x.setAttribute('role','status');x.classList.add('rsoon');x.textContent='Checkout opens again soon';x.__busy=1})}
