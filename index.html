@@ -482,7 +482,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
  <div class="vis tyv">
   <div class="tyw" role="img" aria-label="600 dots, one for each answer page, filling in month by month. Month 0 is today: 13 starter pages. Each month adds 4 claims. 4 claims a month for 12 months is 48 claims. 48 claims at about 12 answer pages each is about 600 answers.">
    <div class="tyd" aria-hidden="true"></div>
-   <p class="tyk" aria-hidden="true"><span class="tyl"><i class="dt"></i>1 answer page</span><span class="tyl"><i class="dt s"></i>Your 13 starter pages</span></p>
+   <p class="tyk" aria-hidden="true"><span class="tyl"><i class="dt"></i>1 answer page</span><span class="tyl"><i class="dt sd"></i>Your 13 starter pages</span></p>
    <p class="tyq" aria-hidden="true"><span>4 claims × 12 months = <b>48 claims</b></span><span>48 claims × 12 pages = <b>about 600 answers</b></span></p>
    <div class="yrc tyc" aria-hidden="true">
     <div><span>Claims</span><b data-to="48">48</b></div>
@@ -1918,11 +1918,11 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)stop(
 </style>
 <script>/* This year: answer-page dots fill month by month while the section is on screen; pauses off screen; reduced motion = final state */
 (function(){var S=document.getElementById("thisyr");if(!S)return;var G=S.querySelector(".tyd"),B=S.querySelectorAll(".tyc b"),M=S.querySelector(".yrm i");
-var N=600,D=[];for(var i=0;i<N;i++){var d=document.createElement("i");if(i<13)d.className="s";G.appendChild(d);D.push(d)}
+var N=600,D=[];for(var i=0;i<N;i++){var d=document.createElement("i");if(i<13)d.className="sd";G.appendChild(d);D.push(d)}
 function fmt(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 function pages(mf){return Math.round(13+587*mf/12)}
 function show(mf){var mi=Math.min(12,Math.floor(mf+1e-6)),p=pages(mf),lo=pages(Math.max(0,mi));B[0].textContent=fmt(Math.round(4*mf));B[1].textContent=fmt(p);if(M)M.textContent=mi;
- for(var i=13;i<N;i++){D[i].className=i<p?(i>=lo&&mf<12?"on nw":"on"):""}}
+ for(var i=13;i<N;i++){D[i].className=i<p?(i>=lo&&mf<12?"dn dw":"dn"):""}}
 var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 if(RM){show(12);return}
 var LEAD=500,STEP=700,TOT=LEAD+12*STEP;
@@ -1939,10 +1939,10 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)stop(
 <style>
 .tyd{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;width:100%}
 .tyd i{display:block;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.08);transition:background .3s,transform .3s}
-.tyd i.s{background:#F5C451}
-.tyd i.on{background:#6EA8FF}
-.tyd i.nw{background:#fff;transform:scale(1.25)}
-.tyl i.dt{border-radius:50%;background:#6EA8FF}.tyl i.dt.s{background:#F5C451}
+.tyd i.sd{background:#F5C451}
+.tyd i.dn{background:#6EA8FF}
+.tyd i.dw{background:#fff;transform:scale(1.25)}
+.tyl i.dt{border-radius:50%;background:#6EA8FF}.tyl i.dt.sd{background:#F5C451}
 @media (max-width:599px){.tyd{gap:2px}}
 </style>
 <style id="web-css">/* All connected (Dec 11): a slowly turning 3D ball of answer pages linked like Wikipedia; it keeps growing as voice notes, letters and appraisals come in */
