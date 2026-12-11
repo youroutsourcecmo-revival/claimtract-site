@@ -1245,7 +1245,7 @@ window.__ct={hydrate:function(j){hydrate(j)},anon:function(){try{return anonOn()
 window.ctPA=function(){try{if(typeof R!=='undefined'&&R&&typeof ME!=='undefined'&&ME&&!/[?&]demo=/.test(location.search))return true;if(window.__demoLead||window.__ctPAok)return true;return sessionStorage.getItem('ct_pa_ok')==='1'}catch(e){return !!window.__ctPAok}};
 window.ctPAok=function(){window.__ctPAok=1;try{sessionStorage.setItem('ct_pa_ok','1')}catch(e){}try{document.dispatchEvent(new Event('ctpa'))}catch(e){}};
 window.ctVerify=function(){try{if(window.parent!==window&&typeof window.parent.ctVerifyLicense==='function'){window.parent.ctVerifyLicense();return}}catch(e){}
- var u='/scratch/v/9/#verify';try{window.top.location.href=u}catch(e){location.href=u}};
+ var u='/#verify';try{window.top.location.href=u}catch(e){location.href=u}};
 /* Dec 11 (founder, later): Seeds of inspiration show ONLY for a visitor who came on a system-assigned tracking link from Ezekiel (?c= code,
    ?lid= or fn+ln link params, here or on the sales page around this frame, or what such a link left on this phone: ct_lead / ct_lead_ref)
    and for real signed-in accounts. Everyone else never sees the Seeds button. "Yes, that's me" alone does not open them (it still puts the
@@ -2452,7 +2452,7 @@ boot();
 <script src="/assets/ct-inbox.js?v=1210sys" defer></script>
 <script src="/assets/ct-contractors.js?v=1211b" defer></script>
 <script src="/assets/ct-sophiapool.js?v=3" defer></script>
-<script src="/assets/ct-sophiachat.js?v=8" defer></script><script src="/assets/ct-seeds.js?v=5" defer></script><!-- Dec 9: paid Sophia button opens her chat -->
+<script src="/assets/ct-sophiachat.js?v=8" defer></script><script src="/assets/ct-seeds.js?v=6" defer></script><!-- Dec 9: paid Sophia button opens her chat -->
 <script src="/assets/ct-lanek.js?v=1211a" defer></script>
 <script src="/assets/ct-assistant.js?v=1" defer></script>
 <script src="/assets/ct-suggest.js?v=1210sys" defer></script>
