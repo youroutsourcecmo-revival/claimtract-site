@@ -459,6 +459,8 @@ function cmScan(){var who=cmWho();
   cmPair(a)});
  /* drawers that never had a call button still get the ask row (FAQ only) */
  [].forEach.call(document.querySelectorAll('.faq details'),function(d){if(!d.closest(CM_EXC))cmAsk(d)});
+ /* Dec 12 (founder): homeowners never text the adjuster's phone from a page; a message goes into the app (Esther) so it can be farmed for content. Where a chat button already sits beside it, the text link just goes; otherwise it becomes Message */
+ [].forEach.call(document.querySelectorAll('a[href^="sms:+"]'),function(a){if(a.closest('.ctf'))return;var p=a.parentNode,has=p&&[].some.call(p.querySelectorAll('button,[data-ctmsg]'),function(x){return x!==a&&(x.hasAttribute('data-ctmsg')||/message|chat/i.test((x.getAttribute('aria-label')||'')+' '+(x.className||'')))});if(has){a.remove();return}var b=el('button',(a.className?a.className+' ':'')+'cth-ctfb',SV_MSG+'Message');b.type='button';b.setAttribute('data-ctmsg','reach');a.replaceWith(b)});
  /* footer "Reach <name>": Text -> Message (opens the assistant chat, never SMS) */
  [].forEach.call(document.querySelectorAll('.ctf .ctf-btns a[href^="sms:"]'),function(a){var b=el('button','o cth-ctfb',SV_MSG+'Message');b.type='button';b.setAttribute('data-ctmsg','reach');b.setAttribute('aria-label','Message '+who);a.replaceWith(b)});
  [].forEach.call(document.querySelectorAll('.ctf .ctf-btns a[href^="tel:"]'),function(a){if(a._cm)return;a._cm=1;a.classList.add('cth-ctfb');a.setAttribute('aria-label','Call '+who);a.innerHTML=SV_TEL+'Call'});
