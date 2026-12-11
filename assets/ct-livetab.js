@@ -52,7 +52,7 @@
       if (!L.length) return '<p class="mse">Nobody on your website this minute. When a homeowner talks with your assistant, the conversation shows here, live.</p>';
       L.forEach(function (r) { var nm = r.who || (r.topic ? cap(r.topic) : 'A homeowner'); h += '<div class="lti" data-ltopen="r' + esc(r.sid) + '"><span class="lta">' + esc(nm.charAt(0)) + '<i></i></span><div><b>' + esc(nm) + (r.town ? ' <span>· ' + esc(r.town) + '</span>' : '') + '</b><small>' + (r.asked ? 'Asked for you' : r.photos ? r.photos + ' photo' + (r.photos > 1 ? 's' : '') : 'Reading your site') + '</small></div><time>' + ago(r.mins) + '</time></div>'; });
     } else {
-      srows().forEach(function (r) { var o = pool()[r.i]; h += '<div class="lti" data-ltopen="s' + r.i + '"><span class="lta" style="background:' + o.k + '">' + esc(o.n.charAt(0)) + '<i></i></span><div><b>' + esc(o.n) + ' <span>· ' + esc(o.c) + ' ·</span> <em>' + esc(o.t) + '</em></b><small>' + (r.ty ? '<span class="ltty"><i></i><i></i><i></i></span> is typing' : esc(o.s)) + '</small></div><time>' + ago(r.a) + '</time></div>'; });
+      srows().forEach(function (r) { var o = pool()[r.i]; h += '<div class="lti' + (r.ty ? ' lti-typ' : '') + '" data-ltopen="s' + r.i + '"><span class="lta" style="background:' + o.k + '">' + esc(o.n.charAt(0)) + '<i></i></span><div><b>' + esc(o.n) + ' <span>· ' + esc(o.c) + ' ·</span> <em>' + esc(o.t) + '</em></b><small>' + (r.ty ? '<span class="ltty"><i></i><i></i><i></i></span> is typing' : esc(o.s)) + '</small></div><time>' + ago(r.a) + '</time></div>'; });
     }
     h += '</div>';
     if (!real()) h += '<p class="ltn">Sample. These are the people on the Home card. Tap one to see the conversation and join it.</p>';

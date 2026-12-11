@@ -88,8 +88,8 @@
   function stHtml(r,o){return r.ty?'<span class="ctlc-ty"><span class="ctlc-tyd"><i></i><i></i><i></i></span>is typing</span>':'<span>'+esc(o.s)+'</span>'}
   function ago(a){return a?a+'m':'now'}
   window.__lcPool=POOL;
-  function row(r,cls){var o=POOL[r.i];return '<div class="ctlc-b'+(cls?' '+cls:'')+'" data-lcp="'+r.i+'" role="button" tabindex="0" aria-label="Open '+esc(o.n)+'\'s conversation"><span class="ctlc-a" style="background:'+o.k+'">'+o.n.charAt(0)+'</span><div><b>'+esc(o.n)+' <span>· '+esc(o.c)+' ·</span> <em>'+esc(o.t)+'</em></b><small>'+stHtml(r,o)+'<time>'+ago(r.a)+'</time></small></div></div>'}
-  window.ctLcRows=function(){return ST.rows.map(function(r,j){return row(r,j===0&&r.ty?'ctlc-nw':'')}).join('')};
+  function row(r,cls){var o=POOL[r.i];return '<div class="ctlc-b'+(cls?' '+cls:'')+'" data-lcp="'+r.i+'" role="button" tabindex="0" aria-label="Open '+esc(o.n)+'\'s conversation"><span class="ctlc-a" style="background:'+o.k+'">'+o.n.charAt(0)+'</span><div><b>'+esc(o.n)+' <span>· '+esc(o.c)+' ·</span> <em>'+esc(o.t)+'</em></b><small>'+stHtml(r,o)+(r.ty?'<time class="ctlc-pill">TYPING NOW</time>':'<time>'+ago(r.a)+'</time>')+'</small></div></div>'}
+  window.ctLcRows=function(){return ST.rows.map(function(r,j){return row(r,r.ty?'ctlc-nw ctlc-typ':'')}).join('')};
   function feedSeen(f){var r=f.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0}
   function tick(){var fs=document.querySelectorAll('[data-lcf]'),vis=false;for(var q=0;q<fs.length;q++)if(feedSeen(fs[q]))vis=true;
     if(vis&&!document.hidden){
@@ -123,3 +123,6 @@
     function copy(){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt+' '+url).then(copied,copied);return}}catch(x){}copied()}
     if(navigator.share){navigator.share({title:'ClaimTract',text:txt,url:url}).catch(function(x){if(!x||x.name!=='AbortError')copy()})}else copy()},true);
 })();
+
+/* Dec 11 (founder, top priority): someone typing right now must look different at a glance. Green glow that breathes, green ring on the face, a TYPING NOW tag. Same look on Home and in Messages > Live now. */
+(function(){var c=document.createElement('style');c.textContent='.ctlc-b.ctlc-typ{border:2px solid #30A46C!important;background:linear-gradient(90deg,rgba(48,164,108,.30),rgba(48,164,108,.08)),var(--cd2)!important;animation:ctTyGlow 1.6s ease-in-out infinite}.ctlc-b.ctlc-typ .ctlc-a{box-shadow:0 0 0 2px #30A46C,0 0 10px 2px rgba(48,164,108,.7)}.ctlc-b.ctlc-typ b{font-weight:800}.ctlc-pill{flex:none;opacity:1!important;font:800 9.5px/1 Inter,system-ui;letter-spacing:.06em;color:#fff;background:#30A46C;border-radius:99px;padding:4px 7px}.lti.lti-typ{border:2px solid #30A46C;border-radius:12px;margin:4px 6px;background:linear-gradient(90deg,rgba(48,164,108,.28),rgba(48,164,108,.06));animation:ctTyGlow 1.6s ease-in-out infinite}.lti.lti-typ .lta{box-shadow:0 0 0 2px #30A46C,0 0 10px 2px rgba(48,164,108,.7)}@keyframes ctTyGlow{0%,100%{box-shadow:0 0 0 0 rgba(48,164,108,.0)}50%{box-shadow:0 0 14px 2px rgba(48,164,108,.55)}}@media (prefers-reduced-motion:reduce){.ctlc-b.ctlc-typ,.lti.lti-typ{animation:none;box-shadow:0 0 10px 1px rgba(48,164,108,.5)}}';document.head.appendChild(c)})();
