@@ -1375,7 +1375,7 @@ function qmDraw(){if(qmMode==='video'&&window.ctIntroOk&&!window.ctIntroOk()){do
  document.getElementById('qmt').textContent=t;document.querySelectorAll('#qm .seg2 b').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)})}
 function openQm(){qmMode='video';qmDraw();document.getElementById('qm').classList.add('on')}
 document.getElementById('qm').addEventListener('click',function(e){if(e.target.closest('[data-igate]')){document.getElementById('qm').classList.remove('on');if(window.ctIntroGate)window.ctIntroGate(function(){openQm()});return}var b=e.target.closest('[data-m]');if(b){qmMode=b.dataset.m;qmDraw();return}if(e.target.id==='qm'||e.target.closest('#qmx'))document.getElementById('qm').classList.remove('on')});
-/* skip the logo when coming from the sign-in screen's sample link (Ezekiel 11/28) */var SKIPSPL=false;try{var _sk=+localStorage.getItem('ct_skip_spl')||0,_sd=+localStorage.getItem('ct_spl_done')||0,_n=Date.now();SKIPSPL=(_n-_sk<120000)||(/[?&]demo=1/.test(location.search)&&_n-_sd<600000);localStorage.removeItem('ct_skip_spl')}catch(e){}
+/* skip the logo when coming from the sign-in screen's sample link (Ezekiel 11/28) */var SKIPSPL=false;try{var _sk=+localStorage.getItem('ct_skip_spl')||0,_sd=+localStorage.getItem('ct_spl_done')||0,_n=Date.now();SKIPSPL=!TAPHOLD&&((_n-_sk<120000)||(/[?&]demo=1/.test(location.search)&&_n-_sd<600000));localStorage.removeItem('ct_skip_spl')}catch(e){}
 if(SKIPSPL){shown=true;spl.classList.add('off');window.__ctTapped=1;greet()}else try{new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!shown){shown=true;playSplash(false)}})},{threshold:.5}).observe(app)}catch(e){shown=true;playSplash(false)}
 /* ===== REAL MODE (Z13): real adjuster data from the ClaimTract API. Demo only with ?demo=1 or inside an iframe (the /free phone). ===== */
 var QS=new URLSearchParams(location.search),DEMO=QS.has('demo')||(function(){try{return window.top!==window.self}catch(e){return true}})(),R=!DEMO,ME=null,ART=null,ALR=null,FIELD=null,STRIPE_CT='https://buy.stripe.com/fZuaEQ5bU38Y7Yh5Q75EY00';
@@ -2444,7 +2444,7 @@ boot();
  setInterval(paint,1500)})();</script>
 <style>.xpr{width:100%;display:flex;align-items:center;gap:10px;border:1px solid rgba(127,127,127,.25);border-radius:12px;background:transparent;color:inherit;font:600 13px Inter,system-ui,sans-serif;padding:11px 12px;margin:0 0 10px;cursor:pointer;text-align:left}.xpr i{flex:none;width:34px;height:20px;border-radius:99px;background:#555;position:relative;transition:background .2s}.xpr i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}.xpr.on i{background:#F5A524}.xpr.on i::after{transform:translateX(14px)}.xpr b{font-weight:800}</style><!-- CT-XP-FAB -->
 <script src="/assets/ct-esther-clip.js?v=8" defer></script>
-<script src="/assets/ct-wall.js?v=1212c" defer></script><script src="/assets/ct-genie.js?v=1212c" defer></script><!-- CT-GENIE -->
+<script src="/assets/ct-wall.js?v=1212c" defer></script><script src="/assets/ct-genie.js?v=1212d" defer></script><!-- CT-GENIE -->
 <script src="/assets/ct-laptop-gate.js?v=1210sys" defer></script><!-- 2225 free app is phone-only -->
 <script src="/assets/ct-crew.js?v=4" defer></script><!-- 2030 Pro team logins -->
 <script src="/assets/ct-scoreboard.js?v=1211np" defer></script><!-- Dec 9: Home growth curve, live chat feed, referral share -->
