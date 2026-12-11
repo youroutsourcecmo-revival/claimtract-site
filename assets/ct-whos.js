@@ -123,7 +123,10 @@
     if ((k = t.getAttribute('data-wl'))) { if (k === 'up') return upgrade(); open = open === k ? null : k; insp = ''; inspAt = ''; msg = ''; return paint(); }
     if ((k = t.getAttribute('data-wlalert'))) { var cur = (D.people.filter(function (p) { return p.key === k; })[0] || {}).alert; return api('POST', '/api/app/whos-looking/' + k + '/alert', { on: !cur }).then(function (j) { msg = j.ok ? '' : (j.error || 'Could not change that.'); load(true); }); }
     if ((k = t.getAttribute('data-wlinsp'))) { insp = insp === k ? '' : k; msg = ''; return paint(); }
-    if ((k = t.getAttribute('data-wlinspsave'))) { if (!inspAt) { msg = 'Pick a day and time first.'; return paint(); } return act('/api/app/whos-looking/' + k + '/inspection', { at: inspAt }, function (j) { insp = ''; inspAt = ''; return j.in_her_chat ? 'Saved. It is in her chat.' : 'Saved to her trail.'; }); }
+    if ((k = t.getAttribute('data-wlinspsave'))) { if (!inspAt) { msg = 'Pick a day and time first.'; return paint(); } var ip = (D.people || []).filter(function (p) { return p.key === k; })[0] || {}, ia = inspAt; return act('/api/app/whos-looking/' + k + '/inspection', { at: inspAt }, function (j) { insp = ''; inspAt = '';
+      /* Dec 11 rule: an appointment issues the claim binder (ct-livetab.js window.ctApptMade, the one path) */
+      if (ip.sid && !ip.claim && !ip.signed && window.ctApptMade) window.ctApptMade({ sid: ip.sid, name: ip.name, date: ia.slice(0, 10), time: ia.slice(11, 16), skipInsp: 1, topic: ip.topic }).then(function (r) { if (r && r.ok) { msg = 'Saved. ' + (ip.name ? ip.name.split(' ')[0] + '\'s' : 'Her') + ' claim binder is issued.'; paint(); last = 0; load(true); } });
+      return j.in_her_chat ? 'Saved. It is in her chat.' : 'Saved to her trail.'; }); }
     if ((k = t.getAttribute('data-wlask'))) return act('/api/app/live-now/' + k + '/offer', {}, function () { return 'Your assistant asks her at the next pause.'; });
     if (t.hasAttribute('data-wlhottoggle')) { hotOpen = !hotOpen; return paint(); }
     var hb = D.hot_buttons;

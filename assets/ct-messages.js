@@ -553,7 +553,18 @@
       rb = null; try { C.toast('Moved', 'It files under that claim now.'); } catch (_) {} refresh();
     }, function () { try { C.toast('No connection', 'Try again when you are back online.'); } catch (_) {} });
   }, true);
-  window.__ctMsg = { refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, filter: function (f) { filt = f; q = ''; C.go('messages'); } };
+  /* Dec 11 (Ezekiel): an appointment set from Live now (or Bookings) issues the claim binder: the person lands in Clients with a binder,
+     the same as Move to Clients does by hand (ct-livetab.js window.ctApptMade). Sample only; real accounts go through /api/app/claim-binders/take. */
+  function addClient(o) {
+    if (list === null) load(); if (!list) list = [];
+    var x = list.filter(function (y) { return y.id === o.id; })[0];
+    if (!x) { x = { id: o.id, name: o.name, city: o.city || '', at: 'Now', kind: 'client', unread: 0, live: 1, last: o.appt ? 'Appointment set · ' + o.appt : 'Claim binder issued', msgs: (o.msgs || []).slice(),
+      bin: { claim: o.topic ? o.topic.charAt(0).toUpperCase() + o.topic.slice(1) : 'New claim', carrier: 'Not added yet', no: 'not yet', steps: [['Appointment set', 1], ['Letter of representation signed', 0], ['Claim opened with the carrier', 0]], calls: [], docs: [] } };
+      list.unshift(x); }
+    else { x.kind = 'client'; x.at = 'Now'; }
+    movedHook(x); try { bPaint(); } catch (e) {} return x;
+  }
+  window.__ctMsg = { client: addClient, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, filter: function (f) { filt = f; q = ''; C.go('messages'); } };
   var css = document.createElement('style');
   css.textContent = '.msq input{width:100%;box-sizing:border-box;border:1px solid var(--ln);background:var(--cd);border-radius:12px;padding:9px 12px;font:500 12px Inter;color:inherit;outline:none}' +
     '.msl{display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--cd);border:1px solid var(--ln);cursor:pointer;font-size:11px}.msl b{font-size:12px}.msl span:not(.mslive){flex:1;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msl i{font-style:normal;color:var(--mu)}' +

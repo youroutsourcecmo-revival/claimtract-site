@@ -63,16 +63,21 @@
   function hav(c) { return '<span class="ltav" style="background:' + (c.k || '#2F6FE0') + '">' + esc((c.name || '?').charAt(0)) + '</span>'; }
   var AAV = '<img class="ltav" src="/assets/esther-face.png" alt="">';
   function convHtml(c) {
-    var h = '<div class="ltc"><div class="lth"><button class="ltb" data-ltback aria-label="Back to Live now">&#8249;</button><span class="lta"' + (c.k ? ' style="background:' + c.k + '"' : '') + '>' + esc((c.name || '?').charAt(0)) + '<i></i></span><div><b>' + esc(c.name) + '</b><small>' + esc([c.town, c.topic].filter(Boolean).join(' · ') || 'On your website now') + (c.sample ? ' · Sample' : '') + '</small></div></div><div class="ltm" id="ltm">';
+    var h = '<div class="ltc"><div class="lth"><button class="ltb" data-ltback aria-label="Back to Live now">&#8249;</button><span class="lta"' + (c.k ? ' style="background:' + c.k + '"' : '') + '>' + esc((c.name || '?').charAt(0)) + '<i></i></span><div><b>' + esc(c.name) + '</b><small>' + esc([c.town, c.topic].filter(Boolean).join(' · ') || 'On your website now') + (c.sample ? ' · Sample' : '') + '</small></div>' + (c.binder ? '<button class="ltbn" data-ltbinder aria-label="Open ' + esc(String(c.name).split(' ')[0]) + '\'s claim binder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Binder</button>' : '') + '</div><div class="ltm" id="ltm">';
     c.msgs.forEach(function (m) {
-      if (m[0] === 'n') h += '<div class="ltnote">' + esc(m[1]) + '</div>';
+      if (m[0] === 'n') h += m[2] === 'binder' ? '<button class="ltnote ltnb" data-ltbinder>' + esc(m[1]) + ' &#8250;</button>' : '<div class="ltnote' + (m[2] === 'appt' ? ' ltna' : '') + '">' + esc(m[1]) + '</div>';
       else if (m[0] === 'p') h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltph"><i></i><i></i></span>' + esc(m[1]) + '</div></div>';
       else h += '<div class="ltr ' + m[0] + '">' + (m[0] === 'a' ? AAV : m[0] === 'h' ? hav(c) : '') + '<div class="ltbub">' + (m[0] === 'a' ? '<small>Your assistant</small>' : '') + esc(m[1]) + '</div></div>';
     });
     if (typing(c)) h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltty"><i></i><i></i><i></i></span></div></div>';
     if (c.loading) h += '<div class="ltnote">Loading the conversation…</div>';
     h += '</div><div class="ltf">';
-    if (c.joined) h += '<div class="ltq"><button data-ltq="Hi, it\'s me. I\'ve been reading along. Do you have a couple of minutes?">Say hi</button><button data-ltq="Would tomorrow morning or afternoon be better for me to come take a look?">Offer a visit</button></div><div class="lts"><input type="text" id="ltin" maxlength="600" placeholder="Type to ' + esc(String(c.name).split(' ')[0]) + '…" aria-label="Type your message"><button data-ltsay aria-label="Send">Send</button></div>';
+    if (c.joined) {
+      /* Dec 11 (Ezekiel): a quick button that has done its job goes away. Set appointment is there from the moment the adjuster joins. */
+      var q = (c.qHi ? '' : '<button data-ltq="hi">Say hi</button>') + (c.qVisit ? '' : '<button data-ltq="visit">Offer a visit</button>') +
+        (c.appt ? '<button class="ltap ok" data-ltappt>Appointment set &#10003;</button>' : '<button class="ltap" data-ltappt>Set appointment</button>');
+      h += '<div class="ltq">' + q + '</div><div class="lts"><input type="text" id="ltin" maxlength="600" placeholder="Type to ' + esc(String(c.name).split(' ')[0]) + '…" aria-label="Type your message" value="' + esc(c.draft || '') + '"><button data-ltsay aria-label="Send">Send</button></div>';
+    }
     else if (!c.sample && c.offered && !c.asked && c.answer !== 'yes') h += '<button class="ltgo" disabled>' + (c.answer === 'no' ? 'Not right now, she said' : 'Asked · waiting on her yes') + '</button>';
     else h += '<button class="ltgo" data-ltjoin>Join the chat</button><small class="ltsm">Your assistant steps back and you type to ' + esc(String(c.name).split(' ')[0]) + ' yourself.</small>';
     return h + '</div></div>';
@@ -86,8 +91,9 @@
 
   /* actions */
   function post(what, body) { var c = cur(); if (!c) return; return C.api('POST', '/api/app/live-now/' + encodeURIComponent(c.sid) + '/' + what, body || {}).then(function (j) { if (!j || !j.ok) toast('Not sent', (j && (j.why || j.error)) || 'Try again.'); c.t = 0; rconv(c.sid); }).catch(function () { toast('Not sent', 'Check your connection and try again.'); }); }
+  var QT = { hi: 'Hi, it\'s me. I\'ve been reading along. Do you have a couple of minutes?', visit: 'Would tomorrow morning or afternoon be better for me to come take a look?' };
   function say(t) {
-    t = String(t || '').trim(); var c = cur(); if (!t || !c) return;
+    t = String(t || '').trim(); var c = cur(); if (!t || !c) return; c.draft = '';
     if (c.sample) { c.msgs.push(['me', t]); toast('Sample', 'Nothing was sent. On your account it goes to her for real.'); paint(); return; }
     c.msgs.push(['me', t]); paint(); post('say', { t: t });
   }
@@ -105,7 +111,9 @@
     if ((x = t.closest('[data-ltopen]'))) { e.stopPropagation(); openId = x.getAttribute('data-ltopen'); return paint(); }
     if (t.closest('[data-ltback]')) { e.stopPropagation(); openId = null; return paint(); }
     if (t.closest('[data-ltjoin]')) { e.stopPropagation(); var c = cur(); if (!c) return; if (c.sample) { c.joined = true; c.msgs.push(['n', 'You joined. Your assistant stepped back.']); paint(); setTimeout(function () { var i = document.getElementById('ltin'); if (i) i.focus(); }, 80); return; } t.closest('[data-ltjoin]').disabled = true; return post(c.asked || c.answer === 'yes' ? 'join' : 'offer'); }
-    if ((x = t.closest('[data-ltq]'))) { e.stopPropagation(); return say(x.getAttribute('data-ltq')); }
+    if ((x = t.closest('[data-ltq]'))) { e.stopPropagation(); var k = x.getAttribute('data-ltq'), cq = cur(); if (!cq) return; if (k === 'hi') cq.qHi = 1; if (k === 'visit') { cq.qVisit = 1; if (cq.sample) setTimeout(function () { if (!cq.appt) { cq.msgs.push(['h', 'Tomorrow morning works. Around 10?']); paint(); } }, 1400); } return say(QT[k]); }
+    if (t.closest('[data-ltappt]')) { e.stopPropagation(); return apptJump(cur()); }
+    if (t.closest('[data-ltbinder]')) { e.stopPropagation(); return binderOpen(cur()); }
     if (t.closest('[data-ltsay]')) { e.stopPropagation(); var i = document.getElementById('ltin'); var v = i && i.value; if (i) i.value = ''; return say(v); }
   }, true);
   document.addEventListener('keydown', function (e) {
@@ -116,6 +124,126 @@
   var g0 = C.go; C.go = function (n) { if (n === 'livechat') return openLive(null); return g0.apply(this, arguments); };
   /* the tab's count follows the sample feed / real Live now */
   window.addEventListener('ct-ln', function () { if (C.cur && C.cur() === 'messages') paint(); });
+
+  /* ---------- appointments (Ezekiel Dec 11) ----------
+     Set appointment hot-jumps to Bookings, the app's one place for appointments, with a New appointment card prefilled for this person.
+     Saving it comes back to this conversation with the "Appointment set" note.
+     THE RULE, everywhere: a claim binder is issued only when an appointment is created. window.ctApptMade(o) is that one path:
+     it issues the binder and moves the person to Clients. Callers: this chat, the New appointment card on Bookings, and
+     Who's looking > Schedule a new business inspection (ct-whos.js).
+     Sample: everything acts out locally (the appointment shows in Bookings > Coming up, the person shows in Messages > Clients
+     with a claim binder); nothing is sent to anyone.
+     Real: POST /api/app/whos-looking/<key>/inspection {at} (the existing inspection save, found by her live sid) and
+     POST /api/app/claim-binders/take {sid,title} (the existing Assign claim binder call). */
+  var DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function pd(d) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function dLbl(d) { var x = pd(d); return x ? DN[x.getDay()] + ', ' + MN[x.getMonth()] + ' ' + x.getDate() : ''; }
+  function tLbl(t) { var m = /^(\d\d):(\d\d)$/.exec(t || ''); if (!m) return ''; var h = +m[1]; return ((h + 11) % 12 + 1) + ':' + m[2] + (h < 12 ? ' AM' : ' PM'); }
+  function iso(x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
+  function tomorrow() { var x = new Date(); x.setDate(x.getDate() + 1); if (x.getDay() === 0) x.setDate(x.getDate() + 1); return iso(x); }
+  function kLbl(k) { return k === 'video' ? 'video call' : 'in person'; }
+  function apLine(a) { return dLbl(a.date) + ' · ' + tLbl(a.time) + ' · ' + kLbl(a.kind); }
+  function tOpts(sel) { if (typeof window.hrOpts === 'function') return window.hrOpts(sel); var o = ''; for (var h = 8; h <= 20; h++) ['00', '30'].forEach(function (m) { if (h === 20 && m === '30') return; var v = ('0' + h).slice(-2) + ':' + m; o += '<option value="' + v + '"' + (v === sel ? ' selected' : '') + '>' + tLbl(v) + '</option>'; }); return o; }
+  var APPTS = [], form = null, fromConv = null;
+  function gcal(a) { var d = (a.date || '').replace(/-/g, ''), t = (a.time || '10:00').replace(':', ''), e = ('0' + Math.min(23, +t.slice(0, 2) + 1)).slice(-2) + t.slice(2);
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent((a.kind === 'video' ? 'Video call with ' : 'Inspection with ') + a.name) + '&dates=' + d + 'T' + t + '00/' + d + 'T' + e + '00&location=' + encodeURIComponent(a.address || '') + '&details=' + encodeURIComponent(a.phone ? 'Phone: ' + a.phone : ''); }
+  function apptJump(c) {
+    if (!c) return; fromConv = c.id;
+    var a = c.appt;
+    form = a ? JSON.parse(JSON.stringify(a)) : { name: String(c.name || ''), address: c.addr || (c.town ? c.town + ', FL' : ''), phone: c.phone || '', date: tomorrow(), time: '10:00', kind: 'in_person', convId: c.id, sid: c.sid || '', topic: c.topic || '', sample: !!c.sample };
+    C.go('book'); setTimeout(function () { var f = document.getElementById('lap'), sc = f && f.closest('.scr'); if (sc) sc.scrollTop += f.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }, 80);
+  }
+  function binderOpen(c) {
+    if (!c || !c.binder) return;
+    if (c.sample) { if (window.__ctMsg && window.__ctMsg.openBinder) window.__ctMsg.openBinder(c.binder); return; }
+    try { C.go('binders'); } catch (x) {} var id = c.binder; setTimeout(function () { window.dispatchEvent(new CustomEvent('ct-claim-open', { detail: { id: id } })); }, 300);
+  }
+  /* the one path: an appointment was created -> claim binder issued, person moves to Clients */
+  window.ctApptMade = function (o) {
+    o = o || {}; var first = String(o.name || 'them').split(' ')[0];
+    if (o.sample || !real()) {
+      var id = 'ap-' + String(o.convId || o.name || Date.now()).replace(/\W/g, '');
+      if (window.__ctMsg && window.__ctMsg.client) window.__ctMsg.client({ id: id, name: o.name || 'Homeowner', city: (o.address || '').replace(/,\s*FL$/, ''), topic: o.topic, msgs: o.msgs || [], appt: o.label || '' });
+      return Promise.resolve({ ok: true, id: id, first: first });
+    }
+    if (!o.sid) return Promise.resolve({ ok: false, why: 'No conversation to attach the binder to.' });
+    var at = o.date + 'T' + o.time;
+    var insp = o.skipInsp ? Promise.resolve() : C.api('GET', '/api/app/whos-looking.json').then(function (j) { var p = ((j && j.people) || []).filter(function (x) { return String(x.sid) === String(o.sid); })[0]; if (p && p.key) return C.api('POST', '/api/app/whos-looking/' + p.key + '/inspection', { at: at }); }).catch(function () {});
+    var take = o.skipTake ? Promise.resolve({ ok: true }) : C.api('POST', '/api/app/claim-binders/take', { sid: o.sid, title: o.topic ? cap(o.topic) : 'Inspection', carrier: '', claim_no: '' });
+    return Promise.all([insp, take]).then(function (r) { var j = r[1] || {}; return { ok: !!(j.ok || j.__s === 409), id: j.id, first: first, why: j.why || j.error }; }, function () { return { ok: false, why: 'Check your connection and try again.' }; });
+  };
+  function backTo(id) { if (C.cur && C.cur() === 'book') { try { C.back(); } catch (x) {} } openId = id; if (C.cur && C.cur() === 'messages') paint(); else openLive(id); }
+  function readForm() { var f = document.getElementById('lap'); if (!f || !form) return; [].forEach.call(f.querySelectorAll('[data-lapf]'), function (i) { form[i.getAttribute('data-lapf')] = i.value; }); }
+  function saveForm(btn) {
+    readForm(); var a = form; if (!a) return;
+    if (!a.name.trim() || !a.date || !a.time) { toast('Almost', 'Add a name, a day and a time.'); return; }
+    var c = a.convId ? D[a.convId] : null, again = !!(c && c.appt), first = a.name.split(' ')[0];
+    a.label = apLine(a);
+    if (btn) btn.disabled = true;
+    var done = function (r) {
+      if (btn) btn.disabled = false;
+      if (!r || !r.ok) { toast('Not saved', (r && r.why) || 'Try again.'); return; }
+      a.id = a.id || 'a' + Date.now();
+      var i = APPTS.map(function (x) { return x.id; }).indexOf(a.id); if (i >= 0) APPTS[i] = a; else APPTS.push(a);
+      APPTS.sort(function (x, y) { return (x.date + x.time) < (y.date + y.time) ? -1 : 1; });
+      form = null;
+      if (c) {
+        c.appt = JSON.parse(JSON.stringify(a)); c.qVisit = 1;
+        c.msgs.push(['n', (again ? 'Appointment changed · ' : 'Appointment set · ') + a.label, 'appt']);
+        if (!again) { c.binder = r.id || c.binder; c.msgs.push(['n', 'Claim binder issued to ' + first, 'binder']); }
+        c.draft = 'You\'re all set: ' + dLbl(a.date) + ' at ' + tLbl(a.time) + (a.kind === 'video' ? ', on a video call. I\'ll send you the link.' : '. I\'ll come to the house.');
+        toast(again ? 'Appointment changed' : 'Appointment set', again ? 'It\'s updated on your calendar.' : first + ' is in Clients now, with a claim binder.');
+        var back = fromConv; fromConv = null;
+        return backTo(back || c.id);
+      }
+      toast('Appointment set', again ? 'It\'s updated on your calendar.' : first + ' is in Clients now, with a claim binder.');
+      if (C.cur && C.cur() === 'book') C.render('book');
+    };
+    if (again) return done({ ok: true, id: c.binder });
+    if (!a.sample && real()) { var msgs0 = c ? c.msgs : []; return window.ctApptMade({ sid: a.sid, name: a.name, date: a.date, time: a.time, topic: a.topic, msgs: msgs0 }).then(done); }
+    var msgs = (c ? c.msgs : []).map(function (m) { return m[0] === 'me' ? ['c', m[1]] : m[0] === 'p' ? ['h', '[photo]'] : [m[0], m[1]]; }).concat([['n', 'Appointment set · ' + a.label]]);
+    window.ctApptMade({ sample: 1, convId: a.convId || a.name, name: a.name, address: a.address, topic: a.topic, msgs: msgs, label: a.label }).then(done);
+  }
+  /* Bookings: the New appointment card and (sample) the appointments made here, at the top of Coming up */
+  function formHtml() {
+    var a = form, c = a.convId ? D[a.convId] : null, again = !!(c && c.appt), f1 = (a.name || '').split(' ')[0] || 'them';
+    return '<div class="card lap" id="lap"><div class="laph"><b>' + (again ? 'Appointment with ' + esc(f1) : a.convId ? 'New appointment · ' + esc(f1) : 'New appointment') + '</b><button class="lapx" data-lapx aria-label="Close">&times;</button></div>' +
+      '<div class="lapg"><label>Name<input data-lapf="name" value="' + esc(a.name) + '" autocomplete="off"></label><label>Phone<input data-lapf="phone" type="tel" value="' + esc(a.phone) + '" placeholder="Optional"></label>' +
+      '<label class="w">Address<input data-lapf="address" value="' + esc(a.address) + '" placeholder="Street, town"></label>' +
+      '<label>Day<input type="date" data-lapf="date" value="' + esc(a.date) + '"></label><label>Time<select data-lapf="time">' + tOpts(a.time) + '</select></label></div>' +
+      '<div class="lapk"><button type="button" data-lapk="in_person"' + (a.kind !== 'video' ? ' class="on"' : '') + '>In person</button><button type="button" data-lapk="video"' + (a.kind === 'video' ? ' class="on"' : '') + '>Video call</button></div>' +
+      '<button class="lapgo" data-lapsave>' + (again ? 'Save changes' : 'Set appointment') + '</button>' +
+      (again ? '<a class="lapcal" href="' + esc(gcal(a)) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' : '<small class="lapn">Setting it issues ' + esc(f1) + '\'s claim binder and moves ' + esc(f1) + ' to Clients.</small>') + '</div>';
+  }
+  function rowsHtml() {
+    if (real()) return '';
+    return APPTS.map(function (a) { var x = pd(a.date) || new Date(); return '<div class="ap" data-lapedit="' + esc(a.id) + '"><div class="dt"><small>' + DN[x.getDay()].toUpperCase() + '</small><b>' + x.getDate() + '</b></div><div><b>' + esc(a.name) + '</b><small>' + tLbl(a.time) + ' · ' + (a.kind === 'video' ? 'Video call' : 'In person') + (a.address ? ' · ' + esc(a.address.replace(/,\s*FL$/, '')) : '') + '</small><div class="mini ok">&#10003; Claim binder issued</div></div><span class="lapch">&#8250;</span></div>'; }).join('');
+  }
+  function hookBook() {
+    var vb = C.V && C.V.book; if (!vb || vb.__lap) return;
+    var w = function () {
+      var h = vb.apply(this, arguments), re = /(<p class="lb"[^>]*>Coming up<\/p>)(<div class="card">)/;
+      if (!re.test(h)) return h;
+      var top = form ? formHtml() : (real() ? '' : '<button class="ghost lapnew" data-lapnew>+ New appointment</button>');
+      return h.replace(re, function (m, p1, p2) { return top + p1 + p2 + rowsHtml(); });
+    };
+    w.__lap = 1; C.V.book = w;
+  }
+  hookBook(); setTimeout(hookBook, 0);
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return; var x;
+    if (t.closest('[data-lapx]')) { e.stopPropagation(); var back = form && form.convId && fromConv; form = null; if (back) { fromConv = null; return backTo(back); } return C.render('book'); }
+    if ((x = t.closest('[data-lapk]'))) { e.stopPropagation(); readForm(); form.kind = x.getAttribute('data-lapk'); [].forEach.call(x.parentNode.children, function (b) { b.classList.toggle('on', b === x); }); return; }
+    if ((x = t.closest('[data-lapsave]'))) { e.stopPropagation(); return saveForm(x); }
+    if (t.closest('[data-lapnew]')) { e.stopPropagation(); fromConv = null; form = { name: '', address: '', phone: '', date: tomorrow(), time: '10:00', kind: 'in_person', sample: !real() }; C.render('book'); setTimeout(function () { var i = document.querySelector('#lap [data-lapf=name]'); if (i) i.focus(); }, 60); return; }
+    if ((x = t.closest('[data-lapedit]'))) { e.stopPropagation(); var a = APPTS.filter(function (y) { return y.id === x.getAttribute('data-lapedit'); })[0]; if (!a) return; if (a.convId && D[a.convId]) return openLive(a.convId); fromConv = null; form = JSON.parse(JSON.stringify(a)); return C.render('book'); }
+  }, true);
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'ltin') { var c = cur(); if (c) c.draft = e.target.value; } });
+
+  /* full screen like every other chat (WhatsApp): the input sits flush at the bottom, the bottom bar steps away while a conversation is open */
+  var appEl = document.getElementById('app') || document.querySelector('.app'), syncQ = 0;
+  function sync() { syncQ = 0; if (!appEl) return; var el = C.curEl && C.curEl(), on = !!(el && el.dataset.v === 'messages' && el.querySelector('.ltc')); appEl.classList.toggle('ltfull', on); }
+  if (appEl && window.MutationObserver) new MutationObserver(function () { if (!syncQ) syncQ = requestAnimationFrame(sync); }).observe(appEl, { childList: true, subtree: true });
 
   var css = document.createElement('style');
   css.textContent = '.seg.msf{display:flex;align-items:stretch}.seg.msf>span{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;padding-left:5px!important;padding-right:5px!important;min-height:36px}@media(max-width:360px){.seg.msf>span{font-size:11.5px!important;padding-left:3px!important;padding-right:3px!important}}.msf em.g{background:#1E8E4E;color:#fff;font-style:normal;font-size:10px;border-radius:9px;padding:0 5px;margin-left:3px}' +
@@ -129,6 +257,22 @@
     '.ltf{padding:8px 10px 10px;border-top:1px solid var(--ln)}.ltgo{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--go);color:#111;font:800 14px Inter,system-ui;cursor:pointer}.ltgo:disabled{opacity:.6}.ltsm{display:block;font-size:11px;color:var(--mu);text-align:center;margin-top:5px}' +
     '.ltq{display:flex;gap:6px;margin-bottom:6px;overflow-x:auto}.ltq button{flex:none;min-height:36px;padding:0 11px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:inherit;font:700 12px Inter,system-ui;cursor:pointer}' +
     '.lts{display:flex;gap:6px}.lts input{flex:1;min-width:0;min-height:42px;border:1px solid var(--ln);border-radius:21px;background:var(--bg);color:inherit;font:15px Inter,system-ui;padding:0 14px;outline:none}.lts button{flex:none;min-height:42px;padding:0 14px;border:0;border-radius:21px;background:var(--go);color:#111;font:800 13px Inter,system-ui;cursor:pointer}' +
-    '.ctlc [data-lcp],.ctlc [data-lcsid]{cursor:pointer}';
+    '.ctlc [data-lcp],.ctlc [data-lcsid]{cursor:pointer}' +
+    '.ltq button.ltap{background:var(--go);color:#111;border-color:var(--go);font-weight:800}.ltq button.ltap.ok{background:transparent;color:var(--go)}' +
+    '.ltbn{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;border:1px solid var(--go);border-radius:99px;background:transparent;color:var(--go);font:700 12px Inter,system-ui;cursor:pointer}' +
+    '.ltnote.ltna{color:inherit;font-weight:700;background:var(--cd);border:1px solid var(--ln);border-radius:99px;padding:3px 10px}button.ltnote.ltnb{border:0;background:transparent;color:var(--go);font:700 11.5px Inter,system-ui;min-height:32px;cursor:pointer}' +
+    /* full screen chat */
+    '.app.ltfull #gnav,.app.ltfull .view[data-v=messages] .nav{display:none!important}.app.ltfull .view[data-v=messages] .tsub,.app.ltfull .view[data-v=messages] .msq,.app.ltfull .view[data-v=messages] .seg.msf,.app.ltfull .view[data-v=messages] .ltn{display:none!important}' +
+    '.app.ltfull .view[data-v=messages] .scr{padding:0!important;display:flex;flex-direction:column;overflow:hidden}.app.ltfull .ltc{flex:1 1 0;min-height:0;border:0;border-radius:0}' +
+    '.app.ltfull .lth{padding-top:max(30px,env(safe-area-inset-top))}.app.ltfull .ltm{flex:1 1 0;min-height:0;max-height:none}' +
+    '.app.ltfull .ltf{padding:6px 8px max(7px,calc(env(safe-area-inset-bottom) - 16px)) 56px}' +
+    '.app.ltfull #wr{left:8px!important;right:auto!important;top:auto!important;bottom:var(--ctwrb,max(7px,calc(env(safe-area-inset-bottom) - 16px)))!important;opacity:1}' +
+    /* New appointment card on Bookings */
+    '.lap{padding:10px 12px!important;margin-bottom:10px;border-color:var(--go)!important}.laph{display:flex;align-items:center;gap:8px;margin:-4px -6px 4px 0}.laph b{flex:1;font-size:14px}.lapx{flex:none;width:40px;height:40px;border:0;background:transparent;color:inherit;font:400 26px/1 Inter,system-ui;cursor:pointer;opacity:.8}' +
+    '.lapg{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.lapg label{display:flex;flex-direction:column;gap:2px;font:600 11.5px Inter,system-ui;color:var(--mu);min-width:0}.lapg label.w{grid-column:1/-1}' +
+    '.lapg input,.lapg select{width:100%;box-sizing:border-box;min-height:40px;border:1px solid var(--ln);background:transparent;color:var(--tx,inherit);border-radius:10px;padding:0 9px;font:15px Inter,system-ui;color-scheme:light dark}' +
+    '.lapk{display:flex;gap:6px;margin:8px 0}.lapk button{flex:1;min-height:38px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:inherit;font:700 13px Inter,system-ui;cursor:pointer}.lapk button.on{background:var(--go);border-color:var(--go);color:#111}' +
+    '.lapgo{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--go);color:#111;font:800 14px Inter,system-ui;cursor:pointer}.lapgo:disabled{opacity:.6}.lapn{display:block;font-size:11.5px;color:var(--mu);text-align:center;margin-top:5px}' +
+    '.lapcal{display:block;text-align:center;margin-top:8px;font:700 13px Inter,system-ui;color:var(--go);min-height:32px;line-height:32px}.lapnew{width:100%;min-height:42px;margin:0 0 8px}.lapch{margin-left:auto;color:var(--mu);font-size:18px}';
   document.head.appendChild(css);
 })();
