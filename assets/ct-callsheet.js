@@ -133,7 +133,7 @@
       var h = window.ctToonEsther({ clips: CALLS, voice: CALLS_VO, side: 'left', label: 'Pro calls' });
       if (h && h.el && window.ctTelnyx) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = 'Your own business number'; b.style.cssText = 'position:absolute;right:4px;bottom:60px;z-index:3;min-height:42px;border:0;border-radius:99px;background:#F5A524;color:#111;font:800 13px Inter,system-ui,sans-serif;padding:0 16px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)'; b.addEventListener('click', function (e) { e.stopPropagation(); try { h.stop(); } catch (_) {} window.ctTelnyx.open(); }); h.el.appendChild(b); }
     }
-    if (window.ctToonEsther) go(); else { var sc = document.createElement('script'); sc.src = '/assets/ct-toonesther.js?v=2'; sc.onload = go; document.head.appendChild(sc); }
+    if (window.ctToonEsther) go(); else { var sc = document.createElement('script'); sc.src = '/assets/ct-toonesther.js?v=3'; sc.onload = go; document.head.appendChild(sc); }
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-ctcs]'); if (!t) return;

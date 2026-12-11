@@ -1,0 +1,237 @@
+/* Esther toast (founder, Dec 11): no more full Esther videos. Her voice plays while a small WhatsApp-style toast sits in the
+   corner: her ToonBee face in a circle that talks with the sound (mouth, a soft bounce and a glow ring driven by the live audio
+   level), her words as captions beside it, a pause/play button and an X that stops her.
+   Where it sits: inside the app's phone frame (or the full-screen app on a phone) just above the bottom bar; on any other page,
+   the bottom-right corner. It steps above any button that would sit under it.
+
+   ctEstherToast.play({ audio: '/path.mp3', vtt: '/path.vtt' (optional), title: 'Binder buttons' (optional), onEnd: fn,
+                        host: element (optional), face: '/img.jpg' (optional) })  -> the toast element (el.stop() closes it)
+   ctEstherToast.stop()            closes whatever toast is up
+   ctEstherToast.lookup(src)       the toast declared for a video path, or null (see TOASTS below)
+
+   SWITCHING A CLIP TO A TOAST: add one line to TOASTS below, keyed by the video (or voice) path the page plays today:
+     '/assets/esther/binder-tools.mp4': { audio: '/assets/esther/binder-tools.mp3', vtt: '/assets/esther/binder-tools.vtt', title: 'Binder buttons' },
+   Every player that opens Esther today (ctToonEsther, ctEstherClip, the sample-site posts Esther, the homeowner binder explainers)
+   checks this list first and plays the toast instead of the video. A single call can also pass toast:{audio,vtt,title} itself, and
+   an entry in esther-clips.json can carry "audio" and "vtt" fields. Call it from a tap: phones block sound that starts on its own. */
+(function () {
+  'use strict';
+  if (window.ctEstherToast) return;
+
+  /* video or voice path the page plays today -> the toast that replaces it. Empty until the new voice files are approved. */
+  var TOASTS = {
+  };
+
+  var FACE = '/assets/toon/esther-head.jpg';
+  /* where the mouth sits on esther-head.jpg (192 x 192) */
+  var MX = 116, MY = 105, MW = 22;
+
+  var RM = false; try { RM = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  /* the box itself lives on the page; everything inside it sits in its own shadow root, so app styles never reach it */
+  var CSS =
+    '.cetst{all:initial;position:fixed;right:16px;bottom:16px;z-index:2147483600;display:block;box-sizing:border-box;width:min(360px,calc(100% - 20px));max-width:360px!important;' +
+    'opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s;-webkit-tap-highlight-color:transparent}' +
+    '.cetst.in{opacity:1;transform:none}' +
+    '.cetst.abs{position:absolute;right:10px;width:calc(100% - 20px)!important}' +
+    '@media (max-width:699px){.cetst:not(.abs){right:10px}}@media (min-width:700px){.cetst:not(.abs){right:24px;bottom:24px}}';
+  var IN =
+    '.w{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 6px 10px 8px;border-radius:18px;background:rgba(20,22,26,.95);color:#fff;' +
+    'box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08);font:14px/1.35 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;text-align:left}' +
+    '.fc{position:relative;flex:none;width:54px;height:54px;border-radius:50%}' +
+    'canvas{width:54px;height:54px;border-radius:50%;display:block;background:#2a2c31}' +
+    '.rg{position:absolute;inset:-3px;border-radius:50%;box-shadow:0 0 0 2px rgba(245,165,36,.9),0 0 14px rgba(245,165,36,.55);opacity:.35;pointer-events:none}' +
+    '.bd{flex:1;min-width:0}' +
+    '.hd{display:flex;align-items:baseline;gap:6px;font-size:12.5px;color:#9AA0A8;white-space:nowrap;overflow:hidden}' +
+    '.hd b{color:#fff;font-weight:700;font-size:13.5px}.hd span{overflow:hidden;text-overflow:ellipsis}' +
+    '.cp{margin-top:2px;min-height:2.7em;font-weight:600;font-size:14.5px;line-height:1.35;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}' +
+    '.cp.dim{color:#C9CDD3;font-weight:500}' +
+    '.bt{display:flex;flex-direction:column;flex:none}' +
+    'button{all:unset;box-sizing:border-box;width:40px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:#fff;cursor:pointer}' +
+    'button:hover{background:rgba(255,255,255,.08)}button:focus-visible{outline:2px solid #F5A524;outline-offset:-2px}' +
+    'svg{width:18px;height:18px;fill:currentColor}' +
+    '.pg{position:absolute;left:0;bottom:0;height:3px;width:0;background:#F5A524;border-radius:0 2px 2px 0}' +
+    '@media (max-width:359px){.cp{font-size:14px}.w{gap:8px}}';
+  function addCss(d) { if (d.getElementById('cetst-css')) return; var s = d.createElement('style'); s.id = 'cetst-css'; s.textContent = CSS; (d.head || d.documentElement).appendChild(s); }
+
+  var ICON = {
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z" transform="translate(1.2 0)"/></svg>'
+  };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- captions (same WebVTT files the caption engine uses) ---------- */
+  function ts(s) { var a = s.trim().split(':').map(parseFloat); return a.length === 3 ? a[0] * 3600 + a[1] * 60 + a[2] : a[0] * 60 + a[1]; }
+  function loadVtt(u) {
+    if (!u) return Promise.resolve([]);
+    return fetch(u).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      var out = []; (t || '').replace(/\r/g, '').split(/\n\n+/).forEach(function (b) {
+        var m = b.match(/([\d:.]+)\s*-->\s*([\d:.]+)[^\n]*\n([\s\S]+)/); if (m) out.push([ts(m[1]), ts(m[2]), m[3].trim().replace(/\s*\n\s*/g, ' ')]);
+      }); return out;
+    }).catch(function () { return []; });
+  }
+
+  /* ---------- where it goes ---------- */
+  function gcs(e) { return (e.ownerDocument.defaultView || window).getComputedStyle(e); }
+  function visible(el) { if (!el || !el.isConnected) return false; var r = el.getBoundingClientRect(); return r.width > 40 && r.height > 40 && gcs(el).display !== 'none'; }
+  function pickHost(o) {
+    var d = (o.host && o.host.ownerDocument) || document;
+    if (o.host && o.host !== d.body && o.host.nodeType === 1) return o.host;
+    var app = d.getElementById('app'); if (visible(app)) return app;
+    return d.body;
+  }
+  /* the app's bottom bar: a nav (or bar) that runs along the bottom of the host */
+  function barLift(host) {
+    if (host === host.ownerDocument.body) return 0;
+    var hr = host.getBoundingClientRect(), lift = 0, k = hr.width / (host.offsetWidth || hr.width || 1);
+    host.querySelectorAll('nav,#gnav,.nav,[data-bottombar]').forEach(function (n) {
+      if (!visible(n) || gcs(n).visibility === 'hidden') return; var r = n.getBoundingClientRect();
+      if (r.bottom >= hr.bottom - 6 && r.width >= hr.width * 0.6) lift = Math.max(lift, (hr.bottom - r.top) / (k || 1));
+    });
+    return lift;
+  }
+  /* step above any button or link that would sit under the toast */
+  function clear(el) {
+    var doc = el.ownerDocument; if (!el.isConnected || !doc.elementsFromPoint) return;
+    var base = parseFloat(el.style.bottom) || 0;
+    for (var n = 0; n < 4; n++) {
+      var r = el.getBoundingClientRect(), hit = null;
+      [[r.left + 6, r.bottom - 4], [r.right - 6, r.bottom - 4], [r.left + r.width / 2, r.bottom - 4], [r.left + 6, r.top + 4], [r.right - 6, r.top + 4]].forEach(function (p) {
+        if (hit) return;
+        var list = doc.elementsFromPoint(p[0], p[1]) || [];
+        for (var i = 0; i < list.length; i++) {
+          var e = list[i]; if (e === el || el.contains(e)) continue;
+          var c = e.closest && e.closest('button,a[href],[role=button],input,select,textarea');
+          if (c && !el.contains(c) && !c.closest('.cetst,.ctcap') && fixedish(c)) { hit = c; break; }
+        }
+      });
+      if (!hit) return;
+      var hr = hit.getBoundingClientRect(), k = r.height / (el.offsetHeight || r.height || 1);
+      base += (r.bottom - hr.top + 8) / (k || 1); el.style.bottom = base + 'px';
+    }
+  }
+  /* only controls that stay put (fixed, sticky or absolute in a fixed frame) count; page content scrolls out of the way on its own */
+  function fixedish(e) {
+    for (var p = e; p && p !== e.ownerDocument.body; p = p.parentElement) { var cs = gcs(p).position; if (cs === 'fixed' || cs === 'sticky') return true; }
+    return false;
+  }
+
+  /* ---------- the talking face ---------- */
+  function Face(cv, img) {
+    var cx = cv.getContext('2d'), S = cv.width, sc = S / 192;
+    function draw(a) {
+      cx.clearRect(0, 0, S, S);
+      if (!img.complete || !img.naturalWidth) return;
+      cx.drawImage(img, 0, 0, S, S);
+      if (a < 0.04) return;
+      var drop = a * 9 * sc, mx = MX * sc, my = MY * sc, mw = MW * sc;
+      /* the open mouth */
+      cx.save(); cx.fillStyle = '#5a1f22';
+      cx.beginPath(); cx.ellipse(mx, my + drop * 0.45, mw * (0.82 + a * 0.12), drop * 0.75 + 0.6 * sc, 0, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = 'rgba(255,255,255,.85)'; cx.beginPath(); cx.ellipse(mx, my + 0.5 * sc, mw * 0.55, Math.min(drop * 0.22, 1.6 * sc), 0, 0, Math.PI); cx.fill();
+      cx.restore();
+      /* the lower lip and chin drop with the sound */
+      cx.save(); cx.beginPath(); cx.ellipse(mx, my + 26 * sc + drop, 40 * sc, 27 * sc, 0, 0, Math.PI * 2); cx.clip();
+      cx.beginPath(); cx.rect(0, my + 0.8 * sc + drop, S, S); cx.clip();
+      cx.drawImage(img, 0, 0, 192, 192, 0, drop, S, S);
+      cx.restore();
+    }
+    return draw;
+  }
+
+  var cur = null;
+  function stopCur() { if (cur) { var c = cur; cur = null; c(); } }
+
+  function play(o) {
+    o = o || {};
+    stopCur();
+    if (!o.audio) { if (o.onEnd) try { o.onEnd(); } catch (e) {} return null; }
+    var host = pickHost(o), doc = host.ownerDocument, win = doc.defaultView || window, inApp = host !== doc.body;
+    addCss(doc);
+    var el = doc.createElement('div'); el.className = 'cetst' + (inApp ? ' abs' : '');
+    el.setAttribute('role', 'status'); el.setAttribute('aria-label', 'Esther' + (o.title ? ': ' + o.title : ''));
+    var R = el.attachShadow ? el.attachShadow({ mode: 'open' }) : el;
+    R.innerHTML = '<style>' + IN + '</style><div class="w"><div class="fc"><canvas width="132" height="132" aria-hidden="true"></canvas><i class="rg"></i></div>' +
+      '<div class="bd"><div class="hd"><b>Esther</b>' + (o.title ? '<span>&middot; ' + esc(o.title) + '</span>' : '') + '</div><div class="cp dim" aria-live="polite">' + esc(o.title ? 'Talking about ' + o.title.toLowerCase() : 'Talking...') + '</div></div>' +
+      '<div class="bt"><button type="button" class="pp" aria-label="Pause">' + ICON.pause + '</button><button type="button" class="x" aria-label="Close">' + ICON.x + '</button></div><i class="pg"></i></div>';
+    var Q = function (q) { return R.querySelector(q); };
+    var cv = Q('canvas'), ring = Q('.rg'), fc = Q('.fc'), cp = Q('.cp'), pp = Q('.pp'), pg = Q('.pg');
+    var img = new Image(); img.src = o.face || FACE; var draw = Face(cv, img); img.onload = function () { draw(0); };
+
+    var au = new Audio(); au.preload = 'auto'; au._ctNoCap = true; au.src = o.audio;
+    var live = true, raf = 0, cues = [], lastLine = null, lvl = 0, an = null, buf = null, ac = null;
+    loadVtt(o.vtt).then(function (c) { cues = c; });
+
+    function setLine(t) { if (t === lastLine) return; lastLine = t; if (t) { cp.textContent = t; cp.classList.remove('dim'); } }
+    function level() {
+      if (an) { an.getByteTimeDomainData(buf); var s = 0; for (var i = 0; i < buf.length; i++) { var d = (buf[i] - 128) / 128; s += d * d; } return Math.min(1, Math.sqrt(s / buf.length) * 5.5); }
+      /* no Web Audio: a gentle made-up talking rhythm while it plays */
+      var t = au.currentTime; return 0.35 + 0.3 * Math.sin(t * 17) * Math.sin(t * 5.3);
+    }
+    function frame() {
+      raf = 0; if (!live) return;
+      var t = au.currentTime, line = '';
+      for (var j = 0; j < cues.length; j++) { if (t >= cues[j][0] && t < cues[j][1]) { line = cues[j][2]; break; } }
+      if (line) setLine(line);
+      if (au.duration) pg.style.width = Math.min(100, t / au.duration * 100) + '%';
+      var target = au.paused ? 0 : level(); if (target < 0.08) target = 0;
+      lvl += (target - lvl) * (target > lvl ? 0.55 : 0.25);
+      if (!RM) { draw(lvl); fc.style.transform = 'scale(' + (1 + lvl * 0.06).toFixed(3) + ') translateY(' + (-lvl * 1.5).toFixed(2) + 'px)'; ring.style.opacity = (0.3 + lvl * 0.7).toFixed(2); }
+      if (!au.paused) raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf && live) raf = requestAnimationFrame(frame); }
+
+    function finish(ended) {
+      if (!live) return; live = false; if (cur === finish) cur = null;
+      cancelAnimationFrame(raf); try { au.pause(); } catch (e) {} try { ac && ac.close(); } catch (e) {}
+      doc.documentElement.classList.remove('ct-esther-talk');
+      el.classList.remove('in'); setTimeout(function () { try { el.remove(); } catch (e) {} }, 320);
+      if (ended && o.onEnd) try { o.onEnd(); } catch (e) {}
+      if (!ended && o.onClose) try { o.onClose(); } catch (e) {}
+    }
+    el.stop = function () { finish(false); };
+    cur = el.stop;
+
+    function setPP() { var p = au.paused; pp.innerHTML = p ? ICON.play : ICON.pause; pp.setAttribute('aria-label', p ? 'Play' : 'Pause'); }
+    au.addEventListener('playing', function () { setPP(); kick(); });
+    au.addEventListener('pause', function () { setPP(); kick(); });
+    au.addEventListener('ended', function () { pg.style.width = '100%'; setTimeout(function () { finish(true); }, 500); });
+    /* the voice file isn't there (or won't play): close quietly */
+    au.addEventListener('error', function () { finish(false); });
+    pp.addEventListener('click', function (e) { e.stopPropagation(); if (au.paused) start(); else au.pause(); });
+    el.x = Q('.x'); el.x.addEventListener('click', function (e) { e.stopPropagation(); try { window.track && track('esther_toast_close', { at: Math.round(au.currentTime) }); } catch (_) {} finish(false); });
+    el.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    function start() {
+      if (!ac && !RM) {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) { ac = new AC(); var src = ac.createMediaElementSource(au); an = ac.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); src.connect(an); an.connect(ac.destination); }
+        } catch (e) { an = null; }
+      }
+      try { ac && ac.state === 'suspended' && ac.resume(); } catch (e) {}
+      var p = au.play(); if (p && p.catch) p.catch(function () { setPP(); });
+    }
+
+    host.appendChild(el);
+    var lift = barLift(host);
+    el.style.bottom = inApp ? (lift + 10) + 'px' : 'calc(' + (win.innerWidth >= 700 ? 24 : 16) + 'px + env(safe-area-inset-bottom))';
+    doc.documentElement.classList.add('ct-esther-talk');
+    requestAnimationFrame(function () { if (!inApp) el.style.bottom = (parseFloat(gcs(el).bottom) || 16) + 'px'; clear(el); el.classList.add('in'); });
+    start(); setPP();
+    return el;
+  }
+
+  function norm(u) { try { return new URL(u, location.href).pathname; } catch (e) { return String(u || '').split('?')[0]; } }
+  function lookup(u) { if (!u) return null; var k = norm(u); return TOASTS[k] || null; }
+
+  window.ctEstherToast = { play: play, stop: stopCur, lookup: lookup, list: TOASTS };
+  try { window.dispatchEvent(new CustomEvent('ct-esthertoast-ready')); } catch (e) {}
+})();
+
+/* one voice at a time: tell the parent page when Esther is on, so Ezekiel's full-size avatar steps aside (Ezekiel Dec 9) */
+(function(){if(window.__ctTW)return;window.__ctTW=1;var SEL='.cte,.ctl-fe,.ctx-e:not(.out),.cetst',last=null,q=0;
+function chk(){q=0;var on=document.documentElement.classList.contains('ct-esther-talk')||!!document.querySelector(SEL);if(on===last)return;last=on;try{if(window.parent!==window)window.parent.postMessage({ct:'esther-talk',on:on},'*')}catch(e){}}
+function sch(){if(!q){q=1;requestAnimationFrame(chk)}}
+try{new MutationObserver(sch).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']})}catch(e){}})();

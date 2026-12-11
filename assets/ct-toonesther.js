@@ -1,5 +1,7 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
 (function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
+/* Esther toast (Dec 11): a clip declared in ct-esthertoast.js plays as a voice + talking-face toast instead of a video */
+(function(){try{if(window.ctEstherToast||document.getElementById('cetst-js'))return;var s=document.createElement('script');s.id='cetst-js';s.src='/assets/ct-esthertoast.js?v=1';(document.head||document.documentElement).appendChild(s)}catch(e){}})();
 /* Floating ToonBee Esther (Ezekiel, Dec 9): green-screen cartoon clips keyed live on a canvas, with her voice on top.
    She floats in, says her line once, and leaves. Replaces the HumanBot Esthers one by one.
    ctToonEsther({ clips: ['/a.mp4', '/b.mp4'], voice: '/line.mp3', side: 'left'|'right', host: document, onEnd: fn })
@@ -17,6 +19,25 @@
 
   window.ctToonEsther = function (o) {
     o = o || {};
+    /* toast switch: o.toast = {audio, vtt, title}, or the clip/voice is listed in ct-esthertoast.js */
+    if (!o.__video) {
+      var key = o.voice || (o.clips || [])[0], T = window.ctEstherToast;
+      var spec = o.toast || (T && (T.lookup(key) || T.lookup((o.clips || [])[0])));
+      var asToast = function (t) { var el = window.ctEstherToast.play({ audio: t.audio, vtt: t.vtt, title: t.title || o.label, onEnd: o.onEnd }); return { stop: function () { el && el.stop && el.stop(); }, el: el }; };
+      if (spec && T) return asToast(spec);
+      if (!T) {
+        /* the toast list is still loading: wait for it (a moment, once per visit), then play whichever was declared */
+        var h = { stop: function () { h.dead = true; }, el: null }, go = function () {
+          if (go.done) return; go.done = 1; if (h.dead) return; var T2 = window.ctEstherToast;
+          var sp = o.toast || (T2 && (T2.lookup(key) || T2.lookup((o.clips || [])[0])));
+          var r = sp && T2 ? asToast(sp) : window.ctToonEsther(Object.assign({}, o, { __video: 1 }));
+          h.stop = r.stop; h.el = r.el;
+        };
+        window.addEventListener('ct-esthertoast-ready', go); setTimeout(go, 2500);
+        if (!document.getElementById('cetst-js')) go();
+        return h;
+      }
+    }
     var doc = o.doc || document, win = doc.defaultView || window, clips = o.clips || [], live = true;
     addCss(doc);
     var wide = win.innerWidth >= 900, left = o.side !== 'right';

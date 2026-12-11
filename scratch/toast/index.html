@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Esther toast test page (Dec 11). Her voice plays with a small talking-face toast and captions, instead of a full Esther video.
+     Player: /assets/ct-esthertoast.js. Uses voice files already on the site; the new voice files come after the scripts are approved. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Esther toast</title>
+<link rel="icon" href="/favicon-32.png">
+<script src="/assets/ct-one.js?v=2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0c0e;color:#E8EAED;min-height:100vh}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 140px;display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.l{flex:1 1 320px;min-width:0}
+h1{font-size:24px;line-height:1.2;margin-bottom:8px;color:#fff}
+p{color:#B8BDC6;margin-bottom:16px}
+.bs{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.bs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#1b1d22;border:1px solid rgba(255,255,255,.1);color:#fff;font-weight:600}
+.bs button:hover{background:#23262c}.bs button:focus-visible{outline:2px solid #F5A524}
+.bs button img{width:32px;height:32px;border-radius:50%}
+.bs button small{display:block;color:#9AA0A8;font-weight:500;font-size:12.5px}
+/* a phone like the one the app shows on a laptop, with a bottom bar */
+.ph{flex:none;position:relative;width:min(390px,100%);height:700px;border-radius:40px;overflow:hidden;background:#F6F5F2;color:#1d1f23;box-shadow:0 0 0 10px #121316,0 0 0 12px #2a2c31,0 30px 90px rgba(0,0,0,.5);margin:12px auto 0}
+.ph header{padding:18px 18px 10px;font-weight:800;font-size:18px}
+.ph .card{margin:8px 14px;padding:14px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:14px;color:#3a3d44}
+.ph nav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:#14161A;padding:10px 2px 14px}
+.ph nav button{all:unset;cursor:pointer;color:#C9CDD3;font:600 11px Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px}
+.ph nav i{width:22px;height:22px;border-radius:6px;background:#2a2c31}
+.ph .go{all:unset;cursor:pointer;display:block;margin:14px;padding:12px;border-radius:12px;background:#F5A524;color:#111;font-weight:800;text-align:center}
+@media (max-width:700px){main{padding-top:18px}.ph{height:620px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="l">
+  <h1>Esther, as a voice with her face in the corner</h1>
+  <p>Tap a button. Esther talks, her face moves with her voice, and her words show next to her. Pause or close her any time.</p>
+  <div class="bs">
+   <button type="button" data-a="/assets/esther/binder-tools.mp3" data-v="/assets/esther/binder-tools.vtt" data-t="Claim binder buttons"><img src="/assets/toon/esther-head.jpg" alt=""><span>Play on this page<small>Bottom corner of the screen</small></span></button>
+   <button type="button" data-a="/assets/esther/posts-voice.mp3" data-v="/assets/esther/posts-voice.vtt" data-t="Your posts" data-in="1"><img src="/assets/toon/esther-head.jpg" alt=""><span>Play inside the phone<small>Just above the phone's bottom bar</small></span></button>
+   <button type="button" data-old="1"><img src="/assets/toon/esther-head.jpg" alt=""><span>Open her the old way<small>The cartoon player, switched to the toast</small></span></button>
+   <button type="button" data-a="/assets/esther/not-there.mp3" data-t="Missing voice"><img src="/assets/toon/esther-head.jpg" alt=""><span>Voice file missing<small>She should not show up at all</small></span></button>
+  </div>
+ </div>
+ <div class="ph" id="ph" aria-label="Sample phone">
+  <header>Back office</header>
+  <div class="card">Mary Collins: roof leak, kitchen ceiling. Visit Thursday 10 AM.</div>
+  <div class="card">Two new posts are ready for you to approve.</div>
+  <button class="go" type="button" data-a="/assets/esther/binder-tools.mp3" data-v="/assets/esther/binder-tools.vtt" data-t="Claim binder buttons" data-in="1">Ask Esther about this screen</button>
+  <nav><button type="button"><i></i>Home</button><button type="button"><i></i>Chats</button><button type="button"><i></i>Claims</button><button type="button"><i></i>Share</button></nav>
+ </div>
+</main>
+<script src="/assets/ct-esthertoast.js?v=1"></script>
+<script src="/assets/ct-toonesther.js?v=3"></script>
+<script>
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-a],[data-old]');if(!b)return;
+ if(b.dataset.old){
+  /* the same call the app makes today for a cartoon Esther, with the clip declared as a toast */
+  ctToonEsther({clips:['/assets/esther/welcome-1.mp4'],voice:'/assets/esther/eeat-trust-voice.mp3',side:'right',label:'Trust',
+   toast:{audio:'/assets/esther/eeat-trust-voice.mp3',vtt:'/assets/esther/eeat-trust-voice.vtt',title:'Trust'}});
+  return;
+ }
+ ctEstherToast.play({audio:b.dataset.a,vtt:b.dataset.v,title:b.dataset.t,host:b.dataset.in?document.getElementById('ph'):null});
+});
+</script>
+</body>
+</html>

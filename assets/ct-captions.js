@@ -55,6 +55,7 @@
 
   var LIVE = [], raf = 0;
   function track(m) {
+    if (m._ctNoCap) return; /* the Esther toast shows its own captions */
     var k = stem(m.currentSrc || m.src); if (!k) return;
     for (var i = 0; i < LIVE.length; i++) if (LIVE[i].m === m) { LIVE[i].k = k; kick(); return; }
     var o = { m: m, k: k, box: null, cues: null }; LIVE.push(o);

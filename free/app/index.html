@@ -623,7 +623,7 @@ function eeatPlay(k){var x=EEAT.filter(function(y){return y[0]===k})[0],f=EEAT_F
   var dur=0,t0=Date.now();if(k==='t'){var m=new Audio();m.preload='metadata';m.onloadedmetadata=function(){dur=m.duration||0};m.src=vo}
   function go(){var h=window.ctToonEsther({clips:clips,voice:vo,side:'right',label:x[2],onEnd:function(){if(window.__eeatH===h)window.__eeatH=null;
     if(k==='t'&&(!dur||(Date.now()-t0)/1000>=dur-1.5))eeatCard(x,'<p>Want to go deeper? It all comes from Ezekiel Guichard\'s book, written from seventeen years as a Florida public adjuster.</p>',eeatBookBtn())}});window.__eeatH=h}
-  if(window.ctToonEsther)go();else{var sc=document.createElement('script');sc.src='/assets/ct-toonesther.js?v=2';sc.onload=go;document.head.appendChild(sc)}})}
+  if(window.ctToonEsther)go();else{var sc=document.createElement('script');sc.src='/assets/ct-toonesther.js?v=3';sc.onload=go;document.head.appendChild(sc)}})}
 function eeatOpen(k){var x=EEAT.filter(function(y){return y[0]===k})[0];if(!x)return;try{if(typeof track==='function')track('eeat_tap',{k:k})}catch(_){}
  if(tog.xp)return eeatPlay(k);
  var o=eeatCard(x,'<p>'+EEAT_W[k]+'</p>','<button class="go" data-eeap="1">&#9654; Play anyway</button>'+(k==='t'?eeatBookBtn('ghost'):''));o.__k=k}
@@ -2438,7 +2438,7 @@ boot();
  var tm=null;document.addEventListener('scroll',function(){b.classList.add('hid');clearTimeout(tm);tm=setTimeout(function(){b.classList.remove('hid')},700)},true);
  setInterval(paint,1500)})();</script>
 <style>.xpr{width:100%;display:flex;align-items:center;gap:10px;border:1px solid rgba(127,127,127,.25);border-radius:12px;background:transparent;color:inherit;font:600 13px Inter,system-ui,sans-serif;padding:11px 12px;margin:0 0 10px;cursor:pointer;text-align:left}.xpr i{flex:none;width:34px;height:20px;border-radius:99px;background:#555;position:relative;transition:background .2s}.xpr i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}.xpr.on i{background:#F5A524}.xpr.on i::after{transform:translateX(14px)}.xpr b{font-weight:800}</style><!-- CT-XP-FAB -->
-<script src="/assets/ct-esther-clip.js?v=6" defer></script>
+<script src="/assets/ct-esther-clip.js?v=7" defer></script>
 <script src="/assets/ct-wall.js?v=1210sys" defer></script><script src="/assets/ct-genie.js?v=27" defer></script><!-- CT-GENIE -->
 <script src="/assets/ct-laptop-gate.js?v=1210sys" defer></script><!-- 2225 free app is phone-only -->
 <script src="/assets/ct-crew.js?v=4" defer></script><!-- 2030 Pro team logins -->
