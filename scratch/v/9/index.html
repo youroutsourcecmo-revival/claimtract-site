@@ -1182,7 +1182,7 @@ html.look-on #ez,html.look-on .stb{display:none!important}
 /* ---------- phone density pass (Dec 11): one screen per section, skimmer layer only ---------- */
 @media (max-width:899px){
  :root{--ez:22%}
- #ez{height:calc(var(--vh) * .44);width:calc(var(--vh) * .44 * .618);right:calc(var(--vh) * -.08)}
+ #ez{height:calc(var(--vh) * .44);width:calc(var(--vh) * .44 * .618);right:calc(var(--vh) * -.025)}
  .s:not(#hero):not(#story):not(#rail):not(.faq){height:auto;min-height:var(--vh);display:flex;flex-direction:column;padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
  .s:not(#hero):not(#story):not(#rail):not(.faq) .vis{flex:1 1 0;height:auto;min-height:0;margin-bottom:10px}
  .s .copy{flex:0 0 auto}
@@ -1212,7 +1212,7 @@ html.look-on #ez,html.look-on .stb{display:none!important}
  #hero{padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
  #hero .vis{height:clamp(170px,calc(var(--vh) - 470px),300px)}
  #hero h1{font-size:25px}
- #hero .vis{margin-right:16%}
+ #hero .vis{margin-right:30%}
  /* the rail: price, video, closing headline, button, terms */
  #rail{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:24px}
  #rail .v2q,#rail .fl,#rail .fby,#rail .prc .svq{display:none}
@@ -1231,7 +1231,7 @@ html.look-on #ez,html.look-on .stb{display:none!important}
  h2.cl1,html.sh h2.cl1,html.xs h2.cl1{font-size:21px}
  #math .mpre .stk{--mk:.62}
  #hero .logo img.ctlgo{width:132px}
- #hero .vis{margin-right:0;height:clamp(170px,calc(var(--vh) - 430px),300px)}
+ #hero .vis{margin-right:30%;height:clamp(170px,calc(var(--vh) - 430px),300px)}
  #rail .v2w{height:calc(var(--vh) * .25)}
  #rail h2{font-size:20px}
 }
