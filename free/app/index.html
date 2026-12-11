@@ -896,7 +896,7 @@ found:function(){var DBIO=window.__dbio||0,D=window.__dgf(),n=D.filter(Boolean).
  '<a class="ghost" href="https://www.google.com/business/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Open Google Business Profile</a>'+
  '<p class="lb">Copy and paste</p><div class="card">'+[['Business name','Cedric Moore, Public Adjuster'],['Phone','(904) 555-0142'],['Hours','Mon to Fri, 9 AM to 5 PM'],['Website','claimtract.com/cedric-moore']].map(function(c){return '<div class="cp"><div><small>'+c[0]+'</small><b>'+c[1]+'</b></div><button class="cpb" data-act="copy">Copy</button></div>'}).join('')+'</div>'+
  '<p class="lb">Your bio</p><div class="seg">'+['Short','Medium','Long'].map(function(t,i){return '<span class="'+(i===DBIO?'on':'')+'" data-dbio="'+i+'" style="cursor:pointer">'+t+'</span>'}).join('')+'</div><div class="card cp"><div><b style="white-space:normal;font-weight:500;color:#D8DBE0;line-height:1.45">'+b+'</b></div><button class="cpb" data-act="copy">Copy</button></div></div>'},
-sophia:function(){if(plan!=='free')return window.ctSophiaChat?window.ctSophiaChat():V.claims();/* Dec 9: paid adjusters get Sophia's chat (assets/ct-sophiachat.js); Your claims is pinned inside it */return hdr()+'<div class="sstw">'+statStrip()+'</div><div class="top tsub"><h1 style="padding-left:4px">Sophia</h1></div><div class="scr">'+
+sophia:function(){if(plan!=='free')return window.ctSophiaChat?window.ctSophiaChat():V.claims();/* Dec 9: paid adjusters get Sophia's office (assets/ct-sophiachat.js); Dec 11: it opens clean, Your claims lives in the claim binders */return hdr()+'<div class="sstw">'+statStrip()+'</div><div class="top tsub"><h1 style="padding-left:4px">Sophia</h1></div><div class="scr">'+
  '<div class="lk" style="margin-top:0;cursor:default"><div class="so"><span>S</span><b>Your old files, working again</b></div><p>Upload a closed claim\'s photos. Talk about each one like the homeowner is standing next to you. Sophia writes the articles.</p></div>'+
  '<div class="card" style="margin-top:9px">'+[['scan','Upload photos','Off your drive, into the cloud'],['spark','Get hints on every photo','Building code and Florida statute notes'],['vol','Talk about each one','Plain words, 10 to 30 seconds'],['book','One claim, a dozen pages','Each answers one real question'],['share','Post with your thumb','Facebook, Google and Instagram']].map(function(r,i){return '<div class="row">'+ic(r[0])+'<div><b>'+(i+1)+'. '+r[1]+'</b><small>'+r[2]+'</small></div></div>'}).join('')+'</div>'+
  '<div class="card st3" style="margin-top:9px"><div><b>100</b><small>Old claims</small></div><div><b>×12</b><small>Pages each</small></div><div><b style="color:#F5A524">1,200</b><small>Answers</small></div></div>'+
@@ -2375,7 +2375,7 @@ boot();
 <script src="/assets/ct-inbox.js?v=1210sys" defer></script>
 <script src="/assets/ct-contractors.js?v=1210sys" defer></script>
 <script src="/assets/ct-sophiapool.js?v=3" defer></script>
-<script src="/assets/ct-sophiachat.js?v=6" defer></script><script src="/assets/ct-seeds.js?v=2" defer></script><!-- Dec 9: paid Sophia button opens her chat -->
+<script src="/assets/ct-sophiachat.js?v=7" defer></script><script src="/assets/ct-seeds.js?v=2" defer></script><!-- Dec 9: paid Sophia button opens her chat -->
 <script src="/assets/ct-lanek.js?v=2" defer></script>
 <script src="/assets/ct-assistant.js?v=1" defer></script>
 <script src="/assets/ct-suggest.js?v=1210sys" defer></script>
