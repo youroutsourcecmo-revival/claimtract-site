@@ -44,8 +44,9 @@
     var all = list || [], live = all.filter(function (t) { return t.live && !(t._s && real()); });
     var nP = all.filter(function (t) { return t.kind === 'lead' && t.unread; }).length, nC = all.filter(function (t) { return t.kind === 'client' && t.unread; }).length;
     var h = '<div class="msq"><input id="msq" type="search" placeholder="Search names and words" value="' + esc(q) + '" autocomplete="off"></div>';
-    h += '<div class="msl" data-go="livechat"><span class="mslive"></span><b>Live now</b><span>' + (live.length ? live.map(function (t) { return esc(t.name.split(' ')[0]); }).join(', ') + ' talking with your assistant' : 'Nobody on your website this minute') + '</span><i>&#8250;</i></div>';
-    h += '<div class="seg msf">' + [['all', 'All'], ['people', 'My People' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]].map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
+    h += '<div class="seg msf">' + [['all', 'All'], ['live', 'Live now' + (window.ctLiveTab && window.ctLiveTab.count() ? ' <em class="g">' + window.ctLiveTab.count() + '</em>' : '')], ['people', 'My People' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]].map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
+    /* Dec 11: live conversations live here, in the Live now tab (ct-livetab.js). The old Live chat screen is gone. */
+    if (filt === 'live' && window.ctLiveTab) return h + window.ctLiveTab.html();
     h += filterRow();
     var R = rows();
     if (!pro) return h.replace(/<div class="seg msf">[\s\S]*$/, '') + '<div class="card" style="padding:14px;text-align:center"><b style="font-size:13px">See every homeowner by name</b><p style="font-size:11px;color:var(--mu);margin:6px 0 10px;line-height:1.45">We&rsquo;re switching on your conversations. Soon you&rsquo;ll see who it is, the whole conversation, and answer from here.</p><button class="cta" data-back>Back</button></div>';

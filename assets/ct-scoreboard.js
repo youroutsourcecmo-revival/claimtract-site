@@ -87,7 +87,8 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function stHtml(r,o){return r.ty?'<span class="ctlc-ty"><span class="ctlc-tyd"><i></i><i></i><i></i></span>is typing</span>':'<span>'+esc(o.s)+'</span>'}
   function ago(a){return a?a+'m':'now'}
-  function row(r,cls){var o=POOL[r.i];return '<div class="ctlc-b'+(cls?' '+cls:'')+'"><span class="ctlc-a" style="background:'+o.k+'">'+o.n.charAt(0)+'</span><div><b>'+esc(o.n)+' <span>· '+esc(o.c)+' ·</span> <em>'+esc(o.t)+'</em></b><small>'+stHtml(r,o)+'<time>'+ago(r.a)+'</time></small></div></div>'}
+  window.__lcPool=POOL;
+  function row(r,cls){var o=POOL[r.i];return '<div class="ctlc-b'+(cls?' '+cls:'')+'" data-lcp="'+r.i+'" role="button" tabindex="0" aria-label="Open '+esc(o.n)+'\'s conversation"><span class="ctlc-a" style="background:'+o.k+'">'+o.n.charAt(0)+'</span><div><b>'+esc(o.n)+' <span>· '+esc(o.c)+' ·</span> <em>'+esc(o.t)+'</em></b><small>'+stHtml(r,o)+'<time>'+ago(r.a)+'</time></small></div></div>'}
   window.ctLcRows=function(){return ST.rows.map(function(r,j){return row(r,j===0&&r.ty?'ctlc-nw':'')}).join('')};
   function feedSeen(f){var r=f.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0}
   function tick(){var fs=document.querySelectorAll('[data-lcf]'),vis=false;for(var q=0;q<fs.length;q++)if(feedSeen(fs[q]))vis=true;
@@ -111,7 +112,7 @@
     if(!n){t='No one on your site right&nbsp;now';f='<div class="ctrl-e">When a homeowner arrives on your site, you see it here.</div>'}
     else if(!pro){t='Someone is on your site right&nbsp;now';f='<div class="ctlc-b ctlc-nw"><span class="ctlc-a" style="background:#3A3F49">?</span><div><b>A homeowner is on your site</b><small><span>Pro shows who it is</span><time>now</time></small></div></div>'}
     else{t='<b>'+n+'</b> '+(n===1?'homeowner':'homeowners')+' on your site right&nbsp;now';f=live.slice(0,3).map(function(r,j){var nm=r.who||(r.topic?String(r.topic).charAt(0).toUpperCase()+String(r.topic).slice(1):'A homeowner'),tp=r.who&&r.topic?r.topic:'',m=+r.mins||0;
-      return '<div class="ctlc-b'+(j===0?' ctlc-nw':'')+'"><span class="ctlc-a" style="background:'+POOL[j%POOL.length].k+'">'+esc(String(nm).charAt(0))+'</span><div><b>'+esc(nm)+(r.town?' <span>· '+esc(r.town)+'</span>':'')+(tp?' <em>'+esc(tp)+'</em>':'')+'</b><small><span>'+(r.asked?'Asked for you':r.photos?r.photos+' photo'+(r.photos>1?'s':''):'Reading your site')+'</span><time>'+(m<1?'now':m+'m')+'</time></small></div></div>'}).join('')}
+      return '<div class="ctlc-b'+(j===0?' ctlc-nw':'')+'" data-lcsid="'+esc(r.sid||'')+'" role="button" tabindex="0"><span class="ctlc-a" style="background:'+POOL[j%POOL.length].k+'">'+esc(String(nm).charAt(0))+'</span><div><b>'+esc(nm)+(r.town?' <span>· '+esc(r.town)+'</span>':'')+(tp?' <em>'+esc(tp)+'</em>':'')+'</b><small><span>'+(r.asked?'Asked for you':r.photos?r.photos+' photo'+(r.photos>1?'s':''):'Reading your site')+'</span><time>'+(m<1?'now':m+'m')+'</time></small></div></div>'}).join('')}
     var sig=n+'|'+pro+'|'+f;for(var i=0;i<cs.length;i++){var c=cs[i];if(c.__rlc===sig)continue;c.__rlc=sig;var tt=c.querySelector('[data-rlct]'),ff=c.querySelector('[data-rlcf]'),d=c.querySelector('.ctlc-d');if(tt)tt.innerHTML=t;if(ff)ff.innerHTML=f;if(d)d.classList.toggle('off',!n)}}
   window.addEventListener('ct-ln',rlcFill);new MutationObserver(function(){if(document.querySelector('[data-rlc]'))rlcFill()}).observe(document.documentElement,{childList:true,subtree:true});
 
