@@ -1,7 +1,7 @@
 /* Your paperwork (founder decision Dec 10): everything that belongs to a claim lives in the claim binder, signed paperwork included.
    Settings > Your paperwork: the adjuster's own forms (letter of representation, contract, other), upload / replace / remove.
-   Claim binder > Master > PAPERWORK: each form "Not signed" with "Have Sally sign", or "Signed Jan 14 ✓" (opens the signed copy).
-   "Have Sally sign" offers (a) Sign here, on this phone (kitchen table, the default) or (b) Send to Sally's binder.
+   Claim binder > Master > PAPERWORK: each form "Not signed" with "Have Gloria sign", or "Signed Jan 14 ✓" (opens the signed copy).
+   "Have Gloria sign" offers (a) Sign here, on this phone (kitchen table, the default) or (b) Send to Gloria's binder.
    Real: GET/POST /api/app/paperwork (multipart: name, file), POST /api/app/paperwork/sign, POST /api/app/paperwork/send.
    A missing endpoint (404/503) keeps everything usable: uploads and signatures stay on this phone until the office opens it. */
 (function () {

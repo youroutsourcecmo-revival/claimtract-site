@@ -73,9 +73,9 @@
   /* his own first name for sample text; demo data written for the Cedric demo gets his name instead */
   function first() { var m = state().ME || {}, p = m.profile || {}, u = m.user || {}; return (p.first_name || String(p.name || m.name || u.name || '').split(' ')[0]) || 'your adjuster'; }
   function full() { var m = state().ME || {}, p = m.profile || {}, u = m.user || {}; return p.name || m.name || u.name || first(); }
-  /* deep copy of demo data with internal names swapped out: Sally -> Linda, Cedric -> his name */
+  /* deep copy of demo data with internal names swapped out: Cedric -> his name */
   function scrub(x) {
-    if (typeof x === 'string') return x.replace(/Cedric Moore/g, full()).replace(/Cedric/g, first()).replace(/cedric-moore/g, 'your-name').replace(/Sally/g, 'Linda').replace(/\bAtlas\b/g, 'the team');
+    if (typeof x === 'string') return x.replace(/Cedric Moore/g, full()).replace(/Cedric/g, first()).replace(/cedric-moore/g, 'your-name').replace(/\bAtlas\b/g, 'the team');
     if (Array.isArray(x)) return x.map(scrub);
     if (x && typeof x === 'object') { var o = {}; for (var k in x) o[k] = scrub(x[k]); return o; }
     return x;
