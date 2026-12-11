@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Tony's phone inside the contractor binder mock-up (/scratch/contractor/). Sample only: nothing is sent or saved.
+     The contractor binder is a fork of the homeowner's claim binder (binder/index.html): the same black glass chat,
+     the same light binder that pulls down from the claim bar, the same tool icons. Changes for the contractor: one claim only,
+     less information, the tool row sits in the chat, and Call and Video are in the header. Drawn here; it does not exist in the app yet. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tony's phone</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#F2F5F7;font-size:14px;line-height:1.35;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;height:40px;padding:0 10px;font-weight:700}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column}
+.sbar{flex:none;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:600 14px/1 -apple-system,Inter,sans-serif;color:#fff;position:relative;z-index:5;background:#121417}
+.sbar i{display:inline-flex;gap:5px;align-items:center}
+.scr{position:absolute;inset:30px 0 0;display:flex;flex-direction:column}
+/* lock screen (same as the hand-off viewer's) */
+#lock{inset:0;padding-top:30px;align-items:center;background:linear-gradient(160deg,#3A2A12 0%,#7A4B0C 45%,#111 100%)}
+#lock~.sbar,.lk .sbar{background:transparent}
+.lkt{margin-top:56px;font:700 76px/1 -apple-system,Inter,sans-serif;letter-spacing:-2px}
+.lkd{margin-top:8px;font:600 17px/1.2 -apple-system,Inter,sans-serif;opacity:.9}
+.nt{width:calc(100% - 24px);height:auto;margin-top:28px;display:flex;gap:10px;align-items:flex-start;text-align:left;border:0;border-radius:20px;padding:12px 14px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;font-weight:400;animation:ntin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes ntin{from{transform:translateY(-30px);opacity:0}}
+.nt .ic{flex:none;width:38px;height:38px;border-radius:9px;background:#34C759;display:grid;place-items:center}
+.nt div{flex:1;min-width:0}
+.nt b{display:flex;justify-content:space-between;font-size:15px}.nt b small{font-weight:400;opacity:.8;font-size:13px}
+.nt p{font-size:15px;line-height:1.3;margin-top:2px}
+.nt p u{color:#BFE3FF}
+.lkw{margin-top:28px;font-size:14px;opacity:.8;text-align:center;padding:0 30px;line-height:1.4}
+.lkh{position:absolute;bottom:10px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff;opacity:.9}
+/* ---------- the contractor binder: binder/index.html's own styles, dark chat + light pull-down */
+.bn{flex:none;background:#F5A524;color:#111;font:700 13px/1.3 Inter,system-ui,sans-serif;text-align:center;padding:4px 10px}
+.hd{flex:none;display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid rgba(255,255,255,.16);background:rgba(18,20,23,.72);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:#2A2E36;display:grid;place-items:center;font:700 13px Inter,sans-serif;color:#F5A524}
+.who{flex:1;min-width:0}
+.who b,.who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who b{font-size:16px}.who small{font-size:13px;color:#B8C2CC}
+.hd button{flex:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#7FF0DC;display:inline-flex;align-items:center;gap:5px;padding:0 9px}
+.hd button svg{width:16px;height:16px}
+#thr{flex:none;display:flex;gap:4px;padding:4px 8px;background:#0B0C0E;border-bottom:1px solid rgba(255,255,255,.12)}
+#thr button{flex:1 1 0;min-width:0;height:40px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#D6DEE4;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:6px}
+#thr button.on{background:rgba(45,212,191,.22);border-color:rgba(94,234,212,.6);color:#fff}
+#thr img,#thr i{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;font:700 10px/22px Inter;font-style:normal;background:#2A2E36;color:#F5A524}
+#grab{flex:none;width:100%;height:36px;border-radius:0;background:#0F766E;color:#fff;touch-action:none;z-index:3;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;font-size:13.5px}
+#grab svg{flex:none;transition:transform .2s}#grab[aria-expanded=true] svg{transform:rotate(180deg)}
+.stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden}
+#talk{flex:1;min-height:0;overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:4px}
+#talk>*{flex:none}
+.day{align-self:center;font-size:13px;color:#B8C2CC}
+.b{max-width:85%;align-self:flex-start;border-radius:14px;padding:5px 10px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2)}
+.b.me{align-self:flex-end;background:rgba(45,212,191,.22);border-color:rgba(94,234,212,.42)}
+.b.sy{align-self:center;max-width:94%;text-align:center;background:rgba(96,165,250,.18);border-color:rgba(147,197,253,.32);font-size:13px}
+.b small{font-size:12px;opacity:.8;margin-left:8px}
+.b .nm{display:block;font-size:12px;font-weight:700;color:#7FF0DC;margin-bottom:1px}
+.ph3{display:grid;grid-template-columns:repeat(3,64px);gap:3px;margin:3px 0}.ph3 img{width:64px;height:64px;border-radius:8px;object-fit:cover;display:block}
+.vn{display:flex;align-items:center;gap:8px;margin:2px 0}.vn i{width:28px;height:28px;border-radius:50%;background:#7FF0DC;color:#062;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}.vn s{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.4);min-width:80px;text-decoration:none}
+.vw{font-size:13px;opacity:.85;font-style:italic;margin:2px 0}
+.dc{display:flex;align-items:center;gap:8px;margin:2px 0}.dc i{width:30px;height:36px;border-radius:5px;background:#fff;color:#B91C1C;display:grid;place-items:center;font:800 9px Inter;font-style:normal;flex:none}
+.fl{display:block;font-size:12px;font-weight:700;color:#86EFAC;margin-top:2px}
+.st{flex:none;font-size:13px;padding:3px 10px;background:rgba(251,146,60,.16);color:#FDBA74}
+.ft{flex:none;background:rgba(18,20,23,.72);border-top:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#kinds,#lip{display:flex;gap:4px;padding:4px 8px}
+#kinds{gap:2px;padding:4px 2px 0}
+#kinds button{flex:1 1 auto;min-width:0;padding:0 2px;font-size:13px;white-space:nowrap;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#7FF0DC}
+#lip button{flex:1 1 0;min-width:0;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#7FF0DC}
+#lip button.on{background:#B91C1C;border-color:#B91C1C;color:#fff}
+#lip button.go{animation:pul 1.6s ease-in-out infinite}
+@keyframes pul{0%,100%{box-shadow:0 0 0 0 rgba(127,240,220,0)}50%{box-shadow:0 0 0 3px rgba(127,240,220,.55)}}
+@media (prefers-reduced-motion:reduce){#lip button.go{animation:none;box-shadow:0 0 0 2px rgba(127,240,220,.6)}}
+#lip svg{width:20px;height:20px}
+.bar{display:flex;gap:6px;padding:0 8px 8px}
+.bar input{flex:1;min-width:0;height:40px;border:1px solid rgba(255,255,255,.32);border-radius:20px;padding:0 14px;font:inherit;font-size:16px;background:rgba(255,255,255,.1);color:#F2F5F7}.bar input::placeholder{color:#B8C2CC}
+.bar button{height:40px;min-width:40px;border-radius:20px;flex:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#7FF0DC;display:grid;place-items:center;padding:0}
+#scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:4}
+#binder{position:absolute;left:0;right:0;top:0;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:#F6F5F1;color:#17212B;color-scheme:light;border-radius:0 0 14px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25);transform:translateY(-105%);visibility:hidden;transition:transform .22s,visibility .22s;z-index:5}
+#binder.open{transform:none;visibility:visible}
+#inside{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 10px 6px}
+#binder h2{font-size:14px;margin:8px 0 4px}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:4px;font-size:13px}
+.fx div{min-width:0}.fx span{color:#4A5561;display:block}.fx .w{grid-column:1/-1}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:8px;padding:4px 8px;margin-bottom:3px;font-size:13px;min-height:32px}
+.it time{flex:none;color:#4A5561}
+.ck{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #A8B3B0;display:grid;place-items:center;font-size:12px;color:#fff;margin-right:2px}
+.it.ok .ck{background:#16A34A;border-color:#16A34A}.it.ok span{color:#4A5561}
+.it>span{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+.none{font-size:13px;color:#4A5561}
+.lock{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#4A5561;background:#E6F2F0;border-radius:8px;padding:6px 8px;margin-top:8px}
+.lock svg{flex:none;color:#0F766E;margin-top:1px}
+#push{flex:none;width:100%;height:28px;border-radius:0 0 14px 14px;background:#fff;touch-action:none;display:grid;place-items:center}
+#push i{display:block;width:44px;height:4px;border-radius:2px;background:#8A9794}
+#bx{position:absolute;right:6px;top:4px;width:40px;height:40px;border-radius:50%;background:transparent;color:#17212B;font:400 26px/1 Inter,sans-serif;padding:0;z-index:2}
+/* a call: full screen, one red button to end it */
+#call{position:absolute;inset:0;z-index:30;background:linear-gradient(180deg,#0B3D38,#000);display:flex;flex-direction:column;align-items:center;padding:70px 20px 40px;text-align:center}
+#call img,#call .av{width:110px;height:110px;border-radius:50%;object-fit:cover;font-size:34px;border:3px solid rgba(127,240,220,.5)}
+#call b{font-size:24px;margin-top:16px}#call p{font-size:15px;color:#B8C2CC;margin-top:6px}
+#call small{display:block;margin-top:auto;font-size:13px;color:#B8C2CC;max-width:280px}
+#call .end{margin-top:16px;width:66px;height:66px;border-radius:50%;background:#DC2626;color:#fff;font-size:26px;padding:0}
+#call .cx{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:400 26px/1 Inter;padding:0}
+/* ---------- the card Tony gets when Gloria picks Bayline (opens from the text, before the binder) */
+#card{background:#000;overflow-y:auto}
+.cdh{flex:none;padding:8px 12px 6px;text-align:center}.cdh b{display:block;font-size:17px}.cdh small{display:block;font-size:13px;color:#B8C2CC}
+.vid{position:relative;margin:4px 12px 0;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#111 center/cover;border:1px solid rgba(255,255,255,.16);display:block;width:calc(100% - 24px);height:auto;padding:0;color:#fff}
+.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.75))}
+.vid .pl{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff;display:grid;place-items:center}
+.vid .vl{position:absolute;left:10px;bottom:8px;right:10px;text-align:left;font-size:14px;font-weight:800}.vid .vl small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.vid .vt{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;text-align:left;font:600 13px/1.4 Inter,sans-serif;background:rgba(0,0,0,.78);border-radius:10px;padding:6px 9px}
+.vid,.who2{flex:none}
+.who2{display:flex;gap:10px;align-items:center;margin:8px 12px 0;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.who2 img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}.who2 div{flex:1;min-width:0}.who2 b{display:block;font-size:15px}.who2 small{display:block;font-size:13px;color:#B8C2CC}
+.lv{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font:800 12px Inter,sans-serif;color:#86EFAC}
+.who2 a{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#7FF0DC;display:grid;place-items:center}
+.toon{aspect-ratio:16/7;background:#F4E7C8 url(/assets/esther-face.png) 12px 50%/auto 78% no-repeat;color:#111}
+.toon::before{display:none}.toon .pl{left:auto;right:14px;margin:-24px 0 0;width:48px;height:48px;background:#0F766E;border:0}
+.toon .vl{left:40%;top:50%;bottom:auto;transform:translateY(-50%);right:68px;font-size:14px}.toon .vl small{opacity:.7}
+.cta{flex:none;margin:10px 12px 0;height:54px;border-radius:14px;background:#16A34A;color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px)}
+.cta2{flex:none;margin:8px 12px 14px;height:46px;border-radius:14px;background:transparent;border:1.5px solid #7FF0DC;color:#7FF0DC;font-size:15px;width:calc(100% - 24px)}
+#toast{position:absolute;left:12px;right:12px;bottom:120px;z-index:50;background:rgba(20,22,26,.96);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
+</style>
+</head>
+<body>
+<div class="ph">
+ <div class="sbar" id="sbar"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.5" y="2.5" width="17" height="7" rx="1.5" fill="currentColor"/><path d="M24.5 4v4" stroke-width="2"/></svg></i></div>
+
+ <section class="scr" id="lock" hidden>
+  <div class="lkt">9:42</div><div class="lkd" id="lkd">Thursday</div>
+  <button type="button" class="nt" id="ntf" hidden data-ev="tapNote"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.6 21l4.2-2.2c1 .3 2.1.4 3.2.4 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span><div><b>Cedric Moore <small>now</small></b><p>Gloria Grant picked Bayline Roofing for her roof claim with Cedric Moore, public adjuster. Open your card: <u id="lnk"></u></p></div></button>
+  <p class="lkw" id="lkw">Tony is up on another roof. Nothing yet.</p>
+  <i class="lkh"></i>
+ </section>
+
+
+ <section class="scr" id="card" hidden>
+  <div class="bn">MOCK-UP of a coming feature. Nothing is sent.</div>
+  <div class="cdh"><b>Gloria Grant picked you</b><small>Bayline Roofing &middot; roof, Wind claim &middot; Atlantic Beach</small></div>
+  <button type="button" class="vid" id="intro" data-ev="intro" style="background-image:url(/assets/cedric-headshot.jpg);background-position:50% 22%" aria-label="Play Cedric's intro video"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="vl">From Cedric<small>A 30-second hello, recorded once by Cedric</small></span></button>
+  <div class="who2"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore</b><small>Public adjuster &middot; FL license W000000</small><span class="lv">&#10003; License verified</span><small>(407) 555-0142</small></div><a data-ev="callCed" aria-label="Call Cedric"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a></div>
+  <button type="button" class="vid toon" data-ev="toon" aria-label="Play How this works"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="vl">How this works (1 min)<small>A short cartoon</small></span></button>
+  <button type="button" class="cta" data-ev="callGlo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call Gloria</button>
+  <button type="button" class="cta2" data-ev="openBinder">Open the claim binder</button>
+ </section>
+ <section class="scr" id="bind" hidden>
+  <div class="bn">MOCK-UP of a coming feature. Nothing is sent.</div>
+  <header class="hd"><span id="hav"></span><div class="who"><b id="hnm">Cedric Moore</b><small id="hsub">Public adjuster</small></div>
+   <button type="button" data-ev="call" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</button>
+   <button type="button" data-ev="video" aria-label="Video call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-4v12l-6-4z"/></svg>Video</button></header>
+  <nav id="thr" aria-label="Chats on this claim" hidden><button type="button" data-th="c"><img src="/assets/cedric-headshot.jpg" alt="">Cedric · adjuster</button><button type="button" data-th="g"><i>GG</i>Gloria · homeowner</button></nav>
+  <button type="button" id="grab" data-ev="grab" aria-expanded="false" aria-controls="binder"><span>Gloria Grant · Wind · CL-0417-22</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="stage" id="stage">
+   <main id="talk" aria-live="polite"></main>
+   <div class="st" id="say" role="status" hidden></div>
+   <footer class="ft">
+    <div id="kinds" hidden><button type="button" data-kind="Estimate">Estimate</button><button type="button" data-kind="Measurements">Measurements</button><button type="button" data-kind="Invoice">Invoice</button><button type="button" data-kind="Other">Other</button></div>
+    <nav id="lip" aria-label="Send to the claim">
+     <button type="button" data-tool="cam" aria-label="Photo or video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+     <button type="button" data-tool="scan" aria-label="Scan a document"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button>
+     <button type="button" data-tool="clip" aria-label="Add a file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+     <button type="button" data-tool="mic" aria-label="Voice note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></button>
+     <button type="button" data-tool="ask" aria-label="Ask Esther"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 2.2M12 14.5h.01"/></svg></button>
+    </nav>
+    <div class="bar"><input id="msg" type="text" placeholder="Message Cedric" maxlength="500" autocomplete="off" aria-label="Message"><button type="button" id="send" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
+   </footer>
+   <div id="scrim" hidden data-ev="push"></div>
+   <section id="binder" aria-label="Claim binder">
+    <button type="button" id="bx" data-ev="push" aria-label="Close">&times;</button>
+    <div id="inside"></div>
+    <button type="button" id="push" data-ev="push" aria-label="Close"><i></i></button>
+   </section>
+  </div>
+ </section>
+
+ <div id="call" hidden><button type="button" class="cx" data-ev="hang" aria-label="Close">&times;</button><span id="cav"></span><b id="cnm"></b><p id="ckind"></p><small>In the real binder the call rings inside ClaimTract, no phone numbers swapped, and it is logged to Gloria&#8217;s Wind claim.</small><button type="button" class="end" data-ev="hang" aria-label="End call">&#10005;</button></div>
+ <div id="toast" hidden></div>
+</div>
+<script src="story.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},S=window.CTS,ST={k:0,taps:[]},open=false,th='c',extra={c:[],g:[]},recT=0;
+var CED='<img class="av" src="/assets/cedric-headshot.jpg" alt="">';
+$('lkd').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});$('lnk').textContent=S.LINK;
+function tell(ev,x){try{parent.postMessage({cx:'tony',ev:ev,x:x||null},location.origin)}catch(e){}}
+function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},2600)}
+function hint(){toast('In this mock-up, tap Next below the phones.')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function say(t){var e=$('say');e.textContent=t||'';e.hidden=!t}
+
+function sent(){return S.sent(ST.k,ST.taps)}
+function item(x){var I=S.ITEMS[x],h='';
+ if(x==='cam')h='<div class="ph3">'+S.PHOTOS.map(function(u){return '<img src="'+u+'" alt="Roof photo">'}).join('')+'</div>'+esc(I.label);
+ else if(x==='mic')h='<div class="vn"><i>&#9654;</i><s></s><span>0:42</span></div><div class="vw">“'+esc(S.VOICE)+'”</div>';
+ else h='<div class="dc"><i>PDF</i><span><b>'+esc(I.label)+'</b><br><span style="font-size:12px;opacity:.8">Scanned with the phone</span></span></div>';
+ return h+'<span class="fl">&#10003; '+esc(S.FILED)+'</span>'}
+function bubbles(list,meIs){return list.map(function(m){
+ if(m.sy)return '<div class="b sy">'+esc(m.t)+'</div>';
+ var me=m.who===meIs;
+ return '<div class="b'+(me?' me':'')+'">'+(m.item?item(m.item):esc(m.t))+(m.at?'<small>'+esc(m.at)+'</small>':'')+(m.filed?'<span class="fl">&#10003; '+esc(m.filed)+'</span>':'')+'</div>'}).join('')}
+function paintTalk(){var direct=ST.k>=S.DIRECT,list=th==='g'&&direct?S.gloriaTony(ST.k):S.tonyCedric(ST.k,sent());
+ var h='<div class="day">Today</div>'+bubbles(list.concat(extra[th]),'t'),p=$('talk');p.innerHTML=h;p.scrollTop=p.scrollHeight}
+function paintHead(){var g=th==='g';
+ $('hav').innerHTML=g?'<span class="av">GG</span>':CED;$('hnm').textContent=g?'Gloria Grant':'Cedric Moore';
+ $('hsub').textContent=g?'Homeowner · Cedric sees this chat':'Public adjuster · FL lic. W000000';
+ $('msg').placeholder=g?'Message Gloria':'Message Cedric';
+ [].forEach.call(document.querySelectorAll('#thr button'),function(b){b.classList.toggle('on',b.dataset.th===th)})}
+function paintLip(){var k=ST.k,s=sent();[].forEach.call(document.querySelectorAll('#lip button'),function(b){var t=b.dataset.tool;b.classList.toggle('go',k===S.SEND&&th==='c'&&S.ORDER.indexOf(t)>=0&&s.indexOf(t)<0)})}
+function paintBinder(){var s=sent();
+ var facts=[['Homeowner','Gloria Grant'],['Claim','Wind · CL-0417-22'],['Address',S.ADDR,1],['Damage','Roof and ceiling, wind'],['Insurance adjuster visit','Fri 1:00 PM']];
+ var h='<div class="fx" style="padding-right:36px">'+facts.map(function(r){return '<div'+(r[2]?' class="w"':'')+'><span>'+esc(r[0])+'</span><div>'+esc(r[1])+'</div></div>'}).join('')+'</div>';
+ h+='<h2>What Cedric needs</h2>'+S.ASKS.map(function(a){var ok=s.indexOf(a[0])>=0;return '<div class="it'+(ok?' ok':'')+'"><span><i class="ck">'+(ok?'&#10003;':'')+'</i>'+esc(a[1])+'</span>'+(ok?'<time>Sent</time>':'')+'</div>'}).join('');
+ h+='<h2>Filed to the claim</h2>'+(s.length?s.map(function(x){return '<div class="it"><span>'+esc(S.ITEMS[x].label)+'</span><time>Today</time></div>'}).join(''):'<div class="none">Nothing yet. Use the buttons under the chat.</div>');
+ h+='<h2>Your adjuster</h2><div class="it"><span>Cedric Moore · Florida public adjuster · license W000000 (sample)</span></div>';
+ h+='<div class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>You see this one claim only. Everything you send goes into it, and Cedric sees all of it. Gloria’s policy, payments and other claims stay with Cedric.</span></div>';
+ $('inside').innerHTML=h}
+function show(on){open=on;$('binder').classList.toggle('open',on);$('scrim').hidden=!on;$('grab').setAttribute('aria-expanded',String(on));if(on)paintBinder()}
+function paint(){paintHead();paintTalk();paintLip();if(open)paintBinder();$('thr').hidden=ST.k<S.DIRECT}
+
+/* ---------- one state at a time, set by the viewer */
+window.ph={set:function(s){var was=ST.k;ST=s;var k=s.k;
+ if(k!==was){extra={c:[],g:[]};th=k>=S.DIRECT?'g':'c';$('kinds').hidden=true;$('call').hidden=true;say('');clearTimeout(recT);
+  [].forEach.call(document.querySelectorAll('#lip button'),function(b){b.classList.remove('on')})}
+ var lock=k<S.CARD;$('lock').hidden=!lock;$('card').hidden=k!==S.CARD;$('bind').hidden=k<S.OPEN;$('sbar').style.background=lock?'transparent':'#121417';if(k===S.CARD){$('card').scrollTop=0;var vt=document.querySelector('.vt');if(vt)vt.remove()}
+ $('ntf').hidden=k!==S.PICKED;$('lkw').textContent=k===S.PICKED?'A text just came in, the moment Gloria picked. Tap it.':'Tony is up on another roof. Nothing yet.';
+ if(k>=S.OPEN){show(k===S.JOB);paint()}},
+ toast:toast};
+
+/* ---------- taps */
+function tool(t){var k=ST.k;
+ if(t==='ask'){toast('Esther answers questions about how this binder works, any time.');return}
+ if(t==='clip'){if(k===S.SEND)toast('Attach sends any file from the phone. Here, try the camera, the microphone and the scanner.');else hint();return}
+ if(k!==S.SEND||th!=='c'){hint();return}
+ if(sent().indexOf(t)>=0){toast('Already sent. Try another button.');return}
+ if(t==='cam'){toast('Three photos from the back slope');tell('sent',t);return}
+ if(t==='scan'){var kd=$('kinds');kd.hidden=!kd.hidden;return}
+ if(t==='mic'){var b=document.querySelector('[data-tool=mic]');if(b.classList.contains('on'))return;b.classList.add('on');var n=0;say('Recording 0:00');
+  recT=setInterval(function(){n++;say('Recording 0:0'+n);if(n>=3){clearInterval(recT);b.classList.remove('on');say('');tell('sent','mic')}},450)}}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ev],[data-tool],[data-kind],[data-th],#send');if(!t){if(e.target.closest&&e.target.closest('#lock,#card'))hint();return}
+ if(t.dataset.tool)return tool(t.dataset.tool);
+ if(t.dataset.kind){$('kinds').hidden=true;if(t.dataset.kind==='Estimate'){toast('Estimate scanned, 3 pages');tell('sent','scan')}else toast('In this mock-up, tap Estimate.');return}
+ if(t.dataset.th){th=t.dataset.th;paint();return}
+ if(t.id==='send'){var v=$('msg').value.trim();if(!v){toast('Type a message first.');return}$('msg').value='';extra[th].push({who:'t',t:v,at:'now',filed:S.FILED});paintTalk();return}
+ var ev=t.dataset.ev;
+ if(ev==='grab'){show(!open);tell(open?'grab':'push');return}
+ if(ev==='push'){show(false);tell('push');return}
+ if(ev==='callGlo'||ev==='callCed'){var gg=ev==='callGlo';$('cav').innerHTML=gg?'<span class="av">GG</span>':'<img src="/assets/cedric-headshot.jpg" alt="">';$('cnm').textContent=gg?'Gloria Grant':'Cedric Moore';$('ckind').textContent='Calling\u2026';$('call').hidden=false;return}
+ if(ev==='intro'){var iv=$('intro');if(!iv.querySelector('.vt')){var c=document.createElement('span');c.className='vt';c.textContent='\u201c'+S.INTRO+'\u201d';iv.appendChild(c)}else iv.querySelector('.vt').remove();return}
+ if(ev==='toon'){toast('The cartoon shows the binder in one minute: chat with Cedric, send photos, voice notes and scans, everything files to the claim.');return}
+ if(ev==='openBinder'){tell('openBinder');return}
+ if(ev==='call'||ev==='video'){var g=th==='g';$('cav').innerHTML=g?'<span class="av">GG</span>':'<img src="/assets/cedric-headshot.jpg" alt="">';$('cnm').textContent=g?'Gloria Grant':'Cedric Moore';$('ckind').textContent=(ev==='video'?'Video call':'Calling')+'…';$('call').hidden=false;return}
+ if(ev==='hang'){$('call').hidden=true;return}
+ if(ev==='tapNote'){tell('tapNote');return}
+ hint()});
+$('msg').addEventListener('keydown',function(e){if(e.key==='Enter')$('send').click()});
+tell('ready');
+})();
+</script>
+</body>
+</html>

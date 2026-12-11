@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Gloria's phone inside the contractor binder mock-up (/scratch/contractor/). Sample only: nothing is sent or saved.
+     Her chat and claim binder are the real homeowner binder page (/binder/?c=sample) with this story's sample put in,
+     the same way the hand-off viewer does it. Her three roofers use the binder's own contractor-card markup.
+     Drawn here (not in her binder yet): the two chat buttons, Cedric / Tony, once Cedric lets them talk directly. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gloria's phone</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#F2F5F7;-webkit-font-smoothing:antialiased}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column}
+.sbar{flex:none;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:600 14px/1 -apple-system,Inter,sans-serif;color:#fff;background:#121417}
+.sbar i{display:inline-flex;gap:5px;align-items:center}
+#bfr{flex:1;min-height:0;width:100%;border:0;background:#000;display:block}
+#toast{position:absolute;left:12px;right:12px;bottom:84px;z-index:50;background:rgba(20,22,26,.96);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
+</style>
+</head>
+<body>
+<div class="ph">
+ <div class="sbar"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.5" y="2.5" width="17" height="7" rx="1.5" fill="currentColor"/><path d="M24.5 4v4" stroke-width="2"/></svg></i></div>
+ <iframe id="bfr" title="Gloria's chat and claim binder" src="about:blank"></iframe>
+ <div id="toast" hidden></div>
+</div>
+<script src="story.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},S=window.CTS,ST={k:-1,taps:[]},bw=null,bReady=false,bq=[],th='c',CED=null;
+function tell(ev,x){try{parent.postMessage({cx:'glo',ev:ev,x:x||null},location.origin)}catch(e){}}
+function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},2600)}
+function hint(){toast('In this mock-up, tap Next below the phones.')}
+function iso(daysAgo,h,m){var d=new Date();d.setDate(d.getDate()-daysAgo);d.setHours(h,m,0,0);return d.toISOString()}
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+
+/* ---------- the real binder page */
+var bStarted=false;function bLoad(){if(bStarted)return;bStarted=true;var f=$('bfr');f.src='/binder/?c=sample';f.addEventListener('load',function(){var n=0,iv=setInterval(function(){var w;try{w=f.contentWindow}catch(e){}if((w&&w.ctBinderSample)||++n>80){clearInterval(iv);bw=w;bReady=!!(w&&w.ctBinderSample);if(bReady)hook(w);var q=bq;bq=[];q.forEach(function(fn){fn()})}},100)})}
+function withB(fn){if(bReady)fn();else{bq.push(fn);bLoad()}}
+
+/* her three roofers, drawn with the binder's own contractor-card markup (binder/index.html ctrLoad) */
+var ROOF=[{ref:'bay',name:'Bayline Roofing',trade:'Roofing',city:'Jacksonville',label:'Cedric’s pick',phone:'(904) 555-0131'},{ref:'tide',name:'Tidewater Roof & Tarp',trade:'Roofing',city:'Jacksonville'},{ref:'marsh',name:'Marsh Point Roofing',trade:'Roofing',city:'Orlando'}];
+function ctrHtml(picked){var h='<div style="font:800 13px Inter;margin:12px 0 4px">Contractors for roofing</div><p style="font-size:13px;margin:0 0 8px;opacity:.75">Cedric suggests these. You choose.</p>';
+ h+=ROOF.map(function(c){var tapped=picked&&c.ref==='bay';return '<div style="border:1px solid '+(tapped?'#0F766E':'rgba(0,0,0,.12)')+';border-radius:12px;padding:10px;margin-bottom:8px'+(picked&&!tapped?';opacity:.55':'')+'"><b>'+esc(c.name)+'</b><div style="font-size:13px;opacity:.75">'+esc([c.trade,c.city].join(' · '))+(c.label?' · '+esc(c.label):'')+'</div>'+
+  (tapped?'<div style="font-size:13px;margin-top:6px;font-weight:700;color:#0F766E">&#10003; You picked this one. Tony Reyes will reach you. <a href="tel:9045550131">'+esc(c.phone)+'</a></div>':picked?'':'<div style="display:flex;gap:6px;margin-top:8px"><button type="button" data-ctrpick="'+c.ref+'">I pick this one</button><button type="button" data-ctrpass="'+c.ref+'">Not this one</button></div>')+'</div>'}).join('');
+ return h+(picked?'':'<details style="margin-top:4px"><summary style="font-size:13px;cursor:pointer">I have my own contractor</summary><input id="ctrown" placeholder="Name or company" style="width:100%;margin-top:6px"><button type="button" data-ctrown style="margin-top:6px">Save</button></details>')}
+
+/* the chat buttons: Cedric / Tony (new) */
+function hook(w){var d=w.document,st=d.createElement('style');
+ st.textContent='#cthr{flex:none;display:flex;gap:4px;padding:4px 8px;background:#0B0C0E;border-bottom:1px solid rgba(255,255,255,.12)}#cthr button{flex:1 1 0;min-width:0;height:40px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#D6DEE4;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:6px}#cthr button.on{background:rgba(45,212,191,.22);border-color:rgba(94,234,212,.6);color:#fff}#cthr img,#cthr i{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;font:700 10px/22px Inter;font-style:normal;background:#4A3A12;color:#F5A524;text-align:center}';
+ d.head.appendChild(st);
+ var nav=d.createElement('nav');nav.id='cthr';nav.hidden=true;nav.setAttribute('aria-label','Chats on this claim');
+ nav.innerHTML='<button type="button" data-th="c"><img src="/assets/cedric-headshot.jpg" alt="">Cedric · adjuster</button><button type="button" data-th="t"><i>TR</i>Tony · Bayline Roofing</button>';
+ var g=d.getElementById('grab');g.parentNode.insertBefore(nav,g);
+ /* in this mock-up only the story's taps work; the rest point to Next */
+ d.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+  var b=t.closest('[data-th]');if(b){e.preventDefault();e.stopPropagation();th=b.getAttribute('data-th');paintBinder();return}
+  var p=t.closest('[data-ctrpick]');if(p){e.preventDefault();e.stopPropagation();if(ST.k===S.OFFER&&p.getAttribute('data-ctrpick')==='bay')tell('pick');else if(ST.k===S.OFFER)toast('In this mock-up, pick Bayline Roofing.');else hint();return}
+  if(t.closest('#grab,#push,#scrim,#tabs,#msg,#call,#vcall'))return;
+  if(t.closest('button,a,summary,input,label')){e.preventDefault();e.stopPropagation();hint()}},true)}
+
+function paintBinder(){withB(function(){var w=bw,B=w.ctBinderSample.data(),D=B.D,SS=B.S,CL=B.CL,k=ST.k,d=w.document,direct=k>=S.DIRECT;
+ if(!direct)th='c';
+ CL.sample={title:'Wind',carrier:'Citizens',number:'CL-0417-22',loss_date:'Jan 9',stands:k<S.PICKED?'Pick a roofer for the tarp. The insurance adjuster comes Friday at 1.':'Bayline Roofing is putting the tarp on. The insurance adjuster comes Friday at 1.'};
+ CL['sample-kit']={title:'Kitchen',carrier:'Citizens',number:'CL-0417-23',loss_date:'Jan 9',stands:'Moisture readings next.'};
+ CL['sample-ac']={title:'HVAC',carrier:'Citizens',number:'CL-0417-24',loss_date:'Jan 9',stands:'HVAC tech report requested.'};
+ if(!CED)CED=D.adjuster;
+ D.name='Gloria';D.photos=[{id:'p1',at:iso(3,16,5),who:'homeowner',url:'/assets/claimphotos/ceiling.jpg'}];D.letters=[{id:'l1',at:iso(30,10,0),who:'adjuster',url:'/free/app/sample-doc.html'}];
+ D.requests=[];D.request=null;D.calls=[];D.voice_notes=[];D.items=[{room:'Bedroom',item:'Ceiling drywall',notes:'Stained near the window',at:iso(3,16,0)}];
+ var msgs;
+ if(th==='t'){D.adjuster={name:'Tony Reyes',first:'Tony · Bayline Roofing',phone:'9045550131',slug:CED.slug,photo:''};
+  msgs=S.gloriaTony(k).map(function(m){return m.sy?{who:'system',kind:'event',text:m.t,at:iso(0,11,0)}:{who:m.who==='g'?'homeowner':'adjuster',kind:'msg',text:m.t,at:iso(0,11,m.who==='g'?9:5)}})}
+ else{D.adjuster=CED;
+  msgs=[{who:'adjuster',kind:'msg',text:'Gloria, the insurance adjuster is coming Friday at 1 to look at all three claims.',at:iso(1,15,20)},
+   {who:'homeowner',kind:'msg',text:'Thank you. Water came in again last night by the bedroom window.',at:iso(1,19,2)},
+   {who:'adjuster',kind:'msg',text:'Gloria, I need a roofer to put a tarp on the roof. Pull down your claim binder and pick one of three roofers, or choose your own.',at:iso(0,9,30)}];
+  if(k>=S.PICKED)msgs.push({who:'system',kind:'event',text:'You picked Bayline Roofing. Only they got your number and address.',at:iso(0,9,42)});
+  if(direct)msgs.push({who:'system',kind:'event',text:'Cedric let you and Tony from Bayline Roofing talk directly. Cedric sees that chat too.',at:iso(0,11,0)})}
+ D.timeline=msgs.map(function(m,i){m.id=i+1;return m});
+ SS.scans=[{id:'l1',label:'Letter of representation, signed',state:'done'}];SS.stories=[];SS.permission={on:true,text:'Cedric may share my story with my name and address taken out.'};
+ var nav=d.getElementById('cthr');if(nav){nav.hidden=!direct;[].forEach.call(nav.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-th')===th)})}
+ var cb=d.getElementById('cbk');if(cb)cb.style.display=th==='t'?'none':'';
+ var cc=d.getElementById('ctrc');if(cc)cc.innerHTML=ctrHtml(k>=S.PICKED);
+ w.ctBinderSample.redraw().then(function(){var t=d.getElementById('talk');if(t)t.scrollTop=t.scrollHeight;if(ST._open!==undefined){w.ctBinderSample.open(ST._open);delete ST._open}})})}
+
+window.ph={set:function(s){var was=ST.k;ST=s;if(s.k!==was){th=s.k>=S.DIRECT?'t':'c';ST._open=s.k<=S.PICKED}paintBinder()},toast:toast};
+bLoad();
+tell('ready');
+})();
+</script>
+</body>
+</html>
