@@ -1320,8 +1320,8 @@ html.look-on #ez,html.look-on .stb{display:none!important}
 .tx{position:absolute;top:4px;right:4px;z-index:3;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#262626;color:#C9D1DC;border:0;cursor:pointer}
 .tx:hover{color:#fff;background:rgba(255,255,255,.16)}
 .tch{margin-right:46px}
-.tour.off .tx,.tour.off .tpb,.tour.off .tch,.tour.off .tbx,.tour.off .tnv{display:none!important}
-.tour.off .trs{display:flex!important}
+.tour.off .tx{display:none!important}
+.tour.off .trs{display:none!important}
 html.tour-free .apif iframe{pointer-events:auto!important}
 .trs{align-items:center;gap:10px;padding:10px 12px;flex-wrap:wrap}
 .trs .trg{margin:0!important;min-height:44px}
@@ -1564,7 +1564,10 @@ function tReset(d){var w=aw();if(!d||!w)return;var vh=w.innerHeight;
  /* the Seeds list (or the teaser strangers see) closes when the tour moves on */
  [].slice.call(d.querySelectorAll(".ctsd [data-sdx],#ctveil .vx")).slice(0,2).forEach(function(x){try{x.click()}catch(y){}});[].forEach.call(d.querySelectorAll(".ctsd,#ctveil"),function(e){e.remove()});
  ["#shX","#arX"].forEach(function(s){var e=d.querySelector(s);if(inview(e))try{e.click()}catch(x){}});
- try{w.__ct.tab("home")}catch(x){}try{w.scrollTo(0,0)}catch(x){}}
+ /* Dec 11: any sheet the visitor opened themselves (Build my site, Save to home screen, any half sheet) closes too, so the tour always starts from Home */
+ [].slice.call(d.querySelectorAll('.sbx,[data-a="x"],[role=dialog] [aria-label="Close"],[role=dialog] [aria-label="Close this"]')).filter(function(e){return e.getBoundingClientRect().width>2}).forEach(function(x){try{x.click()}catch(y){}});
+ [].forEach.call(d.querySelectorAll(".ssh"),function(e){if(e.getBoundingClientRect().height>2)try{e.dispatchEvent(new MouseEvent("click",{bubbles:true}))}catch(y){}});
+ try{w.__ct.tab("home")}catch(x){}try{w.__ct.go&&w.__ct.go("home")}catch(x){}try{w.scrollTo(0,0)}catch(x){}}
 function tEnter(sc,tok,done){var d=tdoc();if(!d){done();return}tReset(d);tScene=null;var A=(SCN[sc]||[]).slice(),k=0;
  (function nx(){if(tok!==tTok)return;if(k>=A.length){tScene=sc;done();return}var a=A[k++];setTimeout(function(){if(tok!==tTok)return;tTap(tdoc(),a);nx()},k===1?260:420)})()}
 function tPrep(){var d=tdoc();if(!d)return null;var r=d.getElementById("v9tring");if(r)return r;
@@ -1573,8 +1576,20 @@ function tPrep(){var d=tdoc();if(!d)return null;var r=d.getElementById("v9tring"
 function tScroll(el){var w=aw();if(!w||!el)return;if(w.getComputedStyle(el).position==="fixed"||el.closest("#gnav"))return;var sc=el.parentElement;while(sc&&sc!==w.document.body){var o=w.getComputedStyle(sc).overflowY;if((o==="auto"||o==="scroll")&&sc.scrollHeight>sc.clientHeight+4)break;sc=sc.parentElement}
  if(!sc||sc===w.document.body){var b=el.getBoundingClientRect();if(b.top<60||b.bottom>w.innerHeight-70)w.scrollTo({top:w.scrollY+b.top-Math.max(60,(w.innerHeight-b.height)/2),behavior:BEH});return}
  var r=el.getBoundingClientRect(),sr=sc.getBoundingClientRect(),top=sc.scrollTop+(r.top-sr.top)-Math.max(8,(sc.clientHeight-r.height)/2);sc.scrollTo({top:Math.max(0,top),behavior:BEH})}
-function tFollow(){cancelAnimationFrame(tRaf);if(!tOn||tExited)return;(function f(){tRaf=requestAnimationFrame(f);if(!tRing||!tRing.isConnected){tRing=tPrep();if(!tRing)return}var ao=H.classList.contains("app-open"),w=aw();try{w.document.documentElement.classList.toggle("v9tour",!ao)}catch(x){}if(ao||!TS[ti].ring){tRing.style.display="none";return}var r=rects(tEls(ti));if(!r){tRing.style.display="none";return}
+function tFollow(){cancelAnimationFrame(tRaf);if(!tOn||tExited)return;(function f(){tRaf=requestAnimationFrame(f);if(!tRing||!tRing.isConnected){tRing=tPrep();if(!tRing)return}var ao=H.classList.contains("app-open"),w=aw();try{w.document.documentElement.classList.toggle("v9tour",!ao)}catch(x){}if(ao||!TS[ti].ring){tRing.style.display="none";return}var L0=tEls(ti),r=rects(L0);if(!r){tRing.style.display="none";return}
+ if(tCover(w,L0,r)){tRing.style.display="none";return}
  var p=5,W=w.innerWidth,Hh=w.innerHeight,L=Math.max(3,r.l-p),T=Math.max(3,r.t-p),R=Math.min(W-3,r.r+p),B=Math.min(Hh-3,r.b+p);if(B-T<12||R-L<12){tRing.style.display="none";return}tRing.style.display="block";tRing.style.left=L+"px";tRing.style.top=T+"px";tRing.style.width=(R-L)+"px";tRing.style.height=(B-T)+"px";var bd=tRing.firstChild;bd.style.left=L<16?"6px":"-14px";bd.style.top=T<16?"6px":"-14px"})()}
+/* Dec 11 (Ezekiel): the tour must know what screen the phone is on. If the part it rings is covered (a sheet the visitor opened, the wrong tab),
+   it hides the ring, closes what's open and opens the right screen; if that fails, it reloads the phone once. Never rings the wrong thing. */
+var tCv=0,tFixed={},tReloaded=false;
+function tCover(w,L0,r){var d=w.document,cx=Math.max(4,Math.min(w.innerWidth-4,(r.l+r.r)/2)),cy=Math.max(4,Math.min(w.innerHeight-4,(r.t+r.b)/2)),A,h=null;try{A=d.elementsFromPoint(cx,cy)}catch(x){return false}
+ /* see-through tap catchers (empty, no paint) don't count as covering */
+ for(var k=0;k<A.length;k++){var e=A[k],cs=w.getComputedStyle(e);if(e.id==="v9tring"||e.id==="tapgo")continue;if(!e.children.length&&!e.textContent.trim()&&/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)&&cs.backgroundImage==="none"&&cs.backdropFilter==="none")continue;h=e;break}
+ var ok=!h||L0.some(function(e){return e===h||e.contains(h)||h.contains(e)});if(ok){tCv=0;return false}
+ if(++tCv<24)return true;tCv=0;
+ if(!tFixed[ti]){tFixed[ti]=1;tScene=null;tShow(ti,1,true);return true}
+ if(!tReloaded){tReloaded=true;var f=document.querySelector(".apif iframe");if(f){tReady=false;tScene=null;try{f.contentWindow.location.reload()}catch(x){f.src=f.src}}return true}
+ return false}
 /* the voice: one file per step, Ezekiel's voice; silent until the visitor has tapped the tour, and when a file isn't there yet */
 var tAu=new Audio(),tSnd=true;try{tSnd=localStorage.getItem("ct_tour_snd")!=="0"}catch(x){}tAu.preload="none";tAu.addEventListener("error",function(){});
 function tStop(){try{if(!tAu.paused)tAu.pause()}catch(x){}}
@@ -1583,7 +1598,7 @@ function tPlay(){tStop();var S=TS[ti];if(tExited||!tSnd||!tHeard||!tOn||!S||!S.a
 function tSndUI(){tsn.setAttribute("aria-pressed",tSnd?"true":"false");tsn.setAttribute("aria-label",tSnd?"Voice on. Tap to mute":"Voice off. Tap to hear it");tsn.classList.toggle("off",!tSnd)}
 tsn.addEventListener("click",function(){tHeard=true;tSnd=!tSnd;try{localStorage.setItem("ct_tour_snd",tSnd?"1":"0")}catch(x){}tSndUI();if(tSnd)tPlay();else tStop()});tSndUI();
 /* chapters: small chips so the depth is visible without tapping ninety times */
-function tBuildChips(){tch.innerHTML="";tChips=[];var seen={};TS.forEach(function(S,i){if(!S.chapter||seen[S.chapter])return;seen[S.chapter]=1;var b=document.createElement("button");b.type="button";b.textContent=S.chapter;b.dataset.i=i;b.dataset.ch=S.chapter;if(S.glow)b.classList.add("gold");b.addEventListener("click",function(){tHeard=true;tShow(i,1)});tch.appendChild(b);tChips.push(b)});tch.hidden=!tChips.length}
+function tBuildChips(){tch.innerHTML="";tChips=[];var seen={};TS.forEach(function(S,i){if(!S.chapter||seen[S.chapter])return;seen[S.chapter]=1;var b=document.createElement("button");b.type="button";b.textContent=S.chapter;b.dataset.i=i;b.dataset.ch=S.chapter;if(S.glow)b.classList.add("gold");b.addEventListener("click",function(){tHeard=true;if(tExited)tResume(i);else tShow(i,1)});tch.appendChild(b);tChips.push(b)});tch.hidden=!tChips.length}
 function tChipOn(){var on=null,ch=TS[ti]&&TS[ti].chapter;tChips.forEach(function(b){if(b.dataset.ch===ch)on=b});tChips.forEach(function(b){var a=b===on;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"step":"false")});if(on&&tch.scrollWidth>tch.clientWidth){var l=on.offsetLeft-(tch.clientWidth-on.offsetWidth)/2;tch.scrollTo({left:Math.max(0,l),behavior:BEH})}}
 function tText(i){var S=TS[i];tti.textContent=S.title;tbd.textContent=" "+S.read;tq.textContent=S.ask||"";tq.parentNode.hidden=!S.ask;tgo.hidden=!!S.ring;
  tnn.textContent=(i+1)+" of "+TS.length;tpb.style.width=((i+1)/TS.length*100).toFixed(2)+"%";
@@ -1595,7 +1610,7 @@ function tShow(i,dir,quiet,hops){i=Math.max(0,Math.min(TS.length-1,i));ti=i;if(t
   /* this build doesn't show that part: skip it, the way the visitor was going */
   hops=(hops||0)+1;if(hops>6)return;var j=i+(dir<0?-1:1);if(j>=0&&j<TS.length)tShow(j,dir,quiet,hops)})()}
  if(tScene===S.scene&&tEls(i).length)go();else tEnter(S.scene,tok,go)}
-function tStep(dir){tHeard=true;if(dir>0&&ti>=TS.length-1){tShow(0,1);return}tShow(ti+dir,dir)}
+function tStep(dir){tHeard=true;if(tExited){var j=ti+dir;if(j>=TS.length)j=0;tResume(Math.max(0,j));return}if(dir>0&&ti>=TS.length-1){tShow(0,1);return}tShow(ti+dir,dir)}
 tbk.addEventListener("click",function(){tStep(-1)});tnx.addEventListener("click",function(){tStep(1)});
 TB.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();tStep(1)}else if(e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();tStep(-1)}});
 document.addEventListener("keydown",function(e){if(!tOn||tExited||!H.classList.contains("tour-on")||H.classList.contains("app-open")||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tg=t&&t.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;
@@ -1608,8 +1623,8 @@ var txb=$(".tx",TB),trs=$(".trs",TB),trg=$(".trg",TB),trz=$(".trz",TB);
 function tExit(){if(tExited)return;tExited=true;tTok++;tStop();cancelAnimationFrame(tRaf);if(tRing)tRing.style.display="none";var d=tdoc();try{d&&d.documentElement.classList.remove("v9tour")}catch(x){}try{tReset(d)}catch(x){}tScene=null;
  /* the phone's own "tap to start" catcher would eat their first tap: it goes, so the first tap lands where they tapped */
  try{var tg=d&&d.getElementById("tapgo");if(tg){tg.remove();aw().__ctTapped=1}}catch(x){}
- TB.classList.add("off");TB.classList.remove("gold");H.classList.add("tour-free");trs.hidden=false;fit();setTimeout(function(){trg.focus({preventScroll:true})},30)}
-function tResume(i){tExited=false;tHeard=true;TB.classList.remove("off");H.classList.remove("tour-free");trs.hidden=true;fit();tScene=null;tShow(i,1);if(tOn)tFollow();setTimeout(function(){tnx.focus({preventScroll:true})},30)}
+ TB.classList.add("off");TB.classList.remove("gold");H.classList.add("tour-free");fit();setTimeout(function(){tnx.focus({preventScroll:true})},30)}
+function tResume(i){tExited=false;tHeard=true;tFixed={};tCv=0;TB.classList.remove("off");H.classList.remove("tour-free");trs.hidden=true;fit();tScene=null;tShow(i,1);if(tOn)tFollow();setTimeout(function(){tnx.focus({preventScroll:true})},30)}
 txb.addEventListener("click",tExit);trg.addEventListener("click",function(){tResume(ti)});trz.addEventListener("click",function(){tResume(0)});
 window.ctTourExit=tExit;
 window.ctTourReady=function(){tReady=true;tRing=tPrep();tScene=null;tShow(ti,1,true);if(tOn)tFollow()};

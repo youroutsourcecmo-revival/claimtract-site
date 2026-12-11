@@ -46,7 +46,8 @@
     var m = me(), lic = m && m.license, logo = !!window.__logo || !!(m && (m.logo || (m.profile && (m.profile.logo || m.profile.logo_url))));
     var vids = SLOTS.filter(function (x) { return vidDone(x.k); }).length, R = real();
     var area = pf('ar') || (m && m.profile && (m.profile.service_area || m.profile.city)) || '';
-    return [
+    var HOME = (window.ctInstall && window.ctInstall.isSaved && !window.ctInstall.isSaved()) ? [{ id: 'home', t: 'Save ClaimTract to your home screen', d: 'Job one · it opens like any app, one tap away', ok: false, fn: 'install' }] : [];
+    return HOME.concat([
       siteItem(),
       { id: 'google', t: 'Google account', d: (R && !(m && m.google)) ? 'Sign in with Google: your laptop login, Meet links and calendar' : 'Signed in · your laptop login, Meet links and calendar', ok: R ? !!(m && m.google) : true, go: 'edit' },
       { id: 'photo', t: 'Your photo', d: hasPhoto() ? 'On your website, cards and QR' : 'Homeowners want to see who is coming', ok: hasPhoto() },
@@ -63,7 +64,7 @@
       { id: 'links', opt: 1, t: 'Your link buttons', d: tdone('links', function () { return anyKey(/^lu[0-4]$/); }) ? 'Your buttons are on your website' : 'Optional · reviews, a guide, a booking page', ok: tdone('links', function () { return anyKey(/^lu[0-4]$/); }), task: 'links' },
       { id: 'found', t: 'Get found on Google', d: gfDone() + ' of 5 steps', ok: gfDone() >= 5, go: 'found' },
       { id: 'asst', t: 'Your assistant', d: 'Pick her look and name', ok: true, go: 'asst' }
-    ];
+    ]);
   }
   var open = null, rec = null;
 
@@ -101,6 +102,7 @@
   window.__ctSetup = { items: items, refresh: function () { refresh(); }, open: function (id) { open = id; C.go('setup'); } };
   function act(id) {
     var it = items().filter(function (x) { return x.id === id; })[0]; if (!it) return;
+    if (it.fn === 'install') { if (window.ctInstall && window.ctInstall.open) window.ctInstall.open('Do this first. Once ClaimTract is on your home screen it opens full screen like any app, and it\'s one tap away when a homeowner calls.'); return; }
     if (it.fn === 'build') { if (window.ctSiteBuild) window.ctSiteBuild.open(); return; }
     if (it.task) {
       if (typeof window.ctDayTask !== 'function') { toast('One moment', 'Try again in a second.'); return; }

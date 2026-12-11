@@ -41,8 +41,9 @@
   }
 
   var root = null;
-  function close() { if (root) { root.style.opacity = '0'; var r = root; setTimeout(function () { r.remove(); }, 220); root = null; } }
+  function close() { try { window.__ctSetup && window.__ctSetup.refresh && setTimeout(window.__ctSetup.refresh, 250); } catch (e) {} if (root) { root.style.opacity = '0'; var r = root; setTimeout(function () { r.remove(); }, 220); root = null; } }
 
+  var EST = '';
   function build() {
     var title = ds.title || 'Add ClaimTract to your home screen';
     var sub = ds.sub || 'ClaimTract works like an app. Add it to your home screen to open it full screen, one tap away.';
@@ -62,7 +63,7 @@
           '<b style="font-size:clamp(17px,4.8vw,20px);font-weight:600;color:#1C1C1E;line-height:1.25">' + title + '</b>' +
           '<button type="button" data-a="x" style="flex:none;border:0;background:none;color:#2F7BF6;font:inherit;font-size:17px;padding:6px 0 6px 8px;cursor:pointer">Cancel</button>' +
         '</div>' +
-        '<div style="padding:14px 18px 6px;font-size:clamp(14px,4vw,16px);line-height:1.45;color:#6B6F76;border-bottom:1px solid rgba(60,60,67,.12);margin:0 0 4px">' + sub + '</div>' +
+        (EST ? '<div style="display:flex;gap:10px;align-items:flex-start;margin:12px 14px 4px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)"><img src="/assets/esther-face.png" alt="" style="width:32px;height:32px;border-radius:50%;flex:none"><span style="font-size:clamp(14px,3.9vw,15px);line-height:1.42;color:#1C1C1E">' + EST + '</span></div>' : '<div style="padding:14px 18px 6px;font-size:clamp(14px,4vw,16px);line-height:1.45;color:#6B6F76;border-bottom:1px solid rgba(60,60,67,.12);margin:0 0 4px">' + sub + '</div>') +
         '<div style="padding:4px 18px 10px">' + body + '</div>' +
         '<button type="button" data-a="done" style="display:block;margin:0 auto 12px;border:0;background:none;color:#8A8E95;font:inherit;font-size:13px;padding:6px 10px;cursor:pointer">I already saved it</button>' +
       '</div>';
@@ -87,6 +88,9 @@
       if (!FORCE && !isIOS && !isAndroid) return; // phones only
       build();
     },
+    /* Finish your setup, job one (Ezekiel Dec 11): opens on any device, with Esther's note on top */
+    open: function (esther) { if (root) return; EST = esther || ''; build(); },
+    isSaved: function () { return saved(); },
     soon: function (ms) { setTimeout(function () { window.ctInstall.show(); }, ms || 6000); },
     reset: function () { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {} }
   };
