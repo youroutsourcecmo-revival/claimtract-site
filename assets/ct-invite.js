@@ -142,16 +142,16 @@ if(IREF){var tMax=0,tSent=0,tAt=0;setInterval(function(){var t=window.ctDeskTour
 var TOUR_N=94,MS={sent:[0,'Sent'],opened:[1,'Opened'],looked:[2,'Looked around'],trial:[3,'Started $1 trial'],paying:[4,'Paying']};
 function ago(d){return new Date(Date.now()-d*864e5).toISOString()}
 var SAMPLE=[{id:'s1',name:'Dana Ruiz',sent_at:ago(19),milestone:'paying'},{id:'s2',name:'Chris Lee',sent_at:ago(6),milestone:'trial'},{id:'s3',sent_at:ago(2),milestone:'looked',tour_max:41},{id:'s4',name:'Pat Owens',sent_at:ago(1),milestone:'opened'}];
-var INV=null,INVreq=false;
+var INV=null,INVreq=false,EARN='';
 function load(){if(INVreq)return;INVreq=true;if(!me()){INV=SAMPLE;paint();return}
- fetch('/api/invites',{credentials:'same-origin',headers:{'Accept':'application/json'}}).then(function(r){return r.ok?r.json():null}).then(function(j){var a=Array.isArray(j)?j:(j&&(j.invites||j.items))||[];INV=a.filter(function(x){return x&&MS[x.milestone]});paint()}).catch(function(){INV=[];paint()})}
+ fetch('/api/invites',{credentials:'same-origin',headers:{'Accept':'application/json'}}).then(function(r){return r.ok?r.json():null}).then(function(j){var a=Array.isArray(j)?j:(j&&(j.invites||j.items))||[];EARN=(j&&!Array.isArray(j)&&j.earning_label)||'';INV=a.filter(function(x){return x&&MS[x.milestone]});paint()}).catch(function(){INV=[];paint()})}
 function when(t){var d=new Date(t);if(isNaN(d))return '';return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
 function status(x){var m=MS[x.milestone]||MS.sent;return x.milestone==='looked'&&x.tour_max?m[1]+' \u00b7 '+Math.min(x.tour_max,TOUR_N)+' of '+TOUR_N:m[1]}
 function listHtml(){var a=INV||[],paid=a.filter(function(x){return x.milestone==='paying'}).length,pct=Math.min(100,paid/4*100),more=paid-4;
  var rows=a.length?a.slice().sort(function(p,q){return (MS[q.milestone][0]-MS[p.milestone][0])||(new Date(q.sent_at)-new Date(p.sent_at))}).map(function(x){var nm=x.name||'Someone',m=x.milestone,pay=m==='paying';
    return '<div class="ivr"><span class="iva'+(pay?' on':'')+'" aria-hidden="true">'+esc(nm.charAt(0).toUpperCase())+'</span><div class="ivt"><b>'+esc(nm)+'</b><small><em class="ivs ivs-'+m+'">'+esc(status(x))+'</em> \u00b7 '+esc(when(x.sent_at))+'</small></div>'+
     (pay?'<span class="ivok" aria-label="Counts toward your 4">\u2713</span>':'<button type="button" class="ivn" data-ivn="'+esc(x.id)+'">Nudge</button>')+'</div>'}).join(''):'<p class="ive">No one yet. Tap Share above and send ClaimTract to an adjuster you know.</p>';
- return '<div class="ivh"><b>People you invited</b><span>'+paid+' paying</span></div><div class="ivb'+(paid>=4?' full':'')+'" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="'+Math.min(paid,4)+'" aria-label="'+paid+' paying. 4 paying covers your seat"><i style="width:'+pct+'%"></i><u aria-hidden="true">4</u></div><small class="ivf">'+(paid<4?'4 paying covers your seat. '+(4-paid)+' to go.':more>0?'Your seat is covered. '+more+' more '+(more===1?'is':'are')+' earning you money.':'4 paying covers your seat. Yours is covered.')+'</small>'+rows}
+ return '<div class="ivh"><b>People you invited</b><span>'+paid+' paying</span></div><div class="ivb'+(paid>=4?' full':'')+'" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="'+Math.min(paid,4)+'" aria-label="'+paid+' paying. 4 paying covers your seat"><i style="width:'+pct+'%"></i><u aria-hidden="true">4</u></div><small class="ivf">'+(paid<4?'4 paying covers your seat. '+(4-paid)+' to go.':more>0?'Your seat is covered. '+more+' more '+(more===1?'is':'are')+' earning you money'+(EARN?' ('+esc(EARN)+')':'')+'.':'4 paying covers your seat. Yours is covered.')+'</small>'+rows}
 function paint(){var cs=document.querySelectorAll('.ctrf');for(var i=0;i<cs.length;i++){var c=cs[i],n=c.nextElementSibling;if(!n||!n.classList.contains('ctivt')){n=document.createElement('div');n.className='card ctivt';c.parentNode.insertBefore(n,c.nextSibling)}
   if(INV==null){load();n.innerHTML='<div class="ivh"><b>People you invited</b></div>';continue}var h=listHtml();if(n.__h!==h){n.__h=h;n.innerHTML=h}}}
 new MutationObserver(function(){if(document.querySelector('.ctrf'))paint()}).observe(document.documentElement,{childList:true,subtree:true});
@@ -169,6 +169,15 @@ var css2=document.createElement('style');css2.textContent=[
 '.ctivt .ivn{flex:none;min-height:36px;min-width:64px;padding:0 10px;border-radius:10px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font:800 12.5px Inter,system-ui;cursor:pointer}',
 '.ctivt .ivok{flex:none;width:36px;height:36px;display:grid;place-items:center;color:#30A46C;font:800 16px Inter}',
 '.ctivt .ive{margin:6px 0 2px;font-size:13px;color:var(--mu,#8A8F99)}'].join('');document.head.appendChild(css2);
+
+/* One referrals list (founder, Dec 11): the Referrals screen's "Who signed up" list and its earnings card ($75, cash or credit, Stripe payouts)
+   are gone; "People you invited" under the Home referrals card is the only list. Earnings show only inside its "earning you money" line,
+   and only when the server sends earning_label. Payouts come after launch. */
+function trimEarn(h){function cut(a,b){var i=h.indexOf(a);if(i<0)return;var j=b?h.indexOf(b,i):-1;if(b&&j<0)return;h=h.slice(0,i)+(b?h.slice(j):h.slice(i+a.length))}
+ cut('<div class="card" style="padding:14px 13px;text-align:center"><small style="color:#A9AEB7;font-size:11px">You earned this month','<div class="card" style="margin-top:10px;padding:11px 12px;border:1px solid #2c4a37');
+ cut('<p class="lb">Who signed up</p>','<div class="note gold">');
+ h=h.replace(/<small[^>]*>Stripe handles your bank details[^<]*<\/small>/,'');return h}
+(function tw(n){var C=window.__ct;if(C&&C.V&&C.V.earn){if(!C.V.earn.__iv){var o=C.V.earn;C.V.earn=function(){return trimEarn(o.apply(this,arguments))};C.V.earn.__iv=1}return}if(n<80)setTimeout(function(){tw(n+1)},150)})(0);
 
 /* Nudge: a ready text from the sharer, editable, then the phone's share sheet or copy */
 function nudgeText(x){var hi=x.name?'Hi '+x.name.split(/\s+/)[0]+', ':'';var t=x.milestone==='looked'?'Saw you looked around ClaimTract. Want me to show you how I use it?':x.milestone==='trial'?'How\'s your trial going? Happy to show you how I use it.':'Did you get a chance to look around ClaimTract?';
