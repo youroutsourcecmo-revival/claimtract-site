@@ -11,7 +11,14 @@
    503 (service off) or missing: the box hides and a plain line says Sophia will answer once the Pro account is set up; the pinned strip stays.
    Pinned strip: Pages waiting for your OK (the existing approval sheet), Your claims (the Claim Engine), Became an article (live pages).
    Voice notes and photos: there is no office upload endpoint yet, so both buttons say "Coming to the office tonight" (never a dead button).
-   Sample (the Cedric Moore phone, ?demo=1 or inside the /free frame): a short scripted conversation, marked SAMPLE. */
+   Sample (the Cedric Moore phone, ?demo=1 or inside the /free frame): a short scripted conversation, marked SAMPLE.
+   Dec 11 (founder): HARVEST listening mode, opened from a Seed of inspiration (window.ctSophiaOffice({seed})). The office opens with one
+   bubble from Sophia ("Tell me about your experience with this." + the seed title) and the listening wave in place of the message box.
+   The adjuster talks as long as they want; Done (or saying "I'm done") ends it. The phone turns speech into words (Web Speech); the words go
+   to Sophia through the same chat route with the seed: {message:'Seed of inspiration: "<title>"\n\n<words>', session, seed}. Over 1000
+   characters it goes in parts in the same session; only her last answer shows. X throws it away. No mic, or no speech-to-text on this
+   phone: the message box opens with the seed attached, so they can type it. Drafts still wait for the adjuster's OK (server side, unchanged).
+   Sample: the wave moves on its own, no mic is asked for, nothing is sent. */
 (function(){
 'use strict';
 function C(){return window.__ct||null}
@@ -57,6 +64,15 @@ var css=document.createElement('style');css.id='ctsc-css';css.textContent=
 '.ctsc-i.snd{background:#111;color:#fff}.ctsc-i.snd svg{fill:currentColor;stroke:none}.ctsc-i:disabled{opacity:.45}'+
 '.ctsc-f .snd,.ctsc-f.typing .mic{display:none}.ctsc-f.typing .snd{display:flex}'+
 'body:has(.view [data-ctsc]) .dlv-pop.mini{display:none!important}body:has(.view [data-ctsc]) #wr{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important}'+ /* same as an open Messages thread: the floating pop-out button would sit on the send button */
+/* Harvest: listening bar replaces the message box */
+'.ctsc-hv{display:flex;align-items:center;gap:6px;padding:6px 6px;padding-bottom:max(6px,env(safe-area-inset-bottom,0px));background:#F0F0F0;flex:none}.ctsc-hv[hidden]{display:none!important}'+
+'.ctsc-s[hidden]{display:none!important}.ctsc-hv .w{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;height:48px;background:#111;border-radius:24px;padding:0 12px;overflow:hidden}'+
+'.ctsc-hv canvas{display:block;width:100%;height:26px}'+
+'.ctsc-hv .w small{display:block;color:#bbb;font:500 11px/1.2 Inter,system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'.ctsc-hv .x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#fff;color:#333;font:400 24px/44px Inter,system-ui;cursor:pointer;padding:0}'+
+'.ctsc-hv .dn{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#F5A524;color:#111;font:800 14px Inter,system-ui;cursor:pointer}'+
+'.ctsc-b .sd{display:block;margin-top:5px;padding:6px 8px;border-left:3px solid #F5A524;background:#FFF8E6;border-radius:6px;font-weight:700;font-size:13px;line-height:1.35}'+
+'.ctsc-seedtag{display:flex;align-items:center;gap:6px;padding:4px 10px;background:#FFF8E6;border-top:1px solid #F0DDB0;font:600 12px/1.3 Inter,system-ui;color:#6B5A2E;flex:none}.ctsc-seedtag[hidden]{display:none!important}.ctsc-seedtag span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctsc-seedtag button{flex:none;width:32px;height:32px;border:0;background:none;font:400 20px/32px Inter;color:#6B5A2E;cursor:pointer;padding:0}'+
 '.ctsc-off{padding:12px 14px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px));background:#F0F0F0;color:#444;font-size:13px;line-height:1.4;text-align:center;border-top:1px solid #e5e5e5;flex:none}';
 document.head.appendChild(css);
 
@@ -105,6 +121,8 @@ window.ctSophiaChat=function(){
   '</div>'+
   '<div class="ctsc-m" role="log" aria-live="polite"></div>'+
   '<div class="ctsc-k" hidden>'+STARTERS.map(function(s){return '<button type="button" data-ctscst>'+s+'</button>'}).join('')+'</div>'+
+  '<div class="ctsc-seedtag" hidden><span data-ctscseedt></span><button type="button" data-ctscseedx aria-label="Remove the seed">&times;</button></div>'+
+  '<div class="ctsc-hv" hidden><button type="button" class="x" data-ctschvx aria-label="Stop and throw it away">&times;</button><div class="w"><canvas aria-hidden="true"></canvas><small data-ctschvs>Listening\u2026</small></div><button type="button" class="dn" data-ctschvdone>Done</button></div>'+
   '<form class="ctsc-f" hidden><button type="button" class="ctsc-i" data-ctscatt aria-label="Add a photo">'+I.clip+'</button>'+
    '<input placeholder="Message Sophia" maxlength="1000" enterkeyhint="send" aria-label="Message Sophia">'+
    '<button type="button" class="ctsc-i mic" data-ctscmic aria-label="Send a voice note">'+I.mic+'</button>'+
@@ -113,7 +131,7 @@ window.ctSophiaChat=function(){
 
 function claims(){try{if(real()&&window.__ctClaimEngine&&window.__ctClaimEngine.open){window.__ctClaimEngine.open();return}}catch(e){}try{C().go('claims')}catch(e){}}
 function pages(focus){try{if(typeof openSheet==='function'){openSheet();if(focus!=null&&!real()&&typeof pagesFocus==='function')pagesFocus(focus);return}}catch(e){}try{C().go('claims')}catch(e){}}
-function leave(root){try{var v=root&&root.querySelector&&root.querySelector('.ctsc-bg video');if(v)v.pause()}catch(e){}var ov=root&&root.closest&&root.closest('.ctsc-ov');if(ov){ov.remove();return}try{C().back()}catch(e){try{C().tab('home')}catch(_){}}}
+function leave(root){try{if(root&&root.__hvStop)root.__hvStop()}catch(e){}try{var v=root&&root.querySelector&&root.querySelector('.ctsc-bg video');if(v)v.pause()}catch(e){}var ov=root&&root.closest&&root.closest('.ctsc-ov');if(ov){ov.remove();return}try{C().back()}catch(e){try{C().tab('home')}catch(_){}}}
 
 function bub(root,t,cls,btn,img){var m=root.querySelector('.ctsc-m');if(!m)return null;var d=document.createElement('div');d.className=cls==='sys'?'ctsc-sys':'ctsc-b'+(cls?' '+cls:'');
  if(img){var im=document.createElement('img');im.src=img;im.alt='';d.appendChild(im)}
@@ -166,9 +184,15 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);var smp=!rea
   if(t.hasAttribute('data-ctscnotes')){e.preventDefault();return showNotes(root,smp)}
   if(t.hasAttribute('data-ctscwins')){e.preventDefault();var Q=samplePages(),j=-1;Q.forEach(function(p,k){if(j<0&&p.st==='ok')j=k});return pages(smp&&j>=0?j:null)}
   if(t.hasAttribute('data-ctscst')){e.preventDefault();inp.value=t.textContent+' ';typing();try{inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}return}
+  if(t.hasAttribute('data-ctschvdone')){e.preventDefault();return hvDone()}
+  if(t.hasAttribute('data-ctschvx')){e.preventDefault();return hvCancel()}
+  if(t.hasAttribute('data-ctschvagain')){e.preventDefault();return harvest(seed)}
+  if(t.hasAttribute('data-ctschvsend')){e.preventDefault();return sendSeed(pend,seed)}
+  if(t.hasAttribute('data-ctscseedx')){e.preventDefault();seed='';seedTag();return}
   if(t.hasAttribute('data-ctscmic')||t.hasAttribute('data-ctscatt')){e.preventDefault();return toast(SOON,t.hasAttribute('data-ctscmic')?'Voice notes for Sophia. Type your message for now.':'Photos for Sophia. Add photos inside Your claims for now.')}
  });
  form.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();if(!v||busy)return;inp.value='';typing();chips(root,false);
+  if(seed){if(smp){bub(root,v,'me');setTimeout(function(){bub(root,'This is the sample office. In your own office this goes to Sophia with the seed, and she drafts pages for your OK.','tip')},500);return}return sendSeed(v,seed)}
   if(smp){bub(root,v,'me');setTimeout(function(){bub(root,'This is the sample office. In your own office I answer every message here, and turn what you tell me into pages.','tip')},500);return}
   busy=true;btn.disabled=true;
   var me=bub(root,v,'me'),ty=bub(root,'Sophia is writing…','ty'),done=false;
@@ -179,6 +203,53 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);var smp=!rea
    if(j&&j.__s===503){fail('This message was not sent. Your message is back in the box. '+OFF);off(root);return}
    fail(j&&j.__s===0?'No connection. Your message is back in the box; send it again in a moment.':j&&j.__s===429?'Sophia has had a lot of messages today. Your message is back in the box; send it again later.':'Sophia could not answer just now. Your message is back in the box; send it again in a moment.')
   }).catch(function(){clearTimeout(t);fail('No connection. Your message is back in the box; send it again in a moment.')})});
+ /* ---- Harvest (Dec 11): a seed opens the office straight into listening ---- */
+ var seed='',pend='',hv=null,strip=root.querySelector('.ctsc-s'),hvBar=root.querySelector('.ctsc-hv'),hvS=root.querySelector('[data-ctschvs]'),cv=hvBar.querySelector('canvas');
+ function seedTag(){var g=root.querySelector('.ctsc-seedtag'),x=root.querySelector('[data-ctscseedt]');if(!g)return;g.hidden=!seed||!form||form.hidden;if(x)x.textContent=seed?'Seed: '+seed:''}
+ function bar(listening){hvBar.hidden=!listening;if(strip)strip.hidden=!!listening;var o=root.querySelector('.ctsc-off');if(listening){form.hidden=true;chips(root,false);if(o)o.hidden=true}seedTag()}
+ function typeIt(why){bar(false);on(root,false);seedTag();if(why)bub(root,why,'tip');try{inp.focus()}catch(_){}}
+ function draw(){if(!hv)return;if(!root.isConnected){hvStop();return}var w=cv.clientWidth||200,h=cv.clientHeight||26,d=window.devicePixelRatio||1;if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  var x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.strokeStyle='#fff';x.lineWidth=2;x.lineJoin='round';x.beginPath();var n=64,i,y,a=hv.an,buf=hv.buf,t=Date.now()/1000;
+  if(a&&buf){a.getByteTimeDomainData(buf);for(i=0;i<n;i++){var v=(buf[Math.floor(i*buf.length/n)]-128)/128;y=h/2+v*h*1.4;y=Math.max(1,Math.min(h-1,y));i?x.lineTo(i*w/(n-1),y):x.moveTo(0,y)}}
+  else{for(i=0;i<n;i++){var e=Math.sin(t*2.1)*0.5+0.5;y=h/2+Math.sin(i*0.55+t*7)*Math.sin(i*0.13+t*1.3)*h*0.38*e;i?x.lineTo(i*w/(n-1),y):x.moveTo(0,y)}}
+  x.stroke();hv.raf=requestAnimationFrame(draw)}
+ function hvStop(){if(!hv)return;var H=hv;hv=null;try{cancelAnimationFrame(H.raf)}catch(e){}H.off=true;try{H.sr&&H.sr.stop()}catch(e){}try{H.st&&H.st.getTracks().forEach(function(k){k.stop()})}catch(e){}try{H.ac&&H.ac.close()}catch(e){}}
+ root.__hvStop=hvStop;
+ function words(){if(!hv)return '';var f=hv.fin.join(' ').replace(/\s+/g,' ').trim();return f}
+ var DONE_RX=/\b(i\s*'?\s*a?m\s+done|im\s+done)\b[.!]?\s*$/i;
+ function harvest(sd){seed=sd||seed;hvStop();bar(true);hvS.textContent=smp?'SAMPLE \u00b7 talk, then tap Done':'Listening\u2026 talk, then tap Done';
+  hv={fin:[],raf:0};var H=hv;draw();
+  if(smp)return;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!SR){hvStop();return typeIt('This phone can\u2019t turn your voice into words here. Type it below instead; the seed goes with it.')}
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(function(st){if(H!==hv||H.off){st.getTracks().forEach(function(k){k.stop()});return}H.st=st;
+   try{var AC=window.AudioContext||window.webkitAudioContext;H.ac=new AC();var src=H.ac.createMediaStreamSource(st);H.an=H.ac.createAnalyser();H.an.fftSize=1024;H.buf=new Uint8Array(H.an.fftSize);src.connect(H.an)}catch(e){}
+   function go(){if(H.off)return;var r;try{r=new SR()}catch(e){return}H.sr=r;r.continuous=true;r.interimResults=true;r.lang=document.documentElement.lang&&/^en/.test(document.documentElement.lang)?document.documentElement.lang:'en-US';
+    r.onresult=function(ev){var live='';for(var i=ev.resultIndex;i<ev.results.length;i++){var R=ev.results[i],tx=R[0]&&R[0].transcript||'';if(R.isFinal){if(DONE_RX.test(tx.trim())){var rest=tx.trim().replace(DONE_RX,'').trim();if(rest)H.fin.push(rest);setTimeout(hvDone,0);return}H.fin.push(tx.trim())}else live+=tx}
+     var all=(H.fin.join(' ')+' '+live).trim();hvS.textContent=all?'\u2026'+all.slice(-80):'Listening\u2026 talk, then tap Done'};
+    r.onerror=function(ev){if(ev&&(ev.error==='not-allowed'||ev.error==='service-not-allowed')){H.denied=true;if(H.fin.length)return hvDone();hvStop();typeIt('I can\u2019t hear you: the microphone is blocked. Type it below instead; the seed goes with it.')}};
+    r.onend=function(){if(!H.off&&!H.denied)setTimeout(go,150)}; /* keeps listening through pauses */
+    try{r.start()}catch(e){}}
+   go()}).catch(function(){if(H!==hv)return;hvStop();typeIt('I can\u2019t hear you: the microphone is blocked. Type it below instead; the seed goes with it.')})}
+ function hvCancel(){hvStop();bar(false);seed='';bub(root,'Okay, nothing was kept. Tell me anything, or tap a seed again any time.','');on(root,true);seedTag()}
+ function hvDone(){if(!hv)return;var t=words(),H=hv;hvStop();bar(false);
+  if(smp){bub(root,'(Your words would show here.)','me');setTimeout(function(){bub(root,'This is the sample office. In your own office, everything you said goes to me with this seed, and I draft pages for your OK.','tip')},400);on(root,false);return}
+  if(!t){bub(root,'I didn\u2019t catch any words that time.','',['Try again','data-ctschvagain']);typeIt('');return}
+  bub(root,t,'me');sendSeed(t,seed)}
+ function parts(t,sd){var pre='Seed of inspiration: "'+sd+'"',room=1000-pre.length-24,out=[],w=t.split(/\s+/),cur='';
+  w.forEach(function(x){if(x.length>room)x=x.slice(0,room);if((cur+' '+x).trim().length>room){out.push(cur.trim());cur=x}else cur=(cur+' '+x).trim()});if(cur)out.push(cur);
+  return out.map(function(p,i){return pre+(out.length>1?' (part '+(i+1)+' of '+out.length+')':'')+'\n\n'+p})}
+ function sendSeed(t,sd){if(busy||!t)return;busy=true;btn.disabled=true;chips(root,false);var P=parts(t,sd||''),i=0,ty=bub(root,'Sophia is writing\u2026','ty');
+  function fail(msg){busy=false;btn.disabled=false;if(ty)ty.remove();pend=t;bub(root,msg,'tip',['Send again','data-ctschvsend']);on(root,false);seedTag()}
+  function next(){C().api('POST','/api/app/sofia/chat',{message:P[i],session:session,seed:sd||''}).then(function(j){
+    if(j&&j.ok&&j.reply){if(++i<P.length)return next();busy=false;btn.disabled=false;pend='';if(ty)ty.remove();bub(root,String(j.reply),'');seed='';on(root,false);seedTag();return}
+    if(j&&j.__s===503){busy=false;btn.disabled=false;if(ty)ty.remove();bub(root,'This was not sent. '+OFF,'tip');off(root);return}
+    fail(j&&j.__s===0?'No connection. Nothing was lost; send it again in a moment.':j&&j.__s===429?'Sophia has had a lot of messages today. Nothing was lost; send it again later.':'Sophia could not answer just now. Nothing was lost; send it again in a moment.')
+   }).catch(function(){fail('No connection. Nothing was lost; send it again in a moment.')})}
+  next()}
+ function seedOpen(sd){seed=sd;bub(root,'Tell me about your experience with this.','');var last=root.querySelector('.ctsc-m').lastChild;if(last){var b=document.createElement('span');b.className='sd';b.textContent=sd;last.appendChild(b)}
+  if(smp)bub(root,'SAMPLE. In your own office the mic opens here and I listen as long as you talk.','sys');harvest(sd)}
+ if(Qo&&Qo.seed){if(!smp){counts(root);notes(root)}return seedOpen(Qo.seed)}
  if(smp){if(Qo){sampleQ(root);return}sample(root);return}
  /* real adjuster: counts for the strip and a fresh chat (no history). A 503 on send switches the box off with the plain line. */
  counts(root);notes(root);
@@ -193,7 +264,7 @@ function sampleQ(root){bub(root,'SAMPLE question. In your own office, Sophia ask
 
 /* Open the office, optionally with Sophia's question. Paid: the Sophia tab. Sample: the office over the sample app (its back button closes it).
    Real freemium: the office isn't theirs yet, so the Sophia tab plays her walkthrough as usual. */
-window.ctSophiaOffice=function(o){o=o||{};window.__ctscQ={qid:String(o.qid||'').slice(0,80)};var c=C();if(!c)return;
+window.ctSophiaOffice=function(o){o=o||{};window.__ctscQ={qid:String(o.qid||'').slice(0,80),seed:String(o.seed||'').slice(0,200)};var c=C();if(!c)return;
  if(st().plan!=='free'){try{c.tab('sophia')}catch(e){}return}
  if(!real()){var host=document.getElementById('app')||document.body,old=host.querySelector('.ctsc-ov');if(old)old.remove();var ov=document.createElement('div');ov.className='ctsc-ov';ov.innerHTML=window.ctSophiaChat();host.appendChild(ov);return}
  window.__ctscQ=null;try{c.tab('sophia')}catch(e){}};
