@@ -1,39 +1,49 @@
-/* Contractor binder mock-up (Dec 11): the one sample story all three phones draw from.
-   Steps: 0 offer · 1 picked (Tony's text + Cedric's alert) · 2 Tony's card · 3 Tony opens the binder · 4 the job
-          5 Tony sends · 6 it lands with Cedric · 7 Cedric answers Tony · 8 the switch (off) · 9 direct chat (on) · 10 Cedric reads their chat.
+/* Contractor binder mock-up (Dec 11, founder's rules): the one sample story all three phones draw from.
+   Rule: everything Marcus sends goes to Cedric only, and everything Gloria sends goes to Cedric only. Cedric decides who else sees it.
+   Steps: 0 offer · 1 picked (Marcus's text + Cedric's alert) · 2 Marcus's card · 3 save + alerts · 4 lock-screen alerts
+          5 the binder · 6 photos + estimate · 7 voice note from the truck · 8 Cedric decides · 9 Gloria sees what Cedric shared
+          10 Gloria adds a photo, Cedric decides · 11 Marcus sees what Cedric shared · 12 direct chat switch (optional, off) · 13 on.
    Sample only: nothing is sent, saved or texted. */
 (function(){
 'use strict';
 var S={
- OFFER:0,PICKED:1,CARD:2,OPEN:3,JOB:4,SEND:5,LAND:6,REPLY:7,SWITCH:8,DIRECT:9,READ:10,
- INTRO:'Hey, it\u2019s Cedric. I want to introduce you to Gloria. I gave her your name, along with a few others, and she chose you. Please take good care of my client. If you have any questions or concerns, follow the steps here to keep everything in one place.',
+ OFFER:0,PICKED:1,CARD:2,SAVE:3,ALERTS:4,OPEN:5,SEND:6,VOICE:7,ROUTE:8,GSEES:9,GADD:10,MSEES:11,SWITCH:12,DIRECT:13,
+ INTRO:'Hey, it’s Cedric. I want to introduce you to Gloria. I gave her your name, along with a few others, and she chose you. Please take good care of my client. If you have any questions or concerns, follow the steps here to keep everything in one place.',
+ WHY:'Cedric can help you get paid the right amount. Every photo, estimate and note you add here helps the claim.',
+ ASK:'Upload photos, documents, estimates, anything Cedric needs to know.',
  PHOTOS:['/assets/claimphotos/roof1.jpg','/assets/claimphotos/roof2.jpg','/assets/claimphotos/roof3.jpg'],
+ GPHOTO:'/assets/claimphotos/ceiling2.jpg',
  ADDR:'2214 Seaside Ave, Atlantic Beach, FL 32233',
  LINK:'claimtract.com/c/bayline-cl041722',
- VOICE:'Back slope has lifted shingles in three spots and soft decking by the vent. Underlayment is torn under the ridge.',
+ SAID:'I’m in the truck, can’t type. The insurance adjuster just called me about the ridge. They want to know if the decking is soft all the way across. It is, about twelve feet. I’ll put it in the estimate.',
  ITEMS:{
-  cam:{k:'cam',label:'Roof photos, 3',doc:'Tony: roof photos, 3'},
-  mic:{k:'mic',label:'Voice note, 0:42',doc:'Tony: voice note, 0:42, written out'},
-  scan:{k:'scan',label:'Estimate, 3 pages',doc:'Tony: estimate, 3 pages (scanned)'}},
- ORDER:['cam','mic','scan'],
- ASKS:[['cam','Photos of the back slope'],['mic','Notes on the decking and underlayment'],['scan','Your repair estimate']],
- FILED:'Filed to Gloria’s Wind claim',
- /* what has been sent by Tony at step k (the viewer passes the taps made during step 4) */
- sent:function(k,taps){if(k>=S.LAND)return S.ORDER.slice();if(k===S.SEND)return S.ORDER.filter(function(x){return (taps||[]).indexOf(x)>=0});return []},
- /* Tony and Cedric's chat, the same on both phones. me = Tony */
- tonyCedric:function(k,sent){var a=[];if(k<S.OPEN)return a;
-  a.push({sy:1,t:'Gloria Grant picked Bayline Roofing. This is your contractor binder for her Wind claim. No app, no sign-in.'});
-  a.push({who:'c',t:'Tony, thanks for taking Gloria’s roof. Before the insurance adjuster comes Friday at 1, I need photos of the back slope, your notes on the decking, and your estimate. Everything you send here goes straight into her claim.',at:'9:44 AM'});
-  (sent||[]).forEach(function(x){a.push({who:'t',item:x,at:x==='cam'?'10:12 AM':x==='mic'?'10:14 AM':'10:31 AM'})});
-  if(k>=S.REPLY){a.push({who:'c',t:'Got all three, Tony. The estimate matches what I saw. Can you meet the insurance adjuster on the roof Friday at 1?',at:'10:40 AM'});
-   a.push({who:'t',t:'Yes. I’ll be there at 12:45 with a ladder.',at:'10:42 AM'})}
+  cam:{k:'cam',label:'Roof photos, 3',short:'the roof photos',doc:'Roof photos, 3'},
+  scan:{k:'scan',label:'Estimate, 3 pages',short:'the estimate',doc:'Estimate, 3 pages (scanned)'},
+  mic:{k:'mic',label:'Voice note, 0:38',short:'the voice note',doc:'Voice note, 0:38, written out'}},
+ ORDER:['cam','scan','mic'],
+ ASKS:[['cam','Photos of the back slope'],['scan','Your repair estimate'],['mic','Anything Cedric needs to know']],
+ FILED:'Filed to Gloria’s Wind claim · sent to Cedric',
+ DEF:{cam:'share',scan:'share',mic:'keep'},
+ /* what Marcus has sent by step k (taps = buttons tapped during steps 6 and 7) */
+ sent:function(k,taps){taps=taps||[];if(k<S.SEND)return [];if(k===S.SEND)return ['cam','scan'].filter(function(x){return taps.indexOf(x)>=0});
+  if(k===S.VOICE)return ['cam','scan'].concat(taps.indexOf('mic')>=0?['mic']:[]);return S.ORDER.slice()},
+ /* Cedric's choice for each of Marcus's items: 'share' (with Gloria) or 'keep' (with Cedric) */
+ dec:function(k,d){d=d||{};if(k<S.ROUTE)return {};if(k===S.ROUTE)return d;var o={};S.ORDER.forEach(function(x){o[x]=d[x]||S.DEF[x]});return o},
+ /* Gloria's photo: shared with Marcus? */
+ gdec:function(k,g){if(k<S.GADD)return null;if(k===S.GADD)return g||null;return g||'share'},
+ /* Marcus and Cedric's chat, the same on both phones. who: 'm' Marcus, 'c' Cedric */
+ marcusCedric:function(k,sent,gd){var a=[];if(k<S.OPEN)return a;
+  a.push({sy:1,t:'Gloria Grant picked Bayline Roofing. This is your claim binder for her Wind claim. No app, no sign-in.'});
+  a.push({who:'c',t:'Marcus, thanks for taking Gloria’s roof. Before the insurance adjuster comes Friday at 1, send me photos of the back slope and your estimate. Everything you add here comes to me and helps the claim.',at:'9:44 AM'});
+  (sent||[]).forEach(function(x){a.push({who:'m',item:x,at:x==='cam'?'10:12 AM':x==='scan'?'10:31 AM':'11:52 AM'})});
+  if(k>=S.MSEES&&gd==='share'){a.push({who:'c',gitem:1,at:'1:05 PM'});a.push({who:'c',t:'Marcus, Gloria sent this from inside. Water came in by the bedroom window again. Check the flashing above that window when you tarp.',at:'1:06 PM'})}
   if(k>=S.DIRECT)a.push({sy:1,t:'Cedric let you and Gloria talk directly. Cedric sees that chat too.'});
   return a},
- /* Gloria and Tony's direct chat (only once Cedric turns it on). me = whoever holds the phone */
- gloriaTony:function(k){if(k<S.DIRECT)return [];return [
-  {sy:1,t:'Cedric connected Gloria Grant and Tony Reyes of Bayline Roofing. Cedric sees this chat too.'},
-  {who:'t',t:'Hi Gloria, it’s Tony from Bayline Roofing. I can put the tarp on Thursday at 9. Can you leave the side gate open?',at:'11:05 AM'},
-  {who:'g',t:'Yes, I’ll leave it open. Thank you, Tony.',at:'11:09 AM'}]}
+ /* Gloria and Marcus's direct chat (only once Cedric turns it on) */
+ gloriaMarcus:function(k){if(k<S.DIRECT)return [];return [
+  {sy:1,t:'Cedric connected Gloria Grant and Marcus Reyes of Bayline Roofing. Cedric sees this chat too.'},
+  {who:'m',t:'Hi Gloria, it’s Marcus from Bayline Roofing. I can put the tarp on Thursday at 9. Can you leave the side gate open?',at:'2:05 PM'},
+  {who:'g',t:'Yes, I’ll leave it open. Thank you, Marcus.',at:'2:09 PM'}]}
 };
 window.CTS=S;
 })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Contractor binder MOCK-UP (Dec 11). A coming feature, not before launch. Three phones: Tony the roofer (tony.html),
+<!-- Contractor binder MOCK-UP (Dec 11). A coming feature, not before launch. Three phones: Marcus the roofer (marcus.html),
      Cedric the adjuster (cedric.html), Gloria the homeowner (gloria.html, her real binder page with sample data).
      Same presentation as the hand-off viewer (/scratch/handoff/): caption + Back / Next under the phones. Nothing is sent. -->
 <meta charset="utf-8">
@@ -78,13 +78,13 @@ footer{flex:none;padding:8px 12px 10px;display:flex;flex-direction:column;align-
  <header>
   <h1>The contractor binder <span class="mk">Mock-up · coming after launch</span></h1>
   <div class="seg mtog" id="mtog" role="group" aria-label="Which phone">
-   <button type="button" data-p="tony">Tony<span class="lg">&nbsp;· roofer</span></button>
+   <button type="button" data-p="mar">Marcus<span class="lg">&nbsp;· roofer</span></button>
    <button type="button" data-p="ced">Cedric<span class="lg">&nbsp;· adjuster</span></button>
    <button type="button" data-p="glo">Gloria<span class="lg">&nbsp;· homeowner</span></button>
   </div>
  </header>
  <main class="stage" id="stage">
-  <div class="col" id="col-tony"><div class="lbl">Tony's phone<small>the roofer, Bayline Roofing</small></div><div class="fr" id="fr-tony"><div class="sc"><iframe id="if-tony" title="Tony's phone, mock-up" src="tony.html"></iframe></div></div></div>
+  <div class="col" id="col-mar"><div class="lbl">Marcus's phone<small>the roofer, Bayline Roofing</small></div><div class="fr" id="fr-mar"><div class="sc"><iframe id="if-mar" title="Marcus's phone, mock-up" src="marcus.html"></iframe></div></div></div>
   <div class="col" id="col-ced"><div class="lbl">Cedric's phone<small>the public adjuster</small></div><div class="fr" id="fr-ced"><div class="sc"><iframe id="if-ced" title="Cedric's phone, mock-up" src="cedric.html"></iframe></div></div></div>
   <div class="col" id="col-glo"><div class="lbl">Gloria's phone<small>the homeowner</small></div><div class="fr" id="fr-glo"><div class="sc"><iframe id="if-glo" title="Gloria's phone, mock-up" src="gloria.html"></iframe></div></div></div>
  </main>
@@ -97,48 +97,56 @@ footer{flex:none;padding:8px 12px 10px;display:flex;flex-direction:column;align-
 <script>
 (function(){
 'use strict';
-var $=function(i){return document.getElementById(i)},S=window.CTS,P=['tony','ced','glo'],NAME={tony:'Tony',ced:'Cedric',glo:'Gloria'};
+var $=function(i){return document.getElementById(i)},S=window.CTS,P=['mar','ced','glo'],NAME={mar:'Marcus',ced:'Cedric',glo:'Gloria'};
 var wide=function(){return innerWidth>=960};
 /* each step: the words under the phones, the phone it happens on (fo), and the taps that move it on (adv: 'phone:event') */
 var T=[
  {fo:'glo',adv:['glo:pick'],cap:'Cedric needs a roofer to tarp Gloria’s roof and offers her three. Gloria pulls down her claim binder and sees them, Cedric’s pick on top. On <b>Gloria’s phone</b>, tap “I pick this one” on Bayline Roofing (or tap Next).'},
- {fo:'tony',adv:['tony:tapNote'],flash:['tony','Gloria picked Bayline'],flash2:['ced','Tony has been notified'],cap:'The wow moment. The second Gloria taps Bayline, two things happen at once: a text lands on Tony Reyes\u2019s lock screen, and Cedric\u2019s chat shows \u201cGloria picked Bayline Roofing. Tony has been notified.\u201d On <b>Tony\u2019s phone</b>, tap the text.'},
- {fo:'tony',adv:['tony:openBinder'],cap:'The text opens Tony\u2019s card. On top, Cedric\u2019s own intro video (tap it to read what Cedric says). Then Cedric\u2019s picture, name, license number with a License verified mark, and phone. Then a one-minute cartoon on how the binder works. The big first button is <b>Call Gloria</b>: she just picked Tony, so it\u2019s a hot call. Tap \u201cOpen the claim binder\u201d.'},
- {fo:'tony',adv:['tony:grab'],cap:'Tony’s contractor binder opens in the phone’s browser. No app, no sign-in. On top: Cedric’s face, name and license, with Call and Video. Under it, the green claim bar for Gloria’s Wind claim, then the chat with Cedric. Tap the green claim bar.'},
- {fo:'tony',adv:['tony:push'],cap:'The claim pulls down, the same way it does in Gloria’s binder: whose claim, the address, the damage, the inspection time, Cedric’s checklist, and what has been filed. Less than Gloria sees: no policy, no money, no other claims. Push it back up (or tap Next).'},
- {fo:'tony',adv:[],cap:'Tony is on the roof. Send Cedric the three things on the list: tap the <b>camera</b>, the <b>microphone</b>, then the <b>scanner</b> and pick Estimate. Each one shows “Filed to Gloria’s Wind claim.” On a wide screen, watch Cedric’s phone fill in as each one lands.'},
- {fo:'ced',adv:['ced:openTony'],cap:'Cedric’s side, same moment: the Wind tab of Gloria’s claim binder. Tony’s row shows 3 NEW, and the photos, the voice note (written out) and the estimate are already under Documents. No phone tag, no email, nothing to download and re-upload. Tap the chat button on Tony’s row.'},
- {fo:'ced',adv:[],flash:['tony','Cedric answered'],cap:'Cedric and Tony talk in one chat that belongs to this one claim. Cedric answers, and Tony sees it right away. Every message, photo and voice note is part of the claim’s record. Gloria sees none of this.'},
- {fo:'ced',adv:['ced:switchOn'],cap:'Who talks to whom is Cedric’s call. The switch is off: Tony and Gloria each talk only to Cedric. The picture is the hub: Cedric in the middle, nothing goes around. On <b>Cedric’s phone</b>, tap the switch.'},
- {fo:'glo',adv:['ced:openGT'],flash:['glo','Tony can message you now'],cap:'Switch on. Gloria’s binder gets a Tony button and Tony’s gets a Gloria button. Tony asks about the side gate, and Gloria answers. Cedric’s hub now lists three chats. On <b>Cedric’s phone</b>, tap “Gloria and Tony” (or tap Next).'},
- {fo:'ced',adv:[],cap:'Cedric reads every word of Gloria and Tony’s chat, because both chats are spokes of Cedric’s hub. Turn the switch off, and everything goes back through Cedric only. That’s the contractor binder.'}];
-var k=0,taps=[],phone='glo',ready={};
+ {fo:'mar',adv:['mar:tapNote'],flash:['mar','Gloria picked Bayline'],flash2:['ced','Marcus has been notified'],cap:'The wow moment. The second Gloria taps Bayline, two things happen at once: a text from Cedric lands on Marcus Reyes’s lock screen, and Cedric’s chat shows “Gloria picked Bayline Roofing. Marcus has been notified.” On <b>Marcus’s phone</b>, tap the text.'},
+ {fo:'mar',adv:['mar:openBinder'],cap:'The text opens Marcus’s card. On top, Cedric’s own intro video (tap it to read what Cedric says), and right under it why uploading pays: Cedric can help Marcus get paid the right amount. Then Cedric’s license with a License verified mark, Esther’s one-minute cartoon, and a big <b>Call Gloria</b> that rings inside the app. Tap “Open the claim binder”.'},
+ {fo:'mar',adv:['mar:alertsOn'],cap:'First time in, the binder asks Marcus to save it to the home screen (the same save sheet Gloria gets), then to turn on alerts. Tap “I already saved it”, then “Turn on alerts” (or tap Next).'},
+ {fo:'mar',adv:['mar:tapAlert'],cap:'From now on, Marcus’s alerts are about this claim only: a payment on its way, a question from the insurance company. Nothing else. Tap an alert.'},
+ {fo:'mar',adv:[],cap:'Marcus’s claim binder, one tap from the home screen. On top: Cedric’s face, name and license, with Call and Video. The gold line above the buttons says it plainly: upload photos, documents, estimates, anything Cedric needs to know. The green claim bar pulls down the job, like Gloria’s. Tap Next.'},
+ {fo:'mar',adv:[],cap:'Marcus is on the roof. Tap the glowing <b>camera</b> (three photos), then the <b>scanner</b> and pick Estimate. Each one says “Filed to Gloria’s Wind claim, sent to Cedric.” On a wide screen, watch Cedric’s Documents fill in.'},
+ {fo:'mar',adv:[],cap:'Later, Marcus is driving and can’t type. The insurance adjuster just called about the ridge. Tap the glowing <b>microphone</b>: Marcus talks, the words are written out, and it’s filed to the claim and sent to Cedric.'},
+ {fo:'ced',adv:[],cap:'The most important part: everything Marcus sends goes to Cedric only. Cedric decides what Gloria sees. Each item has two buttons. Share the photos and the estimate with Gloria, and keep the voice note with Cedric (or tap Next and it’s done that way).'},
+ {fo:'glo',adv:[],flash:['glo','Cedric shared 2 items'],cap:'Gloria’s binder shows only what Cedric shared, each one labeled “From Bayline, shared by Cedric.” The voice note Cedric kept never reaches her. Pull down her claim binder to see them under Photos and Documents.'},
+ {fo:'ced',adv:[],cap:'It works the same the other way. Gloria sends a photo of her ceiling. It goes to Cedric only; Marcus never sees it unless Cedric shares it. On <b>Cedric’s phone</b>, tap “Share with Marcus” (or tap Next).'},
+ {fo:'mar',adv:[],flash:['mar','Cedric shared a photo'],cap:'Marcus gets Gloria’s photo labeled “From Gloria, shared by Cedric,” with Cedric’s note on what to check. Cedric stays the hub: nothing passes between them without Cedric.'},
+ {fo:'ced',adv:['ced:switchOn'],cap:'Optional extra. Direct chat is off by default, the way everything above works. If Cedric wants, Cedric can let Gloria and Marcus talk directly. On <b>Cedric’s phone</b>, tap the switch (or tap Next).'},
+ {fo:'glo',adv:[],flash:['glo','Marcus can message you now'],cap:'Switch on. Gloria gets a Marcus button and Marcus gets a Gloria button. They sort out the side gate. Cedric’s hub lists three chats, and Cedric sees every word. Turn the switch off, and everything goes back through Cedric only. That’s the contractor binder.'}];
+var k=0,taps=[],dec={},gdec=null,phone='glo',ready={};
 function win(p){try{return $('if-'+p).contentWindow}catch(x){return null}}
-function push(){P.forEach(function(p){var w=win(p);if(ready[p]&&w&&w.ph)w.ph.set({k:k,taps:taps.slice()})})}
+function st(){return {k:k,taps:taps.slice(),dec:Object.assign({},dec),gdec:gdec}}
+function push(){P.forEach(function(p){var w=win(p);if(ready[p]&&w&&w.ph)w.ph.set(st())})}
 function paint(){var s=T[k],L=T.length;
  $('cnum').textContent='Step '+(k+1)+' of '+L+' · '+NAME[s.fo]+'’s phone';$('ctx').innerHTML=s.cap;
  $('bk').disabled=k===0;$('nx').textContent=k===L-1?'Done':'Next';
  $('dots').innerHTML=T.map(function(_,i){return '<i class="'+(i===k?'on':'')+'"></i>'}).join('');
  P.forEach(function(p){$('col-'+p).classList.toggle('act',p===s.fo);var b=document.querySelector('#mtog [data-p="'+p+'"]');b.classList.toggle('dot',p===s.fo&&p!==phone)});
  push();fit()}
-function go(i,auto){var was=k;k=Math.max(0,Math.min(T.length-1,i));if(k===S.SEND&&was!==S.SEND)taps=[];paint();
- var s=T[k];if(s.flash&&k>was)flash(s.flash[0],s.flash[1]);if(s.flash2&&k>was)flash(s.flash2[0],s.flash2[1]);if(!wide()&&k!==was)setTimeout(function(){show(s.fo)},auto?700:0)}
-function next(){if(k===T.length-1){flash('ced','Start over, or tap Back to look again.');return}go(k+1)}
+function go(i,auto){var was=k;k=Math.max(0,Math.min(T.length-1,i));
+ if(k===S.SEND&&was!==S.SEND)taps=[];if(k===S.VOICE&&was!==S.VOICE)taps=['cam','scan'];if(k===S.ROUTE&&was!==S.ROUTE)dec={};if(k===S.GADD&&was!==S.GADD)gdec=null;
+ if(k<S.ROUTE)dec={};if(k<S.GADD)gdec=null;
+ paint();var s=T[k];if(s.flash&&k>was)flash(s.flash[0],s.flash[1]);if(s.flash2&&k>was)flash(s.flash2[0],s.flash2[1]);if(!wide()&&k!==was)setTimeout(function(){show(s.fo)},auto?700:0)}
+function next(){if(k===T.length-1){flash('ced','Start over, or tap Back to look again.');return}
+ if(k===S.ROUTE)S.ORDER.forEach(function(x){if(!dec[x])dec[x]=S.DEF[x]});if(k===S.GADD&&!gdec)gdec='share';go(k+1)}
 $('nx').onclick=next;$('bk').onclick=function(){go(k-1)};
-$('so').onclick=function(){taps=[];go(0)};
+$('so').onclick=function(){taps=[];dec={};gdec=null;go(0)};
 function flash(p,t){var f=$('fr-'+p).querySelector('.sc'),el=document.createElement('div');el.className='flash';el.textContent=t;f.appendChild(el);setTimeout(function(){el.remove()},2700)}
 
 /* taps from the phones */
 addEventListener('message',function(e){if(e.origin!==location.origin)return;var d=e.data||{};if(!d.cx)return;
- if(d.ev==='ready'){ready[d.cx]=1;var w=win(d.cx);if(w&&w.ph)w.ph.set({k:k,taps:taps.slice()});return}
+ if(d.ev==='ready'){ready[d.cx]=1;var w=win(d.cx);if(w&&w.ph)w.ph.set(st());return}
  var key=d.cx+':'+d.ev,s=T[k];
- if(d.ev==='sent'&&k===S.SEND){if(taps.indexOf(d.x)<0)taps.push(d.x);push();flash('ced','Landed: '+S.ITEMS[d.x].label);
-  if(S.ORDER.every(function(x){return taps.indexOf(x)>=0}))setTimeout(function(){if(k===S.SEND)go(S.LAND,1)},1500);return}
+ if(d.ev==='sent'&&(k===S.SEND||k===S.VOICE)){if(taps.indexOf(d.x)<0)taps.push(d.x);push();flash('ced','From Marcus: '+S.ITEMS[d.x].label);
+  var need=k===S.SEND?['cam','scan']:['mic'];if(need.every(function(x){return taps.indexOf(x)>=0})){var at=k;setTimeout(function(){if(k===at)go(k+1,1)},1600)}return}
+ if(d.ev==='dec'&&k===S.ROUTE){dec[d.x.item]=d.x.v;push();if(S.ORDER.every(function(x){return dec[x]})){setTimeout(function(){if(k===S.ROUTE)go(S.GSEES,1)},1300)}return}
+ if(d.ev==='gdec'&&k===S.GADD){gdec=d.x;push();setTimeout(function(){if(k===S.GADD)go(S.MSEES,1)},1300);return}
  if(d.ev==='switchOff'&&k>=S.DIRECT){go(S.SWITCH);return}
  if(s.adv.indexOf(key)>=0){go(k+1,1);return}
- /* taps that only move around inside a phone need nothing from here */
- if(/^(grab|push|openBinder|openTony|openGT|switchOn|switchOff)$/.test(d.ev))return;
- var w=win(d.cx);if(w&&w.ph)w.ph.toast('In this mock-up, tap Next below the phones.')});
+ if(/^(openBinder|alertsOn|tapAlert|switchOn|switchOff|dec|gdec|sent)$/.test(d.ev)){var w2=win(d.cx);if(w2&&w2.ph)w2.ph.toast('In this mock-up, tap Next below the phones.');return}
+ var w3=win(d.cx);if(w3&&w3.ph)w3.ph.toast('In this mock-up, tap Next below the phones.')});
 
 /* one phone at a time on narrow screens */
 function show(p){phone=p;P.forEach(function(x){$('col-'+x).classList.toggle('off',x!==p);document.querySelector('#mtog [data-p="'+x+'"]').classList.toggle('on',x===p)});paint();fit()}

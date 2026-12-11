@@ -4,7 +4,7 @@
 <!-- Gloria's phone inside the contractor binder mock-up (/scratch/contractor/). Sample only: nothing is sent or saved.
      Her chat and claim binder are the real homeowner binder page (/binder/?c=sample) with this story's sample put in,
      the same way the hand-off viewer does it. Her three roofers use the binder's own contractor-card markup.
-     Drawn here (not in her binder yet): the two chat buttons, Cedric / Tony, once Cedric lets them talk directly. -->
+     Drawn here (not in her binder yet): the two chat buttons, Cedric / Marcus, once Cedric lets them talk directly. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -46,15 +46,15 @@ function withB(fn){if(bReady)fn();else{bq.push(fn);bLoad()}}
 var ROOF=[{ref:'bay',name:'Bayline Roofing',trade:'Roofing',city:'Jacksonville',label:'Cedric’s pick',phone:'(904) 555-0131'},{ref:'tide',name:'Tidewater Roof & Tarp',trade:'Roofing',city:'Jacksonville'},{ref:'marsh',name:'Marsh Point Roofing',trade:'Roofing',city:'Orlando'}];
 function ctrHtml(picked){var h='<div style="font:800 13px Inter;margin:12px 0 4px">Contractors for roofing</div><p style="font-size:13px;margin:0 0 8px;opacity:.75">Cedric suggests these. You choose.</p>';
  h+=ROOF.map(function(c){var tapped=picked&&c.ref==='bay';return '<div style="border:1px solid '+(tapped?'#0F766E':'rgba(0,0,0,.12)')+';border-radius:12px;padding:10px;margin-bottom:8px'+(picked&&!tapped?';opacity:.55':'')+'"><b>'+esc(c.name)+'</b><div style="font-size:13px;opacity:.75">'+esc([c.trade,c.city].join(' · '))+(c.label?' · '+esc(c.label):'')+'</div>'+
-  (tapped?'<div style="font-size:13px;margin-top:6px;font-weight:700;color:#0F766E">&#10003; You picked this one. Tony Reyes will reach you. <a href="tel:9045550131">'+esc(c.phone)+'</a></div>':picked?'':'<div style="display:flex;gap:6px;margin-top:8px"><button type="button" data-ctrpick="'+c.ref+'">I pick this one</button><button type="button" data-ctrpass="'+c.ref+'">Not this one</button></div>')+'</div>'}).join('');
+  (tapped?'<div style="font-size:13px;margin-top:6px;font-weight:700;color:#0F766E">&#10003; You picked this one. Marcus Reyes will reach you. <a href="tel:9045550131">'+esc(c.phone)+'</a></div>':picked?'':'<div style="display:flex;gap:6px;margin-top:8px"><button type="button" data-ctrpick="'+c.ref+'">I pick this one</button><button type="button" data-ctrpass="'+c.ref+'">Not this one</button></div>')+'</div>'}).join('');
  return h+(picked?'':'<details style="margin-top:4px"><summary style="font-size:13px;cursor:pointer">I have my own contractor</summary><input id="ctrown" placeholder="Name or company" style="width:100%;margin-top:6px"><button type="button" data-ctrown style="margin-top:6px">Save</button></details>')}
 
-/* the chat buttons: Cedric / Tony (new) */
+/* the chat buttons: Cedric / Marcus (new) */
 function hook(w){var d=w.document,st=d.createElement('style');
  st.textContent='#cthr{flex:none;display:flex;gap:4px;padding:4px 8px;background:#0B0C0E;border-bottom:1px solid rgba(255,255,255,.12)}#cthr button{flex:1 1 0;min-width:0;height:40px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#D6DEE4;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:6px}#cthr button.on{background:rgba(45,212,191,.22);border-color:rgba(94,234,212,.6);color:#fff}#cthr img,#cthr i{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;font:700 10px/22px Inter;font-style:normal;background:#4A3A12;color:#F5A524;text-align:center}';
  d.head.appendChild(st);
  var nav=d.createElement('nav');nav.id='cthr';nav.hidden=true;nav.setAttribute('aria-label','Chats on this claim');
- nav.innerHTML='<button type="button" data-th="c"><img src="/assets/cedric-headshot.jpg" alt="">Cedric · adjuster</button><button type="button" data-th="t"><i>TR</i>Tony · Bayline Roofing</button>';
+ nav.innerHTML='<button type="button" data-th="c"><img src="/assets/cedric-headshot.jpg" alt="">Cedric · adjuster</button><button type="button" data-th="m"><i>MR</i>Marcus · Bayline Roofing</button>';
  var g=d.getElementById('grab');g.parentNode.insertBefore(nav,g);
  /* in this mock-up only the story's taps work; the rest point to Next */
  d.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
@@ -71,23 +71,32 @@ function paintBinder(){withB(function(){var w=bw,B=w.ctBinderSample.data(),D=B.D
  if(!CED)CED=D.adjuster;
  D.name='Gloria';D.photos=[{id:'p1',at:iso(3,16,5),who:'homeowner',url:'/assets/claimphotos/ceiling.jpg'}];D.letters=[{id:'l1',at:iso(30,10,0),who:'adjuster',url:'/free/app/sample-doc.html'}];
  D.requests=[];D.request=null;D.calls=[];D.voice_notes=[];D.items=[{room:'Bedroom',item:'Ceiling drywall',notes:'Stained near the window',at:iso(3,16,0)}];
- var msgs;
- if(th==='t'){D.adjuster={name:'Tony Reyes',first:'Tony · Bayline Roofing',phone:'9045550131',slug:CED.slug,photo:''};
-  msgs=S.gloriaTony(k).map(function(m){return m.sy?{who:'system',kind:'event',text:m.t,at:iso(0,11,0)}:{who:m.who==='g'?'homeowner':'adjuster',kind:'msg',text:m.t,at:iso(0,11,m.who==='g'?9:5)}})}
+ var msgs,SS_extra=[];
+ if(th==='m'){D.adjuster={name:'Marcus Reyes',first:'Marcus · Bayline Roofing',phone:'9045550131',slug:CED.slug,photo:''};
+  msgs=S.gloriaMarcus(k).map(function(m){return m.sy?{who:'system',kind:'event',text:m.t,at:iso(0,11,0)}:{who:m.who==='g'?'homeowner':'adjuster',kind:'msg',text:m.t,at:iso(0,11,m.who==='g'?9:5)}})}
  else{D.adjuster=CED;
   msgs=[{who:'adjuster',kind:'msg',text:'Gloria, the insurance adjuster is coming Friday at 1 to look at all three claims.',at:iso(1,15,20)},
    {who:'homeowner',kind:'msg',text:'Thank you. Water came in again last night by the bedroom window.',at:iso(1,19,2)},
    {who:'adjuster',kind:'msg',text:'Gloria, I need a roofer to put a tarp on the roof. Pull down your claim binder and pick one of three roofers, or choose your own.',at:iso(0,9,30)}];
   if(k>=S.PICKED)msgs.push({who:'system',kind:'event',text:'You picked Bayline Roofing. Only they got your number and address.',at:iso(0,9,42)});
-  if(direct)msgs.push({who:'system',kind:'event',text:'Cedric let you and Tony from Bayline Roofing talk directly. Cedric sees that chat too.',at:iso(0,11,0)})}
+  /* only what Cedric shared from Bayline reaches her */
+  if(k>=S.GSEES){var dd=S.dec(k,ST.dec);
+   if(dd.cam==='share'){S.PHOTOS.forEach(function(u,i){D.photos.push({id:'b'+i,at:iso(0,12,40),who:'adjuster',url:u})});msgs.push({who:'adjuster',kind:'photo',ref:'b0',text:'From Bayline, shared by Cedric: roof photos (3)',at:iso(0,12,40)})}
+   if(dd.scan==='share'){D.letters.push({id:'l2',at:iso(0,12,41),who:'adjuster',url:'/free/app/sample-doc.html'});SS_extra.push({id:'l2',label:'Estimate, 3 pages \u00b7 from Bayline, shared by Cedric',state:'done'});msgs.push({who:'adjuster',kind:'photo',ref:'l2',text:'From Bayline, shared by Cedric: the estimate, 3 pages',at:iso(0,12,41)})}
+   if(dd.mic==='share')msgs.push({who:'adjuster',kind:'msg',text:'From Bayline, shared by Cedric: voice note, written out. \u201c'+S.SAID+'\u201d',at:iso(0,12,42)})}
+  /* what she adds goes to Cedric only */
+  if(k>=S.GADD){D.photos.push({id:'g9',at:iso(0,12,58),who:'homeowner',url:S.GPHOTO});msgs.push({who:'homeowner',kind:'photo',ref:'g9',text:'Photo of the bedroom ceiling by the window',at:iso(0,12,58)});
+   msgs.push({who:'system',kind:'event',text:'Sent to Cedric only. Cedric decides if Bayline sees it.',at:iso(0,12,58)});
+   var gg=S.gdec(k,ST.gdec);if(gg)msgs.push({who:'system',kind:'event',text:gg==='share'?'Cedric shared your photo with Bayline Roofing.':'Cedric kept your photo with your claim.',at:iso(0,13,5)})}
+  if(direct)msgs.push({who:'system',kind:'event',text:'Cedric let you and Marcus from Bayline Roofing talk directly. Cedric sees that chat too.',at:iso(0,11,0)})}
  D.timeline=msgs.map(function(m,i){m.id=i+1;return m});
- SS.scans=[{id:'l1',label:'Letter of representation, signed',state:'done'}];SS.stories=[];SS.permission={on:true,text:'Cedric may share my story with my name and address taken out.'};
+ SS.scans=[{id:'l1',label:'Letter of representation, signed',state:'done'}].concat(SS_extra);SS.stories=[];SS.permission={on:true,text:'Cedric may share my story with my name and address taken out.'};
  var nav=d.getElementById('cthr');if(nav){nav.hidden=!direct;[].forEach.call(nav.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-th')===th)})}
- var cb=d.getElementById('cbk');if(cb)cb.style.display=th==='t'?'none':'';
+ var cb=d.getElementById('cbk');if(cb)cb.style.display=th==='m'?'none':'';
  var cc=d.getElementById('ctrc');if(cc)cc.innerHTML=ctrHtml(k>=S.PICKED);
  w.ctBinderSample.redraw().then(function(){var t=d.getElementById('talk');if(t)t.scrollTop=t.scrollHeight;if(ST._open!==undefined){w.ctBinderSample.open(ST._open);delete ST._open}})})}
 
-window.ph={set:function(s){var was=ST.k;ST=s;if(s.k!==was){th=s.k>=S.DIRECT?'t':'c';ST._open=s.k<=S.PICKED}paintBinder()},toast:toast};
+window.ph={set:function(s){var was=ST.k;ST=s;if(s.k!==was){th=s.k>=S.DIRECT?'m':'c';ST._open=s.k<=S.PICKED}paintBinder()},toast:toast};
 bLoad();
 tell('ready');
 })();

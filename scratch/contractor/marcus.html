@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Tony's phone inside the contractor binder mock-up (/scratch/contractor/). Sample only: nothing is sent or saved.
+<!-- Marcus's phone inside the contractor binder mock-up (/scratch/contractor/). Sample only: nothing is sent or saved.
      The contractor binder is a fork of the homeowner's claim binder (binder/index.html): the same black glass chat,
      the same light binder that pulls down from the claim bar, the same tool icons. Changes for the contractor: one claim only,
      less information, the tool row sits in the chat, and Call and Video are in the header. Drawn here; it does not exist in the app yet. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Tony's phone</title>
+<title>Marcus's phone</title>
+<script src="/assets/ct-install.js?v=2" data-title="Save this claim binder to your home screen" data-sub="Gloria's claim, one tap away." defer></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -101,7 +102,7 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
 #call small{display:block;margin-top:auto;font-size:13px;color:#B8C2CC;max-width:280px}
 #call .end{margin-top:16px;width:66px;height:66px;border-radius:50%;background:#DC2626;color:#fff;font-size:26px;padding:0}
 #call .cx{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:400 26px/1 Inter;padding:0}
-/* ---------- the card Tony gets when Gloria picks Bayline (opens from the text, before the binder) */
+/* ---------- the card Marcus gets when Gloria picks Bayline (opens from the text, before the binder) */
 #card{background:#000;overflow-y:auto}
 .cdh{flex:none;padding:8px 12px 6px;text-align:center}.cdh b{display:block;font-size:17px}.cdh small{display:block;font-size:13px;color:#B8C2CC}
 .vid{position:relative;margin:4px 12px 0;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#111 center/cover;border:1px solid rgba(255,255,255,.16);display:block;width:calc(100% - 24px);height:auto;padding:0;color:#fff}
@@ -119,6 +120,21 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
 .toon .vl{left:40%;top:50%;bottom:auto;transform:translateY(-50%);right:68px;font-size:14px}.toon .vl small{opacity:.7}
 .cta{flex:none;margin:10px 12px 0;height:54px;border-radius:14px;background:#16A34A;color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px)}
 .cta2{flex:none;margin:8px 12px 14px;height:46px;border-radius:14px;background:transparent;border:1.5px solid #7FF0DC;color:#7FF0DC;font-size:15px;width:calc(100% - 24px)}
+.why{flex:none;margin:6px 14px 0;font-size:14px;line-height:1.4;font-weight:700;color:#FDE68A;text-align:center}
+.cnote{flex:none;margin:4px 12px 0;font-size:12px;color:#B8C2CC;text-align:center}
+.cta2{margin-top:10px!important}
+.askb{flex:none;display:flex;gap:6px;align-items:center;padding:5px 10px;background:rgba(245,165,36,.14);border-top:1px solid rgba(245,165,36,.4);color:#FDE68A;font-size:13px;font-weight:700;line-height:1.3}
+.askb svg{flex:none}
+.gi{display:block;font-size:12px;font-weight:800;color:#FDE68A;margin-bottom:3px}
+.gi+img{display:block;width:150px;height:110px;object-fit:cover;border-radius:8px;margin-bottom:3px}
+#alerts{width:calc(100% - 24px);margin-top:28px;display:flex;flex-direction:column;gap:8px}
+#alerts .nt{margin-top:0;width:100%}
+#alerts .nt .ic{background:#fff center/cover url(/apple-touch-icon.png)}
+#nsh{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
+.nsb{position:relative;width:100%;background:#F2F2F7;color:#111;border-radius:16px 16px 0 0;padding:18px 18px 26px;text-align:center}
+.nsb b{display:block;font-size:18px;padding:0 30px}.nsb p{font-size:15px;line-height:1.4;color:#3C3C43;margin:8px 0 14px}
+.nsgo{width:100%;height:48px;border-radius:12px;background:#2F7BF6;color:#fff;font-size:17px;font-weight:600}
+.cx2{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;background:transparent;color:#3C3C43;font:400 26px/1 Inter;padding:0}
 #toast{position:absolute;left:12px;right:12px;bottom:120px;z-index:50;background:rgba(20,22,26,.96);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
 </style>
 </head>
@@ -129,7 +145,7 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
  <section class="scr" id="lock" hidden>
   <div class="lkt">9:42</div><div class="lkd" id="lkd">Thursday</div>
   <button type="button" class="nt" id="ntf" hidden data-ev="tapNote"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.6 21l4.2-2.2c1 .3 2.1.4 3.2.4 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span><div><b>Cedric Moore <small>now</small></b><p>Gloria Grant picked Bayline Roofing for her roof claim with Cedric Moore, public adjuster. Open your card: <u id="lnk"></u></p></div></button>
-  <p class="lkw" id="lkw">Tony is up on another roof. Nothing yet.</p>
+  <div id="alerts" hidden></div><p class="lkw" id="lkw">Marcus is up on another roof. Nothing yet.</p>
   <i class="lkh"></i>
  </section>
 
@@ -138,9 +154,10 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
   <div class="bn">MOCK-UP of a coming feature. Nothing is sent.</div>
   <div class="cdh"><b>Gloria Grant picked you</b><small>Bayline Roofing &middot; roof, Wind claim &middot; Atlantic Beach</small></div>
   <button type="button" class="vid" id="intro" data-ev="intro" style="background-image:url(/assets/cedric-headshot.jpg);background-position:50% 22%" aria-label="Play Cedric's intro video"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="vl">From Cedric<small>A 30-second hello, recorded once by Cedric</small></span></button>
+  <p class="why" id="why"></p>
   <div class="who2"><img src="/assets/cedric-headshot.jpg" alt=""><div><b>Cedric Moore</b><small>Public adjuster &middot; FL license W000000</small><span class="lv">&#10003; License verified</span><small>(407) 555-0142</small></div><a data-ev="callCed" aria-label="Call Cedric"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a></div>
   <button type="button" class="vid toon" data-ev="toon" aria-label="Play How this works"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="vl">How this works (1 min)<small>A short cartoon</small></span></button>
-  <button type="button" class="cta" data-ev="callGlo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call Gloria</button>
+  <button type="button" class="cta" data-ev="callGlo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call Gloria</button><p class="cnote">Rings inside ClaimTract and is logged to Gloria&#8217;s claim.</p>
   <button type="button" class="cta2" data-ev="openBinder">Open the claim binder</button>
  </section>
  <section class="scr" id="bind" hidden>
@@ -152,6 +169,7 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
   <button type="button" id="grab" data-ev="grab" aria-expanded="false" aria-controls="binder"><span>Gloria Grant · Wind · CL-0417-22</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="stage" id="stage">
    <main id="talk" aria-live="polite"></main>
+   <div class="askb" id="askb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span id="askt"></span></div>
    <div class="st" id="say" role="status" hidden></div>
    <footer class="ft">
     <div id="kinds" hidden><button type="button" data-kind="Estimate">Estimate</button><button type="button" data-kind="Measurements">Measurements</button><button type="button" data-kind="Invoice">Invoice</button><button type="button" data-kind="Other">Other</button></div>
@@ -173,89 +191,11 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
   </div>
  </section>
 
- <div id="call" hidden><button type="button" class="cx" data-ev="hang" aria-label="Close">&times;</button><span id="cav"></span><b id="cnm"></b><p id="ckind"></p><small>In the real binder the call rings inside ClaimTract, no phone numbers swapped, and it is logged to Gloria&#8217;s Wind claim.</small><button type="button" class="end" data-ev="hang" aria-label="End call">&#10005;</button></div>
+ <div id="call" hidden><button type="button" class="cx" data-ev="hang" aria-label="Close">&times;</button><span id="cav"></span><b id="cnm"></b><p id="ckind"></p><small>The call rings inside ClaimTract, no phone numbers swapped, and it is logged to Gloria&#8217;s Wind claim.</small><button type="button" class="end" data-ev="hang" aria-label="End call">&#10005;</button></div>
+ <div id="nsh" hidden><div class="nsb"><button type="button" class="cx2" data-ev="nshx" aria-label="Close">&times;</button><b>Turn on alerts for this claim</b><p>You&#8217;ll hear about Gloria&#8217;s claim only: a payment on its way, a question from the insurance company, a message from Cedric. Nothing else.</p><button type="button" class="nsgo" data-ev="alertsOn">Turn on alerts</button></div></div>
  <div id="toast" hidden></div>
 </div>
 <script src="story.js"></script>
-<script>
-(function(){
-'use strict';
-var $=function(i){return document.getElementById(i)},S=window.CTS,ST={k:0,taps:[]},open=false,th='c',extra={c:[],g:[]},recT=0;
-var CED='<img class="av" src="/assets/cedric-headshot.jpg" alt="">';
-$('lkd').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});$('lnk').textContent=S.LINK;
-function tell(ev,x){try{parent.postMessage({cx:'tony',ev:ev,x:x||null},location.origin)}catch(e){}}
-function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},2600)}
-function hint(){toast('In this mock-up, tap Next below the phones.')}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function say(t){var e=$('say');e.textContent=t||'';e.hidden=!t}
-
-function sent(){return S.sent(ST.k,ST.taps)}
-function item(x){var I=S.ITEMS[x],h='';
- if(x==='cam')h='<div class="ph3">'+S.PHOTOS.map(function(u){return '<img src="'+u+'" alt="Roof photo">'}).join('')+'</div>'+esc(I.label);
- else if(x==='mic')h='<div class="vn"><i>&#9654;</i><s></s><span>0:42</span></div><div class="vw">“'+esc(S.VOICE)+'”</div>';
- else h='<div class="dc"><i>PDF</i><span><b>'+esc(I.label)+'</b><br><span style="font-size:12px;opacity:.8">Scanned with the phone</span></span></div>';
- return h+'<span class="fl">&#10003; '+esc(S.FILED)+'</span>'}
-function bubbles(list,meIs){return list.map(function(m){
- if(m.sy)return '<div class="b sy">'+esc(m.t)+'</div>';
- var me=m.who===meIs;
- return '<div class="b'+(me?' me':'')+'">'+(m.item?item(m.item):esc(m.t))+(m.at?'<small>'+esc(m.at)+'</small>':'')+(m.filed?'<span class="fl">&#10003; '+esc(m.filed)+'</span>':'')+'</div>'}).join('')}
-function paintTalk(){var direct=ST.k>=S.DIRECT,list=th==='g'&&direct?S.gloriaTony(ST.k):S.tonyCedric(ST.k,sent());
- var h='<div class="day">Today</div>'+bubbles(list.concat(extra[th]),'t'),p=$('talk');p.innerHTML=h;p.scrollTop=p.scrollHeight}
-function paintHead(){var g=th==='g';
- $('hav').innerHTML=g?'<span class="av">GG</span>':CED;$('hnm').textContent=g?'Gloria Grant':'Cedric Moore';
- $('hsub').textContent=g?'Homeowner · Cedric sees this chat':'Public adjuster · FL lic. W000000';
- $('msg').placeholder=g?'Message Gloria':'Message Cedric';
- [].forEach.call(document.querySelectorAll('#thr button'),function(b){b.classList.toggle('on',b.dataset.th===th)})}
-function paintLip(){var k=ST.k,s=sent();[].forEach.call(document.querySelectorAll('#lip button'),function(b){var t=b.dataset.tool;b.classList.toggle('go',k===S.SEND&&th==='c'&&S.ORDER.indexOf(t)>=0&&s.indexOf(t)<0)})}
-function paintBinder(){var s=sent();
- var facts=[['Homeowner','Gloria Grant'],['Claim','Wind · CL-0417-22'],['Address',S.ADDR,1],['Damage','Roof and ceiling, wind'],['Insurance adjuster visit','Fri 1:00 PM']];
- var h='<div class="fx" style="padding-right:36px">'+facts.map(function(r){return '<div'+(r[2]?' class="w"':'')+'><span>'+esc(r[0])+'</span><div>'+esc(r[1])+'</div></div>'}).join('')+'</div>';
- h+='<h2>What Cedric needs</h2>'+S.ASKS.map(function(a){var ok=s.indexOf(a[0])>=0;return '<div class="it'+(ok?' ok':'')+'"><span><i class="ck">'+(ok?'&#10003;':'')+'</i>'+esc(a[1])+'</span>'+(ok?'<time>Sent</time>':'')+'</div>'}).join('');
- h+='<h2>Filed to the claim</h2>'+(s.length?s.map(function(x){return '<div class="it"><span>'+esc(S.ITEMS[x].label)+'</span><time>Today</time></div>'}).join(''):'<div class="none">Nothing yet. Use the buttons under the chat.</div>');
- h+='<h2>Your adjuster</h2><div class="it"><span>Cedric Moore · Florida public adjuster · license W000000 (sample)</span></div>';
- h+='<div class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>You see this one claim only. Everything you send goes into it, and Cedric sees all of it. Gloria’s policy, payments and other claims stay with Cedric.</span></div>';
- $('inside').innerHTML=h}
-function show(on){open=on;$('binder').classList.toggle('open',on);$('scrim').hidden=!on;$('grab').setAttribute('aria-expanded',String(on));if(on)paintBinder()}
-function paint(){paintHead();paintTalk();paintLip();if(open)paintBinder();$('thr').hidden=ST.k<S.DIRECT}
-
-/* ---------- one state at a time, set by the viewer */
-window.ph={set:function(s){var was=ST.k;ST=s;var k=s.k;
- if(k!==was){extra={c:[],g:[]};th=k>=S.DIRECT?'g':'c';$('kinds').hidden=true;$('call').hidden=true;say('');clearTimeout(recT);
-  [].forEach.call(document.querySelectorAll('#lip button'),function(b){b.classList.remove('on')})}
- var lock=k<S.CARD;$('lock').hidden=!lock;$('card').hidden=k!==S.CARD;$('bind').hidden=k<S.OPEN;$('sbar').style.background=lock?'transparent':'#121417';if(k===S.CARD){$('card').scrollTop=0;var vt=document.querySelector('.vt');if(vt)vt.remove()}
- $('ntf').hidden=k!==S.PICKED;$('lkw').textContent=k===S.PICKED?'A text just came in, the moment Gloria picked. Tap it.':'Tony is up on another roof. Nothing yet.';
- if(k>=S.OPEN){show(k===S.JOB);paint()}},
- toast:toast};
-
-/* ---------- taps */
-function tool(t){var k=ST.k;
- if(t==='ask'){toast('Esther answers questions about how this binder works, any time.');return}
- if(t==='clip'){if(k===S.SEND)toast('Attach sends any file from the phone. Here, try the camera, the microphone and the scanner.');else hint();return}
- if(k!==S.SEND||th!=='c'){hint();return}
- if(sent().indexOf(t)>=0){toast('Already sent. Try another button.');return}
- if(t==='cam'){toast('Three photos from the back slope');tell('sent',t);return}
- if(t==='scan'){var kd=$('kinds');kd.hidden=!kd.hidden;return}
- if(t==='mic'){var b=document.querySelector('[data-tool=mic]');if(b.classList.contains('on'))return;b.classList.add('on');var n=0;say('Recording 0:00');
-  recT=setInterval(function(){n++;say('Recording 0:0'+n);if(n>=3){clearInterval(recT);b.classList.remove('on');say('');tell('sent','mic')}},450)}}
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ev],[data-tool],[data-kind],[data-th],#send');if(!t){if(e.target.closest&&e.target.closest('#lock,#card'))hint();return}
- if(t.dataset.tool)return tool(t.dataset.tool);
- if(t.dataset.kind){$('kinds').hidden=true;if(t.dataset.kind==='Estimate'){toast('Estimate scanned, 3 pages');tell('sent','scan')}else toast('In this mock-up, tap Estimate.');return}
- if(t.dataset.th){th=t.dataset.th;paint();return}
- if(t.id==='send'){var v=$('msg').value.trim();if(!v){toast('Type a message first.');return}$('msg').value='';extra[th].push({who:'t',t:v,at:'now',filed:S.FILED});paintTalk();return}
- var ev=t.dataset.ev;
- if(ev==='grab'){show(!open);tell(open?'grab':'push');return}
- if(ev==='push'){show(false);tell('push');return}
- if(ev==='callGlo'||ev==='callCed'){var gg=ev==='callGlo';$('cav').innerHTML=gg?'<span class="av">GG</span>':'<img src="/assets/cedric-headshot.jpg" alt="">';$('cnm').textContent=gg?'Gloria Grant':'Cedric Moore';$('ckind').textContent='Calling\u2026';$('call').hidden=false;return}
- if(ev==='intro'){var iv=$('intro');if(!iv.querySelector('.vt')){var c=document.createElement('span');c.className='vt';c.textContent='\u201c'+S.INTRO+'\u201d';iv.appendChild(c)}else iv.querySelector('.vt').remove();return}
- if(ev==='toon'){toast('The cartoon shows the binder in one minute: chat with Cedric, send photos, voice notes and scans, everything files to the claim.');return}
- if(ev==='openBinder'){tell('openBinder');return}
- if(ev==='call'||ev==='video'){var g=th==='g';$('cav').innerHTML=g?'<span class="av">GG</span>':'<img src="/assets/cedric-headshot.jpg" alt="">';$('cnm').textContent=g?'Gloria Grant':'Cedric Moore';$('ckind').textContent=(ev==='video'?'Video call':'Calling')+'…';$('call').hidden=false;return}
- if(ev==='hang'){$('call').hidden=true;return}
- if(ev==='tapNote'){tell('tapNote');return}
- hint()});
-$('msg').addEventListener('keydown',function(e){if(e.key==='Enter')$('send').click()});
-tell('ready');
-})();
-</script>
+<script src="marcus.js"></script>
 </body>
 </html>
