@@ -1,8 +1,9 @@
 /* Your paperwork (founder decision Dec 10): everything that belongs to a claim lives in the claim binder, signed paperwork included.
    Settings > Your paperwork: the adjuster's own forms (letter of representation, contract, other), upload / replace / remove.
    Claim binder > Master > PAPERWORK: each form "Not signed" with "Have Gloria sign", or "Signed Jan 14 ✓" (opens the signed copy).
-   "Have Gloria sign" offers (a) Sign here, on this phone (kitchen table, the default) or (b) Send to Gloria's binder.
-   Real: GET/POST /api/app/paperwork (multipart: name, file), POST /api/app/paperwork/sign, POST /api/app/paperwork/send.
+   Contracts and letters are signed FACE TO FACE only (founder, Dec 11): "Have Gloria sign" opens signing on this phone, nothing else.
+   There is no "send it to her binder to sign" path; old "sent" states show as Not signed.
+   Real: GET/POST /api/app/paperwork (multipart: name, file), POST /api/app/paperwork/sign.
    A missing endpoint (404/503) keeps everything usable: uploads and signatures stay on this phone until the office opens it. */
 (function () {
   'use strict';
@@ -21,7 +22,7 @@
     { id: 's-pac', name: 'Public adjuster contract', file: 'public-adjuster-contract.pdf', pages: 3, _s: 1 }
   ];
   var forms = null, closed = false, loading = false, busy = false, pickName = '', nameVal = '';
-  /* signed / sent state per claim: ST[claimKey][formId] = { at, png, signer, local, sent } */
+  /* signed state per claim: ST[claimKey][formId] = { at, png, signer, local } */
   var ST = {}, LS = 'ct_ppw_pending';
 
   function load(force) {
@@ -109,7 +110,7 @@
   function stateOf(claimId, f, presigned) {
     var s = ST[key(claimId)] && ST[key(claimId)][f.id]; if (s) return s;
     var p = presigned && (presigned[f.id] || presigned[f.name]);
-    if (p) return typeof p === 'string' ? { at: p, pre: 1 } : { at: p.signed_at ? day(p.signed_at) : '', url: p.signed_url || p.url, pre: 1, sent: p.status === 'sent' };
+    if (p) return typeof p === 'string' ? { at: p, pre: 1 } : { at: p.signed_at ? day(p.signed_at) : '', url: p.signed_url || p.url, pre: 1 };
     return null;
   }
   function setState(claimId, fid, s) { (ST[key(claimId)] = ST[key(claimId)] || {})[fid] = s; }
@@ -122,25 +123,17 @@
     return h + L.map(function (f) {
       var s = stateOf(o.claimId, f, o.presigned), tag = f._s ? smpTag() : '';
       var ctx = ' data-ppwc="' + esc(o.claimId) + '" data-ppwf="' + esc(f.id) + '" data-ppwn="' + fn + '"';
-      if (s && s.at && !s.sent) {
+      if (s && s.at) {
         return '<div class="mbr ppwrow" data-ppwview="1"' + ctx + ' role="button" style="cursor:pointer"><span><b>' + esc(f.name) + '</b>' + tag + '<br><small class="ppwok">Signed ' + esc(s.at) + ' &#10003;' + (s.local ? ' · saved on this phone' : '') + '</small></span><span>&#8250;</span></div>' +
           (s.fresh ? '<div class="mbr ppwrow" data-ppwview="1"' + ctx + ' role="button" style="cursor:pointer"><span>Signed copy · ' + esc(f.name) + '</span><span>&#8250;</span></div>' : '');
       }
-      if (s && s.sent) return '<div class="mbr ppwrow"><span><b>' + esc(f.name) + '</b>' + tag + '<br><small class="ppwpd"><i></i>' + (s.local ? 'Waiting to go to ' + fn + '\'s binder tonight' : 'Sent to ' + fn + '\'s binder') + '</small></span><button type="button" class="ppwbt g" data-ppwhave="1"' + ctx + '>Sign here</button></div>';
       return '<div class="mbr ppwrow"><span><b>' + esc(f.name) + '</b>' + tag + '<br><small>Not signed</small></span><button type="button" class="ppwbt" data-ppwhave="1"' + ctx + '>Have ' + fn + ' sign</button></div>';
     }).join('');
   }
 
-  /* ===== sheets: choice, signing, signed copy ===== */
+  /* ===== sheets: signing (face to face, on this phone), signed copy ===== */
   function overlay(cls, html) { close(); var d = document.createElement('div'); d.id = 'ppwo'; d.className = cls; d.innerHTML = html; host().appendChild(d); document.body.classList.add('ppw-on'); return d; }
   function close() { var d = document.getElementById('ppwo'); if (d) d.remove(); document.body.classList.remove('ppw-on'); }
-  function choice(c, fid, fn) {
-    var f = byId(fid); if (!f) return;
-    overlay('ppws', '<div class="ppwbk" data-ppwx="1"></div><div class="ppwp" role="dialog" aria-modal="true" aria-label="How ' + esc(fn) + ' signs"><div class="ppwh"><b>' + esc(f.name) + '</b><button type="button" class="ppwxb" data-ppwx="1" aria-label="Close">&times;</button></div>' +
-      '<button type="button" class="ppwopt on" data-ppwhere="1" data-ppwc="' + esc(c) + '" data-ppwf="' + esc(fid) + '" data-ppwn="' + esc(fn) + '"><b>Sign here, on this phone</b><small>Hand ' + esc(fn) + ' the phone at the kitchen table</small></button>' +
-      '<button type="button" class="ppwopt" data-ppwsend="1" data-ppwc="' + esc(c) + '" data-ppwf="' + esc(fid) + '" data-ppwn="' + esc(fn) + '"><b>Send to ' + esc(fn) + '\'s binder</b><small>' + esc(fn) + ' signs from their own claim binder</small></button>' +
-      '<button type="button" class="ppwcan" data-ppwx="1">Cancel</button></div>');
-  }
   function pagesHtml(f, sig) {
     var n = f.pages || (f._s ? 2 : 1), out = '';
     if (f.url || f.file_url) {
@@ -204,15 +197,6 @@
       setState(c, fid, s); close(); say('Signed and filed', 'The signed copy is in ' + fn + '\'s claim binder.'); paint();
     }, fail);
   }
-  function doSend(btn) {
-    var c = btn.getAttribute('data-ppwc'), fid = btn.getAttribute('data-ppwf'), fn = btn.getAttribute('data-ppwn');
-    if (sample(c)) { setState(c, fid, { sent: 1 }); close(); say('Sent to ' + fn + '\'s binder', fn + ' signs from there. You see it here the moment it is signed.'); return paint(); }
-    btn.disabled = true;
-    post('/api/app/paperwork/send', { form_id: fid, claim_id: String(c).replace(/^r:/, '') }).then(function (j) {
-      if (j._s >= 400 || j.ok === false) { setState(c, fid, { sent: 1, local: 1 }); close(); say('Sending opens tonight', 'It goes to ' + fn + '\'s binder as soon as the office opens it.'); return paint(); }
-      setState(c, fid, { sent: 1 }); close(); say('Sent to ' + fn + '\'s binder', fn + ' signs from there.'); paint();
-    }, function () { setState(c, fid, { sent: 1, local: 1 }); close(); say('No connection', 'It goes to ' + fn + '\'s binder when you are back online.'); paint(); });
-  }
   /* signatures kept on this phone file themselves once the office opens */
   function retry() {
     if (!real()) return; var a; try { a = JSON.parse(localStorage.getItem(LS) || '[]'); } catch (_) { a = []; } if (!a.length) return;
@@ -222,15 +206,13 @@
   setTimeout(retry, 8000);
 
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-ppwhave],[data-ppwview],[data-ppwx],[data-ppwhere],[data-ppwsend],[data-ppwsign],[data-ppwclr],[data-ppwup],[data-ppwrep],[data-ppwrm],[data-ppwchip]');
+    var b = e.target.closest && e.target.closest('[data-ppwhave],[data-ppwview],[data-ppwx],[data-ppwsign],[data-ppwclr],[data-ppwup],[data-ppwrep],[data-ppwrm],[data-ppwchip]');
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
     var c = b.getAttribute('data-ppwc'), fid = b.getAttribute('data-ppwf'), fn = b.getAttribute('data-ppwn');
-    if (b.hasAttribute('data-ppwhave')) return b.closest('.ppwrow') && /Sign here/.test(b.textContent) ? signView(c, fid, fn, FULL[key(c)]) : choice(c, fid, fn);
+    if (b.hasAttribute('data-ppwhave')) return signView(c, fid, fn, FULL[key(c)]);
     if (b.hasAttribute('data-ppwview')) return copyView(c, fid, fn);
     if (b.hasAttribute('data-ppwx')) return close();
-    if (b.hasAttribute('data-ppwhere')) return signView(c, fid, fn, FULL[key(c)]);
-    if (b.hasAttribute('data-ppwsend')) return doSend(b);
     if (b.hasAttribute('data-ppwsign')) return doSign(b);
     if (b.hasAttribute('data-ppwclr')) { var d = document.getElementById('ppwo'); if (d && d._clear) d._clear(); return; }
     if (b.hasAttribute('data-ppwchip')) { pickName = b.getAttribute('data-ppwchip'); nameVal = pickName === 'Other' ? '' : pickName; paint(); var i = document.getElementById('ppwname'); if (i && pickName === 'Other') i.focus(); return; }
@@ -254,14 +236,9 @@
     '.ppwin{width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--ln);background:var(--bg);color:inherit;border-radius:12px;padding:0 12px;font:500 16px Inter,system-ui;outline:none;margin-bottom:8px}' +
     '.ppwup{min-height:44px}.ppwsm{display:block;text-align:center;font-size:13px;color:var(--mu);margin-top:6px}' +
     '#mbp .ppwrow{min-height:44px}#mbp .ppwrow small{color:var(--mu)}#mbp .ppwrow .ctsmp{margin:0 0 0 6px}#mbp .ppwok{color:var(--gr)!important;font-weight:600}' +
-    '.ppwpd{display:inline-flex;align-items:center;gap:6px}.ppwpd i{width:8px;height:8px;border-radius:50%;background:var(--go);box-shadow:0 0 0 3px rgba(245,165,36,.25)}' +
     '.ppwbt{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--go);color:#111;font:700 13px Inter,system-ui;cursor:pointer;white-space:nowrap}.ppwbt.g{background:transparent;color:var(--go);border:1.5px solid var(--go)}' +
     'body.ppw-on #wr,body.ppw-on .dlv-pop{display:none!important}' +
-    '#ppwo.ppws{position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;justify-content:flex-end}.ppwbk{position:absolute;inset:0;background:rgba(0,0,0,.55)}' +
-    '.ppwp{position:relative;background:#111316;color:#E9EDEF;border-radius:18px 18px 0 0;padding:4px 14px max(14px,env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.45);animation:ppwup .22s cubic-bezier(.2,.8,.2,1)}@keyframes ppwup{from{transform:translateY(100%)}}' +
-    '.ppwh{display:flex;align-items:center;gap:8px;padding:6px 0 4px}.ppwh b{flex:1;min-width:0;font:700 15px Inter,system-ui}' +
     '.ppwxb{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font:400 28px/1 Inter,system-ui;cursor:pointer}' +
-    '.ppwopt{display:block;width:100%;text-align:left;min-height:56px;margin:6px 0 0;padding:9px 12px;border-radius:14px;border:1px solid #2A2E35;background:#1A1D22;color:inherit;cursor:pointer}.ppwopt.on{border-color:#F5A524;background:rgba(245,165,36,.12)}.ppwopt b{display:block;font:700 14px Inter,system-ui}.ppwopt small{display:block;font-size:13px;color:#A9AEB7;margin-top:2px}' +
     '.ppwcan{width:100%;min-height:44px;margin-top:8px;border:1px solid #3A3F45;border-radius:12px;background:transparent;color:inherit;font:700 14px Inter,system-ui;cursor:pointer}' +
     '#ppwo.ppwf{position:absolute;inset:0;z-index:95;display:flex;flex-direction:column;background:var(--bg);color:inherit}' +
     '.ppwfh{display:flex;align-items:center;gap:6px;padding:max(8px,env(safe-area-inset-top)) 12px 6px 4px;border-bottom:1px solid var(--ln)}.ppwfh div{flex:1;min-width:0}.ppwfh b{display:block;font:700 15px Inter,system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ppwfh small{display:block;font-size:13px;color:var(--mu)}' +
