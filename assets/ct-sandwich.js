@@ -28,7 +28,7 @@
   before: {opener:'card-before-v2', pieces:['who','what','side','next','invite']},  // Before the appointment
   late:   {opener:'card-late',   pieces:['who','late'],   alt:'/assets/toon/esther-late-v2.mp4'},   // Running late
   check:  {opener:'card-check',  pieces:['who','side','next','invite']},         // Checking in
-  thanks: {opener:'card-thanks', pieces:['who','thanks'], alt:'/assets/toon/alex-thanks-v2.mp4'},   // Thanks for meeting
+  thanks: {opener:'card-thanks', pieces:['who','thanks']},   // Thanks for meeting (Dec 11: no Alex fallback; homeowners only meet Esther)
   shared: {opener:'card-shared', pieces:['who','what','side','jog','invite']},   // Shared card (a stranger)
   scan:   {opener:'card-scan',   pieces:['who','what','side','jog','invite']}    // Marketing code scan (a stranger at the door)
  };
