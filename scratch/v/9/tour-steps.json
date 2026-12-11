@@ -888,9 +888,9 @@
     "nth": 0
    },
    "title": "The whole claim, in order.",
-   "read": "Every call, meeting and letter on Sally's claim, in order. The lock means only you and Sophia see it.",
+   "read": "Every call, meeting and letter on this claim, in order. The lock means only you and Sophia see it.",
    "ask": "",
-   "say": "This is Sally's claim, from the day she signed. Every call, every meeting, every letter, in order. The lock means only you and Sophia ever see these notes.",
+   "say": "This is a homeowner's claim, from the day she signed. Every call, every meeting, every letter, in order. The lock means only you and Sophia ever see these notes.",
    "audio": "assets/tour/step-062.mp3"
   },
   {
@@ -917,9 +917,9 @@
     "sel": ".ctbec"
    },
    "title": "Became an article.",
-   "read": "A voice note about Sally's cabinets became a page on your website, with nothing private in it.",
+   "read": "A voice note about a homeowner's cabinets became a page on your website, with nothing private in it.",
    "ask": "How many stories like that are sitting in your files?",
-   "say": "A voice note about Sally's swollen kitchen cabinets became a page on your website, with nothing private in it. Your real work feeds your website while you work.",
+   "say": "A voice note about a homeowner's swollen kitchen cabinets became a page on your website, with nothing private in it. Your real work feeds your website while you work.",
    "audio": "assets/tour/step-064.mp3"
   },
   {
@@ -947,9 +947,9 @@
     "up": "parent"
    },
    "title": "One tab per claim.",
-   "read": "Sally has three claims. Each gets its own tab, and Master holds them all.",
+   "read": "This homeowner has three claims. Each gets its own tab, and Master holds them all.",
    "ask": "",
-   "say": "Sally has three claims. Wind, kitchen and air conditioning. Each one gets its own tab, and Master holds them all together.",
+   "say": "This homeowner has three claims. Wind, kitchen and air conditioning. Each one gets its own tab, and Master holds them all together.",
    "audio": "assets/tour/step-066.mp3"
   },
   {
