@@ -552,42 +552,6 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
  </div>
 </section>
 
-<!-- 9 THE APP: the real app, with a guided tour of its home screen -->
-<section class="s dk" id="app" data-anim="app">
- <div class="vis apv">
-  <div class="apw">
-   <p class="aplb"><span class="apwho">Sample system</span></p>
-   <div class="apfr">
-    <div class="apbd"></div>
-    <div class="apph" id="apph">
-     <div class="apbar"><button type="button" class="apbk">&larr; <span>Back to the page</span></button><span class="apnm"></span></div>
-     <div class="apif"><iframe id="apIf" title="Your ClaimTract system, home screen (preview)" src="about:blank"></iframe></div>
-    </div>
-   </div>
-  </div>
- </div>
- <div class="copy">
-  <p class="eb">Your system, your name</p>
-  <h2 class="tsh">This Public Adjuster Visibility System is built for Your Name, License #, Your City.</h2>
-  <div class="tour" id="tour" role="group" aria-label="Tour of your system">
-   <button type="button" class="tx" aria-label="Exit tour" title="Exit tour"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
-   <div class="tpb" aria-hidden="true"><i></i></div>
-   <div class="tch" role="toolbar" aria-label="Jump to a part of the tour" hidden></div>
-   <div class="tbx" aria-live="polite"><div class="tqr" hidden><span class="tqa" aria-hidden="true"><em>Put it on your phone</em><svg viewBox="0 0 80 64" width="80" height="64"><path d="M6 6c3 9 1 16 7 22 5 5 9-2 14 3 4 5 1 11 7 15 6 4 13 1 19 3 5 2 9 2 15 1" fill="none" stroke="#E0262B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 41.5l9.5 8.3-11.2 5.6" fill="none" stroke="#E0262B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tqc"></span><small>Start on your phone</small></div><p class="ttx"><b class="tti"></b> <span class="tbd"></span></p><p class="tq"><b></b></p><a class="go js-rail tgo" href="#rail" hidden>Start my $1 trial</a><a class="go tpg" href="#ctr" hidden>See it</a></div>
-   <div class="trs" hidden><button type="button" class="go trg">Take the tour</button><button type="button" class="trz">Start over</button></div>
-   <div class="tnv"><button type="button" class="tbk" aria-label="Back one step"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Back</button><span class="tmd"><button type="button" class="tsn" aria-pressed="true" aria-label="Voice on. Tap to mute"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="m" d="M16 9l6 6M22 9l-6 6"/></svg></button><span class="tn">1 of 94</span></span><button type="button" class="tnx" aria-label="Next step">Next<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button></div>
-  </div>
-  <h2 class="cl">Walk through it. It's yours.</h2>
-  <div class="clw"><p class="clp"><span class="cll">Once it's on your phone, you set everything up right there, or on your delivery page.</span><span class="cls">You set it all up on your phone or delivery page.</span></p><button type="button" class="go js-openapp">Open my system</button></div>
-  <form class="lku" hidden autocomplete="off">
-   <label for="lkq">Your last name or license number</label>
-   <div class="lkr"><input id="lkq" name="q" type="text" inputmode="text" autocapitalize="words" spellcheck="false" placeholder="e.g. Moore or W123456"><button type="submit" class="go">Look it up</button></div>
-   <p class="lkh">From the state's public license record.</p>
-   <div class="lkres" aria-live="polite"></div>
-  </form>
- </div>
-</section>
-
 <!-- 9b YOUR CONTRACTORS (Dec 11): three phones: the roofer, you the adjuster, the homeowner (/scratch/contractor/?embed=1&navy=1: silver frames on the navy) -->
 <section class="s dk" id="ctr" data-anim="ctr">
  <div class="vis ctv"><iframe class="ctf" title="Three phones: the roofer, the public adjuster and the homeowner, tap through the sample" data-src="/scratch/contractor/?embed=1&amp;navy=1" loading="lazy" allow="autoplay"></iframe></div>
@@ -631,6 +595,42 @@ new IntersectionObserver(function(es){es.forEach(function(e){H.classList.toggle(
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.ctcPlay)return;try{if(window.ctEz)window.ctEz.pause()}catch(x){}var zv=document.getElementById('ezV');if(zv&&!zv.muted&&!zv.paused)zv.pause();try{window.ctTourStop&&window.ctTourStop()}catch(x){}});
 document.addEventListener('play',function(e){var m=e.target;if(m&&!m.muted&&!s.contains(m))stop()},true);
 window.ctCtrStop=stop})();</script>
+
+<!-- 9 THE APP: the real app, with a guided tour of its home screen -->
+<section class="s dk" id="app" data-anim="app">
+ <div class="vis apv">
+  <div class="apw">
+   <p class="aplb"><span class="apwho">Sample system</span></p>
+   <div class="apfr">
+    <div class="apbd"></div>
+    <div class="apph" id="apph">
+     <div class="apbar"><button type="button" class="apbk">&larr; <span>Back to the page</span></button><span class="apnm"></span></div>
+     <div class="apif"><iframe id="apIf" title="Your ClaimTract system, home screen (preview)" src="about:blank"></iframe></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="copy">
+  <p class="eb">Your system, your name</p>
+  <h2 class="tsh">This Public Adjuster Visibility System is built for Your Name, License #, Your City.</h2>
+  <div class="tour" id="tour" role="group" aria-label="Tour of your system">
+   <button type="button" class="tx" aria-label="Exit tour" title="Exit tour"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
+   <div class="tpb" aria-hidden="true"><i></i></div>
+   <div class="tch" role="toolbar" aria-label="Jump to a part of the tour" hidden></div>
+   <div class="tbx" aria-live="polite"><div class="tqr" hidden><span class="tqa" aria-hidden="true"><em>Put it on your phone</em><svg viewBox="0 0 80 64" width="80" height="64"><path d="M6 6c3 9 1 16 7 22 5 5 9-2 14 3 4 5 1 11 7 15 6 4 13 1 19 3 5 2 9 2 15 1" fill="none" stroke="#E0262B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 41.5l9.5 8.3-11.2 5.6" fill="none" stroke="#E0262B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tqc"></span><small>Start on your phone</small></div><p class="ttx"><b class="tti"></b> <span class="tbd"></span></p><p class="tq"><b></b></p><a class="go js-rail tgo" href="#rail" hidden>Start my $1 trial</a><a class="go tpg" href="#ctr" hidden>See it</a></div>
+   <div class="trs" hidden><button type="button" class="go trg">Take the tour</button><button type="button" class="trz">Start over</button></div>
+   <div class="tnv"><button type="button" class="tbk" aria-label="Back one step"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Back</button><span class="tmd"><button type="button" class="tsn" aria-pressed="true" aria-label="Voice on. Tap to mute"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="m" d="M16 9l6 6M22 9l-6 6"/></svg></button><span class="tn">1 of 94</span></span><button type="button" class="tnx" aria-label="Next step">Next<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button></div>
+  </div>
+  <h2 class="cl">Walk through it. It's yours.</h2>
+  <div class="clw"><p class="clp"><span class="cll">Once it's on your phone, you set everything up right there, or on your delivery page.</span><span class="cls">You set it all up on your phone or delivery page.</span></p><button type="button" class="go js-openapp">Open my system</button></div>
+  <form class="lku" hidden autocomplete="off">
+   <label for="lkq">Your last name or license number</label>
+   <div class="lkr"><input id="lkq" name="q" type="text" inputmode="text" autocapitalize="words" spellcheck="false" placeholder="e.g. Moore or W123456"><button type="submit" class="go">Look it up</button></div>
+   <p class="lkh">From the state's public license record.</p>
+   <div class="lkres" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
 
 <!-- 10 RAIL + OFFER -->
 <section class="s dk" id="rail" data-anim="rail">
