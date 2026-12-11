@@ -1,7 +1,7 @@
 /* ClaimTract homeowner tools for adjuster pages.
    Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, search this page, print a handout, save to home screen, and homeowner events.
-   Include: <script src="/assets/ct-home.js?v=1210sys" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
+   Include: <script src="/assets/ct-home.js?v=1211t" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';
@@ -168,7 +168,7 @@ function placeTrust(){var t=document.getElementById('trust');if(!t)return;
  if(slot){slot.parentNode.insertBefore(t,slot);t.classList.add('trs-in')}else{t.classList.remove('trs-in');var f=$('footer');if(f)f.parentNode.insertBefore(t,f)}}
 
 /* tools section */
-function tools(){if($('.cth-sec'))return;FIRST=D.first||'your adjuster';NAME=D.name||FIRST;PH=(D.phone||'').replace(/\D/g,'').slice(-10);var s=el('section','cth cth-sec','<h2>Free tools</h2><button type="button" class="cth-q" aria-label="About these tools" aria-expanded="false">?</button><p hidden>Free, from '+esc(FIRST)+'. They work on your phone, even with weak signal.</p><div class="cth-g">'+
+function tools(){if($('.cth-sec'))return;FIRST=D.first||'your adjuster';NAME=D.name||FIRST;PH=(D.phone||'').replace(/\D/g,'').slice(-10);var s=el('section','cth cth-sec','<h2>Tools for your claim</h2><button type="button" class="cth-q" aria-label="About these tools" aria-expanded="false">?</button><p hidden>Free, from '+esc(FIRST)+'. They work on your phone, even with weak signal.</p><div class="cth-g">'+
  (BINDER_ON?'<button class="cth-t" data-a="binder" title="Messages, photos and letters with '+esc(FIRST)+'">Claim binder</button>':'')+
   '<button class="cth-t" data-a="search" title="Find your answer fast">Search page</button>'+
  '<button class="cth-t" data-a="print" title="First steps for the kitchen table">Print handout</button></div>');
@@ -195,7 +195,7 @@ function events(){var q=new URLSearchParams(location.search),src=q.get('s')||(q.
 function rail(){if($('.cth-rail'))return;var card=$('.hsh-card');if(!card){if((rail.n=(rail.n||0)+1)<20)setTimeout(rail,500);return}
  var r=el('aside','cth cth-rail');var c=el('div','cth-rc');var ph=document.createComment('hsh');card.parentNode.insertBefore(ph,card);var mq=matchMedia('(min-width:1320px)');function place(){if(mq.matches)c.appendChild(card);else ph.parentNode.insertBefore(card,ph.nextSibling)}r.appendChild(c);
  var sv=el('button','cth-rsave','&#128241; Save '+esc(FIRST)+' to my phone');sv.type='button';sv.onclick=function(){var b=$('#vcfBtn');if(b)b.click();ev('rail_save')};r.appendChild(sv);
- var t=el('div','cth-rt','<p class="cth-rh">Free tools from '+esc(FIRST)+'</p>'+
+ var t=el('div','cth-rt','<p class="cth-rh">Tools for your claim from '+esc(FIRST)+'</p>'+
   (BINDER_ON?'<button class="cth-rb" data-a="binder"><i style="background:linear-gradient(135deg,#F5A524,#E07B00)">&#128210;</i><span><b>Claim binder</b><small>Messages, photos and letters with '+esc(FIRST)+'</small></span></button>':'')+
   '<button class="cth-rb" data-a="print"><i style="background:linear-gradient(135deg,#3B82F6,#1D4ED8)">&#128424;</i><span><b>Kitchen-table handout</b><small>First steps, one page</small></span></button>'+
   '<button class="cth-rb" data-a="verify"><i style="background:linear-gradient(135deg,#8B5CF6,#5B21B6)">&#10003;</i><span><b>Verify my license</b><small>Check it on the state&#39;s site</small></span></button>'+
