@@ -2063,7 +2063,7 @@ function draw(){X.setTransform(DPR,0,0,DPR,0,0);X.clearRect(0,0,W,H);nodes.forEa
 /* Dec 12 (founder): each question types into the search bar, a gold line runs from the search to one page in the ball, and that page opens as a tiny article (header, hero picture, title, byline, text), holds, and fades; then the next search */
 var CY=null,tq=0,QB=S.querySelector(".wbq");
 function me(){return window.ctMe||null}
-function newCycle(){var q=tq===0?(window.ctQT||QT):TT[(tq-1)%TT.length];tq++;CY={q:q,t:now,n:null,b:null}}
+function newCycle(){if(ME)ME.style.opacity="";var q=tq===0?(window.ctQT||QT):TT[(tq-1)%TT.length];tq++;CY={q:q,t:now,n:null,b:null}}
 var QC2=42,T_PICK=350,T_LINE=550,T_OPEN=450,T_HOLD=3200,T_FADE=650,T_GAP=600;
 function cyc(){if(!CY)newCycle();var a=now-CY.t,td=CY.q.length*QC2,tp=td+T_PICK,end=tp+T_LINE+T_OPEN+T_HOLD+T_FADE;
  if(a>=end+T_GAP){newCycle();a=0;td=CY.q.length*QC2;tp=td+T_PICK;end=tp+T_LINE+T_OPEN+T_HOLD+T_FADE}
@@ -2076,14 +2076,17 @@ function drawFocus(used,ph){if(!CY||!CY.n||!CK)return;var a=CK.a,tp=CK.tp,end=CK
  var lineP=Math.max(0,Math.min(1,(a-tp)/T_LINE)),oa=a-tp-T_LINE,e=oa<0?0:Math.min(1,oa/T_OPEN),fade=a>end-T_FADE?Math.max(0,(end-a)/T_FADE):1;
  var bw=Math.round(Math.min(R*1.45,big?270:200)),pad=big?11:8,HD=big?20:15,HE=big?58:40,FT=big?14.5:(W<340?11.5:12.5),lh=FT*1.25;
  X.font="800 "+FT+"px Inter,system-ui,sans-serif";var ls=wrap(CY.q,bw-pad*2).slice(0,3),bh=HD+HE+pad+ls.length*lh+6+(big?12:10)+4+3*(big?8:6)+pad;
- var L0=4,R0=W-4,T0=Math.max(4,cy-R-10),B0=Math.min(H-4,cy+R+10),x=n.px-bw/2,y=n.py+14;x=Math.max(L0,Math.min(R0-bw,x));if(y+bh>B0)y=n.py-14-bh;y=Math.max(T0,Math.min(B0-bh,y));
+ var L0=4,R0=W-4,T0=Math.max(4,cy-R-10),B0=Math.min(H-4,cy+R+10),mw=ME.offsetWidth+16,mh=ME.offsetHeight+16,MB=[cx-mw/2,cy-mh/2,mw,mh];
+ function at(k){var px=k===0?(n.px>=cx?n.px+16:n.px-16-bw):(k===1?(n.px>=cx?n.px-16-bw:n.px+16):n.px-bw/2),py=k<2?n.py-bh/2:(k===2?n.py+16:n.py-16-bh);px=Math.max(L0,Math.min(R0-bw,px));py=Math.max(T0,Math.min(B0-bh,py));return [px,py]}
+ if(CY.k==null){CY.k=0;for(var kk=0;kk<4;kk++){var pp=at(kk);if(!hit([pp[0],pp[1],bw,bh],MB)){CY.k=kk;break}}}
+ var pq=at(CY.k),x=pq[0],y=pq[1];if(hit([x,y,bw,bh],MB)){ME.style.opacity=".12"}else ME.style.opacity="";
  if(!ph){if(e>0){var b=[x,y,bw,bh];b.f=1;used.push(b)}return}
  var bx=QB?Math.max(cx-R*.9,Math.min(cx+R*.9,n.px)):n.px;
  /* the search-to-page line, growing down from the search bar */
  X.save();X.globalAlpha=fade;X.strokeStyle="rgba(255,211,110,.95)";X.lineWidth=big?2:1.6;X.setLineDash([]);X.beginPath();X.moveTo(bx,0);var ex=bx+(n.px-bx)*lineP,ey=n.py*lineP;X.lineTo(ex,ey);X.stroke();
  X.fillStyle="#fff";X.beginPath();X.arc(ex,ey,big?3.5:3,0,7);X.fill();
  if(lineP>=1){X.strokeStyle="rgba(255,211,110,.9)";X.lineWidth=2;X.beginPath();X.arc(n.px,n.py,(big?7:6)+3*Math.sin(now/180),0,7);X.stroke()}X.restore();
- if(e<=0)return;var sc=.5+.5*(1-Math.pow(1-e,3)),al=Math.min(e*1.4,1)*fade,P=me(),nm=P&&P.full?P.full:"Your name",lic=P&&P.lic?"License #"+P.lic:"Licensed public adjuster";
+ if(e<=0){ME.style.opacity="";return}var sc=.5+.5*(1-Math.pow(1-e,3)),al=Math.min(e*1.4,1)*fade,P=me(),nm=P&&P.full?P.full:"Your name",lic=P&&P.lic?"License #"+P.lic:"Licensed public adjuster";
  X.save();X.globalAlpha=al;X.translate(n.px,n.py);X.scale(sc,sc);X.translate(-n.px,-n.py);
  X.shadowColor="rgba(0,0,0,.5)";X.shadowBlur=18;X.fillStyle="#fff";rr(x,y,bw,bh,9);X.fill();X.shadowBlur=0;
  X.save();rr(x,y,bw,bh,9);X.clip();
