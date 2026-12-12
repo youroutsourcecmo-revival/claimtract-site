@@ -659,18 +659,21 @@ var SSX={views:['Page views this week','61','Homeowners who opened your website 
  calls:['Tapped to call','7','Homeowners who tapped Call on your website this week. Each one shows in Activity with when it happened.','@activity','Open Activity'],
  booked:['Booked','3','Homeowners who picked a time from your website this week. Each one got a prep page, so they show up ready.','book','Open Bookings'],
  scans:['Marketing code scans','9','Strangers who scanned a marketing code this week, watched the video and saw your face and license.','doors','Open Marketing codes']};
+var SSA={views:'',calls:'',booked:'',scans:''}; /* Esther's spoken line for each sheet, an audio link per tile; empty until rendered, so nothing plays */
 var SSP={articles:['Articles from your claims','Every claim you take becomes a main article and as many as a dozen answer pages or more, each answering a question homeowners near you actually type into Google: <i>The insurance company denied my claim. What do I do now? I got a reservation of rights letter. What does that mean? My garbage disposal leaked and left a funky smell in my kitchen. We had small hail. Can that damage my roof?</i> Every facet of your claim answers one of them, with your own quotes, proving to Google that you are the authority. When someone searches, you start showing up.'],
  facebook:['Facebook posts','Every page you approve comes ready for Facebook. Your neighbors see that you know your stuff, and tap through to your website. Your thumb sends it.'],
  instagram:['Instagram posts','Every page you approve comes ready for Instagram, picture and words included. Your thumb sends it.'],
  google:['Google updates','Every page you approve becomes a fresh update on your Google profile, so you keep showing up on the map.']};
 var SS4='<p class="four"><b>One article is four pieces of content.</b> Every pillar and every answer page becomes a Facebook post, an Instagram post, and a direct signal to Google that you are the authority.</p>';
 function ssOpen(k){var o=document.createElement('div');o.className='ssh';var h;
- if(SSX[k]){var x=SSX[k];h='<b class="t">'+x[0]+'</b><div class="big">'+(function(){var v=ssVals()[k];return v==null?x[1]:v})()+'</div><p>'+x[2]+'</p><button class="go" data-ssgo="'+x[3]+'">'+x[4]+' &rsaquo;</button>'}
+ if(SSX[k]){var x=SSX[k];/* Dec 12 (Ezekiel): no title and no description in these sheets, just the number and the button. Esther's voice will say it; her clip for each goes in SSA when it's rendered. */
+  h='<div class="big" role="img" aria-label="'+x[0]+'">'+(function(){var v=ssVals()[k];return v==null?x[1]:v})()+'</div><button class="go" data-ssgo="'+x[3]+'">'+x[4]+' &rsaquo;</button>'}
  else{var y=SSP[k],pro=typeof plan!=='undefined'&&plan!=='free';
   h='<b class="t">'+y[0]+' </b><p>'+y[1]+'</p>'+SS4+''+
   (pro?'<div class="two"><button class="go2" data-ssgo="insights">See this week</button><button class="go2 sx" data-sophia="1">See what else is included</button></div>':'<button class="go" data-walk="1">Let Sophia show you</button><button class="go2" data-ssgo="insights" style="width:100%;margin-top:8px">See this week</button>')}
  o.innerHTML='<div class="b"><i class="g"></i><button class="ssx" aria-label="Close">&times;</button>'+h+'</div>';(document.getElementById('app')||document.body).appendChild(o);requestAnimationFrame(function(){o.classList.add('in')});if(!SSX[k])founderClip(o);
- function cl(){o.classList.remove('in');setTimeout(function(){o.remove()},250)}
+ var sau=null;if(SSX[k]&&SSA[k]&&typeof tog!=='undefined'&&tog.xp){try{sau=new Audio(SSA[k]);var pp=sau.play();if(pp&&pp.catch)pp.catch(function(){})}catch(_){}}
+ function cl(){if(sau){try{sau.pause()}catch(_){}sau=null}o.classList.remove('in');setTimeout(function(){o.remove()},250)}
  o.addEventListener('click',function(e){if(e.target===o)return cl();var g=e.target.closest('[data-ssgo]');if(g){cl();var d=g.dataset.ssgo;if(d[0]==='@'){var tb=document.querySelector('[data-tab="'+d.slice(1)+'"]');tb&&tb.click()}else go(d)}else if(e.target.closest('[data-sophia]')){cl();setTimeout(function(){var tb=document.querySelector('[data-tab="sophia"]');tb&&tb.click()},260)}else if(e.target.closest('[data-act]'))cl()})}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ss]');if(!t)return;e.stopPropagation();ssOpen(t.dataset.ss);try{track('strip_'+t.dataset.ss,{})}catch(_){}},true);
 /* Lab tab (Ezekiel 11/29): flask icon in the bottom bar opens a half sheet about the Founders Lab (Pro), with a hot link to the roadmap */
