@@ -215,9 +215,9 @@
       req = L.filter(function (i) { return !i.opt; }), left = req.filter(function (i) { return !i.ok; }).length;
     if (!left) { try { localStorage.setItem(key(), '1'); } catch (e) {} return h.replace('<!--ctsu-->', ''); }
     /* Dec 12 (Ezekiel): "Finish your setup is pretty self explanatory." No sub-line under it, the item a little bigger,
-       and the count shown as a progress bar with the number beside it. */
-    var pc = L.length ? Math.round(n * 100 / L.length) : 0;
-    var card = '<div class="card row ctsu" data-go="setup" style="margin:0 0 8px;border-radius:16px;min-height:54px;padding:11px 12px 11px 14px"><div><span style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><b style="font-size:15px;line-height:1.25">Finish your setup</b><span style="font-weight:800;font-size:12px;color:var(--go);white-space:nowrap">' + n + '/' + L.length + '</span></span><span role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + n + '" style="display:block;height:6px;border-radius:3px;background:var(--gd);margin-top:7px;overflow:hidden"><span style="display:block;height:100%;width:' + pc + '%;background:var(--go);border-radius:3px"></span></span></div><span style="color:var(--mu);font-size:20px">&#8250;</span></div>';
+       and the count shown as little lines, one per step, the done ones filled in. The card still hides itself once setup is done. */
+    var seg = L.map(function (i) { return '<span style="flex:1 1 0;min-width:0;height:5px;border-radius:3px;background:' + (i.ok ? 'var(--go)' : 'var(--gd)') + '"></span>'; }).join('');
+    var card = '<div class="card row ctsu" data-go="setup" style="margin:0 0 8px;border-radius:16px;min-height:54px;padding:11px 12px 11px 14px"><div><span style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><b style="font-size:15px;line-height:1.25">Finish your setup</b><span style="font-weight:800;font-size:12px;color:var(--go);white-space:nowrap">' + n + '/' + L.length + '</span></span><span role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + n + '" style="display:flex;gap:3px;margin-top:7px">' + seg + '</span></div><span style="color:var(--mu);font-size:20px">&#8250;</span></div>';
     return h.indexOf('<!--ctsu-->') >= 0 ? h.replace('<!--ctsu-->', card) : h.replace('<div class="scr">', '<div class="scr">' + card);
   };
 })();
