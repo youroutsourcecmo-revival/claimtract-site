@@ -39,6 +39,7 @@
   document.head.appendChild(css);
   function themeVars(o) { try { var a = document.querySelector('.app') || document.body, cs = getComputedStyle(a); ['--bg', '--cd', '--ln', '--mu', '--go', '--gr', '--gd'].forEach(function (v) { var x = cs.getPropertyValue(v); if (x) o.style.setProperty(v, x.trim()); }); o.style.setProperty('--tx', cs.color || '#E8EAED'); } catch (e) { /* defaults */ } }
   function fig(c, skin, g) { return '<svg aria-hidden="true" viewBox="0 0 60 110" width="22" height="40"><circle cx="30" cy="16" r="10" fill="' + skin + '"/>' + (g === 'f' ? '<path d="M19 15c0-9 22-9 22 0v10c-3-3-4-8-4-8H23s-1 5-4 8z" fill="#3a2a22"/>' : '<path d="M20 12c2-7 18-7 20 0-4-2-16-2-20 0z" fill="#9aa0a6"/>') + '<path d="M14 34c0-5 7-8 16-8s16 3 16 8v34H14z" fill="' + c + '"/></svg>'; }
+  function embedLine() { var u = ''; try { var st = window.__ct.state(), me = st.ME || {}; u = (me.page && me.page.url) || ''; } catch (e) { /* none yet */ } var sl = (String(u).replace(/\/+$/, '').split('/').pop() || '').toLowerCase().replace(/[^a-z0-9-]/g, ''); return '<script src="https://claimtract.app/assets/ct-embed.js" data-adjuster="' + (sl || 'your-page') + '" async></' + 'script>'; }
   function view() {
     var shown = S.name ? S.name.slice(0, 12) : 'Esther', src = S.photo || DEF, has = !!S.photo;
     var h = '<div class="assw"><div class="assh"><button data-as="back" aria-label="Back" style="min-width:40px;min-height:40px;padding:0 10px">&lsaquo;</button><h1>Your assistant</h1><button data-as="back" aria-label="Back to the Back office">Done</button></div>';
@@ -47,7 +48,8 @@
     if (S.crop) h += '<div class="ascard"><h2>Crop</h2><div class="ascrp"><div class="asstg" id="asg"><img id="asc" alt="" src="' + S.crop.url + '"></div><div class="ascc"><input type="range" id="asz" min="100" max="300" value="' + S.crop.z + '" aria-label="Zoom"><button class="asgo" data-as="use"' + (S.busy ? ' disabled' : '') + '>Use photo</button><button data-as="no">Cancel</button></div></div></div>';
     h += '<div class="ascard"><h2>Her name</h2><input type="text" id="asn" maxlength="40" value="' + esc(S.name) + '" placeholder="Esther" aria-label="Her name" autocomplete="off"><div class="asrow2"><button class="asgo" data-as="save"' + (S.busy ? ' disabled' : '') + '>Save</button><p class="asmu">In her greeting</p></div></div>';
     h += '<div class="ascard"><h2>Preview</h2><div class="aspv"><div class="asbub"><img src="' + esc(src) + '" alt="Corner bubble"><i></i></div><div><b>' + esc(shown) + '</b><p class="asmu">As homeowners see it</p></div></div></div>';
-    h += '<div class="ascard"><h2>Quick pick</h2><p class="asmu">Tap one to start</p><div class="aslk">' + LOOKS.map(function (a, i) { if (a[0] === 'Nathan') return ''; /* Dec 11: Nathan retired; indexes kept so saved looks still mean the same */ return '<div role="radio" tabindex="0" aria-checked="' + (S.look === String(i)) + '" data-as-look="' + i + '" class="' + (S.look === String(i) ? 'on' : '') + '">' + fig(a[2], a[3], a[4]) + '<span>' + a[0] + ' ' + a[1] + '</span></div>'; }).join('') + '</div></div>';
+    /* Dec 12 (Ezekiel): the look picker is gone; her look stays as saved (Suit by default). In its place, the line that puts her on his own website. */
+    h += '<div class="ascard"><h2>Your own website</h2><p class="asmu">Paste before &lt;/body&gt; on your site. Chats land in your Front Desk.</p><code id="ase" style="display:block;margin:6px 0 8px;font:600 12px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;opacity:.9">' + esc(embedLine()) + '</code><button class="asgo" data-as="emb">Copy code</button></div>';
     return h + '<p class="asms' + (S.bad ? ' bad' : '') + '" id="asm" role="status">' + esc(S.msg) + '</p></div>';
   }
   function paint() { if (!root) return; var v = root.querySelector('#asn'), keep = v ? v.value : null; root.innerHTML = view(); if (keep != null) { var n = root.querySelector('#asn'); if (n) n.value = keep; } if (S.crop) place(); }
@@ -104,6 +106,7 @@
     if (a === 'no') { if (S.crop) { try { URL.revokeObjectURL(S.crop.url); } catch (x) { /* ignore */ } } S.crop = null; paint(); return; }
     if (a === 'use') { usePhoto(); return; }
     if (a === 'save') { saveName(); return; }
+    if (a === 'emb') { var tx = embedLine(), b = t; var ok = function () { b.textContent = 'Copied'; }; try { navigator.clipboard.writeText(tx).then(ok, function () { prompt('Copy this:', tx); }); } catch (e) { prompt('Copy this:', tx); } return; }
     if (a === 'def') { S.busy = true; paint(); api('POST', '/api/app/me/assistant-photo/remove', {}).then(function (j) { S.busy = false; if (j && j.ok) { S.photo = ''; try { window.__ct.hydrate && window.__ct.hydrate(j); } catch (x) { /* ignore */ } paint(); say('Default'); } else { paint(); say((j && j.error) || 'Not saved', true); } }); return; }
   }
   function onChange(e) { var t = e.target; if (t && t.dataset && t.dataset.asIn) { pick(t.files && t.files[0]); return; } if (t && t.id === 'asz' && S.crop) { S.crop.z = +t.value; if (S.crop.apply) S.crop.apply(); } }
