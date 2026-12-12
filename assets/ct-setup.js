@@ -214,7 +214,8 @@
     var L = window.__ctSetup.items(), n = L.filter(function (i) { return i.ok; }).length,
       req = L.filter(function (i) { return !i.opt; }), left = req.filter(function (i) { return !i.ok; }).length;
     if (!left) { try { localStorage.setItem(key(), '1'); } catch (e) {} return h.replace('<!--ctsu-->', ''); }
-    var card = '<div class="card row ctsu" data-go="setup" style="margin:0 0 8px;border-radius:16px"><span class="ic" style="margin:0;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--gd);color:var(--go);font-weight:800;font-size:11px">' + n + '/' + L.length + '</span><div><b>Finish your setup</b><small>' + (L[0] && L[0].fn === 'build' && !L[0].ok ? 'Build your site first, then photo, videos, hours.' : 'Your site, photo, videos, hours, Google. One place.') + '</small></div><span style="color:var(--mu)">&#8250;</span></div>';
+    /* Dec 12 (Ezekiel): "Finish your setup is pretty self explanatory." No sub-line under it, and the item itself a little bigger. */
+    var card = '<div class="card row ctsu" data-go="setup" style="margin:0 0 8px;border-radius:16px;min-height:54px;padding-top:11px;padding-bottom:11px"><span class="ic" style="margin:0;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--gd);color:var(--go);font-weight:800;font-size:13px">' + n + '/' + L.length + '</span><div><b style="font-size:16px;line-height:1.25">Finish your setup</b></div><span style="color:var(--mu);font-size:20px">&#8250;</span></div>';
     return h.indexOf('<!--ctsu-->') >= 0 ? h.replace('<!--ctsu-->', card) : h.replace('<div class="scr">', '<div class="scr">' + card);
   };
 })();
