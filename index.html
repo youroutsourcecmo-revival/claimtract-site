@@ -1551,8 +1551,8 @@ var STEPS=[
  ["Your name, photo and license, on top.",function(d){return [d.querySelector(".pab-top")]}],
  ["License checked with the state.",function(d){return [d.querySelector(".pab-bd"),d.querySelector(".pab-ok")]}],
  ["A front desk that answers homeowners.",function(d){return [d.getElementById("ctwFab")]}],
- ["Call or text in one tap.",function(d){var a=d.querySelector('.hero2 a[href^="sms:"]')||d.querySelector('a[href^="sms:"]');return [a&&a.parentElement]}],
- ["Send a picture of the damage.",function(d){var b=$$("button",d).filter(function(x){return /claim binder/i.test(x.textContent)&&x.getBoundingClientRect().width>0});return [b[0]]}]];
+ ["Call or text in one tap.",function(d){var c=d.querySelector('.hero2 .cth-cm')||d.querySelector('.hero2 .cta'),a=d.querySelector('.hero2 a[href^="tel:"]');return [c||(a&&a.parentElement)]}],
+ ["Send a picture of the damage.",function(d){var v=function(x){return x&&x.getBoundingClientRect().width>0};var p=$$("aside.abrk",d).filter(v)[0];return [p||d.querySelector('.hero2 .cth-cmm')||d.getElementById("ctwFab")]}]];
 var st=-1,paused=false,tmr=null,raf=0,ring=null,lkLoaded=false,lastFocus=null;
 function lw(){try{return lf.contentWindow}catch(x){return null}}
 function rects(els){var r=null;els.forEach(function(e){if(!e)return;var b=e.getBoundingClientRect();if(!b.width)return;r=r?{l:Math.min(r.l,b.left),t:Math.min(r.t,b.top),r:Math.max(r.r,b.right),b:Math.max(r.b,b.bottom)}:{l:b.left,t:b.top,r:b.right,b:b.bottom}});return r}
