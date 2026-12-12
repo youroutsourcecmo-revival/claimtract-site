@@ -17,6 +17,8 @@
   var Q; try { Q = new URLSearchParams(location.search); } catch (e) { return; }
   if (/(^|&)client=1(&|$)/.test(location.search.slice(1)) || window.name === 'ct-client') return;
   if (/^\/free\//.test(location.pathname)) return;
+  /* Dec 12 (Ezekiel): never over a message card (it covered Esther on the Thanks card) */
+  if (Q.get('m') || Q.get('fw')) return;
 
   /* where to draw: the builder page when we are its preview iframe, else this page */
   var W = window, D = document, INFRAME = false;

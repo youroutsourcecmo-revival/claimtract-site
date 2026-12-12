@@ -298,7 +298,7 @@ function estherStandIn(av,key,fb){ldToast();var s=document.createElement('span')
  if(pb)pb.addEventListener('click',function(e){e.stopPropagation();if(au&&!au.paused)au.pause();else s.play()});
  return s}
 function ub64(t){try{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)))}catch(e){return ''}}
-function openMsg(){if(phoneWrap())return;var q=new URLSearchParams(location.search),t=ub64(q.get('t')||''),to=(q.get('to')||'').slice(0,30),first=FIRST==='your adjuster'?'your adjuster':FIRST;if(!t)return;
+function openMsg(){if(phoneWrap())return;var q=new URLSearchParams(location.search),t=ub64(q.get('t')||''),to=(q.get('to')||'').slice(0,30),first=FIRST==='your adjuster'?'your adjuster':FIRST;if(q.get('m')==='meet'){openThanks(q,t,to,first);return}if(!t)return;
  var share=location.origin+location.pathname+'?watch=video&s=share'+(to?'&via='+encodeURIComponent(to):'') /* pass-along from a message card: cartoon first (11/28) */,sb='I thought of you. This is '+NAME+', the public adjuster who helped me. Worth 60 seconds: '+share;
  var m=el('div','cth cth-wp cth-mg','<div class="cth-wi"><button class="cth-mx" aria-label="Close">&times;</button>'+
   '<div class="cth-wh"><span style="background-image:url('+esc(headUrl())+')"></span><div><b>'+esc(NAME)+', Public Adjuster</b></div></div>'+lvBadge()+
@@ -315,6 +315,54 @@ function openMsg(){if(phoneWrap())return;var q=new URLSearchParams(location.sear
  v.addEventListener('ended',function(){all();swLoad(function(){var c=swMk();if(c)c.go();else setTimeout(gone,900)})});v.addEventListener('pause',function(){if(!v.ended&&v.currentTime>1)all()});v.addEventListener('play',function(){ev('alex_play',{kind:'late'})},{once:true})})(); /* Alex messenger + share icons on the right (Ezekiel 11/28) */
  m.addEventListener('click',function(x){if(x.target.closest('.cth-bnd')){ev('msg_share',{via:'binder'});m.remove();document.documentElement.style.overflow='';openBinder();return}});
  m.addEventListener('click',function(x){var b=x.target.closest('[data-sh]');if(b){ev('msg_share',{via:b.dataset.sh});if(b.dataset.sh==='native'&&navigator.share){navigator.share({text:sb,title:NAME}).catch(function(){})}else{try{navigator.clipboard.writeText(share);b.textContent='Copied'}catch(e){}}return}var a=x.target.closest('.cth-srb a');if(a){ev('msg_share',{via:a.textContent.trim()});return}if(x.target===m||x.target.closest('.cth-mx')){m.remove();document.documentElement.style.overflow=''}})}
+/* Thanks for meeting card, redesigned (Ezekiel, Dec 12 call). Sally's side: Cedric's photo, name, "Public adjuster", the verified badge;
+   Esther's clip (the same one this card always used) loops muted with her words as captions over it, tap for sound;
+   her message; one Share button that shows up when Esther reaches the share line and opens the phone's own share sheet
+   with a short link (/<slug>/thanks/?v=<her name>) that previews well in texts and social apps; one Reply button into the claim binder chat.
+   Jane's side (fw=1, opened from Sally's share): the same card, Esther speaks to her, and she can reach the adjuster.
+   Until Esther's own voice is rendered for each card (Atlas), "tap for sound" reads her words in the phone's built-in voice. */
+function tyChunks(t){var w=t.split(/\s+/).filter(Boolean),out=[],cur=[];w.forEach(function(x){cur.push(x);if(cur.length>=7||/[.!?]$/.test(x)&&cur.length>=3){out.push(cur.join(' '));cur=[]}});if(cur.length)out.push(cur.join(' '));return out}
+function openThanks(q,t,to,first){
+ var fw=q.get('fw')==='1',via=(q.get('via')||q.get('v')||'').replace(/[^\w .'-]/g,'').slice(0,30),fn=first==='your adjuster'?'your adjuster':first,
+  SHL='And please share this with every homeowner you know.',
+  say=t||('Hi'+(fw?'':' '+(to||'there'))+', this is Esther, '+fn+'\u2019s chief of staff. '+(via?via+' thought you should know about '+fn+'. ':'')+fn+' may be able to help you find money owed to you that you don\u2019t even know about. '+SHL);
+ if(say.indexOf('share this')<0)say+=' '+SHL+' '+fn+' may be able to help them find money owed to them that they don\u2019t even know about.';
+ var tg=(to&&!fw)?to:via,link=SAMPLE?location.origin+'/'+SLUG+'/thanks/'+(tg?'?v='+encodeURIComponent(tg):''):location.origin+location.pathname+'?m=meet&fw=1'+(tg?'&via='+encodeURIComponent(tg):''), /* the short page with preview tags exists for the sample page tonight; real pages get theirs when the page service bakes it */
+  sb=(fw?'':'I thought of you. ')+'This is '+NAME+', the public adjuster who helped me. Worth a minute: '+link;
+ if(!document.getElementById('cty-css')){var st=document.createElement('style');st.id='cty-css';st.textContent=
+  '.cty .cth-wi{background:#F5F5F2!important;color:#15171C}.cty-h{display:flex;align-items:center;gap:10px;margin:2px 36px 6px 2px}.cty-h>span{flex:none;width:46px;height:46px;border-radius:50%;background:#ddd center/cover;display:grid;place-items:center;font:800 16px Inter,sans-serif;color:#fff}.cty-h b{display:block;font:800 16px/1.2 Inter,sans-serif}.cty-h small{display:block;font:600 12.5px Inter,sans-serif;color:#5f6368}'+
+  '.cty .cth-lv{margin:0 0 8px}.cty-v{position:relative;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:16/9}.cty-v video{display:block;width:100%;height:100%;object-fit:cover}'+
+  '.cty-cap{position:absolute;left:8px;right:8px;bottom:42px;text-align:center;pointer-events:none}.cty-cap span{display:inline;background:rgba(0,0,0,.72);color:#fff;font:700 15px/1.45 Inter,sans-serif;padding:2px 8px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}'+
+  '.cty-snd{position:absolute;left:8px;bottom:8px;min-height:30px;padding:0 10px;border:0;border-radius:15px;background:rgba(0,0,0,.6);color:#fff;font:700 12.5px Inter,sans-serif;cursor:pointer}'+
+  '.cty-m{background:#fff;border:1px solid #E4E2DC;border-radius:14px;padding:10px 12px;margin-top:8px;font:500 14.5px/1.5 Inter,sans-serif}.cty-m p{margin:0}.cty-m em{display:block;font-style:normal;color:#5f6368;font-size:12.5px;margin-top:4px}'+
+  '.cty-b{display:flex;gap:8px;margin-top:8px}.cty-b button,.cty-b a{flex:1;min-height:46px;border-radius:12px;border:0;font:800 15px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}'+
+  '.cty-sh{background:#F5A524;color:#111;box-shadow:0 6px 16px rgba(245,165,36,.35)}.cty-sh[hidden]{display:none!important}.cty-sh.in{animation:ctyPop .5s ease-out}.cty-rp{background:#fff;color:#111;border:1px solid #E1DCCF!important}'+
+  '@keyframes ctyPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}';document.head.appendChild(st)}
+ var m=el('div','cth cth-wp cth-mg cty','<div class="cth-wi"><button class="cth-mx" aria-label="Close">&times;</button>'+
+  '<div class="cty-h"><span style="background-image:url('+esc(headUrl())+')"></span><div><b>'+esc(NAME)+'</b><small>Public adjuster</small></div></div>'+lvBadge()+
+  '<div class="cty-v"><video src="/assets/esther/share-v2.mp4" poster="/assets/esther/share-v2.jpg" autoplay muted loop playsinline preload="auto" aria-label="Esther"></video><div class="cty-cap" aria-live="polite"></div><button type="button" class="cty-snd">&#128263; Tap for sound</button></div>'+
+  '<div class="cty-m">'+(fw&&via?'<em style="margin:0 0 4px">'+esc(via)+' sent you this</em>':'')+'<p>'+esc(say)+'</p><em>Esther, for '+esc(fn)+'</em></div>'+
+  '<div class="cty-b"><button type="button" class="cty-sh" hidden>&#8599; Share</button><a href="#" class="cty-rp" data-hoc="chat">&#128172; '+(fw?'Message '+esc(fn):'Reply')+'</a></div></div>');
+ document.body.appendChild(m);if(q.get('pv')!=='1')document.documentElement.style.overflow='hidden';
+ ev('msg_open',{kind:'meet',via:via,fw:fw?1:0});
+ var v=m.querySelector('video'),cap=m.querySelector('.cty-cap'),sb2=m.querySelector('.cty-sh'),snd=m.querySelector('.cty-snd'),C=tyChunks(say),shAt=0,i=0,tm=null,watched=false,spk=false;
+ C.forEach(function(c,j){if(!shAt&&/share this/i.test(c))shAt=j});
+ function showSh(){if(!sb2.hidden)return;sb2.hidden=false;sb2.classList.add('in')}
+ function showCap(j){cap.innerHTML=j<C.length?'<span>'+esc(C[j])+'</span>':'';if(j>=shAt)showSh()}
+ function run(j){clearTimeout(tm);i=j;if(j>=C.length){if(!watched){watched=true;ev('msg_watched',{kind:'meet',via:via})}showCap(C.length);tm=setTimeout(function(){if(!spk)run(0)},2500);return}showCap(j);var n=C[j].split(/\s+/).length;tm=setTimeout(function(){if(!spk)run(j+1)},Math.max(1400,n/2.6*1000))}
+ run(0);try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
+ snd.addEventListener('click',function(e){e.stopPropagation();var S=window.speechSynthesis;
+  if(spk){spk=false;try{S.cancel()}catch(_){}snd.innerHTML='&#128263; Tap for sound';run(0);return}
+  if(!S||!window.SpeechSynthesisUtterance){v.muted=!v.muted;snd.innerHTML=v.muted?'&#128263; Tap for sound':'&#128266; Sound on';return}
+  clearTimeout(tm);spk=true;snd.innerHTML='&#128266; Sound on &middot; tap to stop';var u=new SpeechSynthesisUtterance(say),vs=S.getVoices()||[];
+  var pick=vs.filter(function(x){return /^en/i.test(x.lang)&&/female|samantha|zira|aria|jenny|google us english|karen|moira|tessa|victoria/i.test(x.name)})[0]||vs.filter(function(x){return /^en-US/i.test(x.lang)})[0];if(pick)u.voice=pick;u.rate=1.05;
+  var starts=[],k=0;C.forEach(function(c){starts.push(k);k+=c.length+1});showCap(0);
+  u.onboundary=function(b){var j=0;while(j+1<starts.length&&b.charIndex>=starts[j+1])j++;if(j!==i){i=j;showCap(j)}};
+  u.onend=function(){if(!spk)return;spk=false;snd.innerHTML='&#128263; Tap for sound';if(!watched){watched=true;ev('msg_watched',{kind:'meet',via:via,sound:1})}showSh();run(C.length)};
+  try{S.cancel();S.speak(u)}catch(_){spk=false;run(0)}});
+ sb2.addEventListener('click',function(e){e.stopPropagation();ev('msg_share',{via:'native',from:to||via});
+  if(navigator.share){navigator.share({title:NAME+', Public Adjuster',text:sb,url:link}).catch(function(){})}else{location.href='sms:?&body='+encodeURIComponent(sb)}});
+ m.addEventListener('click',function(x){if(x.target===m||x.target.closest('.cth-mx')){clearTimeout(tm);try{window.speechSynthesis&&speechSynthesis.cancel()}catch(_){}m.remove();document.documentElement.style.overflow=''}})}
 function openCard(){if(phoneWrap())return;var first=FIRST==='your adjuster'?'your adjuster':FIRST,page=location.origin+location.pathname,share=page+'?watch=video&s=share',sb='This is '+NAME+', a public adjuster. Worth saving: '+share,ph=PH?'('+PH.slice(0,3)+') '+PH.slice(3,6)+'-'+PH.slice(6):'',pro=SAMPLE||(!!D.plan&&D.plan!=='free');
  var m=el('div','cth cth-wp cth-mg cth-cc','<div class="cth-wi"><button class="cth-mx" aria-label="Close">&times;</button>'+
   '<div class="cth-cch"><span style="background-image:url('+esc(headUrl())+')"></span><b>'+esc(NAME)+'</b><small>Licensed Public Adjuster</small>'+(ph?'<a href="tel:+1'+PH+'">'+ph+'</a>':'')+lvBadge()+'</div>'+
@@ -330,7 +378,7 @@ function openCard(){if(phoneWrap())return;var first=FIRST==='your adjuster'?'you
   if(t=x.target.closest('[data-sh]')){ev('msg_share',{via:t.dataset.sh});if(t.dataset.sh==='native'&&navigator.share){navigator.share({text:sb}).catch(function(){})}else{try{navigator.clipboard.writeText(share)}catch(e){}t.textContent='Copied'}return}
   if(x.target.closest('.cth-srb a')){ev('msg_share',{via:x.target.closest('a').textContent.trim()});return}
   if(x.target===m||x.target.closest('.cth-mx')){m.remove();document.documentElement.style.overflow=''}})}
-function watchPage(){if(/[?&]binder=1/.test(location.search)){setTimeout(function(){openBinder()},400);return}if(/[?&]watch=card/.test(location.search)){setTimeout(openCard,300);return}if(/[?&]m=\w+/.test(location.search)&&/[?&]t=/.test(location.search)){setTimeout(openMsg,300);return}if(/[?&](watch=video|s=ticket|s=door|qr=)/.test(location.search))setTimeout(openWatch,500)}
+function watchPage(){if(/[?&]binder=1/.test(location.search)){setTimeout(function(){openBinder()},400);return}if(/[?&]watch=card/.test(location.search)){setTimeout(openCard,300);return}if(/[?&]m=\w+/.test(location.search)&&(/[?&]t=/.test(location.search)||/[?&]fw=1/.test(location.search))){setTimeout(openMsg,300);return}if(/[?&](watch=video|s=ticket|s=door|qr=)/.test(location.search))setTimeout(openWatch,500)}
 
 
 /* Curiosity triggers -> the conversion widget (Ezekiel 12/1 23:30). Every black article bar becomes a trigger.
@@ -484,7 +532,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ;(function(){if(window.__ctSnaps||document.querySelector('script[src*="ct-snaps.js"]'))return;var s=document.createElement('script');s.src='/assets/ct-snaps.js?v=1207b';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
 /* sample site only: the "3 free posts" lip, its sheet and the app takeover (Ezekiel Dec 8) */
-;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1211et';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
+;(function(){if(window.__ctLip||document.querySelector('script[src*="ct-lip.js"]'))return;var h=document.querySelector('script[src*="ct-home.js"]');if(!h||h.getAttribute('data-sample')!=='1'||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-lip.js?v=1212ty';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 /* conversation starters (Pro, Dec 11): the slim gold side tab with a 3-question check that opens the chat with the assistant's first question. ct-starters.js decides Pro vs not. */
 ;(function(){if(window.__ctStarters||document.querySelector('script[src*="ct-starters.js"]')||/^\/free\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/ct-starters.js?v=1211n';s.defer=true;(document.head||document.documentElement).appendChild(s)})();
 
