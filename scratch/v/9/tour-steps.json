@@ -709,7 +709,7 @@
    "ring": {
     "sel": ".gr .tl[data-go='messages']"
    },
-   "title": "Messages.",
+   "title": "Front Desk.",
    "read": "Every text, chat and message from homeowners in one list, so nobody waits.",
    "ask": "",
    "say": "Every text, chat and message from homeowners, in one list. Nobody waits, and nothing gets buried.",
@@ -765,7 +765,7 @@
    "ring": {
     "sel": "#gnav [aria-label='Messages']"
    },
-   "title": "Messages.",
+   "title": "Front Desk.",
    "read": "Every homeowner conversation. The small number shows who's waiting on you.",
    "ask": "",
    "say": "Every homeowner conversation lives here. The little number tells you how many are waiting on you.",
@@ -844,7 +844,7 @@
   {
    "id": "step-056",
    "n": 56,
-   "chapter": "Messages",
+   "chapter": "Front Desk",
    "scene": "messages",
    "ring": {
     "sel": ".mtfc",
@@ -859,7 +859,7 @@
   {
    "id": "step-057",
    "n": 57,
-   "chapter": "Messages",
+   "chapter": "Front Desk",
    "scene": "messages",
    "ring": {
     "sel": ".card.msr"
@@ -873,7 +873,7 @@
   {
    "id": "step-058",
    "n": 58,
-   "chapter": "Messages",
+   "chapter": "Front Desk",
    "scene": "thread",
    "ring": {
     "sel": ".mtc"
@@ -887,7 +887,7 @@
   {
    "id": "step-059",
    "n": 59,
-   "chapter": "Messages",
+   "chapter": "Front Desk",
    "scene": "thread",
    "ring": {
     "sel": ".mtcall",
@@ -902,7 +902,7 @@
   {
    "id": "step-060",
    "n": 60,
-   "chapter": "Messages",
+   "chapter": "Front Desk",
    "scene": "thread",
    "ring": {
     "sel": ".mtgc"
@@ -916,7 +916,7 @@
   {
    "id": "step-061",
    "n": 61,
-   "chapter": "Messages",
+   "chapter": "Front Desk",
    "scene": "thread",
    "ring": {
     "sel": "button.ghost",
