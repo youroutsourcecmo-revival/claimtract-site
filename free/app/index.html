@@ -641,18 +641,19 @@ function board(o){o=o||{};var S=ssList(),C=S.map(function(x){return '<button dat
   '<div class="ctbd-c">'+C+'</div></div>'+qtRow()+'<!--ctsu-->'}
 /* Dec 12 (Ezekiel, on the call): the five ready-made texts sit one tap away, right under the board and above Finish your setup.
    "He opens the app. He should never have to look for that." Each icon is the same data-shr tap as the Ready-made texts screen,
-   so it opens the very same text the very same way. That screen stays as it is. One row of five at every phone width. */
+   so it opens the very same text the very same way. That screen stays as it is. One row of five at every phone width.
+   Dec 12, later (Ezekiel): icons only, no words under them. Each keeps its name for screen readers and as a hover hint. */
 var QT=[['meet','Thanks','Thanks for meeting','<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>'],
  ['late','Running late','Running a few minutes late','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
  ['remind','Reminder','Inspection reminder','<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>'],
  ['check','Checking in','Checking in','<g transform="rotate(-14 12 13)"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></g>'],
  ['ref','Referral','Ask for a referral','<circle cx="8" cy="9" r="3"/><path d="M3 20v-1a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v1"/><circle cx="15.5" cy="9.5" r="2.5"/><path d="M15 15h1a4 4 0 0 1 4 4v1"/><path d="M20 2.5v5M17.5 5h5"/>']];
 function qtRow(){if(!document.getElementById('ctqt-css')){var st=document.createElement('style');st.id='ctqt-css';
-  st.textContent='.ctqt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:5px 4px;margin:0 0 8px}'+
-  '.ctqt button{appearance:none;border:0;background:transparent;color:inherit;font:600 10px/1.15 Inter,system-ui,sans-serif;min-width:0;min-height:52px;padding:6px 1px 5px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+  st.textContent='.ctqt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:3px 4px;margin:0 0 8px}'+
+  '.ctqt button{appearance:none;border:0;background:transparent;color:inherit;font:600 10px/1.15 Inter,system-ui,sans-serif;min-width:0;min-height:44px;padding:0;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
   '.ctqt button:active{background:var(--cd2,rgba(127,127,127,.15))}.ctqt svg{flex:none;color:var(--go,#F5A524)}'+
-  '.ctqt span{display:block;max-width:100%;text-align:center;overflow-wrap:anywhere}';document.head.appendChild(st)}
- return '<div class="card ctqt" role="group" aria-label="Quick texts">'+QT.map(function(q){return '<button type="button" data-shr="'+q[0]+'" data-ch="text" aria-label="'+q[2]+'" title="'+q[2]+'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+q[3]+'</svg><span>'+q[1]+'</span></button>'}).join('')+'</div>'}
+  '';document.head.appendChild(st)}
+ return '<div class="card ctqt" role="group" aria-label="Quick texts">'+QT.map(function(q){return '<button type="button" data-shr="'+q[0]+'" data-ch="text" aria-label="'+q[2]+'" title="'+q[2]+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+q[3]+'</svg></button>'}).join('')+'</div>'}
 /* Strip taps open a half sheet (Ezekiel 11/29). Pro items: what it does + the founders mission, sitting in front of him every time. */
 var SSX={views:['Page views this week','61','Homeowners who opened your website this week. Every share, marketing code and article adds to it.','insights','See the full chart'],
  calls:['Tapped to call','7','Homeowners who tapped Call on your website this week. Each one shows in Activity with when it happened.','@activity','Open Activity'],
