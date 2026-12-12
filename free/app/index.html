@@ -1840,6 +1840,7 @@ document.addEventListener('click',function(e){if(!R||!ME)return;var t=e.target.c
  if(t.dataset.gf!=null){var d=gfState();d[+t.dataset.gf]=!d[+t.dataset.gf];try{localStorage.setItem('ct_gfk_'+ME.adjuster.id,JSON.stringify(d))}catch(_){}render('found');return}
  if(t.dataset.act==='copy'){var box=t.closest('.cp,.lnk,.card'),txt=box?(box.querySelector('b,em')||box).textContent.trim():'';copyTxt(txt,t)}},true);
 document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='asstN')return;asst.n=t.value.replace(/\s+/g,' ').slice(0,20);[].forEach.call(document.querySelectorAll('.asNv'),function(x){x.textContent=asst.n||'Esther'});clearTimeout(window.__asT);window.__asT=setTimeout(function(){api('PUT','/api/app/me',{settings:{assistant_name:String(asst.n||'').trim().slice(0,40)}})},800)},true);/* Dec 12: the name is typed right here and shows in the homeowner view as it is typed */
+document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='asstN'&&/^(your assistant|esther)$/i.test(t.value.trim())){setTimeout(function(){t.select()},0)}},true);/* Dec 12: the default name is selected on tap, so typing replaces it */
 window.__ct.art=function(i,j){openArt(i,j)};window.__ct.pick=function(v){doPick(v)};
 
 /* Light-mode contrast guard: in light mode every text color is checked against what's actually behind it,
