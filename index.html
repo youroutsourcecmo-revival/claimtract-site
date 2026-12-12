@@ -1749,7 +1749,10 @@ function tCover(w,L0,r){var d=w.document,cx=Math.max(4,Math.min(w.innerWidth-4,(
  if(!tReloaded){tReloaded=true;var f=document.querySelector(".apif iframe");if(f){tReady=false;tScene=null;try{f.contentWindow.location.reload()}catch(x){f.src=f.src}}return true}
  return false}
 /* the voice: one file per step, Ezekiel's voice; silent until the visitor has tapped the tour, and when a file isn't there yet */
-var tAu=new Audio(),tSnd=true;try{tSnd=localStorage.getItem("ct_tour_snd")!=="0"}catch(x){}tAu.preload="none";tAu.addEventListener("error",function(){});
+/* Dec 12: two players take turns, so the next step's clip is already loaded when this one ends (one seamless movie, no gap).
+   Each step's clip is its own file, named in /scratch/v/9/tour-steps.json ("audio"): swap one file and that step plays the new take. */
+function tMk(){var a=new Audio();a.preload="auto";a.addEventListener("ended",function(){if(a===tAu)tEnd()});a.addEventListener("error",function(){if(a===tAu&&tAuto)tHoldNext()});return a}
+var tAu=tMk(),tPre=tMk(),tSnd=true;try{tSnd=localStorage.getItem("ct_tour_snd")!=="0"}catch(x){}
 function tStop(){clearTimeout(tHold);try{if(!tAu.paused)tAu.pause()}catch(x){}}
 /* Dec 12 (Ezekiel): Play runs the tour like a video. Each clip plays, and when it ends the tour moves on by itself.
    A step with no clip holds long enough to read, then moves on. Back, Next, chips and the skip bar keep it playing; touching the phone pauses it. */
@@ -1758,13 +1761,11 @@ function tPlUI(){tpl.classList.toggle("on",tAuto);tpl.setAttribute("aria-pressed
 function tPause(){tAuto=false;tStop();tPlUI()}
 function tAdv(){if(ti>=TS.length-1){tAuto=false;tPlUI();return}tShow(ti+1,1)}
 function tHoldNext(){clearTimeout(tHold);if(!tAuto)return;var S=TS[ti]||{},n=((S.title||"")+" "+(S.read||"")+" "+(S.ask||"")).split(/\s+/).length,tok=tTok;tHold=setTimeout(function(){if(tAuto&&tok===tTok)tAdv()},Math.max(4000,Math.min(12000,n*330)))}
-tAu.addEventListener("ended",function(){if(!tAuto)return;var tok=tTok;clearTimeout(tHold);tHold=setTimeout(function(){if(tAuto&&tok===tTok)tAdv()},450)});
-tAu.addEventListener("error",function(){if(tAuto)tHoldNext()});
+function tEnd(){if(!tAuto)return;var tok=tTok;clearTimeout(tHold);tHold=setTimeout(function(){if(tAuto&&tok===tTok)tAdv()},250)}
 window.ctTourStop=tPause;
-function tPlay(){tStop();try{window.ctCtrStop&&window.ctCtrStop()}catch(x){}var S=TS[ti];if(tExited||!tHeard||!tOn||!S)return;if(!tSnd||!S.audio){tHoldNext();return}try{tAu.src="/"+S.audio.replace(/^\/+/,"");var p=tAu.play();if(p&&p.catch)p.catch(function(){tHoldNext()})}catch(x){tHoldNext()}
+function tPlay(){tStop();try{window.ctCtrStop&&window.ctCtrStop()}catch(x){}var S=TS[ti];if(tExited||!tHeard||!tOn||!S)return;if(!tSnd||!S.audio){tHoldNext();return}try{var u="/"+S.audio.replace(/^\/+/,"");if(tPre.dataset.u===u){var o=tAu;tAu=tPre;tPre=o;tPre.dataset.u="";try{tAu.currentTime=0}catch(x){}}else{tAu.src=u;tAu.dataset.u=u}var p=tAu.play();if(p&&p.catch)p.catch(function(){tHoldNext()})}catch(x){tHoldNext()}
  /* Dec 11: warm the next step's voice so Next starts talking at once (no load gap) */
- try{var N=TS[ti+1];if(N&&N.audio){tPre=tPre||new Audio();tPre.preload="auto";tPre.src="/"+N.audio.replace(/^\/+/,"");tPre.load()}}catch(x){}}
-var tPre=null;
+ try{var N=TS[ti+1];if(N&&N.audio){var nu="/"+N.audio.replace(/^\/+/,"");if(tPre.dataset.u!==nu){tPre.src=nu;tPre.dataset.u=nu;tPre.load()}}}catch(x){}}
 function tSndUI(){tsn.setAttribute("aria-pressed",tSnd?"true":"false");tsn.setAttribute("aria-label",tSnd?"Voice on. Tap to mute":"Voice off. Tap to hear it");tsn.classList.toggle("off",!tSnd)}
 tsn.addEventListener("click",function(){tHeard=true;tSnd=!tSnd;try{localStorage.setItem("ct_tour_snd",tSnd?"1":"0")}catch(x){}tSndUI();if(tSnd||tAuto)tPlay();else tStop()});tSndUI();
 tpl.addEventListener("click",function(){if(tAuto){tPause();return}tHeard=true;tAuto=true;tPlUI();if(tExited){tResume(ti>=TS.length-1?0:ti);return}if(ti>=TS.length-1){tShow(0,1);return}tPlay()});
