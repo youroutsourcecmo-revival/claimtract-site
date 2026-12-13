@@ -222,6 +222,27 @@
   function estMount(el) { var s = el && el.querySelector('.mbes .mbesv'); if (!s) return; estFig(); s.appendChild(estCv); }
   /* first close of the sample claim binder sheet, back on the chat: Esther on why this chat matters */
   function estChatMaybe() { var t = curT(); if (!t || t.kind !== 'client' || !(t._s || !real()) || estSeen('chat')) return; if (estB && estB !== 'chat') { estStop(); estAu = null; estB = null; } estShow('chat'); }
+  function vCall(t) {
+    var old = document.getElementById('ctvc'); if (old) old.remove();
+    var ini = (t.name || '?').split(/\s+/).filter(Boolean).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase();
+    var first = (t.name || '').split(' ')[0];
+    var o = document.createElement('div'); o.id = 'ctvc';
+    o.innerHTML = '<div class="vcbg"></div><div class="vctop"><div class="vcav">' + ini + '</div><b>' + esc(t.name) + '</b><span class="vcst">Calling…</span></div>' +
+      '<div class="vcme"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><small>You</small></div>' +
+      '<div class="vcbar"><button data-vc="mute" aria-label="Mute"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 19v3"/></svg><small>Mute</small></button>' +
+      '<button data-vc="cam" aria-label="Camera"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-4v12l-6-4z"/></svg><small>Camera</small></button>' +
+      '<button data-vc="end" class="vcend" aria-label="End call"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.3 0-6.3 1-8.6 2.7-.6.4-.7 1.3-.2 1.9l1.6 1.9c.4.5 1.2.6 1.8.3l2-1.1c.5-.3.8-.8.8-1.3V11.6a12 12 0 0 1 5.2 0v1.8c0 .5.3 1 .8 1.3l2 1.1c.6.3 1.3.2 1.8-.3l1.6-1.9c.5-.6.4-1.5-.2-1.9C18.3 10 15.3 9 12 9z"/></svg><small>End</small></button></div>';
+    var host = document.getElementById('app') || document.body; host.appendChild(o);
+    var st = o.querySelector('.vcst'), sec = 0, tm = null;
+    var go = setTimeout(function () { o.classList.add('on'); tm = setInterval(function () { sec++; st.textContent = Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }, 1000); st.textContent = '0:00'; }, 2200);
+    o.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-vc]'); if (!b) return; e.stopPropagation();
+      var k = b.getAttribute('data-vc');
+      if (k === 'mute' || k === 'cam') { b.classList.toggle('off'); b.querySelector('small').textContent = k === 'mute' ? (b.classList.contains('off') ? 'Muted' : 'Mute') : (b.classList.contains('off') ? 'Camera off' : 'Camera'); return; }
+      clearTimeout(go); clearInterval(tm); o.remove();
+      if (sec > 0) addDoc('Video call with ' + first + ', ' + Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2) + ', just now');
+    });
+  }
   function mbTool(k, btn) {
     var t = curT(); if (!t) return;
     if (k === 'scan' || k === 'camera') {
@@ -246,6 +267,8 @@
       f.click(); return;
     }
     if (k === 'meet') {
+      /* Ezeke Dec 13: the video call works like FaceTime, right inside ClaimTract, no outside app */
+      if (!real()) { vCall(t); return; }
       try { window.open('https://meet.new', '_blank'); } catch (x) {}
       addDoc('Google Meet with ' + t.name.split(' ')[0] + ', just now · transcript lands here'); return;
     }
@@ -591,13 +614,15 @@
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-mbsee]'); if (!b) return; e.preventDefault(); e.stopPropagation(); var t = (list || []).filter(function (x) { return x.id === open; })[0]; if (t) hoSee(t); }, true);
   window.__ctMsg = { client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
     /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */
+    sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
+    find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
     cur: function () { return open; }, name: function () { var t = curT(); return t ? t.name : ''; },
     openThread: function (id) { if (!id) return; binTab = 0; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); },
     addPhoto: function (urls) { var t = curT(); if (!t || C.cur() !== 'thread') return 'nothread'; if (real()) return 'real'; t.msgs = t.msgs || []; t.msgs.push(['c', '[photo]', [].concat(urls)]); refresh(); return 'ok'; },
     inCount: function () { var t = curT(); return t ? (t.msgs || []).filter(function (m) { return m[0] === 'h'; }).length : 0; },
     simReply: function (txt, ph) { var t = curT(); if (!t || real()) return; t.msgs = t.msgs || []; t.msgs.push(['h', txt]); if (ph) t.msgs.push(['h', '[photo]', [].concat(ph)]); t.last = txt; t.at = 'Now'; if (C.cur() === 'thread') refresh(); } };
   var css = document.createElement('style');
-  css.textContent = '.msq input{width:100%;box-sizing:border-box;border:1px solid var(--ln);background:var(--cd);border-radius:12px;padding:9px 12px;font:500 12px Inter;color:inherit;outline:none}' +
+  css.textContent = '#ctvc{position:absolute;inset:0;z-index:60;color:#fff;display:flex;flex-direction:column;justify-content:space-between;font-family:Inter,system-ui,sans-serif;border-radius:inherit;overflow:hidden}#ctvc .vcbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#2d3a52,#0b0d12 70%);z-index:-1}#ctvc .vctop{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:70px;transition:all .4s}#ctvc .vcav{width:110px;height:110px;border-radius:50%;background:#F5A524;color:#111;display:grid;place-items:center;font:800 40px Inter,sans-serif;box-shadow:0 0 0 0 rgba(245,165,36,.5);animation:vcp 1.6s infinite}#ctvc.on .vcav{animation:none}#ctvc .vctop b{font-size:24px}#ctvc .vcst{opacity:.75;font-size:15px}@keyframes vcp{70%{box-shadow:0 0 0 22px rgba(245,165,36,0)}}#ctvc .vcme{position:absolute;right:16px;top:60px;width:86px;height:120px;border-radius:14px;background:#262b34;border:2px solid rgba(255,255,255,.25);display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:.9}#ctvc.on .vcme{display:flex}#ctvc .vcme small{font-size:12px}#ctvc .vcbar{display:flex;justify-content:center;gap:22px;padding:0 0 64px}#ctvc .vcbar button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative}#ctvc .vcbar button small{position:absolute;top:70px;font-size:12px;white-space:nowrap;color:#fff}#ctvc .vcbar button.off{background:#fff;color:#111}#ctvc .vcbar .vcend{background:#e5484d}.msq input{width:100%;box-sizing:border-box;border:1px solid var(--ln);background:var(--cd);border-radius:12px;padding:9px 12px;font:500 12px Inter;color:inherit;outline:none}' +
     '.msl{display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--cd);border:1px solid var(--ln);cursor:pointer;font-size:11px}.msl b{font-size:12px}.msl span:not(.mslive){flex:1;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msl i{font-style:normal;color:var(--mu)}' +
     '.mslive{width:9px;height:9px;border-radius:50%;background:var(--gr);flex:none;box-shadow:0 0 0 3px rgba(91,212,138,.25)}.msf{margin-bottom:10px}.msf em{font-style:normal;font-size:9px;padding:0 5px;border-radius:9px;margin-left:3px;color:#fff}.msf em.r{background:#E5484D}.msf em.y{background:#D9A400}' +
     '.msr .msi{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--ln);cursor:pointer}.msr .msi:first-child{border-top:0}.msa{position:relative;width:38px;height:38px;border-radius:50%;background:var(--cd2);display:grid;place-items:center;font:700 12px Inter;flex:none}.msa.c{background:var(--gd)}.msa .mslive{position:absolute;right:-1px;bottom:-1px;border:2px solid var(--cd);box-shadow:none}' +
