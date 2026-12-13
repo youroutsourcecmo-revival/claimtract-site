@@ -12,7 +12,7 @@ function $(s,r){return (r||document).querySelector(s)}
 function ready(f){if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f)}
 ready(function(){
 var BOX=$("#deskx-left .dke"),APP=$("#app");if(!BOX||!APP)return;
-(function(){var bar=$(".dkes",BOX),dx=$("#deskx");if(bar&&dx){bar.classList.add("dkbar");dx.appendChild(bar)}function ps(){if(!MQ.matches)return;H.style.setProperty("--ps",Math.min(1,Math.max(.5,(innerHeight-64-48-64-72)/868)).toFixed(3))}addEventListener("resize",ps);ps();setTimeout(ps,600)})();
+(function(){function ps(){if(!MQ.matches)return;H.style.setProperty("--ps",Math.min(1,Math.max(.5,(innerHeight-64-48-64-72)/868)).toFixed(3))}addEventListener("resize",ps);ps();setTimeout(ps,600)})();
 
 /* ---------- the box ---------- */
 var css=document.createElement("style");css.id="ct-desktour-css";css.textContent=[
@@ -66,12 +66,19 @@ var css=document.createElement("style");css.id="ct-desktour-css";css.textContent
 ".dkt .dkeh{position:static;padding:0!important;height:0;overflow:visible}.dkt .dkeh>div{display:none}.dkt .tx{top:14px!important;right:12px!important;width:34px;height:34px}.dkt .dkes{margin-top:14px!important;margin-right:56px!important}.dkt .dkes input::placeholder{color:#C9D1DC}.dkt{position:relative}",
 ".dkt .tch{display:none!important}",
 /* Ezeke Dec 13: Esther's type bar is the only thing across the top, big, above the phone and the walk-through */
-"#deskx>.dkes.dkbar{position:absolute;z-index:6;top:78px;left:8vw;right:6vw;margin:0!important}",
-"#deskx>.dkes.dkbar::before{content:'';position:absolute;left:9px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:#1b1d22 url(/assets/esther-face.png) center/cover no-repeat;box-shadow:0 0 0 2px #F5A524;pointer-events:none;z-index:1}",
-"#deskx>.dkes.dkbar input{height:64px;padding:0 20px 0 70px!important;font:500 21px Inter,system-ui,sans-serif!important;border-radius:18px!important;background:rgba(12,13,16,.8)!important;border:1px solid rgba(245,165,36,.55)!important;backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.35)}#deskx>.dkes.dkbar input::placeholder{color:#D7DAE0}#deskx>.dkes.dkbar #dkr button{font-size:15px;padding:12px 18px}",
-"#deskx .lft{top:160px!important}#deskx .dke.dkt{max-height:calc(100vh - 160px - var(--dkqh,0px) - 64px)!important}.dkt .tx{top:10px!important;right:10px!important}.dkt .tbx{padding-right:52px!important}",
+"#deskx>.dkrow{position:absolute;z-index:6;top:78px;left:3vw;right:3vw;display:flex;align-items:center;gap:10px}",
+"#deskx .dkrow>.dkes.dkbar{position:relative;flex:1;min-width:0;margin:0!important}",
+"#deskx .dkrow>button,#deskx .dkrow .tsn{flex:none;width:64px;height:64px;padding:0;display:grid;place-items:center;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(12,13,16,.8);backdrop-filter:blur(10px);color:#F5C451;cursor:pointer;box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:0;gap:0}",
+"#deskx .dkrow>button svg,#deskx .dkrow .tsn svg{width:28px;height:28px}#deskx .dkrow>button:hover,#deskx .dkrow .tsn:hover{background:rgba(40,42,48,.9);color:#fff}",
+"#deskx .dkrow .tnx{background:#F5A524;color:#111;border-color:#F5A524}#deskx .dkrow .tnx:hover{background:#FFB840;color:#111}",
+"#deskx .dkrow .tbk[style*=hidden]{display:none}#deskx .dkrow .tx{position:static;color:#C9D1DC}#deskx .dkrow .tx svg{width:24px;height:24px}",
+"#deskx .dkrow .tmd{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}#deskx .dkrow .tmd .tsn{width:64px;height:48px}#deskx .dkrow .tn{font:700 11px/1 Inter,sans-serif;color:#C9D1DC;letter-spacing:.03em}",
+"#deskx .dkrow.off .tx{display:none!important}.dkt .tnv{display:none!important}",
+"#deskx .dkrow .dkes.dkbar::before{content:'';position:absolute;left:9px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:#1b1d22 url(/assets/esther-face.png) center/cover no-repeat;box-shadow:0 0 0 2px #F5A524;pointer-events:none;z-index:1}",
+"#deskx .dkrow .dkes.dkbar input{height:64px;padding:0 20px 0 70px!important;font:500 21px Inter,system-ui,sans-serif!important;border-radius:18px!important;background:rgba(12,13,16,.8)!important;border:1px solid rgba(245,165,36,.55)!important;backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.35)}#deskx .dkrow .dkes.dkbar input::placeholder{color:#D7DAE0}#deskx .dkrow .dkes.dkbar #dkr button{font-size:15px;padding:12px 18px}",
+"#deskx .lft{top:160px!important}#deskx .dke.dkt{max-height:calc(100vh - 160px - var(--dkqh,0px) - 64px)!important}.dkt .tx{top:10px!important;right:10px!important}.dkt .tbx{padding-right:16px!important;padding-bottom:16px!important}",
 "html.ctdt body #app.app{top:calc(50% + 44px)!important}",
-"@media (min-width:760px) and (max-width:1099px){#deskx>.dkes.dkbar{left:24px;right:24px}}"
+"@media (min-width:760px) and (max-width:1099px){#deskx>.dkrow{left:16px;right:16px;gap:8px}}"
 ].join("\n");document.head.appendChild(css);
 
 var SVGX='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
@@ -86,6 +93,9 @@ var wrap=document.createElement("div");wrap.innerHTML='<div class="tpb" aria-hid
 while(wrap.firstChild)BOX.appendChild(wrap.firstChild);
 H.classList.add("ctdt");
 var TB=BOX,tti=$(".tti",TB),tbd=$(".tbd",TB),tq=$(".tq b",TB),tbk=$(".tbk",TB),tnx=$(".tnx",TB),tnn=$(".tn",TB),tbx=$(".tbx",TB),tch=$(".tch",TB),tpb=$(".tpb i",TB),tsn=$(".tsn",TB);
+/* Ezeke Dec 13: one line across the top: back, Esther's box, next arrow, voice, X */
+(function(){var dx=$("#deskx"),bar=$(".dkes",BOX);if(!dx||!bar)return;var row=document.createElement("div");row.className="dkrow";bar.classList.add("dkbar");row.appendChild(tbk);row.appendChild(bar);row.appendChild(tnx);var md=$(".tmd",BOX);if(md)row.appendChild(md);row.appendChild(txb);dx.appendChild(row);tnx.setAttribute("title","Next");tbk.setAttribute("title","Back");
+function sync(){row.classList.toggle("off",TB.classList.contains("off"))}new MutationObserver(sync).observe(TB,{attributes:true,attributeFilter:["class"]});sync()})();
 /* "Hi The adjuster" (the sample's stand-in name) reads wrong: no name, just "Hi, where to?" */
 /* on the delivery page (a signed-in adjuster, not the sample) the name is theirs: first name from their account, never the sample's "Cedric"; none yet = "Hi, where to?" */
 function st(){try{return window.__ct&&window.__ct.state&&window.__ct.state()}catch(x){return null}}
