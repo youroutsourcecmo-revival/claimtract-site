@@ -289,7 +289,9 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)tStop
 MQ.addEventListener&&MQ.addEventListener("change",function(){if(!wide()){tStop();ringOff()}else{tScene=null;tShow(ti,1,true)}});
 addEventListener("resize",function(){clearTimeout(tSize._t);tSize._t=setTimeout(function(){if(tLoaded)tSize()},200)});
 tText(0);
-var n=0,iv=setInterval(function(){n++;if((window.__ct&&window.__ct.go&&window.__ct.tab)||n>80){clearInterval(iv);setTimeout(function(){tReady=true;tScene=null;tShow(ti,1,true);tFollow()},600)}},150);
+/* Ezeke Dec 13: in the back office the walk-through plays on the first two visits; from the third it opens straight to the working state, with the gold button there to play it again */
+var boSkip=false;(function(){if(!/^\/backoffice\//.test(location.pathname))return;var k="ct_bo_visits",v=0;try{v=+localStorage.getItem(k)||0;if(!sessionStorage.getItem(k)){v++;localStorage.setItem(k,String(v));sessionStorage.setItem(k,"1")}}catch(x){}boSkip=v>2})();
+var n=0,iv=setInterval(function(){n++;if((window.__ct&&window.__ct.go&&window.__ct.tab)||n>80){clearInterval(iv);setTimeout(function(){tReady=true;tScene=null;if(boSkip){tExit(false);tnx.firstChild.nodeValue="Play the walk-through";tnx.setAttribute("aria-label","Play the walk-through");tnx.title="Play the walk-through";return}tShow(ti,1,true);tFollow()},600)}},150);
 fetch("/scratch/v/9/tour-steps.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.steps||!j.steps.length)return;TS=j.steps;tLoaded=true;tBuildChips();tText(ti);tSize();if(tReady)tShow(ti,1,true)}).catch(function(){});
 window.ctDeskTour={stop:function(){tExit(true)},go:function(i){tHeard=true;if(tExited)tResume(i);else tShow(i,1)},state:function(){return {why:tWhy,i:ti,n:TS.length,on:!tExited,scene:tScene,ready:tReady&&tLoaded}}};
 });
