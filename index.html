@@ -888,6 +888,7 @@ ez.addEventListener("click",toggle);ez.addEventListener("keydown",function(e){if
 <script>(function(){var fl=document.querySelector("#rail .fl"),h=fl&&fl.querySelector(".flh");if(!h)return;h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-expanded","false");
 function t(){if(innerWidth<900)return;var o=fl.classList.toggle("op");h.setAttribute("aria-expanded",o?"true":"false")}
 h.addEventListener("click",t);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}})})();</script>
+<style id="rail-pill-css">/* Dec 13 (founder): the Desktop / iPhone window switch steps aside while the checkout is on screen, so it never covers the headline */.dvsw{transition:opacity .25s}html.rail-on .dvsw{opacity:0!important;pointer-events:none!important}</style>
 <style id="ez-hero-only-css">html.ez-heroonly #ez{opacity:0!important;pointer-events:none!important;transition:opacity .4s}html.ez-heroonly #ez::after,html.ez-heroonly #ez .em{pointer-events:none!important}</style>
 <script>/* Dec 13 (Ezekiel): the avatar follows the visitor only until they press play once. After that first play it lives in the hero section only, and stays out of the rest of the page (it finishes talking first). */
 (function(){var H=document.documentElement,ez=document.getElementById("ez"),hero=document.getElementById("hero");if(!ez||!hero)return;
