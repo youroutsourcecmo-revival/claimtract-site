@@ -85,7 +85,7 @@
       ln.parentNode.insertBefore(b, ln);
     }
     var n = { live: strangers().filter(function (p) { return p.live; }).length, mine: count('mine'), clients: count('clients') };
-    [].forEach.call(b.children, function (c) { var m = c.getAttribute('data-mp'), label = (m === 'live' ? 'Live ' : m === 'mine' ? 'My people ' : 'My clients ') + n[m]; c.classList.toggle('on', m === mode); c.setAttribute('aria-selected', m === mode); if (c.textContent !== label) c.textContent = label; });
+    [].forEach.call(b.children, function (c) { var m = c.getAttribute('data-mp'), label = (m === 'live' ? 'Live ' : m === 'mine' ? 'Prospects ' : 'My clients ') + n[m]; c.classList.toggle('on', m === mode); c.setAttribute('aria-selected', m === mode); if (c.textContent !== label) c.textContent = label; });
     ln.parentNode.classList.toggle('mp-mine', mode !== 'live');
   }
   function repaint() { bar(); window.dispatchEvent(new CustomEvent('ct-mine')); }
@@ -163,7 +163,7 @@
     post(p, p.claim ? '/api/app/claim-binders/' + p.claim + '/say' : '/api/app/live-now/' + p.sid + '/say', { t: text }, function () { delete draft[k]; });
   }, true);
   document.addEventListener('input', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-mpin'); if (k) draft[k] = e.target.value; }, true);
-  window.CTMine = { mode: function () { return mode === 'live' ? 'live' : 'mine'; }, title: function () { return mode === 'clients' ? 'My clients' : 'My people'; }, ready: function () { return !!(D && D.pro); }, engaged: engaged, mine: mine, mineSid: mineSid, next: next, thread: thread };
+  window.CTMine = { mode: function () { return mode === 'live' ? 'live' : 'mine'; }, title: function () { return mode === 'clients' ? 'My clients' : 'Prospects'; }, ready: function () { return !!(D && D.pro); }, engaged: engaged, mine: mine, mineSid: mineSid, next: next, thread: thread };
   setInterval(function () { if (real()) bar(); }, 500);
   setInterval(function () { if (!document.hidden) load(); }, POLL);
   setTimeout(load, 300);

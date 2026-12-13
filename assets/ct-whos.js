@@ -47,7 +47,7 @@
   function who(p) { return p.name || ('Someone' + (p.town ? ' in ' + p.town : '')); }
   var M = function () { return window.CTMine && window.CTMine.ready() ? window.CTMine : null; };
   function mineTab() { return !!M() && M().mode() === 'mine'; }
-  function head() { if (mineTab()) return '<div class="wlh"><b>' + (M().title ? M().title() : 'My people') /* binder-story */ + '</b></div>'; var n = M() ? (D.people || []).filter(function (p) { return p.live && !M().engaged(p); }).length : D.live; return '<div class="wlh"><b>Who\'s looking</b><small>' + (n ? n + (n === 1 ? ' person' : ' people') + ' at your front desk now' : 'nobody at your front desk right now') + '</small></div>'; }
+  function head() { if (mineTab()) return '<div class="wlh"><b>' + (M().title ? M().title() : 'Prospects') /* binder-story */ + '</b></div>'; var n = M() ? (D.people || []).filter(function (p) { return p.live && !M().engaged(p); }).length : D.live; return '<div class="wlh"><b>Who\'s looking</b><small>' + (n ? n + (n === 1 ? ' person' : ' people') + ' at your front desk now' : 'nobody at your front desk right now') + '</small></div>'; }
   function row(p) {
     var t = p.tag ? '<span class="wlt h' + p.heat + '">' + p.tag + '</span>' : '<span class="wlt">SEEN</span>';
     var sg = p.sample && window.ctSample ? window.ctSample.tag : '';

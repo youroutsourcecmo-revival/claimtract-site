@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Article · Back office</title>
+<link rel="icon" href="/assets/brand/ct-mark-dark.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0E0F12;font-family:Inter,system-ui,-apple-system,sans-serif;color:#E9EDEF}
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:#14161A;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar img.lg{width:26px;height:26px}.bar .tt{flex:1;min-width:0}.bar .tt b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tt small{display:block;font-size:12px;color:#9AA3AF;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{flex:none;font:700 11.5px Inter,sans-serif;padding:5px 10px;border-radius:99px;background:rgba(245,165,36,.16);color:#F5C451;border:1px solid rgba(245,165,36,.4)}
+.pill.ok{background:rgba(52,168,83,.16);color:#7EE29A;border-color:rgba(52,168,83,.45)}.pill.bk{background:rgba(255,255,255,.08);color:#C9D1DC;border-color:rgba(255,255,255,.2)}
+.bar button,.bar a.bt{flex:none;height:34px;padding:0 14px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#1E2127;color:#E9EDEF;font:600 13px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.bar button:hover,.bar a.bt:hover{background:#2A2E36}.bar button.gold{background:#F5A524;border-color:#F5A524;color:#111}.bar button.gold:hover{background:#FFB840}
+.bar button[hidden]{display:none}
+.note{position:fixed;top:56px;left:0;right:0;z-index:4;padding:9px 16px;font-size:13px;background:#2A2410;color:#F5D58A;border-bottom:1px solid rgba(245,165,36,.35)}.note[hidden]{display:none}
+.note.ed{background:#10251A;color:#9FE6B4;border-color:rgba(52,168,83,.4)}
+main{position:fixed;left:0;right:0;bottom:0;top:56px;overflow:auto;background:#F7F6F2}
+main.n{top:93px}
+iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.art{max-width:760px;margin:0 auto;padding:44px 28px 80px;color:#1D1F23;font:400 18px/1.65 Georgia,'Times New Roman',serif}
+.art .k{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#B06F00}
+.art h1{font:800 34px/1.2 Inter,system-ui,sans-serif;margin:10px 0 14px;color:#111}
+.art .by{display:flex;align-items:center;gap:10px;font:500 14px Inter,sans-serif;color:#55585F;margin-bottom:26px}.art .by img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.art[contenteditable=true]{outline:2px dashed #F5A524;outline-offset:12px;border-radius:4px}
+.sb{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.55);display:grid;place-items:center}.sb[hidden]{display:none}
+.sb .bx{width:min(460px,92vw);background:#16181C;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.sb h2{margin:0 0 12px;font-size:16px}.sb .ch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sb .ch button{height:30px;padding:0 11px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:#1E2127;color:#E9EDEF;font:500 12.5px Inter,sans-serif;cursor:pointer}.sb .ch button.on{background:#F5A524;border-color:#F5A524;color:#111}
+.sb textarea{width:100%;min-height:92px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#0E0F12;color:#E9EDEF;font:400 14px/1.45 Inter,sans-serif;padding:10px;resize:vertical}
+.sb .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.sb .ft button{height:34px;padding:0 14px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#1E2127;color:#E9EDEF;font:600 13px Inter,sans-serif;cursor:pointer}
+.sb .ft button.gold{background:#F5A524;border-color:#F5A524;color:#111}.sb .ft button:disabled{opacity:.45;cursor:default}
+.tst{position:fixed;right:20px;bottom:20px;z-index:10;max-width:360px;background:rgba(22,24,30,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:11px 14px;font-size:13.5px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:opacity .4s}.tst[hidden]{display:none}
+.gone{max-width:520px;margin:120px auto;text-align:center;font-size:15px;color:#55585F}
+</style>
+</head>
+<body>
+<div class="bar">
+  <img class="lg" src="/assets/brand/ct-mark-dark.png" alt="ClaimTract">
+  <div class="tt"><b id="tt">Article</b><small id="ts"></small></div>
+  <span class="pill" id="pl"></span>
+  <button id="bEd" type="button">Edit</button>
+  <button id="bSv" type="button" class="gold" hidden>Save</button>
+  <button id="bBk" type="button">Send back</button>
+  <button id="bOk" type="button" class="gold">Approve</button>
+  <a class="bt" id="bLv" href="#" target="_blank" rel="noopener" hidden>Open live page ↗</a>
+</div>
+<div class="note" id="nt" hidden></div>
+<main id="mn"></main>
+<div class="sb" id="sb" hidden><div class="bx">
+  <h2>Why are you sending it back?</h2>
+  <div class="ch" id="ch"><button type="button">Facts are wrong</button><button type="button">Not how I'd say it</button><button type="button">Too long</button><button type="button">Names or address showing</button><button type="button">Wrong photo</button><button type="button">Other</button></div>
+  <textarea id="why" placeholder="Tell Sophia what to fix"></textarea>
+  <div class="ft"><button type="button" id="sbX">Cancel</button><button type="button" id="sbGo" class="gold" disabled>Send back</button></div>
+</div></div>
+<div class="tst" id="tst" hidden></div>
+<script src="/assets/ct-articles.js?v=1"></script>
+<script>
+(function(){
+var A=window.ctArts,id=new URLSearchParams(location.search).get('a'),$=function(i){return document.getElementById(i)};
+var mn=$('mn'),editing=false,fr=null,lastKey='';
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function say(t){var s=$('tst');s.textContent=t;s.hidden=false;clearTimeout(say._t);say._t=setTimeout(function(){s.hidden=true},4200)}
+function nm(){var p=A.prof(),q=new URLSearchParams(p.q||'');return ((q.get('fn')||'Sample')+' '+(q.get('ln')||'Adjuster')).trim()}
+function face(){var p=A.prof(),q=new URLSearchParams(p.q||'');return q.get('hd')||'/assets/sample-adjuster-headshot.jpg'}
+function city(){var q=new URLSearchParams(A.prof().q||'');return (q.get('city')||'Jacksonville')+', '+(q.get('st')||'FL')}
+function bar(a){
+ document.title=a.t+' · Back office';$('tt').textContent=a.t;
+ $('ts').textContent=a.type+(a.from?' · from the '+a.from+' claim':'')+' · '+A.fmtD(a.d);
+ var pl=$('pl');pl.textContent=A.label(a);pl.className='pill'+(a.st==='approved'||a.st==='live'?' ok':a.st==='back'?' bk':'');
+ var busy=a.st==='back';$('bOk').hidden=a.st!=='ready';$('bBk').hidden=busy||a.st==='live';$('bEd').hidden=busy||editing;$('bSv').hidden=!editing;
+ var lv=$('bLv');lv.hidden=a.st!=='live';if(a.st==='live')lv.href=A.pub(a);
+ var nt=$('nt');
+ if(a.st==='back'){nt.className='note';nt.textContent='Sent back to Sophia: "'+(a.why||'')+'". She is rewriting it. You get a notification when it is ready.';nt.hidden=false}
+ else if(a.st==='ready'&&(a.v||1)>1){nt.className='note ed';nt.textContent='Version '+a.v+'. Sophia rewrote this after your note: "'+(a.rw||'')+'".';nt.hidden=false}
+ else if(editing){nt.className='note';nt.textContent='Editing. Click anywhere in the article and type. Save when you are done.';nt.hidden=false}
+ else nt.hidden=true;
+ mn.classList.toggle('n',!nt.hidden)}
+function paint(){
+ var a=A.get(id);if(!a){mn.innerHTML='<p class="gone">This article is gone.</p>';$('tt').textContent='Article';['bOk','bBk','bEd'].forEach(function(k){$(k).hidden=true});return}
+ var key=a.id+'|'+(a.v||1);bar(a);if(key===lastKey)return;lastKey=key;
+ if(a.page){
+  var u=A.pub(a);u+=(u.indexOf('?')>=0?'&':'?')+'pv=1';
+  mn.innerHTML='<iframe id="fr" title="'+esc(a.t)+'" src="'+esc(u)+'"></iframe>';fr=$('fr');
+  fr.addEventListener('load',function(){var b=A.get(id);if(b&&b.h){try{var el=pick(fr.contentDocument);if(el)el.innerHTML=b.h}catch(e){}}})
+ }else{
+  var P=A.body(a);
+  mn.innerHTML='<article class="art" id="art"><div class="k">'+esc(a.type==='Case study'?'Case study':'Answer page')+'</div><h1>'+esc(a.t)+'</h1><div class="by"><img src="'+esc(face())+'" alt=""><span>'+esc(nm())+' · Licensed public adjuster · '+esc(city())+'</span></div>'+(a.h?a.h:'<div class="bd">'+P.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>')+'</article>';
+ }}
+function pick(d){return d&&(d.querySelector('.pv.paper')||d.querySelector('article')||d.querySelector('main')||d.body)}
+$('bEd').onclick=function(){editing=true;var a=A.get(id);if(fr){try{fr.contentDocument.designMode='on'}catch(e){}}else{var el=document.querySelector('#art .bd')||$('art');if(el){el.setAttribute('contenteditable','true');el.focus()}}bar(a)};
+$('bSv').onclick=function(){editing=false;var h='';if(fr){try{fr.contentDocument.designMode='off';var el=pick(fr.contentDocument);h=el?el.innerHTML:''}catch(e){}}else{var el=document.querySelector('#art .bd')||$('art');if(el){el.removeAttribute('contenteditable');h=el.outerHTML}}if(h)A.set(id,{h:h});lastKey=lastKey;bar(A.get(id));say('Saved. It is still waiting for your approval.')};
+$('bOk').onclick=function(){if(editing)$('bSv').onclick();var out=A.nextOut();A.set(id,{st:'approved',out:out});say('Approved. It goes out '+A.fmtD(out)+'.');paint()};
+var why=$('why'),chs=[].slice.call(document.querySelectorAll('#ch button')),pickd='';
+function ok(){$('sbGo').disabled=!why.value.trim()&&(!pickd||pickd==='Other')}
+chs.forEach(function(b){b.onclick=function(){chs.forEach(function(x){x.classList.toggle('on',x===b)});pickd=b.textContent;ok()}});why.oninput=ok;
+$('bBk').onclick=function(){pickd='';chs.forEach(function(x){x.classList.remove('on')});why.value='';ok();$('sb').hidden=false;why.focus()};
+$('sbX').onclick=function(){$('sb').hidden=true};
+$('sbGo').onclick=function(){var r=[pickd&&pickd!=='Other'?pickd:'',why.value.trim()].filter(Boolean).join('. ');editing=false;A.set(id,{st:'back',why:r,bt:Date.now()});$('sb').hidden=true;say('Sent back to Sophia. She is rewriting it.');paint()};
+A.onChange(function(){var a=A.get(id);if(a&&a.st==='ready'&&(a.v||1)>1&&a.rwt&&Date.now()-a.rwt<8000)say('Sophia rewrote it. It is ready for your approval.');paint()});
+paint();
+})();
+</script>
+</body>
+</html>
