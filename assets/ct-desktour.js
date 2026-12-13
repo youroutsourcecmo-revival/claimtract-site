@@ -78,7 +78,17 @@ var css=document.createElement("style");css.id="ct-desktour-css";css.textContent
 "#deskx .dkrow .dkes.dkbar input{height:64px;padding:0 20px 0 70px!important;font:500 21px Inter,system-ui,sans-serif!important;border-radius:18px!important;background:rgba(12,13,16,.8)!important;border:1px solid rgba(245,165,36,.55)!important;backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.35)}#deskx .dkrow .dkes.dkbar input::placeholder{color:#D7DAE0}#deskx .dkrow .dkes.dkbar #dkr button{font-size:15px;padding:12px 18px}",
 "#deskx .lft{top:160px!important}#deskx .dke.dkt{max-height:calc(100vh - 160px - var(--dkqh,0px) - 64px)!important}.dkt .tx{top:10px!important;right:10px!important}.dkt .tbx{padding-right:16px!important;padding-bottom:16px!important}",
 "html.ctdt body #app.app{top:calc(50% + 44px)!important}",
-"@media (min-width:760px) and (max-width:1099px){#deskx>.dkrow{left:16px;right:16px;gap:8px}}"
+"@media (min-width:760px) and (max-width:1099px){#deskx>.dkrow{left:16px;right:16px;gap:8px}}",
+/* workspace window, browser style */
+"#ctws{position:absolute;z-index:5;display:none;flex-direction:column;background:#0f1013;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden}html.ctws #ctws{display:flex}html.ctws #deskx #dkcap{display:none!important}",
+"#ctws .wst{display:flex;align-items:flex-end;gap:2px;padding:8px 8px 0;background:#1a1c21;overflow-x:auto;scrollbar-width:none;flex:none}#ctws .wst::-webkit-scrollbar{display:none}",
+"#ctws .wtab{position:relative;display:flex;align-items:center;gap:6px;min-width:92px;max-width:190px;flex:0 1 190px;height:36px;padding:0 6px 0 14px;border-radius:10px 10px 0 0;background:rgba(255,255,255,.04);color:#AEB4BE;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;user-select:none}",
+"#ctws .wtab:hover{background:rgba(255,255,255,.08);color:#fff}#ctws .wtab.on{background:#0f1013;color:#fff}#ctws .wtab.on::before{content:'';position:absolute;left:10px;right:10px;top:0;height:2px;border-radius:2px;background:#F5A524}",
+"#ctws .wtt{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}",
+"#ctws .wbg{flex:none;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#E5484D;color:#fff;font:800 11.5px/20px Inter,sans-serif;font-style:normal;text-align:center;animation:wbp 1.4s ease-in-out 3}@keyframes wbp{50%{transform:scale(1.25);box-shadow:0 0 0 5px rgba(229,72,77,.25)}}",
+"#ctws .wx{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:inherit;opacity:.65;cursor:pointer}#ctws .wx:hover{opacity:1;background:rgba(255,255,255,.12)}#ctws .wx svg{width:12px;height:12px}",
+"#ctws .wsb{position:relative;flex:1;min-height:0;background:#0f1013}#ctws .wsb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#0f1013}",
+"#ctws.drag{box-shadow:0 0 0 3px #F5A524,0 24px 70px rgba(0,0,0,.55)}"
 ].join("\n");document.head.appendChild(css);
 
 var SVGX='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
@@ -96,6 +106,41 @@ var TB=BOX,tti=$(".tti",TB),tbd=$(".tbd",TB),tq=$(".tq b",TB),tbk=$(".tbk",TB),t
 /* Ezeke Dec 13: one line across the top: back, Esther's box, next arrow, voice, X */
 (function(){var dx=$("#deskx"),bar=$(".dkes",BOX);if(!dx||!bar)return;var row=document.createElement("div");row.className="dkrow";bar.classList.add("dkbar");row.appendChild(tbk);row.appendChild(bar);row.appendChild(tnx);var md=$(".tmd",BOX);if(md)row.appendChild(md);row.appendChild(txb);dx.appendChild(row);tnx.setAttribute("title","Next");tbk.setAttribute("title","Back");
 function sync(){row.classList.toggle("off",TB.classList.contains("off"))}new MutationObserver(sync).observe(TB,{attributes:true,attributeFilter:["class"]});sync()})();
+/* Ezeke Dec 13: the workspace beside the phone. Whatever Esther opens also opens here as a browser-style tab, the real working screen: type, talk, drop photos in, drag photos out. A tab that gets an answer while you're in another one shows a count and plays a soft ding (speaker on). */
+(function(){var dx=$("#deskx");if(!dx)return;
+var WS=document.createElement("div");WS.id="ctws";WS.setAttribute("role","region");WS.setAttribute("aria-label","Your workspace");WS.innerHTML='<div class="wst" role="tablist"></div><div class="wsb"></div>';dx.appendChild(WS);
+var TL=$(".wst",WS),BD=$(".wsb",WS),TABS=[],ACT=null,estU=0,pend=null,pt=0;
+var NM={setup:"Set up",messages:"Messages",mypage:"My website",share:"Share",qr:"QR code",doors:"Marketing codes",articles:"Articles",book:"Bookings",binders:"Claim binders",tools:"Homeowner tools",insights:"What's working",letters:"Text a homeowner",card:"Contact card",earn:"Referrals",plans:"Your system",logo:"Your logo",hours:"Working hours",edit:"Your details",asst:"Your assistant",found:"Get found on Google",activity:"Activity",people:"My People",clients:"Clients",live:"Live now",photo:"Your photo",vids:"Your videos",thread:"Conversation"};
+function cap(t){t=String(t||"").trim();return t.charAt(0).toUpperCase()+t.slice(1)}
+function base(){var p=location.pathname.replace(/[^\/]*$/,"");return p+"?stage=1"+(new URLSearchParams(location.search).has("demo")?"&demo=1":"")}
+function W(t){try{return t.f.contentWindow}catch(e){return null}}
+function ding(){try{if(typeof tSnd!=="undefined"&&!tSnd)return;var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=ding.c||(ding.c=new A());if(c.state==="suspended")c.resume();var t=c.currentTime;[[880,0],[1318.5,.12]].forEach(function(n){var o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=n[0];g.gain.setValueAtTime(0,t+n[1]);g.gain.linearRampToValueAtTime(.12,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]+.5);o.connect(g);g.connect(c.destination);o.start(t+n[1]);o.stop(t+n[1]+.55)})}catch(e){}}
+function lay(){if(!TABS.length){H.classList.remove("ctws");return}H.classList.add("ctws");var r=APP.getBoundingClientRect(),L=Math.round(r.right+28),T=160,vw=innerWidth,maxR=vw-Math.round(vw*.03);if(BOX.classList.contains("dkopen")&&BOX.offsetParent){var b=BOX.getBoundingClientRect();if(b.left>L+300)maxR=Math.round(b.left-20)}var w=Math.min(Math.round(vw*.4),maxR-L);if(w<340)w=maxR-L;w=Math.min(w,740);WS.style.left=L+"px";WS.style.top=T+"px";WS.style.width=Math.max(300,w)+"px";WS.style.height=Math.max(320,innerHeight-T-76)+"px"}
+function paint(){TL.innerHTML="";TABS.forEach(function(t){var b=document.createElement("div");b.className="wtab"+(t===ACT?" on":"");b.setAttribute("role","tab");b.setAttribute("aria-selected",t===ACT?"true":"false");b.tabIndex=0;b.title=t.title;b.innerHTML='<span class="wtt"></span>'+(t.badge?'<em class="wbg" aria-label="'+t.badge+' new">'+t.badge+'</em>':'')+'<button type="button" class="wx" aria-label="Close this tab">'+SVGX+'</button>';$(".wtt",b).textContent=t.title;b.onclick=function(e){if(e.target.closest(".wx")){close(t);return}act(t,true)};b.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();act(t,true)}};TL.appendChild(b)});lay()}
+function act(t,user){ACT=t;t.badge=0;TABS.forEach(function(x){x.f.style.display=x===t?"block":"none"});paint();if(user)phone(t)}
+function phone(t){var w=W(t),c=window.__ct,M=window.__ctMsg;if(!w||!c)return;try{var v=w.__ct&&w.__ct.cur();if(v==="thread"&&w.__ctMsg&&M&&M.openThread){var id=w.__ctMsg.cur();if(id&&M.cur()!==id)M.openThread(id)}else if(v&&v!=="home"&&v!==c.cur())c.go(v)}catch(e){}}
+function close(t){var i=TABS.indexOf(t);if(i<0)return;TABS.splice(i,1);t.f.remove();if(ACT===t)ACT=TABS[Math.min(i,TABS.length-1)]||null;if(ACT)act(ACT);else paint()}
+function whenReady(t,fn,n){n=n||0;var w=W(t);if(w&&w.__ct&&w.__ct.cur&&w.__ct.cur()&&(w.__ctMsg||n>20)){try{fn(w)}catch(e){}return}if(n<60)setTimeout(function(){whenReady(t,fn,n+1)},250)}
+function open(sp){var key=sp.k+":"+sp.v+":"+(sp.x||"").toLowerCase();for(var i=0;i<TABS.length;i++)if(TABS[i].key===key){act(TABS[i]);return}
+ if(TABS.length>=6){var old=TABS.filter(function(x){return x!==ACT})[0];if(old)close(old)}
+ var t={key:key,sp:sp,badge:0,seen:-1,title:sp.k==="ms"?cap(sp.x):(NM[sp.v]||cap(sp.v))};var f=document.createElement("iframe");f.title=t.title;f.setAttribute("allow","microphone; clipboard-write");var h=sp.k==="go"||sp.k==="tab"?"#"+sp.v:sp.k==="th"?"":"#messages";f.src=base()+h;t.f=f;BD.appendChild(f);TABS.push(t);act(t);
+ whenReady(t,function(w){if(sp.k==="ms"&&w.__ctMsg)w.__ctMsg.search(sp.x);else if(sp.k==="mf"&&w.__ctMsg)w.__ctMsg.filter(sp.v);else if(sp.k==="su"&&w.__ctSetup)w.__ctSetup.open(sp.v);else if(sp.k==="th"&&w.__ctMsg)w.__ctMsg.openThread(sp.v)})}
+function want(sp,pr){if(Date.now()>estU)return;if(!pend||pr>=pend.pr)pend={sp:sp,pr:pr};clearTimeout(pt);pt=setTimeout(function(){var p=pend;pend=null;if(p)open(p.sp)},80)}
+function wrap(o,k,fn){if(!o||!o[k]||o[k]._ws)return;var f=o[k],g=function(){fn.apply(null,arguments);return f.apply(this,arguments)};g._ws=1;o[k]=g}
+function hook(){var c=window.__ct,M=window.__ctMsg,S=window.__ctSetup;wrap(c,"go",function(v){want({k:"go",v:v},1)});wrap(c,"tab",function(v){want({k:"tab",v:v},1)});wrap(M,"search",function(x){want({k:"ms",v:"messages",x:x},2)});wrap(M,"filter",function(v){want({k:"mf",v:v},2)});wrap(S,"open",function(v){want({k:"su",v:v},2)})}
+function arm(){hook();estU=Date.now()+900}
+document.addEventListener("mousedown",function(e){if(e.target.closest&&e.target.closest("#dkr button"))arm()},true);
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="dkq")arm()},true);
+/* the phone opens a conversation that Esther's search found: the tab follows and takes the person's name */
+var lastV="";setInterval(function(){if(!TABS.length)return;lay();var c=window.__ct,M=window.__ctMsg;try{var v=c&&c.cur();if(v!==lastV){lastV=v;if(v==="thread"&&ACT&&M&&M.cur){var id=M.cur(),w=W(ACT);if(id&&w&&w.__ctMsg&&w.__ctMsg.cur()!==id&&ACT.sp.k!=="th"&&(w.__ct.cur()==="messages")){w.__ctMsg.openThread(id)}}}}catch(e){}
+ TABS.forEach(function(t){var w=W(t);if(!w||!w.__ct)return;try{var cv=w.__ct.cur(),M2=w.__ctMsg,nm=cv==="thread"&&M2&&M2.name?M2.name():"";var ti=nm?nm:cv==="messages"&&t.sp.k==="ms"?cap(t.sp.x):(NM[cv]||t.title);if(cv&&cv!=="home"&&ti!==t.title){t.title=ti;t.f.title=ti;paint()}
+  var n=cv==="thread"&&M2&&M2.inCount?M2.inCount():-1,id2=cv==="thread"&&M2?M2.cur():null;if(id2!==t.tid){t.tid=id2;t.seen=n;return}if(n>t.seen&&t.seen>=0){var add=n-t.seen;t.seen=n;if(t!==ACT){t.badge+=add;paint();ding()}else if(document.hidden)ding()}else if(n>=0)t.seen=n}catch(e){}})},700);
+addEventListener("resize",lay);new MutationObserver(lay).observe(BOX,{attributes:true,attributeFilter:["class"]});
+WS.addEventListener("dragover",function(e){if(e.dataTransfer&&[].indexOf.call(e.dataTransfer.types||[],"Files")>=0){e.preventDefault();WS.classList.add("drag")}});WS.addEventListener("dragleave",function(e){if(!WS.contains(e.relatedTarget))WS.classList.remove("drag")});
+WS.addEventListener("drop",function(e){WS.classList.remove("drag");if(!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();var w=ACT&&W(ACT);if(w&&w.__ctDrop)w.__ctDrop(e.dataTransfer.files)});
+window.__ctWS={open:open,tabs:function(){return TABS.map(function(t){return {title:t.title,badge:t.badge,on:t===ACT}})}};
+})();
+
 /* "Hi The adjuster" (the sample's stand-in name) reads wrong: no name, just "Hi, where to?" */
 /* on the delivery page (a signed-in adjuster, not the sample) the name is theirs: first name from their account, never the sample's "Cedric"; none yet = "Hi, where to?" */
 function st(){try{return window.__ct&&window.__ct.state&&window.__ct.state()}catch(x){return null}}

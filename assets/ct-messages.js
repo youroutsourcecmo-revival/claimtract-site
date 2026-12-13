@@ -589,7 +589,13 @@
     var s = document.createElement('script'); s.src = '/assets/ct-hoview.js?v=1211a'; s.onload = go; document.head.appendChild(s);
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-mbsee]'); if (!b) return; e.preventDefault(); e.stopPropagation(); var t = (list || []).filter(function (x) { return x.id === open; })[0]; if (t) hoSee(t); }, true);
-  window.__ctMsg = { client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, filter: function (f) { filt = f; q = ''; C.go('messages'); } };
+  window.__ctMsg = { client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
+    /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */
+    cur: function () { return open; }, name: function () { var t = curT(); return t ? t.name : ''; },
+    openThread: function (id) { if (!id) return; binTab = 0; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); },
+    addPhoto: function (urls) { var t = curT(); if (!t || C.cur() !== 'thread') return 'nothread'; if (real()) return 'real'; t.msgs = t.msgs || []; t.msgs.push(['c', '[photo]', [].concat(urls)]); refresh(); return 'ok'; },
+    inCount: function () { var t = curT(); return t ? (t.msgs || []).filter(function (m) { return m[0] === 'h'; }).length : 0; },
+    simReply: function (txt, ph) { var t = curT(); if (!t || real()) return; t.msgs = t.msgs || []; t.msgs.push(['h', txt]); if (ph) t.msgs.push(['h', '[photo]', [].concat(ph)]); t.last = txt; t.at = 'Now'; if (C.cur() === 'thread') refresh(); } };
   var css = document.createElement('style');
   css.textContent = '.msq input{width:100%;box-sizing:border-box;border:1px solid var(--ln);background:var(--cd);border-radius:12px;padding:9px 12px;font:500 12px Inter;color:inherit;outline:none}' +
     '.msl{display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--cd);border:1px solid var(--ln);cursor:pointer;font-size:11px}.msl b{font-size:12px}.msl span:not(.mslive){flex:1;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msl i{font-style:normal;color:var(--mu)}' +
