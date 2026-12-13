@@ -12,6 +12,7 @@ function $(s,r){return (r||document).querySelector(s)}
 function ready(f){if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f)}
 ready(function(){
 var BOX=$("#deskx-left .dke"),APP=$("#app");if(!BOX||!APP)return;
+(function(){var bar=$(".dkes",BOX),dx=$("#deskx");if(bar&&dx){bar.classList.add("dkbar");dx.appendChild(bar)}function ps(){if(!MQ.matches)return;H.style.setProperty("--ps",Math.min(1,Math.max(.5,(innerHeight-64-48-64-72)/868)).toFixed(3))}addEventListener("resize",ps);ps();setTimeout(ps,600)})();
 
 /* ---------- the box ---------- */
 var css=document.createElement("style");css.id="ct-desktour-css";css.textContent=[
@@ -63,7 +64,14 @@ var css=document.createElement("style");css.id="ct-desktour-css";css.textContent
 ".dkt .tbx{position:relative;padding-left:66px!important}.dkt .tbx::before{content:'';position:absolute;left:16px;top:12px;width:38px;height:38px;border-radius:50%;background:#1b1d22 url(/assets/esther-face.png) center/cover no-repeat;box-shadow:0 0 0 2px #F5A524}",
 /* Ezeke Dec 13: the greeting lives in the type box, so the panel starts at the box; the close X sits at the end of that row. Back office: no chapter tags, he is already inside the app */
 ".dkt .dkeh{position:static;padding:0!important;height:0;overflow:visible}.dkt .dkeh>div{display:none}.dkt .tx{top:14px!important;right:12px!important;width:34px;height:34px}.dkt .dkes{margin-top:14px!important;margin-right:56px!important}.dkt .dkes input::placeholder{color:#C9D1DC}.dkt{position:relative}",
-".dkt .tch{display:none!important}"
+".dkt .tch{display:none!important}",
+/* Ezeke Dec 13: Esther's type bar is the only thing across the top, big, above the phone and the walk-through */
+"#deskx>.dkes.dkbar{position:absolute;z-index:6;top:78px;left:8vw;right:6vw;margin:0!important}",
+"#deskx>.dkes.dkbar::before{content:'';position:absolute;left:9px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:#1b1d22 url(/assets/esther-face.png) center/cover no-repeat;box-shadow:0 0 0 2px #F5A524;pointer-events:none;z-index:1}",
+"#deskx>.dkes.dkbar input{height:64px;padding:0 20px 0 70px!important;font:500 21px Inter,system-ui,sans-serif!important;border-radius:18px!important;background:rgba(12,13,16,.8)!important;border:1px solid rgba(245,165,36,.55)!important;backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.35)}#deskx>.dkes.dkbar input::placeholder{color:#D7DAE0}#deskx>.dkes.dkbar #dkr button{font-size:15px;padding:12px 18px}",
+"#deskx .lft{top:160px!important}#deskx .dke.dkt{max-height:calc(100vh - 160px - var(--dkqh,0px) - 64px)!important}.dkt .tx{top:10px!important;right:10px!important}.dkt .tbx{padding-right:52px!important}",
+"html.ctdt body #app.app{top:calc(50% + 44px)!important}",
+"@media (min-width:760px) and (max-width:1099px){#deskx>.dkes.dkbar{left:24px;right:24px}}"
 ].join("\n");document.head.appendChild(css);
 
 var SVGX='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
