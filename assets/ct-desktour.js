@@ -60,7 +60,10 @@ var css=document.createElement("style");css.id="ct-desktour-css";css.textContent
 "@media (min-width:760px) and (max-width:1099px){body #app.app{left:24px!important;right:auto!important}#deskx .lft{left:auto!important;right:24px!important}html.ctdt .dlv-qr{left:auto!important;right:24px!important}}",
 ".dkt .dkeh img{display:none}.dkt .dkeh{padding-left:16px}",
 ".dkt .dkes{position:relative}.dkt .dkes::before{content:'';position:absolute;left:7px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#1b1d22 url(/assets/esther-face.png) center/cover no-repeat;box-shadow:0 0 0 1.5px #F5A524;pointer-events:none;z-index:1}.dkt .dkes input{padding-left:44px!important}",
-".dkt .tbx{position:relative;padding-left:66px!important}.dkt .tbx::before{content:'';position:absolute;left:16px;top:12px;width:38px;height:38px;border-radius:50%;background:#1b1d22 url(/assets/esther-face.png) center/cover no-repeat;box-shadow:0 0 0 2px #F5A524}"
+".dkt .tbx{position:relative;padding-left:66px!important}.dkt .tbx::before{content:'';position:absolute;left:16px;top:12px;width:38px;height:38px;border-radius:50%;background:#1b1d22 url(/assets/esther-face.png) center/cover no-repeat;box-shadow:0 0 0 2px #F5A524}",
+/* Ezeke Dec 13: the greeting lives in the type box, so the panel starts at the box; the close X sits at the end of that row. Back office: no chapter tags, he is already inside the app */
+".dkt .dkeh{position:static;padding:0!important;height:0;overflow:visible}.dkt .dkeh>div{display:none}.dkt .tx{top:14px!important;right:12px!important;width:34px;height:34px}.dkt .dkes{margin-top:14px!important;margin-right:56px!important}.dkt .dkes input::placeholder{color:#C9D1DC}.dkt{position:relative}",
+".dkt .tch{display:none!important}"
 ].join("\n");document.head.appendChild(css);
 
 var SVGX='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
@@ -79,7 +82,7 @@ var TB=BOX,tti=$(".tti",TB),tbd=$(".tbd",TB),tq=$(".tq b",TB),tbk=$(".tbk",TB),t
 /* on the delivery page (a signed-in adjuster, not the sample) the name is theirs: first name from their account, never the sample's "Cedric"; none yet = "Hi, where to?" */
 function st(){try{return window.__ct&&window.__ct.state&&window.__ct.state()}catch(x){return null}}
 function realName(){var s=st();if(!s||!s.R)return null;var M=s.ME,p=M&&M.profile||{},n=(p.first_name||"").trim();if(!n){var f="";try{f=window.__ct.fullName()}catch(x){}n=(f||p.name||(M&&M.name)||"").trim().split(/\s+/)[0]||""}return n}
-var fn=$(".dkfn",BOX);function fixName(){if(!fn)return;var rn=realName();if(rn!==null&&(fn.textContent||"").trim()!==rn){fn.textContent=rn;return}var v=(fn.textContent||"").trim(),bad=!v||/^(the adjuster|your name|your|adjuster)$/i.test(v);var b=fn.parentNode,first=b&&b.firstChild;if(first&&first.nodeType===3)first.nodeValue=bad?"Hi":"Hi ";fn.style.display=bad?"none":""}
+var fn=$(".dkfn",BOX);function fixName(){if(!fn)return;var rn=realName();if(rn!==null&&(fn.textContent||"").trim()!==rn){fn.textContent=rn;return}var v=(fn.textContent||"").trim(),bad=!v||/^(the adjuster|your name|your|adjuster)$/i.test(v);var b=fn.parentNode,first=b&&b.firstChild;if(first&&first.nodeType===3)first.nodeValue=bad?"Hi":"Hi ";fn.style.display=bad?"none":"";var q=document.getElementById("dkq");if(q)q.placeholder=(bad?"Where":"Hi "+v+", where")+" to? Type it and I'll open it on your phone"}
 if(fn){fixName();new MutationObserver(fixName).observe(fn,{childList:true,characterData:true,subtree:true});var fnN=0,fnI=setInterval(function(){fixName();if(++fnN>90)clearInterval(fnI)},1000)}
 /* the phone code card: measured so the box never runs under it */
 function qrRoom(){var q=$(".dlv-qr"),h=q&&q.offsetParent?q.offsetHeight+12:0;H.style.setProperty("--dkqh",h+"px")}
