@@ -2223,7 +2223,7 @@ function size(){var w=N.clientWidth,h=N.clientHeight;if(!w||!h)return false;W=w;
  sprites();geo();return true}
 function max0(a,b){return Math.max(a,b)}
 function geo(){if(!GX.lg)return;var e=1-Math.pow(1-prog,2);R=GX.Rs+(GX.Re-GX.Rs)*e;cx=GX.xs+(GX.xe-GX.xs)*e;cy=H/2-8;ME.style.left=cx+"px";ME.style.top=cy+"px"}
-function proj(n){var c=Math.cos(rotY),s=Math.sin(rotY),x=n.x*c+n.z*s,z=-n.x*s+n.z*c,y=n.y,c2=Math.cos(rotX),s2=Math.sin(rotX),y2=y*c2-z*s2,z2=y*s2+z*c2,f=3/(3-z2);n.px=cx+x*R*f/1.06;n.py=cy+y2*R*f/1.06;n.pz=z2;n.pf=f}
+function proj(n){if(n===HV&&n.hx!=null){n.px=n.hx;n.py=n.hy;n.pz=n.hz;n.pf=n.hf;return}var c=Math.cos(rotY),s=Math.sin(rotY),x=n.x*c+n.z*s,z=-n.x*s+n.z*c,y=n.y,c2=Math.cos(rotX),s2=Math.sin(rotX),y2=y*c2-z*s2,z2=y*s2+z*c2,f=3/(3-z2);n.px=cx+x*R*f/1.06;n.py=cy+y2*R*f/1.06;n.pz=z2;n.pf=f}
 function hit(a,b){return a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3]}
 function pop(u){if(u>=1)return 1;var c=1.7,v=u-1;return 1+(c+1)*v*v*v+c*v*v}
 function draw(){X.setTransform(DPR,0,0,DPR,0,0);X.clearRect(0,0,W,H);nodes.forEach(proj);foc0();
@@ -2277,7 +2277,7 @@ var SEEDS=QS.map(function(d){return d[0]}),HV=null,HVt=0,hvEnd=-1e9,TIP=window.c
 fetch("/free/app/seeds-pa.json").then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.seeds&&d.seeds.length>20)SEEDS=d.seeds.map(function(x){return String(x.t).toLowerCase()})}).catch(function(){});
 function dq(n){var L=SEEDS.length,top=Math.min(14,L),q=n.k=="P"?SEEDS[n.qi%top]:SEEDS[top+n.qi%Math.max(1,L-top)];return ctCityQ(q||SEEDS[n.qi%L])}
 function nearDot(x,y,r){var b=null,bd=r*r;nodes.forEach(function(n){if((n.k!="P"&&n.k!="A")||n.px==null||n.pz<-.15||now-n.t<300)return;var d=(n.px-x)*(n.px-x)+(n.py-y)*(n.py-y);if(d<bd){bd=d;b=n}});return b}
-function setHV(n,tap){if(n===HV){if(n&&tap)HVt=now+4500;return}HV=n;HVt=n&&tap?now+4500:0;if(n){if(FC){FC=null;focOff()}}else{hvEnd=now;if(TIP)TIP.hide()}if(!run&&W)draw()}
+function setHV(n,tap){if(n===HV){if(n&&tap)HVt=now+4500;return}if(HV)HV.hx=null;HV=n;if(n){n.hx=n.px;n.hy=n.py;n.hz=n.pz;n.hf=n.pf}HVt=n&&tap?now+4500:0;if(n){if(FC){FC=null;focOff()}}else{hvEnd=now;if(TIP)TIP.hide()}if(!run&&W)draw()}
 function hvDraw(){var n=HV,col=n.k=="P"?"239,68,68":"255,211,110";X.save();X.fillStyle="rgb("+col+")";X.shadowColor="rgba("+col+",.95)";X.shadowBlur=16;X.beginPath();X.arc(n.px,n.py,big?7:6,0,TAU);X.fill();X.shadowBlur=0;X.strokeStyle="rgba("+col+",.85)";X.lineWidth=2;X.beginPath();X.arc(n.px,n.py,(big?13:11)+2*Math.sin(now/160),0,TAU);X.stroke();
  var mh=ME.offsetHeight,mw=ME.offsetWidth,tx,ty;if(!mw){X.restore();if(TIP)TIP.show(n.px,n.py,dq(n));return}if(Math.abs(n.px-cx)<mw/2){tx=n.px;ty=n.py<cy?cy-mh/2:cy+mh/2}else{tx=n.px<cx?cx-mw/2:cx+mw/2;ty=Math.max(cy-mh/2+6,Math.min(cy+mh/2-6,n.py))}
  X.strokeStyle="rgba(255,211,110,.95)";X.lineWidth=big?2.2:1.7;X.setLineDash([5,5]);X.lineDashOffset=-now/40;X.beginPath();X.moveTo(n.px,n.py);X.lineTo(tx,ty);X.stroke();X.setLineDash([]);X.restore();
