@@ -91,6 +91,9 @@ var css=document.createElement('style');css.id='ctsc-css';css.textContent=
 '.ctsc-d{flex:1;min-width:0;max-width:110px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:#fff;cursor:pointer;padding:2px 0;border-radius:14px;font-family:inherit}'+
 '.ctsc-d svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}'+
 '.ctsc-d b{font:800 10.5px/1 Inter,system-ui;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 1px 3px rgba(0,0,0,.7)}'+
+'.ctsc-ex{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);z-index:30;width:min(92%,420px);display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:14px;background:rgba(17,24,39,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.5);color:#fff;font:500 13px/1.35 Inter,system-ui;cursor:pointer;animation:ctscexin .25s ease-out}'+
+'.ctsc-ex img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}.ctsc-ex b{display:block;font:800 12px/1.2 Inter,system-ui;color:#F5A524;margin-bottom:2px}'+
+'@keyframes ctscexin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}'+
 '.ctsc-d:active{background:rgba(255,255,255,.1)}.ctsc-d.on{color:#F5A524}.ctsc-d.on b{color:#F5A524}'+
 /* past conversations: pulled down from the top */
 '.ctsc-hsb{position:absolute;inset:0;z-index:8;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}.ctsc-hsb.on{opacity:1;pointer-events:auto}'+
@@ -184,10 +187,10 @@ window.ctSophiaChat=function(){
    '<div class="ctsc-hv" hidden><canvas aria-hidden="true"></canvas><small data-ctschvs>Listening…</small><div class="bt"><button type="button" class="x" data-ctschvx aria-label="Stop and throw it away">&times;</button><button type="button" class="dn" data-ctschvdone>Done</button></div></div>'+
    '<form class="ctsc-f" hidden><div class="in"><textarea rows="1" placeholder="Message Sophia" maxlength="1000" enterkeyhint="send" aria-label="Message Sophia"></textarea><button type="button" class="x" data-ctsckbx aria-label="Close the keyboard">&times;</button></div><button type="submit" class="snd" aria-label="Send">'+I.send+'</button></form>'+
    '<div class="ctsc-dk" role="toolbar" aria-label="Talk to Sophia">'+
-    '<button type="button" class="ctsc-d" data-ctscd="speak">'+I.mic+'<b>Speak</b></button>'+
-    '<button type="button" class="ctsc-d" data-ctscd="keys">'+I.kb+'<b>Keyboard</b></button>'+
-    '<button type="button" class="ctsc-d" data-ctscd="eyes">'+I.eye+'<b>Eyes</b></button>'+
-    '<button type="button" class="ctsc-d" data-ctscd="harvest">'+I.hv+'<b>Harvest</b></button>'+
+    '<button type="button" class="ctsc-d" data-ctscd="speak" aria-label="Speak" title="Speak">'+I.mic+'</button>'+
+    '<button type="button" class="ctsc-d" data-ctscd="keys" aria-label="Keyboard" title="Keyboard">'+I.kb+'</button>'+
+    '<button type="button" class="ctsc-d" data-ctscd="eyes" aria-label="Eyes" title="Eyes">'+I.eye+'</button>'+
+    '<button type="button" class="ctsc-d" data-ctscd="harvest" aria-label="Harvest" title="Harvest">'+I.hv+'</button>'+
    '</div>'+
   '</div>'+
   '<div class="ctsc-hsb" data-ctschsx></div>'+
@@ -347,7 +350,27 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
  function hvStop(){if(!hv)return;var H=hv;hv=null;H.off=true;try{H.sr&&H.sr.stop()}catch(e){}micClose(H.M);wave.stop();hvP.hidden=true;dock.hidden=false;dockOn(null)}
  function typeIt(why){openKeys();if(why)sys(why)}
  function hvCancel(quiet){hvStop();if(!quiet){cur.seed='';sys('Okay, nothing was kept.')}}
+ /* Ezeke Dec 13: no words under the four icons. While explainers are on, Esther says what each one is the first time it is tapped on this phone. */
+ var EXL={speak:'Speak is a conversation. Talk to Sophia hands-free; she answers out loud, then listens again.',
+  keys:'Keyboard is for typing to Sophia when you can\u2019t talk out loud.',
+  eyes:'Eyes is your camera. Show Sophia a roof, a ceiling or a letter.',
+  harvest:'Harvest is for the drive between jobs. Talk about the case as long as you want, tap Done, and Sophia turns it into pages under your name.'};
+ function explain(k){var x=EXL[k];if(!x)return;try{if(localStorage.getItem('ct_exp_off')==='1'||localStorage.getItem('ct_exsc_'+k)==='1')return;localStorage.setItem('ct_exsc_'+k,'1')}catch(e){return}
+  var old=root.querySelector('.ctsc-ex');if(old)old.remove();var d=document.createElement('div');d.className='ctsc-ex';d.setAttribute('role','status');
+  d.innerHTML='<img src="/assets/esther-face.png" alt="" onerror="this.remove()"><div><b>Esther</b></div>';d.lastChild.appendChild(document.createTextNode(x));
+  d.onclick=function(){d.remove()};root.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},9000)}
+ /* Ezeke Dec 13: the sample Harvest runs his way: a rant between job sites, then Sophia asks for whatever is missing of who, what,
+    why, where, when and how, and only then looks for what homeowners are searching. */
+ var HVS=[{r:'me',t:'The Orange Park roof. Citizens sent a field adjuster who stayed twenty minutes, never got on the roof, and called it wear and tear. Half the back slope has creased shingles, you can see it from the yard. Now the desk adjuster wants a re-inspection before they\u2019ll even look at my estimate. That\u2019s not what the policy says.'},
+  {r:'her',t:'Got it. Before I look anything up, I need what\u2019s missing: when did the wind come through, and when was the inspection? And how is the damage documented right now?'},
+  {r:'me',t:'The storm was October 9. Inspection was November 2. I\u2019ve got ladder photos of the creased tabs on the back slope.'},
+  {r:'her',t:'That\u2019s everything I need. Now I\u2019m looking at what Orange Park homeowners search about wind damage called wear and tear, and what\u2019s already written about it.'},
+  {r:'her',t:'Found it. Homeowners keep asking why a storm claim got called wear and tear, and whether the carrier can make them wait for a re-inspection. I drafted a case study from your story and two answers, all under your name. Each one waits for your OK.',go:1}];
+ function hvSample(){var th=cur,i=0;(function nx(){if(cur!==th||i>=HVS.length){busy=false;return}var x=HVS[i++];
+  if(x.r==='me'){say({r:'me',t:x.t});setTimeout(nx,i===1?700:1500);return}
+  busy=true;typing(true);setTimeout(function(){if(cur!==th){busy=false;return}her(x.t,x.go?{go:1}:null);setTimeout(nx,i===HVS.length?0:1800)},1300+Math.random()*500)})()}
  function hvDone(){if(!hv)return;var t=hv.fin.join(' ').replace(/\s+/g,' ').trim(),sd=cur.seed;hvStop();
+  if(smp&&!sd){hvSample();return}
   if(smp){say({r:'me',t:'(Your words would show here.)'});ask('x',{kind:sd?'seed':'harvest'});cur.seed='';return}
   if(!t){sys('I didn’t catch any words that time.',['Try again','data-ctschvagain']);return}
   say({r:'me',t:t});ask(t,{kind:'harvest',seed:sd});cur.seed=''}
@@ -406,7 +429,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
   if(t.hasAttribute('data-ctschvx')){e.preventDefault();return hvCancel()}
   if(t.hasAttribute('data-ctsckbx')){e.preventDefault();return closeKeys()}
   if(t.hasAttribute('data-ctscstop')){e.preventDefault();return stopSpeak()}
-  if(t.hasAttribute('data-ctscd')){e.preventDefault();var k=t.getAttribute('data-ctscd');
+  if(t.hasAttribute('data-ctscd')){e.preventDefault();var k=t.getAttribute('data-ctscd');explain(k);
    if(k==='keys'){if(!form.hidden)return closeKeys();return openKeys()}
    if(k==='speak')return speakOn?stopSpeak():startSpeak();
    if(k==='eyes')return eyes();
