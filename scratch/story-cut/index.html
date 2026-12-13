@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Story cut · scratch</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:#0b1220;color:#f4f6fb;display:flex;flex-direction:column;min-height:100dvh}
+header{padding:14px 16px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+header b{font-size:15px;letter-spacing:.02em}
+header span{font-size:13px;color:#9aa6bf}
+main{flex:1;overflow:auto;padding:4px 16px 16px;max-width:720px;width:100%;margin:0 auto}
+.eb{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E11D2E;margin:6px 0 6px}
+h1{font-size:24px;line-height:1.2;margin-bottom:12px}
+.tx p{font-size:17px;line-height:1.5;margin:0 0 10px;color:#dfe5f1}
+.bar{position:sticky;bottom:0;background:#0f1729;border-top:1px solid #1e2a44;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.in{max-width:720px;margin:0 auto}
+.prog{height:4px;background:#1e2a44;border-radius:2px;overflow:hidden;margin-bottom:10px;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:#E11D2E}
+.ctl{display:flex;align-items:center;gap:10px}
+button{font:inherit;color:inherit;background:#1a2440;border:0;border-radius:12px;min-height:46px;padding:0 14px;cursor:pointer;font-size:15px;font-weight:600}
+button:active{transform:scale(.97)}
+#pp{background:#E11D2E;min-width:84px}
+#ct{margin-left:auto;font-size:14px;color:#9aa6bf;white-space:nowrap}
+.auto{display:flex;align-items:center;gap:6px;font-size:13px;color:#9aa6bf;margin-top:8px}
+.list{margin-top:18px;border-top:1px solid #1e2a44;padding-top:10px}
+.list summary{cursor:pointer;font-size:14px;color:#9aa6bf;min-height:40px;display:flex;align-items:center}
+.list ol{list-style:none;padding:0}
+.list li button{width:100%;text-align:left;background:none;border-radius:8px;min-height:40px;font-weight:500;font-size:15px;padding:0 8px;color:#c7cfe0}
+.list li button.on{background:#1a2440;color:#fff}
+.list li button em{font-style:normal;color:#E11D2E;margin-right:8px;display:inline-block;width:22px}
+@media(min-width:900px){h1{font-size:32px}.tx p{font-size:19px}main{padding-top:24px}}
+</style></head>
+<body>
+<header><b>The story cut</b><span>Scratch copy · sped up 1.10x</span></header>
+<main>
+ <p class="eb" id="eb"></p>
+ <h1 id="h"></h1>
+ <div class="tx" id="tx"></div>
+ <details class="list"><summary>All 30 segments</summary><ol id="ol"></ol></details>
+</main>
+<div class="bar"><div class="in">
+ <div class="prog" id="pg"><i id="pi"></i></div>
+ <div class="ctl">
+  <button id="pv" aria-label="Back one segment">‹ Back</button>
+  <button id="pp" aria-label="Play">▶ Play</button>
+  <button id="nx" aria-label="Next segment">Next ›</button>
+  <span id="ct"></span>
+ </div>
+ <label class="auto"><input type="checkbox" id="au" checked> Keep playing into the next segment</label>
+</div></div>
+<audio id="a" preload="auto"></audio>
+<script>
+var S=[{"n": 1, "t": "This is your board", "p": ["This is your board.", "Part of ClaimTract BOSS, the Business Operating System by Sophia.", "For years, public adjusters have been forced to stitch together websites, social media, lead companies, spreadsheets, and sticky notes.", "This is different.", "One board.", "One office.", "One place where everything about getting found, earning trust, starting conversations, and turning work into opportunity comes together."]}, {"n": 2, "t": "This is your website", "p": ["This is your website, live right now.", "Not a five-page brochure with a truck picture and a phone number.", "Not a website.", "A library.", "If you're handling four claims a month, and each claim produces about thirteen pages, that can turn into hundreds of connected articles over time. Six hundred is easy to imagine. A thousand isn't hard either. There is no ceiling.", "Every article is another door a homeowner can walk through.", "Another chance to be found.", "Another answer attached to your name.", "While other adjusters are hoping for a referral, or begging for scraps from roofers and plumbers, homeowners are finding answers that lead back to you."]}, {"n": 3, "t": "Most homeowners don't know", "p": ["Most homeowners don't know they have a claim.", "An AC line backs up.", "A wax ring fails.", "A stain appears on a ceiling.", "They wipe it up.", "Dry it out the best they can.", "Paint over it.", "Forget about it.", "But the damage doesn't disappear.", "It's still there.", "A year later, the right adjuster can walk in, look up at that ceiling, walk upstairs to the bathroom, and tell them exactly what happened.", "That's what this does.", "It shows homeowners what they're really looking at before the damage gets bigger and before the opportunity disappears."]}, {"n": 4, "t": "Something just happened in a house", "p": ["Something just happened in a house.", "Water on the floor.", "A stain on the ceiling.", "Someone grabs a phone and starts searching, scared and in a hurry.", "Google doesn't hand over one name.", "It hands over everyone who's relevant.", "The roofer.", "The plumber.", "The lawyer.", "And now, right there beside them, a public adjuster.", "You.", "This system makes the public adjuster relevant.", "Not waiting for scraps after everyone else got there first.", "On the same screen.", "At the same moment.", "Up to bat with everybody else.", "You can't hit the ball if you never get up to bat.", "Now you do."]}, {"n": 5, "t": "Look at this", "p": ["Look at this.", "These are real homeowners on your website right now.", "Not last month.", "Not some report.", "Right now.", "Most adjusters never know who passed through their digital front door.", "You do."]}, {"n": 6, "t": "This homeowner hasn't finished typing", "p": ["This homeowner hasn't even finished typing.", "You already know where they're from and what they're worried about.", "While they're still trying to figure out what's happening, Esther is already helping.", "Questions.", "Photos.", "Next steps.", "The conversation starts before you ever enter the room."]}, {"n": 7, "t": "Mary showed up at 9:42", "p": ["Mary showed up at 9:42 at night.", "You were asleep.", "Esther wasn't.", "She answered.", "Asked questions.", "Requested photos.", "Explained what would happen next.", "By the time you wake up, you're not chasing a lead.", "You're stepping into a conversation that's already moving."]}, {"n": 8, "t": "Now you call Mary", "p": ["Now you call Mary.", "But this isn't a cold call.", "You already know what happened.", "You already saw the photos.", "You already know what Esther learned.", "Instead of starting at the beginning, you're stepping into the middle of the story."]}, {"n": 9, "t": "Not a phone button", "p": ["Most people think this is a phone button.", "It isn't.", "This is one of the most valuable machines in the entire system.", "Because every conversation contains knowledge.", "Questions homeowners ask.", "Problems they don't understand.", "Concerns they keep repeating.", "With permission, Sophia learns from those conversations.", "What homeowners ask becomes content.", "What content answers creates discovery.", "One call today can help a homeowner find you months from now."]}, {"n": 10, "t": "The camera on the damage", "p": ["Now the homeowner points the camera at the damage.", "You see the stain.", "The cabinets.", "The swelling.", "The ceiling.", "Before the windshield time.", "Before the drive.", "Before half your day disappears.", "Sometimes the smartest trip is the one you never take."]}, {"n": 11, "t": "A voice note became a page", "p": ["This may be the most important idea in all of ClaimTract.", "A voice note became a page.", "A claim became content.", "Experience became visibility.", "You didn't sit down to write.", "You didn't hire a copywriter.", "You didn't spend Sunday pretending to be a marketer.", "You did your job.", "That's the point."]}, {"n": 12, "t": "Stop trying to be a marketer", "p": ["For years you've been told the answer is more marketing.", "Write blogs.", "Make videos.", "Build funnels.", "Learn SEO.", "I disagree.", "Your job is adjusting claims.", "Sophia's job is turning those claims into visibility.", "The day you stop trying to be a marketer is the day this starts making sense."]}, {"n": 13, "t": "Homeowner questions", "p": ["These aren't content ideas.", "They're homeowner questions.", "Real questions.", "Asked across hundreds of cities.", "Proof that people are already looking for answers.", "The hardest part of content isn't writing.", "It's knowing what people want.", "Now you know."]}, {"n": 14, "t": "Pick a question, tell the story", "p": ["Pick a question.", "Tell the story.", "That's it.", "No keyboard.", "No blank screen.", "No content calendar.", "Just talk.", "The way you'd explain it to a homeowner.", "The way you'd explain it to another adjuster.", "Sophia handles the rest."]}, {"n": 15, "t": "Sophia takes over", "p": ["Now Sophia takes over.", "She researches how homeowners search.", "Finds the language they use.", "Builds the page structure.", "Connects the answers together.", "And turns your experience into something homeowners can actually find."]}, {"n": 16, "t": "Nothing goes live without you", "p": ["Nothing goes live without you.", "Sophia writes.", "You decide.", "Approve it.", "Edit it.", "Reject it.", "Your license.", "Your reputation.", "Your final word."]}, {"n": 17, "t": "Compounding begins", "p": ["This is where compounding begins.", "Four claims a month.", "About thirteen pages from each claim.", "Hundreds of connected articles over time.", "Maybe six hundred.", "Maybe a thousand.", "Maybe more.", "There isn't a cap.", "Not a website.", "A library.", "Every article answers a question.", "Every answer creates another way to be found.", "Every page points back to you.", "While you're handling claims, driving between appointments, or sleeping, the library keeps growing."]}, {"n": 18, "t": "Trust moving", "p": ["This is trust moving.", "One homeowner shares you.", "Then another.", "Then another.", "Word of mouth has always been the best marketing in the world.", "Now you can finally see it happening."]}, {"n": 19, "t": "Leave the ticket", "p": ["Leave the ticket.", "The homeowner scans when they're ready.", "No pressure.", "No interruption.", "No chasing.", "Just a simple path into a conversation.", "On their schedule.", "Not yours."]}, {"n": 20, "t": "On the homeowner's phone", "p": ["Most adjusters disappear after the first conversation.", "You don't.", "Now you're sitting on the homeowner's phone.", "When something happens to the property next month.", "Next storm.", "Next leak.", "Next surprise.", "You're already there."]}, {"n": 21, "t": "The claim binder opens", "p": ["The appointment gets booked.", "The claim binder opens.", "The information follows.", "Nothing starts over.", "The conversation becomes a relationship.", "Every call.", "Every note.", "Every photo.", "Every letter.", "One place.", "One timeline.", "One version of the truth."]}, {"n": 22, "t": "Need the carrier", "p": ["Need the carrier?", "Need the desk adjuster?", "It's right here.", "And the conversation stays attached to the claim where it belongs."]}, {"n": 23, "t": "Carrier correspondence", "p": ["Carrier correspondence comes straight into the file.", "No hunting.", "No digging.", "No wondering where it went.", "The claim stays organized while the claim is alive."]}, {"n": 24, "t": "The contractor is on the job", "p": ["The contractor is on the job.", "Photos come in.", "Updates come in.", "Documentation comes in.", "Instead of chasing paperwork, the paperwork comes to you."]}, {"n": 25, "t": "When a dispute shows up", "p": ["When a dispute shows up, the story is already organized.", "Not reconstructed.", "Not remembered.", "Not pieced together weeks later.", "Organized as it happened."]}, {"n": 26, "t": "The lesson comes to you", "p": ["Sophia doesn't just help you get found.", "She helps the profession get sharper.", "And nobody wants to sit through fifty training videos while a claim is on fire.", "So the lesson comes to you.", "A homeowner uploads a reservation of rights letter.", "Esther is already calming the homeowner down.", "Then, right inside the conversation, a line appears.", "Tap it.", "And you're instantly looking at exactly what you need to know about reservation of rights letters.", "No searching.", "No digging.", "No wondering where to start."]}, {"n": 27, "t": "The part I'm proud of", "p": ["And here's the part I'm proud of.", "Every time an adjuster approves one of Sophia's articles, that's a vote.", "A thumbs up.", "A license standing behind the information.", "When enough adjusters keep reaching the same conclusion, Sophia notices.", "Then it gets researched.", "Checked.", "Reviewed.", "Refined.", "And eventually it becomes a lesson.", "Crowdsourced.", "Researched.", "Approved."]}, {"n": 28, "t": "There is no school", "p": ["Because the truth is, there is no real school for public adjusters.", "There's a licensing course.", "The same licensing course carrier adjusters take.", "After that, most learning happens the hard way.", "One claim at a time.", "One mistake at a time.", "One hit at a time.", "Like a sparring partner in a fight gym learning by getting punched.", "But you don't have to go toe to toe, blow for blow, to get good.", "ClaimTract makes you good."]}, {"n": 29, "t": "The wheel keeps turning", "p": ["The work creates the content.", "The content creates discovery.", "Discovery creates conversations.", "Conversations create relationships.", "Relationships create opportunities.", "Opportunities create more work.", "And the wheel keeps turning while you do your job."]}, {"n": 30, "t": "That's ClaimTract BOSS", "p": ["That's ClaimTract BOSS.", "The Business Operating System by Sophia.", "Built for public adjusters who are tired of being invisible.", "Your name.", "Your experience.", "Your knowledge.", "Your visibility.", "Working together.", "Ready when you are."]}],i=0,a=document.getElementById('a'),$=function(x){return document.getElementById(x)};
+var v='?v=1';
+function pad(n){return n<10?'0'+n:''+n}
+function load(k,play){i=Math.max(0,Math.min(S.length-1,k));var s=S[i];
+ a.src='/assets/story-cut/story-'+pad(s.n)+'.mp3'+v;
+ $('eb').textContent='Segment '+s.n+' of '+S.length;$('h').textContent=s.t;
+ $('tx').innerHTML=s.p.map(function(p){return '<p>'+p.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>'}).join('');
+ $('ct').textContent=(i+1)+' of '+S.length;$('pi').style.width='0';
+ [].forEach.call(document.querySelectorAll('#ol button'),function(b,j){b.classList.toggle('on',j===i)});
+ $('pv').disabled=i===0;$('pv').style.opacity=i===0?.4:1;
+ $('nx').textContent=i===S.length-1?'Start over ↺':'Next ›';
+ history.replaceState(null,'','#'+s.n);document.querySelector('main').scrollTop=0;
+ if(play){a.play().catch(function(){})}else setBtn();}
+function setBtn(){$('pp').textContent=a.paused?'▶ Play':'❚❚ Pause';$('pp').setAttribute('aria-label',a.paused?'Play':'Pause')}
+$('ol').innerHTML=S.map(function(s,j){return '<li><button data-j="'+j+'"><em>'+s.n+'</em>'+s.t+'</button></li>'}).join('');
+$('ol').onclick=function(e){var b=e.target.closest('button');if(b)load(+b.dataset.j,true)};
+$('pp').onclick=function(){a.paused?a.play():a.pause()};
+$('pv').onclick=function(){load(i-1,!a.paused)};
+$('nx').onclick=function(){load(i===S.length-1?0:i+1,!a.paused||true)};
+a.onplay=a.onpause=setBtn;
+a.ontimeupdate=function(){if(a.duration)$('pi').style.width=(a.currentTime/a.duration*100)+'%'};
+a.onended=function(){if($('au').checked&&i<S.length-1)load(i+1,true);else setBtn()};
+$('pg').onclick=function(e){if(a.duration){var r=this.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration}};
+var h=parseInt(location.hash.slice(1),10);load(h>=1&&h<=S.length?h-1:0,false);
+</script>
+</body></html>
