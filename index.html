@@ -480,16 +480,16 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
 <!-- 7a THIS YEAR (draft copy, Dec 11): the math that leads up to "A year from now" -->
 <section class="s dk" id="thisyr" data-anim="thisyr">
  <div class="vis tyv">
-  <div class="tyw" role="img" aria-label="600 dots, one for each answer page, filling in month by month. Month 0 is today: 13 starter pages. Each month adds 4 claims. 4 claims a month for 12 months is 48 claims. 48 claims at about 12 answer pages each is about 600 answers.">
-   <div class="tyd" aria-hidden="true"></div>
-   <p class="tyk" aria-hidden="true"><span class="tyl"><i class="dt"></i>1 answer page</span><span class="tyl"><i class="dt sd"></i><span data-p="{fn}&#39;s 13 starter pages">Your 13 starter pages</span></span></p>
-   <p class="tyq" aria-hidden="true"><span>4 claims × 12 months = <b>48 claims</b></span><span>48 claims × 12 pages = <b>about 600 answers</b></span></p>
-   <div class="yrc tyc" aria-hidden="true">
-    <div><span>Claims</span><b data-to="48">48</b></div>
-    <div><span>Answer pages</span><b data-to="600">600</b></div>
+  <div class="tyw" role="img" aria-label="A dark map of your town at night, seen from above. Month by month, lights come on, one for each answer page, on the streets where that kind of damage happens: burst pipes in the old neighborhood, hail on the north side, flooding by the river. The lights spread block by block. By month 12 the whole town is lit. Then a homeowner searches from her kitchen, her street already glows, and the light closest to her house carries your name and license.">
+   <div class="cty" aria-hidden="true">
+    <canvas></canvas>
+    <p class="ctym"><i></i><span>Today</span></p>
+    <div class="ctyq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="ctyqt"></span><i class="ctyk"></i></div>
+    <div class="ctyh"><svg viewBox="0 0 32 32"><path d="M4 15L16 5l12 10" fill="none" stroke="#E9EEF5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13.5V27h17V13.5" fill="#16233A" stroke="#E9EEF5" stroke-width="2.2" stroke-linejoin="round"/><rect x="11" y="16.5" width="5" height="4.5" rx=".8" fill="#FFD27A"/><rect x="18" y="19" width="4" height="8" rx=".8" fill="#E9EEF5"/></svg><span>Sally's kitchen</span></div>
+    <div class="ctyb"><span class="ctyi"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="#0E1726"/><path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#F5C451" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="ctyn"><b>Your name</b><small>Licensed PA</small></span></div>
    </div>
-   <p class="yrm" aria-hidden="true">Month <i>12</i> of 12</p>
   </div>
+ </div>
  </div>
  <div class="copy">
   <p class="eb"><span data-p="{full}&#39;s first year">This year</span></p>
@@ -1897,109 +1897,156 @@ var vis=false;new IntersectionObserver(function(es){es.forEach(function(e){vis=e
 document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else if(vis)start()});
 })();</script>
 
-<style id="thisyr-css">/* This year (Dec 11): month 0 to 12, each month drops 4 claim chips, tally counts claims and answer pages; hands off to "A year from now" */
+<style id="thisyr-css">/* This year (Dec 13, founder): "the city lights up". A night map of the adjuster's town; one light per answer page comes on month by month, street by street; a few lights show the answer they hold; at month 12 a homeowner searches from her kitchen and the light nearest her house carries the adjuster's name. Old dot grid parked in claimtract-ops/parked/thisyr-dotgrid.html */
 .tyv{display:flex;align-items:center;justify-content:center}
-.tyw{display:flex;flex-direction:column;gap:8px;width:100%;max-width:460px}
-.tyg{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:10px 4px;align-items:end}
-.tym{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
-.tys{display:flex;flex-direction:column-reverse;gap:3px;height:calc(4 * var(--chh,22px) + 9px);padding:0;border-radius:7px}
-.tym.m0 .tys{border:1.5px dashed rgba(255,255,255,.18);align-items:center;justify-content:center;flex-direction:column}
-.tym.m0 .tys b{font:800 13px/1 Inter,system-ui,sans-serif;color:#F5C451;font-variant-numeric:tabular-nums}
-.tym.m0 .tys small{font:700 8.5px/1.15 Inter,system-ui,sans-serif;color:#9AA4B2;text-align:center;letter-spacing:.02em}
-.tyc .ch,.tys .ch{display:grid;place-items:center;height:var(--chh,22px);border-radius:5px;opacity:0;transform:translateY(-16px)}
-.tys .ch.on{opacity:1;transform:none;transition:opacity .35s ease-out,transform .45s cubic-bezier(.2,.9,.3,1.15)}
-.tys .ch svg{width:62%;max-width:13px;height:auto;max-height:70%;fill:none;stroke:#0E1726;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.tyw .c1{background:#F5A524}.tyw .c2{background:#6EA8FF}.tyw .c3{background:#9BE7C4}.tyw .c4{background:#FF8A6B}
-.tyn{text-align:center;font:700 11px/1 Inter,system-ui,sans-serif;color:#9AA4B2;font-variant-numeric:tabular-nums;transition:color .3s}
-.tym.cur .tyn{color:#F5C451}
-.tyk{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:0;font:700 11.5px/1.2 Inter,system-ui,sans-serif;color:#C9D2DE}
-.tyk .tyx{color:#9AA4B2;font-weight:600}
-.tyl{display:inline-flex;align-items:center;gap:5px}
-.tyl i{display:inline-block;width:10px;height:10px;border-radius:3px}
-.tyq{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:0;font:600 12.5px/1.3 Inter,system-ui,sans-serif;color:#C9D2DE;text-align:center}
-.tyq b{color:#F5C451;font-weight:800}
-@media (min-width:900px){.tyq{font-size:14px}}
-@media (min-width:900px){
- .tyw{max-width:560px;gap:14px}
- .tyg{gap:12px 6px}
- .tyw{--chh:30px}
- .tyn{font-size:12px}
- .tyk{font-size:12.5px}
- .yrc.tyc b{font-size:38px}
-}
-/* zigzag after the new section: the right-hand side of these three stays clear of the founder's figure on laptops */
-@media (min-width:900px){#thisyr .copy,#good .copy,#year.flip .vis,#app.flip .vis{margin-right:max(min(200px,11vw),calc(var(--vh) * .84 * .618 * .6 - 6vw + 16px))!important}#year.flip .copy,#app.flip .copy{margin-right:0!important}#app.flip .copy{flex:1 1 0;min-width:0}#app.flip .vis{flex:0 1 auto;min-width:0}}
-@media (min-width:900px) and (max-width:1199px){#thisyr .copy,#good .copy,#year.flip .vis,#app.flip .vis{margin-right:max(min(200px,11vw),calc(var(--vh) * .7 * .618 * .6 - 6vw + 16px))!important}}
-@media (max-width:899px) and (min-height:740px){.tyw{--chh:19px}}
-@media (min-width:1600px){.tyw{max-width:640px;--chh:34px}.tyn{font-size:13px}.tym.m0 .tys b{font-size:16px}.tym.m0 .tys small{font-size:10px}}
-@media (max-width:899px){
- #thisyr .vis{flex:1 0 auto!important;min-height:0;display:flex;align-items:center;justify-content:flex-start}
- #thisyr .tyw{max-width:440px;margin-right:max(var(--ez),calc(var(--vh) * .44 * .618 * .6 - 16px - var(--vh) * .025))}
-}
-@media (max-width:599px){
- .tyg{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 4px}
- .tyw{--chh:15px}
- .tys{gap:2px;height:calc(4 * var(--chh) + 6px)}
- .tym.m0 .tys b{font-size:11px}.tym.m0 .tys small{font-size:7.5px}
- .tyn{font-size:10px}
-}
-@media (max-width:899px) and (max-height:700px){.tyw{--chh:12px;gap:6px}.tyg{gap:6px 4px}.tyk{font-size:10.5px}}
-</style>
-<script>/* This year: answer-page dots fill month by month while the section is on screen; pauses off screen; reduced motion = final state */
-(function(){var S=document.getElementById("thisyr");if(!S)return;var G=S.querySelector(".tyd"),B=S.querySelectorAll(".tyc b"),M=S.querySelector(".yrm i");
-var N=600,D=[];for(var i=0;i<N;i++){var d=document.createElement("i");if(i<13)d.className="sd";G.appendChild(d);D.push(d)}
-function fmt(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
-function pages(mf){return Math.round(13+587*mf/12)}
-function show(mf){var mi=Math.min(12,Math.floor(mf+1e-6)),p=pages(mf),lo=pages(Math.max(0,mi));B[0].textContent=fmt(Math.round(4*mf));B[1].textContent=fmt(p);if(M)M.textContent=mi;
- for(var i=13;i<N;i++){D[i].className=i<p?(i>=lo&&mf<12?"dn dw":"dn"):""}}
-var vis=false;
-/* Dec 12 (founder): every so often a lit dot pops forward as a tiny article page (titles from Seeds of inspiration), fades in, holds, fades out; up to 2 at a time; they live forever, so nothing "disappears" abruptly */
-var W=S.querySelector(".tyw"),TT=["How does a hail and wind roof claim work?", "Will insurance replace electronics damaged in a house fire?", "Basement flooded. What do I do first?", "Roof damaged in a storm. Should I tarp it before the adjuster comes?", "Water damage in my house. What should I do first?", "Frozen pipe burst. What do I do in the first 48 hours?", "How long do I have to file a property insurance claim?", "Storm damaged my AC unit. Is it covered?", "Carpet smells after water damage. Can it be saved?", "Sewage backed up in the house. Is it safe to stay?", "Tree fell on my house. How do I file a claim?", "Water stain on the ceiling. Who do I call first?", "When does insurance pay recoverable depreciation on a roof?", "Can I hire a public adjuster after I already filed?", "Is it safe to go back in my house after a fire?", "How do I keep my hurricane claim from being lowballed?", "ACV vs. RCV on a roof claim: what's the difference?", "Smoke vs. soot damage: what should insurance pay for?", "Smell won't go away after water extraction. What next?", "Air conditioner leaked and stained the ceiling. What do I do?", "My claim is stuck. How does the appraisal process work?", "Water-damaged kitchen cabinets: dry them or replace them?", "Public adjuster vs. insurance adjuster: whose side are they on?", "Hail dented my garage door. What do I do?", "Should I accept the first offer from my insurance company?", "A pipe burst and the drywall is soaked. Can it be saved?", "Hairline cracks in the stucco after a storm. Is that covered?", "Roof is leaking right now. What do I do?", "How do I prove I owned items lost in a claim?", "How do I dispute an underpaid insurance claim?", "Neighbor's tree fell in my yard. Who pays?", "What does additional living expense pay for after a loss?"],ti=Math.floor(Math.random()*TT.length),pops=[],pt=0;
-function popOne(){if(pops.length>=2)return;var lit=[];D.forEach(function(d,i){if(d.className&&d.className.indexOf("dw")<0&&!d._pop)lit.push(i)});if(!lit.length)return;
- var wr=W.getBoundingClientRect(),gr=G.getBoundingClientRect(),i,d,r,tries=0;
- do{i=lit[Math.floor(Math.random()*lit.length)];d=D[i];r=d.getBoundingClientRect();tries++}while(tries<12&&pops.some(function(p){return Math.abs(p._y-(r.top-wr.top))<gr.height*.4}));
- var c=document.createElement("div");c.className="tya";c.innerHTML='<span class="tyah"><i></i><i></i><i></i></span><b></b><em class="tyby"></em><span class="tyal"></span><span class="tyal" style="width:68%"></span>';var me=window.ctMe;c.querySelector(".tyby").textContent=me&&me.full?me.full+(me.lic?" · License #"+me.lic:", Licensed PA"):"Your name, Licensed PA";c.querySelector("b").textContent=TT[ti++%TT.length];W.appendChild(c);
- var cx=r.left-wr.left+r.width/2,cy=r.top-wr.top+r.height/2,cw=c.offsetWidth,ch=c.offsetHeight,gl=gr.left-wr.left,gw=gr.width;
- var x=Math.max(gl,Math.min(gl+gw-cw,cx-cw/2)),up=cy-ch-16>gr.top-wr.top-ch*.6,y=up?cy-ch-16:cy+16;
- if(pops.some(function(p){var a=p._bx;return a&&x<a[0]+a[2]+8&&a[0]<x+cw+8&&y<a[1]+a[3]+8&&a[1]<y+ch+8})){c.remove();return}c._bx=[x,y,cw,ch];
- c.style.left=x+"px";c.style.top=y+"px";c.classList.add(up?"tyu":"tyb");c.style.setProperty("--ax",(cx-x)+"px");c._y=cy;c._d=d;
- d._pop=1;d.classList.add("dz");pops.push(c);requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add("in")})});
- c._t=setTimeout(function(){c.classList.remove("in");d.classList.remove("dz");setTimeout(function(){c.remove();d._pop=0;pops=pops.filter(function(p){return p!==c})},900)},3600)}
-function popLoop(){if(!vis||document.hidden){pt=0;return}popOne();pt=setTimeout(popLoop,1900)}
-function popStart(){if(!pt)pt=setTimeout(popLoop,600)}
-function popStop(){clearTimeout(pt);pt=0;pops.forEach(function(c){clearTimeout(c._t);c._d.classList.remove("dz");c._d._pop=0;c.remove()});pops=[]}
-var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-if(RM){show(12);new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis&&!pops.length){popOne()}})},{threshold:.25}).observe(S);return}
-var LEAD=500,STEP=700,TOT=LEAD+12*STEP;
-var run=false,raf=0,last=0,el=0,done=false;
-function paint(){var t=el-LEAD;show(t<0?0:Math.min(12,t/STEP))}
-function frame(ts){if(!run)return;var dt=last?Math.min(ts-last,60):16;last=ts;el+=dt;if(el>=TOT){el=TOT;done=true}paint();if(done){run=false;return}raf=requestAnimationFrame(frame)}
-function start(){if(run||done)return;run=true;last=0;raf=requestAnimationFrame(frame)}
-function stop(){run=false;cancelAnimationFrame(raf)}
-function reset(){done=false;el=0;show(0)}
-reset();
-new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting&&e.intersectionRatio>=.1;if(e.isIntersecting&&e.intersectionRatio>=.25&&!document.hidden){start();popStart()}else if(!e.isIntersecting||e.intersectionRatio<.1){stop();popStop();if(!e.isIntersecting&&done)reset()}})},{threshold:[0,.1,.25,.5]}).observe(S);
-document.addEventListener("visibilitychange",function(){if(document.hidden){stop();popStop()}else if(vis){start();popStart()}});
-})();</script>
-<style>
-.tyw{position:relative}
-.tyd i.dz{background:#fff!important;transform:scale(1.7)!important;box-shadow:0 0 0 3px rgba(245,196,81,.55),0 0 14px rgba(245,196,81,.8)}
-.tya{position:absolute;z-index:3;width:min(64%,236px);box-sizing:border-box;padding:7px 10px 9px;border-radius:9px;background:#fff;color:#1F2733;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.tyw{position:relative;display:flex;flex-direction:column;width:100%;max-width:560px}
+.cty{position:relative;width:100%;aspect-ratio:1000/760;border-radius:16px;overflow:hidden;background:#09111E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px rgba(0,0,0,.35)}
+.cty canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctym{position:absolute;left:10px;top:10px;z-index:4;margin:0;display:flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:999px;background:rgba(14,23,38,.82);box-shadow:inset 0 0 0 1px rgba(245,196,81,.35);font:800 12px/1 Inter,system-ui,sans-serif;color:#F5C451;letter-spacing:.02em;font-variant-numeric:tabular-nums;transition:opacity .4s}
+.ctym i{width:7px;height:7px;border-radius:50%;background:#F5C451;box-shadow:0 0 8px #F5C451}
+.cty.end .ctym{opacity:0}
+.ctyq{position:absolute;left:10px;right:10px;top:10px;z-index:4;display:flex;align-items:center;gap:8px;min-height:34px;box-sizing:border-box;padding:7px 12px 7px 10px;border-radius:999px;background:#fff;color:#1F2733;font:500 13px/1.25 Inter,system-ui,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(-8px);transition:opacity .5s,transform .5s;pointer-events:none}
+.ctyq svg{flex:none;width:16px;height:16px;fill:none;stroke:#5B6472;stroke-width:2.4;stroke-linecap:round}
+.ctyqt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctyk{flex:none;display:inline-block;width:1.5px;height:1.1em;margin-left:-6px;background:#1F2733;animation:wbk 1s steps(1) infinite}
+.cty.end .ctyq{opacity:1;transform:none}
+.ctyh{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;gap:3px;transform:translate(-50%,-78%) scale(.6);opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.ctyh svg{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(255,210,122,.55))}
+.ctyh span{padding:3px 8px;border-radius:999px;background:rgba(14,23,38,.88);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font:700 11px/1.1 Inter,system-ui,sans-serif;color:#E9EEF5;white-space:nowrap}
+.cty.end .ctyh{opacity:1;transform:translate(-50%,-78%)}
+.ctyb{position:absolute;z-index:5;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:#0E1726;border:1.5px solid #F5A524;box-shadow:0 0 0 5px rgba(245,165,36,.14),0 10px 24px rgba(0,0,0,.5);white-space:nowrap;opacity:0;transform:scale(.5);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1.25);pointer-events:none}
+.cty.won .ctyb{opacity:1;transform:none}
+.ctyi{position:relative;flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#F5C451;box-shadow:0 0 14px rgba(245,196,81,.8)}
+.ctyi svg{width:18px;height:18px}
+.ctyi b{font:900 12px/1 Inter,system-ui,sans-serif;color:#0E1726;letter-spacing:.02em}
+.ctyi.ini svg{display:none}.ctyi:not(.ini) b{display:none}
+.ctyn b{display:block;font:800 13px/1.15 Inter,system-ui,sans-serif;color:#fff}
+.ctyn small{display:block;font:700 11px/1.2 Inter,system-ui,sans-serif;color:#F5C451}
+.tya{position:absolute;z-index:3;width:min(66%,240px);box-sizing:border-box;padding:7px 10px 9px;border-radius:9px;background:#fff;color:#1F2733;box-shadow:0 10px 26px rgba(0,0,0,.5);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
 .tya.in{opacity:1;transform:none}
 .tya:after{content:"";position:absolute;left:calc(var(--ax) - 6px);width:12px;height:12px;background:#fff;transform:rotate(45deg)}
 .tya.tyu:after{bottom:-5px}.tya.tyb:after{top:-5px}
 .tyah{display:flex;gap:3px;margin-bottom:5px}.tyah i{display:block;width:5px;height:5px;border-radius:50%;background:#D5DAE1}
-.tya b{display:block;font:800 12px/1.25 Inter,system-ui,sans-serif;margin-bottom:6px}
+.tya b{display:block;font:800 12.5px/1.25 Inter,system-ui,sans-serif;margin-bottom:4px}
 .tyal{display:block;height:4px;border-radius:2px;background:#E3E7EC;margin-top:4px;width:100%}
-@media (min-width:900px){.tya b{font-size:13.5px}.tya{padding:9px 12px 11px}}
-.tyd{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;width:100%}
-.tyd i{display:block;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.08);transition:background .3s,transform .3s}
-.tyd i.sd{background:#F5C451}
-.tyd i.dn{background:#6EA8FF}
-.tyd i.dw{background:#fff;transform:scale(1.25)}
-.tyl i.dt{border-radius:50%;background:#6EA8FF}.tyl i.dt.sd{background:#F5C451}
-@media (max-width:599px){.tyd{gap:2px}}
+.tyby{display:block;font:italic 600 11px/1.2 Inter,system-ui,sans-serif;color:#9A5300;margin:0 0 4px}
+@media (min-width:900px){
+ .tyw{max-width:600px}
+ .tya b{font-size:13.5px}.tya{padding:9px 12px 11px}
+ .ctym{font-size:13px;left:14px;top:14px}
+ .ctyq{left:14px;right:14px;top:14px;font-size:14.5px;min-height:40px}
+ .ctyn b{font-size:14.5px}.ctyn small{font-size:12px}
+ .ctyi{width:34px;height:34px}.ctyi b{font-size:13px}
+ .ctyh svg{width:36px;height:36px}.ctyh span{font-size:12px}
+}
+@media (min-width:1600px){.tyw{max-width:700px}}
+@media (min-width:900px){#thisyr .copy,#good .copy,#year.flip .vis,#app.flip .vis{margin-right:max(min(200px,11vw),calc(var(--vh) * .84 * .618 * .6 - 6vw + 16px))!important}#year.flip .copy,#app.flip .copy{margin-right:0!important}#app.flip .copy{flex:1 1 0;min-width:0}#app.flip .vis{flex:0 1 auto;min-width:0}}
+@media (min-width:900px) and (max-width:1199px){#thisyr .copy,#good .copy,#year.flip .vis,#app.flip .vis{margin-right:max(min(200px,11vw),calc(var(--vh) * .7 * .618 * .6 - 6vw + 16px))!important}}
+@media (max-width:899px){
+ #thisyr .vis{flex:1 0 auto!important;min-height:0;display:flex;align-items:center;justify-content:flex-start}
+ #thisyr .tyw{max-width:min(560px,calc((var(--vh) * .46) * 1000 / 760));margin-right:max(var(--ez),calc(var(--vh) * .44 * .618 * .6 - 16px - var(--vh) * .025))}
+}
+@media (max-width:899px) and (max-height:700px){#thisyr .tyw{max-width:min(560px,calc((var(--vh) * .4) * 1000 / 760))}}
 </style>
+<script>/* This year (Dec 13, founder): the city lights up. Night map drawn once per size; one light per answer page comes on month by month, spreading out from the streets where each kind of damage happens; a few lights show their answer; end beat: Sally searches from her kitchen, the light nearest her house carries the adjuster's name. Pauses off screen; reduced motion = final state. */
+(function(){var S=document.getElementById("thisyr");if(!S)return;var C=S.querySelector(".cty");if(!C)return;
+var CV=C.querySelector("canvas"),X=CV.getContext("2d"),MB=C.querySelector(".ctym span"),HQ=C.querySelector(".ctyqt"),HH=C.querySelector(".ctyh"),BG=C.querySelector(".ctyb");
+var VW=1000,VH=760;
+var sd=20261213;function rnd(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296}
+function riv(x){return 430+.16*x+28*Math.sin(x/150)}
+function nb(x){return 250-.03*x}
+function sb(x){return riv(x)+150}
+var LK={x:215,y:672,rx:78,ry:48};
+function inLake(x,y){var a=(x-LK.x)/(LK.rx+14),b=(y-LK.y)/(LK.ry+14);return a*a+b*b<1}
+function dist(x,y){var r=riv(x);if(Math.abs(y-r)<30)return null;if(y<r){if(y<nb(x))return 0;return x<520?1:2}if(y<sb(x))return 3;return x<460?4:5}
+/* districts: 0 North Side (hail), 1 West End, 2 Old Town (pipes), 3 Riverside (flood), 4 Lake Shore (AC, ceilings), 5 South Hills (trees, fire) */
+var DN=["NORTH SIDE","WEST END","OLD TOWN","RIVERSIDE","LAKE SHORE","SOUTH HILLS"],DL=[[150,70],[150,330],[790,345],[560,610],[110,560],[780,705]];
+var DG=[{a:0,s:46},{a:-.1,s:40},{a:.24,s:30},{a:.16,s:38},{a:0,s:0},{a:.05,s:50}];
+var DQ=[["How does a hail and wind roof claim work?","Roof damaged in a storm. Should I tarp it before the adjuster comes?","When does insurance pay recoverable depreciation on a roof?"],
+["How long do I have to file a property insurance claim?","Can I hire a public adjuster after I already filed?","Water damage in my house. What should I do first?"],
+["Frozen pipe burst. What do I do in the first 48 hours?","Water stain on the ceiling. Who do I call first?","Carpet smells after water damage. Can it be saved?"],
+["Basement flooded. What do I do first?","Sewage backed up in the house. Is it safe to stay?","Carpet smells after water damage. Can it be saved?"],
+["Storm damaged my AC unit. Is it covered?","Water stain on the ceiling. Who do I call first?","Water damage in my house. What should I do first?"],
+["Tree fell on my house. How do I file a claim?","Is it safe to go back in my house after a fire?","Will insurance replace electronics damaged in a house fire?"]];
+var SEED=[{d:2,x:800,y:420,m:0},{d:0,x:420,y:120,m:.3},{d:3,x:620,y:580,m:1.6},{d:4,x:300,y:640,m:2.6},{d:5,x:760,y:690,m:3.6},{d:1,x:250,y:360,m:4.4}];
+/* streets: segments in map units */
+var ST=[],MJ=[];
+function gridSeg(d,a,s){var ca=Math.cos(a),sa=Math.sin(a);for(var k=-30;k<=30;k++){for(var o=0;o<2;o++){var px=[],py=[];for(var t=-900;t<=900;t+=6){var u=k*s,x,y;if(o===0){x=500+u*ca-t*sa;y=380+u*sa+t*ca}else{x=500+t*ca-u*sa;y=380+t*sa+u*ca}var ok=x>=-5&&x<=VW+5&&y>=-5&&y<=VH+5&&dist(x,y)===d&&!inLake(x,y);if(ok){px.push(x);py.push(y)}else if(px.length){if(px.length>2)ST.push([px,py]);px=[];py=[]}}if(px.length>2)ST.push([px,py])}}}
+for(var d=0;d<6;d++){if(d===4)continue;gridSeg(d,DG[d].a,DG[d].s)}
+(function(){for(var r=LK.rx+40;r<LK.rx+330;r+=34){var px=[],py=[];for(var t=0;t<=Math.PI*2+.01;t+=.03){var x=LK.x+r*Math.cos(t),y=LK.y+r*.62*Math.sin(t),ok=x>=0&&x<=VW&&y<=VH&&dist(x,y)===4;if(ok){px.push(x);py.push(y)}else if(px.length){if(px.length>2)ST.push([px,py]);px=[];py=[]}}if(px.length>2)ST.push([px,py])}
+ for(var a=0;a<Math.PI*2;a+=Math.PI/7){var px=[],py=[];for(var r=LK.rx+20;r<LK.rx+360;r+=6){var x=LK.x+r*Math.cos(a),y=LK.y+r*.62*Math.sin(a);if(x>=0&&x<=VW&&y<=VH&&dist(x,y)===4){px.push(x);py.push(y)}else if(px.length)break}if(px.length>2)ST.push([px,py])}})();
+(function(){var a=[],b=[],c=[],e=[],f=[],g=[];for(var x=0;x<=VW;x+=8){a.push(x);b.push(nb(x));c.push(x);e.push(sb(x))}MJ.push([a,b],[c,e]);
+ var p=[],q=[];for(var y=nb(520)+2;y<riv(520)-30;y+=8){p.push(520);q.push(y)}MJ.push([p,q]);p=[];q=[];for(var y=sb(460);y<=VH;y+=8){p.push(460);q.push(y)}MJ.push([p,q]);
+ p=[];q=[];for(var t=0;t<=1;t+=.02){p.push(80+840*t);q.push(40+700*t*t*.0+ (riv(80+840*t)-40)*t)}})();
+/* bridges */var BR=[230,520,800];
+/* lights */
+var L=[];(function(){var tries=0;while(L.length<640&&tries<20000){tries++;var x=12+rnd()*(VW-24),y=12+rnd()*(VH-24),d=dist(x,y);if(d===null||inLake(x,y))continue;
+ var g=DG[d],ca=Math.cos(g.a),sa=Math.sin(g.a);if(d!==4){var u=(x-500)*ca+(y-380)*sa,v=-(x-500)*sa+(y-380)*ca,s=g.s,fu=u/s-Math.round(u/s),fv=v/s-Math.round(v/s);if(Math.min(Math.abs(fu),Math.abs(fv))>.2)continue;if(Math.min(Math.abs(fu),Math.abs(fv))<.07)continue}
+ else{var dx=(x-LK.x),dy=(y-LK.y)/.62,r=Math.sqrt(dx*dx+dy*dy),fr=(r-LK.rx-40)/34-Math.round((r-LK.rx-40)/34);if(Math.abs(fr)>.28||Math.abs(fr)<.08)continue}
+ var k=1e9;SEED.forEach(function(s){var dd=Math.hypot(x-s.x,y-s.y)/62+s.m+(s.d===d?0:1.2);if(dd<k)k=dd});L.push({x:x,y:y,d:d,k:k+rnd()*1.1,tw:rnd()*6.28})}
+ L.sort(function(a,b){return a.k-b.k});L=L.slice(0,600);L.forEach(function(l,i){l.r=i})})();
+var HS={x:318,y:618},NL=null;(function(){var b=1e9;L.forEach(function(l){var dd=Math.hypot(l.x-HS.x,l.y-HS.y);if(dd<b&&dd>16){b=dd;NL=l}})})();
+var W=0,H=0,DPR=1,SC=1,BASE=null,SPR=null,SPW=null;
+function sprite(col,sz){var c=document.createElement("canvas");c.width=c.height=sz;var g=c.getContext("2d"),gr=g.createRadialGradient(sz/2,sz/2,0,sz/2,sz/2,sz/2);gr.addColorStop(0,col[0]);gr.addColorStop(.18,col[1]);gr.addColorStop(.45,col[2]);gr.addColorStop(1,"rgba(245,165,36,0)");g.fillStyle=gr;g.fillRect(0,0,sz,sz);return c}
+function path(g,s){g.beginPath();g.moveTo(s[0][0]*SC,s[1][0]*SC);for(var i=1;i<s[0].length;i++)g.lineTo(s[0][i]*SC,s[1][i]*SC)}
+function drawBase(){var c=document.createElement("canvas");c.width=W*DPR;c.height=H*DPR;var g=c.getContext("2d");g.scale(DPR,DPR);
+ var bg=g.createRadialGradient(W*.55,H*.45,0,W*.55,H*.45,W*.8);bg.addColorStop(0,"#0D1829");bg.addColorStop(1,"#070D18");g.fillStyle=bg;g.fillRect(0,0,W,H);
+ /* parks */g.fillStyle="rgba(60,110,90,.10)";[[90,175,90,48],[640,150,110,55],[860,520,70,40]].forEach(function(p){g.beginPath();g.ellipse(p[0]*SC,p[1]*SC,p[2]*SC,p[3]*SC,0,0,7);g.fill()});
+ /* river */g.beginPath();for(var x=0;x<=VW;x+=10){g.lineTo(x*SC,(riv(x)-22)*SC)}for(var x=VW;x>=0;x-=10){g.lineTo(x*SC,(riv(x)+22)*SC)}g.closePath();g.fillStyle="#0E2440";g.fill();g.strokeStyle="rgba(110,168,255,.14)";g.lineWidth=1;g.stroke();
+ /* lake */g.beginPath();g.ellipse(LK.x*SC,LK.y*SC,LK.rx*SC,LK.ry*SC,0,0,7);g.fillStyle="#0E2440";g.fill();g.stroke();
+ g.lineCap="round";g.lineJoin="round";
+ g.strokeStyle="rgba(150,175,210,.10)";g.lineWidth=Math.max(.6,1.1*SC);ST.forEach(function(s){path(g,s);g.stroke()});
+ g.strokeStyle="rgba(170,195,230,.20)";g.lineWidth=Math.max(1.2,3*SC);MJ.forEach(function(s){if(s[0].length>1){path(g,s);g.stroke()}});
+ BR.forEach(function(x){g.beginPath();g.moveTo(x*SC,(riv(x)-30)*SC);g.lineTo(x*SC,(riv(x)+30)*SC);g.stroke()});
+ var fs=Math.max(10.5,Math.min(13,11*SC*1.6));g.font="700 "+fs+"px Inter,system-ui,sans-serif";g.fillStyle="rgba(201,210,222,.30)";g.textAlign="center";
+ if(W>=300)DN.forEach(function(n,i){var p=DL[i];g.save();g.translate(p[0]*SC,p[1]*SC);var t=n.split("").join(String.fromCharCode(8202));g.fillText(t,0,0);g.restore()});
+ BASE=c}
+function size(){var r=C.getBoundingClientRect();if(!r.width)return false;var w=Math.round(r.width),h=Math.round(r.height);if(w===W&&h===H)return true;W=w;H=h;DPR=Math.min(2,window.devicePixelRatio||1);SC=W/VW;CV.width=W*DPR;CV.height=H*DPR;
+ var sz=Math.round(Math.max(18,34*SC)*DPR);SPR=sprite(["rgba(255,236,190,1)","rgba(255,205,110,.9)","rgba(245,165,36,.28)"],sz);SPW=sprite(["rgba(255,255,255,1)","rgba(255,240,205,1)","rgba(245,190,90,.45)"],Math.round(sz*1.5));drawBase();place();return true}
+function place(){HH.style.left=(HS.x*SC)+"px";HH.style.top=(HS.y*SC)+"px";if(!NL)return;var bw=BG.offsetWidth||180,bh=BG.offsetHeight||44,x=NL.x*SC-bw/2,y=NL.y*SC-bh-18;x=Math.max(8,Math.min(W-bw-8,x));if(y<52)y=NL.y*SC+18;BG.style.left=x+"px";BG.style.top=y+"px"}
+var MF=0,ENDT=0,NOW=0;
+function lit(mf){return Math.round(13+587*Math.min(12,mf)/12)}
+function render(){if(!BASE)return;X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation="source-over";X.drawImage(BASE,0,0);X.globalCompositeOperation="lighter";
+ var n=lit(MF),fresh=lit(Math.max(0,Math.floor(MF+1e-6)-0)),sz=SPR.width/DPR,szw=SPW.width/DPR;X.scale(DPR,DPR);
+ for(var i=0;i<n&&i<L.length;i++){var l=L[i],a=.55+.45*Math.sin(NOW/900+l.tw),age=(n-i)/48;var s=sz*(.62+.12*a);X.globalAlpha=Math.min(1,.5+.35*a);if(age<1&&MF<12){X.drawImage(SPW,l.x*SC-szw*.5*(1.2-age*.4),l.y*SC-szw*.5*(1.2-age*.4),szw*(1.2-age*.4),szw*(1.2-age*.4))}else X.drawImage(SPR,l.x*SC-s/2,l.y*SC-s/2,s,s)}
+ X.globalAlpha=1;
+ if(ENDT>0&&NL){var e=Math.min(1,ENDT/900);var g=X.createRadialGradient(HS.x*SC,HS.y*SC,0,HS.x*SC,HS.y*SC,90*SC*2);g.addColorStop(0,"rgba(255,200,100,"+(.22*e)+")");g.addColorStop(1,"rgba(255,200,100,0)");X.fillStyle=g;X.fillRect(0,0,W,H);
+  if(C.classList.contains("won")){X.globalCompositeOperation="source-over";X.strokeStyle="rgba(245,196,81,.9)";X.lineWidth=2;X.setLineDash([5,5]);X.beginPath();X.moveTo(HS.x*SC,(HS.y-6)*SC);X.lineTo(NL.x*SC,NL.y*SC);X.stroke();X.setLineDash([]);X.globalCompositeOperation="lighter";X.drawImage(SPW,NL.x*SC-szw*.7,NL.y*SC-szw*.7,szw*1.4,szw*1.4)}}
+ X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation="source-over"}
+function who(){var me=window.ctMe;return me&&me.full?{n:me.full,l:me.lic?"License #"+me.lic:"Licensed PA",s:me.lic?"Licensed PA · #"+me.lic:"Licensed PA",i:(me.full.split(/\s+/).map(function(w){return w[0]||""}).join("").slice(0,2)).toUpperCase()}:null}
+function badge(){var w=who(),I=BG.querySelector(".ctyi");BG.querySelector(".ctyn b").textContent=w?w.n:"Your name";BG.querySelector(".ctyn small").textContent=w?w.s:"Licensed PA";if(w&&w.i){I.classList.add("ini");I.querySelector("b").textContent=w.i}else I.classList.remove("ini");place()}
+addEventListener("ctme",function(){setTimeout(badge,0)});badge();
+/* answer cards: a lit light pops its answer for a few seconds, up to 2 at a time */
+var pops=[],pt=0,ti=0;
+function popOne(){if(pops.length>=2||MF<.6||C.classList.contains("end"))return;var n=lit(MF),cand=[];for(var i=Math.max(0,n-120);i<n;i++)if(!L[i]._p)cand.push(L[i]);if(!cand.length)return;
+ var l=cand[Math.floor(rnd()*cand.length)],cx=l.x*SC,cy=l.y*SC;if(pops.some(function(p){return Math.abs(p._y-cy)<H*.32}))return;
+ var c=document.createElement("div");c.className="tya";c.innerHTML='<span class="tyah"><i></i><i></i><i></i></span><b></b><em class="tyby"></em><span class="tyal"></span><span class="tyal" style="width:68%"></span>';
+ var w=who();c.querySelector(".tyby").textContent=w?w.n+" · "+w.l:"Your name, Licensed PA";var q=DQ[l.d];c.querySelector("b").textContent=q[(ti++)%q.length];C.appendChild(c);
+ var cw=c.offsetWidth,ch=c.offsetHeight,x=Math.max(8,Math.min(W-cw-8,cx-cw/2)),up=cy-ch-14>46,y=up?cy-ch-14:cy+14;if(y+ch>H-6){c.remove();return}
+ c.style.left=x+"px";c.style.top=y+"px";c.classList.add(up?"tyu":"tyb");c.style.setProperty("--ax",(cx-x)+"px");c._y=cy;c._l=l;l._p=1;pops.push(c);
+ requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add("in")})});
+ c._t=setTimeout(function(){c.classList.remove("in");setTimeout(function(){c.remove();l._p=0;pops=pops.filter(function(p){return p!==c})},700)},3300)}
+function popLoop(){if(!vis||document.hidden){pt=0;return}popOne();pt=setTimeout(popLoop,1700)}
+function popStart(){if(!pt)pt=setTimeout(popLoop,900)}
+function popStop(){clearTimeout(pt);pt=0;pops.forEach(function(c){clearTimeout(c._t);c._l._p=0;c.remove()});pops=[]}
+function popClear(){pops.forEach(function(c){c.classList.remove("in")})}
+var QT="Water stain on the ceiling. Who do I call first?";
+function setM(mf){var m=Math.floor(mf+1e-6);MB.textContent=m<1?"Today":"Month "+Math.min(12,m)}
+var vis=false,run=false,raf=0,last=0,el=0,done=false,LEAD=600,STEP=750,TYP=1500,TOT=LEAD+12*STEP;
+function show(t){NOW=t;if(t<LEAD){MF=0}else MF=Math.min(12,(t-LEAD)/STEP);setM(MF);
+ if(t>=TOT){ENDT=t-TOT;if(!C.classList.contains("end")){C.classList.add("end");popClear()}var k=Math.min(QT.length,Math.round(QT.length*Math.min(1,(ENDT-300)/TYP)));HQ.textContent=k>0?QT.slice(0,k):"";if(ENDT>300+TYP+250&&!C.classList.contains("won")){C.classList.add("won");place()}}
+ else{ENDT=0;C.classList.remove("end","won");HQ.textContent=""}render()}
+function frame(ts){if(!run)return;var dt=last?Math.min(ts-last,60):16;last=ts;el+=dt;show(el);if(el>TOT+TYP+1400&&!done){done=true}raf=requestAnimationFrame(frame)}
+function start(){if(run)return;if(!size())return;run=true;last=0;raf=requestAnimationFrame(frame)}
+function stop(){run=false;cancelAnimationFrame(raf)}
+function reset(){done=false;el=0;C.classList.remove("end","won");if(size())show(0)}
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(RM){var fin=function(){if(size()){el=TOT+TYP+1500;show(el)}};fin();addEventListener("resize",fin);new IntersectionObserver(function(es){if(es[0].isIntersecting)fin()}).observe(S);return}
+addEventListener("resize",function(){var w=W;if(size()&&W!==w){render();place()}});
+reset();
+new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting&&e.intersectionRatio>=.1;if(e.isIntersecting&&e.intersectionRatio>=.25&&!document.hidden){start();popStart()}else if(!e.isIntersecting||e.intersectionRatio<.1){stop();popStop();if(!e.isIntersecting&&el>0)reset()}})},{threshold:[0,.1,.25,.5]}).observe(S);
+document.addEventListener("visibilitychange",function(){if(document.hidden){stop();popStop()}else if(vis){start();popStart()}});
+})();</script>
 <style id="web-css">/* All connected (Dec 11): a slowly turning 3D ball of answer pages linked like Wikipedia; it keeps growing as voice notes, letters and appraisals come in */
 .wbv{display:flex;align-items:center;justify-content:center}
 .wbw{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;height:100%;min-height:0}
