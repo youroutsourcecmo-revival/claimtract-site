@@ -757,6 +757,7 @@ function weekCard(){var D=['M','T','W','T','F','S','S'],V=[6,9,7,12,8,11,8],C=[1
  '<div class="gw">'+G.map(function(t){return '<div class="gt" data-'+(paid?'go="insights"':'act="unlock" data-k="'+t[0]+'"')+'><div class="top2"><span class="bx" style="background:'+t[2]+'">'+t[3]+'</span><b>'+t[1]+'</b>'+qx('g_'+t[0])+'</div><div class="n">'+t[4]+'<small>this week</small>'+(paid?'':'')+'</div>'+spark(t[4])+'</div>'}).join('')+'</div>'}
 var UNL={articles:['Articles published','Turn your old claim files into answer pages with your name on every one. One claim makes about a dozen.','book'],facebook:['Post to Facebook','Every page you approve comes ready for Facebook. Your thumb sends it.','share'],instagram:['Post to Instagram','Every page you approve comes ready for Instagram, picture and words included.','share'],google:['Google Business updates','Keep your Google profile fresh with a new update from every page you approve.','g']},unl='articles';
 
+/* Dec 13: claim photos now use the real house photos already in the app (assets/claimphotos); TEX kept for reference. */
 var TEX=[
  'repeating-linear-gradient(0deg,#3b3631 0 9px,#2a2622 9px 11px),repeating-linear-gradient(90deg,transparent 0 16px,#221f1b 16px 18px)',
  'linear-gradient(120deg,transparent 45%,rgba(240,220,190,.35) 46% 52%,transparent 53%),repeating-linear-gradient(0deg,#4a4239 0 9px,#2d2823 9px 11px)',
@@ -980,7 +981,7 @@ claims:function(){return hdr()+'<div class="sstw">'+statStrip()+'</div><div clas
  '<p class="lb">Your footprint</p><div class="card st3"><div><b>26</b><small>Pages live</small></div><div><b>78</b><small>Posts sent</small></div><div><b>412</b><small>Views</small></div></div>'+
  (plan==='plus'?'<div class="note">'+I('cal',14)+'<span>Your pipeline is connected. New leads from your pages land in your pipeline and get followed up for you, so you can stay on the roof.</span></div>':'')+
  '</div>'+nav('sophia')},
-claim:function(){var ph=[0,1,2,3,4,5];return top('Roof, Atlantic Beach')+'<div class="scr"><p class="lb" style="margin-top:2px">Photo 12 of 40</p><div class="ph">'+ph.map(function(q,i){return '<div class="'+(i===1?'x':'')+'" style="background:'+TEX[i]+'"><i>'+['Shingles','Lifted tabs','Decking','Flashing','Ceiling','Attic'][i]+'</i></div>'}).join('')+'</div>'+
+claim:function(){var ph=[0,1,2,3,4,5];return top('Roof, Atlantic Beach')+'<div class="scr"><p class="lb" style="margin-top:2px">Photo 12 of 40</p><div class="ph">'+ph.map(function(q,i){return '<div class="'+(i===1?'x':'')+'" style="background:#2a2622 url(/assets/claimphotos/'+['roof3','roof4','roof1','roof7','ceiling2','house'][i]+'.jpg) center/cover no-repeat"><i>'+['Shingles','Lifted tabs','Decking','Flashing','Ceiling','From the curb'][i]+'</i></div>'}).join('')+'</div>'+
  '<div class="hint"><b>WHAT I SEE</b>Lifted and creased shingle tabs along the ridge.</div>'+
  '<div class="hint"><b>BUILDING CODE HINT</b>Check the Florida Building Code section on roof repair and replacement for this roof.</div>'+
  '<div class="hint"><b>STATUTE HINT</b>Look at the Florida statute that covers roof claims for this policy.</div>'+
