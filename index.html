@@ -2112,8 +2112,9 @@ document.addEventListener("visibilitychange",function(){if(document.hidden){stop
  #grow{background:radial-gradient(ellipse 70% 90% at 30% 50%,#16233A 0%,#0E1726 60%)!important}
  #grow:after{background:linear-gradient(90deg,rgba(14,23,38,0) 46%,rgba(14,23,38,.55) 60%,rgba(14,23,38,.9) 70%)}
  #grow .sgv{justify-content:flex-start;align-items:center;padding:24px 0 24px var(--pad)}
- #grow .sgw{max-width:none;width:calc(var(--vh) - 128px)}
- #grow .sglm{font-size:13px;left:0;top:0}
+ #grow .sgw{max-width:none;width:min(calc(var(--vh) - 150px),46vw)}
+ #grow .copy{max-width:460px}
+ #grow .sglm{font-size:13px;left:0;top:auto;bottom:2px}
  #grow .sglc b{font-size:18px}#grow .sglc small{font-size:13px}
  #grow .sglk{font-size:13.5px;gap:8px 18px;margin-top:12px}#grow .sglk svg{width:19px;height:19px}
 }
