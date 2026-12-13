@@ -29,16 +29,16 @@
       msgs: [['h', 'Hi, water is coming through my kitchen ceiling. Who should I call first?'], ['a', 'I\'m Cedric\'s assistant. Is the water still coming in right now, or has it stopped?'], ['h', 'It stopped. There\'s a brown ring and the paint is bubbling.'], ['a', 'Thank you, Mary. Could you snap a photo of the ring from where you\'re standing? Cedric looks at every photo personally.'], ['h', '[photo]', '/assets/claimphotos/ceiling3.jpg'], ['a', 'I can get Cedric a photo of that ceiling tonight. Cedric normally responds very quickly, but please allow up to 24 hours, as Cedric may be on a roof, meeting with an insurance company or helping somebody else.']] },
     { id: 'm2', name: 'Jane Ortiz', city: 'Jacksonville Beach', addr: '1108 3rd Ave N, Jacksonville Beach, FL 32250', at: '6:15 PM', kind: 'lead', unread: 1, live: 0, last: 'Gloria sent me. My water heater leaked into the garage.',
       msgs: [['h', 'Gloria sent me. My water heater leaked into the garage.'], ['a', 'Thanks for reaching out, Jane. When did you first notice the water?'], ['h', 'Saturday morning.']] },
-    { id: 'm3', name: 'Mike Brennan', city: 'Neptune Beach', addr: '417 Lemon St, Neptune Beach, FL 32266', at: 'Yesterday', kind: 'lead', unread: 0, live: 0, last: 'You: Thursday at 10 works. See you then.',
-      msgs: [['h', 'A few shingles came off after the storm. Here\'s the roof from the yard.'], ['h', '[photo]', ['/assets/claimphotos/roof1.jpg', '/assets/claimphotos/roof3.jpg']], ['c', 'Thanks Mike. I can come out Thursday at 10 to take a look. Does that work?'], ['h', 'Yes.'], ['c', 'Thursday at 10 works. See you then.']] },
+    { id: 'm3', name: 'Mike Brennan', city: 'Neptune Beach', addr: '417 Lemon St, Neptune Beach, FL 32266', at: 'Yesterday', kind: 'lead', unread: 0, live: 0, picked: ['Bayline Roofing'], last: 'You: Thursday at 10 works. See you then.',
+      msgs: [['h', 'A few shingles came off after the storm. Here\'s the roof from the yard.'], ['h', '[photo]', ['/assets/claimphotos/roof1.jpg', '/assets/claimphotos/roof3.jpg']], ['n', 'Mike picked Bayline Roofing to tarp the roof. Only Bayline got Mike\'s number and address.'], ['c', 'Thanks Mike. I can come out Thursday at 10 to take a look. Does that work?'], ['h', 'Yes.'], ['c', 'Thursday at 10 works. See you then.']] },
     { id: 'm4', bin: { go: 'claim', claim: 'Wind, kitchen, HVAC', carrier: 'Citizens', no: 'CL-0417-22', policy: 'HO3 · Policy 55-120-884', desk: ['Dana Ruiz', 'Desk adjuster', '(800) 555-0142 x318', 'druiz@carrier-sample.com'], claimsLine: '(800) 555-0100', steps: [], calls: [['Mon', 'Claims line', 'Three claims opened, one desk adjuster for all']], docs: ['Letter of representation, signed', 'Declarations, 6 pages', 'Policy, full copy'], paper: { 'Letter of representation': 'Jan 14' }, mail: [{ id: 'mx1', from: 'Citizens', subj: 'General correspondence', at: 'Mar 12' }], tabs: [{ k: 'Wind', loss: 'Roof and ceiling, wind', no: 'CL-0417-22', ia: ['Mark Ellis', 'Independent adjuster', '(904) 555-0190'], ctr: 'pick', steps: [['Letter of representation signed', 1], ['Roof photos', 1], ['Insurance adjuster visit Fri 1:00 PM', 0], ['Estimate sent', 0]], calls: [['Mon', 'Mark Ellis', 'Visit Friday at 1, will look at all three']], docs: ['Roof photos, 24'] }, { k: 'Kitchen', loss: 'Water, kitchen ceiling and cabinets', no: 'CL-0417-23', ia: ['Mark Ellis', 'Independent adjuster', '(904) 555-0190'], ctr: { wait: 'water mitigation', n: 2 }, steps: [['Letter of representation signed', 1], ['Leak photos', 1], ['Moisture readings', 0], ['Estimate sent', 0]], calls: [], docs: ['Kitchen photos, 11'] }, { k: 'HVAC', loss: 'HVAC, wind damage to condenser', no: 'CL-0417-24', ia: ['Mark Ellis', 'Independent adjuster', '(904) 555-0190'], ctr: ['Luis Ortega', 'HVAC pro · Coastal Air & Heat', '(904) 555-0153'], steps: [['Letter of representation signed', 1], ['HVAC tech report', 0], ['Estimate sent', 0]], calls: [], docs: [] }] }, name: 'Gloria Grant', city: 'Atlantic Beach', addr: '562 Seminole Rd, Atlantic Beach, FL 32233', at: 'Mon', kind: 'client', picked: ['Bayline Roofing'], unread: 1, live: 0, last: 'The insurance adjuster is coming Friday at 1.',
       msgs: [['n', 'Jan 14 · Letter of representation signed on your phone, 3 claims'], ['c', 'Gloria, your claim binder is ready. Scan every page of your declarations, front and back.'], ['h', '[doc]Declarations, 6 pages'], ['n', 'Jan 15 · You called Citizens claims line, 18 min. Three claims opened, one desk adjuster for all.'], ['n', 'Jan 22 · Video call with Gloria, 32 min. Transcript saved.'], ['h', '[ask][doc]Letter from Citizens, 2 pages'], ['n', 'Feb 3 · Voice note to Sophia, 2:41. Kitchen cabinets swelling at the toe kick.', { art: 3 }], ['n', 'Mar 10 · You called Dana Ruiz, desk adjuster, 12 min. Supplement under review.'], ['c', '[pick]'], ['n', 'Gloria picked Bayline Roofing. Only they got her number and address. Logged: 3 offered, 1 chosen by Gloria.'], ['h', 'Done. The insurance adjuster is coming Friday at 1.']] },
     { id: 'm5', bin: { go: 'articles', claim: 'Water, kitchen and hall', carrier: 'Universal', no: 'UP-88213', steps: [['Letter of representation signed', 1], ['Estimate sent', 1], ['First payment received', 1], ['Supplement sent', 1], ['Supplement paid', 0]], calls: [['Nov 28', 'Desk adjuster', 'Supplement received, review 10 to 14 days']], docs: ['Letter of representation, signed', 'Estimate', 'Supplement', 'Payment letter'], paper: { 'Letter of representation': 'Oct 30' } }, name: 'Tom and Rita Vance', city: 'Mandarin', addr: '11820 Mandarin Oaks Ln, Jacksonville, FL 32223', at: 'Nov 28', kind: 'client', unread: 0, live: 0, last: 'You: The supplement went in today.',
       msgs: [['c', 'The supplement went in today.']] },
     { id: 'm6', name: 'Gloria Diaz', city: 'Orange Park', addr: '2347 Kingsley Ave, Orange Park, FL 32073', at: 'Nov 20', kind: 'lead', unread: 0, live: 0, last: 'Gloria shared a location.',
       msgs: [['h', 'There is a brown stain on the laundry room ceiling.'], ['c', 'Thanks Gloria. Can you send a photo of the stain from where you are standing?'], ['h', 'The roofer found a loose dryer vent. Fixed now.'], ['c', 'Glad the dryer vent is sorted. Call me if the stain spreads.'], ['h', 'The stain is back and it is bigger. Can you come look?'], ['h', '[loc]', '2347 Kingsley Ave, Orange Park, FL 32073']] },
-    { id: 'm7', name: 'Gloria Whitfield', city: 'Fernandina Beach', addr: '903 Ash St, Fernandina Beach, FL 32034', at: 'Nov 12', kind: 'lead', unread: 0, live: 0, last: 'Thank you, I will look for the policy papers tonight.',
-      msgs: [['h', 'A tree limb came through the porch roof in the storm.'], ['c', 'I am sorry, Gloria. Is everyone safe? When you have a minute, can you find your policy papers?'], ['h', 'Thank you, I will look for the policy papers tonight.']] }
+    { id: 'm7', name: 'Gloria Whitfield', city: 'Fernandina Beach', addr: '903 Ash St, Fernandina Beach, FL 32034', at: 'Nov 12', kind: 'lead', unread: 0, live: 0, picked: ['Bayline Roofing', 'Tidewater Roof & Tarp'], last: 'Thank you, I will look for the policy papers tonight.',
+      msgs: [['h', 'A tree limb came through the porch roof in the storm.'], ['c', 'I am sorry, Gloria. Is everyone safe? When you have a minute, can you find your policy papers?'], ['n', 'Gloria picked Bayline Roofing and Tidewater Roof & Tarp for the porch roof. Only they got Gloria\'s number and address.'], ['h', 'Thank you, I will look for the policy papers tonight.']] }
 
   ]);
   /* samples in a real account: names written for the demo (Gloria, Cedric) swapped for his own */
@@ -388,7 +388,8 @@
     (t.msgs || []).forEach(function (m) { if (String(m[1]).indexOf('[doc]') >= 0) docs.push(m[1]); });
     if (b.carrier) a.push({ tag: b.carrier, kind: 'Carrier' });
     if (docs.some(function (d) { return /declaration/i.test(d); })) a.push({ tag: 'Declarations', kind: 'Documents' });
-    (t.picked || []).forEach(function (p) { a.push({ tag: p, kind: 'Contractor chosen' }); });
+    (t.picked || []).forEach(function (p) { a.push({ tag: p, kind: 'Contractor' }); });
+    (b.tabs || []).forEach(function (x) { if (Array.isArray(x.ctr) && x.ctr[1]) a.push({ tag: String(x.ctr[1]).split('·').pop().trim(), kind: 'Contractor' }); });
     [[/water|leak|ceiling/i, 'Water'], [/wind/i, 'Wind'], [/roof|shingle/i, 'Roof'], [/kitchen/i, 'Kitchen'], [/hvac/i, 'HVAC']].forEach(function (r) { if (r[0].test(tx)) a.push({ tag: r[1], kind: 'Damage' }); });
     a.push({ tag: t.kind === 'client' ? 'Won' : /see you then|inspection/i.test(all) ? 'Booked' : (t.msgs || []).some(function (m) { return m[0] === 'c'; }) ? 'Contacted' : 'New', kind: 'Stage' });
     if (t.city) a.push({ tag: t.city, kind: 'Town' });
@@ -450,7 +451,8 @@
     document.body.classList.add('mtg-on');
     var x = tg(t), keep = '', inp = document.getElementById('mtgin'); if (inp) keep = inp.value;
     if (t._s && real() && window.ctSample && ctSample.scrub) t = ctSample.scrub(t);
-    var fn = esc(t.name.split(' ')[0]), mine = myTags(), row = function (k, on, sub, auto) { return '<button type="button" class="mtgr' + (on ? ' on' : '') + '" data-mtgt="' + esc(k) + '" data-mtga="' + (auto ? 1 : 0) + '" role="switch" aria-checked="' + (on ? 'true' : 'false') + '"><i>' + (on ? '&#10003;' : '') + '</i><span>' + esc(k) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></button>'; };
+    var fn = esc(t.name.split(' ')[0]), mine = myTags(), cn = {}; counts().forEach(function (c) { cn[c.tag] = c.count; });
+    var row = function (k, on, sub, auto) { var n = cn[k] || 0; return '<div class="mtgw"><button type="button" class="mtgr' + (on ? ' on' : '') + '" data-mtgt="' + esc(k) + '" data-mtga="' + (auto ? 1 : 0) + '" role="switch" aria-checked="' + (on ? 'true' : 'false') + '"><i>' + (on ? '&#10003;' : '') + '</i><span>' + esc(k) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></button>' + (n ? '<button type="button" class="mtgall" data-mtgsee="' + esc(k) + '" aria-label="Show everyone tagged ' + esc(k) + '">' + n + ' &#8250;</button>' : '') + '</div>'; };
     var h = '<div class="mtgbk" data-mtgx="1"></div><div class="mtgp" role="dialog" aria-modal="true" aria-label="Tags for ' + fn + '"><div class="mtgh"><b>Tags for ' + fn + '</b><button type="button" class="mtgxb" data-mtgx="1" aria-label="Close">&times;</button></div><div class="mtgb">';
     if (!x) h += '<p class="mtge">Loading tags...</p>';
     else {
@@ -481,11 +483,12 @@
     setTimeout(function () { var n = document.getElementById('mtgin'); if (n) n.focus({ preventScroll: true }); var sb = document.querySelector('#mtgs .mtgb'); if (sb) sb.scrollTop = sb.scrollHeight; }, 30);
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-mstags],[data-mtf],#mtgs [data-mtgx],#mtgs [data-mtgt],#mtgs [data-mtgadd]'); if (!b) return;
+    var b = e.target.closest && e.target.closest('[data-mstags],[data-mtf],#mtgs [data-mtgx],#mtgs [data-mtgsee],#mtgs [data-mtgt],#mtgs [data-mtgadd]'); if (!b) return;
     e.stopPropagation(); e.preventDefault();
     if (b.hasAttribute('data-mstags')) { tgSheet = b.getAttribute('data-mstags'); note = ''; return sheetPaint(); }
     if (b.hasAttribute('data-mtf')) return setFilter(b.getAttribute('data-mtf'));
     if (b.hasAttribute('data-mtgx')) return closeSheet();
+    if (b.hasAttribute('data-mtgsee')) { var sk = b.getAttribute('data-mtgsee'); closeSheet(); open = null; filt = 'all'; q = ''; setFilter(sk); return C.go('messages'); }
     if (b.hasAttribute('data-mtgadd')) return tagAdd();
     var t = curT(), k = b.getAttribute('data-mtgt'), auto = b.getAttribute('data-mtga') === '1', x = tg(t); if (!x) return;
     if (auto) { var hid = x.hidden.indexOf(k) >= 0; return tagSave(t, hid ? { add: k } : { hide: k }, function (y) { if (hid) y.hidden = y.hidden.filter(function (h) { return h !== k; }); else y.hidden.push(k); }); }
@@ -544,7 +547,7 @@
       return window.ctLiveTab.appt({ name: x.name, address: x._locAddr || x.addr || x.city || '', sid: smp ? '' : (/^sc_/.test(x.id) ? x.id : ''), topic: tp, sample: smp, msgId: x.id });
     }
     if (t.dataset.mpick) { e.stopPropagation(); if (pickDone) return; var k = t.dataset.mpick; pickSel[k] = !pickSel[k]; return refresh(); }
-    if (t.dataset.mpdone) { e.stopPropagation(); var th4 = curT(), ch = PICKS.filter(function (x, i) { return pickSel[i]; }).map(function (x) { return x[0]; }); pickDone = 1; if (th4) { th4.picked = ch; if (TG[th4.id]) ch.forEach(function (p) { if (!TG[th4.id].auto.some(function (a) { return a.tag === p; })) TG[th4.id].auto.push({ tag: p, kind: 'Contractor chosen' }); }); th4.msgs.push(['n', ch.length ? 'Gloria picked ' + ch.join(' and ') + '. Only they got her number and address. Logged: 3 offered, ' + ch.length + ' chosen by Gloria.' : 'Gloria chose none of the three. Logged: 3 offered, none chosen.']); } return refresh(); }
+    if (t.dataset.mpdone) { e.stopPropagation(); var th4 = curT(), ch = PICKS.filter(function (x, i) { return pickSel[i]; }).map(function (x) { return x[0]; }); pickDone = 1; if (th4) { th4.picked = ch; if (TG[th4.id]) ch.forEach(function (p) { if (!TG[th4.id].auto.some(function (a) { return a.tag === p; })) TG[th4.id].auto.push({ tag: p, kind: 'Contractor' }); }); th4.msgs.push(['n', ch.length ? 'Gloria picked ' + ch.join(' and ') + '. Only they got her number and address. Logged: 3 offered, ' + ch.length + ' chosen by Gloria.' : 'Gloria chose none of the three. Logged: 3 offered, none chosen.']); } return refresh(); }
     if (t.dataset.mbex) { e.stopPropagation(); docOpen = 'Claim export'; return refresh(); }
     if (t.dataset.mbjump) { e.stopPropagation(); var ji = t.dataset.mbjump; bOpen = false; refresh(); setTimeout(function () { var el = document.getElementById('mm' + ji); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('mflash'); setTimeout(function () { el.classList.remove('mflash'); }, 1800); } }, 80); return; }
     if (t.dataset.mbdoc) { e.stopPropagation(); if (t.dataset.mbdoc === 'Letter from Citizens, 2 pages') askDone = 1; docOpen = t.dataset.mbdoc; return refresh(); }
@@ -723,4 +726,26 @@
     /* on a chat the wrench is docked: no dragging it over the messages there (a tap still opens it) */
     document.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('#wr') && document.querySelector('.app.thr')) e.stopPropagation(); }, true);
   })();
+  /* Ezeke Dec 13 density pass: claim binder and Tags sheet, dense like WhatsApp desktop. Everything sits inside the app, so the little A / big A scales it. */
+  (function () { var c = document.createElement('style'); c.textContent =
+    '.mtfc{min-height:30px;padding:0 10px;font-size:12.5px}.mtfc i{font-size:12px}.mtf{margin:0 0 6px;gap:5px}' +
+    '.mtgh{padding:8px 6px 2px 14px}.mtgh b{font-size:14px}.mtgxb{width:32px;height:32px;font-size:22px}' +
+    '.mtgb{padding:0 12px 6px}.mtgl{margin:6px 0 2px;font-size:12px}.mtge{margin:2px 0 4px;font-size:12.5px}' +
+    '.mtgw{display:flex;align-items:center;border-top:1px solid #1F2226}.mtgw .mtgr{flex:1;min-width:0;border-top:0}' +
+    '.mtgr{min-height:34px;padding:3px 2px;gap:8px}.mtgr i{width:18px;height:18px;border-radius:5px;font-size:11px}.mtgr span{font-size:13px;line-height:1.2}.mtgr small{font-size:12px;line-height:1.2}' +
+    '.mtgall{flex:none;min-height:28px;padding:0 9px;margin-left:6px;border:1px solid #2A2E35;border-radius:999px;background:#1C1F24;color:#C9D1D6;font:600 12px Inter,system-ui;cursor:pointer;white-space:nowrap}' +
+    '.mtgn{margin:8px 0 2px;gap:6px}.mtgn input{min-height:32px;padding:5px 10px;border-radius:10px;font-size:13px}.mtgn button{min-height:32px;padding:0 12px;border-radius:10px;font-size:13px}' +
+    '.mtgf{padding:6px 12px max(8px,env(safe-area-inset-bottom))}.mtgd{min-height:34px;border-radius:10px;font-size:14px}.mtgp{border-radius:14px 14px 0 0}' +
+    'html #mbp .mbt{margin:0 -6px 0 0}html #mbp .mbt b{font-size:14px!important}html #mbp .mbcx{width:30px;height:30px;font-size:22px;margin:-2px 0}' +
+    'html #mbp .mbsee{min-height:30px;margin:0 0 3px;padding:0 8px;border-radius:9px;font-size:13px}html #mbp .mbsee svg{width:15px;height:15px}html #mbp .mbsee em{font-size:15px}' +
+    'html #mbp .matt{min-height:30px;margin:0 0 2px;padding:0 8px;border-radius:8px}' +
+    'html #mbp .mbtabs button{min-height:32px;min-width:0;padding:0 10px;font-size:13px}' +
+    'html #mbp .mbr{padding:2px 0!important;line-height:1.25;font-size:13px!important}html #mbp .mbr small{font-size:12px!important}' +
+    'html #mbp .mbr[data-mbdoc],html #mbp .mbr[data-mbtab],html #mbp .mbr[data-mbjump]{min-height:28px}' +
+    'html #mbp .mbr .mbdl{width:30px;height:30px;margin:-1px 0;border-radius:8px}html #mbp .mbr .mbdl svg{width:14px;height:14px}' +
+    'html #mbp .mbl{margin:5px 0 0!important;font-size:12px!important}html #mbp .mbg{margin:4px 0 0}' +
+    'html #mbp .mbfw{min-height:30px;margin-top:5px;padding:0 8px}html #mbp .mbfwl{margin:2px 2px 0;font-size:12px;line-height:1.3}html #mbp .mbex{min-height:32px;margin:6px 0 2px}' +
+    'html #mbp .mbmv button{min-height:28px;padding:0 9px;font-size:12.5px}html #mbp .mbvn button,html #mbp .ghost{min-height:32px}' +
+    'html #mbp .mbft{margin-top:4px}html #mbp .mblip{padding:2px 0 0}html #mbp .mblip button{width:36px;height:36px}html #mbp .mblip svg{width:18px;height:18px}html #mbp .mbx{min-height:10px;padding:3px 0 4px!important}';
+    document.head.appendChild(c); })();
 })();
