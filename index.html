@@ -647,7 +647,7 @@ window.ctCtrStop=stop})();</script>
 <section class="s dk" id="rail" data-anim="rail">
  <div class="rlh">
   <p class="eb"><span data-p="Start for $1, {fn}">Start for $1</span></p>
-  <h2>$1 for 14 days. Everything you just touched.</h2>
+  <h2>$1 for 14 days.</h2>
  </div>
  <div class="pstrip" role="list" aria-label="Pricing">
   <div role="listitem"><b>$1</b><span>for 14 days</span></div>
@@ -661,7 +661,7 @@ window.ctCtrStop=stop})();</script>
     <div class="v2w">
      <video id="v2V" playsinline preload="none" poster="/assets/video/vsl2-poster.jpg" src="/assets/video/vsl2.mp4" aria-label="Part 2: What happens to everything you've already done?"></video>
      <button type="button" class="v2p" aria-label="Play part 2, 2 minutes"><span class="pill">&#9654; Play (2:04)</span></button>
-     <div class="fav" id="fav" hidden><video id="favV" playsinline muted preload="none"></video><canvas></canvas><button type="button" class="favp"><span class="pill">&#9654; Hear Ezekiel</span></button></div>
+     <div class="fav" id="fav" hidden><video id="favV" playsinline muted preload="none"></video><canvas></canvas><button type="button" class="favp" aria-label="Tap to hear Ezekiel"><span class="spk" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span></button></div>
     </div>
     <button type="button" class="favpt" hidden>&#9654; Or watch Part 2 (2:04)</button>
    </div>
@@ -2652,6 +2652,9 @@ html.ct-full #rail .fdx{display:block}
 .drw .fq .a,.drw .s4l li{color:#C9D1DC!important}
 .drw .fq .a p.q,.drw .fq .a b,.drw .fq .a strong{color:#fff!important}
 .drw .fq .a a:not(.go){color:#F5C451}
+#rail .v2l,#rail .favpt{display:none!important}
+#rail .favp{align-items:flex-end!important;justify-content:flex-end!important;padding:0 6% 6% 0!important}
+#rail .favp .spk{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(14,23,38,.6);border:1px solid rgba(245,196,81,.55);color:#F5C451;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .tour{background:rgba(22,35,58,.72)!important;box-shadow:0 0 0 1px rgba(233,238,245,.12),0 14px 34px rgba(0,0,0,.3)!important}
 </style>
 <script id="fav-loop-js">/* Dec 13 (founder): Ezekiel in the checkout loops silently on his own; a tap on him or Hear Ezekiel plays it with sound, then he goes back to the silent loop. */
