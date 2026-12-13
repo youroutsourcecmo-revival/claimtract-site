@@ -238,7 +238,7 @@
   function formHtml() {
     var a = form, c = a.convId ? D[a.convId] : null, again = !!(c && c.appt), f1 = (a.name || '').split(' ')[0] || 'them';
     return '<div class="card lap" id="lap"><div class="laph"><b>' + (again ? 'Appointment with ' + esc(f1) : a.convId ? 'New appointment · ' + esc(f1) : 'New appointment') + '</b><button class="lapx" data-lapx aria-label="Close">&times;</button></div>' +
-      '<div class="lapg"><label>Name<input data-lapf="name" value="' + esc(a.name) + '" autocomplete="off"></label><label>Phone<input data-lapf="phone" type="tel" value="' + esc(a.phone) + '" placeholder="Optional"></label>' +
+      '<div class="lapg"><label>Name<input data-lapf="name" value="' + esc(a.name) + '" autocomplete="off"></label><label>Phone<input data-lapf="phone" type="tel" value="' + esc(a.phone) + '" placeholder="Their cell number"></label>' +
       '<label class="w">Address<input data-lapf="address" value="' + esc(a.address) + '" placeholder="Street, town"></label>' +
       '<label class="w">Day<input type="date" data-lapf="date" value="' + esc(a.date) + '"></label><label>Arrive from<select data-lapf="time">' + tOpts(a.time) + '</select></label><label>To<select data-lapf="end">' + tOpts(a.end || '') + '</select></label></div>' +
       '<div class="lapk"><button type="button" data-lapk="in_person"' + (a.kind !== 'video' ? ' class="on"' : '') + '>In person</button><button type="button" data-lapk="video"' + (a.kind === 'video' ? ' class="on"' : '') + '>Video call</button></div>' +

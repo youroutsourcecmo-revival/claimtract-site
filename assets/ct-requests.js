@@ -21,13 +21,16 @@
   var R = [
     { id: 'g1', tid: 'm4', tab: 'Kitchen', to: 'Gloria', role: 'home', items: it(['Garbage disposal receipt']), due: iso(friday()), made: iso(TODAY),
       note: 'I know you don\'t have the receipt anymore. Look through your credit card statements for the charge, then take that card to Home Depot. They can pull up the receipt from the card. Scan it into your binder.', log: [] },
+    /* Ezeke Dec 13: Esther notices what's missing and asks the adjuster first; only on his Yes does she ask the homeowner */
+    { id: 'e1', tid: 'm4', tab: 'Wind', to: 'Gloria', role: 'esther', ask: 1, items: it(['Photo of the bedroom ceiling']), due: iso(add(3)), made: iso(TODAY), note: '', log: [],
+      reply: 'Sure, here it is. The stain is right over the bed.', photo: '/assets/claimphotos/ceiling2.jpg' },
     { id: 'g2', tid: 'm4', tab: 'Wind', to: 'Me', role: 'me', items: it(['Call Mark Ellis to confirm Friday at 1']), due: iso(add(Math.max(1, (4 - TODAY.getDay() + 7) % 7 || 7))), made: iso(TODAY), note: '', log: [] },
     { id: 's1', tid: 'm8', tab: 'Wind', to: 'Tidewater Roof & Tarp', who: 'Dale Hutchins', role: 'ctr', items: it(['Tarp photos', 'Invoice']), due: iso(add(3)), made: iso(add(-1)),
       note: 'For the insurance company: photos of the roof before and after the tarp, and your invoice.', log: ['Asked by text, with an upload link'] },
     { id: 's2', tid: 'm8', tab: 'Water', to: 'ELR Restoration', who: 'Marcus Bell', role: 'ctr', items: [{ n: 'Photos', got: 1 }, { n: 'Estimate', got: 0 }, { n: 'Invoice', got: 0 }, { n: 'Drying logs', got: 0 }], due: iso(friday()), made: iso(add(-1)),
       note: 'Everything for the water claim: your estimate, invoice, drying logs and photos.', log: ['Asked by text, with an upload link', 'Photos came in'] }
   ];
-  var S = { open: '', form: null, sent: {} };
+  var S = { open: 'e1', form: null, sent: {} };
   var CHIPS = { home: ['Receipt', 'Photos of the damage', 'Policy pages', 'Repair invoice'], ctr: ['Photos', 'Invoice', 'Estimate', 'Drying logs', 'Moisture readings'], me: [] };
 
   /* reminders come closer together as the due date nears: 4 days out, 2 days out, the day before, then 9 AM and 3 PM on the day */
@@ -49,10 +52,11 @@
 
   function rowHtml(r, tab) {
     var o = open(r), late = pd(r.due) <= TODAY, n = r.items.filter(function (x) { return x.got; }).length;
-    var lbl = r.role === 'me' ? 'Reminder' : 'Waiting on ' + r.to;
+    var lbl = r.role === 'esther' ? 'Esther asks' : r.role === 'me' ? 'Reminder' : 'Waiting on ' + r.to;
     var what = r.items.length > 1 ? r.items.length + ' items' + (n ? ', ' + n + ' in' : '') : r.items[0].n;
-    var h = '<div class="matt rqr' + (late ? '' : ' w') + (S.open === r.id ? ' on' : '') + '" data-rq="o|' + r.id + '"><i></i><span><b>' + esc(lbl) + '</b> ' + esc(what) + (tab ? '' : ' · ' + esc(r.tab)) + '</span><small>' + esc(left(r.due)) + '</small><em>' + (S.open === r.id ? '&#8964;' : '&#8250;') + '</em></div>';
+    var h = '<div class="matt rqr' + (late ? '' : ' w') + (S.open === r.id ? ' on' : '') + '" data-rq="o|' + r.id + '"><i></i><span><b>' + esc(lbl) + '</b> ' + esc(what) + (tab ? '' : ' · ' + esc(r.tab)) + '</span><small>' + (r.role === 'esther' ? 'missing' : esc(left(r.due))) + '</small><em>' + (S.open === r.id ? '&#8964;' : '&#8250;') + '</em></div>';
     if (S.open !== r.id) return h;
+    if (r.role === 'esther') return h + '<div class="rqd"><p class="rqn" style="margin:0">' + esc(r.to) + '\'s ' + esc(r.tab.toLowerCase()) + ' claim is still missing a ' + esc(r.items[0].n.charAt(0).toLowerCase() + r.items[0].n.slice(1)) + '. Want me to follow up with ' + esc(r.to) + '?</p><div class="rqb"><button data-rq="y|' + r.id + '" class="g">Yes, follow up</button><button data-rq="z|' + r.id + '">Not now</button></div></div>';
     h += '<div class="rqd">' + r.items.map(function (x, i) { return '<div class="rqi' + (x.got ? ' d' : '') + '"><i>' + (x.got ? '&#10003;' : '') + '</i><span>' + esc(x.n) + '</span>' + (x.got ? '<small>in the binder</small>' : '') + '</div>'; }).join('') +
       (r.note ? '<p class="rqn">' + esc(r.note) + '</p>' : '') +
       '<p class="rqm">' + (r.role === 'home' ? 'In ' + esc(r.to) + '\'s thread. ' : r.role === 'ctr' ? 'Sent to ' + esc(r.who || r.to) + ' by text, with a link that files it here. ' : '') +
@@ -91,7 +95,7 @@
     if (!got.length) return;
     got.forEach(function (n) { var dn = n + ' from ' + who; if (c) { c.docs = c.docs || []; if (c.docs.indexOf(dn) < 0) c.docs.unshift(dn); } });
     t.msgs = t.msgs || [];
-    if (r.role === 'home') { t.msgs.push(['h', 'Found it. Home Depot looked it up from my card.']); got.forEach(function (n) { t.msgs.push(['h', '[doc]' + n]); }); t.last = 'Found it. Home Depot looked it up from my card.'; t.at = 'Now'; t.unread = 1; }
+    if (r.role === 'home') { var rp = r.reply || 'Found it. Home Depot looked it up from my card.'; t.msgs.push(['h', rp]); if (r.photo) t.msgs.push(['h', '[photo]', r.photo]); else got.forEach(function (n) { t.msgs.push(['h', '[doc]' + n]); }); t.last = rp; t.at = 'Now'; t.unread = 1; }
     else t.msgs.push(['n', who + ' sent ' + got.join(', ').toLowerCase() + '. Filed in the ' + r.tab + ' claim.']);
     r.log.push(got.join(', ') + ' came in');
     notify(who + ' sent ' + got.join(', ').toLowerCase(), open(r) ? 'Filed in the binder. ' + r.items.filter(function (x) { return !x.got; }).length + ' still to come.' : 'Filed in the binder. Request closed.');
@@ -119,6 +123,15 @@
     }
     if (!r) return;
     if (k === 'r') { r.log.push('Reminded ' + WD[new Date().getDay()] + ' ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })); if (r.role === 'home') { t.msgs.push(['c', 'Quick reminder, ' + r.to + ': I still need the ' + r.items.filter(function (x) { return !x.got; }).map(function (x) { return x.n.toLowerCase(); }).join(', ') + ' by ' + fd(r.due) + '. You can add it right here.']); t.last = 'You: reminder sent'; t.at = 'Now'; } notify('Reminder sent to ' + r.to, r.items.filter(function (x) { return !x.got; }).map(function (x) { return x.n; }).join(', ')); setTimeout(function () { if (R.indexOf(r) >= 0) arrive(t, r, r.role === 'home', done); }, 9000); return done(); }
+    if (k === 'y' && r.role === 'esther') {
+      var af = ''; try { af = window.ctSample && window.ctSample.first ? window.ctSample.first() : ''; } catch (e) {} if (!af || af === 'your adjuster') af = 'your adjuster';
+      r.role = 'home'; r.ask = 0; r.log.push('Esther asked ' + r.to + ' in her thread'); t.msgs = t.msgs || [];
+      t.msgs.push(['a', 'Hi ' + r.to + ', it\'s Esther, ' + af + '\'s assistant. Oh, by the way, I still need a ' + r.items[0].n.charAt(0).toLowerCase() + r.items[0].n.slice(1) + ' for your ' + r.tab.toLowerCase() + ' claim. Can I get it from you? You can add it right here.']);
+      t.last = 'Esther: asked for the ' + r.items[0].n.toLowerCase(); t.at = 'Now';
+      notify('Esther asked ' + r.to, r.items[0].n + '. It files in the binder when it comes in.');
+      setTimeout(function () { if (R.indexOf(r) >= 0) arrive(t, r, true, done); }, 8000); return done();
+    }
+    if (k === 'z' && r.role === 'esther') { R.splice(R.indexOf(r), 1); S.open = ''; notify('Okay, Esther won\'t follow up', 'You can still request it from the binder.'); return done(); }
     if (k === 'x') { r.items.forEach(function (x) { x.got = 1; }); S.open = ''; return done(); }
     if (k === 'c') { R.splice(R.indexOf(r), 1); S.open = ''; return done(); }
   }

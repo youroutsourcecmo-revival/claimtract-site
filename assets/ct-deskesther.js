@@ -69,6 +69,7 @@
     T().forEach(function (t) { if (t.kind === 'client' && t.unread) L.push(['b', t.name + ' · client message', t.last || '', 'th:' + t.id]); });
     if (nm('m4')) L.push(['i', 'Citizens letter on ' + nm('m4') + '\'s claim', 'Needs you · in her binder', 'th:m4']);
     var rq = window.ctReq ? window.ctReq.list() : [];
+    rq.filter(function (r) { return r.role === 'esther'; }).forEach(function (r) { L.push(['i', nm(r.tid) + ' is missing a ' + r.items[0].n.toLowerCase(), 'Esther asks: want her to follow up? · in the binder', 'th:' + r.tid]); });
     rq.filter(function (r) { return r.role === 'me'; }).forEach(function (r) { L.push(['b', r.items[0].n, 'Your reminder · ' + window.ctReq.left(r.due) + ' · ' + nm(r.tid), 'th:' + r.tid]); });
     var n = 0; try { n = window.ctArts.all().filter(function (a) { return a.st === 'ready'; }).length; } catch (e) {}
     if (n) L.push(['b', n + ' articles ready for approval', 'Opens the list', 'q:approve']);
@@ -78,7 +79,7 @@
   /* "what am I waiting on": open requests, and what homeowners, contractors and carriers owe */
   function onThem() {
     var L = [], rq = window.ctReq ? window.ctReq.list() : [];
-    rq.filter(function (r) { return r.role !== 'me'; }).sort(function (x, y) { return x.due < y.due ? -1 : 1; }).forEach(function (r) { var miss = r.items.filter(function (x) { return !x.got; }).map(function (x) { return x.n; }); L.push([r.due <= new Date().toISOString().slice(0, 10) ? 'p' : 'b', r.to + ' · ' + miss.join(', '), window.ctReq.left(r.due) + ' · ' + nm(r.tid) + ', ' + r.tab, 'th:' + r.tid]); });
+    rq.filter(function (r) { return r.role !== 'me' && r.role !== 'esther'; }).sort(function (x, y) { return x.due < y.due ? -1 : 1; }).forEach(function (r) { var miss = r.items.filter(function (x) { return !x.got; }).map(function (x) { return x.n; }); L.push([r.due <= new Date().toISOString().slice(0, 10) ? 'p' : 'b', r.to + ' · ' + miss.join(', '), window.ctReq.left(r.due) + ' · ' + nm(r.tid) + ', ' + r.tab, 'th:' + r.tid]); });
     if (nm('m4')) L.push(['i', 'Citizens · field adjuster reinspection', 'Friday at 1 · ' + nm('m4'), 'th:m4']);
     if (nm('m5')) L.push(['i', 'Universal · supplement review', 'Sent Nov 28, 10 to 14 days · ' + nm('m5'), 'th:m5']);
     if (nm('m8')) L.push(['i', 'Heritage · desk adjuster assignment', 'Asked Tue · ' + nm('m8'), 'th:m8']);
