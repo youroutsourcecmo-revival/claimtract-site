@@ -888,6 +888,18 @@ ez.addEventListener("click",toggle);ez.addEventListener("keydown",function(e){if
 <script>(function(){var fl=document.querySelector("#rail .fl"),h=fl&&fl.querySelector(".flh");if(!h)return;h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-expanded","false");
 function t(){if(innerWidth<900)return;var o=fl.classList.toggle("op");h.setAttribute("aria-expanded",o?"true":"false")}
 h.addEventListener("click",t);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}})})();</script>
+<style id="rail-o2-head">/* Dec 13 (founder, "exactly" the option 2 mock-up): on laptops the headline sits in the right column above the price cards, the Cancel line is plain text, and the two extra lines under the cards step aside (the $99 card already says founders lock it for life). Phones keep their layout. */
+@media (min-width:900px){
+ #rail .prc>.rlh{margin:0 0 18px!important;padding:0!important;text-align:left!important;max-width:none!important}
+ #rail .prc>.rlh h2{font-size:38px!important;line-height:1.08!important;color:#fff!important;margin:4px 0 0!important;text-align:left!important}
+ #rail .prc>.rlh .eb{text-align:left!important;justify-content:flex-start!important}
+ #rail .prc h2.cl,#rail .prc .svq{display:none!important}
+ #rail .prc .go{margin-top:16px!important}
+ #rail .prc .terms,#rail p.terms{background:none!important;border:0!important;padding:4px 0 0!important;border-radius:0!important;font-weight:400!important;font-size:14px!important;color:#93A1B5!important}
+}</style>
+<script>(function(){var r=document.getElementById("rail");if(!r)return;var h=r.querySelector(".rlh"),p=r.querySelector(".prc"),ps=r.querySelector(".pstrip");if(!h||!p||!ps)return;
+var mq=matchMedia("(min-width:900px)");function f(){if(mq.matches){if(h.parentNode!==p)p.insertBefore(h,p.firstChild)}else if(h.parentNode!==r){r.insertBefore(h,ps)}}
+f();mq.addEventListener?mq.addEventListener("change",f):mq.addListener(f)})();</script>
 <style id="rail-pill-css">/* Dec 13 (founder): the Desktop / iPhone window switch steps aside while the checkout is on screen, so it never covers the headline */.dvsw{transition:opacity .25s}html.rail-on .dvsw{opacity:0!important;pointer-events:none!important}</style>
 <style id="ez-hero-only-css">html.ez-heroonly #ez{opacity:0!important;pointer-events:none!important;transition:opacity .4s}html.ez-heroonly #ez::after,html.ez-heroonly #ez .em{pointer-events:none!important}</style>
 <script>/* Dec 13 (Ezekiel): the avatar follows the visitor only until they press play once. After that first play it lives in the hero section only, and stays out of the rest of the page (it finishes talking first). */
@@ -2603,7 +2615,7 @@ html.ct-full #rail .fdx{display:block}
 <script>/* Dec 13 (founder): founder seats and the founder clip in the payment section.
  Seats: /api/founder-seats says whether a seat is open; when none is, the founder pieces hide. If the check fails, nothing changes.
  Clip: set FC to the clip's name once his green-screen clip is processed (two files: NAME.webm with the green removed, NAME-packed.mp4 for iPhone). Until then the Part 2 clip stays as it is. */
-(function(){var FC='';var H=document.documentElement,Q=new URLSearchParams(location.search);
+(function(){var FC='/assets/video/founders-line';var H=document.documentElement,Q=new URLSearchParams(location.search);
  if(Q.get('fctest')==='1')FC='/assets/ezekiel-intro';
  var open=true,v2=document.querySelector('#rail .v2'),fav=document.getElementById('fav'),fv=document.getElementById('favV'),pt=document.querySelector('#rail .favpt');
  function setup(){if(!FC||!open||!fav||fav.dataset.on)return;fav.dataset.on=1;
