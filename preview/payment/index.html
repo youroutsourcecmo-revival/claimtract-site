@@ -37,8 +37,26 @@ h2{margin:0;font-weight:900;letter-spacing:-.02em;line-height:1.08}
 .inc summary i{font-style:normal;transition:transform .2s}
 .inc[open] summary i{transform:rotate(180deg)}
 .inc ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px 18px}
-.inc li{position:relative;padding:5px 0 5px 24px;font-size:14px;line-height:1.3}
-.inc li::before{content:"";position:absolute;left:0;top:7px;width:15px;height:15px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.3l2.4 2.4 5-5.2' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.inc li{position:relative;padding:0;font-size:14px;line-height:1.3}
+.inc li::before{content:"";position:absolute;left:0;top:13px;width:15px;height:15px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.3l2.4 2.4 5-5.2' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat;pointer-events:none}
+.see{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;padding:6px 4px 6px 24px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:8px}
+.see:hover,.see:focus-visible{background:rgba(245,165,36,.12)}
+.see em{flex:none;font-style:normal;font-weight:800;font-size:12.5px;color:var(--see,#B45309);white-space:nowrap}
+.see.seen em{opacity:.75}
+#o2 .see,#o4 .see{--see:#F5C451}
+html.ov{overflow:hidden}
+#apov{position:fixed;inset:0;z-index:100}
+#apov[hidden]{display:none}
+#apov .apbd{position:absolute;inset:0;background:rgba(8,12,22,.72)}
+#apov .apph{position:absolute;inset:0;display:flex;flex-direction:column;background:#0B1220}
+#apov .apbar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 10px;background:#0B1220;border-bottom:1px solid #22324F}
+#apov .apbk{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--gold);color:#111;font:800 14.5px Inter,system-ui,sans-serif;cursor:pointer}
+#apov .apnm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#C9D2DE;font-size:13px;font-weight:700}
+#apov .apfr{position:relative;flex:1;background:#fff}
+#apov iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#apov .apld{position:absolute;inset:0;margin:0;display:grid;place-items:center;background:#fff;color:#5B6678;font-weight:700}
+#apov .apld[hidden]{display:none}
+@media (min-width:700px){#apov .apph{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:390px;height:min(844px,calc(100vh - 40px));border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
 @media (min-width:700px){.inc ul{grid-template-columns:1fr 1fr}}
 /* the Part 2 video, shared */
 .vid{position:relative;border-radius:16px;overflow:hidden;background:#0E1726;aspect-ratio:540/874}
@@ -260,8 +278,29 @@ h2{margin:0;font-weight:900;letter-spacing:-.02em;line-height:1.08}
 
 <script>
 (function(){
- var I=["Photos plus a minute of talk","The approve button (nothing goes live without your yes)","The 13-page starter site with name, photo and license","License verified with the state","Front desk","Call or text in one tap","Send a picture of the damage","Share card","Bookings","Video call by text","QR codes","Contact card","Email alerts for carrier mail","Facebook, Instagram, Google Business posts"];
- [].forEach.call(document.querySelectorAll('[data-inc]'),function(u){u.innerHTML=I.map(function(t){return '<li>'+t+'</li>'}).join('')});
+ /* every included item opens that real screen of the sample app; Back to checkout returns to the same spot (same screen ids as the home page's "see it") */
+ var I=[["Photos plus a minute of talk","claim"],["The approve button (nothing goes live without your yes)","articles"],["The 13-page starter site with name, photo and license","mypage"],["License verified with the state","dlic"],["Front desk","asst"],["Call or text in one tap","t_txt"],["Send a picture of the damage","binders"],["Share card","share"],["Bookings","book"],["Video call by text","meet"],["QR codes","qr"],["Contact card","card"],["Email alerts for carrier mail","mail"],["Facebook, Instagram, Google Business posts","social"]];
+ [].forEach.call(document.querySelectorAll('[data-inc]'),function(u){u.innerHTML=I.map(function(t){return '<li><button type="button" class="see" data-s="'+t[1]+'" data-n="'+t[0].replace(/"/g,'&quot;')+'"><span>'+t[0]+'</span><em>see it &rsaquo;</em></button></li>'}).join('')});
+ var OV=document.createElement('div');OV.id='apov';OV.hidden=true;OV.setAttribute('role','dialog');OV.setAttribute('aria-modal','true');OV.setAttribute('aria-label','The sample system');
+ OV.innerHTML='<div class="apbd"></div><div class="apph"><div class="apbar"><button type="button" class="apbk">&lsaquo; Back to checkout</button><span class="apnm"></span></div><div class="apfr"><iframe title="Sample system" src="about:blank"></iframe><p class="apld">Opening&hellip;</p></div></div>';
+ document.body.appendChild(OV);
+ var F=OV.querySelector('iframe'),LD=OV.querySelector('.apld'),NM=OV.querySelector('.apnm'),BK=OV.querySelector('.apbk'),src='/free/app/?demo=1&tap=1',ready=false,want=null,btn=null,sy=0;
+ function aw(){try{return F.contentWindow}catch(x){return null}}
+ function guard(w){if(!w||w.__pg)return;w.__pg=1;var d=w.document,lu=0;['pointerdown','keydown','touchstart'].forEach(function(t){d.addEventListener(t,function(){lu=Date.now()},true)});
+  function say(){if(Date.now()-lu>2500)return;try{w.__ct&&w.__ct.toast('Preview only','In your own system this goes out for real.')}catch(x){}}
+  w.open=function(){say();return null};try{Object.defineProperty(w.navigator,'share',{configurable:true,value:function(){say();return Promise.resolve()}})}catch(x){}
+  try{w.navigator.sendBeacon=function(){return true}}catch(x){}
+  var of=w.fetch&&w.fetch.bind(w);if(of)w.fetch=function(u,o){var m=String((o&&o.method)||(u&&u.method)||'GET').toUpperCase();if(m!=='GET'&&m!=='HEAD'){say();return Promise.resolve(new w.Response(JSON.stringify({ok:false,preview:true}),{status:200,headers:{'Content-Type':'application/json'}}))}return of(u,o)}}
+ function go(){var w=aw();if(!ready||!w||!w.__ct||!want)return;try{w.__ct.tab('home');if(want!=='home')w.__ct.go(want);w.scrollTo(0,0)}catch(x){}LD.hidden=true}
+ F.addEventListener('load',function(){if(F.getAttribute('src')==='about:blank')return;var w=aw();guard(w);var n=0,iv=setInterval(function(){n++;if((w.__ct&&w.__ct.go)||n>80){clearInterval(iv);ready=true;go()}},100)});
+ function open(b){btn=b;want=b.dataset.s;NM.textContent=b.dataset.n;sy=scrollY;[].forEach.call(document.querySelectorAll('video'),function(v){if(!v.paused)v.pause()});
+  OV.hidden=false;document.documentElement.classList.add('ov');
+  if(F.getAttribute('src')==='about:blank'){LD.hidden=false;try{localStorage.setItem('ct_spl_done',String(Date.now()))}catch(x){}F.src=src}else{LD.hidden=ready;go()}
+  setTimeout(function(){BK.focus()},60)}
+ function close(){if(OV.hidden)return;OV.hidden=true;document.documentElement.classList.remove('ov');scrollTo(0,sy);if(btn){btn.classList.add('seen');btn.querySelector('em').textContent='seen ✓';btn.focus({preventScroll:true})}btn=null}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.see');if(b)open(b)});
+ BK.addEventListener('click',close);OV.querySelector('.apbd').addEventListener('click',close);
+ addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  [].forEach.call(document.querySelectorAll('.vid'),function(w){var v=w.querySelector('video');w.querySelector('button').addEventListener('click',function(){w.classList.add('on');v.controls=true;v.play()})});
  [].forEach.call(document.querySelectorAll('[data-show]'),function(b){b.addEventListener('click',function(){var w=document.getElementById(b.dataset.show);w.hidden=false;b.hidden=true})});
  if(innerWidth<700)[].forEach.call(document.querySelectorAll('#o4 .inc'),function(d){d.open=false});
