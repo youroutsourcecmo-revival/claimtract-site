@@ -869,6 +869,25 @@ v.addEventListener("ended",function(){if(talking){window.ctEz.done=true;toggle()
 ez.addEventListener("click",toggle);ez.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
 })();
 </script>
+<style id="rail-o2-layout">/* Dec 13 (founder): on laptops the payment section takes option 2's layout too: Part 2 video on the left, prices and the $1 button on the right, the trial list folded under it ("Everything in the $1 trial"), tap to open. */
+@media (min-width:900px){
+ #rail .rlg{display:grid!important;grid-template-columns:260px minmax(0,1fr)!important;gap:36px!important;max-width:1000px!important;align-items:start}
+ #rail .rll{display:contents!important}
+ #rail .v2{grid-column:1;grid-row:1/span 2;position:sticky;top:70px}
+ #rail .prc{grid-column:2;grid-row:1;position:static!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+ #rail .prc .rung{padding:14px 16px!important;border-radius:16px}
+ #rail .prc .rung .pr{font-size:28px}
+ #rail .prc .go{max-width:420px}
+ #rail .fl{grid-column:2;grid-row:2;padding:4px 16px 10px;border-radius:16px;background:rgba(22,35,58,.55);border:1px solid rgba(233,238,245,.1)}
+ #rail .fl .flh{cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:0;padding:12px 0;font-size:15px;letter-spacing:0;text-transform:none;color:#fff!important;font-weight:800}
+ #rail .fl .flh::after{content:"\25BE";font-size:14px;transition:transform .2s}
+ #rail .fl.op .flh::after{transform:rotate(180deg)}
+ #rail .fl .flg{display:none}
+ #rail .fl.op .flg{display:block}
+}</style>
+<script>(function(){var fl=document.querySelector("#rail .fl"),h=fl&&fl.querySelector(".flh");if(!h)return;h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-expanded","false");
+function t(){if(innerWidth<900)return;var o=fl.classList.toggle("op");h.setAttribute("aria-expanded",o?"true":"false")}
+h.addEventListener("click",t);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}})})();</script>
 <style id="ez-hero-only-css">html.ez-heroonly #ez{opacity:0!important;pointer-events:none!important;transition:opacity .4s}html.ez-heroonly #ez::after,html.ez-heroonly #ez .em{pointer-events:none!important}</style>
 <script>/* Dec 13 (Ezekiel): the avatar follows the visitor only until they press play once. After that first play it lives in the hero section only, and stays out of the rest of the page (it finishes talking first). */
 (function(){var H=document.documentElement,ez=document.getElementById("ez"),hero=document.getElementById("hero");if(!ez||!hero)return;
