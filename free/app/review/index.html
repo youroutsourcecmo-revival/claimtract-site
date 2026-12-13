@@ -7,6 +7,7 @@
 <title>Article · Back office</title>
 <link rel="icon" href="/assets/brand/ct-mark-dark.png">
 <style>
+[hidden]{display:none!important}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#0E0F12;font-family:Inter,system-ui,-apple-system,sans-serif;color:#E9EDEF}
 .bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:#14161A;border-bottom:1px solid rgba(255,255,255,.1)}
 .bar img.lg{width:26px;height:26px}.bar .tt{flex:1;min-width:0}.bar .tt b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -80,7 +81,7 @@ function bar(a){
  else nt.hidden=true;
  mn.classList.toggle('n',!nt.hidden)}
 function paint(){
- var a=A.get(id);if(!a){mn.innerHTML='<p class="gone">This article is gone.</p>';$('tt').textContent='Article';['bOk','bBk','bEd'].forEach(function(k){$(k).hidden=true});return}
+ var a=A.get(id);if(!a){mn.innerHTML='<p class="gone">This article is gone.</p>';$('tt').textContent='Article';['bOk','bBk','bEd','bLv','pl'].forEach(function(k){if($(k))$(k).hidden=true});return}
  var key=a.id+'|'+(a.v||1);bar(a);if(key===lastKey)return;lastKey=key;
  if(a.page){
   var u=A.pub(a);u+=(u.indexOf('?')>=0?'&':'?')+'pv=1';
