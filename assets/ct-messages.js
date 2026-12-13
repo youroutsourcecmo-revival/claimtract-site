@@ -621,7 +621,7 @@
     sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
     cur: function () { return open; }, name: function () { var t = curT(); return t ? t.name : ''; },
-    openThread: function (id) { if (!id) return; binTab = 0; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); },
+    openThread: function (id) { if (!id) return; load(); binTab = 0; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); },
     addPhoto: function (urls) { var t = curT(); if (!t || C.cur() !== 'thread') return 'nothread'; if (real()) return 'real'; t.msgs = t.msgs || []; t.msgs.push(['c', '[photo]', [].concat(urls)]); refresh(); return 'ok'; },
     inCount: function () { var t = curT(); return t ? (t.msgs || []).filter(function (m) { return m[0] === 'h'; }).length : 0; },
     simReply: function (txt, ph) { var t = curT(); if (!t || real()) return; t.msgs = t.msgs || []; t.msgs.push(['h', txt]); if (ph) t.msgs.push(['h', '[photo]', [].concat(ph)]); t.last = txt; t.at = 'Now'; if (C.cur() === 'thread') refresh(); } };
