@@ -15,7 +15,7 @@
     '#hovw .hovh{flex:none;display:flex;align-items:center;gap:8px;padding:max(6px,env(safe-area-inset-top)) 4px 6px 12px;background:#0B0B0D;color:#E9EDEF;border-bottom:1px solid #1F2226}' +
     '#hovw .hovh svg{flex:none;color:#F5A524}#hovw .hovh div{flex:1;min-width:0}#hovw .hovh b{display:block;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '#hovw .hovh small{display:block;font-size:12px;color:#8696A0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-    '#hovw .hovx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#E9EDEF;font:400 28px/1 Inter,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer}' +
+    '#hovw .hovx{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#E9EDEF;font:400 28px/1 Inter,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer}' +
     '#hovw .hovb{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}' +
     '#hovw iframe{position:absolute;left:0;top:0;border:0;background:#000;transform-origin:0 0}' +
     '#hovw.dk .hovs{background:rgba(0,0,0,.28)}' +
@@ -42,7 +42,8 @@
       p.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + pw + 'px;height:' + ph + 'px';
       W = pw - 20; H = ph - 20 - h.offsetHeight;
     }
-    var k = W / 390; f.style.width = '390px'; f.style.height = Math.ceil(H / k) + 'px'; f.style.transform = 'scale(' + k.toFixed(4) + ')';
+    /* Ezeke Dec 13: never scale the homeowner's page up (a wide workspace made it huge); at most phone size, wider space just shows more */
+    var k = Math.min(1, W / 390); f.style.width = Math.round(W / k) + 'px'; f.style.height = Math.ceil(H / k) + 'px'; f.style.transform = 'scale(' + k.toFixed(4) + ')';
   }
   function close() { if (!el) return; el.remove(); el = null; try { localStorage.removeItem('ct_hov'); } catch (e) {} removeEventListener('resize', place); removeEventListener('keydown', onKey); }
   function onKey(e) { if (e.key === 'Escape') close(); }

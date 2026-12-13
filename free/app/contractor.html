@@ -68,7 +68,7 @@ function now(){var d=new Date(),h=d.getHours();return((h+11)%12+1)+':'+('0'+d.ge
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
 function paint(){
  $('asks').innerHTML=asks.map(function(a){return '<div class="ask'+(a[2]?' ok':'')+'"><span class="ck">'+(a[2]?'&#10003;':'')+'</span><span>'+esc(a[0])+'</span>'+(a[2]?'<em>Sent</em>':'')+'</div>'}).join('');
- $('done').innerHTML=asks.every(function(a){return a[2]})?'<div class="sb"><span class="av sa">S</span><p>That&#8217;s everything Cedric asked for. Thank you! He&#8217;ll reach out if he needs more.</p></div>':'';
+ $('done').innerHTML=asks.every(function(a){return a[2]})?'<div class="sb"><span class="av sa">S</span><p>That&#8217;s everything Cedric asked for. Thank you! Cedric will reach out if anything else is needed.</p></div>':'';
  $('items').innerHTML=items.length?items.map(function(x){return '<div class="it"><i>'+x.ic+'</i><div>'+esc(x.l)+'<small>'+esc(x.t)+' · to Cedric</small></div></div>'}).join(''):'<div class="empty">Nothing yet. Use the buttons below.</div>';
 }
 function add(kind,label,ic){items.unshift({l:label,t:now(),ic:ic});for(var i=0;i<asks.length;i++){if(!asks[i][2]&&asks[i][1]===kind){asks[i][2]=1;break}}paint();toast('Got it. Sent to Cedric.')}
@@ -91,4 +91,11 @@ try{if(localStorage.getItem('ct_c_es')==='1')$('es').classList.add('off')}catch(
 $('esx').onclick=function(){$('es').classList.add('off');try{localStorage.setItem('ct_c_es','1')}catch(x){}};
 })();
 </script>
+<script>/* Ezeke Dec 13: opened from a back office, this page names that back office's adjuster, not the demo's Cedric */
+(function(){var P=null;try{P=(window.parent&&window.parent!==window&&window.parent.__boProf)||(window.opener&&window.opener.__boProf)||null}catch(e){}
+if(!P&&/\/backoffice\//.test(document.referrer||''))P={name:'Sample Adjuster',first:'Sample'};if(!P)return;
+function fx(t){return t.replace(/Cedric Moore/g,P.name).replace(/\bCedric\b/g,P.first)}
+function walk(n){if(n.nodeType===3){if(/Cedric/.test(n.nodeValue))n.nodeValue=fx(n.nodeValue);return}if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.nodeName))return;['aria-label','title','placeholder'].forEach(function(a){var v=n.getAttribute(a);if(v&&/Cedric/.test(v))n.setAttribute(a,fx(v))});for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
+var av=document.querySelector('.hd .av');if(av)av.textContent=P.name.split(' ').map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();
+walk(document.body);new MutationObserver(function(m){m.forEach(function(r){[].forEach.call(r.addedNodes,walk)})}).observe(document.body,{childList:true,subtree:true})})();</script>
 </body></html>

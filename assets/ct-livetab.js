@@ -164,7 +164,7 @@
     if (!c) return; fromConv = c.id;
     var a = c.appt;
     form = a ? JSON.parse(JSON.stringify(a)) : { name: String(c.name || ''), address: c.addr || smpAddr(c.town ? c.town + ', FL' : ''), phone: c.phone || '', date: tomorrow(), time: '10:00', end: '14:00', kind: 'in_person', convId: c.id, sid: c.sid || '', topic: c.topic || '', sample: !!c.sample };
-    C.go('book'); setTimeout(function () { var f = document.getElementById('lap'), sc = f && f.closest('.scr'); if (sc) sc.scrollTop += f.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }, 80);
+    lapHand(); C.go('book'); setTimeout(function () { var f = document.getElementById('lap'), sc = f && f.closest('.scr'); if (sc) sc.scrollTop += f.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }, 80);
   }
   /* Set appointment from anywhere else (Messages conversation, Who's looking): the same New appointment card on Bookings, prefilled.
      o = { name, address, phone, sid, topic, sample, msgId (Messages conversation), whoKey (Who's looking person) } */
@@ -173,7 +173,7 @@
   function apptFor(o) {
     o = o || {}; fromConv = null;
     form = { name: String(o.name || ''), address: smpAddr(o.address || ''), phone: o.phone || '', date: tomorrow(), time: '10:00', end: '14:00', kind: 'in_person', sid: o.sid || '', topic: o.topic || '', sample: !!o.sample, msgId: o.msgId || '', whoKey: o.whoKey || '' };
-    C.go('book'); setTimeout(function () { var f = document.getElementById('lap'), sc = f && f.closest('.scr'); if (sc) sc.scrollTop += f.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }, 80);
+    lapHand(); C.go('book'); setTimeout(function () { var f = document.getElementById('lap'), sc = f && f.closest('.scr'); if (sc) sc.scrollTop += f.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }, 80);
   }
   function binderOpen(c) {
     if (!c || !c.binder) return;
@@ -260,6 +260,16 @@
     w.__lap = 1; C.V.book = w;
   }
   hookBook(); setTimeout(hookBook, 0);
+  /* Ezeke Dec 13: on the laptop, Set appointment also opens Bookings as a workspace. The workspace is its own page, so the
+     New appointment card (address, day, arrive-from/to window) is handed to it; Bookings re-renders once the card is wrapped. */
+  function lapHand() { try { if (!document.documentElement.classList.contains('ctstage')) localStorage.setItem('ct_lapf', JSON.stringify({ f: form, fc: fromConv, at: Date.now() })); } catch (e) {} }
+  function lapTake() {
+    if (!document.documentElement.classList.contains('ctstage')) return;
+    try { var j = JSON.parse(localStorage.getItem('ct_lapf') || 'null'); if (!j || !j.f || Date.now() - j.at > 20000) return; form = j.f; fromConv = j.fc || null; localStorage.removeItem('ct_lapf'); } catch (e) { return; }
+    if (C.cur && C.cur() === 'book') C.render('book');
+  }
+  setTimeout(function () { hookBook(); lapTake(); if (C.cur && C.cur() === 'book') C.render('book'); }, 30);
+  window.addEventListener('storage', function (e) { if (e.key === 'ct_lapf' && e.newValue) setTimeout(lapTake, 60); });
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return; var x;
     if (t.closest('[data-lapx]')) { e.stopPropagation(); var back = form && form.convId && fromConv, away = form && (form.msgId || form.whoKey); form = null; if (back) { fromConv = null; return backTo(back); } if (away) { try { C.back(); } catch (x) {} return; } return C.render('book'); }
