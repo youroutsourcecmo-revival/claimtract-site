@@ -7,3 +7,4 @@ Disallow: /welcome/
 Sitemap: https://claimtract.app/sitemap-pages.xml
 Disallow: /backoffice/
 Disallow: /desk/
+Disallow: /preview/
