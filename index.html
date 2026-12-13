@@ -900,6 +900,10 @@ h.addEventListener("click",t);h.addEventListener("keydown",function(e){if(e.key=
 <script>(function(){var r=document.getElementById("rail");if(!r)return;var h=r.querySelector(".rlh"),p=r.querySelector(".prc"),ps=r.querySelector(".pstrip");if(!h||!p||!ps)return;
 var mq=matchMedia("(min-width:900px)");function f(){if(mq.matches){if(h.parentNode!==p)p.insertBefore(h,p.firstChild)}else if(h.parentNode!==r){r.insertBefore(h,ps)}}
 f();mq.addEventListener?mq.addEventListener("change",f):mq.addListener(f)})();</script>
+<style id="seams-css">/* Dec 13 (founder): no sharp lines between sections. Photo and picture backgrounds fade into the page colour at their top and bottom, and the checkout's night sky starts from the same colour as the section above it. */
+.bg,#thisyr .vis,#grow .vis{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 calc(100% - 120px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 calc(100% - 120px),transparent 100%)}
+#rail.s{background:radial-gradient(120% 70% at 50% 110%,#1d2c4a 0%,#0E1726 62%)!important}
+</style>
 <style id="rail-pill-css">/* Dec 13 (founder): the Desktop / iPhone window switch steps aside while the checkout is on screen, so it never covers the headline */.dvsw{transition:opacity .25s}html.rail-on .dvsw{opacity:0!important;pointer-events:none!important}</style>
 <style id="ez-hero-only-css">html.ez-heroonly #ez{opacity:0!important;pointer-events:none!important;transition:opacity .4s}html.ez-heroonly #ez::after,html.ez-heroonly #ez .em{pointer-events:none!important}</style>
 <script>/* Dec 13 (Ezekiel): the avatar follows the visitor only until they press play once. After that first play it lives in the hero section only, and stays out of the rest of the page (it finishes talking first). */
