@@ -97,7 +97,7 @@
 
   /* open Messages on the Live now tab, optionally with one conversation open */
   function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { html: html, count: count, open: openLive, appt: function (o) { return apptFor(o); } };
+  window.ctLiveTab = { html: html, count: count, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
 
   /* actions */
   function post(what, body) { var c = cur(); if (!c) return; return C.api('POST', '/api/app/live-now/' + encodeURIComponent(c.sid) + '/' + what, body || {}).then(function (j) { if (!j || !j.ok) toast('Not sent', (j && (j.why || j.error)) || 'Try again.'); c.t = 0; rconv(c.sid); }).catch(function () { toast('Not sent', 'Check your connection and try again.'); }); }
@@ -152,22 +152,25 @@
   function iso(x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
   function tomorrow() { var x = new Date(); x.setDate(x.getDate() + 1); if (x.getDay() === 0) x.setDate(x.getDate() + 1); return iso(x); }
   function kLbl(k) { return k === 'video' ? 'video call' : 'in person'; }
-  function apLine(a) { return dLbl(a.date) + ' · ' + tLbl(a.time) + ' · ' + kLbl(a.kind); }
+  function tS(t) { return tLbl(t).replace(':00 ', ' '); }
+  function wLbl(a) { return a.end && a.end > a.time ? tS(a.time) + ' to ' + tS(a.end) : tLbl(a.time); }
+  function dirU(ad) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ad || ''); }
+  function apLine(a) { return dLbl(a.date) + ' · ' + wLbl(a) + ' · ' + kLbl(a.kind); }
   function tOpts(sel) { if (typeof window.hrOpts === 'function') return window.hrOpts(sel); var o = ''; for (var h = 8; h <= 20; h++) ['00', '30'].forEach(function (m) { if (h === 20 && m === '30') return; var v = ('0' + h).slice(-2) + ':' + m; o += '<option value="' + v + '"' + (v === sel ? ' selected' : '') + '>' + tLbl(v) + '</option>'; }); return o; }
   var APPTS = [], form = null, fromConv = null;
-  function gcal(a) { var d = (a.date || '').replace(/-/g, ''), t = (a.time || '10:00').replace(':', ''), e = ('0' + Math.min(23, +t.slice(0, 2) + 1)).slice(-2) + t.slice(2);
+  function gcal(a) { var d = (a.date || '').replace(/-/g, ''), t = (a.time || '10:00').replace(':', ''), e = a.end && a.end > a.time ? a.end.replace(':', '') : ('0' + Math.min(23, +t.slice(0, 2) + 1)).slice(-2) + t.slice(2);
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent((a.kind === 'video' ? 'Video call with ' : 'Inspection with ') + a.name) + '&dates=' + d + 'T' + t + '00/' + d + 'T' + e + '00&location=' + encodeURIComponent(a.address || '') + '&details=' + encodeURIComponent(a.phone ? 'Phone: ' + a.phone : ''); }
   function apptJump(c) {
     if (!c) return; fromConv = c.id;
     var a = c.appt;
-    form = a ? JSON.parse(JSON.stringify(a)) : { name: String(c.name || ''), address: c.addr || (c.town ? c.town + ', FL' : ''), phone: c.phone || '', date: tomorrow(), time: '10:00', kind: 'in_person', convId: c.id, sid: c.sid || '', topic: c.topic || '', sample: !!c.sample };
+    form = a ? JSON.parse(JSON.stringify(a)) : { name: String(c.name || ''), address: c.addr || (c.town ? c.town + ', FL' : ''), phone: c.phone || '', date: tomorrow(), time: '10:00', end: '14:00', kind: 'in_person', convId: c.id, sid: c.sid || '', topic: c.topic || '', sample: !!c.sample };
     C.go('book'); setTimeout(function () { var f = document.getElementById('lap'), sc = f && f.closest('.scr'); if (sc) sc.scrollTop += f.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }, 80);
   }
   /* Set appointment from anywhere else (Messages conversation, Who's looking): the same New appointment card on Bookings, prefilled.
      o = { name, address, phone, sid, topic, sample, msgId (Messages conversation), whoKey (Who's looking person) } */
   function apptFor(o) {
     o = o || {}; fromConv = null;
-    form = { name: String(o.name || ''), address: o.address || '', phone: o.phone || '', date: tomorrow(), time: '10:00', kind: 'in_person', sid: o.sid || '', topic: o.topic || '', sample: !!o.sample, msgId: o.msgId || '', whoKey: o.whoKey || '' };
+    form = { name: String(o.name || ''), address: o.address || '', phone: o.phone || '', date: tomorrow(), time: '10:00', end: '14:00', kind: 'in_person', sid: o.sid || '', topic: o.topic || '', sample: !!o.sample, msgId: o.msgId || '', whoKey: o.whoKey || '' };
     C.go('book'); setTimeout(function () { var f = document.getElementById('lap'), sc = f && f.closest('.scr'); if (sc) sc.scrollTop += f.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }, 80);
   }
   function binderOpen(c) {
@@ -213,7 +216,7 @@
         c.appt = JSON.parse(JSON.stringify(a)); c.qVisit = 1;
         c.msgs.push(['n', (again ? 'Appointment changed · ' : 'Appointment set · ') + a.label, 'appt']);
         if (!again) { c.binder = r.id || c.binder; c.msgs.push(['n', 'Claim binder issued to ' + first, 'binder']); }
-        c.draft = 'You\'re all set: ' + dLbl(a.date) + ' at ' + tLbl(a.time) + (a.kind === 'video' ? ', on a video call. I\'ll send you the link.' : '. I\'ll come to the house.');
+        c.draft = 'You\'re all set: ' + dLbl(a.date) + (a.end && a.end > a.time ? ', between ' + tS(a.time) + ' and ' + tS(a.end) : ' at ' + tLbl(a.time)) + (a.kind === 'video' ? ', on a video call. I\'ll send you the link.' : '. I\'ll come to the house.');
         toast(again ? 'Appointment changed' : 'Appointment set', again ? 'It\'s updated on your calendar.' : first + ' is in Clients now, with a claim binder.');
         var back = fromConv; fromConv = null;
         return backTo(back || c.id);
@@ -235,14 +238,14 @@
     return '<div class="card lap" id="lap"><div class="laph"><b>' + (again ? 'Appointment with ' + esc(f1) : a.convId ? 'New appointment · ' + esc(f1) : 'New appointment') + '</b><button class="lapx" data-lapx aria-label="Close">&times;</button></div>' +
       '<div class="lapg"><label>Name<input data-lapf="name" value="' + esc(a.name) + '" autocomplete="off"></label><label>Phone<input data-lapf="phone" type="tel" value="' + esc(a.phone) + '" placeholder="Optional"></label>' +
       '<label class="w">Address<input data-lapf="address" value="' + esc(a.address) + '" placeholder="Street, town"></label>' +
-      '<label>Day<input type="date" data-lapf="date" value="' + esc(a.date) + '"></label><label>Time<select data-lapf="time">' + tOpts(a.time) + '</select></label></div>' +
+      '<label class="w">Day<input type="date" data-lapf="date" value="' + esc(a.date) + '"></label><label>Arrive from<select data-lapf="time">' + tOpts(a.time) + '</select></label><label>To<select data-lapf="end">' + tOpts(a.end || '') + '</select></label></div>' +
       '<div class="lapk"><button type="button" data-lapk="in_person"' + (a.kind !== 'video' ? ' class="on"' : '') + '>In person</button><button type="button" data-lapk="video"' + (a.kind === 'video' ? ' class="on"' : '') + '>Video call</button></div>' +
       '<button class="lapgo" data-lapsave>' + (again ? 'Save changes' : 'Set appointment') + '</button>' +
       (again ? '<a class="lapcal" href="' + esc(gcal(a)) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' : '<small class="lapn">Setting it issues ' + esc(f1) + '\'s claim binder and moves ' + esc(f1) + ' to Clients.</small>') + '</div>';
   }
   function rowsHtml() {
     if (real()) return '';
-    return APPTS.map(function (a) { var x = pd(a.date) || new Date(); return '<div class="ap" data-lapedit="' + esc(a.id) + '"><div class="dt"><small>' + DN[x.getDay()].toUpperCase() + '</small><b>' + x.getDate() + '</b></div><div><b>' + esc(a.name) + '</b><small>' + tLbl(a.time) + ' · ' + (a.kind === 'video' ? 'Video call' : 'In person') + (a.address ? ' · ' + esc(a.address.replace(/,\s*FL$/, '')) : '') + '</small><div class="mini ok">&#10003; Claim binder issued</div></div><span class="lapch">&#8250;</span></div>'; }).join('');
+    return APPTS.map(function (a) { var x = pd(a.date) || new Date(); return '<div class="ap" data-lapedit="' + esc(a.id) + '"><div class="dt"><small>' + DN[x.getDay()].toUpperCase() + '</small><b>' + x.getDate() + '</b></div><div><b>' + esc(a.name) + '</b><small>' + wLbl(a) + ' · ' + (a.kind === 'video' ? 'Video call' : 'In person') + '</small>' + (a.address && a.kind !== 'video' ? '<small class="lapad">' + esc(a.address) + ' <a href="' + esc(dirU(a.address)) + '" target="_blank" rel="noopener" data-lapdir="1">Directions</a></small>' : '') + '<div class="mini ok">&#10003; Claim binder issued</div></div><span class="lapch">&#8250;</span></div>'; }).join('');
   }
   function hookBook() {
     var vb = C.V && C.V.book; if (!vb || vb.__lap) return;
@@ -260,7 +263,8 @@
     if (t.closest('[data-lapx]')) { e.stopPropagation(); var back = form && form.convId && fromConv, away = form && (form.msgId || form.whoKey); form = null; if (back) { fromConv = null; return backTo(back); } if (away) { try { C.back(); } catch (x) {} return; } return C.render('book'); }
     if ((x = t.closest('[data-lapk]'))) { e.stopPropagation(); readForm(); form.kind = x.getAttribute('data-lapk'); [].forEach.call(x.parentNode.children, function (b) { b.classList.toggle('on', b === x); }); return; }
     if ((x = t.closest('[data-lapsave]'))) { e.stopPropagation(); return saveForm(x); }
-    if (t.closest('[data-lapnew]')) { e.stopPropagation(); fromConv = null; form = { name: '', address: '', phone: '', date: tomorrow(), time: '10:00', kind: 'in_person', sample: !real() }; C.render('book'); setTimeout(function () { var i = document.querySelector('#lap [data-lapf=name]'); if (i) i.focus(); }, 60); return; }
+    if (t.closest('[data-lapnew]')) { e.stopPropagation(); fromConv = null; form = { name: '', address: '', phone: '', date: tomorrow(), time: '10:00', end: '14:00', kind: 'in_person', sample: !real() }; C.render('book'); setTimeout(function () { var i = document.querySelector('#lap [data-lapf=name]'); if (i) i.focus(); }, 60); return; }
+    if (t.closest('[data-lapdir]')) { e.stopPropagation(); return; }
     if ((x = t.closest('[data-lapedit]'))) { e.stopPropagation(); var a = APPTS.filter(function (y) { return y.id === x.getAttribute('data-lapedit'); })[0]; if (!a) return; if (a.convId && D[a.convId]) return openLive(a.convId); if (a.msgId && window.__ctMsg) return window.__ctMsg.openBinder(a.msgId); fromConv = null; form = JSON.parse(JSON.stringify(a)); return C.render('book'); }
   }, true);
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 'ltin') { var c = cur(); if (c) c.draft = e.target.value; } });
@@ -294,7 +298,7 @@
     '.app.ltfull #wr{left:8px!important;right:auto!important;top:auto!important;bottom:var(--ctwrb,max(7px,calc(env(safe-area-inset-bottom) - 16px)))!important;opacity:1}' +
     /* New appointment card on Bookings */
     '.lap{padding:10px 12px!important;margin-bottom:10px;border-color:var(--go)!important}.laph{display:flex;align-items:center;gap:8px;margin:-4px -6px 4px 0}.laph b{flex:1;font-size:14px}.lapx{flex:none;width:40px;height:40px;border:0;background:transparent;color:inherit;font:400 26px/1 Inter,system-ui;cursor:pointer;opacity:.8}' +
-    '.lapg{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.lapg label{display:flex;flex-direction:column;gap:2px;font:600 11.5px Inter,system-ui;color:var(--mu);min-width:0}.lapg label.w{grid-column:1/-1}' +
+    '.lapad{display:block;font-size:11px!important;margin-top:2px}.lapad a{color:var(--go);font-weight:700;text-decoration:none;margin-left:4px}.lapg{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.lapg label{display:flex;flex-direction:column;gap:2px;font:600 11.5px Inter,system-ui;color:var(--mu);min-width:0}.lapg label.w{grid-column:1/-1}' +
     '.lapg input,.lapg select{width:100%;box-sizing:border-box;min-height:40px;border:1px solid var(--ln);background:transparent;color:var(--tx,inherit);border-radius:10px;padding:0 9px;font:15px Inter,system-ui;color-scheme:light dark}' +
     '.lapk{display:flex;gap:6px;margin:8px 0}.lapk button{flex:1;min-height:38px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:inherit;font:700 13px Inter,system-ui;cursor:pointer}.lapk button.on{background:var(--go);border-color:var(--go);color:#111}' +
     '.lapgo{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--go);color:#111;font:800 14px Inter,system-ui;cursor:pointer}.lapgo:disabled{opacity:.6}.lapn{display:block;font-size:11.5px;color:var(--mu);text-align:center;margin-top:5px}' +
