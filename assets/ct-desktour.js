@@ -118,6 +118,7 @@ function show(a,b,fn){if(!a)return;var n=D.createElement("div");n.className="ctn
 new MutationObserver(function(){var on=T.classList.contains("on");if(on&&!was){var f=NXT;NXT=null;if(!f)T._fn=null;show((D.getElementById("tt")||{}).textContent,(D.getElementById("ts")||{}).textContent,f)}was=on}).observe(T,{attributes:true,attributeFilter:["class"]});
 if(!(/[?&]demo=1\b/.test(location.search)||/^\/backoffice\/sampleadjuster/.test(location.pathname)))return;
 function th(id,ws){return function(){try{if(window.__ctMsg)window.__ctMsg.openThread(id)}catch(e){}if(ws)try{if(window.__ctWS)window.__ctWS.open({k:"th",v:id})}catch(e){}}}
+window.__ctNotify=function(a,b,id){NXT=th(id,true);T._fn=th(id,true);try{window.__ct.toast(a,b)}catch(e){}};
 var F=[["Gloria Grant · Atlantic Beach","The insurance adjuster is coming Friday at 1.","m4"],["Jane Ortiz · Jacksonville Beach","Gloria sent me. My water heater leaked into the garage.","m2"],["Mary Collins · Ponte Vedra","Sent a photo of the ceiling","m1"],["Mike Brennan · Neptune Beach","Yes, Thursday at 10 works.","m3"]],fi=0;
 function next(){if(!D.hidden&&window.__ct&&window.__ct.toast){var it=F[fi++%F.length];NXT=th(it[2],true);T._fn=th(it[2],true);window.__ct.toast(it[0],it[1])}setTimeout(next,40000)}
 setTimeout(next,15000)})();
