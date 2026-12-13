@@ -31,9 +31,13 @@ button:active{transform:scale(.97)}
 .list li button.on{background:#1a2440;color:#fff}
 .list li button em{font-style:normal;color:#E11D2E;margin-right:8px;display:inline-block;width:22px}
 @media(min-width:900px){h1{font-size:32px}.tx p{font-size:19px}main{padding-top:24px}}
+.full{max-width:720px;margin:0 auto 4px;padding:10px 16px 0}
+.full .lb{font-size:13px;color:#9aa6bf;margin-bottom:6px;display:block}
+.full audio{width:100%;height:44px;border-radius:12px}
 </style></head>
 <body>
 <header><b>The story cut</b><span>Scratch copy · normal speed</span></header>
+<div class="full"><span class="lb">The whole story, start to finish (about 9½ minutes)</span><audio id="fa" controls preload="metadata" src="/assets/story-cut/story-cut-full.mp3?v=1"></audio></div>
 <main>
  <p class="eb" id="eb"></p>
  <h1 id="h"></h1>
@@ -80,6 +84,11 @@ A.forEach(function(x){x.onplay=x.onpause=function(){if(x===a)setBtn()};
  x.ontimeupdate=function(){if(x===a&&x.duration)$('pi').style.width=(x.currentTime/x.duration*100)+'%'};
  x.onended=function(){if(x!==a)return;if($('au').checked&&i<S.length-1){$('pi').style.width='100%';tmr=setTimeout(function(){tmr=null;load(i+1,true)},GAP);setBtn()}else setBtn()}});
 $('pg').onclick=function(e){if(a.duration){var r=this.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration}};
+
+var OFF=[0, 25.36, 62.7, 95.17, 130.3, 143.21, 158.76, 176.06, 188.9, 216.56, 232.76, 250.9, 271.3, 286.58, 302.46, 316.81, 328.86, 358.95, 370.68, 384.12, 398.44, 418.09, 425.74, 435.89, 446.21, 456.93, 486.11, 511.02, 536.77, 552.92],fa=$('fa');
+fa.onplay=function(){clearTimeout(tmr);tmr=null;A.forEach(function(x){x.pause()});setBtn()};
+A.forEach(function(x){x.addEventListener('play',function(){fa.pause()})});
+fa.ontimeupdate=function(){var t=fa.currentTime,k=0;for(var j=0;j<OFF.length;j++)if(t>=OFF[j])k=j;if(k!==i){i=k;show()}};
 var h=parseInt(location.hash.slice(1),10);load(h>=1&&h<=S.length?h-1:0,false);
 </script>
 </body></html>
