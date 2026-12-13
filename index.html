@@ -492,10 +492,10 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
  </div>
  </div>
  <div class="copy">
-  <p class="eb"><span data-p="{full}&#39;s first year">Your first year</span></p>
+  <p class="eb"><span data-p="{full}, as time goes on">As time goes on</span></p>
   <h2>Every claim you work keeps talking.</h2>
   <p>Each claim grows its own answers. A few, or a lot. Nobody knows, and that's fine. You approve every page, and you never write a word. So picture a year from now. How many answers would be out there with your name on them?</p>
-  <h2 class="cl">Every claim. More answers. Your name on all of them.</h2>
+  <h2 class="cl">More claims. More case studies. More answers. Your name on all of them.</h2>
  </div>
 </section>
 
@@ -1919,6 +1919,25 @@ var vis=false;new IntersectionObserver(function(es){es.forEach(function(e){vis=e
 document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else if(vis)start()});
 })();</script>
 
+<style>/* every dot is a search (Dec 13, founder): the little card a dot shows on hover or tap, in any web or map of dots */
+.dq{position:absolute;z-index:7;left:0;top:0;max-width:min(290px,78%);box-sizing:border-box;padding:8px 12px 8px 10px;border-radius:12px;background:#fff;color:#1F2733;box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 0 2px rgba(245,196,81,.55);pointer-events:none;opacity:0;transform:translateY(4px) scale(.96);transition:opacity .18s,transform .18s}
+.dq.on{opacity:1;transform:none}
+.dqs{display:flex;align-items:flex-start;gap:7px;font:600 13px/1.3 Inter,system-ui,sans-serif}
+.dqs svg{flex:none;width:15px;height:15px;margin-top:1px;fill:none;stroke:#5F6B7A;stroke-width:2.4;stroke-linecap:round}
+.dq small{display:block;margin:4px 0 0 22px;font:700 10.5px/1.25 Inter,system-ui,sans-serif;color:#9A5300}
+.dqr{position:absolute;z-index:6;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid #FFD36E;box-shadow:0 0 14px rgba(255,211,110,.95),inset 0 0 8px rgba(255,211,110,.8);pointer-events:none;opacity:0;transform:scale(.4);transition:opacity .18s,transform .18s}
+.dqr.on{opacity:1;transform:scale(1)}
+@media (max-width:420px){.dq{max-width:84%;padding:7px 10px 7px 9px}.dqs{font-size:12px}.dq small{font-size:10px}}
+</style>
+<script>/* shared: show a dot's search. ctDotTip(host) adds the card to a positioned box and returns show(x,y,query) / hide(). Any future display of the dots can reuse it. */
+window.ctCityQ=function(q){var m=window.ctMe,c=m&&m.city;q=String(q||"");return c?q.replace("{city}",c):q.replace(/ in \{city\}/,"").replace("{city}","")};
+window.ctDotTip=function(host){var el=document.createElement("div");el.className="dq";el.setAttribute("aria-hidden","true");el.innerHTML='<span class="dqs"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><b></b></span><small></small>';host.appendChild(el);
+ var B=el.querySelector("b"),M=el.querySelector("small"),last="";
+ function nm(){var m=window.ctMe;return m&&m.full?m.full:"you"}
+ return{el:el,show:function(x,y,q){if(q!==last){B.textContent=q;last=q}M.textContent="Every search like this lands on "+nm();el.classList.add("on");
+  var hw=host.clientWidth,hh=host.clientHeight,w=el.offsetWidth,h=el.offsetHeight,l=x+16,t=y-h-14;if(l+w>hw-6)l=x-16-w;if(l<6)l=Math.max(6,Math.min(hw-w-6,x-w/2));if(t<6)t=y+18;if(t+h>hh-6)t=Math.max(6,hh-h-6);el.style.left=l+"px";el.style.top=t+"px"},
+  hide:function(){el.classList.remove("on")}}};
+</script>
 <style id="thisyr-css">/* This year (Dec 13, founder): "the city lights up". A night map of the adjuster's town; one light per answer page comes on month by month, street by street; a few lights show the answer they hold; at month 12 a homeowner searches from her kitchen and the light nearest her house carries the adjuster's name. Old dot grid parked in claimtract-ops/parked/thisyr-dotgrid.html */
 .tyv{display:flex;align-items:center;justify-content:center}
 .tyw{position:relative;display:flex;flex-direction:column;width:100%;max-width:560px}
@@ -2041,7 +2060,7 @@ function badge(){var w=who(),I=BG.querySelector(".ctyi");BG.querySelector(".ctyn
 addEventListener("ctme",function(){setTimeout(badge,0)});badge();
 /* answer cards: a lit light pops its answer for a few seconds, up to 2 at a time */
 var pops=[],pt=0,ti=0;
-function popOne(){if(pops.length>=2||MF<.6||C.classList.contains("end"))return;var n=lit(MF),cand=[];for(var i=Math.max(0,n-120);i<n;i++)if(!L[i]._p&&!(FS&&L[i].x>660))cand.push(L[i]);if(!cand.length)return;
+function popOne(){if(HC||pops.length>=2||MF<.6||C.classList.contains("end"))return;var n=lit(MF),cand=[];for(var i=Math.max(0,n-120);i<n;i++)if(!L[i]._p&&!(FS&&L[i].x>660))cand.push(L[i]);if(!cand.length)return;
  var l=cand[Math.floor(rnd()*cand.length)],cx=l.x*SC,cy=l.y*SC;if(pops.some(function(p){return Math.abs(p._y-cy)<H*.32}))return;
  var c=document.createElement("div");c.className="tya";c.innerHTML='<span class="tyah"><i></i><i></i><i></i></span><b></b><em class="tyby"></em><span class="tyal"></span><span class="tyal" style="width:68%"></span>';
  var w=who();c.querySelector(".tyby").textContent=w?w.n+" · "+w.l:"Your name, Licensed PA";var q=DQ[l.d];c.querySelector("b").textContent=q[(ti++)%q.length];C.appendChild(c);
@@ -2053,6 +2072,14 @@ function popLoop(){if(!vis||document.hidden){pt=0;return}popOne();pt=setTimeout(
 function popStart(){if(!pt)pt=setTimeout(popLoop,900)}
 function popStop(){clearTimeout(pt);pt=0;pops.forEach(function(c){clearTimeout(c._t);c._l._p=0;c.remove()});pops=[]}
 function popClear(){pops.forEach(function(c){c.classList.remove("in")})}
+/* every light is a search: hover a lit light, or tap it on a phone, and it comes forward with the search it answers */
+var HC=null,HCt=0,TIPC=window.ctDotTip?ctDotTip(C):null,RG=document.createElement("i");RG.className="dqr";C.appendChild(RG);
+function nearL(x,y,r){if(!W)return null;var n=Math.min(L.length,lit(MF)),b=null,bd=r*r;for(var i=0;i<n;i++){var l=L[i],dx=l.x*SC-x,dy=l.y*SC-y,d=dx*dx+dy*dy;if(d<bd){bd=d;b=l}}return b}
+function showL(l,tap){clearTimeout(HCt);if(l===HC&&!tap)return;HC=l;if(!l){RG.classList.remove("on");TIPC&&TIPC.hide();return}popClear();var q=DQ[l.d]||DQ[0],x=l.x*SC,y=l.y*SC;RG.style.left=x+"px";RG.style.top=y+"px";RG.classList.add("on");TIPC&&TIPC.show(x,y,q[(l.r||0)%q.length]);if(tap)HCt=setTimeout(function(){showL(null)},4500)}
+function cpt(e){var r=C.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+C.addEventListener("pointermove",function(e){if(e.pointerType!="mouse")return;var p=cpt(e),l=nearL(p[0],p[1],14);C.style.cursor=l?"pointer":"";showL(l)});
+C.addEventListener("pointerleave",function(){C.style.cursor="";showL(null)});
+C.addEventListener("pointerdown",function(e){if(e.pointerType=="mouse")return;var p=cpt(e),l=nearL(p[0],p[1],24);showL(l,true)});
 var QT="Water stain on the ceiling. Who do I call first?";
 function setM(mf){var m=Math.floor(mf+1e-6);MB.textContent=m<1?"Today":"As time goes on"}
 var vis=false,run=false,raf=0,last=0,el=0,done=false,LEAD=600,STEP=750,TYP=1500,TOT=LEAD+12*STEP;
@@ -2150,11 +2177,11 @@ var seed=13;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/214748364
 function nz(v){var l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]}
 function cr(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
 var RP=.46,RA=.76,RS=1;/* the three layers */
-var nodes=[],links=[],now=0,P=[],A=[],rotY=.4,rotX=-.32;
+var nodes=[],links=[],now=0,P=[],A=[],rotY=.4,rotX=-.32,QN=0;
 function d2(a,b){return(a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y)+(a.z-b.z)*(a.z-b.z)}
 function near(list,p,k,skip){var a=[];list.forEach(function(n){if(n!==p&&n!==skip)a.push([d2(n,p),n])});a.sort(function(u,v){return u[0]-v[0]});return a.slice(0,k).map(function(u){return u[1]})}
 function link(a,b,t){if(!a||!b||a===b)return;for(var i=0;i<links.length;i++){var l=links[i];if((l.a===a&&l.b===b)||(l.a===b&&l.b===a))return}links.push({a:a,b:b,t:now+(t||0)})}
-function add(v,r,k,t){var u=nz(v),n={x:u[0]*r,y:u[1]*r,z:u[2]*r,k:k,t:now+(t||0)};nodes.push(n);return n}
+function add(v,r,k,t){var u=nz(v),n={x:u[0]*r,y:u[1]*r,z:u[2]*r,k:k,t:now+(t||0),qi:QN++};nodes.push(n);return n}
 /* an answer with its three posts just outside it */
 function answer(v,t,par){var a=add(v,RA*(.96+rnd()*.08),"A",t);A.push(a);a.posts=[];
  var u=nz([a.x,a.y,a.z]),e1=nz(cr(u,Math.abs(u[1])<.9?[0,1,0]:[1,0,0])),e2=cr(u,e1),ph=rnd()*TAU,sp=.085;
@@ -2170,7 +2197,7 @@ function dd3(a,b){return(a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1])+(a[2]-b[
  var c=Math.cos(.4),s=Math.sin(.4),c2=Math.cos(-.32),s2=Math.sin(-.32),best=0,bz=-9;DP.forEach(function(p,k){var z=-p[0]*s+p[2]*c,z2=p[1]*s2+z*c2;if(z2>bz){bz=z2;best=k}});
  var left=DP.map(function(_,k){return k}).filter(function(k){return k!==best}),ord=[best];while(left.length){var bk=0,bdd=9;left.forEach(function(k,m){var d=9;ord.forEach(function(o){d=Math.min(d,dd3(DP[k],DP[o]))});if(d<bdd){bdd=d;bk=m}});ord.push(left.splice(bk,1)[0])}
  CL=ord.map(function(k){return{p:DP[k],a:own[k]}})})();
-function reset(){nodes=[];links=[];P=[];A=[];now=0;FC=null;if(typeof focOff=="function")focOff();seed=13;rotY=.4;ci=0;nextC=500;GROW=LG.matches&&!RM;
+function reset(){nodes=[];links=[];P=[];A=[];now=0;QN=0;FC=null;if(typeof setHV=="function")setHV(null);if(typeof focOff=="function")focOff();seed=13;rotY=.4;ci=0;nextC=500;GROW=LG.matches&&!RM;
  if(!GROW){DP.forEach(function(v){P.push(add(v,RP,"P"))});P.forEach(function(p){near(P,p,2).forEach(function(m){link(p,m)})});DA.forEach(function(v){answer(v,0,null)});nodes.forEach(function(n){n.t=-1e6});links.forEach(function(l){l.t=-1e6});prog=progT=1}else{prog=progT=0}}
 function addClaim(){/* one claim lands: its case study article in the core, then its answers, each with its three posts */var C=CL[ci],first=ci===0,gap=first?520:230;ci++;
  var p=add(C.p,RP,"P",0);near(P,p,2).forEach(function(m){link(p,m,0)});P.push(p);
@@ -2215,7 +2242,7 @@ function draw(){X.setTransform(DPR,0,0,DPR,0,0);X.clearRect(0,0,W,H);nodes.forEa
   if(u<1.6&&n.t>-1e5&&n.pz>-.1){var q=Math.min(1,u/1.6),rv=(n.k=="P"?8:n.k=="A"?6:SZ*.55);X.strokeStyle="rgba("+RING[n.k]+","+(.8*(1-q)).toFixed(3)+")";X.lineWidth=1.5;X.beginPath();X.arc(n.px,n.py,rv*(1+1.4*q),0,TAU);X.stroke()}});
  /* tags: what just landed, on the answer it updated, never over the Sophia badge */
  var used=[],mw=ME.offsetWidth,mh=ME.offsetHeight;used.push([cx-mw/2-6,cy-mh/2-6-(FC?FC.sh:0),mw+12,mh+12]);if(FC&&FC.box)used.push(FC.box);X.textBaseline="middle";foc1();
- ord.slice().reverse().forEach(function(n){if(!n.tag||now-n.tt>2600||n.pz<0)return;var a=Math.min(1,(2600-(now-n.tt))/500,(now-n.tt)/250);X.font="800 "+(FS-1)+"px ui-monospace,SFMono-Regular,Menlo,monospace";var tw=X.measureText(n.tag).width+10,th=FS+4,x=n.px+8,y=n.py-th-6;if(x+tw>W-2)x=n.px-8-tw;if(x<2)x=2;if(y<2)y=n.py+7;var b=[x,y,tw,th];if(used.some(function(uu){return hit(uu,b)}))return;used.push(b);X.globalAlpha=a;X.fillStyle="#9BE7C4";rr(X,x,y,tw,th,5);X.fill();X.fillStyle="#0E1726";X.fillText(n.tag,x+5,y+th/2+.5);X.globalAlpha=1})}
+ ord.slice().reverse().forEach(function(n){if(HV||!n.tag||now-n.tt>2600||n.pz<0)return;var a=Math.min(1,(2600-(now-n.tt))/500,(now-n.tt)/250);X.font="800 "+(FS-1)+"px ui-monospace,SFMono-Regular,Menlo,monospace";var tw=X.measureText(n.tag).width+10,th=FS+4,x=n.px+8,y=n.py-th-6;if(x+tw>W-2)x=n.px-8-tw;if(x<2)x=2;if(y<2)y=n.py+7;var b=[x,y,tw,th];if(used.some(function(uu){return hit(uu,b)}))return;used.push(b);X.globalAlpha=a;X.fillStyle="#9BE7C4";rr(X,x,y,tw,th,5);X.fill();X.fillStyle="#0E1726";X.fillText(n.tag,x+5,y+th/2+.5);X.globalAlpha=1})}
 /* the search cycle: type, pick the answer, bring it out of the ball (its lines and posts come with it), open it under the name, hold, send it back */
 var QC=40,T_PK=300,T_OUT=650,T_HOLD=3400,T_BACK=700,T_GAP=700;
 function city(){var m=window.ctMe;return m&&m.city?m.city:""}
@@ -2231,9 +2258,9 @@ function cyc(){if(!FC)newQ();var a=now-FC.t,td=FC.q.length*QC,tp=td+T_PK,end=tp+
  if(QB)QB.classList.toggle("hit",a>=tp&&a<end-T_BACK)}
 function lvl(){if(!FC||!FC.n||FC.a==null)return 0;var o=FC.a-FC.tp;if(o<0)return 0;return Math.min(ease(o/T_OUT),ease((FC.end-FC.a)/T_BACK))}
 /* bring the answer out: push it (and its three posts) away from the centre, so every gold line stays attached */
-function foc0(){var e=lvl();if(!e||!FC.n.px)return;var n=FC.n,k=.24*e,dx=(n.px-cx)*k,dy=(n.py-cy)*k;n.px+=dx;n.py+=dy;n.pz=Math.max(n.pz,.9*e+n.pz*(1-e));(n.posts||[]).forEach(function(s){if(s.px!=null){s.px+=dx;s.py+=dy}})}
+function foc0(){if(HV&&HV.px!=null){var h=HV,hk=.16,hx=(h.px-cx)*hk,hy=(h.py-cy)*hk;h.px+=hx;h.py+=hy;(h.posts||[]).forEach(function(s){if(s.px!=null){s.px+=hx;s.py+=hy}})}var e=lvl();if(!e||!FC.n.px)return;var n=FC.n,k=.24*e,dx=(n.px-cx)*k,dy=(n.py-cy)*k;n.px+=dx;n.py+=dy;n.pz=Math.max(n.pz,.9*e+n.pz*(1-e));(n.posts||[]).forEach(function(s){if(s.px!=null){s.px+=dx;s.py+=dy}})}
 function foc1(){if(QB&&GX.lg){QB.style.left=cx+"px";QB.style.top=Math.max(14,cy-R-(big?62:50))+"px"}else if(QB){QB.style.left=QB.style.top=""}
- if(!FC){return}var e=lvl(),n=FC.n;var mh=ME.offsetHeight,ch=CD?CD.offsetHeight:0,cw=CD?CD.offsetWidth:0,gap=big?10:7;
+ if(HV)hvDraw();if(!FC){return}var e=lvl(),n=FC.n;var mh=ME.offsetHeight,ch=CD?CD.offsetHeight:0,cw=CD?CD.offsetWidth:0,gap=big?10:7;
  FC.sh=e*(ch+gap)/2;ME.style.transform="translate(-50%,calc(-50% - "+FC.sh.toFixed(1)+"px))";
  var ctop=cy-FC.sh+mh/2+gap;if(CD){CD.style.left=cx+"px";CD.style.top=ctop+"px";CD.style.opacity=e.toFixed(3);CD.style.transform="translateX(-50%) scale("+(.82+.18*e).toFixed(3)+")"}
  FC.box=e>0?[cx-cw/2-6,ctop-6,cw+12,ch+12]:null;
@@ -2246,12 +2273,27 @@ function foc1(){if(QB&&GX.lg){QB.style.left=cx+"px";QB.style.top=Math.max(14,cy-
  /* from the answer to the article under the name: the reader reaches the adjuster */
  var tx=Math.max(cx-cw/2+10,Math.min(cx+cw/2-10,n.px)),ty=n.py<ctop?ctop:ctop+ch;if(n.py>ctop&&n.py<ctop+ch){tx=n.px<cx?cx-cw/2:cx+cw/2;ty=Math.max(ctop+10,Math.min(ctop+ch-10,n.py))}
  var p=Math.min(1,Math.max(0,(FC.a-FC.tp-T_OUT*.5)/(T_OUT*.8)));X.strokeStyle="rgba(255,211,110,.95)";X.lineWidth=big?2.2:1.7;X.beginPath();X.moveTo(n.px,n.py);X.lineTo(n.px+(tx-n.px)*p,n.py+(ty-n.py)*p);X.stroke();X.restore()}
+/* every dot is a search (Dec 13, founder): hover a red or yellow dot, or tap it on a phone, and it comes forward with the homeowner search it answers, tied to your name */
+var SEEDS=QS.map(function(d){return d[0]}),HV=null,HVt=0,hvEnd=-1e9,TIP=window.ctDotTip?ctDotTip(N):null;
+fetch("/free/app/seeds-pa.json").then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.seeds&&d.seeds.length>20)SEEDS=d.seeds.map(function(x){return String(x.t).toLowerCase()})}).catch(function(){});
+function dq(n){var L=SEEDS.length,top=Math.min(14,L),q=n.k=="P"?SEEDS[n.qi%top]:SEEDS[top+n.qi%Math.max(1,L-top)];return ctCityQ(q||SEEDS[n.qi%L])}
+function nearDot(x,y,r){var b=null,bd=r*r;nodes.forEach(function(n){if((n.k!="P"&&n.k!="A")||n.px==null||n.pz<-.15||now-n.t<300)return;var d=(n.px-x)*(n.px-x)+(n.py-y)*(n.py-y);if(d<bd){bd=d;b=n}});return b}
+function setHV(n,tap){if(n===HV){if(n&&tap)HVt=now+4500;return}HV=n;HVt=n&&tap?now+4500:0;if(n){if(FC){FC=null;focOff()}}else{hvEnd=now;if(TIP)TIP.hide()}if(!run&&W)draw()}
+function hvDraw(){var n=HV,col=n.k=="P"?"239,68,68":"255,211,110";X.save();X.fillStyle="rgb("+col+")";X.shadowColor="rgba("+col+",.95)";X.shadowBlur=16;X.beginPath();X.arc(n.px,n.py,big?7:6,0,TAU);X.fill();X.shadowBlur=0;X.strokeStyle="rgba("+col+",.85)";X.lineWidth=2;X.beginPath();X.arc(n.px,n.py,(big?13:11)+2*Math.sin(now/160),0,TAU);X.stroke();
+ var mh=ME.offsetHeight,mw=ME.offsetWidth,tx,ty;if(Math.abs(n.px-cx)<mw/2){tx=n.px;ty=n.py<cy?cy-mh/2:cy+mh/2}else{tx=n.px<cx?cx-mw/2:cx+mw/2;ty=Math.max(cy-mh/2+6,Math.min(cy+mh/2-6,n.py))}
+ X.strokeStyle="rgba(255,211,110,.95)";X.lineWidth=big?2.2:1.7;X.setLineDash([5,5]);X.lineDashOffset=-now/40;X.beginPath();X.moveTo(n.px,n.py);X.lineTo(tx,ty);X.stroke();X.setLineDash([]);X.restore();
+ if(TIP)TIP.show(n.px,n.py,dq(n))}
+function hpt(e){var r=N.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+S.addEventListener("pointermove",function(e){if(e.pointerType!="mouse")return;var p=hpt(e),n=nearDot(p[0],p[1],big?14:12);S.style.cursor=n?"pointer":"";setHV(n,false)});
+S.addEventListener("pointerleave",function(){S.style.cursor="";setHV(null)});
+S.addEventListener("pointerdown",function(e){if(e.pointerType=="mouse")return;var p=hpt(e),n=nearDot(p[0],p[1],24);if(n)setHV(n,true);else if(HV)setHV(null)});
 reset();if(RM){if(QB){QB.classList.add("on");QE.textContent=qtext(QS[0][0])}for(var g=0;g<30;g++){grow()}now=1e9;nodes.forEach(function(n){n.t=-1e9});links.forEach(function(l){l.t=-1e9});A.forEach(function(a){a.tag=null})}
 var run=false,raf=0,last=0,lastDraw=0,nextG=900;
 function frame(ts){if(!run)return;var dt=last?Math.min(ts-last,60):16;last=ts;now+=dt;rotY+=dt*.00011;
  if(GROW&&ci<CL.length){if(now>=nextC)addClaim();progT=Math.min(1,A.length/NA);nextG=now+1400}
  else if(now>=nextG){grow();nextG=now+1500+rnd()*900}
- if(!GROW||(ci>=CL.length&&prog>.96))cyc();
+ if(HV&&HVt&&now>HVt)setHV(null);
+ if(!HV&&now-hvEnd>1200&&(!GROW||(ci>=CL.length&&prog>.96)))cyc();
  if(GROW){prog+=(progT-prog)*Math.min(1,dt/900);geo()}
  if(ts-lastDraw>=31){lastDraw=ts;draw()}raf=requestAnimationFrame(frame)}
 function start(){if(run||RM)return;run=true;last=0;raf=requestAnimationFrame(frame)}
