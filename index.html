@@ -2127,7 +2127,7 @@ var seed=13;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/214748364
 function nz(v){var l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]}
 function cr(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
 var RP=.46,RA=.76,RS=1;/* the three layers */
-var nodes=[],links=[],now=0,P=[],A=[],rotY=.4;
+var nodes=[],links=[],now=0,P=[],A=[],rotY=.4,rotX=-.32;
 function d2(a,b){return(a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y)+(a.z-b.z)*(a.z-b.z)}
 function near(list,p,k,skip){var a=[];list.forEach(function(n){if(n!==p&&n!==skip)a.push([d2(n,p),n])});a.sort(function(u,v){return u[0]-v[0]});return a.slice(0,k).map(function(u){return u[1]})}
 function link(a,b,t){if(!a||!b||a===b)return;for(var i=0;i<links.length;i++){var l=links[i];if((l.a===a&&l.b===b)||(l.a===b&&l.b===a))return}links.push({a:a,b:b,t:now+(t||0)})}
