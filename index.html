@@ -651,7 +651,7 @@ window.ctCtrStop=stop})();</script>
  </div>
  <div class="pstrip" role="list" aria-label="Pricing">
   <div role="listitem"><b>$1</b><span>for 14 days</span></div>
-  <div role="listitem"><b>$99<small>/mo</small></b><span>first 40 founders, locked for life</span></div>
+  <div role="listitem" class="fdo"><b>$99<small>/mo</small></b><span>first 40 founders, locked for life</span></div>
   <div role="listitem"><b>$299<small>/mo</small></b><span>after the founders</span></div>
  </div>
  <div class="rlg">
@@ -661,7 +661,9 @@ window.ctCtrStop=stop})();</script>
     <div class="v2w">
      <video id="v2V" playsinline preload="none" poster="/assets/video/vsl2-poster.jpg" src="/assets/video/vsl2.mp4" aria-label="Part 2: What happens to everything you've already done?"></video>
      <button type="button" class="v2p" aria-label="Play part 2, 2 minutes"><span class="pill">&#9654; Play (2:04)</span></button>
+     <div class="fav" id="fav" hidden><video id="favV" playsinline muted preload="none"></video><canvas></canvas><button type="button" class="favp"><span class="pill">&#9654; Hear Ezekiel</span></button></div>
     </div>
+    <button type="button" class="favpt" hidden>&#9654; Or watch Part 2 (2:04)</button>
    </div>
    <div class="fl">
     <p class="flh">Everything in the $1 trial</p>
@@ -692,10 +694,10 @@ window.ctCtrStop=stop})();</script>
   <aside class="prc">
    <div class="lad" role="list" aria-label="Pricing">
     <div class="rung now" role="listitem"><span class="pr">$1</span><span class="lb"><b>Today</b>The whole system, 14 days.</span></div>
-    <div class="rung fd" role="listitem"><span class="pr">$99<small>a month</small></span><span class="lb"><b>First 40 founders</b>Locked for life.</span></div>
+    <div class="rung fd fdo" role="listitem"><span class="pr">$99<small>a month</small></span><span class="lb"><b>First 40 founders</b>Locked for life.</span></div>
     <div class="rung" role="listitem"><span class="pr">$299<small>a month</small></span><span class="lb"><b>Then</b>Capped, because it was built by a public adjuster for public adjusters, who work on contingency.</span></div>
    </div>
-   <h2 class="cl">The first 40 lock $99 a month for life.</h2>
+   <h2 class="cl fdo">The first 40 lock $99 a month for life.</h2><h2 class="cl fdx">$1 for 14 days. Then $299 a month.</h2>
    <p class="svq"><b>How many old claims are sitting in your archive?</b></p>
    <a class="go js-checkout" href="/free/build/">Try the whole system for $1</a>
    <p class="terms">Cancel before day 14 and you've paid $1.</p>
@@ -2511,5 +2513,81 @@ if(!P){try{P=norm(JSON.parse(localStorage.getItem("ct_me")||"null"))}catch(e){}}
 apply(P);
 addEventListener("ctme",function(e){var n=norm(e.detail);if(n)apply(n)});
 })();</script>
+<style id="rail-o2-css">/* Dec 13 (founder): payment section in the City lights look (option 2 of the four). Same content and buttons, darker sky with glowing lights, glass price steps. */
+#rail.s{position:relative;background:radial-gradient(120% 70% at 50% 110%,#1d2c4a 0%,#0b1322 55%,#05080F 100%)!important;overflow:hidden}
+#rail.s::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;z-index:0;
+ background-image:radial-gradient(circle,#FFD27A 0 1.4px,transparent 2px),radial-gradient(circle,#F5A524 0 1.1px,transparent 1.8px),radial-gradient(circle,#E9EEF5 0 .9px,transparent 1.6px),radial-gradient(circle,#FFE3A3 0 2.2px,rgba(245,165,36,.35) 3px,transparent 7px),radial-gradient(circle,#F5A524 0 1.6px,rgba(245,165,36,.25) 2.5px,transparent 6px);
+ background-size:83px 61px,127px 97px,53px 71px,211px 139px,173px 113px;background-position:0 60%,40px 75%,20px 85%,61px 13px,107px 47px;
+ -webkit-mask:linear-gradient(180deg,transparent 30%,#000 85%);mask:linear-gradient(180deg,transparent 30%,#000 85%)}
+#rail.s>*{position:relative;z-index:1}
+#rail .v2l{color:#F5C451}
+#rail .flh{color:#F5C451}
+#rail .flg>b{color:#fff}
+#rail .flg ul{background:rgba(22,35,58,.62);border:1px solid rgba(233,238,245,.12);backdrop-filter:blur(6px)}
+#rail .flg li{color:#D6DCE5;border-top-color:rgba(233,238,245,.08)}
+#rail .see{background:rgba(245,165,36,.16);color:#F5C451}
+#rail .see.seen{background:rgba(34,197,94,.18);color:#86EFAC}
+#rail .pstrip div{background:rgba(22,35,58,.72);border:1px solid rgba(233,238,245,.14);backdrop-filter:blur(6px)}
+#rail .pstrip b{color:#fff}#rail .pstrip b small{color:#93A1B5}#rail .pstrip span{color:#C9D2DE}
+#rail .pstrip div:first-child{background:linear-gradient(135deg,rgba(245,165,36,.24),rgba(245,165,36,.07));border-color:rgba(245,165,36,.6);box-shadow:0 0 30px rgba(245,165,36,.18)}
+#rail .pstrip div:first-child b{color:#F5A524}
+#rail .pstrip .fdo{border-color:rgba(245,196,81,.45)}
+#rail .pstrip .fdo span{color:#F5C451}
+#rail .fby,#rail .rdw .fby{background:rgba(22,35,58,.62)!important;border:1px solid rgba(233,238,245,.1)}
+#rail .fby p,#rail .rdw .fby p{color:#C9D2DE!important}
+#rail .prc .terms,#rail p.terms{background:rgba(22,35,58,.62)!important;color:#C9D2DE!important;border:1px solid rgba(233,238,245,.1)!important}
+#rail .prc h2.cl,#rail .prc .svq{color:#fff!important}
+#rail .rdw .fq{background:rgba(22,35,58,.72);border:1px solid rgba(233,238,245,.14)!important;box-shadow:none}
+#rail .rdw .fq>button{color:#fff}
+#rail .rdw .q,#rail .rdw .q b{color:#fff}
+@media (min-width:900px){
+ #rail .prc{background:rgba(14,23,38,.55)!important;border:1px solid rgba(233,238,245,.12)!important;box-shadow:0 20px 50px rgba(0,0,0,.35)!important;backdrop-filter:blur(8px)}
+ #rail .prc .lad{gap:8px}
+ #rail .prc .rung{background:rgba(22,35,58,.72)!important;border:1px solid rgba(233,238,245,.12)!important;padding:12px 14px}
+ #rail .prc .rung .pr{color:#fff!important;font-size:26px}
+ #rail .prc .rung .pr small{color:#93A1B5!important}
+ #rail .prc .rung .lb{color:#C9D2DE!important}
+ #rail .prc .rung .lb b{color:#F5C451!important}
+ #rail .prc .rung.now{background:linear-gradient(135deg,rgba(245,165,36,.24),rgba(245,165,36,.07))!important;border-color:rgba(245,165,36,.6)!important;box-shadow:0 0 40px rgba(245,165,36,.18)}
+ #rail .prc .rung.now .pr{color:#F5A524!important}
+ #rail .prc .rung.fd{border-color:rgba(245,196,81,.45)!important}
+}
+/* founder seats: the founder pieces show only while a seat is open */
+#rail .fdx{display:none}
+html.ct-full #rail .fdo{display:none!important}
+html.ct-full #rail .fdx{display:block}
+/* the founder clip slot: his short clip, green removed, standing over the lights; Part 2 stays one tap away */
+#rail .fav{position:absolute;inset:0;background:transparent}
+#rail .fav[hidden]{display:none}
+#rail .fav video,#rail .fav canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+#rail .fav canvas{display:none}#rail .fav.pk canvas{display:block}#rail .fav.pk video{opacity:0}
+#rail .favp{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12%;background:none;border:0;cursor:pointer}
+#rail .favp .pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--gold);color:#111;font:800 15px/1 Inter,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+#rail .fav.on .favp{display:none}
+#rail .v2.fc .v2w{background:transparent;box-shadow:none}
+#rail .v2.fc .v2w>video,#rail .v2.fc .v2p{visibility:hidden}
+#rail .favpt{display:flex;margin:8px auto 0;min-height:40px;align-items:center;padding:0 14px;border-radius:999px;background:rgba(22,35,58,.72);border:1px solid rgba(233,238,245,.14);color:#E9EEF5;font:700 13.5px Inter,sans-serif;cursor:pointer}
+#rail .favpt[hidden]{display:none}
+</style>
+<script>/* Dec 13 (founder): founder seats and the founder clip in the payment section.
+ Seats: /api/founder-seats says whether a seat is open; when none is, the founder pieces hide. If the check fails, nothing changes.
+ Clip: set FC to the clip's name once his green-screen clip is processed (two files: NAME.webm with the green removed, NAME-packed.mp4 for iPhone). Until then the Part 2 clip stays as it is. */
+(function(){var FC='';var H=document.documentElement,Q=new URLSearchParams(location.search);
+ if(Q.get('fctest')==='1')FC='/assets/ezekiel-intro';
+ var open=true,v2=document.querySelector('#rail .v2'),fav=document.getElementById('fav'),fv=document.getElementById('favV'),pt=document.querySelector('#rail .favpt');
+ function setup(){if(!FC||!open||!fav||fav.dataset.on)return;fav.dataset.on=1;
+  var UA=navigator.userAgent,saf=/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(UA)||/iP(hone|ad|od)/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+  fv.crossOrigin='anonymous';fv.src=saf?FC+'-packed.mp4':FC+'.webm';fv.preload='auto';fav.hidden=false;v2.classList.add('fc');pt.hidden=false;
+  if(saf){var cv=fav.querySelector('canvas'),cx=cv.getContext('2d'),oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});fav.classList.add('pk');
+   (function draw(){requestAnimationFrame(draw);if(fv.readyState<2||!fv.videoWidth||fav.hidden)return;var W=fv.videoWidth,h0=fv.videoHeight>>1,k=Math.min(1,360/W),w=Math.round(W*k),h=Math.round(h0*k);if(cv.width!==w){cv.width=w;cv.height=h;oc.width=w;oc.height=h*2}
+    try{ox.drawImage(fv,0,0,w,h*2);var a=ox.getImageData(0,0,w,h),b=ox.getImageData(0,h,w,h),p=a.data,q=b.data;for(var i=0;i<p.length;i+=4)p[i+3]=q[i];cx.putImageData(a,0,0)}catch(e){}})()}
+  fav.querySelector('.favp').addEventListener('click',function(){try{window.ctEz&&window.ctEz.pause()}catch(x){}var m=document.getElementById('v2V');if(m&&!m.paused)m.pause();fav.classList.add('on');fv.currentTime=0;fv.muted=false;var p=fv.play();p&&p.catch&&p.catch(function(){fv.muted=true;fv.play()})});
+  fv.addEventListener('ended',function(){fav.classList.remove('on')});
+  pt.addEventListener('click',function(){if(!fv.paused)fv.pause();fav.hidden=true;v2.classList.remove('fc');pt.hidden=true;var b=document.querySelector('#rail .v2p');b&&b.click()})}
+ function off(){H.classList.add('ct-full');if(fav){if(!fv.paused)fv.pause();fav.hidden=true}v2&&v2.classList.remove('fc');pt&&(pt.hidden=true)}
+ setup();
+ try{fetch('/api/founder-seats',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.open===false){open=false;off()}}).catch(function(){})}catch(e){}
+})();
+</script>
 </body>
 </html>
