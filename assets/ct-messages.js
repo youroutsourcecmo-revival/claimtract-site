@@ -486,7 +486,7 @@
     '.mtgn{display:flex;gap:8px;margin:10px 0 4px}.mtgn input{flex:1;min-width:0;min-height:40px;box-sizing:border-box;border:1px solid #2A2E35;background:#1C1F24;color:#fff;border-radius:12px;padding:8px 12px;font:500 14px Inter,system-ui;outline:none}.mtgn button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:12px;background:#F5A524;color:#111;font:700 14px Inter,system-ui;cursor:pointer}' +
     '.mtgf{padding:8px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid #1F2226}.mtgd{width:100%;min-height:44px;border:0;border-radius:12px;background:#F5A524;color:#111;font:700 15px Inter,system-ui;cursor:pointer}';
     document.head.appendChild(c); })();
-  C.reg('messages', 'Messages', view);
+  C.reg('messages', 'Front Desk', view);
   /* a sample thread in a real account: the demo's built-in lines (Gloria, Cedric) get the sample names too */
   function tviewS() { var h = tview(), t = curT(); return t && t._s && real() && window.ctSample && ctSample.scrub ? ctSample.scrub(h) : h; }
   C.reg('thread', 'Conversation', tviewS);
@@ -617,7 +617,7 @@
     var s = document.createElement('script'); s.src = '/assets/ct-hoview.js?v=1211a'; s.onload = go; document.head.appendChild(s);
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-mbsee]'); if (!b) return; e.preventDefault(); e.stopPropagation(); var t = (list || []).filter(function (x) { return x.id === open; })[0]; if (t) hoSee(t); }, true);
-  window.__ctMsg = { client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
+  window.__ctMsg = { client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'all'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
     /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */
     sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
