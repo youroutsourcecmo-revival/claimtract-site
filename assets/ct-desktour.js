@@ -153,12 +153,14 @@ function open(sp){var key=sp.k+":"+sp.v+":"+(sp.x||"").toLowerCase();for(var i=0
  var t={key:key,sp:sp,badge:0,seen:-1,title:sp.k==="ms"?"Front Desk":(NM[sp.v]||cap(sp.v))};var f=document.createElement("iframe");f.title=t.title;f.setAttribute("allow","microphone; clipboard-write");var h=sp.k==="go"||sp.k==="tab"?"#"+sp.v:sp.k==="th"?"":"#messages";f.src=sp.k==="url"?sp.u:base()+h;if(sp.k==="url")t.title=f.title=sp.t||"Page";t.f=f;BD.appendChild(f);TABS.push(t);act(t);if(sp.k==="url")return;
  whenReady(t,function(w){if(sp.k==="go"&&sp.v==="messages"&&w.__ctMsg&&w.__ctMsg.clear){w.__ctMsg.clear();w.__ct.go("messages")}else if(sp.k==="ms"&&w.__ctMsg)w.__ctMsg.search(sp.x);else if(sp.k==="mf"&&w.__ctMsg)w.__ctMsg.filter(sp.v);else if(sp.k==="su"&&w.__ctSetup)w.__ctSetup.open(sp.v);else if(sp.k==="th"&&w.__ctMsg)w.__ctMsg.openThread(sp.v)})}
 var tapT=0;document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("#app"))tapT=Date.now()},true);
-function want(sp,pr){if(Date.now()>estU&&Date.now()-tapT>1500)return;if(!pend||pr>=pend.pr)pend={sp:sp,pr:pr};clearTimeout(pt);pt=setTimeout(function(){var p=pend;pend=null;if(p)open(p.sp)},80)}
+function want(sp,pr){if(Date.now()>estU&&Date.now()-tapT>2500)return;if(!pend||pr>=pend.pr)pend={sp:sp,pr:pr};clearTimeout(pt);pt=setTimeout(function(){var p=pend;pend=null;if(p)open(p.sp)},80)}
 function wrap(o,k,fn){if(!o||!o[k]||o[k]._ws)return;var f=o[k],g=function(){fn.apply(null,arguments);return f.apply(this,arguments)};g._ws=1;o[k]=g}
 function hook(){var c=window.__ct,M=window.__ctMsg,S=window.__ctSetup;wrap(c,"go",function(v){if(v==="home")return;if(v==="thread"){var M3=window.__ctMsg,id=M3&&M3.cur&&M3.cur();if(id)want({k:"th",v:id},3);return}want({k:"go",v:v},1)});wrap(c,"tab",function(v){want({k:"tab",v:v},1)});wrap(M,"search",function(x){want({k:"ms",v:"messages",x:x},2)});wrap(M,"filter",function(v){want({k:"mf",v:v},2)});wrap(S,"open",function(v){want({k:"su",v:v},2)});wrap(M,"openThread",function(id){want({k:"th",v:id},3)});wrap(M,"openBinder",function(id){want({k:"th",v:id},3)})}
 /* Ezeke Dec 13: a name typed to Esther opens that person, not a list where someone else mentions them */
 function who(x){var M=window.__ctMsg;if(!M||!M.find)return null;var r=M.find(x);return r.length===1?r[0]:null}
 setInterval(hook,1000);
+/* Ezeke Dec 13: every screen a tap opens on the phone (QR code included, however the app got there) opens or focuses its workspace tab */
+var pvV="";setInterval(function(){try{var c=window.__ct,v=c&&c.cur&&c.cur();if(!v||v===pvV)return;pvV=v;if(v==="home"||v==="loading"||Date.now()-tapT>2500)return;if(v==="thread"){var M4=window.__ctMsg,id=M4&&M4.cur&&M4.cur();if(id)want({k:"th",v:id},3)}else want({k:"go",v:v},1)}catch(e){}},300);
 function arm(){hook();estU=Date.now()+900}
 document.addEventListener("mousedown",function(e){if(e.target.closest&&e.target.closest("#dkr button"))arm()},true);
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="dkq")arm()},true);

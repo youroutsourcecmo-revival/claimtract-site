@@ -163,14 +163,16 @@
   function apptJump(c) {
     if (!c) return; fromConv = c.id;
     var a = c.appt;
-    form = a ? JSON.parse(JSON.stringify(a)) : { name: String(c.name || ''), address: c.addr || (c.town ? c.town + ', FL' : ''), phone: c.phone || '', date: tomorrow(), time: '10:00', end: '14:00', kind: 'in_person', convId: c.id, sid: c.sid || '', topic: c.topic || '', sample: !!c.sample };
+    form = a ? JSON.parse(JSON.stringify(a)) : { name: String(c.name || ''), address: c.addr || smpAddr(c.town ? c.town + ', FL' : ''), phone: c.phone || '', date: tomorrow(), time: '10:00', end: '14:00', kind: 'in_person', convId: c.id, sid: c.sid || '', topic: c.topic || '', sample: !!c.sample };
     C.go('book'); setTimeout(function () { var f = document.getElementById('lap'), sc = f && f.closest('.scr'); if (sc) sc.scrollTop += f.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }, 80);
   }
   /* Set appointment from anywhere else (Messages conversation, Who's looking): the same New appointment card on Bookings, prefilled.
      o = { name, address, phone, sid, topic, sample, msgId (Messages conversation), whoKey (Who's looking person) } */
+  /* Ezeke Dec 13: a sample person who only gave a town still gets a full (made-up) street address, so the booking says where to go */
+  function smpAddr(t) { t = String(t || ''); if (!t || /^\d/.test(t) || real()) return t; var S = { 'Kissimmee': '2716 Michigan Ave', 'Orlando': '845 Delaney Ave', 'Winter Park': '1310 Aloma Ave', 'St. Cloud': '1408 Indiana Ave', 'Orange Park': '1562 Park Ave', 'Jacksonville': '4815 Ortega Blvd', 'Jacksonville Beach': '1108 3rd Ave N', 'Ponte Vedra Beach': '214 Sawgrass Point Dr' }, c = t.replace(/,\s*FL$/, '').trim(); return (S[c] || '1200 Main St') + ', ' + c + ', FL'; }
   function apptFor(o) {
     o = o || {}; fromConv = null;
-    form = { name: String(o.name || ''), address: o.address || '', phone: o.phone || '', date: tomorrow(), time: '10:00', end: '14:00', kind: 'in_person', sid: o.sid || '', topic: o.topic || '', sample: !!o.sample, msgId: o.msgId || '', whoKey: o.whoKey || '' };
+    form = { name: String(o.name || ''), address: smpAddr(o.address || ''), phone: o.phone || '', date: tomorrow(), time: '10:00', end: '14:00', kind: 'in_person', sid: o.sid || '', topic: o.topic || '', sample: !!o.sample, msgId: o.msgId || '', whoKey: o.whoKey || '' };
     C.go('book'); setTimeout(function () { var f = document.getElementById('lap'), sc = f && f.closest('.scr'); if (sc) sc.scrollTop += f.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }, 80);
   }
   function binderOpen(c) {
