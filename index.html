@@ -906,10 +906,11 @@ f();mq.addEventListener?mq.addEventListener("change",f):mq.addListener(f)})();</
 </style>
 <style id="rail-pill-css">/* Dec 13 (founder): the Desktop / iPhone window switch steps aside while the checkout is on screen, so it never covers the headline */.dvsw{transition:opacity .25s}html.rail-on .dvsw{opacity:0!important;pointer-events:none!important}</style>
 <style id="ez-hero-only-css">html.ez-heroonly #ez{opacity:0!important;pointer-events:none!important;transition:opacity .4s}html.ez-heroonly #ez::after,html.ez-heroonly #ez .em{pointer-events:none!important}</style>
-<script>/* Dec 13 (Ezekiel): the avatar follows the visitor only until they press play once. After that first play it lives in the hero section only, and stays out of the rest of the page (it finishes talking first). */
+<script>/* Dec 13: on phones nothing may cover content, so the avatar stays in the hero there from the start (it still follows while talking). */
+/* Dec 13 (Ezekiel): the avatar follows the visitor only until they press play once. After that first play it lives in the hero section only, and stays out of the rest of the page (it finishes talking first). */
 (function(){var H=document.documentElement,ez=document.getElementById("ez"),hero=document.getElementById("hero");if(!ez||!hero)return;
 var K="ct_ez_played",played=false;try{played=localStorage.getItem(K)==="1"}catch(x){}
-var inHero=true;function paint(){var t=window.ctEz&&window.ctEz.talking&&window.ctEz.talking();H.classList.toggle("ez-heroonly",played&&!inHero&&!t)}
+var inHero=true;function paint(){var t=window.ctEz&&window.ctEz.talking&&window.ctEz.talking();var ph=window.matchMedia&&matchMedia("(max-width:899px)").matches;H.classList.toggle("ez-heroonly",(played||ph)&&!inHero&&!t)}
 function mark(){if(played)return;played=true;try{localStorage.setItem(K,"1")}catch(x){}paint()}
 ez.addEventListener("click",mark);ez.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")mark()});
 var v=document.getElementById("ezV");if(v){v.addEventListener("ended",function(){setTimeout(paint,50)});v.addEventListener("pause",function(){setTimeout(paint,50)})}
