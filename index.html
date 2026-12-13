@@ -504,7 +504,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
  <div class="vis sgv">
   <div class="sgw" role="img" aria-label="The same kind of turning ball of linked pages around your name, licensed public adjuster, now with three layers. At the core are the case study articles, one for each claim, in red. Around them is the web of answer pages, all linked. On the outside, every answer has its own Facebook post, Instagram post and Google Business post, tied back to it with gold lines. It starts with one claim and keeps growing. Then a homeowner types a real search into Google, the answer that matches lights up and comes out of the ball, and opens as a small article right under your name, so the reader lands on you">
    <div class="wbq sgq" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="wbx"><span class="sgqt"></span><i class="wbk"></i></span></div>
-   <div class="sgn" aria-hidden="true"><canvas></canvas><div class="sga"><div class="sgai"><svg viewBox="0 0 48 48"></svg></div><b class="sgat"></b><small class="sgab"><span data-p="{full}">Your name</span> · Licensed PA</small><i></i><i></i></div><div class="sgc"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="#F5A524"/><path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#0E1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b data-p="{full}">Your name</b><small data-p="Licensed PA · #{lic}">Licensed PA</small></span></div></div>
+   <div class="sgn" aria-hidden="true"><canvas></canvas><div class="sgg" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#34A853"/><path d="M5.5 6.5h13l1.2 3.6a2.1 2.1 0 0 1-4.1.6 2.1 2.1 0 0 1-4.1 0 2.1 2.1 0 0 1-4.1 0 2.1 2.1 0 0 1-4.1-.6z" fill="#fff"/><path d="M6.6 12.6v6h10.8v-6" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="10.4" y="14.6" width="3.2" height="4" fill="#fff"/></svg><span><b data-p="{full}">Your name</b><small>Google Business profile</small></span></div><div class="sga"><div class="sgai"><svg viewBox="0 0 48 48"></svg></div><b class="sgat"></b><small class="sgab"><span data-p="{full}">Your name</span> · Licensed PA</small><i></i><i></i></div><div class="sgc"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="#F5A524"/><path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#0E1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b data-p="{full}">Your name</b><small data-p="Licensed PA · #{lic}">Licensed PA</small></span></div></div>
    <ul class="sglk" aria-hidden="true">
     <li><i class="sgd sgdp"></i>Pillar articles / Case study articles</li>
     <li><i class="sgd sgda"></i>Answers</li>
@@ -2139,6 +2139,10 @@ document.addEventListener("visibilitychange",function(){if(document.hidden){stop
 @keyframes sgfl{0%,100%{background:rgba(245,196,81,0);box-shadow:none}15%,55%{background:#F5C451;color:#0E1726;box-shadow:0 0 14px rgba(245,196,81,.9)}35%,75%{background:rgba(245,196,81,.35)}}
 @media (prefers-reduced-motion:reduce){#grow .sga.fl .sgab{animation:none;background:#F5C451;color:#0E1726}}
 @media (min-width:768px){html:not(.xs) #grow .sga{width:260px}html:not(.xs) #grow .sgai{height:92px}html:not(.xs) #grow .sgai svg{width:64px;height:64px}html:not(.xs) #grow .sgat{font-size:16.5px}html:not(.xs) #grow .sgab{font-size:12px}}
+/* Dec 13 (founder): one search, found twice: the article and the Google Business profile */
+.sgg{position:absolute;left:0;top:0;z-index:4;display:flex;align-items:center;gap:7px;max-width:170px;box-sizing:border-box;padding:6px 10px 6px 6px;border-radius:10px;background:#fff;box-shadow:0 0 0 2px rgba(52,168,83,.85),0 10px 22px rgba(0,0,0,.45);opacity:0;pointer-events:none}
+.sgg svg{flex:none;width:24px;height:24px}.sgg span{min-width:0}.sgg b{display:block;font:800 11px/1.2 Inter,system-ui,sans-serif;color:#13202F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sgg small{display:block;font:700 9px/1.2 Inter,system-ui,sans-serif;color:#1E7E3A;white-space:nowrap}
+@media (min-width:768px){html:not(.xs) .sgg{max-width:230px;padding:8px 12px 8px 8px;gap:9px}html:not(.xs) .sgg svg{width:32px;height:32px}html:not(.xs) .sgg b{font-size:14px}html:not(.xs) .sgg small{font-size:11px}}
 /* tablets, laptops and desktops: the city lights and the growing web each fill the whole screen, words on top, like the hero. Phones keep the stacked layout (picture above the words): that is the founder's plan for phones. */
 @media (min-width:768px){
  html:not(.xs) #thisyr.s,html:not(.xs) #grow.s{height:var(--vh);min-height:var(--vh);max-height:var(--vh);padding-top:40px!important;padding-bottom:40px!important;justify-content:flex-end;overflow:hidden}
@@ -2180,7 +2184,7 @@ var QS=[["water damage on ceiling in {city} who do i call first","Water coming t
 ["hail damage to siding and roof what will insurance cover in {city}","Hail hit the roof and siding. What's covered","roof"],
 ["should i accept the first offer from my insurance company in {city}","Is the first offer the final one?","doc"],
 ["carpet smells after water damage in {city} can it be saved","The carpet still smells after a leak. Save it or replace it?","water"]];
-var QB=S.querySelector(".sgq"),QE=S.querySelector(".sgqt"),CD=N.querySelector(".sga"),CDT=CD&&CD.querySelector(".sgat"),CDI=CD&&CD.querySelector(".sgai svg"),FC=null,fq=0;
+var GB=N.querySelector(".sgg"),QB=S.querySelector(".sgq"),QE=S.querySelector(".sgqt"),CD=N.querySelector(".sga"),CDT=CD&&CD.querySelector(".sgat"),CDI=CD&&CD.querySelector(".sgai svg"),FC=null,fq=0;
 var seed=13;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
 function nz(v){var l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]}
 function cr(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
@@ -2249,7 +2253,7 @@ function draw(){X.setTransform(DPR,0,0,DPR,0,0);X.clearRect(0,0,W,H);nodes.forEa
    if(ia>0){var v=SZ*(.62+.38*d)*s;X.globalAlpha=ia;X.drawImage(SP[n.k],n.px-v/2,n.py-v/2,v,v);X.globalAlpha=1}}
   if(u<1.6&&n.t>-1e5&&n.pz>-.1){var q=Math.min(1,u/1.6),rv=(n.k=="P"?8:n.k=="A"?6:SZ*.55);X.strokeStyle="rgba("+RING[n.k]+","+(.8*(1-q)).toFixed(3)+")";X.lineWidth=1.5;X.beginPath();X.arc(n.px,n.py,rv*(1+1.4*q),0,TAU);X.stroke()}});
  /* tags: what just landed, on the answer it updated, never over the Sophia badge */
- var used=[],mw=ME.offsetWidth,mh=ME.offsetHeight;used.push([cx-mw/2-6,cy-mh/2-6-(FC?FC.sh:0),mw+12,mh+12]);if(FC&&FC.box)used.push(FC.box);X.textBaseline="middle";foc1();
+ var used=[],mw=ME.offsetWidth,mh=ME.offsetHeight;used.push([cx-mw/2-6,cy-mh/2-6-(FC?FC.sh:0),mw+12,mh+12]);if(FC&&FC.box)used.push(FC.box);if(FC&&FC.gbox)used.push(FC.gbox);X.textBaseline="middle";foc1();
  ord.slice().reverse().forEach(function(n){if(HV||!n.tag||now-n.tt>2600||n.pz<0)return;var a=Math.min(1,(2600-(now-n.tt))/500,(now-n.tt)/250);X.font="800 "+(FS-1)+"px ui-monospace,SFMono-Regular,Menlo,monospace";var tw=X.measureText(n.tag).width+10,th=FS+4,x=n.px+8,y=n.py-th-6;if(x+tw>W-2)x=n.px-8-tw;if(x<2)x=2;if(y<2)y=n.py+7;var b=[x,y,tw,th];if(used.some(function(uu){return hit(uu,b)}))return;used.push(b);X.globalAlpha=a;X.fillStyle="#9BE7C4";rr(X,x,y,tw,th,5);X.fill();X.fillStyle="#0E1726";X.fillText(n.tag,x+5,y+th/2+.5);X.globalAlpha=1})}
 /* the search cycle: type, pick the answer, bring it out of the ball (its lines and posts come with it), open it under the name, hold, send it back */
 var QC=40,T_PK=300,T_OUT=650,T_HOLD=3400,T_BACK=700,T_GAP=700;
@@ -2257,7 +2261,7 @@ function city(){var m=window.ctMe;return m&&m.city?m.city:""}
 function qtext(q){var c=city();return c?q.replace("{city}",c):q.replace(/ in \{city\}/,"").replace("{city}","")}
 function ease(u){u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)}
 function newQ(){var d=QS[fq%QS.length];fq++;FC={q:qtext(d[0]),ti:d[1],ic:d[2],t:now,n:null,sh:0,box:null};if(CDT)CDT.textContent=FC.ti;if(CDI)CDI.innerHTML=IC[FC.ic]}
-function focOff(){if(QB){QB.classList.remove("on","hit")}if(QE)QE.textContent="";if(CD){CD.style.opacity="0"}if(ME)ME.style.transform=""}
+function focOff(){if(GB)GB.style.opacity="0";if(QB){QB.classList.remove("on","hit")}if(QE)QE.textContent="";if(CD){CD.style.opacity="0"}if(ME)ME.style.transform=""}
 function cyc(){if(!FC)newQ();var a=now-FC.t,td=FC.q.length*QC,tp=td+T_PK,end=tp+T_OUT+T_HOLD+T_BACK;
  if(a>=end+T_GAP){newQ();a=0;td=FC.q.length*QC;tp=td+T_PK;end=tp+T_OUT+T_HOLD+T_BACK}
  FC.a=a;FC.tp=tp;FC.end=end;if(QB)QB.classList.add("on");
@@ -2271,12 +2275,14 @@ function foc1(){var NOB=!ME.offsetWidth;if(QB&&GX.lg){QB.style.left=cx+"px";QB.s
  if(HV)hvDraw();if(!FC){return}var e=lvl(),n=FC.n;var mh=ME.offsetHeight,ch=CD?CD.offsetHeight:0,cw=CD?CD.offsetWidth:0,gap=big?10:7;
  FC.sh=NOB?0:e*(ch+gap)/2;if(!NOB)ME.style.transform="translate(-50%,calc(-50% - "+FC.sh.toFixed(1)+"px))";
  var ctop=NOB?cy-ch/2:cy-FC.sh+mh/2+gap;if(CD&&e>.55&&!FC.fl){FC.fl=1;CD.classList.remove("fl");void CD.offsetWidth;CD.classList.add("fl")}if(CD){CD.style.left=cx+"px";CD.style.top=ctop+"px";CD.style.opacity=e.toFixed(3);CD.style.transform="translateX(-50%) scale("+(.82+.18*e).toFixed(3)+")"}
- FC.box=e>0?[cx-cw/2-6,ctop-6,cw+12,ch+12]:null;
+ FC.box=e>0?[cx-cw/2-6,ctop-6,cw+12,ch+12]:null;FC.gbox=null;
+ if(GB){var gw=GB.offsetWidth,gh=GB.offsetHeight,gx=Math.max(6,Math.min(W-gw-6,cx-R*(GX.lg?1.02:.92))),gy=Math.max(6,cy-R*(GX.lg?.62:.74)-gh/2);if(gx+gw>cx-cw/2-8&&gy+gh>ctop-8)gy=Math.max(6,ctop-gh-14);GB.style.left=gx+"px";GB.style.top=gy+"px";GB.style.opacity=e.toFixed(3);GB.style.transform="scale("+(.85+.15*e).toFixed(3)+")";if(e>0)FC.gbox=[gx-6,gy-6,gw+12,gh+12];FC.gx=gx;FC.gy=gy;FC.gw=gw;FC.gh=gh}
  if(!n||!e)return;
  /* the glowing answer, bigger as it comes out */
  X.save();X.globalAlpha=e;X.fillStyle="#FFD36E";X.shadowColor="rgba(255,211,110,.95)";X.shadowBlur=14;X.beginPath();X.arc(n.px,n.py,(big?4:3)+(big?4:3)*e,0,TAU);X.fill();X.shadowBlur=0;
  X.strokeStyle="rgba(255,211,110,.85)";X.lineWidth=2;X.beginPath();X.arc(n.px,n.py,(big?11:8)+2.5*Math.sin(now/180),0,TAU);X.stroke();
  /* from the search to the answer */
+ if(QB&&GB&&FC.gw){var nr0=N.getBoundingClientRect(),qr0=QB.getBoundingClientRect(),gp=Math.min(1,Math.max(0,(FC.a-FC.tp)/(T_OUT*.9))),sx=Math.max(qr0.left-nr0.left+18,Math.min(qr0.right-nr0.left-18,FC.gx+FC.gw/2)),sy=qr0.bottom-nr0.top,ex=FC.gx+FC.gw/2,ey=FC.gy;if(ey<sy+4){ex=FC.gx+FC.gw;ey=FC.gy+FC.gh/2}X.strokeStyle="rgba(90,210,120,.95)";X.lineWidth=big?2.2:1.7;X.beginPath();X.moveTo(sx,sy);X.lineTo(sx+(ex-sx)*gp,sy+(ey-sy)*gp);X.stroke()}
  if(QB){var nr=N.getBoundingClientRect(),qr=QB.getBoundingClientRect(),bx=Math.max(qr.left-nr.left+18,Math.min(qr.right-nr.left-18,n.px)),by=qr.bottom-nr.top;X.strokeStyle="rgba(255,211,110,.55)";X.lineWidth=big?1.6:1.2;X.setLineDash([4,5]);X.beginPath();X.moveTo(bx,by);X.lineTo(n.px,n.py);X.stroke();X.setLineDash([])}
  /* from the answer to the article under the name: the reader reaches the adjuster */
  var tx=Math.max(cx-cw/2+10,Math.min(cx+cw/2-10,n.px)),ty=n.py<ctop?ctop:ctop+ch;if(n.py>ctop&&n.py<ctop+ch){tx=n.px<cx?cx-cw/2:cx+cw/2;ty=Math.max(ctop+10,Math.min(ctop+ch-10,n.py))}
