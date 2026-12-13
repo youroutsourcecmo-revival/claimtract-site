@@ -869,6 +869,17 @@ v.addEventListener("ended",function(){if(talking){window.ctEz.done=true;toggle()
 ez.addEventListener("click",toggle);ez.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
 })();
 </script>
+<style id="ez-hero-only-css">html.ez-heroonly #ez{opacity:0!important;pointer-events:none!important;transition:opacity .4s}html.ez-heroonly #ez::after,html.ez-heroonly #ez .em{pointer-events:none!important}</style>
+<script>/* Dec 13 (Ezekiel): the avatar follows the visitor only until they press play once. After that first play it lives in the hero section only, and stays out of the rest of the page (it finishes talking first). */
+(function(){var H=document.documentElement,ez=document.getElementById("ez"),hero=document.getElementById("hero");if(!ez||!hero)return;
+var K="ct_ez_played",played=false;try{played=localStorage.getItem(K)==="1"}catch(x){}
+var inHero=true;function paint(){var t=window.ctEz&&window.ctEz.talking&&window.ctEz.talking();H.classList.toggle("ez-heroonly",played&&!inHero&&!t)}
+function mark(){if(played)return;played=true;try{localStorage.setItem(K,"1")}catch(x){}paint()}
+ez.addEventListener("click",mark);ez.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")mark()});
+var v=document.getElementById("ezV");if(v){v.addEventListener("ended",function(){setTimeout(paint,50)});v.addEventListener("pause",function(){setTimeout(paint,50)})}
+new IntersectionObserver(function(es){es.forEach(function(e){inHero=e.isIntersecting&&e.intersectionRatio>0.25});paint()},{threshold:[0,0.25,0.5,1]}).observe(hero);
+setInterval(paint,1500);})();
+</script>
 <script>/* iPhone companion window: same page, follows the section you're on */
 (function(){var w=document.querySelector('.dvsw');if(!w||document.documentElement.classList.contains('inph'))return;var bc=null;try{bc=new BroadcastChannel('ct-draft')}catch(x){}
 var cur=null;function sec(){var best=null,bd=1e9;document.querySelectorAll('section[id]').forEach(function(s){var d=Math.abs(s.getBoundingClientRect().top-50);if(d<bd){bd=d;best=s.id}});return best}
