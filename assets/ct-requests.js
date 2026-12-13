@@ -135,5 +135,5 @@
     '.rqadd{display:block;width:100%;text-align:left;border:1px dashed #3A3F47;background:none;color:#F5A524;border-radius:8px;padding:6px 10px;margin:2px 0 6px;font:600 12px Inter,sans-serif;cursor:pointer}' +
     '.rqm2 .rqi span{color:inherit}.rqm2 small{display:block;margin-top:6px;opacity:.75;font-size:11.5px}.rqm2 p{margin:4px 0 0}';
   document.head.appendChild(st);
-  window.ctReq = { binder: binder, msg: msg, act: act, refresh: null, list: function () { return R.filter(open); }, left: left, fd: fd };
+  window.ctReq = { all: function () { return R.slice(); }, binder: binder, msg: msg, act: act, refresh: null, list: function () { return R.filter(open); }, left: left, fd: fd };
 })();

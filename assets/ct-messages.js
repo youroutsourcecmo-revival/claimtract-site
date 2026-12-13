@@ -649,7 +649,7 @@
     if (real() && !t._s && Array.isArray(rb)) { var k = t.name.toLowerCase(); m = rb.filter(function (x) { return String(x.name || '').toLowerCase() === k; })[0] || null; }
     var claim = m ? (m.title || '') : (b.tabs && b.tabs[0] ? b.tabs[0].k : (b.claim || ''));
     var ap = t.ap || (m && (m.appointment_label || (m.appointment && m.appointment.label))) || '';
-    var msgs = (t.msgs || []).filter(function (x) { return x[0] === 'h' || x[0] === 'a' || x[0] === 'c'; }).map(function (x) { return x[1] === '[photo]' && x[2] ? [x[0], '[photo]', [].concat(x[2])] : [x[0], String(x[1] || '')]; });
+    var msgs = (t.msgs || []).filter(function (x) { return x[0] === 'h' || x[0] === 'a' || x[0] === 'c'; }).map(function (x) { if (x[1] === '[photo]' && x[2]) return [x[0], '[photo]', [].concat(x[2])]; var s1 = String(x[1] || ''); if (s1.indexOf('[req]') === 0) { var rr = null; try { rr = (window.ctReq && window.ctReq.all ? window.ctReq.all() : []).filter(function (q) { return q.id === s1.slice(5); })[0]; } catch (e) {} if (!rr) return null; return [x[0], 'Please send: ' + rr.items.map(function (q) { return q.n.toLowerCase(); }).join(', ') + ', by ' + window.ctReq.fd(rr.due) + '.' + (rr.note ? ' ' + rr.note : '')]; } return [x[0], s1]; }).filter(Boolean);
     var go = function () { window.ctHoView.open({ first: t.name.split(' ')[0], full: t.name, claim: claim, appt: ap, adj: adj, adjFull: adjFull, photo: real() ? (me.photo_url || '') : (bp && bp.photo ? bp.photo : '/assets/cedric-headshot.jpg'), msgs: msgs }); };
     if (window.ctHoView) return go();
     var s = document.createElement('script'); s.src = '/assets/ct-hoview.js?v=1213s'; s.onload = go; document.head.appendChild(s);
