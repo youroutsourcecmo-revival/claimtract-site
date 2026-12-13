@@ -124,7 +124,7 @@
     if (!r) return;
     if (k === 'r') { r.log.push('Reminded ' + WD[new Date().getDay()] + ' ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })); if (r.role === 'home') { t.msgs.push(['c', 'Quick reminder, ' + r.to + ': I still need the ' + r.items.filter(function (x) { return !x.got; }).map(function (x) { return x.n.toLowerCase(); }).join(', ') + ' by ' + fd(r.due) + '. You can add it right here.']); t.last = 'You: reminder sent'; t.at = 'Now'; } notify('Reminder sent to ' + r.to, r.items.filter(function (x) { return !x.got; }).map(function (x) { return x.n; }).join(', ')); setTimeout(function () { if (R.indexOf(r) >= 0) arrive(t, r, r.role === 'home', done); }, 9000); return done(); }
     if (k === 'y' && r.role === 'esther') {
-      var af = ''; try { af = window.ctSample && window.ctSample.first ? window.ctSample.first() : ''; } catch (e) {} if (!af || af === 'your adjuster') af = 'your adjuster';
+      var af = ''; try { af = window.ctSample && window.ctSample.scrub ? window.ctSample.scrub('Cedric') : ''; } catch (e) {} if (!af || af === 'Cedric') { try { af = window.ctSample.first(); } catch (e) { af = 'your adjuster'; } }
       r.role = 'home'; r.ask = 0; r.log.push('Esther asked ' + r.to + ' in her thread'); t.msgs = t.msgs || [];
       t.msgs.push(['a', 'Hi ' + r.to + ', it\'s Esther, ' + af + '\'s assistant. Oh, by the way, I still need a ' + r.items[0].n.charAt(0).toLowerCase() + r.items[0].n.slice(1) + ' for your ' + r.tab.toLowerCase() + ' claim. Can I get it from you? You can add it right here.']);
       t.last = 'Esther: asked for the ' + r.items[0].n.toLowerCase(); t.at = 'Now';
