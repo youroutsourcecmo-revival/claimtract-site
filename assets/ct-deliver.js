@@ -28,7 +28,7 @@
   var framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
   if (framed) return;
   var qs = location.search, popped = /[?&]app=1\b/.test(qs);
-  var target = location.origin + '/free/app/?app=1' + (/[?&]demo=1\b/.test(qs) ? '&demo=1' : '');
+  var target = location.origin + '/free/app/?app=1' + ((/[?&]demo=1\b/.test(qs)||/^\/backoffice\/cedricmoore/.test(location.pathname)) ? '&demo=1' : '');
   var phone = Math.min(screen.width, screen.height) < 760 && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
   var css = document.createElement('style');
   css.textContent =
@@ -60,7 +60,7 @@
       if (!box.parentNode) document.body.appendChild(box);
     }
     function fresh() {
-      if (/[?&]demo=1\b/.test(qs)) { draw(target, false); return; }
+      if ((/[?&]demo=1\b/.test(qs)||/^\/backoffice\/cedricmoore/.test(location.pathname))) { draw(target, false); return; }
       api('POST', '/api/app/qr-code').then(function (j) {
         if (j.ok && j.url) { draw(j.url, true); timer = setTimeout(fresh, Math.max(60, (j.expires_in || 600) - 60) * 1000); }
         else draw(target, false);
