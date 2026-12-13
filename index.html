@@ -2131,6 +2131,14 @@ document.addEventListener("visibilitychange",function(){if(document.hidden){stop
 @media (max-width:380px){.sga{width:128px}.sgai{height:42px}.sgat{font-size:10.5px}.sgq{font-size:11.5px}}
 @media (min-width:768px){html:not(.xs) .sgq{position:absolute;margin:0;transform:translateX(-50%);width:max-content;max-width:min(560px,44vw);font-size:15px;min-height:44px;padding:9px 18px 9px 14px}
  .sga{width:200px;padding:8px 8px 10px}.sgai{height:72px}.sgai svg{width:52px;height:52px}.sgat{font-size:14px;margin:8px 2px 4px}.sgab{font-size:10.5px}}
+/* Dec 13 (founder): no name block in the middle of the globe; the article that opens is the centerpiece, and the adjuster's name flashes on it */
+#grow .sgc{display:none!important}
+#grow .sga{width:190px}#grow .sgai{height:64px}#grow .sgat{font-size:13px}
+#grow .sgab{display:inline-block;max-width:100%;box-sizing:border-box;margin-top:3px;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:800;color:#7A3E00;background:rgba(245,196,81,0)}
+#grow .sga.fl .sgab{animation:sgfl 1.6s ease-out 1}
+@keyframes sgfl{0%,100%{background:rgba(245,196,81,0);box-shadow:none}15%,55%{background:#F5C451;color:#0E1726;box-shadow:0 0 14px rgba(245,196,81,.9)}35%,75%{background:rgba(245,196,81,.35)}}
+@media (prefers-reduced-motion:reduce){#grow .sga.fl .sgab{animation:none;background:#F5C451;color:#0E1726}}
+@media (min-width:768px){html:not(.xs) #grow .sga{width:260px}html:not(.xs) #grow .sgai{height:92px}html:not(.xs) #grow .sgai svg{width:64px;height:64px}html:not(.xs) #grow .sgat{font-size:16.5px}html:not(.xs) #grow .sgab{font-size:12px}}
 /* tablets, laptops and desktops: the city lights and the growing web each fill the whole screen, words on top, like the hero. Phones keep the stacked layout (picture above the words): that is the founder's plan for phones. */
 @media (min-width:768px){
  html:not(.xs) #thisyr.s,html:not(.xs) #grow.s{height:var(--vh);min-height:var(--vh);max-height:var(--vh);padding-top:40px!important;padding-bottom:40px!important;justify-content:flex-end;overflow:hidden}
@@ -2259,10 +2267,10 @@ function cyc(){if(!FC)newQ();var a=now-FC.t,td=FC.q.length*QC,tp=td+T_PK,end=tp+
 function lvl(){if(!FC||!FC.n||FC.a==null)return 0;var o=FC.a-FC.tp;if(o<0)return 0;return Math.min(ease(o/T_OUT),ease((FC.end-FC.a)/T_BACK))}
 /* bring the answer out: push it (and its three posts) away from the centre, so every gold line stays attached */
 function foc0(){if(HV&&HV.px!=null){var h=HV,hk=.16,hx=(h.px-cx)*hk,hy=(h.py-cy)*hk;h.px+=hx;h.py+=hy;(h.posts||[]).forEach(function(s){if(s.px!=null){s.px+=hx;s.py+=hy}})}var e=lvl();if(!e||!FC.n.px)return;var n=FC.n,k=.24*e,dx=(n.px-cx)*k,dy=(n.py-cy)*k;n.px+=dx;n.py+=dy;n.pz=Math.max(n.pz,.9*e+n.pz*(1-e));(n.posts||[]).forEach(function(s){if(s.px!=null){s.px+=dx;s.py+=dy}})}
-function foc1(){if(QB&&GX.lg){QB.style.left=cx+"px";QB.style.top=Math.max(14,cy-R-(big?62:50))+"px"}else if(QB){QB.style.left=QB.style.top=""}
+function foc1(){var NOB=!ME.offsetWidth;if(QB&&GX.lg){QB.style.left=cx+"px";QB.style.top=Math.max(14,cy-R-(big?62:50))+"px"}else if(QB){QB.style.left=QB.style.top=""}
  if(HV)hvDraw();if(!FC){return}var e=lvl(),n=FC.n;var mh=ME.offsetHeight,ch=CD?CD.offsetHeight:0,cw=CD?CD.offsetWidth:0,gap=big?10:7;
- FC.sh=e*(ch+gap)/2;ME.style.transform="translate(-50%,calc(-50% - "+FC.sh.toFixed(1)+"px))";
- var ctop=cy-FC.sh+mh/2+gap;if(CD){CD.style.left=cx+"px";CD.style.top=ctop+"px";CD.style.opacity=e.toFixed(3);CD.style.transform="translateX(-50%) scale("+(.82+.18*e).toFixed(3)+")"}
+ FC.sh=NOB?0:e*(ch+gap)/2;if(!NOB)ME.style.transform="translate(-50%,calc(-50% - "+FC.sh.toFixed(1)+"px))";
+ var ctop=NOB?cy-ch/2:cy-FC.sh+mh/2+gap;if(CD&&e>.55&&!FC.fl){FC.fl=1;CD.classList.remove("fl");void CD.offsetWidth;CD.classList.add("fl")}if(CD){CD.style.left=cx+"px";CD.style.top=ctop+"px";CD.style.opacity=e.toFixed(3);CD.style.transform="translateX(-50%) scale("+(.82+.18*e).toFixed(3)+")"}
  FC.box=e>0?[cx-cw/2-6,ctop-6,cw+12,ch+12]:null;
  if(!n||!e)return;
  /* the glowing answer, bigger as it comes out */
@@ -2280,7 +2288,7 @@ function dq(n){var L=SEEDS.length,top=Math.min(14,L),q=n.k=="P"?SEEDS[n.qi%top]:
 function nearDot(x,y,r){var b=null,bd=r*r;nodes.forEach(function(n){if((n.k!="P"&&n.k!="A")||n.px==null||n.pz<-.15||now-n.t<300)return;var d=(n.px-x)*(n.px-x)+(n.py-y)*(n.py-y);if(d<bd){bd=d;b=n}});return b}
 function setHV(n,tap){if(n===HV){if(n&&tap)HVt=now+4500;return}HV=n;HVt=n&&tap?now+4500:0;if(n){if(FC){FC=null;focOff()}}else{hvEnd=now;if(TIP)TIP.hide()}if(!run&&W)draw()}
 function hvDraw(){var n=HV,col=n.k=="P"?"239,68,68":"255,211,110";X.save();X.fillStyle="rgb("+col+")";X.shadowColor="rgba("+col+",.95)";X.shadowBlur=16;X.beginPath();X.arc(n.px,n.py,big?7:6,0,TAU);X.fill();X.shadowBlur=0;X.strokeStyle="rgba("+col+",.85)";X.lineWidth=2;X.beginPath();X.arc(n.px,n.py,(big?13:11)+2*Math.sin(now/160),0,TAU);X.stroke();
- var mh=ME.offsetHeight,mw=ME.offsetWidth,tx,ty;if(Math.abs(n.px-cx)<mw/2){tx=n.px;ty=n.py<cy?cy-mh/2:cy+mh/2}else{tx=n.px<cx?cx-mw/2:cx+mw/2;ty=Math.max(cy-mh/2+6,Math.min(cy+mh/2-6,n.py))}
+ var mh=ME.offsetHeight,mw=ME.offsetWidth,tx,ty;if(!mw){X.restore();if(TIP)TIP.show(n.px,n.py,dq(n));return}if(Math.abs(n.px-cx)<mw/2){tx=n.px;ty=n.py<cy?cy-mh/2:cy+mh/2}else{tx=n.px<cx?cx-mw/2:cx+mw/2;ty=Math.max(cy-mh/2+6,Math.min(cy+mh/2-6,n.py))}
  X.strokeStyle="rgba(255,211,110,.95)";X.lineWidth=big?2.2:1.7;X.setLineDash([5,5]);X.lineDashOffset=-now/40;X.beginPath();X.moveTo(n.px,n.py);X.lineTo(tx,ty);X.stroke();X.setLineDash([]);X.restore();
  if(TIP)TIP.show(n.px,n.py,dq(n))}
 function hpt(e){var r=N.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
