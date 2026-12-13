@@ -69,8 +69,8 @@ function setBtn(){$('pp').textContent=a.paused?'▶ Play':'❚❚ Pause';$('pp')
 $('ol').innerHTML=S.map(function(s,j){return '<li><button data-j="'+j+'"><em>'+s.n+'</em>'+s.t+'</button></li>'}).join('');
 $('ol').onclick=function(e){var b=e.target.closest('button');if(b)load(+b.dataset.j,true)};
 $('pp').onclick=function(){a.paused?a.play():a.pause()};
-$('pv').onclick=function(){load(i-1,!a.paused)};
-$('nx').onclick=function(){load(i===S.length-1?0:i+1,!a.paused||true)};
+$('pv').onclick=function(){load(i-1,true)};
+$('nx').onclick=function(){load(i===S.length-1?0:i+1,true)};
 a.onplay=a.onpause=setBtn;
 a.ontimeupdate=function(){if(a.duration)$('pi').style.width=(a.currentTime/a.duration*100)+'%'};
 a.onended=function(){if($('au').checked&&i<S.length-1)load(i+1,true);else setBtn()};
