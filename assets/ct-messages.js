@@ -105,7 +105,7 @@
   function lorOk(t, x) { return x[1] || (/^Letter of representation signed/.test(x[0]) && window.ctPaperwork && ctPaperwork.signed((t._s || !real() ? 's:' : 'r:') + t.id, 'Letter of representation')); }
   function stepRow(t, x) { var ok = lorOk(t, x); return '<div class="mbr' + (ok ? ' d' : '') + '"><span>' + esc(x[0]) + '</span><i>' + (ok ? '&#10003;' : '') + '</i></div>'; }
   /* each claim tab gets its own forwarding address (Dec 10): name+cl041723@files.claimtract.com */
-  function fwdAddr(t) { var base = window.__ctFwd || 'cedric@files.claimtract.com', b = t && t.bin, c = b && b.tabs && binTab > 0 && b.tabs[binTab - 1]; if (!c || !c.no) return base; var at = base.indexOf('@'); return base.slice(0, at) + '+' + String(c.no).toLowerCase().replace(/[^a-z0-9]/g, '') + base.slice(at); }
+  function fwdAddr(t) { var base = window.__ctFwd || ((window.__boProf && window.__boProf.slug) ? window.__boProf.slug + '@files.claimtract.com' : 'cedric@files.claimtract.com'), b = t && t.bin, c = b && b.tabs && binTab > 0 && b.tabs[binTab - 1]; if (!c || !c.no) return base; var at = base.indexOf('@'); return base.slice(0, at) + '+' + String(c.no).toLowerCase().replace(/[^a-z0-9]/g, '') + base.slice(at); }
   function fwdLine(t) { var b = t && t.bin, c = b && b.tabs && binTab > 0; return c ? 'Emails sent here file under this claim.' : 'Anything with a claim number files itself. Anything else lands here.'; }
   /* emails in Master with no matching claim: one tap moves them to a claim (sample: local; real: POST /api/app/binder/mail/move) */
   function mailHtml(mail, claims) {
