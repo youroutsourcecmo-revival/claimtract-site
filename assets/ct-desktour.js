@@ -79,6 +79,8 @@ var css=document.createElement("style");css.id="ct-desktour-css";css.textContent
 "#deskx .lft{top:160px!important}#deskx .dke.dkt{max-height:calc(100vh - 160px - var(--dkqh,0px) - 64px)!important}.dkt .tx{top:10px!important;right:10px!important}.dkt .tbx{padding-right:16px!important;padding-bottom:16px!important}",
 "html.ctdt body #app.app{top:calc(50% + 44px)!important}",
 "@media (min-width:760px) and (max-width:1099px){#deskx>.dkrow{left:16px;right:16px;gap:8px}}",
+"#deskx>.dkrow{left:50%!important;right:auto!important;width:min(880px,94vw);transform:translateX(-50%)}@media (max-width:1099px){#deskx>.dkrow{width:calc(100vw - 32px)}}",
+"html.ctdt body #app.app{transition:margin-left .45s cubic-bezier(.2,.8,.2,1),opacity .35s,transform .4s,box-shadow .4s!important}html.ctsrch body #app.app{margin-left:-110vw!important;opacity:0;pointer-events:none}#ctws{transition:opacity .3s}html.ctsrch #ctws{opacity:0;pointer-events:none}",
 /* workspace window, browser style */
 "#ctws{position:absolute;z-index:5;display:none;flex-direction:column;background:#0f1013;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden}html.ctws #ctws{display:flex}html.ctws #deskx #dkcap{display:none!important}",
 "#ctws .wst{display:flex;align-items:flex-end;gap:2px;padding:8px 8px 0;background:#1a1c21;overflow-x:auto;scrollbar-width:none;flex:none}#ctws .wst::-webkit-scrollbar{display:none}",
@@ -104,6 +106,7 @@ while(wrap.firstChild)BOX.appendChild(wrap.firstChild);
 H.classList.add("ctdt");
 var TB=BOX,tti=$(".tti",TB),tbd=$(".tbd",TB),tq=$(".tq b",TB),tbk=$(".tbk",TB),tnx=$(".tnx",TB),tnn=$(".tn",TB),tbx=$(".tbx",TB),tch=$(".tch",TB),tpb=$(".tpb i",TB),tsn=$(".tsn",TB);
 /* Ezeke Dec 13: one line across the top: back, Esther's box, next arrow, voice, X */
+(function(){var r=document.getElementById("dkr");if(!r||!window.MutationObserver)return;function f(){document.documentElement.classList.toggle("ctsrch",r.classList.contains("on"))}new MutationObserver(f).observe(r,{attributes:true,attributeFilter:["class"]});f()})();
 (function(){var dx=$("#deskx"),bar=$(".dkes",BOX);if(!dx||!bar)return;var row=document.createElement("div");row.className="dkrow";bar.classList.add("dkbar");row.appendChild(tbk);row.appendChild(bar);row.appendChild(tnx);var md=$(".tmd",BOX);if(md)row.appendChild(md);row.appendChild(txb);dx.appendChild(row);tnx.setAttribute("title","Next");tbk.setAttribute("title","Back");
 function sync(){row.classList.toggle("off",TB.classList.contains("off"))}new MutationObserver(sync).observe(TB,{attributes:true,attributeFilter:["class"]});sync()})();
 /* Ezeke Dec 13: the workspace beside the phone. Whatever Esther opens also opens here as a browser-style tab, the real working screen: type, talk, drop photos in, drag photos out. A tab that gets an answer while you're in another one shows a count and plays a soft ding (speaker on). */
