@@ -1652,7 +1652,7 @@ function personalize(w){var P=PERSON;if(!P||P.code||!w||w.__v9p===P.full)return;
   [].forEach.call(q.querySelectorAll("input[value*='Cedric']"),function(e){e.value=e.value.split("Cedric Moore").join(P.full).split("Cedric").join(P.fn)});
   [].forEach.call(q.querySelectorAll('iframe[src^="/cedric-moore/"]'),function(f){if(f.dataset.v9)return;f.dataset.v9=1;var p=new URLSearchParams({app:"1",fn:P.fn,ln:P.ln,lic:P.lic||"",city:P.city||"",st:P.st||"FL"});f.src="/cedric-moore/?"+p.toString()})}
  sw(w.document.body);new w.MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)sw(n);else if(n.nodeType===3&&n.parentNode)sw(n.parentNode)})})}).observe(w.document.body,{childList:true,subtree:true})}
-function nav(s){screen=s;var w=aw();if(!loaded||!w||!w.__ct)return;try{w.__ct.tab("home");if(s!=="home")w.__ct.go(s)}catch(x){}
+function nav(s){screen=s;var w=aw();if(!loaded||!w||!w.__ct)return;if(mode==="rail"){try{var tg=w.document.getElementById("tapgo");if(tg)tg.remove();w.__ctTapped=1;w.ctSplashEnd&&w.ctSplashEnd()}catch(x){}}try{w.__ct.tab("home");if(s!=="home")w.__ct.go(s)}catch(x){}
  if(acap)acap.style.visibility=s==="mypage"?"visible":"hidden"}
 var CH={capture:"claim",pages:"mypage",tools:"tools",posts:"articles"};
 $$(".apchips button",APP).forEach(function(b){b.addEventListener("click",function(){var s=CH[b.dataset.chip];load(function(){nav(s)});nav(s)})});
@@ -1666,7 +1666,7 @@ function fit(){var k,ifH;if(H.classList.contains("app-open")){var ow=wide()?Math
  aif.style.transform="scale("+k.toFixed(4)+")";aif.style.height=Math.ceil(ifH)+"px"}
 addEventListener("resize",fit);fit();
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();label()}})},{rootMargin:"700px 0px"}).observe(APP);label();
-function openApp(m,s,btn){mode=m;seeBtn=btn||null;quietAll();abk.textContent=m==="rail"?"Back to pricing":"Back to the page";label();H.classList.add("app-open");fit();if(s){load(function(){nav(s)});nav(s)}else load();setTimeout(function(){$(".apbk",aph).focus()},60)}
+function openApp(m,s,btn){mode=m;seeBtn=btn||null;quietAll();abk.textContent=m==="rail"?"Back to checkout":"Back to the page";label();H.classList.add("app-open");fit();if(s){load(function(){nav(s)});nav(s)}else load();setTimeout(function(){$(".apbk",aph).focus()},60)}
 function closeApp(){if(!H.classList.contains("app-open"))return;H.classList.remove("app-open");fit();var b=seeBtn;seeBtn=null;if(mode==="rail"&&b){b.textContent="Seen ✓";b.classList.add("seen");b.focus({preventScroll:true})}else{var t=$(".tnx",APP);t&&t.offsetParent&&t.focus({preventScroll:true})}mode=null;if(window.ctTourBack)window.ctTourBack()}
 $(".apbk",aph).addEventListener("click",closeApp);$(".apbd",APP).addEventListener("click",closeApp);
 addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!document.getElementById("mic").hidden){micClose();return}if(H.classList.contains("app-open"))closeApp();else if(!LK.hidden)closeLook();else if(H.classList.contains("tour-on")&&window.ctTourExit)window.ctTourExit()});
