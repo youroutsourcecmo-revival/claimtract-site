@@ -628,6 +628,8 @@ window.ctCtrStop=stop})();</script>
   <div class="tour" id="tour" role="group" aria-label="Tour of your system">
    <button type="button" class="tx" aria-label="Exit tour" title="Exit tour"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
       <div class="tchw" hidden><button type="button" class="tca tcl" aria-label="Show earlier parts of the tour"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></button><div class="tch" role="toolbar" aria-label="Jump to a part of the tour" hidden></div><button type="button" class="tca tcr" aria-label="Show more parts of the tour"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></button></div>
+   <div class="tpk" hidden><p class="tpkq">What do you want most right now?</p><p class="tpks">Pick one. The tour shows you just that part.</p><div class="tpkl" role="group" aria-label="Pick what matters most to you"></div></div>
+   <div class="tpth" hidden><span class="tptn"></span><button type="button" class="tpch">Pick another</button></div>
    <div class="tbx" aria-live="polite"><div class="tqr" hidden><span class="tqa" aria-hidden="true"><em>Put it on your phone</em><svg viewBox="0 0 80 64" width="80" height="64"><path d="M6 6c3 9 1 16 7 22 5 5 9-2 14 3 4 5 1 11 7 15 6 4 13 1 19 3 5 2 9 2 15 1" fill="none" stroke="#E0262B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 41.5l9.5 8.3-11.2 5.6" fill="none" stroke="#E0262B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tqc"></span><small>Start on your phone</small></div><p class="ttx"><b class="tti"></b> <span class="tbd"></span></p><p class="tq"><b></b></p><a class="go js-rail tgo" href="#rail" hidden>Start my $1 trial</a><a class="go tpg" href="#ctr" hidden>See it</a></div>
    <div class="trs" hidden><button type="button" class="go trg">Take the tour</button><button type="button" class="trz">Start over</button></div>
    <div class="tpb" role="slider" tabindex="0" aria-label="Skip to any step" aria-valuemin="1" aria-valuemax="94" aria-valuenow="1"><i></i></div>
@@ -1597,6 +1599,16 @@ html.tour-free .apif iframe{pointer-events:auto!important}
 .tour{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.3)}
 @media (min-width:900px){#rail .prc h2.cl,#rail .prc .svq{color:#111}#rail .prc .terms{background:#EAE6DD;color:#2B3038;border:0}}
 </style>
+<style id="tour-paths-css">/* Dec 14 (Ezekiel): the adjuster picks a hot button first; the tour plays only that part. The one choice, the rest fades away. */
+.tour.pick .tbx,.tour.pick .tpb,.tour.pick .tnv,.tour.pick .tchw,.tour.pick .trs,.tour.pick .tpth,.tour.pick>.tx{display:none!important}
+.tour.onpath .tchw{display:none!important}
+.tpk{padding:16px 16px 14px}.tpkq{margin:0 0 3px;font:800 18px/1.25 Inter,system-ui,sans-serif;color:#fff}.tpks{margin:0 0 12px;color:#C9D1DC;font-size:14px;line-height:1.4}
+.tpkl{display:grid;gap:8px}.tpkl button{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;font-family:Inter,system-ui,sans-serif;transition:border-color .2s,background .2s}
+.tpkl button:hover,.tpkl button:focus-visible{border-color:#F5A524;background:rgba(245,165,36,.12);outline:none}.tpkl button b{display:block;font-size:15.5px;font-weight:800}.tpkl button small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#C9D1DC}
+.tpkl button.all{background:none;border-style:dashed}.tpkl button.all b{color:#F5C451}
+.tpth{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 0}.tpth[hidden]{display:none}.tptn{font:800 13px/1.3 Inter,sans-serif;color:#F5C451;min-width:0}
+.tpch{flex:none;min-height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer}.tpch:hover{border-color:#F5A524}
+</style>
 <script>/* Scratch v9 behaviors: jumps, the look, the math, the real app (preview only), the rail */
 (function(){"use strict";
 var H=document.documentElement,RM=matchMedia("(prefers-reduced-motion:reduce)").matches,BEH=RM?"auto":"smooth";
@@ -1794,7 +1806,7 @@ function tPrep(){var d=tdoc();if(!d)return null;var r=d.getElementById("v9tring"
 function tScroll(el){var w=aw();if(!w||!el)return;if(w.getComputedStyle(el).position==="fixed"||el.closest("#gnav"))return;var sc=el.parentElement;while(sc&&sc!==w.document.body){var o=w.getComputedStyle(sc).overflowY;if((o==="auto"||o==="scroll")&&sc.scrollHeight>sc.clientHeight+4)break;sc=sc.parentElement}
  if(!sc||sc===w.document.body){var b=el.getBoundingClientRect();if(b.top<60||b.bottom>w.innerHeight-70)w.scrollTo({top:w.scrollY+b.top-Math.max(60,(w.innerHeight-b.height)/2),behavior:BEH});return}
  var r=el.getBoundingClientRect(),sr=sc.getBoundingClientRect(),top=sc.scrollTop+(r.top-sr.top)-Math.max(8,(sc.clientHeight-r.height)/2);sc.scrollTo({top:Math.max(0,top),behavior:BEH})}
-function tFollow(){cancelAnimationFrame(tRaf);if(!tGo){if(tRing)tRing.style.display="none";try{tdoc().documentElement.classList.remove("v9tour")}catch(x){}return}if(!tOn||tExited)return;(function f(){tRaf=requestAnimationFrame(f);if(!tRing||!tRing.isConnected){tRing=tPrep();if(!tRing)return}var ao=H.classList.contains("app-open"),w=aw();try{w.document.documentElement.classList.toggle("v9tour",!ao)}catch(x){}if(ao||!TS[ti].ring){tRing.style.display="none";return}var L0=tEls(ti),r=rects(L0);if(!r){tRing.style.display="none";return}
+function tFollow(){cancelAnimationFrame(tRaf);if(TB.classList.contains("pick")){if(tRing)tRing.style.display="none";return}if(!tGo){if(tRing)tRing.style.display="none";try{tdoc().documentElement.classList.remove("v9tour")}catch(x){}return}if(!tOn||tExited)return;(function f(){tRaf=requestAnimationFrame(f);if(!tRing||!tRing.isConnected){tRing=tPrep();if(!tRing)return}var ao=H.classList.contains("app-open"),w=aw();try{w.document.documentElement.classList.toggle("v9tour",!ao)}catch(x){}if(ao||!TS[ti].ring){tRing.style.display="none";return}var L0=tEls(ti),r=rects(L0);if(!r){tRing.style.display="none";return}
  if(tCover(w,L0,r)){tRing.style.display="none";return}
  var p=5,W=w.innerWidth,Hh=w.innerHeight,L=Math.max(3,r.l-p),T=Math.max(3,r.t-p),R=Math.min(W-3,r.r+p),B=Math.min(Hh-3,r.b+p);if(B-T<12||R-L<12){tRing.style.display="none";return}tRing.style.display="block";tRing.style.left=L+"px";tRing.style.top=T+"px";tRing.style.width=(R-L)+"px";tRing.style.height=(B-T)+"px";var bd=tRing.firstChild;bd.style.left=L<16?"6px":"-14px";bd.style.top=T<16?"6px":"-14px"})()}
 /* Dec 11 (Ezekiel): the tour must know what screen the phone is on. If the part it rings is covered (a sheet the visitor opened, the wrong tab),
@@ -1849,7 +1861,7 @@ function tShow(i,dir,quiet,hops){i=Math.max(0,Math.min(TS.length-1,i));ti=i;if(t
   /* this build doesn't show that part: skip it, the way the visitor was going */
   hops=(hops||0)+1;if(hops>6)return;var j=i+(dir<0?-1:1);if(j>=0&&j<TS.length)tShow(j,dir,quiet,hops)})()}
  if(tScene===S.scene&&tEls(i).length)go();else tEnter(S.scene,tok,go)}
-function tStep(dir){if(!tGo){tBegin();tShow(0,1);return}tHeard=true;if(tExited){var j=ti+dir;if(j>=TS.length)j=0;tResume(Math.max(0,j));return}if(dir>0&&ti>=TS.length-1){tShow(0,1);return}tShow(ti+dir,dir)}
+function tStep(dir){if(TB.classList.contains("pick"))return;if(!tGo){tBegin();tShow(0,1);return}tHeard=true;if(tExited){var j=ti+dir;if(j>=TS.length)j=0;tResume(Math.max(0,j));return}if(dir>0&&ti>=TS.length-1){tShow(0,1);return}tShow(ti+dir,dir)}
 tbk.addEventListener("click",function(){tStep(-1)});tnx.addEventListener("click",function(){tStep(1)});
 TB.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();tStep(1)}else if(e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();tStep(-1)}});
 document.addEventListener("keydown",function(e){if(!tOn||tExited||!H.classList.contains("tour-on")||H.classList.contains("app-open")||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tg=t&&t.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;
@@ -1870,7 +1882,27 @@ window.ctTourReady=function(){tReady=true;try{var d0=tdoc();if(d0&&!d0.__ctAutoH
 window.ctTourBack=function(){if(!tReady)return;tScene=null;setTimeout(function(){tShow(ti,1,true)},120)};
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!tOn)fit();tOn=e.isIntersecting;H.classList.toggle("tour-on",e.isIntersecting&&e.intersectionRatio>.3);if(tOn)tFollow();else{cancelAnimationFrame(tRaf);tPause()}})},{threshold:[0,.3,.6]}).observe(APP);
 $$(".js-totour").forEach(function(b){b.addEventListener("click",function(){go("app");setTimeout(function(){tnx.focus({preventScroll:true})},700)})});
-fetch("/scratch/v/9/tour-steps.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.steps||!j.steps.length)return;TS=j.steps;tLoaded=true;tBuildChips();tSize();tShow(0,1,true)}).catch(function(){});
+/* Dec 14 (Ezekiel): "give the adjuster choices." Before the tour starts the adjuster picks a hot button, and the movie plays only those clips,
+   opening on the board (clip 1) and closing on "That's your system" (clip 93). Clip numbers are places in the full 94-step list.
+   "Pick another" brings the choices back; "Show me everything" is the whole tour. The grouping is in /mnt/project-files/claimtract/walkthrough-paths.md. */
+var FULL=null,tPath=null,tpk=$(".tpk",TB),tpkl=$(".tpkl",TB),tpth=$(".tpth",TB),tptn=$(".tptn",TB);
+var PATHS=[
+ {k:"time",t:"Save me time",s:"Stop chasing paperwork and wasted drives.",c:[6,27,29,30,35,49,61,62,64,66,70,71,72,81,84,85,94]},
+ {k:"found",t:"Get found in my area",s:"Be the name homeowners find when they search nearby.",c:[7,8,9,10,11,12,19,22,31,32,33,34,67,83]},
+ {k:"claims",t:"Get more claims",s:"More calls, bookings and referrals.",c:[16,17,18,20,25,37,38,39,40,42,46,47,77,79,80,82]},
+ {k:"money",t:"Make more money",s:"Earn on referrals and put your energy where it pays.",c:[41,51]},
+ {k:"trust",t:"Look sharp and earn trust",s:"Look like a pro before you ever knock.",c:[13,24,26,36,75,76,87,88,89]}];
+function tPathSteps(P){var L=[1].concat(P.c.filter(function(n){return n!==1&&n!==93}).sort(function(a,b){return a-b}),[93]),o=[];L.forEach(function(n){if(FULL[n-1])o.push(FULL[n-1])});return o}
+function tPickShow(){if(!FULL)return;tPause();tTok++;cancelAnimationFrame(tRaf);if(tRing)tRing.style.display="none";try{tdoc().documentElement.classList.remove("v9tour")}catch(x){}TB.classList.add("pick");tpk.hidden=false;tpth.hidden=true}
+function tUse(P){if(!FULL)return;tPath=P;TS=P?tPathSteps(P):FULL.slice();TB.classList.remove("pick");TB.classList.toggle("onpath",!!P);tpk.hidden=true;tptn.textContent=P?P.t:"The whole tour";tpth.hidden=false;
+ tBuildChips();tSize();tScene=null;tFixed={};tCv=0;ti=0;
+ if(tExited){tAuto=true;tPlUI();tResume(0);return}
+ var first=!tGo;tBegin();tHeard=true;tAuto=true;tPlUI();tShow(0,1);if(!first&&tOn)tFollow();setTimeout(function(){tnx.focus({preventScroll:true})},30)}
+PATHS.forEach(function(P){var b=document.createElement("button");b.type="button";b.innerHTML="<b></b><small></small>";b.querySelector("b").textContent=P.t;b.querySelector("small").textContent=P.s;b.addEventListener("click",function(){tUse(P)});tpkl.appendChild(b)});
+(function(){var b=document.createElement("button");b.type="button";b.className="all";b.innerHTML="<b>Show me everything</b><small>The whole tour, every screen.</small>";b.addEventListener("click",function(){tUse(null)});tpkl.appendChild(b)})();
+$(".tpch",TB).addEventListener("click",tPickShow);
+$$(".js-totour").forEach(function(b){b.addEventListener("click",function(){setTimeout(function(){if(TB.classList.contains("pick")){var f=tpkl.querySelector("button");f&&f.focus({preventScroll:true})}},750)})});
+fetch("/scratch/v/9/tour-steps.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.steps||!j.steps.length)return;TS=j.steps;FULL=TS.slice();tLoaded=true;tBuildChips();tSize();tShow(0,1,true);if(!tGo)tPickShow()}).catch(function(){});
 tText(0);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener("load",fit);
 /* desktop and laptop only: a small code to open the tour on their phone, carrying their own link (their name comes along) */
 (function(){var mq=matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)"),box=$(".tqr",TB),done=false;if(!box)return;
