@@ -149,7 +149,7 @@ var css=document.createElement('style');css.id='ctsc-css';css.textContent=
 '.ctsc-hs .rw>i{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12)}.ctsc-hs .rw>i svg{width:16px;height:16px;stroke:#FFE7B0;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
 '.ctsc-hs .rw span{flex:1;min-width:0}.ctsc-hs .rw b{display:block;font:600 14px/1.3 Inter,system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctsc-hs .rw small{display:block;margin-top:1px;font:500 12px/1.2 Inter,system-ui;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
 '.ctsc-hs .em{padding:16px 14px 18px;font:500 13px/1.4 Inter,system-ui;color:rgba(255,255,255,.7);text-align:center}'+
-'.ctsc-hs .gr{display:block;width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.35);margin:2px auto 8px;flex:none}'+
+'.ctsc-hs .ctsc-gr{display:block;width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.35);margin:2px auto 8px;flex:none}'+
 /* full screen: the app's bottom bar, the wrench and the Open-as-my-app pill step aside while the office is open */
 '#app:has([data-ctsc]) #gnav,.view:has([data-ctsc])>.nav{display:none!important}'+
 'body:has([data-ctsc]) #wr,body:has([data-ctsc]) .dlv-pop{display:none!important}'+
@@ -241,7 +241,7 @@ window.ctSophiaChat=function(){
    '</div>'+
   '</div>'+
   '<div class="ctsc-hsb" data-ctschsx></div>'+
-  '<div class="ctsc-hs" role="dialog" aria-label="Past conversations" aria-hidden="true"><div class="hd"><b>Past conversations</b><button type="button" data-ctschsx aria-label="Close past conversations">'+I.up+'</button></div><div class="ls"></div><i class="gr" data-ctschsx></i></div>'+
+  '<div class="ctsc-hs" role="dialog" aria-label="Past conversations" aria-hidden="true"><div class="hd"><b>Past conversations</b><button type="button" data-ctschsx aria-label="Close past conversations">'+I.up+'</button></div><div class="ls"></div><i class="ctsc-gr" data-ctschsx></i></div>'+
   '<input type="file" accept="image/*" capture="environment" hidden data-ctsceye>'+
  '</div>'};
 
