@@ -526,6 +526,10 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
  if(!smp){
   if(!FND)try{C().api('GET','/api/app/sofia/notes').then(function(j){if(j&&j.ok&&j.notes)NOTES=j.notes}).catch(function(){})}catch(e){}
   try{C().api('GET',FND?'/api/owner/sofia/history':'/api/app/sofia/history').then(function(j){if(!j||!j.ok||!j.messages||!j.messages.length)return;var L=loadTh(false,'sophia'),have={};L.forEach(function(x){have[x.id]=1});
+   if(FND){if(L.length)return; /* the founder routes send no conversation keys: this phone's list wins; else one 'Earlier' conversation, oldest first */
+    var FM=j.messages.slice(0,160).reverse().map(function(x){return {r:x.from==='me'?'me':'her',t:String(x.text||'')}}).filter(function(x){return x.t});if(!FM.length)return;
+    var ff=FM.filter(function(x){return x.r==='me'})[0];L.push({id:'founder-earlier',at:Date.parse(j.messages[0].at)||Date.now(),title:(ff?ff.t:'Earlier with Sophia').slice(0,90),srv:1,msgs:FM});
+    try{localStorage.setItem(lsKey('sophia'),JSON.stringify(L))}catch(e){}if(hsOpen&&WHO==='sophia')hsBuild();return}
    var G={},order=[];j.messages.forEach(function(x){var k=x.session||'h';if(!G[k]){G[k]=[];order.push(k)}G[k].push(x)});
    if(!j.messages[0].session&&L.length)return; /* no sessions on the server side: this phone's list is the better one */
    order.forEach(function(k){if(have[k]||k===session)return;var M=G[k].map(function(x){return {r:x.role==='user'?'me':'her',t:String(x.text||'')}}).filter(function(x){return x.t});if(!M.length)return;
