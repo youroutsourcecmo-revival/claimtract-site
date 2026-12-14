@@ -45,7 +45,7 @@ var OFF='Sophia will answer here once your account is set up.';
 var PER={
  /* Dec 14 (Ezeke): Esther's backdrop is his own video of her (silent loop, light veil); pos keeps her face in view on wide screens. Every office uses Sophia's glass bubbles, same look for all three.
     Backdrops: replace /assets/office/esther-bg.mp4 + .jpg (poster) and /assets/office/alex-bg.mp4 + .jpg to change them; Sophia's are /assets/sophia/office-bg.* */
- esther:{n:'Esther',role:'Your chief of staff',c:'#34D399',face:AB+'/assets/esther-face.png',bgv:AB+'/assets/office/esther-bg.mp4',bgp:AB+'/assets/office/esther-bg.jpg',pos:'50% 28%',ph:'Message Esther',
+ esther:{n:'Esther',role:'Your chief of staff',c:'#34D399',face:AB+'/assets/esther-face.png',bgv:AB+'/assets/office/esther-bg.mp4?v=3',bgp:AB+'/assets/office/esther-bg.jpg?v=3',pos:'50% 28%',ph:'Message Esther',
   hello:'Hi, it’s Esther. I run your office. What do you need from me?',
   hello2:'Hi, it’s Esther. Ask me where anything is in your back office, or how to use it.',
   ex:{eyes:'Eyes is your camera. Show Esther a photo from the job.'},
@@ -60,7 +60,7 @@ var PER={
    {r:'her',t:'Done. I set a reminder for the roofer for 9 tomorrow. It keeps going until the photos are in the claim binder.',sm:1}]}]}},
  sophia:{n:'Sophia',role:'Your writer',c:'#F5A524',face:AB+'/assets/sophia-face.jpg',bgv:AB+'/assets/sophia/office-bg.mp4',bgp:AB+'/assets/sophia/office-bg.jpg',ph:'Message Sophia',
   hello:'Hi, it’s Sophia. Tell me about a claim and I’ll write it up under your name.'},
- alex:{n:'Alex',role:'ClaimTract support · goes straight to Ezekiel',c:'#60A5FA',face:AB+'/assets/toon/alex-head.jpg',bgv:AB+'/assets/office/alex-bg.mp4',bgp:AB+'/assets/office/alex-bg.jpg',pos:'50% 28%',ph:'Message ClaimTract',
+ alex:{n:'Alex',role:'ClaimTract support · goes straight to Ezekiel',c:'#60A5FA',face:AB+'/assets/toon/alex-head.jpg',bgv:AB+'/assets/office/alex-bg.mp4?v=3',bgp:AB+'/assets/office/alex-bg.jpg?v=3',pos:'50% 28%',ph:'Message ClaimTract',
   ex:{eyes:'Eyes is your camera. Screenshots for Ezekiel are coming soon. For now, tell Alex what’s on your screen.'},
   hello:'Hi, I’m Alex from ClaimTract. Tell me what’s wrong, or share an idea, and I’ll send it to Ezekiel.',
   note:'You’re talking to ClaimTract. What you send here goes to Ezekiel.',
