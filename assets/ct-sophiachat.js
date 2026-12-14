@@ -73,7 +73,15 @@ var PER={
    {r:'her',t:'Love it. I sent it to Ezekiel.',sm:1},
    {r:'sys',t:'Sent to Ezekiel'}]}]}}
 };
-var ORDER=['esther','sophia','alex'],WHO='esther',FACE=PER[WHO].face,RN={};
+/* Founder dashboard (Dec 14, Ezeke): the same office inside his dashboard, Sophia and Alex only. The dashboard's install block sets
+   window.ctOfficeFounder=true and window.ctOfficePeople=['sophia','alex'] before this file loads, plus a small window.__ct that sends the
+   Captain PIN. There Sophia writes for ClaimTract itself (POST /api/owner/sofia/chat, GET /api/owner/sofia/history) and Alex answers him
+   from what adjusters sent in (POST /api/owner/alex/chat). Opened with window.ctFounderOffice({who}). */
+var FND=!!window.ctOfficeFounder;
+if(FND){PER.sophia.hello='Hi, it’s Sophia. What should we write for ClaimTract today?';
+ PER.alex.role='ClaimTract support';PER.alex.ph='Message Alex';PER.alex.note='';PER.alex.hello='Hi, it’s Alex. Ask me who wrote in and what they need.';
+ PER.alex.ex={eyes:'Eyes is your camera. Alex can’t see photos here yet, so tell her what’s on the screen.'}}
+var ORDER=(function(){var o=window.ctOfficePeople;o=Array.isArray(o)?o.filter(function(k){return PER[k]}):[];return o.length?o:['esther','sophia','alex']})(),WHO=ORDER[0],FACE=PER[WHO].face,RN={};
 function NM(){return PER[WHO].n}
 
 var css=document.createElement('style');css.id='ctsc-css';css.textContent=
@@ -219,7 +227,7 @@ function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return
 
 /* The office markup. index.html shows it full screen (the app's bottom bar steps aside); the back arrow returns to where they came from. */
 window.ctSophiaChat=function(){
- var q0=window.__ctscQ||{};WHO=(q0.seed||q0.qid!=null)?'sophia':(PER[q0.who]?q0.who:'esther');
+ var q0=window.__ctscQ||{};WHO=(q0.seed||q0.qid!=null)&&ORDER.indexOf('sophia')>=0?'sophia':(PER[q0.who]&&ORDER.indexOf(q0.who)>=0?q0.who:ORDER[0]);
  var A=real()&&window.CT_ASSISTANT,E=PER.esther;if(A&&A.name&&/^[\w .'’-]{1,24}$/.test(String(A.name))){E.n=String(A.name);E.ph='Message '+E.n}
  if(A&&A.face&&A.face.url&&/^(https:\/\/claimtract\.(com|app))?\//.test(String(A.face.url)))E.face=String(A.face.url).replace(/^https:\/\/claimtract\.(com|app)/,'');
  FACE=PER[WHO].face;
@@ -331,9 +339,10 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
    if(o.kind==='keys'&&!sd){if(meEl){meEl.remove();cur.msgs.pop();saveTh(smp,cur)}openKeys(text);sys(msg+' Your message is back in the box; send it again in a moment.');return}
    pend={text:text,o:{seed:sd,kind:o.kind}};sys(msg+' Nothing was lost.',['Send again','data-ctscagain'])}
   function next(){var body={message:P[i],session:curSession()};if(cur.qid)body.qid=cur.qid;if(sd)body.seed=sd;
-   C().api('POST','/api/app/sofia/chat',body).then(function(j){if(done)return;
+   if(FND){body.text=body.message;body.cid=body.session+'-'+i+'-'+Date.now().toString(36)}
+   C().api('POST',FND?'/api/owner/sofia/chat':'/api/app/sofia/chat',body).then(function(j){if(done)return;
     if(j&&j.ok&&j.reply){if(++i<P.length)return next();done=true;clearTimeout(t);busy=false;sendB.disabled=false;pend=null;
-     var go=(j.actions||[]).some(function(a){return a&&/show_pages|review|approve/i.test(String(a.type||a.action||''))});her(String(j.reply),go?{go:1}:null);return}
+     var go=!FND&&(j.actions||[]).some(function(a){return a&&/show_pages|review|approve/i.test(String(a.type||a.action||''))});her(String(j.reply),go?{go:1}:null);return}
     if(j&&j.__s===503){done=true;clearTimeout(t);busy=false;sendB.disabled=false;typing(false);sys('This was not sent. '+OFF);return}
     fail(j&&j.__s===0?'No connection.':j&&j.__s===429?'Sophia has had a lot of messages today; try again later.':'Sophia could not answer just now.')
    }).catch(function(){fail('No connection.')})}
@@ -345,13 +354,14 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
   function end(){done=true;clearTimeout(t);busy=false;sendB.disabled=false;typing(false)}
   function back(msg){if(o.kind==='keys'&&meEl){meEl.remove();cur.msgs.pop();saveTh(smp,cur);openKeys(text);sys(msg+' Your message is back in the box; send it again in a moment.');return}
    pend={text:text,o:{kind:o.kind}};sys(msg,['Send again','data-ctscagain'])}
-  if(k==='alex'){if(!window.ctFounderSend){end();return back('Not sent.')}
+  if(k==='alex'&&!FND){if(!window.ctFounderSend){end();return back('Not sent.')}
    window.ctFounderSend(text).then(function(s){if(done)return;end();
     if(s==='sent'){her(ALN++?'Sent. Ezekiel gets that too.':'Got it. That went to Ezekiel.');sys('Sent to Ezekiel');return}
     if(s==='saved'){her('You’re offline, so I saved it. It goes to Ezekiel when you’re back online.');return}
     back('Not sent.')},function(){if(!done){end();back('Not sent.')}});return}
   t=setTimeout(function(){if(done)return;end();back(NM()+' is taking longer than usual.')},30000);
-  C().api('POST','/api/app/alex',{q:text.slice(0,500),screen:'office',plan:st().plan}).then(function(j){if(done)return;
+  (FND?C().api('POST','/api/owner/alex/chat',{text:text.slice(0,1000),cid:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}):C().api('POST','/api/app/alex',{q:text.slice(0,500),screen:'office',plan:st().plan})).then(function(j){if(done)return;
+   if(j&&j.ok&&FND&&j.reply){end();her(String(j.reply));return}
    if(j&&j.ok&&j.answer){end();her(String(j.answer)+(j.how?'\n\n'+String(j.how):''),j.go?{to:String(j.go)}:null);return}
    if(j&&j.ok&&j.unknown){end();her('Good question. I don’t have that one yet, so I passed it to the team.');try{C().api('POST','/api/app/alex/unknown',{q:text.slice(0,500),screen:'office'})}catch(e){}return}
    end();back(j&&j.__s===0?'No connection.':NM()+' could not answer just now.')}).catch(function(){if(!done){end();back('No connection.')}})}
@@ -447,7 +457,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
   try{eyeIn.value='';eyeIn.click()}catch(e){}}
  eyeIn.addEventListener('change',function(){var f=eyeIn.files&&eyeIn.files[0];if(!f)return;var u='';try{u=URL.createObjectURL(f)}catch(e){}
   say({r:'me',t:'Photo',img:u});
-  if(WHO==='alex')sys('Screenshots can’t reach Ezekiel from here yet. Tell Alex what’s on the screen and she’ll send that.');else if(WHO==='esther')sys(NM()+' can’t see photos here yet. Tell her what it shows. To keep the photo with a claim, add it in Your claims.',['Open Your claims','data-ctscclaims']);else sys('Sophia can’t see photos in the office yet. Tell her what it shows and she’ll write from that. To keep the photo with a claim, add it in Your claims.',['Open Your claims','data-ctscclaims']);openKeys()});
+  if(FND)sys(NM()+' can’t see photos here yet. Tell her what it shows.');else if(WHO==='alex')sys('Screenshots can’t reach Ezekiel from here yet. Tell Alex what’s on the screen and she’ll send that.');else if(WHO==='esther')sys(NM()+' can’t see photos here yet. Tell her what it shows. To keep the photo with a claim, add it in Your claims.',['Open Your claims','data-ctscclaims']);else sys('Sophia can’t see photos in the office yet. Tell her what it shows and she’ll write from that. To keep the photo with a claim, add it in Your claims.',['Open Your claims','data-ctscclaims']);openKeys()});
 
  /* ---- past conversations: pull down from the top ---- */
  var hsOpen=false,NOTES=[];
@@ -513,8 +523,8 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
 
  /* ---- real account: things flagged, and Sophia's history for the pull-down list ---- */
  if(!smp){
-  try{C().api('GET','/api/app/sofia/notes').then(function(j){if(j&&j.ok&&j.notes)NOTES=j.notes}).catch(function(){})}catch(e){}
-  try{C().api('GET','/api/app/sofia/history').then(function(j){if(!j||!j.ok||!j.messages||!j.messages.length)return;var L=loadTh(false,'sophia'),have={};L.forEach(function(x){have[x.id]=1});
+  if(!FND)try{C().api('GET','/api/app/sofia/notes').then(function(j){if(j&&j.ok&&j.notes)NOTES=j.notes}).catch(function(){})}catch(e){}
+  try{C().api('GET',FND?'/api/owner/sofia/history':'/api/app/sofia/history').then(function(j){if(!j||!j.ok||!j.messages||!j.messages.length)return;var L=loadTh(false,'sophia'),have={};L.forEach(function(x){have[x.id]=1});
    var G={},order=[];j.messages.forEach(function(x){var k=x.session||'h';if(!G[k]){G[k]=[];order.push(k)}G[k].push(x)});
    if(!j.messages[0].session&&L.length)return; /* no sessions on the server side: this phone's list is the better one */
    order.forEach(function(k){if(have[k]||k===session)return;var M=G[k].map(function(x){return {r:x.role==='user'?'me':'her',t:String(x.text||'')}}).filter(function(x){return x.t});if(!M.length)return;
@@ -554,10 +564,14 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
 /* Open the office: optionally with a seed (Harvest) or Sophia's question. Paid: the Sophia tab. Sample: the office over the sample app
    (its back arrow closes it). Real freemium: the office isn't theirs yet, so nothing opens here. */
 window.ctSophiaOffice=function(o){o=o||{};if(!(window.ctOfficeOk&&window.ctOfficeOk())){if(typeof window.ctSophiaWalk==='function')window.ctSophiaWalk(o.seed||'');return}window.__ctscQ={qid:o.qid!=null?String(o.qid).slice(0,80):null,seed:String(o.seed||'').slice(0,200),who:PER[o.who]?o.who:''};var c=C();if(!c)return;
- var live=document.querySelector('[data-ctsc]');if(live&&live.__setWho&&!window.__ctscQ.seed&&window.__ctscQ.qid==null){window.__ctscQ=null;live.__setWho(PER[o.who]?o.who:'esther');return}
+ var live=document.querySelector('[data-ctsc]');if(live&&live.__setWho&&!window.__ctscQ.seed&&window.__ctscQ.qid==null){window.__ctscQ=null;live.__setWho(PER[o.who]&&ORDER.indexOf(o.who)>=0?o.who:ORDER[0]);return}
  if(st().plan!=='free'){try{c.tab('sophia')}catch(e){}return}
  if(!real()){var host=document.getElementById('app')||document.body,old=host.querySelector('.ctsc-ov');if(old)old.remove();var ov=document.createElement('div');ov.className='ctsc-ov';ov.innerHTML=window.ctSophiaChat();host.appendChild(ov);return}
  window.__ctscQ=null;try{c.tab('sophia')}catch(e){}};
+/* Founder dashboard: the office over the dashboard (its back arrow closes it). Founder only: the dashboard's install block sets FND. */
+window.ctFounderOffice=function(o){if(!FND)return;o=o||{};window.__ctscQ={qid:null,seed:'',who:PER[o.who]&&ORDER.indexOf(o.who)>=0?o.who:''};
+ var live=document.querySelector('[data-ctsc]');if(live&&live.__setWho){window.__ctscQ=null;live.__setWho(PER[o.who]&&ORDER.indexOf(o.who)>=0?o.who:ORDER[0]);return}
+ var ov=document.createElement('div');ov.className='ctsc-ov';ov.style.position='fixed';ov.style.zIndex='2147483000';ov.innerHTML=window.ctSophiaChat();document.body.appendChild(ov);window.__ctscQ=null};
 function scan(){vsweep();var a=document.querySelectorAll('[data-ctsc]');for(var i=0;i<a.length;i++)init(a[i])}
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan();
 /* if the Sophia tab was drawn before this file loaded, draw it again as the office */
