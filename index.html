@@ -1605,7 +1605,7 @@ html.tour-free .apif iframe{pointer-events:auto!important}
 .tpk{padding:16px 16px 14px}.tpkq{margin:0 0 3px;font:800 18px/1.25 Inter,system-ui,sans-serif;color:#fff}.tpks{margin:0 0 12px;color:#C9D1DC;font-size:14px;line-height:1.4}
 .tpkl{display:grid;gap:8px}.tpkl button{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;font-family:Inter,system-ui,sans-serif;transition:border-color .2s,background .2s}
 .tpkl button:hover,.tpkl button:focus-visible{border-color:#F5A524;background:rgba(245,165,36,.12);outline:none}.tpkl button b{display:block;font-size:15.5px;font-weight:800}.tpkl button small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#C9D1DC}
-.tpkl button.all{background:none;border-style:dashed}.tpkl button.all b{color:#F5C451}
+.tpkl button.all{background:none;border-style:dashed}.tpkl button.all b{color:#F5C451}/* Dec 14 (Ezekiel): "make it one short menu", one line each, no extra words */.tpks{display:none}.tpkq{margin:0 0 10px}.tpkl{gap:0;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}.tpkl button{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px;border:0;border-radius:0;background:none;border-top:1px solid rgba(255,255,255,.1)}.tpkl button:first-child{border-top:0}.tpkl button::after{content:"\203A";font:600 20px/1 Inter,system-ui,sans-serif;color:#8A93A0}.tpkl button b{font-size:15.5px;font-weight:700}.tpkl button:hover,.tpkl button:focus-visible{border-color:rgba(255,255,255,.1);background:rgba(245,165,36,.12)}.tpkl button.all{background:none;border-style:solid}
 .tpth{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 52px 0 14px}.tpth[hidden]{display:none}.tptn{font:800 13px/1.3 Inter,sans-serif;color:#F5C451;min-width:0}
 .tpbt{display:flex;gap:8px;flex:none}.tpsh{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:999px;background:rgba(245,165,36,.14);border:1px solid rgba(245,165,36,.5);color:#F5C451;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer}.tpsh:hover{border-color:#F5A524}
 .tpch{flex:none;min-height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer}.tpch:hover{border-color:#F5A524}
@@ -1888,8 +1888,8 @@ $$(".js-totour").forEach(function(b){b.addEventListener("click",function(){go("a
    "Pick another" brings the choices back; "Show me everything" is the whole tour. The grouping is in /mnt/project-files/claimtract/walkthrough-paths.md. */
 var FULL=null,tPath=null,tpk=$(".tpk",TB),tpkl=$(".tpkl",TB),tpth=$(".tpth",TB),tptn=$(".tptn",TB);
 var PATHS=[
- {k:"time",u:"save-time",t:"Save me time",s:"Stop chasing paperwork and wasted drives.",c:[6,27,29,30,35,49,61,62,64,66,70,71,72,81,84,85,94]},
- {k:"found",u:"get-found",t:"Get found in my area",s:"Be the name homeowners find when they search nearby.",c:[7,8,9,10,11,12,19,22,31,32,33,34,67,83]},
+ {k:"time",u:"save-time",t:"Save time",s:"Stop chasing paperwork and wasted drives.",c:[6,27,29,30,35,49,61,62,64,66,70,71,72,81,84,85,94]},
+ {k:"found",u:"get-found",t:"Get found",s:"Be the name homeowners find when they search nearby.",c:[7,8,9,10,11,12,19,22,31,32,33,34,67,83]},
  {k:"claims",u:"more-claims",t:"Get more claims",s:"More calls, bookings and referrals.",c:[16,17,18,20,25,37,38,39,40,42,46,47,77,79,80,82]},
  {k:"money",u:"more-money",t:"Make more money",s:"Earn on referrals and put your energy where it pays.",c:[41,51]},
  {k:"trust",u:"look-sharp",t:"Look sharp and earn trust",s:"Look like a pro before you ever knock.",c:[13,24,26,36,75,76,87,88,89]}];
@@ -1900,8 +1900,8 @@ function tUse(P,quiet){if(!FULL)return;tPath=P;TS=P?tPathSteps(P):FULL.slice();T
  if(quiet){tShow(0,1,true);return}
  if(tExited){tAuto=true;tPlUI();tResume(0);return}
  var first=!tGo;tBegin();tHeard=true;tAuto=true;tPlUI();tShow(0,1);if(!first&&tOn)tFollow();setTimeout(function(){tnx.focus({preventScroll:true})},30)}
-PATHS.forEach(function(P){var b=document.createElement("button");b.type="button";b.innerHTML="<b></b><small></small>";b.querySelector("b").textContent=P.t;b.querySelector("small").textContent=P.s;b.addEventListener("click",function(){tUse(P)});tpkl.appendChild(b)});
-(function(){var b=document.createElement("button");b.type="button";b.className="all";b.innerHTML="<b>Show me everything</b><small>The whole tour, every screen.</small>";b.addEventListener("click",function(){tUse(null)});tpkl.appendChild(b)})();
+PATHS.forEach(function(P){var b=document.createElement("button");b.type="button";b.innerHTML="<b></b>";b.querySelector("b").textContent=P.t;b.addEventListener("click",function(){tUse(P)});tpkl.appendChild(b)});
+(function(){var b=document.createElement("button");b.type="button";b.className="all";b.innerHTML="<b>Show me everything</b>";b.addEventListener("click",function(){tUse(null)});tpkl.appendChild(b)})();
 $(".tpch",TB).addEventListener("click",tPickShow);
 /* Dec 14 (Ezekiel): "put a share link right there on the website." Share sends a link that opens the tour straight into the part being watched,
    e.g. claimtract.com/#tour=save-time, or #tour=everything for the whole tour. The phone's share sheet where there is one, otherwise the link is copied. */
