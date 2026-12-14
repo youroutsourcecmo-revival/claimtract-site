@@ -849,12 +849,21 @@ var D={
   ["Is that my real license record?","It's the state's public record. You confirm it's you before anything carries your name.","Isn't that the same record a homeowner checks before calling you?"],
   ["Do my old files have to be on my phone?","No. Photos on your phone, folders on your hard drive, old claim files: they all feed it.","How many old claims are sitting in your archive?"]
  ]};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 document.querySelectorAll(".drw[data-drw]").forEach(function(drw){var F=D[drw.dataset.drw],fq=drw.querySelector(".fqs"),dx=drw.querySelector(".dx"),k=drw.dataset.drw;
- fq.innerHTML=F.map(function(x,i){return '<div class="fq"><button type="button" aria-expanded="false" aria-controls="'+k+'a'+i+'">'+x[0]+'</button><div class="a" id="'+k+'a'+i+'"><p>'+x[1]+'</p><p class="q"><b>'+x[2]+'</b></p><a class="go js-rail" href="#rail">Start my $1 trial →</a></div></div>'}).join("");
+ fq.innerHTML=F.map(function(x,i){return '<div class="fq"><button type="button" aria-expanded="false" aria-controls="'+k+'a'+i+'">'+x[0]+'</button><div class="a" id="'+k+'a'+i+'"><p>'+x[1]+'</p><div class="alx-cl"><span class="alx-av">A</span><span class="alx-bub" data-txt="'+esc(x[2])+'"></span></div><a class="go js-rail" href="#rail">Start my $1 trial →</a></div></div>'}).join("");
  function shut(){fq.querySelectorAll(".fq").forEach(function(o){o.classList.remove("op");o.querySelector("button").setAttribute("aria-expanded","false")})}
- fq.querySelectorAll(".fq>button").forEach(function(b){b.addEventListener("click",function(){var it=b.parentElement,op=it.classList.contains("op");shut();if(!op){it.classList.add("op");b.setAttribute("aria-expanded","true");setTimeout(function(){it.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})},30)}})});
+ fq.querySelectorAll(".fq>button").forEach(function(b){b.addEventListener("click",function(){var it=b.parentElement,op=it.classList.contains("op");shut();if(!op){it.classList.add("op");b.setAttribute("aria-expanded","true");setTimeout(function(){it.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})},30);typeClose(it.querySelector(".alx-bub"))}})});
+ fq.querySelectorAll(".alx-cl").forEach(function(cl){cl.addEventListener("click",function(){var txt=cl.querySelector(".alx-bub").dataset.txt;if(window.ctAlexOpen)window.ctAlexOpen(txt)})});
  var lbl=k==="how"?"steps":"questions";if(k==="math"||(k==="how"&&innerWidth<900)){drw.classList.add("cl");dx.setAttribute("aria-expanded","false");dx.setAttribute("aria-label","Open the questions")}
  dx.addEventListener("click",function(){var cl=drw.classList.toggle("cl");dx.setAttribute("aria-expanded",cl?"false":"true");dx.setAttribute("aria-label",(cl?"Open the ":"Close the ")+lbl);if(cl)shut()})});
+/* ---------- Alex's closing line in each drawer: types itself out, then taps open into a real chat with her ---------- */
+function typeClose(el){
+ if(!el||el._typing)return;var txt=el.dataset.txt||"";
+ if(RM){el.textContent=txt;return}
+ el.textContent="";el._typing=1;var i=0;
+ (function n(){if(i>txt.length){el._typing=0;return}el.textContent=txt.slice(0,i++);setTimeout(n,22)})()
+}
 
 /* ---------- Ezekiel ---------- */
 var ez=document.getElementById("ez"),v=document.getElementById("ezV"),cv=ez.querySelector("canvas");
@@ -1097,6 +1106,10 @@ html.ct-story-on #ez{opacity:0!important;pointer-events:none!important}
 .drw .fq .a p{margin:0 0 6px}
 .drw .fq .a p.q{color:#111}
 .drw .fq .a .go{min-height:42px;font-size:14px;padding:0 16px}
+.alx-cl{display:flex;align-items:flex-start;gap:8px;margin:8px 0 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.alx-av{flex:none;width:26px;height:26px;border-radius:50%;background:#F5A524 url(/assets/alex-headshot.jpg) center/cover no-repeat;color:transparent;display:flex;align-items:center;justify-content:center;font:800 11px/1 Inter,sans-serif;margin-top:1px;border:1px solid rgba(255,255,255,.25)}
+.alx-bub{display:inline-block;padding:8px 12px;border-radius:13px;border-bottom-left-radius:3px;background:rgba(245,165,36,.14);border:1px solid rgba(245,165,36,.35);color:#fff!important;font-weight:700;font-size:14px;line-height:1.35;min-height:1.35em;min-width:14px}
+.alx-cl:hover .alx-bub{background:rgba(245,165,36,.22)}
 .drw .fq.op .a{display:block}
 .s4l.dk4,.tl4{grid-template-columns:1fr 1fr}
 .drw .s4l{margin:4px 0 8px}.drw .s4l li{color:#3A4049;font-size:13.5px}
