@@ -214,8 +214,8 @@ function tFind(R){if(!R)return [];var L;try{L=[].slice.call(document.querySelect
  if(R.plus&&o.length)o=o.concat([].slice.call(document.querySelectorAll(R.plus)).filter(tv));return o}
 function tEls(i){var S=TS[i];return S&&S.ring?tFind(S.ring):[]}
 function NV(l){return ['#gnav [aria-label="'+l+'"]']}
-var SCN={home:[],wrench:[["#wr"]],messages:[NV("Messages")],thread:[NV("Messages"),["[data-msopen=m1]"]],binder:[NV("Messages"),["[data-msopen=m4]"]],
- binderopen:[NV("Messages"),["[data-msopen=m4]"],[".mbh"]],share:[NV("Share")],qr:[NV("Share"),["button","^\\s*show qr\\s*$"]],activity:[NV("Activity")],pages:[NV("Page")],
+var SCN={home:[],wrench:[["#wr"]],messages:[["#gnav [data-tab=messages]"]],thread:[["#gnav [data-tab=messages]"],["[data-msopen=m1]"]],binder:[["#gnav [data-tab=messages]"],["[data-msopen=m4]"]],
+ binderopen:[["#gnav [data-tab=messages]"],["[data-msopen=m4]"],[".mbh"]],share:[NV("Share")],qr:[NV("Share"),["button","^\\s*show qr\\s*$"]],activity:[NV("Activity")],pages:[NV("Page")],
  viral:[[".card.row","^\\s*your viral engine"]],seeds:[["[data-seeds]"]],codes:[[".card.row","^\\s*marketing codes"]]};
 function tTap(a){var e=tFind({sel:a[0],text:a[1]})[0];if(e){try{e.click()}catch(x){}}return !!e}
 function appR(){return APP.getBoundingClientRect()}
