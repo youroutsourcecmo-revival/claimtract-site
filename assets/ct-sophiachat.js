@@ -35,6 +35,7 @@
    Sample (?demo=1 or the /free frame): scripted replies with the same typing -> glass bubble; no mic or camera permission is ever asked. */
 (function(){
 'use strict';
+var AB=String(window.ctOfficeAssets||'').replace(/\/$/,'');
 function C(){return window.__ct||null}
 function st(){try{return C().state()||{}}catch(e){return {}}}
 function real(){var s=st();return !!(s.R&&s.ME)&&!/[?&]demo=/.test(location.search)}
@@ -43,7 +44,7 @@ function toast(a,b){try{C().toast(a,b||'')}catch(e){}}
 var OFF='Sophia will answer here once your account is set up.';
 var PER={
  /* Backdrops: replace /assets/office/esther-bg.mp4 + .jpg (poster) and /assets/office/alex-bg.mp4 + .jpg to change them; Sophia's are /assets/sophia/office-bg.* */
- esther:{n:'Esther',role:'Your chief of staff',c:'#34D399',face:'/assets/esther-face.png',bgv:'/assets/office/esther-bg.mp4',bgp:'/assets/office/esther-bg.jpg',ph:'Message Esther',
+ esther:{n:'Esther',role:'Your chief of staff',c:'#34D399',face:AB+'/assets/esther-face.png',bgv:AB+'/assets/office/esther-bg.mp4',bgp:AB+'/assets/office/esther-bg.jpg',ph:'Message Esther',
   hello:'Hi, it’s Esther. I run your office. What do you need from me?',
   hello2:'Hi, it’s Esther. Ask me where anything is in your back office, or how to use it.',
   ex:{eyes:'Eyes is your camera. Show Esther a photo from the job.'},
@@ -52,13 +53,13 @@ var PER={
    {t:'This is the sample office, so my answers here are scripted. Your own office answers every message for real.'}],
    speak:{t:'Got it. I’ll add that to today’s list and tell you when it’s done.'},
    eyes:{t:'Got the photo. Which claim binder should it go in?'}},
-  me:{speak:'Remind me to call the Palm Ave homeowner tomorrow morning.',eyes:['Water stain, Palm Ave','/assets/claimphotos/ceiling.jpg']},
+  me:{speak:'Remind me to call the Palm Ave homeowner tomorrow morning.',eyes:['Water stain, Palm Ave',AB+'/assets/claimphotos/ceiling.jpg']},
   th:function(){var now=Date.now();return [{id:'e1',at:now-5*3600e3,title:'Roofer’s photos for Palm Ave',msgs:[
    {r:'me',t:'Make sure the roofer sends the Palm Ave photos.'},
    {r:'her',t:'Done. I set a reminder for the roofer for 9 tomorrow. It keeps going until the photos are in the claim binder.',sm:1}]}]}},
- sophia:{n:'Sophia',role:'Your writer',c:'#F5A524',face:'/assets/sophia-face.jpg',bgv:'/assets/sophia/office-bg.mp4',bgp:'/assets/sophia/office-bg.jpg',ph:'Message Sophia',
+ sophia:{n:'Sophia',role:'Your writer',c:'#F5A524',face:AB+'/assets/sophia-face.jpg',bgv:AB+'/assets/sophia/office-bg.mp4',bgp:AB+'/assets/sophia/office-bg.jpg',ph:'Message Sophia',
   hello:'Hi, it’s Sophia. Tell me about a claim and I’ll write it up under your name.'},
- alex:{n:'Alex',role:'ClaimTract support · goes straight to Ezekiel',c:'#60A5FA',face:'/assets/toon/alex-head.jpg',bgv:'/assets/office/alex-bg.mp4',bgp:'/assets/office/alex-bg.jpg',ph:'Message ClaimTract',
+ alex:{n:'Alex',role:'ClaimTract support · goes straight to Ezekiel',c:'#60A5FA',face:AB+'/assets/toon/alex-head.jpg',bgv:AB+'/assets/office/alex-bg.mp4',bgp:AB+'/assets/office/alex-bg.jpg',ph:'Message ClaimTract',
   ex:{eyes:'Eyes is your camera. Screenshots for Ezekiel are coming soon. For now, tell Alex what’s on your screen.'},
   hello:'Hi, I’m Alex from ClaimTract. Tell me what’s wrong, or share an idea, and I’ll send it to Ezekiel.',
   note:'You’re talking to ClaimTract. What you send here goes to Ezekiel.',
@@ -67,7 +68,7 @@ var PER={
    {t:'This is the sample office, so my answers here are scripted. In your own office, what you send here goes to Ezekiel.'}],
    speak:{t:'Got it. Which screen were you on when it happened?'},
    eyes:{t:'Thanks. Screenshots reach Ezekiel soon. For now, tell me what’s on the screen and I’ll send that.'}},
-  me:{speak:'The running-late card still shows the sample name, not mine.',eyes:['Screenshot','/assets/office/alex-shot.jpg']},
+  me:{speak:'The running-late card still shows the sample name, not mine.',eyes:['Screenshot',AB+'/assets/office/alex-shot.jpg']},
   th:function(){var now=Date.now();return [{id:'a1',at:now-30*3600e3,title:'Idea: a dark mode for the binder',msgs:[
    {r:'me',t:'Idea: a dark mode for the claim binder. I use it at night.'},
    {r:'her',t:'Love it. I sent it to Ezekiel.',sm:1},
@@ -88,7 +89,7 @@ var css=document.createElement('style');css.id='ctsc-css';css.textContent=
 '.ctsc{position:relative;isolation:isolate;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#0B0F14;color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}'+
 '.ctsc *{box-sizing:border-box}'+
 /* Sophia full bleed: the silent looping backdrop, a light veil, darker at the bottom where the dock sits */
-'.ctsc-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0B0F14 url(/assets/sophia/office-bg.jpg) center/cover no-repeat}'+
+'.ctsc-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0B0F14 url('+AB+'/assets/sophia/office-bg.jpg) center/cover no-repeat}'+
 '.ctsc-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}'+
 '.ctsc-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.30),rgba(0,0,0,.08) 30%,rgba(0,0,0,.18) 55%,rgba(0,0,0,.72))}'+
 '@media (prefers-reduced-motion:reduce){.ctsc-bg video{display:none}}'+
@@ -203,7 +204,7 @@ var SAMPLE_TH={};
 function sampleThreads(){if(SAMPLE_TH[WHO])return SAMPLE_TH[WHO];if(WHO!=='sophia')return (SAMPLE_TH[WHO]=PER[WHO].th());var now=Date.now(),P=samplePages(),w=P.filter(function(p){return p.st==='need'})[0];
  SAMPLE_TH[WHO]=[
   {id:'s1',at:now-3*3600e3,title:'Kitchen ceiling, Mandarin claim',msgs:[
-   {r:'me',t:'Kitchen ceiling, Mandarin claim',img:'/assets/claimphotos/ceiling.jpg'},
+   {r:'me',t:'Kitchen ceiling, Mandarin claim',img:AB+'/assets/claimphotos/ceiling.jpg'},
    {r:'her',t:'Thanks for the photo. Where did the water come from: the AC drain line, or the roof?',sm:1},
    {r:'me',t:'AC drain line. It backed up for weeks before anyone saw the stain.'},
    {r:'her',t:'That\'s exactly what homeowners search for. Your main article'+(w?', "'+w.t+'",':'')+' is ready for your OK'+(w&&w.a?', with '+w.a.length+' answers around it':'')+'.',sm:1,go:1}]},
@@ -433,7 +434,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
   harvest:'Harvest is for the drive between jobs. Talk about the case as long as you want, tap Done, and Sophia turns it into pages under your name.'};
  function explain(k){var x=(PER[WHO].ex&&PER[WHO].ex[k])||(EXL[k]||'').replace(/Sophia/g,NM()),xk=(WHO==='sophia'?'':WHO+'_')+k;if(!x)return;try{if(localStorage.getItem('ct_exp_off')==='1'||localStorage.getItem('ct_exsc_'+xk)==='1')return;localStorage.setItem('ct_exsc_'+xk,'1')}catch(e){return}
   var old=root.querySelector('.ctsc-ex');if(old)old.remove();var d=document.createElement('div');d.className='ctsc-ex';d.setAttribute('role','status');
-  d.innerHTML='<img src="/assets/esther-face.png" alt="" onerror="this.remove()"><div><b>Esther</b></div>';d.lastChild.appendChild(document.createTextNode(x));
+  d.innerHTML='<img src="'+AB+'/assets/esther-face.png" alt="" onerror="this.remove()"><div><b>Esther</b></div>';d.lastChild.appendChild(document.createTextNode(x));
   d.onclick=function(){d.remove()};root.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},9000)}
  /* Ezeke Dec 13: the sample Harvest runs his way: a rant between job sites, then Sophia asks for whatever is missing of who, what,
     why, where, when and how, and only then looks for what homeowners are searching. */
@@ -453,7 +454,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
 
  /* ---- EYES: show Sophia something ---- */
  function eyes(){stopSpeak();if(hv)hvCancel(true);closeKeys();
-  if(smp){var EM=PER[WHO].me?PER[WHO].me.eyes:['Kitchen ceiling, Mandarin claim','/assets/claimphotos/ceiling.jpg'];say({r:'me',t:EM[0],img:EM[1]});ask('x',{kind:'eyes'});return}
+  if(smp){var EM=PER[WHO].me?PER[WHO].me.eyes:['Kitchen ceiling, Mandarin claim',AB+'/assets/claimphotos/ceiling.jpg'];say({r:'me',t:EM[0],img:EM[1]});ask('x',{kind:'eyes'});return}
   try{eyeIn.value='';eyeIn.click()}catch(e){}}
  eyeIn.addEventListener('change',function(){var f=eyeIn.files&&eyeIn.files[0];if(!f)return;var u='';try{u=URL.createObjectURL(f)}catch(e){}
   say({r:'me',t:'Photo',img:u});
