@@ -1768,8 +1768,10 @@ function tFind(d,R){if(!d||!R)return [];var L;try{L=[].slice.call(d.querySelecto
 function tEls(i){var S=TS[i];return S&&S.ring?tFind(tdoc(),S.ring):[]}
 /* the screens the tour opens inside the phone, as taps on the app's own buttons */
 function NV(l){return ['#gnav [aria-label="'+l+'"]']}
-var SCN={home:[],wrench:[["#wr"]],messages:[NV("Messages")],thread:[NV("Messages"),["[data-msopen=m1]"]],binder:[NV("Messages"),["[data-msopen=m4]"]],
- binderopen:[NV("Messages"),["[data-msopen=m4]"],[".mbh"]],share:[NV("Share")],qr:[NV("Share"),["button","^\\s*show qr\\s*$"]],activity:[NV("Activity")],pages:[NV("Page")],
+/* Dec 14: the bottom-bar button is Front Desk now, so the tour taps it by its tab, not its old name */
+var FD=["#gnav [data-tab=messages]"];
+var SCN={home:[],wrench:[["#wr"]],messages:[FD],thread:[FD,["[data-msopen=m1]"]],binder:[FD,["[data-msopen=m4]"]],
+ binderopen:[FD,["[data-msopen=m4]"],[".mbh"]],share:[NV("Share")],qr:[NV("Share"),["button","^\\s*show qr\\s*$"]],activity:[NV("Activity")],pages:[NV("Page")],
  viral:[[".card.row","^\\s*your viral engine"]],seeds:[["[data-seeds]"]],codes:[[".card.row","^\\s*marketing codes"]]};
 function tTap(d,a){var e=tFind(d,{sel:a[0],text:a[1]})[0];if(e){try{e.click()}catch(x){}}return !!e}
 function tReset(d){var w=aw();if(!d||!w)return;var vh=w.innerHeight;
@@ -1785,7 +1787,7 @@ function tReset(d){var w=aw();if(!d||!w)return;var vh=w.innerHeight;
  [].forEach.call(d.querySelectorAll(".ssh"),function(e){if(e.getBoundingClientRect().height>2)try{e.dispatchEvent(new MouseEvent("click",{bubbles:true}))}catch(y){}});
  try{w.__ct.tab("home")}catch(x){}try{w.__ct.go&&w.__ct.go("home")}catch(x){}try{w.scrollTo(0,0)}catch(x){}}
 function tEnter(sc,tok,done){var d=tdoc();if(!d){done();return}tReset(d);tScene=null;var A=(SCN[sc]||[]).slice(),k=0;
- (function nx(){if(tok!==tTok)return;if(k>=A.length){tScene=sc;done();return}var a=A[k++];setTimeout(function(){if(tok!==tTok)return;tTap(tdoc(),a);nx()},k===1?260:420)})()}
+ (function nx(){if(tok!==tTok)return;if(k>=A.length){tScene=sc;done();return}var a=A[k++],tw=0;setTimeout(function tr(){if(tok!==tTok)return;if(!tTap(tdoc(),a)&&tw++<12){setTimeout(tr,220);return}nx()},k===1?260:420)})()}
 function tPrep(){var d=tdoc();if(!d)return null;var r=d.getElementById("v9tring");if(r)return r;
  var css=d.createElement("style");css.textContent="#v9tring{position:fixed;z-index:2147483647;pointer-events:none;border:3px solid #F5A524;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,12,22,.55),0 0 18px rgba(245,165,36,.65);transition:left .4s,top .4s,width .4s,height .4s;display:none}#v9tring b{position:absolute;left:-14px;top:-14px;min-width:28px;height:28px;padding:0 5px;box-sizing:border-box;border-radius:14px;background:#F5A524;color:#111;font:900 13px/28px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff}html.v9tour .dlv-pop,html.v9tour #ctx-founder{display:none!important}#v9tring.gold{border-color:#F5C451;animation:v9gp 1.8s ease-in-out infinite}@keyframes v9gp{0%,100%{box-shadow:0 0 0 9999px rgba(8,12,22,.55),0 0 14px 2px rgba(245,196,81,.55)}50%{box-shadow:0 0 0 9999px rgba(8,12,22,.55),0 0 30px 9px rgba(245,196,81,.95)}}@media (prefers-reduced-motion:reduce){#v9tring.gold{animation:none;box-shadow:0 0 0 9999px rgba(8,12,22,.55),0 0 26px 6px rgba(245,196,81,.85)}}";d.head.appendChild(css);
  r=d.createElement("div");r.id="v9tring";r.setAttribute("aria-hidden","true");r.innerHTML="<b>1</b>";d.body.appendChild(r);return r}
