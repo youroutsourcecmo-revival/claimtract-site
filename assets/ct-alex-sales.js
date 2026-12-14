@@ -3,7 +3,7 @@
    public marketing site, and only before they've signed up. */
 (function(){
 "use strict";
-var API="https://app.claimtract.app/api/v1/public/alex/message";
+var API="https://claimtract.com/api/v1/public/alex/message";
 var CALL_TEL="+19123359729";
 
 /* ---------- session + known lead ---------- */
