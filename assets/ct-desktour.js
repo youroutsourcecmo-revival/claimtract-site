@@ -77,7 +77,7 @@ var css=document.createElement("style");css.id="ct-desktour-css";css.textContent
 "#deskx .dkrow .dkes.dkbar::before{content:'';position:absolute;left:7px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:#1b1d22 url(/assets/esther-face.png) center/cover no-repeat;box-shadow:0 0 0 2px #F5A524;pointer-events:none;z-index:1}",
 "#deskx .dkrow .dkes.dkbar input{height:48px;padding:0 16px 0 52px!important;font:500 17px Inter,system-ui,sans-serif!important;border-radius:14px!important;background:rgba(12,13,16,.8)!important;border:1px solid rgba(245,165,36,.55)!important;backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.35)}#deskx .dkrow .dkes.dkbar input::placeholder{color:#D7DAE0}#deskx .dkrow .dkes.dkbar #dkr button{font-size:15px;padding:12px 18px}",
 "#deskx .lft{top:118px!important}#deskx .dke.dkt{max-height:calc(100vh - 118px - var(--dkqh,0px) - 64px)!important}.dkt .tx{top:10px!important;right:10px!important}.dkt .tbx{padding-right:16px!important;padding-bottom:16px!important}",
-"html.ctdt body #app.app{top:calc(50% + 32px)!important}",
+"@media (min-width:760px){html.ctdt body #app.app{top:calc(50% + 32px)!important}}", /* Dec 14: laptops only; on a phone this pushed the whole app halfway down the screen */
 "@media (min-width:760px) and (max-width:1099px){#deskx>.dkrow{left:16px;right:16px;gap:8px}}",
 "#deskx>.dkrow{left:50%!important;right:auto!important;width:min(880px,94vw);transform:translateX(-50%)}@media (max-width:1099px){#deskx>.dkrow{width:calc(100vw - 32px)}}",
 "@media (min-width:1100px){#deskx>.dkrow{left:auto!important;right:3vw!important;transform:none;width:min(820px,calc(89vw - 390px * var(--ps,1) - 60px))}}#deskx footer{display:none!important}",
