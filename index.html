@@ -2713,5 +2713,6 @@ html.ct-full #rail .fdx{display:block}
  fv.addEventListener('ended',function(){fav.classList.remove('on');quiet()});
  if('IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(x){if(fav.hidden)return;if(x.isIntersecting){if(fv.paused)quiet()}else if(!fav.classList.contains('on'))fv.pause()})},{threshold:.1}).observe(fav)}else quiet();
 })();</script>
+<script src="/assets/ct-alex-sales.js?v=1214a" defer></script>
 </body>
 </html>
