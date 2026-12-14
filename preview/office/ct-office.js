@@ -52,7 +52,7 @@ var PER={
    {r:'her',t:'Done. I set a reminder for the roofer for 9 tomorrow. It keeps going until the photos are in the claim binder.',sm:1}]}]}},
  sophia:{n:'Sophia',role:'Your writer',c:'#F5A524',face:'/assets/sophia-face.jpg',bgv:'/assets/sophia/office-bg.mp4',bgp:'/assets/sophia/office-bg.jpg',ph:'Message Sophia',
   hello:'Hi, it’s Sophia. Tell me about a claim and I’ll write it up under your name.'},
- alex:{n:'Alex',role:'ClaimTract support · goes straight to Ezekiel',c:'#60A5FA',face:'/assets/toon/alex-head.jpg',bgv:'/preview/office/alex-bg.mp4',bgp:'/preview/office/alex-bg.jpg',ph:'Message ClaimTract',
+ alex:{n:'Alex',role:'ClaimTract support · goes straight to Ezekiel',c:'#60A5FA',face:'/assets/toon/alex-head.jpg',bgv:'/preview/office/alex-bg.mp4',bgp:'/preview/office/alex-bg.jpg',ph:'Message ClaimTract',ex:{eyes:'Eyes is your camera. Show Alex a screenshot or whatever is on your screen, so Ezekiel sees what you see.'},
   hello:'Hi, I’m Alex from ClaimTract. Tell me what’s going on, or share an idea, and I’ll make sure Ezekiel gets it.',
   note:'You’re talking to ClaimTract. What you send here goes to Ezekiel.',
   rep:{keys:[{t:'Thanks. Which screen were you on when it happened? A screenshot helps: tap the eye and show me.'},
