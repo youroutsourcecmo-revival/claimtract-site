@@ -763,7 +763,7 @@
    "chapter": "Bottom bar",
    "scene": "home",
    "ring": {
-    "sel": "#gnav [aria-label='Messages']"
+    "sel": "#gnav [data-tab=messages]"
    },
    "title": "Front Desk.",
    "read": "Every homeowner conversation. The small number shows who's waiting on you.",
