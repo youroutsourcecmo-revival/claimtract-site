@@ -232,7 +232,7 @@ function tReset(){var A=appR();
  var c=window.__ct;try{c.tab("home")}catch(x){}try{c.go&&c.go("home")}catch(x){}
  [].forEach.call(APP.querySelectorAll(".scr"),function(s){try{s.scrollTop=0}catch(x){}})}
 function tEnter(sc,tok,done){tReset();tScene=null;var A=(SCN[sc]||[]).slice(),k=0;
- (function nx(){if(tok!==tTok)return;if(k>=A.length){tScene=sc;done();return}var a=A[k++];setTimeout(function(){if(tok!==tTok)return;tTap(a);nx()},k===1?260:420)})()}
+ (function nx(){if(tok!==tTok)return;if(k>=A.length){tScene=sc;done();return}var a=A[k++],tw=0;setTimeout(function tr(){if(tok!==tTok)return;if(!tTap(a)&&tw++<12){setTimeout(tr,220);return}nx()},k===1?260:420)})()}
 function tPrep(){if(tRing&&tRing.isConnected)return tRing;tClip=document.getElementById("ctdtR");if(!tClip){tClip=document.createElement("div");tClip.id="ctdtR";tClip.setAttribute("aria-hidden","true");tClip.innerHTML="<i><b>1</b></i>";document.body.appendChild(tClip)}tRing=tClip.firstChild;return tRing}
 function ringOff(){if(tRing)tRing.style.display="none";if(tClip)tClip.style.display="none"}
 function tScroll(el){if(!el||getComputedStyle(el).position==="fixed"||el.closest("#gnav"))return;var sc=el.parentElement;while(sc&&sc!==APP&&sc!==document.body){var o=getComputedStyle(sc).overflowY;if((o==="auto"||o==="scroll")&&sc.scrollHeight>sc.clientHeight+4)break;sc=sc.parentElement}
