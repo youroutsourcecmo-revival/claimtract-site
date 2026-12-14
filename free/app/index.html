@@ -1946,7 +1946,7 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==='
 
  var step='menu';
  function draw(){var f=isF();var X='<button class="x" data-w="close" aria-label="Close">&times;</button>';
-  if(step==='menu'){var so=typeof smpOn==='function'&&smpOn();bx.innerHTML=X+'<h2>'+(f?'Founder line to Ezekiel':'Settings and help')+'</h2>'+(function(){var on=!!(window.__tog&&window.__tog.xp);return '<button data-w="xp" class="xpr'+(on?' on':'')+'"><i></i><span>Explainer videos <b>'+(on?'On':'Off')+'</b></span></button>'})()+'<button data-w="smp" class="xpr'+(so?' on':'')+'" aria-pressed="'+(so?'true':'false')+'"><i></i><span>Sample data <b>'+(so?'On':'Off')+'</b></span></button>'+'<div class="menu"><button data-w="set"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+P.gear+'</svg>Settings</button><button data-w="bug">Something\'s broken</button>'+(f?'<button data-w="vid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>Record a video for Ezekiel</button><button data-w="road">See the Roadmap &rarr;</button>':'')+'</div>';return}
+  if(step==='menu'){var so=typeof smpOn==='function'&&smpOn();bx.innerHTML=X+'<h2>'+(f?'Founder line to Ezekiel':'Settings and help')+'</h2>'+(function(){var on=!!(window.__tog&&window.__tog.xp);return '<button data-w="xp" class="xpr'+(on?' on':'')+'"><i></i><span>Explainer videos <b>'+(on?'On':'Off')+'</b></span></button>'})()+'<button data-w="smp" class="xpr'+(so?' on':'')+'" aria-pressed="'+(so?'true':'false')+'"><i></i><span>Sample data <b>'+(so?'On':'Off')+'</b></span></button>'+'<div class="menu"><button data-w="set"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+P.gear+'</svg>Settings</button><button data-w="bug">'+(window.ctOfficeOk&&window.ctOfficeOk()&&window.ctSophiaOffice?'Something\'s broken, or an idea':'Something\'s broken')+'</button>'+(f?'<button data-w="vid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>Record a video for Ezekiel</button><button data-w="road">See the Roadmap &rarr;</button>':'')+'</div>';return}
   var canRec=!!(window.MediaRecorder&&navigator.mediaDevices);
   bx.innerHTML=X+'<h2>'+'<button class="bk2" data-w="menu" aria-label="Back">&lsaquo;</button>'+(f?(kind==='bug'?'Something\'s broken':'I have an idea'):'Report problem')+'</h2>'+
   '<textarea id="wrt" placeholder="'+(kind==='bug'?'What did you tap, and what happened?':'What should it do for you?')+'"></textarea><div id="wrx-voice" role="status" style="font-size:13px;line-height:18px;margin:4px 0 0"></div>'+
@@ -1980,6 +1980,8 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==='
   qtx('readwrite',function(s){s.put({cid:pk.cid,owner:who(),pk:pk})}).then(function(){stored=true},function(){}).then(function(){
    post(pk).then(function(sent){if(sent){vn=null;if(stored)qtx('readwrite',function(s){s.delete(pk.cid)}).catch(function(){});return fin('sent')}
     if(stored){vn=null;return fin('saved')}fin('fail')})})}
+ /* Dec 14: Alex in the AI office sends through this same line (queued offline, same log). Resolves 'demo' | 'sent' | 'saved' | 'fail'. */
+ window.ctFounderSend=function(msg){return new Promise(function(res){if(!R)return res('demo');var pk=packet('bug',msg);pk.cid=newCid();deliver(pk,res)})};
  function vsay(t){var el=bx.querySelector('#wrx-voice');if(el)el.textContent=t}
  function vlabel(){var m=bx.querySelector('.mic');if(!m)return;m.classList.toggle('rec',!!vrec);m.lastChild.textContent=vrec?'Stop':vn?'Record again':'Voice note';
   if(!vrec)vsay(vn?'Voice ready: '+vn.seconds+' s':'')}
@@ -2015,6 +2017,7 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==='
   if(a==='smp'){var nv=!(typeof smpOn==='function'&&smpOn());if(typeof smpSet==='function')smpSet(nv);draw();lg('wrench','samples_'+(nv?'on':'off'));return}
   if(a==='set'){close();if(typeof go==='function')go('edit');lg('wrench','settings_open');return}
   if(a==='menu'){stopRec();step='menu';draw();return}
+  if(a==='bug'&&window.ctOfficeOk&&window.ctOfficeOk()&&window.ctSophiaOffice){close();lg('wrench','alex_open');window.ctSophiaOffice({who:'alex'});return} /* Dec 14: Alex in the AI office replaces this box */
   if(a==='bug'||a==='idea'){var keep=ta?ta.value:'';kind=a;step='form';show();bx.querySelector('#wrt').value=keep;try{bx.querySelector('#wrt').focus()}catch(_){}return}
   if(a==='peek'){var p=bx.querySelector('#wrp');p.innerHTML=p.innerHTML?'':'<pre></pre>';if(p.firstChild)p.firstChild.textContent=JSON.stringify(packet(kind,ta.value).log,null,1);return}
   if(a==='mic')return startRec();
@@ -2562,7 +2565,7 @@ boot();
 <script src="/assets/ct-inbox.js?v=1213a" defer></script>
 <script src="/assets/ct-contractors.js?v=1211b" defer></script>
 <script src="/assets/ct-sophiapool.js?v=3" defer></script>
-<script src="/assets/ct-sophiachat.js?v=1213h" defer></script><script src="/assets/ct-seeds.js?v=6" defer></script><!-- Dec 9: paid Sophia button opens her chat -->
+<script src="/assets/ct-sophiachat.js?v=1214a" defer></script><script src="/assets/ct-seeds.js?v=6" defer></script><!-- Dec 9: paid Sophia button opens her chat -->
 <script src="/assets/ct-lanek.js?v=1211a" defer></script>
 <script src="/assets/ct-assistant.js?v=1" defer></script>
 <script src="/assets/ct-suggest.js?v=1211np" defer></script>
