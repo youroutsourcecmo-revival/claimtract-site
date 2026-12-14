@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05070A">
+<title>The office (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/preview/office/esther-bg.jpg">
+<!-- Mockup (Ezeke, Dec 14): one AI office with a switcher. Opens on Esther. Nothing here touches the live back office. -->
+<style>
+html,body{margin:0;height:100%;background:#05070A;overflow:hidden}
+#ph{position:relative;height:100vh;height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
+/* phone only: on a bigger screen the office sits in a phone-sized frame */
+@media (min-width:600px) and (min-height:640px){
+ body{display:flex;align-items:center;justify-content:center}
+ #ph{width:390px;height:min(844px,calc(100dvh - 32px));border-radius:38px;border:1px solid #2A2F37;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+}
+</style>
+</head><body>
+<div id="ph"></div>
+<script src="/preview/office/ct-office.js?v=1"></script>
+<script>document.getElementById('ph').innerHTML=window.ctOfficeMock();</script>
+</body></html>
