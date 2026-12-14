@@ -133,10 +133,12 @@ function dotsOn(){
 }
 function dotsOff(){if(dotsEl){dotsEl._row.remove();dotsEl=null}}
 
-var greeted=false;
+var greeted=false,lastSeed=null,lastSeedAt=0;
 function open(seed){
+ var already=wrap.classList.contains("op");
+ if(seed&&already&&seed===lastSeed&&Date.now()-lastSeedAt<1500){setTimeout(function(){input.focus()},50);return}
  wrap.classList.add("op");document.documentElement.classList.add("alx-open");
- if(seed)bubble("alex",seed);
+ if(seed){bubble("alex",seed);lastSeed=seed;lastSeedAt=Date.now()}
  else if(!greeted)bubble("alex","Hey — I'm Alex. Ask me anything about ClaimTract, or if you're ready, I can point you straight at the $1 trial.");
  greeted=true;
  setTimeout(function(){input.focus()},50);
