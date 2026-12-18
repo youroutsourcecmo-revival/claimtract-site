@@ -226,6 +226,12 @@
       "desc": "4 adjusters you invited on a paid plan cover your founder seat. Every one past 4 earns you money.",
       "status": "coming",
       "id": "founder-seat-four-referrals"
+    },
+    {
+      "title": "Say it once, it's sent",
+      "desc": "Mention who it's for while you're dictating in the binder, and it becomes a ready-to-approve email to your adjuster or the insurance company, or a text straight to your roofer or restoration crew.",
+      "status": "coming",
+      "id": "mention-to-send"
     }
   ]
 }
