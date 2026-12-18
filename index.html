@@ -1661,12 +1661,13 @@ function show(i){clearTimeout(tmr);st=i;if(i>=STEPS.length){endCard();return}var
 function togglePause(){if(st<0||st>=STEPS.length)return;paused=!paused;cps.hidden=!paused;if(paused)clearTimeout(tmr);else tmr=setTimeout(function(){show(st+1)},1600)}
 function endCard(){clearTimeout(tmr);if(ring)ring.style.display="none";cap.hidden=true;cend.hidden=false;st=STEPS.length;setTimeout(function(){var b=cend.querySelector(".go");b&&b.focus()},50)}
 function startTour(){var w=lw();prep();paused=false;cps.hidden=true;w.scrollTo(0,0);follow();show(0)}
-function openLook(e){lastFocus=e&&e.currentTarget;quietAll();LK.hidden=false;H.classList.add("look-on");cap.hidden=false;cend.hidden=true;ctx.textContent="Loading one of your pages…";cnum.textContent="1";dots.forEach(function(d){d.classList.remove("on")});
- if(!lkLoaded){lkLoaded=true;lf.addEventListener("load",function(){setTimeout(startTour,900)});lf.src=lookSrc()}else setTimeout(startTour,100);
+function openLook(e){lastFocus=e&&e.currentTarget;quietAll();LK.hidden=false;H.classList.add("look-on");cap.hidden=true;cend.hidden=true;
+ if(!lkLoaded){lkLoaded=true;lf.src=lookSrc()}
  setTimeout(function(){LK.querySelector(".lkback").focus()},60)}
-/* the page she found carries the visitor's own name when we know it (from their link or "Yes, that's me"); a stranger sees "Your Name" */
-function lookSrc(){var P=(typeof PERSON!=="undefined"&&PERSON)||(typeof REC!=="undefined"&&REC),q=new URLSearchParams({client:"1",pv:"1"});if(P&&P.fn){q.set("fn",P.fn);q.set("ln",P.ln||"");if(P.lic)q.set("lic",P.lic);if(P.city)q.set("city",P.city);q.set("st",P.st||"FL")}else{q.set("fn","Your Name");q.set("ln","");q.set("city","Orlando")}return "/cedric-moore/?"+q.toString()}
-function closeLook(){if(LK.hidden)return;clearTimeout(tmr);cancelAnimationFrame(raf);st=-1;LK.hidden=true;H.classList.remove("look-on");try{lw().speechSynthesis&&lw().speechSynthesis.cancel()}catch(x){}var m=document.getElementById("math");if(m){window.scrollTo({top:m.getBoundingClientRect().top+window.scrollY,behavior:"instant"});setTimeout(function(){var b=m.querySelector(".js-math:not([hidden])")||m.querySelector("h2");b&&b.focus&&b.focus({preventScroll:true})},60)}}
+/* Dec 18 (worker): this loads the Doorways walkthrough (phone mockup, Alex's recorded voice, six stops, then Alex's chat) --
+   the page she found carries the visitor's own name when we know it (from their link or "Yes, that's me"); a stranger sees the walkthrough's own fallback. */
+function lookSrc(){var P=(typeof PERSON!=="undefined"&&PERSON)||(typeof REC!=="undefined"&&REC),q=new URLSearchParams({});if(P&&P.fn){q.set("fn",P.fn);q.set("ln",P.ln||"");if(P.lic)q.set("lic",P.lic);if(P.city)q.set("city",P.city);q.set("st",P.st||"FL")}return "/doorways/"+(q.toString()?"?"+q.toString():"")}
+function closeLook(){if(LK.hidden)return;clearTimeout(tmr);cancelAnimationFrame(raf);st=-1;LK.hidden=true;H.classList.remove("look-on");try{lw().speechSynthesis&&lw().speechSynthesis.cancel()}catch(x){}try{lf.contentWindow.stopNarration&&lf.contentWindow.stopNarration()}catch(x){}var m=document.getElementById("math");if(m){window.scrollTo({top:m.getBoundingClientRect().top+window.scrollY,behavior:"instant"});setTimeout(function(){var b=m.querySelector(".js-math:not([hidden])")||m.querySelector("h2");b&&b.focus&&b.focus({preventScroll:true})},60)}}
 $$(".js-look").forEach(function(b){b.addEventListener("click",openLook)});
 $$(".js-lkx",LK).forEach(function(b){b.addEventListener("click",closeLook)});
 LK.querySelector(".lkskip").addEventListener("click",closeLook);

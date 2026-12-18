@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One of your pages, as a homeowner sees it</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+:root{color-scheme:dark;--gold:#f5a623;--bg:#070d1a;--bar:#0e1726}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.45 Inter,system-ui,sans-serif;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+button,.b{font:inherit;font-weight:700;border:0;border-radius:999px;min-height:44px;padding:8px 18px;cursor:pointer;background:var(--gold);color:#111;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,.b:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+.g{background:#2a3342;color:#fff}
+header{background:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;flex:none;font-size:14px}
+header span{color:#c6cfdb;font-weight:600;text-align:center}
+main{flex:1;min-height:0;display:grid;place-items:center;padding:12px}
+#ph{height:100%;max-width:100%;aspect-ratio:805/1493;border:8px solid #000;border-radius:36px;overflow:hidden;position:relative;background:#0e1726;container-type:size}
+.sh{position:absolute;inset:0;opacity:0;transform-origin:0 0;transition:opacity .5s,transform 1.3s cubic-bezier(.4,0,.2,1)}
+.sh.on{opacity:1}.sh img{display:block;width:100%;height:100%}
+.hl{position:absolute;border:3px solid var(--gold);border-radius:12px;box-shadow:0 0 0 3000px rgba(7,11,20,.6);opacity:0;transition:opacity .4s .5s}
+.sh.on .hl{opacity:1}
+#cap{position:absolute;left:10px;right:10px;bottom:10px;min-height:0;background:#111;border-radius:16px;padding:8px 12px;display:block;text-align:left;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#cap div{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px;line-height:1.25;min-height:40px}
+#cap em{position:relative;flex:none;width:44px;height:44px;font-style:normal}#cap img{width:44px;height:44px;border-radius:50%;display:block}#cap small{display:block;font-size:13px;font-weight:600;color:#b9c2cf}#cap b{position:absolute;right:-5px;bottom:-4px;border:2px solid #111;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;font-size:13px}
+#seg{display:flex;gap:5px;margin-top:8px}#seg i{flex:1;height:3px;border-radius:3px;background:#444;transition:background .3s}#seg .f{background:var(--gold)}
+#start{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:20px;background:rgba(7,11,20,.95)}
+#start img{border-radius:50%;border:3px solid var(--gold)}#start p{margin:0 0 4px;color:#dbe2ec}#start h1{font-size:28px;line-height:1.1;font-weight:800;margin:0;letter-spacing:-.02em}
+#chat{position:absolute;left:0;right:0;bottom:0;max-height:90%;box-shadow:0 0 0 3000px rgba(7,11,20,.6);background:#0e1726;border-radius:20px 20px 0 0;border-top:1px solid #2a3a55;transform:translateY(102%);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s;display:flex;flex-direction:column}
+#chat.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+
+.hd{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#17223a;border-radius:20px 20px 0 0;border-bottom:1px solid #2a3a55;font-size:14px;color:#aab6c8}
+.hd strong{display:block;font-size:16px;color:#fff;line-height:1.2}.hd div{flex:1}.hd img{width:40px;height:40px;border-radius:50%}
+.hd button{width:44px;padding:0;background:none;color:#cdd6e3;font-size:20px}
+.ms{padding:12px 14px 4px;overflow:auto}.ms p{margin:0;background:#1a2745;border-radius:16px 16px 16px 4px;padding:11px 14px;max-width:88%}
+.ft{display:grid;gap:8px;padding:10px 14px 14px}
+@media(max-width:560px){main{padding:0}#ph{width:100%;aspect-ratio:auto;border:0;border-radius:0}header span{display:none}}
+@media(prefers-reduced-motion:reduce){.sh,.hl,#chat{transition:none!important}}
+</style></head><body>
+<header><button id="back">← Back</button><span>One of your pages, as a homeowner sees it</span><button id="skip" class="g">Skip to Alex</button></header>
+<main><div id="ph">
+ <div id="st" style="position:absolute;top:0;left:0;width:100%;height:100%"></div>
+ <button id="cap" hidden aria-label="Next stop"><div><em><img src="i/alex.jpg" alt=""><b id="n"></b></em><span><small>Alex, ClaimTract</small><span id="t" aria-live="polite"></span></span></div><div id="seg" style="min-height:0"></div></button>
+ <div id="start"><img src="i/alex.jpg" alt="Alex" width="84" height="84"><h1>Hi, I'm Alex.</h1><p>I'm the front desk at ClaimTract.<br>Let me show you around.</p><button id="go">▶ See the page she found</button></div>
+ <section id="chat" aria-label="Chat with Alex"><div class="hd"><img src="i/alex.jpg" alt=""><div><strong>Alex</strong>ClaimTract, ask anything</div><button id="x" aria-label="Close">✕</button></div>
+ <div class="ms"><p>So, what do you want to know? Ask me anything about ClaimTract, or if you're ready, I can point you straight at the $1 trial.</p></div>
+ <div class="ft"><a class="b" id="cta" href="https://claimtract.com/?fn=Sample&amp;ln=Adjuster&amp;city=Jacksonville&amp;st=FL&amp;v=9">Talk to Alex on claimtract.com</a><button id="again" class="g">Play it again</button></div></section>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i);
+// shot: [image, zoom, left, top, highlight (x,y,w,h in % of the picture), start (share of the line)]
+const S={
+ l3:[['page',1,0,0,null,0]],
+ d3:[['lic',1,0,0,[3,20.8,94,20.2],0]],
+ d2:[['page',1,0,0,[1.5,57,23,6.8],0]],
+ d4:[['bar',1,0,0,[2.5,42.6,95,15],0]],
+ d5:[['jog',1,0,0,[0,13,100,30.5],0],['jog2',1,0,.09,[1.5,61.5,97,24],.36]],
+ d6:[['share',1,0,.1,[9.5,26,82,31],0]],
+ d7:[['bar',1,0,0,[88,85.2,9.8,5.6],0],['jog2',1,0,0,[0,0,100,12.8],.5]],
+ p:[['app',1,0,0,null,0],['app',1,0,.2,[2.2,72.2,95.6,22.2],.3]],
+ e:[['page',1,0,0,null,0]]};
+// spoken lengths in seconds, only used when sound can't play
+const D={"l3": 12.02, "d3": 6.37, "d2": 6.01, "d4": 3.16, "d5": 8.7, "d6": 4.34, "d7": 7.81, "p": 6.01, "e": 10.53, "x": 4.41};
+const C={l3:'The page she found.',d3:'License checked with the state.',d2:'Call, text, or send a picture of the damage.',d4:'You may be owed thousands.',d5:'Easy questions that jog the memory.',d6:'One tap sends it to a neighbor.',d7:'A front desk that answers homeowners.',p:'It all lands in your app.',e:'They already know you.'};
+const keys=Object.keys(S),stops=['d3','d2','d4','d5','d6','d7'],au=new Audio();au.preload='auto';
+for(const k in S)S[k].forEach((s,i)=>{const d=document.createElement('div');d.className='sh';d.id=k+'-'+i;
+ const h=s[4];d.innerHTML=`<img src="i/${s[0]}.jpg" alt="">`+(h?`<div class="hl" style="left:${h[0]}%;top:${h[1]}%;width:${h[2]}%;height:${h[3]}%"></div>`:'');$('st').append(d)});
+let cur,run=0,next=null;
+function fit(){const p=$('ph');if(innerWidth<=560)$('st').style.height=p.clientWidth*1493/805+'px'}
+function shot(k,i){const id=k+'-'+i;if(cur===id)return;cur=id;document.querySelectorAll('.sh.on').forEach(x=>x.classList.remove('on'));
+ const s=S[k][i],e=$(id),h=s[4],st=$('st').clientHeight,view=$('ph').clientHeight-110;e.classList.add('on');
+ let z=s[1],top=s[3]*st*z;
+ if(h){const b=(h[1]+h[3])/100*st*z+16,a=h[1]/100*st*z-16;top=Math.min(Math.max(top,b-view),Math.max(0,a))}
+ top=Math.min(top,Math.max(0,st*z-view));
+ e.style.transform=`translate(${-s[2]*$('st').clientWidth*z}px,${-top}px) scale(${z})`}
+function label(k){const i=stops.indexOf(k);$('n').textContent=i>=0?i+1:'✓';$('n').hidden=k==='l3';$('t').textContent=C[k];
+ const at=keys.indexOf(k);$('seg').innerHTML=stops.map(s=>`<i class="${keys.indexOf(s)<=at?'f':''}"></i>`).join('')}
+function say(k,me){return new Promise(ok=>{let t0=0,silent=false,fin=false;
+ const end=()=>{if(fin)return;fin=true;clearInterval(iv);if(me===run)next=null;setTimeout(ok,me===run?180:0)};next=()=>{au.pause();end()};
+ const iv=setInterval(()=>{if(me!==run)return end();const f=(silent?(performance.now()-t0)/1000:au.currentTime)/D[k];
+  if(S[k]){let s=0;S[k].forEach((q,i)=>{if(f>=q[5])s=i});shot(k,s)}if(silent&&f>=1)end()},80);
+ const mute=()=>{if(!silent&&!fin){silent=true;t0=performance.now()}};
+ au.onended=()=>{if(!silent)end()};au.onerror=mute;au.src=`a/${k}.mp3`;au.play().catch(mute)})}
+async function start(){const me=++run;au.pause();$('start').hidden=true;$('chat').classList.remove('open');$('cap').hidden=false;$('skip').style.visibility='';
+ for(const k of keys){label(k);shot(k,0);await say(k,me);if(me!==run)return}alex()}
+async function alex(){const me=++run;au.pause();$('start').hidden=true;$('cap').hidden=true;$('skip').style.visibility='hidden';shot('e',0);$('chat').classList.add('open');await say('x',me)}
+function home(){run++;au.pause();$('cap').hidden=true;$('chat').classList.remove('open');$('start').hidden=false;$('skip').style.visibility='';shot('l3',0)}
+$('go').onclick=$('again').onclick=start;$('cap').onclick=()=>next&&next();$('skip').onclick=alex;$('back').onclick=$('x').onclick=home;
+addEventListener('resize',()=>{fit();const c=cur;cur=null;if(c){const[k,i]=c.split('-');shot(k,+i)}});
+fit();shot('l3',0);
+
+/* Dec 18 (worker): lets the live site's outer modal silence Alex when the visitor closes the modal mid-narration. */
+window.stopNarration=function(){au.pause()};
+
+/* Dec 18 (worker): the final "Talk to Alex" CTA carries whichever visitor this walkthrough was opened for.
+   Everything above (audio, captions, the six stops) is untouched — this only rewrites one link's query string. */
+(function(){
+ var Q=new URLSearchParams(location.search),a=$('cta');if(!a)return;
+ var fn=Q.get('fn'),ln=Q.get('ln'),city=Q.get('city'),st=Q.get('st'),lic=Q.get('lic');
+ if(!fn)return; // no visitor context on the URL: keep the page's own fallback link as written
+ var u=new URL('https://claimtract.com/');
+ u.searchParams.set('fn',fn);
+ if(ln)u.searchParams.set('ln',ln);
+ if(city)u.searchParams.set('city',city);
+ u.searchParams.set('st',st||'FL');
+ if(lic)u.searchParams.set('lic',lic);
+ u.searchParams.set('v','9');
+ a.href=u.toString();
+})();
+}
+</script></body></html>
