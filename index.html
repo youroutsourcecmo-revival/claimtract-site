@@ -248,6 +248,7 @@ html.inph .dvsw{display:none}@media (max-width:1099px){.dvsw{display:none}}
 .stk{width:300px;height:420px;position:relative}
 .stk .pg{position:absolute;left:0;right:0;height:300px;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:14px;opacity:0;transform:translateY(30px);transition:all .5s cubic-bezier(.2,.8,.3,1.1)}
 .stk .pg.on{opacity:1;transform:none}
+#math .mpre .stk .pg.on{opacity:1;transform:rotate(var(--rot,0deg))}
 .stk .pg b{display:block;font-size:13px;font-weight:800;color:#9A5300;letter-spacing:.05em}
 .stk .pg h5{font-size:16px;line-height:1.25;margin:6px 0 8px;color:#111}
 .stk .pg i{display:block;height:7px;border-radius:4px;background:#ECE8E0;margin-top:7px}
@@ -450,10 +451,10 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
  <div class="vis mtv">
   <div class="mpre" aria-hidden="false">
    <div class="stk" role="img" aria-label="Thirteen pages built on day one">
-    <div class="pg" style="top:0;transform:rotate(-4deg);opacity:1"><b>PAGE 13</b><h5>Should I hire a public adjuster?</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:70%"></i></div>
-    <div class="pg" style="top:40px;transform:rotate(2deg);opacity:1"><b>PAGE 7</b><h5>What is recoverable depreciation?</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:60%"></i></div>
-    <div class="pg" style="top:80px;opacity:1;transform:none"><b>PAGE 1</b><h5>Public adjuster vs. insurance adjuster: who works for you</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:80%"></i></div>
-    <div class="cnt" style="opacity:1;transform:none">13<small>on day one</small></div>
+    <div class="pg" style="top:0;--rot:-4deg"><b>PAGE 13</b><h5>Should I hire a public adjuster?</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:70%"></i></div>
+    <div class="pg" style="top:40px;--rot:2deg"><b>PAGE 7</b><h5>What is recoverable depreciation?</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:60%"></i></div>
+    <div class="pg" style="top:80px"><b>PAGE 1</b><h5>Public adjuster vs. insurance adjuster: who works for you</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:80%"></i></div>
+    <div class="cnt">13<small>on day one</small></div>
    </div>
   </div>
   <figure class="mch" hidden>
@@ -816,9 +817,10 @@ var ANIM={
  found:function(s,L){on(s.querySelectorAll('.stk .pg'),'on',350,L,200);L(function(){s.querySelector('.cnt').classList.add('on')},1400)},
  choose:function(){},reveal:function(){},watch:function(){},
  who:function(){},faq:function(){},
- jobs:function(){},offer:function(){},look:function(){},math:function(){},good:function(){},app:function(){},rail:function(){},
+ jobs:function(){},offer:function(){},look:function(){},good:function(){},app:function(){},rail:function(){},
  tools:function(s,L){on(s.querySelectorAll(".nt"),"on",500,L,700)}
 };
+ANIM.math=ANIM.found;
 function srch(s,L){var ty=s.querySelector(".ty"),li=s.querySelectorAll(".res li"),you=s.querySelector(".you"),mk=s.querySelector(".mk"),sp=mk.querySelector("span");
  type(ty,ty.dataset.q,40,L,function(){var base=[].slice.call(li,0,li.length-1);on(base,"on",350,L,250);var t0=250+base.length*350+400;
   L(function(){you.classList.add("on","lit");sp.textContent=mk.dataset.a;mk.classList.add("on")},t0);
