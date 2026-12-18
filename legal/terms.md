@@ -56,6 +56,12 @@ You may not sell, transfer, or share your account with an unauthorized person.
 
 We may request reasonable documentation to verify your identity, business, or professional license.
 
+### 2.2 Fraudulent access
+
+ClaimTract is built exclusively for Florida 320-licensed public adjusters. It is not a public product, a general insurance tool, or open software. Access to it — including any demonstration, sample page, or preview — is granted on the representation that the person accessing it holds a current Florida 320 public adjuster license.
+
+Anyone who misrepresents their license status, license class, or identity to gain access to ClaimTract, including anyone claiming a 320 license while holding a 620 or any other license class, obtains that access by fraud. ClaimTract reserves all rights, including the right to pursue legal action for fraud and misappropriation of trade secrets, and any other claim available under Florida and federal law, against anyone who gains access this way or who uses information obtained through that access.
+
 ## 3. FREE SERVICES AND PAID SERVICES
 
 ClaimTract may provide certain services without charge.
