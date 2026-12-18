@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attention homeowners</title>
+<meta name="claude:search" content="A phone-sized demo page for a short explainer video with live closed captions. Ten checkable concerns drop in as the video plays and stack under it. Tapping Done rolls everything up like a genie effect and a chat window takes over. Dark navy with amber accents.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0d1220;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;padding:10px;display:flex;flex-direction:column;gap:8px}
+#stack{transform-origin:50% 100%;will-change:transform,clip-path;position:relative}
+#vwrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;cursor:pointer}
+video{width:100%;height:100%;display:block;object-fit:cover}
+#play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35)}
+#play span{width:56px;height:56px;border-radius:50%;background:#ffb020;display:flex;align-items:center;justify-content:center}
+#play span:after{content:"";border-left:18px solid #1a1200;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+#bar{position:absolute;left:0;bottom:0;height:3px;background:#ffb020;width:0;z-index:2}
+#cap{position:absolute;left:0;right:0;bottom:0;height:46px;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:0 10px;overflow:hidden;pointer-events:none;z-index:1}
+.ct{font-size:14px;line-height:1.28;text-align:center;max-width:100%}
+.cb{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25;animation:drop .5s cubic-bezier(.3,1.5,.5,1) both}
+.cb i,.row i{width:16px;height:16px;border:2px solid #ffb020;border-radius:3px;flex:none;display:block}
+@keyframes drop{0%{transform:translateY(-40px);opacity:0}100%{transform:none;opacity:1}}
+ul{list-style:none;margin:4px 0 0;padding:0}
+li{border-bottom:1px solid #222c4a;overflow:hidden;height:36px;transition:height .35s ease,opacity .3s}
+li.new{height:0;opacity:0}
+li label{display:flex;align-items:center;gap:10px;height:36px;padding:0 2px;font-size:14px;line-height:1.2;cursor:pointer}
+li input{width:18px;height:18px;accent-color:#ffb020;flex:none;margin:0}
+li input:checked + span{color:#ffd37a}
+.fly{position:fixed;z-index:9;display:flex;align-items:center;gap:10px;height:36px;padding:0 2px;font-size:14px;background:#0d1220;pointer-events:none}
+button{font:inherit;cursor:pointer}
+#done{display:none;margin-top:8px;width:100%;min-height:42px;border:0;border-radius:10px;background:#ffb020;color:#1a1200;font-weight:700;font-size:15px;opacity:.4}
+#done.on{opacity:1}
+#dlab{display:inline-block;transition:opacity .35s ease}
+#dlab.out{opacity:0}
+#chat{display:none;flex-direction:column;gap:10px;opacity:0;transition:opacity .5s}
+#chat.show{display:flex;opacity:1}
+.bubble{background:#17203a;border:1px solid #2a3558;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4;max-width:92%}
+.me{align-self:flex-end;background:#ffb020;color:#1a1200;border-color:#ffb020}
+#replay{align-self:center;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #2a3558;background:transparent;color:#cfd6ee;font-size:14px}
+#demo{margin-top:14px;font-size:12px;color:#7d89ad;text-align:center}
+#demo button{background:none;border:0;color:#9fb0e0;text-decoration:underline;font-size:12px;padding:6px}
+</style>
+</head>
+<body>
+<div class="phone">
+ <div id="stack">
+  <div id="vwrap"><video id="v" playsinline preload="auto" ></video><div id="msg" style="position:absolute;left:0;right:0;top:8px;text-align:center;font-size:12px;color:#ffd37a">Loading video…</div><div id="bar"></div><div id="cap"></div><div id="play"><span></span></div></div>
+  <ul id="list"></ul>
+  <button id="done"><span id="dlab">Find Out If I Qualify</span></button>
+ </div>
+ <div id="chat"></div>
+ <div id="demo" hidden>Demo only: <button id="j1">jump to 2:40</button> · <button id="j2">jump to the end</button></div>
+</div>
+<script>
+const LINES=[[1.0, 2.0, "Attention homeowners."], [3.11, 4.26, "You may be entitled to thousands,"], [4.26, 5.81, "if not tens of thousands of dollars right now"], [5.81, 6.82, "and not even know it."], [7.14, 8.83, "Do you have concerns about your roof?"], [9.02, 10.9, "If it's over 10 years old and you've had"], [10.9, 12.73, "to repair or patch it in the past,"], [12.8, 14.34, "you may be owed a brand new roof,"], [14.43, 15.64, "even if it doesn't leak."], [15.92, 18.15, "See what looks like a coffee stain on your ceiling?"], [18.29, 19.87, "That's potentially a roof leak."], [20.04, 21.26, "And if your roof leaks,"], [21.28, 22.33, "you may be owed thousands,"], [22.33, 24.31, "if not tens of thousands right now and not"], [24.31, 25.14, "even know it."], [25.44, 27.4, "We can even help if your roof claim has"], [27.4, 29.26, "been previously denied or underpaid."], [29.49, 31.04, "Of course, results will vary,"], [31.09, 32.49, "but we may be able to help you get"], [32.49, 34.96, "your total roof replaced for as little as your deductible."], [35.16, 36.42, "Under the right circumstances,"], [36.42, 38.95, "we can get your property insurance company to replace"], [38.95, 40.95, "your entire roof for as little as just one"], [40.95, 42.36, "missing or damaged shingle."], [42.5, 43.34, "It's true!"], [43.49, 45.6, "Were you aware that if your garbage disposal,"], [45.6, 47.04, "plumbing, or any other appliance,"], [47.04, 49.67, "such as your dishwasher or refrigerator supply line,"], [49.74, 50.65, "has ever leaked water,"], [50.65, 52.43, "causing you to have to mop water in your"], [52.43, 54.11, "kitchen at any time in the past,"], [54.21, 55.67, "leaving a permanent water mark,"], [55.84, 58.54, "your homeowner's insurance company may actually owe you an"], [58.54, 60.03, "entire new kitchen right now?"], [60.28, 61.3, "You heard correctly."], [61.42, 62.91, "Lower cabinets, upper cabinets,"], [62.91, 64.2, "countertops, and more."], [65.31, 66.12, "It's a fact!"], [66.53, 67.9, "In a typical inspection,"], [68.02, 70.44, "we'll find that the insurance company owes money to"], [70.44, 71.65, "replace the entire kitchen,"], [71.65, 73.54, "bathroom, flooring systems, and more."], [74.09, 76.43, "As Florida licensed public insurance adjusters,"], [76.48, 77.61, "we see it every day."], [77.95, 79.69, "Here are just some of the things homeowners like"], [79.69, 80.88, "you may be owed money for."], [81.28, 82.88, "Have any of these ever happened to you?"], [83.09, 84.58, "Ever had a toilet overflow or"], [84.62, 86.58, "water seep around the base of the toilet?"], [86.89, 88.54, "A soft spot in the floor near the toilet"], [88.54, 89.25, "or the tub?"], [89.56, 92.02, "A stain on the ceiling right under the upstairs shower?"], [92.4, 95.04, "A water heater that leaked into the garage or the closet?"], [95.4, 98.17, "Paint bubbling or drywall that's soft and swollen near the floor?"], [98.52, 100.28, "A musty smell you just can't find?"], [100.73, 102.91, "A water bill that suddenly jumped for no reason?"], [103.24, 104.96, "Cracked or chipped tiles on your floor?"], [105.46, 107.4, "Did you know that if a dropped object has"], [107.4, 110.49, "accidentally damaged as few as just one tile in your home,"], [110.58, 112.17, "you may be owed thousands?"], [112.55, 114.62, "It's a fact that the big insurance company would"], [114.62, 115.6, "rather you not know!"], [116.26, 118.71, "Ever found shingles in the yard after a wind event?"], [119.0, 120.86, "A tree limb down on the house or the fence?"], [121.35, 122.35, "Dents on your gutters,"], [122.35, 124.39, "your AC unit, or your car after hail?"], [124.63, 126.45, "Lights flicker in a storm and the TV never"], [126.45, 127.22, "came back on?"], [128.34, 131.45, "Has your air conditioning system ever backed up and leaked water,"], [131.59, 133.19, "causing you to have to clean up water and"], [133.19, 134.2, "left a water mark?"], [134.68, 136.85, "If your air conditioner has ever backed up and"], [136.85, 138.48, "leaked water, you may be owed thousands,"], [138.48, 140.6, "if not tens of thousands of dollars right now"], [140.6, 141.89, "and not even know it."], [142.34, 144.92, "Here's one most Florida homeowners walk right past."], [145.3, 147.16, "Take a walk around the outside of your house."], [147.64, 149.32, "Do you see any cracks in the stucco,"], [149.32, 150.32, "even thin ones?"], [150.74, 152.26, "Heavy rain blows against that wall,"], [152.26, 154.99, "water can slip through the crack and soak in behind it."], [155.35, 158.34, "Inside, it shows up as a musty smell you can't place."], [160.17, 162.26, "Carpet that's damp along an outside wall for no"], [162.26, 165.19, "reason, or baseboards and paint that start to swell or bubble."], [165.71, 166.9, "If that sounds like your home,"], [166.9, 168.62, "it's worth having someone take a look."], [168.99, 170.88, "Because you may actually be owed huge sums of"], [170.88, 171.71, "money right now."], [171.92, 173.74, "If something we just mentioned made you think,"], [173.89, 174.62, "\"Wait a minute,"], [174.75, 176.42, "that happened to my house a while back,\""], [176.52, 178.85, "you may have claims that your homeowners insurance company"], [178.85, 180.68, "will never run an ad telling you about."], [180.92, 183.26, "And each one could potentially be worth thousands,"], [183.31, 185.79, "and in many cases tens of thousands of dollars."], [186.99, 189.51, "And your state licenses a special type of adjuster"], [189.6, 192.06, "whose license only allows them to represent the interest"], [192.06, 193.63, "of the insured or the homeowner."], [193.96, 196.04, "Never the interest of the big insurance company."], [196.31, 198.02, "And nothing we do will ever cost you any"], [198.02, 199.63, "money out of your personal budget."], [200.07, 200.64, "Ever!"], [200.98, 202.78, "Because we only get paid if we're successful in"], [202.78, 204.31, "getting you a huge settlement check."], [204.69, 207.17, "Get started by selecting your concern below this video"], [207.17, 208.71, "to have a licensed public adjuster,"], [208.71, 211.06, "whose state license can be verified on this page,"], [211.21, 213.85, "evaluate your concern and perform a free eleven-point"], [213.85, 216.33, "insurance-grade home inspection to see just how much"], [216.33, 217.25, "you may be owed."], [217.47, 219.87, "We know what insurance policies are designed to pay for,"], [219.94, 222.3, "and more importantly, just how to get you your money."], [222.71, 224.62, "And finally, be sure to share this on your"], [224.62, 226.62, "social media accounts and with your family,"], [226.62, 228.33, "friends, coworkers, and associates."], [228.44, 229.65, "Because the fact is,"], [229.68, 231.95, "we can help just about every homeowner you know"], [231.95, 233.32, "to identify thousands,"], [233.42, 235.18, "if not tens of thousands of dollars that may"], [235.18, 236.02, "be owed to them."], [236.37, 237.05, "Because the fact is,"], [237.05, 238.75, "the big insurance company will never run an ad"], [238.75, 240.84, "on television telling you the facts about insurance policies."], [240.84, 241.41, "And just like we did in this video,"], [241.41, 242.16, "we'll tell you all the things your insurance company"], [242.16, 242.79, "does not want you to know."], [243.94, 245.6, "Make your selection now, please."]], CHECKS=[[18.26, 19.54, "I have concerns about my roof."], [20.12, 24.88, "I have a water stain on my ceiling."], [29.36, 30.72, "My roof claim was denied."], [65.12, 65.8, "A prior leak in my kitchen caused me to mop water."], [86.8, 88.92, "My toilet or tub has overflowed or leaked water."], [95.28, 97.84, "My water heater has leaked water."], [100.52, 102.6, "I have a mold concern."], [118.96, 120.52, "I found shingles in my yard after a storm at least once."], [134.4, 137.14, "My air conditioner has leaked water."], [165.62, 168.32, "I have a crack in my stucco."]];
+const v=document.getElementById('v'),cap=document.getElementById('cap'),list=document.getElementById('list'),
+ done=document.getElementById('done'),stack=document.getElementById('stack'),chat=document.getElementById('chat'),
+ play=document.getElementById('play'),bar=document.getElementById('bar'),vwrap=document.getElementById('vwrap');
+let rows={},lastT=0,curKey='';
+const msg=document.getElementById('msg');
+v.src='/assets/toon/owed-v7.mp4';
+v.addEventListener('loadeddata',()=>{msg.style.display='none'});
+v.addEventListener('error',()=>{msg.style.display='block';msg.textContent='Video error '+(v.error?v.error.code:'?')+(v.error&&v.error.message?': '+v.error.message:'')});
+function rowEl(i,animNew){
+  const li=document.createElement('li');if(animNew)li.className='new';
+  li.innerHTML='<label><input type="checkbox"><span></span></label>';
+  li.querySelector('span').textContent=CHECKS[i][2];
+  li.querySelector('input').addEventListener('change',upd);
+  li.dataset.i=i;return li;
+}
+function upd(){done.classList.toggle('on',list.querySelector('input:checked')!==null)}
+function setCap(key,html){ if(key===curKey)return; curKey=key; cap.innerHTML=html; }
+function capHTML(text){const d=document.createElement('div');d.className='ct';d.textContent=text;return d.outerHTML}
+function boxHTML(text){const d=document.createElement('div');d.className='cb';d.innerHTML='<i></i><span></span>';d.querySelector('span').textContent=text;return d.outerHTML}
+function addRowAnimated(i){
+  if(rows[i])return;
+  const li=rowEl(i,true);rows[i]=li;
+  const from=cap.firstElementChild?cap.firstElementChild.getBoundingClientRect():vwrap.getBoundingClientRect();
+  list.insertBefore(li,list.firstChild);
+  done.style.display='block';
+  const lr=list.getBoundingClientRect();
+  const fly=document.createElement('div');fly.className='fly';fly.innerHTML='<i style="width:18px;height:18px;border:2px solid #ffb020;border-radius:3px;flex:none"></i><span></span>';
+  fly.querySelector('span').textContent=CHECKS[i][2];
+  fly.style.left=lr.left+'px';fly.style.width=lr.width+'px';fly.style.top=from.top+'px';
+  document.body.appendChild(fly);
+  void li.offsetHeight;li.classList.remove('new');
+  const a=fly.animate([{top:from.top+'px'},{top:lr.top+'px'}],{duration:420,easing:'cubic-bezier(.3,.8,.3,1)',fill:'forwards'});
+  a.onfinish=()=>fly.remove();
+}
+function rebuild(t){
+  list.innerHTML='';rows={};
+  for(let i=CHECKS.length-1;i>=0;i--)if(CHECKS[i][1]<=t){const li=rowEl(i,false);rows[i]=li;list.insertBefore(li,list.firstChild)}
+  // keep newest on top: loop above inserts descending so index 0 ends first... fix order
+  const arr=[...list.children].sort((a,b)=>b.dataset.i-a.dataset.i);arr.forEach(x=>list.appendChild(x));
+  done.style.display=Object.keys(rows).length?'block':'none';upd();
+}
+function tick(){
+  const t=v.currentTime;
+  if(t<lastT-0.3||t>lastT+1.5){ if(!(t>lastT&&!v.paused&&t-lastT<2.5)) rebuild(t); }
+  // caption
+  let ci=CHECKS.findIndex(c=>t>=c[0]&&t<c[1]);
+  if(ci>=0)setCap('c'+ci,boxHTML(CHECKS[ci][2]));
+  else{const l=LINES.findIndex(x=>t>=x[0]&&t<x[1]);setCap(l>=0?'l'+l:'',l>=0?capHTML(LINES[l][2]):'')}
+  CHECKS.forEach((c,i)=>{if(c[1]<=t&&!rows[i]){ if(t-c[1]<1.2&&!v.paused)addRowAnimated(i); else{const li=rowEl(i,false);rows[i]=li;list.insertBefore(li,list.firstChild);const arr=[...list.children].sort((a,b)=>b.dataset.i-a.dataset.i);arr.forEach(x=>list.appendChild(x));done.style.display='block'} }});
+  bar.style.width=(t/(v.duration||245.7)*100)+'%';
+  lastT=t;requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+vwrap.onclick=()=>{ if(v.paused){const p=v.play();if(p&&p.catch)p.catch(e=>{msg.style.display='block';msg.textContent='Tap again to play'});play.style.display='none'}else{v.pause();play.style.display='flex'} };
+v.addEventListener('ended',()=>{play.style.display='flex'});
+if(/[?&]demo=1/.test(location.search))document.getElementById('demo').hidden=false;
+document.getElementById('j1').onclick=()=>{v.currentTime=160.5;v.play();play.style.display='none'};
+document.getElementById('j2').onclick=()=>{v.currentTime=Math.max(0,(v.duration||245.7)-3);v.play();play.style.display='none'};
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function genie(el,ms,cb){
+  const N=28,t0=performance.now();
+  function frame(now){
+    const t=clamp((now-t0)/ms,0,1),e=ease(t),L=[],R=[];
+    for(let r=0;r<=N;r++){const y=r/N,p=clamp(e*1.7-(1-y)*0.7,0,1),ins=50*Math.pow(p,1.6);
+      L.push(ins.toFixed(2)+'% '+(y*100).toFixed(2)+'%');R.unshift((100-ins).toFixed(2)+'% '+(y*100).toFixed(2)+'%')}
+    el.style.clipPath='polygon('+L.concat(R).join(',')+')';
+    el.style.transform='scaleY('+(1-e*0.985).toFixed(4)+')';
+    el.style.opacity=String(1-clamp((t-.8)/.2,0,1));
+    if(t<1)requestAnimationFrame(frame);else cb&&cb();
+  }
+  requestAnimationFrame(frame);
+}
+done.onclick=()=>{
+  if(!done.classList.contains('on'))return;
+  const picked=[...list.querySelectorAll('input:checked')].map(i=>i.parentNode.querySelector('span').textContent);
+  v.pause();
+  genie(stack,900,()=>{
+    stack.style.display='none';chat.innerHTML='';
+    const m=(c,t)=>{const d=document.createElement('div');d.className='bubble '+c;d.textContent=t;chat.appendChild(d)};
+    m('me',picked.join(' '));
+    m('','Thanks for telling me. Let\u2019s start with the first one. When did it happen, and what did you do about it afterward?');
+    const b=document.createElement('button');b.id='replay';b.textContent='Replay demo';
+    b.onclick=()=>{chat.classList.remove('show');chat.style.display='none';stack.removeAttribute('style');v.currentTime=0;lastT=0;rebuild(0);play.style.display='flex';curKey=''};
+    chat.appendChild(b);chat.style.display='flex';requestAnimationFrame(()=>chat.classList.add('show'));
+  });
+};
+
+(function(){
+  const labs=['Find Out If I Qualify','See What I May Be Owed','Start Live Review','See If I Have a Claim'];
+  const el=document.getElementById('dlab');let i=0;
+  setInterval(()=>{
+    el.classList.add('out');
+    setTimeout(()=>{i=(i+1)%labs.length;el.textContent=labs[i];el.classList.remove('out');},350);
+  },2600);
+})();
+</script>
+</body>
+</html>
