@@ -6,7 +6,7 @@
 (function(){
 'use strict';
 var how=document.getElementById('how');if(!how||document.getElementById('flow'))return;
-var CARD='/cedric-moore/?fn=Sample&ln=Adjuster&ph=9045550142&city=Jacksonville&st=FL&lic=W123456&watch=video&embed=1',APP='/free/app/?demo=1';
+var CARD='/cedric-moore/?fn=Sample&ln=Adjuster&ph=9045550142&city=Jacksonville&st=FL&lic=W123456&watch=video&embed=1&flow=1',APP='/free/app/?demo=1';
 var css=document.createElement('style');css.textContent=
 '#flow{padding:56px 16px}#flow .fl-w{max-width:980px;margin:0 auto}#flow .fl-eb{font:800 13px/1.2 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F5A524;margin:0 0 10px}'+
 '#flow h2{font:800 30px/1.15 Inter,sans-serif;margin:0 0 12px;color:#fff}#flow .fl-p{font:500 16px/1.5 Inter,sans-serif;color:#D6DCE6;margin:0 0 8px;max-width:620px}#flow .fl-q{font:700 16px/1.45 Inter,sans-serif;color:#F5A524;margin:10px 0 26px;max-width:620px}'+
