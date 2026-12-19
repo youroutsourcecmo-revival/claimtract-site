@@ -19,7 +19,7 @@ function mount(m,lp){
  var ul=document.createElement('ul');ul.className='cta-list';ul.setAttribute('aria-label','Check what sounds like you');lp.insertAdjacentElement('afterend',ul);
  var rows={},cur='',last=0,alive=true;
  function row(i,anim){var li=document.createElement('li');if(anim)li.className='cta-new';li.dataset.i=i;li.innerHTML='<label><input type="checkbox"><span></span></label>';li.querySelector('span').textContent=CHECKS[i][2];
-  li.querySelector('input').addEventListener('change',function(){window.ctAttnPicked=[].map.call(ul.querySelectorAll('input:checked'),function(x){return x.parentNode.querySelector('span').textContent})});return li}
+  li.querySelector('input').addEventListener('change',function(){window.ctAttnPicked=[].map.call(ul.querySelectorAll('input:checked'),function(x){return x.parentNode.querySelector('span').textContent});try{var ck=li.querySelector('input');if(ck.checked&&window.parent!==window)window.parent.postMessage({ctflow:'pick',label:li.querySelector('span').textContent},location.origin)}catch(e){}});return li}
  function order(){[].slice.call(ul.children).sort(function(a,b){return b.dataset.i-a.dataset.i}).forEach(function(x){ul.appendChild(x)})}
  function rebuild(t){ul.innerHTML='';rows={};CHECKS.forEach(function(c,i){if(c[1]<=t){rows[i]=row(i,false);ul.appendChild(rows[i])}});order()}
  function set(key,fn){if(key===cur)return;cur=key;cap.innerHTML='';if(!fn){cap.style.display='none';return}cap.style.display='flex';fn(cap)}
@@ -35,6 +35,7 @@ function mount(m,lp){
  requestAnimationFrame(tick);
  /* a new video element (watch again) restarts everything */
  v.addEventListener('emptied',function(){alive=false});
+ v.addEventListener('play',function(){try{if(window.parent!==window)window.parent.postMessage({ctflow:'play'},location.origin)}catch(e){}},{once:true});
 }
 window.ctAttn={mount:mount};
 })();
