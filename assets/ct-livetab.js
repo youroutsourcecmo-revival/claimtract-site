@@ -150,6 +150,7 @@
   function timeChosen(c, slot) {
     if (!slot.long) slot = mkSlot(slot.date, +String(slot.time).slice(0, 2), slot.end ? +String(slot.end).slice(0, 2) : 0);
     var t = lastTimes(c); if (t) { t[2] = 'done'; t[3] = slot; }
+    if (!c.appt) drop(String(c.name).split(' ')[0] + ' picked a ' + (cad().win ? 'window' : 'time'), slotLbl(slot) + ' · your assistant is confirming it', c.id);
     var first = String(c.name).split(' ')[0], a = { name: String(c.name || ''), address: c.addr || smpAddr(c.town ? c.town + ', FL' : ''), phone: c.phone || '', date: slot.date, time: slot.time, end: slot.end || '', kind: 'in_person', convId: c.id, sid: '', topic: c.topic || '', sample: true };
     a.label = apLine(a);
     var msgs = c.msgs.map(function (m) { return m[0] === 'me' ? ['c', m[1]] : m[0] === 'p' ? ['h', '[photo]', m[2] || []] : m[0] === 'times' || m[0] === 'n' ? ['n', m[0] === 'n' ? m[1] : 'Times offered'] : [m[0], m[1]]; }).concat([['n', 'Appointment set · ' + a.label]]);
@@ -160,7 +161,7 @@
       c.appt = JSON.parse(JSON.stringify(a)); c.qVisit = 1; c.binder = r.id || c.binder; c.draft = '';
       c.msgs.push(['n', 'Appointment set · ' + a.label, 'appt']); c.msgs.push(['n', 'Claim binder issued to ' + first, 'binder']);
       toast('Appointment set', first + ' is in Clients now, with a claim binder.'); paint(); arriveLater(3500);
-      var bl = slot.label.replace(' ', ', '); try { if (window.ctLiveBooked) window.ctLiveBooked(c.id, first, bl); } catch (e) {} if (openId !== c.id) drop(first + ' is booked: ' + bl, 'Tap to see', c.id);
+      var bl = slot.label.replace(' ', ', '); try { if (window.ctLiveBooked) window.ctLiveBooked(c.id, first, bl); } catch (e) {} drop(first + ' is booked: ' + bl, 'Tap to see', c.id);
     });
   }
   /* the homeowner says none of these. The adjuster may have put the phone away, so Esther does not wait on him: she offers the next three open windows, then a call or text. */
@@ -172,14 +173,14 @@
       c.autoSent = 1; c.msgs.push(['n', first + ' needed other times. Your assistant sent ' + nx.length + ' new ' + kind + '.']); c.msgs.push(['times', nx, 'wait', null, 'esther']);
       var ok = false; if (window.ctLiveTimes) { try { ok = window.ctLiveTimes(nx, c.id, 'esther', !!o.win); } catch (e) {} }
       if (!ok) offerSim(c, nx);
-      if (openId !== c.id) drop(first + ' needed other times', 'Your assistant sent ' + nx.length + ' new ' + kind + '. Tap to change.', c.id);
+      drop(first + ' needed other times', 'Your assistant sent ' + nx.length + ' new ' + kind + '. Tap to change.', c.id);
     } else if (c.negot) {
       say2(c, 'No problem. Tell me another day or time and I will check.');
     } else {
       c.negot = 1; c.msgs.push(['n', 'Your assistant is lining up a time with ' + first + '.']);
       var ok2 = false; if (window.ctLiveCall) { try { ok2 = window.ctLiveCall(c.id); } catch (e) {} }
       if (!ok2) setTimeout(function () { c.msgs.push(['h', 'Thursday afternoon?']); negot(c, 'Thursday afternoon?'); paint(); }, 2400);
-      if (openId !== c.id) drop('Your assistant is lining up a time', first + ' needed other times. Nothing for you to do.', c.id);
+      drop('Your assistant is lining up a time', first + ' needed other times. Nothing for you to do.', c.id);
     }
     paint();
   }
@@ -212,6 +213,8 @@
   /* drop-down banner inside the app: new person, new times, tap to open that thread */
   function drop(a, b, id, arrow) {
     var d = null;
+    try { if (window.ctLockNotify && window.ctLockNotify(a, b, id)) return null; } catch (e) {}
+    if (!arrow && openId === id) return null;
     try {
       var old = document.getElementById('ltdrop'); if (old) old.remove();
       d = document.createElement('button'); d.type = 'button'; d.id = 'ltdrop'; d.className = 'ltdrop';
@@ -229,7 +232,7 @@
     var i = P.length - 1; marcusId = 's' + i;
     try { if (window.__lcS && window.__lcS.rows) window.__lcS.rows.unshift({ i: i, a: 0 }); else window.__lcS = { rows: [{ i: i, a: 0 }, { i: 0, a: 1 }, { i: 1, a: 2 }, { i: 2, a: 3 }] }; } catch (e) {}
     var d = drop('Someone else is on your website', 'A new homeowner is reading right now.', marcusId, true);
-    setTimeout(function () { try { if (d && d.parentNode) { d.querySelector('b').textContent = 'Someone just left their name'; d.querySelector('em').textContent = 'Marcus · tap to see the conversation'; } } catch (e) {} }, 1900);
+    setTimeout(function () { try { if (d && d.parentNode) { d.querySelector('b').textContent = 'Someone just left their name'; d.querySelector('em').textContent = 'Marcus · tap to see the conversation'; } else drop('Someone just left their name', 'Marcus · tap to see the conversation', marcusId); } catch (e) {} }, 1900);
     setTimeout(function () { try { window.ctLiveTab.push(i, ['a', 'Got them, Marcus. Your adjuster will see this and reach out. You can keep typing here.']); } catch (e) {} paint(); }, 5200);
     paint();
   }
