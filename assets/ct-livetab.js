@@ -100,7 +100,7 @@
 
   /* open Messages on the Live now tab, optionally with one conversation open */
   function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing for you to do.', c.id, 0, 'typing'); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', 'Confirmed: ' + sl.long]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these work']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
+  window.ctLiveTab = { typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing'); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
 
   /* ---------- pick-three scheduling (Ezekiel Dec 19) ----------
      The calendar icon in the Live thread opens a small picker: a week strip, time chips, up to three picks, one Send times.
@@ -137,24 +137,24 @@
   function nextOpen(c, n) { var o = cad(), W = wins(o), out = [], x = new Date(), ref = c.refused || []; for (var i = 1; i <= 28 && out.length < n; i++) { var y = new Date(x.getFullYear(), x.getMonth(), x.getDate() + i); if (o.days.indexOf(y.getDay()) < 0) continue; var d = iso(y); for (var j = 0; j < W.length && out.length < n; j++) { if (isBusy(d, W[j][0]) || ref.indexOf(d + '|' + t2(W[j][0])) >= 0) continue; out.push(mkSlot(d, W[j][0], W[j][1])); } } return out; }
   function pickHtml(c) {
     var o = cad(), P = c.pick, D7 = pkDays(), di = Math.min(P.day || 0, D7.length - 1), dd = D7[di], first = String(c.name).split(' ')[0];
-    var h = '<div class="ltpk"><div class="ltpkh"><b>Pick up to 3 ' + (o.win ? 'windows' : 'times') + ' for ' + esc(first) + '</b><button type="button" class="ltpkx" data-ltpkx aria-label="Close">&#215;</button></div>' + (o.win ? '<p class="ltpkw">Windows keep you on time. You arrive any time inside it; the homeowner is told to be ready.</p>' : '') + '<div class="ltpkd">';
+    var h = '<div class="ltpk"><div class="ltpkh"><b>Pick up to 3 ' + (o.win ? 'windows' : 'times') + ' for ' + esc(first) + '</b><button type="button" class="ltpkx" data-ltpkx aria-label="Close">&#215;</button></div>' + '<div class="ltpkd">';
     D7.forEach(function (d, i) { var x = pd(d), n = P.sel.filter(function (k) { return k.indexOf(d) === 0; }).length; h += '<button type="button" data-ltpkd="' + i + '" class="' + (i === di ? 'on' : '') + '"><small>' + DN[x.getDay()] + '</small>' + x.getDate() + (n ? '<u>' + n + '</u>' : '') + '</button>'; });
     h += '</div><div class="ltpkt' + (o.win ? ' w' : '') + '">';
     wins(o).forEach(function (w) { var k = dd + '|' + t2(w[0]) + '|' + (w[1] ? t2(w[1]) : ''), busy = isBusy(dd, w[0]), on = P.sel.indexOf(k) >= 0; h += '<button type="button" data-ltpkt="' + k + '"' + (busy ? ' disabled' : '') + ' class="' + (on ? 'on' : '') + '">' + chipLbl(w[0], w[1]) + '</button>'; });
-    h += '</div><div class="ltpkf"><span>' + (P.sel.length ? P.sel.length + ' of 3 picked' : 'Tap up to 3 open ' + (o.win ? 'windows' : 'times')) + '</span><button type="button" data-ltpksend' + (P.sel.length ? '' : ' disabled') + '>Send ' + (o.win ? 'windows' : 'times') + '</button></div></div>';
+    h += '</div><div class="ltpkf"><span>' + (P.sel.length ? P.sel.length + ' of 3 picked' : 'Pick up to 3') + '</span><button type="button" data-ltpksend' + (P.sel.length ? '' : ' disabled') + '>Send ' + (o.win ? 'windows' : 'times') + '</button></div></div>';
     return h;
   }
   function lastTimes(c) { for (var i = c.msgs.length - 1; i >= 0; i--) if (c.msgs[i][0] === 'times') return c.msgs[i]; return null; }
   var arrived = 0, arrT = 0, marcusId = '';
   function offerSim(c, slots) {
     var nf = c.id === marcusId && !c.autoSent;
-    setTimeout(function () { if (nf) { c.msgs.push(['h', 'None of these work']); timesNone(c); paint(); } else { var pick = slots[Math.min(1, slots.length - 1)]; c.msgs.push(['h', 'Confirmed: ' + pick.long]); timeChosen(c, pick); } }, nf ? 2200 : 1800);
+    setTimeout(function () { if (nf) { c.msgs.push(['h', 'None of these']); timesNone(c); paint(); } else { var pick = slots[Math.min(1, slots.length - 1)]; c.msgs.push(['h', pick.label]); timeChosen(c, pick); } }, nf ? 2200 : 1800);
   }
   function sendTimes(c) {
     var slots = c.pick.sel.slice().sort().map(function (k) { var a = k.split('|'); return mkSlot(a[0], +a[1].slice(0, 2), a[2] ? +a[2].slice(0, 2) : 0); });
     c.pick = null; var first = String(c.name).split(' ')[0];
     if (!c.sample) { say('I can come out ' + slots.map(function (x) { return x.label; }).join(', ') + '. Reply with the one that works.'); return; }
-    c.msgs.push(['times', slots, 'wait']); c.msgs.push(['n', 'Sent. Your assistant has it from here.']); c.msgs.push(['n', 'Your assistant is lining up a time with ' + first + '.']); c.calHint = 0; arriveLater(c.id === marcusId ? 3500 : 5000, c.id === marcusId ? 'p' : 'm'); paint();
+    c.msgs.push(['times', slots, 'wait']); c.msgs.push(['n', 'Sent. Your assistant has it.']); c.calHint = 0; arriveLater(c.id === marcusId ? 3500 : 5000, c.id === marcusId ? 'p' : 'm'); paint();
     var ok = false; if (window.ctLiveTimes) { try { ok = window.ctLiveTimes(slots, c.id, '', !!cad().win); } catch (e) {} }
     if (!ok) offerSim(c, slots);
   }
@@ -181,17 +181,17 @@
     if (t) { t[2] = 'none'; c.refused = (c.refused || []).concat(t[1].map(function (x) { return x.date + '|' + x.time; })); }
     var nx = c.autoSent ? [] : nextOpen(c, 3);
     if (nx.length) {
-      c.autoSent = 1; c.msgs.push(['n', first + ' needed other times. Your assistant sent ' + nx.length + ' new ' + kind + '.']); c.msgs.push(['times', nx, 'wait', null, 'esther']);
+      c.autoSent = 1; c.msgs.push(['n', first + ' needed other times. Three more sent.']); c.msgs.push(['times', nx, 'wait', null, 'esther']);
       var ok = false; if (window.ctLiveTimes) { try { ok = window.ctLiveTimes(nx, c.id, 'esther', !!o.win); } catch (e) {} }
       if (!ok) offerSim(c, nx);
-      drop(first + ' needed other times', 'Your assistant sent ' + nx.length + ' new ' + kind + '. Tap to change.', c.id, 0, 'other');
+      drop(first + ' needed other times', 'Three more sent.', c.id, 0, 'other');
     } else if (c.negot) {
-      say2(c, 'No problem. Tell me another day or time and I will check.');
+      say2(c, 'Which day or time?');
     } else {
-      c.negot = 1; c.msgs.push(['n', 'Your assistant is lining up a time with ' + first + '.']);
+      c.negot = 1; c.msgs.push(['n', 'Your assistant has it from here.']);
       var ok2 = false; if (window.ctLiveCall) { try { ok2 = window.ctLiveCall(c.id); } catch (e) {} }
       if (!ok2) setTimeout(function () { c.msgs.push(['h', 'Thursday afternoon?']); negot(c, 'Thursday afternoon?'); paint(); }, 2400);
-      drop('Your assistant is lining up a time with ' + first, 'Nothing for you to do.', c.id, 0, 'talking');
+      drop('Your assistant has ' + first, 'Nothing to do.', c.id, 0, 'talking');
     }
     paint();
   }
@@ -216,10 +216,10 @@
       W.forEach(function (w) { if (out.length >= 3) return; if (am && w[0] >= 12) return; if (pm && w[0] < 12) return; if (isBusy(d, w[0]) || ref.indexOf(d + '|' + t2(w[0])) >= 0) return; out.push(mkSlot(d, w[0], w[1])); });
       if (out.length && (dow >= 0 || tom)) break;
     }
-    if (!out.length) { out = nextOpen(c, 3); say2(c, (offDay ? 'Sample is not out on those days. ' : 'Nothing is open then. ') + 'Here is what is open: ' + listTxt(out.map(function (z) { return z.label; })) + '.', out); return; }
+    if (!out.length) { out = nextOpen(c, 3); say2(c, 'Three more ' + (cad().win ? 'windows' : 'times') + ':', out); return; }
     var same = out.every(function (z) { return z.date === out[0].date; });
     var line = same ? DFULL[pd(out[0].date).getDay()] + ' I have ' + listTxt(out.map(function (z) { return chipLbl(+z.time.slice(0, 2), slotEnd(z)); })) + '.' : 'Here is what is open: ' + listTxt(out.map(function (z) { return z.label; })) + '.';
-    say2(c, line + ' Which one works?', out);
+    say2(c, 'Three more ' + (cad().win ? 'windows' : 'times') + ':', out);
   }
   /* drop-down banner inside the app: new person, new times, tap to open that thread */
   function drop(a, b, id, arrow, kind) {
@@ -271,12 +271,12 @@
     var old = document.getElementById('ltcad'); if (old) old.remove();
     var sh = document.createElement('div'); sh.id = 'ltcad'; sh.className = 'ltcad'; document.body.appendChild(sh);
     function draw() {
-      var o = cad(), h = '<div class="ltcb"><div class="ltcbh"><b>My appointment windows</b><button type="button" data-cadx aria-label="Close">&#215;</button></div><p>Pick the days you take appointments and how you offer them. The picker in your chats follows this.</p><div class="ltcdays">';
+      var o = cad(), h = '<div class="ltcb"><div class="ltcbh"><b>My appointment windows</b><button type="button" data-cadx aria-label="Close">&#215;</button></div><div class="ltcdays">';
       [1, 2, 3, 4, 5, 6, 0].forEach(function (d) { h += '<button type="button" data-cadd="' + d + '" class="' + (o.days.indexOf(d) >= 0 ? 'on' : '') + '">' + DN[d] + '</button>'; });
       h += '</div><div class="ltcseg"><button type="button" data-cadm="1" class="' + (o.win ? 'on' : '') + '">Arrival windows</button><button type="button" data-cadm="0" class="' + (o.win ? '' : 'on') + '">Exact times</button></div>';
       if (o.win) { h += '<div class="ltcseg">'; [1, 2, 3].forEach(function (n) { h += '<button type="button" data-cadl="' + n + '" class="' + (o.len === n ? 'on' : '') + '">' + n + ' hour' + (n > 1 ? 's' : '') + '</button>'; }); h += '</div>'; }
       h += '<div class="ltcsel"><label>First start<select data-cads>'; for (var a = 5; a <= 12; a++) h += '<option value="' + a + '"' + (o.start === a ? ' selected' : '') + '>' + h12(a) + ' ' + ap(a) + '</option>'; h += '</select></label><label>Last end<select data-cade>'; for (var b = 12; b <= 22; b++) h += '<option value="' + b + '"' + (o.end === b ? ' selected' : '') + '>' + h12(b) + ' ' + ap(b) + '</option>'; h += '</select></label></div>';
-      h += '<p class="ltcpv">' + wins(o).map(function (w) { return chipLbl(w[0], w[1]); }).join(' · ') + '</p>' + (o.win ? '<p class="ltcnote">Homeowners are told you arrive any time inside the window you pick, so be ready the whole time.</p>' : '') + '<button type="button" class="ltgo" data-cadx>Done</button></div>';
+      h += '<p class="ltcpv">' + wins(o).map(function (w) { return chipLbl(w[0], w[1]); }).join(' · ') + '</p>' + '' + '<button type="button" class="ltgo" data-cadx>Done</button></div>';
       sh.innerHTML = h;
     }
     sh.onclick = function (e) {
@@ -297,7 +297,7 @@
     var old = document.getElementById('ltcad'); if (old) old.remove();
     var sh = document.createElement('div'); sh.id = 'ltcad'; sh.className = 'ltcad'; document.body.appendChild(sh);
     function draw() {
-      var o = nsw(), h = '<div class="ltcb"><div class="ltcbh"><b>My notifications</b><button type="button" data-cadx aria-label="Close">&#215;</button></div><p>Choose what taps you on the shoulder. Anything you turn off still shows up quietly in your chats and list.</p><div class="ltcseg">';
+      var o = nsw(), h = '<div class="ltcb"><div class="ltcbh"><b>My notifications</b><button type="button" data-cadx aria-label="Close">&#215;</button></div><div class="ltcseg">';
       [['all', 'Everything'], ['imp', 'Important only'], ['quiet', 'Quiet']].forEach(function (x) { h += '<button type="button" data-ltnp="' + x[0] + '" class="' + (o.p === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; });
       h += '</div><div class="ltnl">';
       NEV.forEach(function (e) { var on = o.on.indexOf(e[0]) >= 0; h += '<button type="button" class="ltnr" role="switch" aria-checked="' + on + '" data-ltne="' + e[0] + '"><span>' + e[1] + '</span><i class="' + (on ? 'on' : '') + '"></i></button>'; });
