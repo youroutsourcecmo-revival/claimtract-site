@@ -38,7 +38,15 @@ function adoptTysh(el){
  if(el.__ctw||!on())return;el.__ctw=1;var hd=el.querySelector('.hd'),x=el.querySelector('.x'),t=(el.querySelector('.hd b')||{}).textContent||'Message';
  var w=mkWin(el,'t-'+slug(t),t,function(){if(x)x.click();else el.remove()},hd,null);
  new MutationObserver(function(){if(!document.body.contains(el)){drop(w);this.disconnect()}}).observe(document.body,{childList:true,subtree:false})}
-function scan(n){if(n.nodeType!==1)return;if(n.id==='tysh')adoptTysh(n);else if(n.classList&&(n.classList.contains('ssh')||n.classList.contains('avsh')))adoptSheet(n);else if(n.querySelectorAll)[].forEach.call(n.querySelectorAll('.ssh,.avsh,#tysh'),scan)}
+/* a whole-panel overlay that redraws itself (#shpv card preview, #ltcad settings sheets): wrap it in a window, leave it alone */
+function adoptWrap(el,kind,title,closeFn){
+ if(el.__ctw||!on())return;el.__ctw=1;
+ var p=document.createElement('div');p.className='ctpw';document.body.appendChild(p);p.appendChild(el);el.classList.add('ctwin');
+ var w=mkWin(p,kind,title,closeFn,null,null);
+ new MutationObserver(function(){if(el.parentNode!==p||!document.body.contains(p)){this.disconnect();drop(w);if(p.parentNode)p.remove()}}).observe(p,{childList:true});
+ new MutationObserver(function(){if(!document.body.contains(el)){this.disconnect();drop(w);p.remove()}}).observe(document.body,{childList:true,subtree:true})}
+function btnClose(el,sel){return function(){var b=sel&&el.querySelector(sel);if(!b)[].some.call(el.querySelectorAll('button'),function(x){if(/^(close|back)$/i.test(x.textContent.trim())){b=x;return true}});if(b)b.click();else el.remove()}}
+function scan(n){if(n.nodeType!==1)return;if(n.id==='tysh')adoptTysh(n);else if(n.id==='shpv')adoptWrap(n,'w-card','Card',btnClose(n));else if(n.id==='ltcad')adoptWrap(n,'w-'+slug((n.querySelector('.ltcbh b')||{}).textContent||'sheet'),((n.querySelector('.ltcbh b')||{}).textContent||'Settings').slice(0,40),btnClose(n,'[data-cadx]'));else if(n.classList&&(n.classList.contains('ssh')||n.classList.contains('avsh')))adoptSheet(n);else if(n.querySelectorAll)[].forEach.call(n.querySelectorAll('.ssh,.avsh,#tysh,#shpv,#ltcad'),scan)}
 /* a conversation opens as its own window: the same app, one conversation in it */
 var TH={};
 function openThreadWin(id){
@@ -53,7 +61,11 @@ function hook(){var M=window.__ctMsg;if(!M||!M.openThread||M.openThread._cw)retu
 setInterval(hook,700);
 setInterval(function(){try{var c=window.__ct,M=window.__ctMsg;if(!c||!M||!on()||Date.now()-tapT>2500)return;if(c.cur()==='thread'){var id=M.cur&&M.cur();if(id){openThreadWin(id);tapT=0;if(c.back)c.back()}}}catch(e){}},250);
 document.addEventListener('pointerdown',function(){tapT=Date.now()},true);
-function boot(){new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan)})}).observe(document.body,{childList:true,subtree:true});[].forEach.call(document.querySelectorAll('.ssh,.avsh,#tysh'),scan)}
+
+/* notifications stay toasts on desktop: they rise from the bottom into the dark area beside the phone column */
+function lift(){var app=document.getElementById('app');if(!app)return;['toast','ltdrop'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var to=on()?document.body:app;if(e.parentNode!==to)to.appendChild(e)})}
+setInterval(lift,500);
+function boot(){new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan)})}).observe(document.body,{childList:true,subtree:true});[].forEach.call(document.querySelectorAll('.ssh,.avsh,#tysh,#shpv,#ltcad'),scan)}
 if(document.body)boot();else document.addEventListener('DOMContentLoaded',boot);
 function refit(){W.slice().forEach(function(w){if(!on()){try{w.close()}catch(e){}return}put(w,w.r)})}
 addEventListener('resize',refit);if(MQ.addEventListener)MQ.addEventListener('change',refit);
@@ -70,6 +82,11 @@ st.textContent='@media (min-width:900px){'+
 'html.ctfull .ctwx{width:44px;height:44px;border:0;background:transparent;color:#fff;font:400 26px/1 Inter,system-ui;cursor:pointer;border-radius:10px}'+
 'html.ctfull .ctwp>.g{display:none}'+
 'html.ctfull .ctwr{position:absolute;right:0;bottom:0;width:28px;height:28px;cursor:nwse-resize;touch-action:none;z-index:6;background:linear-gradient(135deg,transparent 55%,rgba(245,165,36,.9) 56%,rgba(245,165,36,.9) 62%,transparent 63%,transparent 72%,rgba(245,165,36,.9) 73%,rgba(245,165,36,.9) 79%,transparent 80%)}'+
+'html.ctfull .ctpw{background:#14161A;display:flex;flex-direction:column}html.ctfull .ctpw .ctwmine{position:static;margin:0;border-radius:0;background:#1a1c21}'+
+'html.ctfull .ctpw>.ctwin{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;flex:1;min-height:0;overflow:auto;z-index:auto!important;background:transparent!important;display:block!important;width:100%!important;height:auto!important;max-width:none!important;transform:none!important;padding:0!important;margin:0!important}'+
+'html.ctfull .ctpw .ltcbh{display:none}html.ctfull .ctpw .ltcb{width:100%!important;max-width:none!important;max-height:none!important;border-radius:0!important;border:0!important;box-shadow:none!important}'+
+'html.ctfull #ltdrop,html.ctfull #toast{position:fixed!important;top:auto!important;left:auto!important;right:64px!important;bottom:24px!important;width:min(340px,calc(100vw - 520px))!important;transform:translateY(160%)!important;z-index:2147482000!important;border-radius:14px!important;transition:transform .35s cubic-bezier(.2,.9,.3,1)!important}'+
+'html.ctfull #ltdrop.on,html.ctfull #toast.on{transform:none!important}html.ctfull #toast b,html.ctfull #ltdrop b{font-size:14px!important}html.ctfull #toast small,html.ctfull #toast time,html.ctfull #ltdrop em{font-size:13px!important}'+
 'html.ctfull .ctthw{background:#0f1013;border-radius:14px}html.ctfull .ctthw .ctwh{background:#1a1c21;color:#fff;font:800 14px Inter,system-ui}html.ctfull .ctthw iframe{flex:1;border:0;width:100%;background:#fff;min-height:0}'+
 'html.ctfull .ctthw .ctwmine{position:static;margin:0;border-radius:0}html.ctfull .ctwk .ssx{display:none!important}'+
 'html.ctfull .ctthw .ctwh b{font:800 14px Inter,system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
