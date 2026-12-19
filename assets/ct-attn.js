@@ -68,6 +68,19 @@ function mount(m,lp){
    if(!stackEl){stackEl=document.createElement('div');stackEl.className='cta-stack';var f=m.querySelector('.cta-lvbar')||m.querySelector('.cth-wv');f.parentNode.insertBefore(stackEl,f);[m.querySelector('.cta-lvbar'),box,lp,ul,ctaBtn].forEach(function(x){if(x)stackEl.appendChild(x)})}
    genie(stackEl,900,function(){stackEl.style.display='none';openChat()})};
   ul.insertAdjacentElement('afterend',ctaBtn);readyUpd()}
+ function flyRow(li,i){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm||!li.animate){li.classList.remove('cta-new');return}
+  try{var vh=window.innerHeight||600,vw=window.innerWidth||360,br=box.getBoundingClientRect(),ur=ul.getBoundingClientRect(),H=44,
+   tr=li.getBoundingClientRect(),tt=tr.top,hid=tt<0||tt+H>vh,ty=Math.min(Math.max(tt,0),vh-H),tx=ur.left,tw=ur.width||br.width,
+   sh=Math.min(34,br.height),sw=Math.max(40,Math.min(br.width,vw)),sx0=br.left+(br.width-sw)/2,sy0=Math.min(Math.max(br.bottom-sh,0),vh-sh);
+   var g=document.createElement('div');g.className='cta-ghost';g.setAttribute('aria-hidden','true');
+   g.style.cssText='position:fixed;left:'+tx+'px;top:'+ty+'px;width:'+tw+'px;height:'+H+'px;display:flex;align-items:center;gap:10px;box-sizing:border-box;padding:0 4px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.28);pointer-events:none;z-index:2147483000;transform-origin:50% 0;will-change:transform,opacity;font:600 14px/1.2 Inter,system-ui,sans-serif;color:#1B1D21;overflow:hidden';
+   var bx=document.createElement('i');bx.style.cssText='width:22px;height:22px;border:2px solid #FFB020;border-radius:4px;box-sizing:border-box;flex:none';var tx2=document.createElement('span');tx2.textContent=CHECKS[i][2];tx2.style.cssText='white-space:nowrap;overflow:hidden;text-overflow:ellipsis';g.appendChild(bx);g.appendChild(tx2);document.body.appendChild(g);
+   li.classList.remove('cta-new');li.style.opacity='0';
+   var dx=sx0-tx,dy=sy0-ty,sx=sw/tw,sy=sh/H,done=false,fin=function(){if(done)return;done=true;try{g.remove()}catch(e){}li.style.transition='opacity .25s ease';li.style.opacity='';setTimeout(function(){li.style.transition=''},300)};
+   var mx=dx*.45,my=dy*.5,
+   a=g.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:0,offset:0},{transform:'translate('+dx*.9+'px,'+dy*.9+'px) scale('+sx*.97+','+sy+')',opacity:1,offset:.14},{transform:'translate('+mx+'px,'+my+'px) scale('+(sx*.5)+',1.25) skewX(-7deg)',opacity:1,offset:.55,easing:'ease-in-out'},{transform:'translate(0,0) scale(1,1)',opacity:hid?0:1,offset:1}],{duration:650,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'});
+   a.onfinish=fin;a.oncancel=fin;setTimeout(fin,1200)}catch(e){try{li.classList.remove('cta-new');li.style.opacity=''}catch(_){}}}
  function order(){[].slice.call(ul.children).sort(function(a,b){return b.dataset.i-a.dataset.i}).forEach(function(x){ul.appendChild(x)})}
  function rebuild(t){ul.innerHTML='';rows={};CHECKS.forEach(function(c,i){if(c[1]<=t){rows[i]=row(i,false);ul.appendChild(rows[i])}});order()}
  function set(key,fn){if(key===cur)return;cur=key;cap.innerHTML='';if(!fn){cap.style.display='none';return}cap.style.display='flex';fn(cap)}
@@ -78,7 +91,7 @@ function mount(m,lp){
   var ci=-1;CHECKS.some(function(c,i){if(t>=c[0]&&t<c[1]){ci=i;return true}});
   if(ci>=0)set('c'+ci,function(c){c.className='cta-cap cta-bx';c.innerHTML='<i></i><span></span>';c.querySelector('span').textContent=CHECKS[ci][2]});
   else{var li=-1;LINES.some(function(x,i){if(t>=x[0]&&t<x[1]){li=i;return true}});set(li>=0?'l'+li:'',li>=0?function(c){c.className='cta-cap';c.textContent=LINES[li][2]}:null)}
-  CHECKS.forEach(function(c,i){if(c[1]<=t&&!rows[i]){var anim=t-c[1]<1.2&&!v.paused;rows[i]=row(i,anim);ul.insertBefore(rows[i],ul.firstChild);order();if(anim){void rows[i].offsetHeight;rows[i].classList.remove('cta-new')}}});
+  CHECKS.forEach(function(c,i){if(c[1]<=t&&!rows[i]){var anim=t-c[1]<1.2&&!v.paused;rows[i]=row(i,anim);ul.insertBefore(rows[i],ul.firstChild);order();if(anim){void rows[i].offsetHeight;flyRow(rows[i],i)}}});
   if(Object.keys(rows).length)ctaShow();
   last=t;requestAnimationFrame(tick)}
  requestAnimationFrame(tick);

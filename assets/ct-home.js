@@ -4,7 +4,7 @@
    Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, save to home screen, Call + Message pairs, drawer questions, and homeowner events.
    Dec 11: the "Tools for your claim" section and rail list are gone (binder is issued when an appointment is set; search = browser find; no printed handout).
-   Include: <script src="/assets/ct-home.js?v=1219w8" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
+   Include: <script src="/assets/ct-home.js?v=1219z1" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';window.ctSample=SAMPLE;window.ctFirst=FIRST;
@@ -261,7 +261,7 @@ function openWatch(mode){if(!mode&&phoneWrap())return;var old=$('.cth-wp');if(ol
    if(!keep){keep=document.createDocumentFragment();b.querySelectorAll('video').forEach(function(x){try{x.pause()}catch(e){}});while(b.firstChild)keep.appendChild(b.firstChild);
     pv=document.createElement('video');pv.src='/assets/card/pa-v3.mp4';pv.poster='/assets/card/pa-poster.jpg';pv.controls=true;pv.playsInline=true;pv.setAttribute('playsinline','');pv.style.cssText='width:100%;height:100%;display:block;object-fit:contain;background:#000';b.appendChild(pv);pv.play().catch(function(){});lp.innerHTML=W(B);try{ev('pa_lip',{src:'card'})}catch(e){}}
    else{try{pv.pause()}catch(e){}b.innerHTML='';b.appendChild(keep);keep=null;pv=null;var ov=b.querySelector('video');if(ov)ov.play().catch(function(){});lp.innerHTML=W(L)}};
-  bx.insertAdjacentElement('afterend',lp);(function(){function go(){try{ctAttn.mount(m,lp)}catch(e){}}if(window.ctAttn)return go();var sc=document.createElement('script');sc.src='/assets/ct-attn.js?v=1219yc';sc.onload=go;document.head.appendChild(sc)})()})();
+  bx.insertAdjacentElement('afterend',lp);(function(){function go(){try{ctAttn.mount(m,lp)}catch(e){}}if(window.ctAttn)return go();var sc=document.createElement('script');sc.src='/assets/ct-attn.js?v=1219z1';sc.onload=go;document.head.appendChild(sc)})()})();
  function fin(){reveal();var box=m.querySelector('.cth-wv'),phone=/[?&]embed=1/.test(location.search)||innerWidth<520||(matchMedia('(pointer:coarse)').matches&&innerWidth<820);
   if(phone){box.classList.add('cth-wvd');box.innerHTML='<button type="button" class="cth-wre cth-wre2" aria-label="Watch again" title="Watch again">&#8635;</button>';box.querySelector('.cth-wre').onclick=function(){box.classList.remove('cth-wvd');box.innerHTML=v;var nv=box.querySelector('video');if(nv){nv.play().catch(function(){});if(v===kin)attn(nv,fin)}};var f=m.querySelector('.cth-wf');if(f){f.classList.add('cth-wpl');setTimeout(function(){f.classList.remove('cth-wpl')},3000)}return}
   needQr(function(){box.classList.add('cth-wvd');box.innerHTML='<div class="cth-wqr"><span>'+qrSvg(watchUrl(),3)+'</span><div><b>Your turn.</b><p>Scan to reply from your phone.</p><button type="button" class="cth-wre" aria-label="Watch again" title="Watch again">&#8635;</button></div></div>';
