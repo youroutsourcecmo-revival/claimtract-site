@@ -40,7 +40,7 @@
   '.ctcm .ls{border-top:1px solid rgba(127,127,127,.25);padding:10px 0}.ctcm .ls b{display:block;font-size:14px}.ctcm .ls small{display:block;font-size:13px;opacity:.8;margin:2px 0 6px}'+
   '.ctcm .tg{display:inline-block;font:700 12px Inter;border-radius:999px;padding:2px 8px;background:#2A2E35;color:#C9D1D6;margin-left:6px}'+
   '.ctcm .go{appearance:none;border:0;border-radius:10px;background:#F5A524;color:#111;font:700 14px Inter;min-height:40px;padding:0 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}'+
-  '.ctcm .cv{font-size:13px;opacity:.75;margin:8px 0 0}.ctcm .lt p{margin:8px 0;font-size:14px;line-height:1.5}.ctcm .lk{display:inline-flex;align-items:center;min-height:40px;color:#F5A524;font:600 14px Inter;text-decoration:none}.ctcm .ls .go{margin:6px 0 0}'+
+  '.ctcm .cv{font-size:13px;opacity:.75;margin:8px 0 0}.ctcm .ctlt p{margin:8px 0;font-size:14px;line-height:1.5}.ctcm .lk{display:inline-flex;align-items:center;min-height:40px;color:#F5A524;font:600 14px Inter;text-decoration:none}.ctcm .ls .go{margin:6px 0 0}'+
   '.ctcm label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:14px}.ctcm label input{width:22px;height:22px}'+
   '.ctcm .go[disabled]{opacity:.4;cursor:default}'+
   '.mtcr{position:relative;appearance:none;border:0;background:none;padding:0;width:26px;height:22px;display:flex;align-items:center;justify-content:center;color:var(--go,#F5A524);cursor:pointer;flex:none}'+
@@ -73,7 +73,7 @@
    var h='<h4>From the course<button type="button" aria-label="Close" data-x="1">&times;</button></h4>';
    if(!ids.length)h+='<p style="margin:0">Nothing in the course matches this yet.</p>';
    ids.forEach(function(id){var l=get(id);if(!l)return;
-    h+='<div class="ls" data-lid="'+l[0]+'"><b>'+esc(l[1])+(l[2]?'':'<span class="tg">Coming</span>')+'</b>'+(l[2]?'<button type="button" class="go" data-play="'+l[0]+'">&#9654; Play</button><div class="lt" data-lt="'+l[0]+'"><p style="opacity:.7">Loading the lesson...</p></div><a class="lk" href="/course/#'+l[0]+'" target="_blank" rel="noopener">Sources and full course &rsaquo;</a>':'<small>This lesson is not written yet.</small>')+'</div>'});
+    h+='<div class="ls" data-lid="'+l[0]+'"><b>'+esc(l[1])+(l[2]?'':'<span class="tg">Coming</span>')+'</b>'+(l[2]?'<button type="button" class="go" data-play="'+l[0]+'">&#9654; Play</button><div class="ctlt" data-lt="'+l[0]+'"><p style="opacity:.7">Loading the lesson...</p></div><a class="lk" href="/course/#'+l[0]+'" target="_blank" rel="noopener">Sources and full course &rsaquo;</a>':'<small>This lesson is not written yet.</small>')+'</div>'});
    h+='<p class="cv">Directional only. Not 100%. Check it yourself. Your license is on the line.</p>';b.innerHTML=h;fill(b)}
   b.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});draw()}
  document.addEventListener('click',function(e){
