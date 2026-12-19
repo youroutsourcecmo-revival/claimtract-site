@@ -76,7 +76,7 @@
     var h = '<div class="ltc"><div class="lth"><button class="ltb" data-ltback aria-label="Back to Live now">&#8249;</button><span class="lta"' + (c.k ? ' style="background:' + c.k + '"' : '') + '>' + esc((c.name || '?').charAt(0)) + '<i></i></span><div><b>' + esc(c.name) + '</b><small>' + esc([c.town, c.topic].filter(Boolean).join(' · ') || 'On your website now') + (c.sample ? ' · Sample' : '') + '</small></div>' + (c.binder ? '<button class="ltbn" data-ltbinder aria-label="Open ' + esc(String(c.name).split(' ')[0]) + '\'s claim binder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Binder</button>' : '') + '</div><div class="ltm" id="ltm">';
     c.msgs.forEach(function (m) {
       if (m[0] === 'n') h += m[2] === 'binder' ? '<button class="ltnote ltnb" data-ltbinder>' + esc(m[1]) + ' &#8250;</button>' : '<div class="ltnote' + (m[2] === 'appt' ? ' ltna' : '') + '">' + esc(m[1]) + '</div>';
-      else if (m[0] === 'times') h += '<div class="ltr ' + (m[4] ? 'a' : 'me') + '">' + (m[4] ? AAV : '') + '<div class="ltbub"><b class="ltth">' + (m[4] ? 'Esther sent new ' : '') + (cad().win ? 'Windows' : 'Times') + ' for ' + esc(String(c.name).split(' ')[0]) + ' to choose</b><span class="ltpl">' + m[1].map(function (x) { return '<i' + (m[3] && m[3].date === x.date && m[3].time === x.time ? ' class="on"' : '') + '>' + esc(slotLbl(x)) + '</i>'; }).join('') + '</span></div></div>';
+      else if (m[0] === 'times') h += '<div class="ltr ' + (m[4] ? 'a' : 'me') + '">' + (m[4] ? AAV : '') + '<div class="ltbub"><b class="ltth">' + (m[4] ? 'Your assistant offered ' + (cad().win ? 'windows' : 'times') + ' to ' + esc(String(c.name).split(' ')[0]) : (cad().win ? 'Windows' : 'Times') + ' for ' + esc(String(c.name).split(' ')[0]) + ' to choose') + '</b><span class="ltpl">' + m[1].map(function (x) { return '<i' + (m[3] && m[3].date === x.date && m[3].time === x.time ? ' class="on"' : '') + '>' + esc(slotLbl(x)) + '</i>'; }).join('') + '</span></div></div>';
       else if (m[0] === 'p') h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltph">' + (m[2] && m[2].length ? m[2].map(function (u) { return '<img src="' + esc(u) + '" alt="Photo she sent" loading="lazy">'; }).join('') : '<i></i><i></i>') + '</span>' + esc(m[1]) + '</div></div>';
       else h += '<div class="ltr ' + m[0] + '">' + (m[0] === 'a' ? AAV : m[0] === 'h' ? hav(c) : '') + '<div class="ltbub">' + (m[0] === 'a' ? '<small>' + esc(c.asst || 'Your assistant') + '</small>' : '') + esc(m[1]) + '</div></div>';
     });
@@ -97,7 +97,7 @@
 
   /* open Messages on the Live now tab, optionally with one conversation open */
   function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { push: function (i, m) { var c = sconv(i); c.msgs.push(m); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', 'Confirmed: ' + sl.long]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these work']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
+  window.ctLiveTab = { push: function (i, m) { var c = sconv(i); c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', 'Confirmed: ' + sl.long]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these work']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
 
   /* ---------- pick-three scheduling (Ezekiel Dec 19) ----------
      The calendar icon in the Live thread opens a small picker: a week strip, time chips, up to three picks, one Send times.
@@ -143,7 +143,7 @@
     var slots = c.pick.sel.slice().sort().map(function (k) { var a = k.split('|'); return mkSlot(a[0], +a[1].slice(0, 2), a[2] ? +a[2].slice(0, 2) : 0); });
     c.pick = null; var first = String(c.name).split(' ')[0];
     if (!c.sample) { say('I can come out ' + slots.map(function (x) { return x.label; }).join(', ') + '. Reply with the one that works.'); return; }
-    c.msgs.push(['times', slots, 'wait']); paint();
+    c.msgs.push(['times', slots, 'wait']); c.msgs.push(['n', 'Sent. Your assistant has it from here.']); paint();
     var ok = false; if (window.ctLiveTimes) { try { ok = window.ctLiveTimes(slots, c.id, '', !!cad().win); } catch (e) {} }
     if (!ok) offerSim(c, slots);
   }
@@ -160,6 +160,7 @@
       c.appt = JSON.parse(JSON.stringify(a)); c.qVisit = 1; c.binder = r.id || c.binder; c.draft = '';
       c.msgs.push(['n', 'Appointment set · ' + a.label, 'appt']); c.msgs.push(['n', 'Claim binder issued to ' + first, 'binder']);
       toast('Appointment set', first + ' is in Clients now, with a claim binder.'); paint(); arriveLater(3500);
+      var bl = slot.label.replace(' ', ', '); try { if (window.ctLiveBooked) window.ctLiveBooked(c.id, first, bl); } catch (e) {} if (openId !== c.id) drop(first + ' is booked: ' + bl, 'Tap to see', c.id);
     });
   }
   /* the homeowner says none of these. The adjuster may have put the phone away, so Esther does not wait on him: she offers the next three open windows, then a call or text. */
@@ -168,16 +169,45 @@
     if (t) { t[2] = 'none'; c.refused = (c.refused || []).concat(t[1].map(function (x) { return x.date + '|' + x.time; })); }
     var nx = c.autoSent ? [] : nextOpen(c, 3);
     if (nx.length) {
-      c.autoSent = 1; c.msgs.push(['n', first + ' needed other times. Esther sent ' + nx.length + ' new ' + kind + '.']); c.msgs.push(['times', nx, 'wait', null, 'esther']);
+      c.autoSent = 1; c.msgs.push(['n', first + ' needed other times. Your assistant sent ' + nx.length + ' new ' + kind + '.']); c.msgs.push(['times', nx, 'wait', null, 'esther']);
       var ok = false; if (window.ctLiveTimes) { try { ok = window.ctLiveTimes(nx, c.id, 'esther', !!o.win); } catch (e) {} }
       if (!ok) offerSim(c, nx);
-      if (openId !== c.id) drop(first + ' needed other times', 'Esther sent ' + nx.length + ' new ' + kind + '. Tap to change.', c.id);
+      if (openId !== c.id) drop(first + ' needed other times', 'Your assistant sent ' + nx.length + ' new ' + kind + '. Tap to change.', c.id);
+    } else if (c.negot) {
+      say2(c, 'No problem. Tell me another day or time and I will check.');
     } else {
-      c.msgs.push(['n', first + ' could not do those either. Esther will have you call or text to confirm a time.']);
-      if (window.ctLiveCall) { try { window.ctLiveCall(c.id); } catch (e) {} }
-      if (openId !== c.id) drop(first + ' needs a call or text', 'None of the windows worked. Tap to open.', c.id);
+      c.negot = 1; c.msgs.push(['n', 'Your assistant is lining up a time with ' + first + '.']);
+      var ok2 = false; if (window.ctLiveCall) { try { ok2 = window.ctLiveCall(c.id); } catch (e) {} }
+      if (!ok2) setTimeout(function () { c.msgs.push(['h', 'Thursday afternoon?']); negot(c, 'Thursday afternoon?'); paint(); }, 2400);
+      if (openId !== c.id) drop('Your assistant is lining up a time', first + ' needed other times. Nothing for you to do.', c.id);
     }
     paint();
+  }
+  var DNL = { sun: 0, sunday: 0, mon: 1, monday: 1, tue: 2, tues: 2, tuesday: 2, wed: 3, wednesday: 3, thu: 4, thur: 4, thurs: 4, thursday: 4, fri: 5, friday: 5, sat: 6, saturday: 6 };
+  var DFULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function listTxt(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1]; }
+  function say2(c, text, slots) {
+    var ok = false; if (window.ctLiveEsther) { try { ok = window.ctLiveEsther(text, slots || [], c.id, !!cad().win); } catch (e) {} }
+    if (slots && slots.length) { c.msgs.push(['times', slots, 'wait', null, 'esther']); if (!ok) offerSim(c, slots); }
+    return ok;
+  }
+  /* the assistant negotiates the time in plain chat from the open windows (sample: simple keyword matching) */
+  function negot(c, text) {
+    var q = String(text || '').toLowerCase(), o = cad(), W = wins(o), first = String(c.name).split(' ')[0], ref = c.refused || [];
+    var dm = /\b(monday|mon|tuesday|tues|tue|wednesday|wed|thursday|thurs|thur|thu|friday|fri|saturday|sat|sunday|sun)\b/.exec(q), dow = dm ? DNL[dm[1]] : -1, wk = /weekend/.test(q), tom = /tomorrow/.test(q), nxt = /next week/.test(q), am = /morning/.test(q), pm = /afternoon|evening|after lunch/.test(q);
+    var x = new Date(), out = [], offDay = false, mon0 = new Date(x.getFullYear(), x.getMonth(), x.getDate() + ((8 - x.getDay()) % 7 || 7));
+    for (var i = 1; i <= 28 && out.length < 3; i++) {
+      var y = new Date(x.getFullYear(), x.getMonth(), x.getDate() + i), dd = y.getDay();
+      if (dow >= 0 && dd !== dow) continue; if (wk && dd !== 6 && dd !== 0) continue; if (tom && i !== 1) continue; if (nxt && y < mon0) continue;
+      if (o.days.indexOf(dd) < 0) { if (dow >= 0 || wk || tom) offDay = true; continue; }
+      var d = iso(y);
+      W.forEach(function (w) { if (out.length >= 3) return; if (am && w[0] >= 12) return; if (pm && w[0] < 12) return; if (isBusy(d, w[0]) || ref.indexOf(d + '|' + t2(w[0])) >= 0) return; out.push(mkSlot(d, w[0], w[1])); });
+      if (out.length && (dow >= 0 || tom)) break;
+    }
+    if (!out.length) { out = nextOpen(c, 3); say2(c, (offDay ? 'Sample is not out on those days. ' : 'Nothing is open then. ') + 'Here is what is open: ' + listTxt(out.map(function (z) { return z.label; })) + '.', out); return; }
+    var same = out.every(function (z) { return z.date === out[0].date; });
+    var line = same ? DFULL[pd(out[0].date).getDay()] + ' I have ' + listTxt(out.map(function (z) { return chipLbl(+z.time.slice(0, 2), slotEnd(z)); })) + '.' : 'Here is what is open: ' + listTxt(out.map(function (z) { return z.label; })) + '.';
+    say2(c, line + ' Which one works?', out);
   }
   /* drop-down banner inside the app: new person, new times, tap to open that thread */
   function drop(a, b, id, arrow) {

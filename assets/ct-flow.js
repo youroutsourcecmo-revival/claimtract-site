@@ -53,13 +53,22 @@ function unlock(){lock.classList.add('fl-off')}function relock(){lock.classList.
 function later(f,ms){st.timers.push(setTimeout(f,ms))}
 function openLive(i){var w=aw();try{w.ctLiveTab.open(i<0?null:'s'+i)}catch(e){try{w.__ct.go('messages')}catch(x){}}}
 function mkConv(msgs,name,topic,cb){var n=0;(function tryit(){var w=aw();if(w&&w.__lcPool&&w.__lcS&&w.ctLiveTab){var P=w.__lcPool;
-  P.push({n:name,c:'Jacksonville',t:topic,s:'Sent 2 photos',k:'#E07A1F',asst:'Esther',m:msgs});var i=P.length-1;try{w.__lcS.rows.unshift({i:i,a:0})}catch(e){}
-  w.ctLiveSay=function(t,cid){if(cid&&cid!=='s'+i)return;try{fc.contentWindow.postMessage({ctflow:'adjuster',text:t},location.origin)}catch(e){}};w.ctLiveTimes=function(sl,cid,by,win){if(cid&&cid!=='s'+i)return false;try{fc.contentWindow.postMessage({ctflow:'times',slots:sl,by:by||'',win:!!win},location.origin)}catch(e){}return true};w.ctLiveCall=function(cid){if(cid==='s'+i)try{fc.contentWindow.postMessage({ctflow:'callme'},location.origin)}catch(e){}};cb(i);return}
+  P.push({n:name,c:'Jacksonville',t:topic,s:'Sent 2 photos',k:'#E07A1F',asst:'Your assistant',m:msgs});var i=P.length-1;try{w.__lcS.rows.unshift({i:i,a:0})}catch(e){}
+  w.ctLiveSay=function(t,cid){if(cid&&cid!=='s'+i)return;try{fc.contentWindow.postMessage({ctflow:'adjuster',text:t},location.origin)}catch(e){}};w.ctLiveTimes=function(sl,cid,by,win){if(cid&&cid!=='s'+i)return false;try{fc.contentWindow.postMessage({ctflow:'times',slots:sl,by:by||'',win:!!win},location.origin)}catch(e){}autoOn(by?2:1);return true};w.ctLiveCall=function(cid){if(cid!=='s'+i)return false;try{fc.contentWindow.postMessage({ctflow:'callme'},location.origin)}catch(e){}autoOn(3);return true};w.ctLiveEsther=function(t,sl,cid,win){if(cid!=='s'+i)return false;try{fc.contentWindow.postMessage({ctflow:'esther',text:t,slots:sl,win:!!win},location.origin)}catch(e){}if(sl&&sl.length)autoOn(4);return true};w.ctLiveBooked=function(cid,nm,bl){if(cid!=='s'+i)return;st.autoStep=-1;notify(nm+' is booked: '+bl,'Tap to see','',null,function(){openLive(i)})};cb(i);return}
   if(++n<50)setTimeout(tryit,200)})()}
-function reset(){st.timers.forEach(clearTimeout);st.timers=[];st.n=0;st.arr=0;st.idx=-1;st.buf=[];st.label='';st.mk=0;nl.innerHTML='<p class="fl-wt" id="flW">Waiting for someone to watch your video.</p>';relock();loadedA=false;fc.src='about:blank';fa.src='about:blank';load()}
+/* the run plays itself after Send times: the sample homeowner taps None once, then negotiates by typing, then picks. A visitor who taps or types on the card takes over. */
+st.autoStep=0;st.exp=0;st.at=[];
+function autoStop(){st.autoStep=-1;st.at.forEach(clearTimeout);st.at=[]}
+function autoOp(op,text,ms){st.at.push(setTimeout(function(){if(st.autoStep<0)return;st.exp++;try{fc.contentWindow.postMessage({ctflow:'auto',op:op,text:text||''},location.origin)}catch(e){}},ms))}
+function autoOn(k){if(st.autoStep<0)return;if(k===1&&st.autoStep===0){st.autoStep=1;autoOp('none','',3800)}
+ else if(k===2&&st.autoStep===1){st.autoStep=2;autoOp('none','',4200)}
+ else if(k===3&&st.autoStep===2){st.autoStep=3;autoOp('say','Thursday afternoon?',4600)}
+ else if(k===4&&st.autoStep===3){st.autoStep=4;autoOp('tap','',3800)}}
+function reset(){st.autoStep=0;st.exp=0;(st.at||[]).forEach(clearTimeout);st.at=[];st.timers.forEach(clearTimeout);st.timers=[];st.n=0;st.arr=0;st.idx=-1;st.buf=[];st.label='';st.mk=0;nl.innerHTML='<p class="fl-wt" id="flW">Waiting for someone to watch your video.</p>';relock();loadedA=false;fc.src='about:blank';fa.src='about:blank';load()}
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.ctflow)return;var m=e.data;
  if(m.ctflow==='play'){adv(0)}
  if(m.ctflow==='play'&&st.n<1){st.n=1;notify('Someone is watching','Your Attention Homeowner video is playing.','',null,function(){openLive(-1)})}
+ if((m.ctflow==='time')||(m.ctflow==='chat'&&m.role==='h')){if(st.exp>0)st.exp--;else if(st.autoStep>0)autoStop()}
  if(m.ctflow==='pick'){adv(1)}
  if(m.ctflow==='pick'&&st.n<2){st.n=2;st.label=String(m.label||'a box');notify('Someone chose a box',st.label,'',null,function(){openLive(-1)})}
  var w=aw();
