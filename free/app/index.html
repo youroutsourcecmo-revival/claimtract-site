@@ -711,7 +711,7 @@ function labOpen(){var o=document.createElement('div');o.className='ssh';var pro
  o.innerHTML='<div class="b"><i class="g"></i><button class="ssx" aria-label="Close">&times;</button><b class="t">The Founders Lab </b>'+
  '<p>The Lab opens as founders join. Sign up and you help shape the first tool built to get us found.</p>'+
  '<style>.labg{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.labg .go2{height:40px;width:100%;margin:0;font:800 14px Inter,system-ui,sans-serif;border-radius:10px;padding:0 8px;white-space:nowrap}.labg .go2.full{grid-column:1/3}</style>'+
- (pro?'<div class="labg"><button class="go2 rm" data-labgo="roadmap">See the roadmap &rsaquo;</button><button class="go2 sx" data-labgo="idea">I have an idea</button><button class="go2 sx" data-labgo="talk">Talk to Alex</button><button class="go2" data-labgo="course">Field Guide</button><button class="go2 full" data-labgo="in">I\'m in for the next lab</button></div>':
+ (pro?'<div class="labg"><button class="go2 rm" data-labgo="roadmap">See the roadmap &rsaquo;</button><button class="go2 sx" data-labgo="idea">I have an idea</button><button class="go2 sx" data-labgo="talk">Talk to the founder</button><button class="go2" data-labgo="course">Field Guide</button><button class="go2 full" data-labgo="in">I\'m in for the next lab</button></div>':
  '<div class="labg"><button class="go2 rm full" data-labgo="roadmap">See the roadmap &rsaquo;</button></div><button class="go" data-walk="1">Let Sophia show you</button>')+'</div>';
  (document.getElementById('app')||document.body).appendChild(o);requestAnimationFrame(function(){o.classList.add('in')});founderClip(o,1);
  function cl(){o.classList.remove('in');setTimeout(function(){o.remove()},250)}
