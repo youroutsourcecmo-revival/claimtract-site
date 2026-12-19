@@ -140,11 +140,16 @@
   function nLv(k) { if (FORCE) return FORCE; var o = null; try { o = nsw().lv; } catch (e) {} return (o && o[k]) || NLV[k] || 'b'; }
   /* blue that nobody opens comes back gold after his timer (default 15 min). Visitor counts do not escalate. */
   var SEEN = {}, ESC = {};
-  function seen(key) { if (key) SEEN[key] = 1; }
+  /* several screens, one account: opening on one clears it on every screen, and the blue-to-gold timer runs once (the screen that saw it first owns it) */
+  var BC = null; try { if (window.BroadcastChannel) BC = new BroadcastChannel('ct_live_screens'); } catch (e) {}
+  function clearKey(key) { SEEN[key] = 1; try { var b = document.getElementById('ltdrop'); if (b && b.getAttribute('data-k') === key) b.remove(); } catch (e) {} }
+  function seen(key, fromOther) { if (!key) return; clearKey(key); if (!fromOther && BC) { try { BC.postMessage({ t: 'seen', k: key }); } catch (e) {} } }
+  if (BC) BC.onmessage = function (e) { var m = e.data || {}; if (m.t === 'seen') clearKey(m.k); else if (m.t === 'gold' && !SEEN[m.k]) { ESC[m.k] = 1; FORCE = 'g'; try { drop(m.a, m.b, m.id, 0, m.kind, m.who, 2); } finally { FORCE = null; } } else if (m.t === 'own') ESC[m.k] = 1; };
   function escAfter() { var o = nsw(); return (o.t || 15) * 60000; }
   function escalate(a, b, id, kind, who, ms) {
     var key = id || kind; if (!key || SEEN[key] || ESC[key] || /^(watch|box|typing|arrive)$/.test(kind)) return; ESC[key] = 1;
-    setTimeout(function () { if (SEEN[key]) return; FORCE = 'g'; try { drop(a, b, id, 0, kind, who, 2); } finally { FORCE = null; } }, ms || escAfter());
+    if (BC) { try { BC.postMessage({ t: 'own', k: key }); } catch (e) {} }
+    setTimeout(function () { if (SEEN[key]) return; if (BC) { try { BC.postMessage({ t: 'gold', k: key, a: a, b: b, id: id, kind: kind, who: who }); } catch (e) {} } FORCE = 'g'; try { drop(a, b, id, 0, kind, who, 2); } finally { FORCE = null; } }, ms || escAfter());
   }
   function snd(lv) {
     if (lv === 'b') return;
@@ -298,7 +303,7 @@
   /* prospects: the binder is saved on the phone. They stay prospects through photos, time and the booking until the adjuster decides. */
   var PRO = {};
   function isPro(id) { var q = PRO[id]; return !!(q && !q.cl && !q.gone); }
-  function proChip(id) { var c = D[id], p = PPL[id]; if (c && c.appt) return 'Booked'; return p && SCHIP[p.s] && p.o >= 4 ? SCHIP[p.s] : 'Binder saved'; }
+  function proChip(id) { var c = D[id], p = PPL[id]; if (PRO[id] && PRO[id].vis) return 'Visited'; if (c && c.appt) return 'Booked'; return p && SCHIP[p.s] && p.o >= 4 ? SCHIP[p.s] : 'Binder saved'; }
   function proList(arch) { return Object.keys(PRO).filter(function (id) { var q = PRO[id]; return !q.cl && !q.gone && !!q.arch === !!arch && D[id]; }); }
   function proCount() { return proList(0).length; }
   function proRows(arch) {
@@ -328,13 +333,14 @@
     var sh = document.createElement('div'); sh.id = 'ltcad'; sh.className = 'ltcad'; document.body.appendChild(sh); var f = String(c.name).split(' ')[0];
     var ck = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
     var h = '<div class="ltcb"><div class="ltcbh">' + (step ? '<button type="button" class="ltbk" data-pmx="m" aria-label="Back">&#8249; Back</button>' : '') + '<b>' + (step === 'fit' ? 'Not a fit' : step === 'del' ? 'Delete ' + esc(f) + '?' : esc(c.name)) + '</b>' + (step ? '' : '<button type="button" data-cadx aria-label="Close">&#215;</button>') + '</div><div class="ltnl">';
-    if (!step) h += '<button type="button" class="ltnr" data-pmx="take"><b class="ltdot lv-g"></b><span style="flex:1">Take the case</span><span>&#8250;</span></button><button type="button" class="ltnr" data-pmx="fit"><b class="ltdot lv-b"></b><span style="flex:1">Not a fit</span><span>&#8250;</span></button>';
+    if (!step) h += '<button type="button" class="ltnr" data-pmx="vis"><b class="ltdot lv-w"></b><span style="flex:1">Mark visited</span><span>&#8250;</span></button><button type="button" class="ltnr" data-pmx="take"><b class="ltdot lv-g"></b><span style="flex:1">Take the case</span><span>&#8250;</span></button><button type="button" class="ltnr" data-pmx="fit"><b class="ltdot lv-b"></b><span style="flex:1">Not a fit</span><span>&#8250;</span></button>';
     if (step === 'fit') h += '<button type="button" class="ltnr" data-pmx="arch"><b class="ltdot lv-b"></b><span style="flex:1">Archive<br><small>Hidden from lists. Kept.</small></span><span>&#8250;</span></button><button type="button" class="ltnr" data-pmx="del"><b class="ltdot lv-g"></b><span style="flex:1">Delete</span><span>&#8250;</span></button>';
     if (step === 'del') h += '<p class="mse" style="margin:8px 0">This removes ' + esc(f) + ' for good. It cannot be undone.</p><button type="button" class="ltgo" data-pmx="delyes">Delete for good</button><button type="button" class="ltgo" style="background:transparent;color:inherit;border:1px solid currentColor" data-pmx="m">Cancel</button>';
     sh.innerHTML = h + '</div></div>';
     sh.onclick = function (e) { e.stopPropagation(); var t = e.target, x = t.closest('[data-pmx]');
       if (t === sh || t.closest('[data-cadx]')) { sh.remove(); return; } if (!x) return; var a = x.getAttribute('data-pmx'); sh.remove();
       if (a === 'm') return proMenu(id); if (a === 'fit') return proMenu(id, 'fit'); if (a === 'del') return proMenu(id, 'del'); if (a === 'take') return takeCase(id);
+      if (a === 'vis') { PRO[id].vis = 1; toast('Visited', f + ' is marked visited.'); paint(); try { window.__ctMsg.refresh(); } catch (e) {} return; }
       if (a === 'arch') { PRO[id].arch = 1; toast('Archived', f + ' is hidden from your lists.'); }
       if (a === 'delyes') { PRO[id].gone = 1; toast('Deleted', f + ' is gone.'); }
       openId = null; if (window.__ctMsg) window.__ctMsg.filter('people'); paint(); };
@@ -388,7 +394,7 @@
         clearTimeout(d._rm); d._rm = dkOff(d); trayAdd(ttl, bd, id, lv, n, grp ? K : a + '|' + b); return d;
       }
       if (old) old.remove();
-      d = document.createElement('button'); d.type = 'button'; d.id = 'ltdrop'; d.className = 'ltdrop lv-' + lv; if (g) d.setAttribute('data-g', K);
+      d = document.createElement('button'); d.type = 'button'; d.id = 'ltdrop'; d.setAttribute('data-k', id || kind || ''); d.className = 'ltdrop lv-' + lv; if (g) d.setAttribute('data-g', K);
       d.innerHTML = '<img src="/assets/app-192.png" alt=""><span><b>' + esc(ttl) + '</b><em>' + esc(bd) + '</em></span>' + (arrow ? '<svg class="ltarr" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 17h-8v11H11V17H3z" fill="#E11D2E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>' : '') + (grp ? '<s class="ltbdg">' + n + '</s>' : '');
       d.onclick = function (e) { e.stopPropagation(); if (g && stage(K).n > 1) { d.remove(); grpSheet(K); return; } d.remove(); if (id) openLive(id); };
       document.body.appendChild(d); setTimeout(function () { d.classList.add('on'); }, 30); d._rm = dkOff(d); trayAdd(ttl, bd, id, lv, n, grp ? K : a + '|' + b);
