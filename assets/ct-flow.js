@@ -74,7 +74,7 @@ function autoOn(k){if(st.autoStep<0)return;if(k===1&&st.autoStep===0){st.autoSte
  else if(k===2&&st.autoStep===1){st.autoStep=2;autoOp('none','',4200)}
  else if(k===3&&st.autoStep===2){st.autoStep=3;autoOp('say','Thursday afternoon?',4600)}
  else if(k===4&&st.autoStep===3){st.autoStep=4;autoOp('tap','',3800)}}
-function reset(){st.autoStep=0;st.exp=0;(st.at||[]).forEach(clearTimeout);st.at=[];st.timers.forEach(clearTimeout);st.timers=[];st.n=0;st.arr=0;st.idx=-1;st.buf=[];st.label='';st.mk=0;nl.innerHTML='<p class="fl-wt" id="flW">Waiting for someone to watch your video.</p>';relock();loadedA=false;fc.src='about:blank';fa.src='about:blank';load()}
+function reset(){try{localStorage.removeItem("ct_attn_seen")}catch(e){}try{sessionStorage.removeItem("ct_attn_seen")}catch(e){}st.autoStep=0;st.exp=0;(st.at||[]).forEach(clearTimeout);st.at=[];st.timers.forEach(clearTimeout);st.timers=[];st.n=0;st.arr=0;st.idx=-1;st.buf=[];st.label='';st.mk=0;nl.innerHTML='<p class="fl-wt" id="flW">Waiting for someone to watch your video.</p>';relock();loadedA=false;fc.src='about:blank';fa.src='about:blank';load()}
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.ctflow)return;var m=e.data;
  if(m.ctflow==='play'){adv(0)}
  if(m.ctflow==='play'&&st.n<1){st.n=1;notify('Someone is watching','Your Attention Homeowner video is playing.','',null,function(){openLive(-1)},'watch')}
