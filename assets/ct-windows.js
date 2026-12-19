@@ -47,6 +47,7 @@ function openThreadWin(id){
  var box=document.createElement('div');box.className='ctthw';box.appendChild(f);document.body.appendChild(box);
  var w=mkWin(box,'thread',(window.__ctMsg&&window.__ctMsg.name&&window.__ctMsg.name())||'Conversation',function(){box.remove();drop(w);delete TH[id]},null,null);TH[id]=w;
  f.src=location.pathname.replace(/[^\/]*$/,'')+'?stage=1&b=1213s';
+ var iv=setInterval(function(){if(!document.body.contains(box)){clearInterval(iv);return}try{var c=f.contentWindow;if(c&&c.__ct&&c.__ct.cur&&c.__ct.cur()==='home'&&c.__ctMsg&&c.__ctMsg.openThread)c.__ctMsg.openThread(id)}catch(e){}},900);
  var n=0;(function ready(){var c=f.contentWindow;try{if(c&&c.__ct&&c.__ct.cur&&c.__ct.cur()&&c.__ctMsg){c.__ctMsg.openThread(id);try{var nm=c.__ctMsg.name&&c.__ctMsg.name();if(nm)w.h.querySelector('b').textContent=nm}catch(e){}return}}catch(e){}if(n++<80)setTimeout(ready,250)})()}
 function hook(){var M=window.__ctMsg;if(!M||!M.openThread||M.openThread._cw)return;var o=M.openThread,g=function(id){if(on()&&Date.now()-tapT<2500&&id){openThreadWin(id);return}return o.apply(this,arguments)};g._cw=1;M.openThread=g}
 setInterval(hook,700);
