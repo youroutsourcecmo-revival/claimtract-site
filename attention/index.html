@@ -59,7 +59,7 @@ const v=document.getElementById('v'),cap=document.getElementById('cap'),list=doc
  play=document.getElementById('play'),bar=document.getElementById('bar'),vwrap=document.getElementById('vwrap');
 let rows={},lastT=0,curKey='';
 const msg=document.getElementById('msg');
-v.src='/assets/toon/owed-v7.mp4';
+v.src='/assets/toon/owed-v8.mp4';
 v.addEventListener('loadeddata',()=>{msg.style.display='none'});
 v.addEventListener('error',()=>{msg.style.display='block';msg.textContent='Video error '+(v.error?v.error.code:'?')+(v.error&&v.error.message?': '+v.error.message:'')});
 function rowEl(i,animNew){
