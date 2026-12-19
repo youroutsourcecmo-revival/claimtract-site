@@ -1,0 +1,29 @@
+/* Sample Adjuster back office only (Dec 19): the app fills the window like a phone's Chrome (Full, the default); a small switch on desktop screens flips to the phone-frame view and back. Choice remembered; ?view=phone / ?view=full for links. Never loaded for real adjusters or homeowner pages. */
+(function(){
+if(!/^\/backoffice\/sampleadjuster/.test(location.pathname))return;
+var H=document.documentElement,K='ct_sa_view',v='full';
+try{var q=new URLSearchParams(location.search).get('view');if(q==='phone'||q==='full'){v=q;try{localStorage.setItem(K,q)}catch(e){}}else{var s=localStorage.getItem(K);if(s==='phone'||s==='full')v=s}}catch(e){}
+function apply(){H.classList.toggle('ctfull',v==='full');H.classList.toggle('ctframe',v==='phone');var b=document.querySelectorAll('#ctview button');for(var i=0;i<b.length;i++){var on=b[i].getAttribute('data-v')===v;b[i].setAttribute('aria-pressed',on?'true':'false')}}
+H.classList.add('ctfull');
+var st=document.createElement('style');
+st.textContent='#ctview{display:none}'+
+'@media (min-width:760px){'+
+'html.ctfull #deskx,html.ctfull #ctnt,html.ctfull .dlv-qr,html.ctfull .sb{display:none!important}'+
+'html.ctfull.ctdt body #app.app{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;transform:none!important;zoom:1!important;border-radius:0!important;box-shadow:none!important;transition:none!important}'+
+'html.ctfull,html.ctfull body{background:#fff!important}'+
+'#ctview{display:flex;flex-direction:column;position:fixed;right:4px;top:40%;z-index:60;width:44px;border-radius:14px;background:rgba(20,22,26,.92);border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 20px rgba(0,0,0,.35);overflow:hidden}'+
+'#ctview button{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;border:0;background:transparent;color:#C9CDD3;cursor:pointer;display:grid;place-items:center}'+
+'#ctview button+button{border-top:1px solid rgba(255,255,255,.14)}'+
+'#ctview button[aria-pressed=true]{background:#F5A524;color:#111}'+
+'#ctview button:focus-visible{outline:2px solid #fff;outline-offset:-3px}'+
+'#ctview svg{width:22px;height:22px;display:block}'+
+'}'+
+'@media (min-width:760px) and (max-width:1099px){html.ctframe.ctdt body #app.app{right:56px!important}}';
+document.head.appendChild(st);
+function mk(){if(document.getElementById('ctview'))return;var d=document.createElement('div');d.id='ctview';d.setAttribute('role','group');d.setAttribute('aria-label','Phone view');
+d.innerHTML='<button type="button" data-v="full" aria-label="Phone view: Full" title="Phone view: Full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/></svg></button><button type="button" data-v="phone" aria-label="Phone view: Phone frame" title="Phone view: Phone frame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button>';
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();v=b.getAttribute('data-v');try{localStorage.setItem(K,v)}catch(x){}apply()});
+document.body.appendChild(d);apply()}
+apply();
+if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk);
+})();
