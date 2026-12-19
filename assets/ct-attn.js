@@ -19,7 +19,7 @@ document.head.appendChild(s)}
 function mount(m,lp){
  css();var box=m.querySelector('.cth-wv');if(!box||!lp)return;var v=box.querySelector('video');if(!v||!/owed-v\d/.test(v.currentSrc||v.src||''))return;
  if(m.querySelector('.cta-list'))return;
- var lv=m.querySelector('.cth-lv');if(lv){lv.classList.add('cta-lvbar');var lt=(window.licTxtCT&&window.licTxtCT())||lv.getAttribute('title')||'';lv.childNodes.forEach(function(n){if(n.nodeType===3)n.nodeValue=(lt?lt+' verified by ClaimTract':'License verified by ClaimTract')});box.parentNode.insertBefore(lv,box)}
+ var lv=m.querySelector('.cth-lv');if(lv){lv.classList.add('cta-lvbar');var lt=(window.licTxtCT&&window.licTxtCT())||lv.getAttribute('title')||'';lv.childNodes.forEach(function(n){if(n.nodeType===3){var L=(lt?lt+' verified by ClaimTract':'License verified by ClaimTract'),S=(lt?lt.replace(/^(FL) License /,'$1 ')+' verified':'License verified'),h=document.createElement('span');h.className='l1';h.textContent=L;var g=document.createElement('span');g.className='l2';g.textContent=S;n.parentNode.insertBefore(h,n);n.parentNode.insertBefore(g,n);n.parentNode.removeChild(n)}});box.parentNode.insertBefore(lv,box)}
  var cap=document.createElement('div');cap.className='cta-cap';cap.style.display='none';box.appendChild(cap);
  var ul=document.createElement('ul');ul.className='cta-list';ul.setAttribute('aria-label','Check what sounds like you');lp.insertAdjacentElement('afterend',ul);
  var rows={},cur='',last=0,alive=true;
