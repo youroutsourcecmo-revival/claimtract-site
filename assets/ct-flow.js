@@ -108,7 +108,15 @@ function imagine(){try{if(sessionStorage.getItem('ct_flow_imagine'))return;sessi
   var p=t.querySelector('p'),i=0,tm=0,au=null;function close(){clearTimeout(tm);try{au&&au.pause()}catch(e){}t.classList.remove('in');setTimeout(function(){t.remove()},320)}
   t.querySelector('.fl-x').onclick=close;
   function step(ms){if(!t.isConnected)return;p.textContent=IMG_LINE.slice(0,i+1).join(' ');i++;tm=setTimeout(i<IMG_LINE.length?function(){step(ms)}:close,i<IMG_LINE.length?ms:9000)}
-  if(has){au=new Audio('/assets/alex/imagine.mp3?v=1');au.onloadedmetadata=function(){step(Math.max(1500,au.duration*1000/IMG_LINE.length))};au.play().catch(function(){});if(au.readyState>=1&&!i)step(Math.max(1500,au.duration*1000/IMG_LINE.length))}
+  function ts(x){var m=/(?:(\d+):)?(\d+):(\d+)[.,](\d+)/.exec(x);return m?(+(m[1]||0))*3600+(+m[2])*60+(+m[3])+(+('0.'+m[4])):0}
+  function cues(txt){var out=[];String(txt||'').split(/\r?\n\r?\n/).forEach(function(bl){var m=/([\d:.,]+)\s*-->\s*([\d:.,]+)[^\n]*\n([\s\S]+)/.exec(bl);if(m)out.push({s:ts(m[1]),e:ts(m[2]),t:m[3].replace(/\s*\n\s*/g,' ').trim()})});return out}
+  if(has){fetch('/assets/alex/imagine.vtt').then(function(r){return r.ok?r.text():''}).catch(function(){return ''}).then(function(v){
+   var cs=cues(v);au=new Audio('/assets/alex/imagine.mp3?v=1');
+   if(cs.length){var k=-1;function show(n){if(n===k||!t.isConnected)return;k=n;p.textContent=cs.slice(0,n+1).map(function(c){return c.t}).join(' ')}
+    au.ontimeupdate=function(){var c=au.currentTime,n=-1;cs.forEach(function(x,j){if(c>=x.s-0.05)n=j});if(n>=0)show(n)};
+    au.onended=function(){show(cs.length-1);tm=setTimeout(close,6000)};show(0)}
+   else{au.onloadedmetadata=function(){step(Math.max(1500,au.duration*1000/IMG_LINE.length))}}
+   au.play().catch(function(){if(!cs.length)step(2300);else{show(0);tm=setTimeout(close,9000)}})})}
   else step(2300)})}
 $('flO').onclick=unlock;$('flK').onclick=relock;$('flR').onclick=reset;
 $('flJ').onclick=function(){try{var v=fc.contentWindow.document.querySelector('.cth-wv video');if(v){v.currentTime=21;v.play()}}catch(e){}};
