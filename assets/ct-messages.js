@@ -73,13 +73,14 @@
   function view() {
     load();
     var all = list || [], live = all.filter(function (t) { return t.live && !(t._s && real()); });
-    var nP = all.filter(function (t) { return t.kind === 'lead' && t.unread; }).length, nC = all.filter(function (t) { return t.kind === 'client' && t.unread; }).length;
+    var nP = all.filter(function (t) { return t.kind === 'lead' && t.unread; }).length + (window.ctLiveTab && window.ctLiveTab.proCount ? window.ctLiveTab.proCount() : 0), nC = all.filter(function (t) { return t.kind === 'client' && t.unread; }).length;
     var h = '<div class="msq"><input id="msq" type="search" placeholder="Search names and words" value="' + esc(q) + '" autocomplete="off"></div>';
     h += '<div class="seg msf">' + [['all', 'All'], ['live', 'Live now' + (window.ctLiveTab && window.ctLiveTab.count() ? ' <em class="g">' + window.ctLiveTab.count() + '</em>' : '')], ['people', 'Prospects' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]].map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
     /* Dec 11: live conversations live here, in the Live now tab (ct-livetab.js). The old Live chat screen is gone. */
     if (filt === 'live' && window.ctLiveTab) return h + window.ctLiveTab.html();
     h += filterRow();
     var R = rows();
+    if (filt === 'people' && window.ctLiveTab && window.ctLiveTab.proRows && !real()) { var pr = window.ctLiveTab.proRows(0), an = window.ctLiveTab.proArchN(); if (pr || an) return h + '<div class="card msr">' + pr + '</div>' + (an ? '<div class="card msr" style="margin-top:10px"><div class="msi" data-ltarch="1" role="button"><div class="msb"><div><b>Archived</b><em class="mlat">' + an + '</em></div></div></div></div>' : '') + (R.length ? '<div class="card msr" style="margin-top:10px">' + R.map(function (t) { return '<div class="msi" data-msopen="' + esc(t.id) + '"><span class="msa">' + esc(ini(t.name)) + '</span><div class="msb"><div><b>' + esc(t.name) + '</b></div><p>' + esc(t.last) + '</p></div></div>'; }).join('') + '</div>' : ''); }
     if (!pro) return h.replace(/<div class="seg msf">[\s\S]*$/, '') + '<div class="card" style="padding:14px;text-align:center"><b style="font-size:13px">See every homeowner by name</b><p style="font-size:11px;color:var(--mu);margin:6px 0 10px;line-height:1.45">We&rsquo;re switching on your conversations. Soon you&rsquo;ll see who it is, the whole conversation, and answer from here.</p><button class="cta" data-back>Back</button></div>';
     if (list === null) h += '<p class="mse">Loading...</p>';
     else if (tf && real() && !tfIds && (list || []).some(function (t) { return !t._s; })) h += '<p class="mse">Finding everyone tagged ' + esc(tf) + '...</p>';

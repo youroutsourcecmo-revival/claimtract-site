@@ -93,7 +93,7 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.
  var w=aw();
  if(m.ctflow==='chat'){adv(2);
   if(st.idx<0){st.buf=st.buf||[];st.buf.push(m);if(m.role==='h'&&!st.mk&&st.buf.some(function(x){return x.role==='a'})){st.mk=1;var nm=String(m.text||'Sample').split(/\s+/)[0].slice(0,20)||'Sample',ms=st.buf.map(function(x){return[x.role==='h'?'h':'a',String(x.text||'')]}),tp=String((st.buf[0]||{}).text||st.label||'').replace(/\.\s*/g,' ').trim().toLowerCase().slice(0,60);
-    mkConv(ms,nm,tp,function(i){st.idx=i;st.n=3;try{w.ctLiveTab.rename('D','s'+i,nm)}catch(e){}notify('Name: '+nm,'Your assistant has it.','Tap to open',null,function(){openLive(i)},'name',null,nm,'s'+i)})}}
+    mkConv(ms,nm,tp,function(i){st.idx=i;st.n=3;try{w.ctLiveTab.rename('D','s'+i,nm)}catch(e){}notify('Name: '+nm,'Your assistant has it.','Tap to open',null,function(){openLive(i)},'name',null,nm,'s'+i);setTimeout(function(){try{w.ctLiveTab.binderSaved('s'+i)}catch(e){}},4500)})}}
   else if(w&&w.ctLiveTab&&(m.role==='h'||!w.ctLiveTab.joined(st.idx))){w.ctLiveTab.push(st.idx,[m.role==='h'?'h':'a',String(m.text||'')])}}
  if(m.ctflow==='time'&&st.idx>=0&&w&&w.ctLiveTab){if(m.none)w.ctLiveTab.timesNone(st.idx);else if(m.slot)w.ctLiveTab.timeChosen(st.idx,m.slot)}
  if(m.ctflow==='photos'&&st.idx>=0&&w&&w.ctLiveTab){var ph=m.urls||[];w.ctLiveTab.push(st.idx,['p','Sent '+ph.length+' photos',ph]);notify('Someone uploaded '+ph.length+' photos','Your assistant has them.','Tap to view the photos',ph,function(){openLive(st.idx)},'photos',null,'Someone','s'+st.idx)}});

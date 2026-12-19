@@ -91,7 +91,7 @@
   var HINT = '<div class="lthint"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 17h-8v11H11V17H3z" fill="#E11D2E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>', HINTD = HINT.replace('lthint', 'lthint dn');
   var AAV = '<img class="ltav" src="/assets/esther-face.png" alt="">';
   function convHtml(c) {
-    var h = '<div class="ltc"><div class="lth"><button class="ltb" data-ltback aria-label="Back to Live now">&#8249;</button><span class="lta"' + (c.k ? ' style="background:' + c.k + '"' : '') + '>' + esc((c.name || '?').charAt(0)) + '<i></i></span><div><b>' + esc(c.name) + '</b><small>' + esc([c.town, c.topic].filter(Boolean).join(' · ') || 'On your website now') + (c.sample ? ' · Sample' : '') + '</small></div>' + (c.binder ? '<button class="ltbn" data-ltbinder aria-label="Open ' + esc(String(c.name).split(' ')[0]) + '\'s claim binder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Binder</button>' : '') + '</div><div class="ltm" id="ltm">';
+    var h = '<div class="ltc"><div class="lth"><button class="ltb" data-ltback aria-label="Back">&#8249;</button><span class="lta"' + (c.k ? ' style="background:' + c.k + '"' : '') + '>' + esc((c.name || '?').charAt(0)) + '<i></i></span><div><b>' + esc(c.name) + '</b><small>' + esc([c.town, c.topic].filter(Boolean).join(' · ') || 'On your website now') + (c.sample ? ' · Sample' : '') + '</small></div>' + (c.binder ? '<button class="ltbn" data-ltbinder aria-label="Open ' + esc(String(c.name).split(' ')[0]) + '\'s claim binder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Binder</button>' : '') + (PRO[c.id] && !PRO[c.id].cl ? '<button class="ltb" data-ltpm aria-label="More"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>' : '') + '</div><div class="ltm" id="ltm">';
     var hint = c.id === marcusId || c.id === ids.p ? (!c.joined ? 'join' : c.photoNew ? 'photo' : c.calHint ? 'cal' : '') : '', lastP = -1; c.msgs.forEach(function (m, mi) { if (m[0] === 'p') lastP = mi; });
     c.msgs.forEach(function (m, mi) {
       if (m[0] === 'n') h += m[2] === 'binder' ? '<button class="ltnote ltnb" data-ltbinder>' + esc(m[1]) + ' &#8250;</button>' : '<div class="ltnote' + (m[2] === 'appt' ? ' ltna' : '') + '">' + esc(m[1]) + '</div>';
@@ -117,7 +117,7 @@
 
   /* open Messages on the Live now tab, optionally with one conversation open */
   function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { note: function (k, pid, l, a, b) { if (!pNote(k, pid, l, a, b)) return null; syncBanner(); var K = sk(k); return GK.indexOf(K) >= 0 ? { n: stage(K).n, lv: stage(K).n > 1 ? nLv(K) : nLv(k), k: K } : { n: 1, lv: nLv(K), k: null }; }, rename: function (from, to, l) { if (PPL[from] && !PPL[to]) { PPL[to] = PPL[from]; PPL[to].id = /^s\d+$/.test(to) ? to : null; PPL[to].l = l || PPL[to].l; delete PPL[from]; } }, stage: stage, group: function (k) { grpSheet(k); }, banner: function (a, b, id, k, who, pid, mode) { drop(a, b, id, 0, k, who, mode || 1, pid); }, typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing', first); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, nLv: nLv, snd: snd, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
+  window.ctLiveTab = { binderSaved: binderSaved, proRows: proRows, proCount: proCount, proArchN: proArchN, isPro: isPro, takeCase: takeCase, note: function (k, pid, l, a, b) { if (!pNote(k, pid, l, a, b)) return null; syncBanner(); var K = sk(k); return GK.indexOf(K) >= 0 ? { n: stage(K).n, lv: stage(K).n > 1 ? nLv(K) : nLv(k), k: K } : { n: 1, lv: nLv(K), k: null }; }, rename: function (from, to, l) { if (PPL[from] && !PPL[to]) { PPL[to] = PPL[from]; PPL[to].id = /^s\d+$/.test(to) ? to : null; PPL[to].l = l || PPL[to].l; delete PPL[from]; } }, stage: stage, group: function (k) { grpSheet(k); }, banner: function (a, b, id, k, who, pid, mode) { drop(a, b, id, 0, k, who, mode || 1, pid); }, typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing', first); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, nLv: nLv, snd: snd, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
 
   /* ---------- pick-three scheduling (Ezekiel Dec 19) ----------
      The calendar icon in the Live thread opens a small picker: a week strip, time chips, up to three picks, one Send times.
@@ -131,10 +131,10 @@
   function cad() { var o = null; try { o = JSON.parse(localStorage.getItem(CADK) || 'null'); } catch (e) {} if (!o || !o.days || !o.days.length) return JSON.parse(JSON.stringify(CAD0)); o.len = Math.min(3, Math.max(1, +o.len || 2)); o.start = +o.start; o.end = +o.end; if (!(o.end > o.start)) { o.start = 8; o.end = 18; } o.win = o.win === 0 ? 0 : 1; return o; }
   /* notification switches: one per event type, saved with the other sample settings */
   var NSK = 'ct_nsw_demo' + (window.top !== window.self ? '_f' : '');
-  var NEV = [['watch', 'People are watching'], ['box', 'Someone chose a box'], ['name', 'Someone left a name'], ['typing', 'People are typing'], ['talking', 'Your assistant is talking with someone'], ['photos', 'Someone uploaded photos'], ['picked', 'Someone picked a time'], ['other', 'Someone needed other times'], ['booked', 'Booked'], ['arrive', 'A new person arrives']];
-  var NPRE = { all: NEV.map(function (e) { return e[0]; }), imp: ['name', 'photos', 'booked', 'other'], quiet: ['booked'] };
+  var NEV = [['watch', 'People are watching'], ['box', 'Someone chose a box'], ['name', 'Someone left a name'], ['typing', 'People are typing'], ['talking', 'Your assistant is talking with someone'], ['photos', 'Someone uploaded photos'], ['picked', 'Someone picked a time'], ['other', 'Someone needed other times'], ['saved', 'Someone saved the binder'], ['booked', 'Booked'], ['arrive', 'A new person arrives']];
+  var NPRE = { all: NEV.map(function (e) { return e[0]; }), imp: ['name', 'saved', 'photos', 'booked', 'other'], quiet: ['booked'] };
   /* one level per event: b = blue, nothing to do, silent. w = white, normal, quiet sound. g = gold, needs him now, strong sound. Change a level here and every banner, lock notice and Settings dot follows. */
-  var NLV = { watch: 'b', box: 'w', name: 'g', typing: 'b', talking: 'b', photos: 'w', picked: 'w', other: 'w', booked: 'b', arrive: 'w' };
+  var NLV = { saved: 'w', watch: 'b', box: 'w', name: 'g', typing: 'b', talking: 'b', photos: 'w', picked: 'w', other: 'w', booked: 'b', arrive: 'w' };
   function nLv(k) { return NLV[k] || 'w'; }
   function snd(lv) {
     if (lv === 'b') return;
@@ -199,7 +199,7 @@
       a.id = 'a' + Date.now(); APPTS.push(a); APPTS.sort(function (x, y) { return (x.date + x.time) < (y.date + y.time) ? -1 : 1; });
       c.appt = JSON.parse(JSON.stringify(a)); c.qVisit = 1; c.binder = r.id || c.binder; c.draft = '';
       c.msgs.push(['n', 'Appointment set · ' + a.label, 'appt']); c.msgs.push(['n', 'Claim binder issued to ' + first, 'binder']);
-      toast('Appointment set', first + ' is in Clients now, with a claim binder.'); paint(); arriveLater(3500, 'm');
+      toast('Appointment set', first + ' is a prospect now, with a claim binder.'); paint(); arriveLater(3500, 'm');
       var bl = slot.label.replace(' ', ', '); try { if (window.ctLiveBooked) window.ctLiveBooked(c.id, first, bl); } catch (e) {} drop(first + ' is booked: ' + bl, 'Tap to see', c.id, 0, 'booked');
     });
   }
@@ -251,11 +251,11 @@
   }
   /* drop-down banner inside the app: new person, new times, tap to open that thread */
   /* one person model: every homeowner is in exactly one stage; the badges are live head counts per stage */
-  var STAGES = ['watch', 'box', 'typing', 'name', 'photos', 'picked', 'booked']; /* the one stage order table */
-  var SORD = { watch: 0, arrive: 0, box: 1, typing: 2, name: 3, photos: 4, picked: 5, booked: 6 };
+  var STAGES = ['watch', 'box', 'typing', 'name', 'saved', 'photos', 'picked', 'booked']; /* the one stage order table */
+  var SORD = { watch: 0, arrive: 0, box: 1, typing: 2, name: 3, saved: 4, photos: 5, picked: 6, booked: 7 };
   var GK = ['watch', 'typing', 'photos']; /* stages that group; name, picked and booked stay per person */
   var GT = { watch: ['People are watching', 'Your Attention video is playing.'], typing: ['People are typing', 'Nothing to do.'], photos: ['People sent photos', 'Tap to look.'] };
-  var SCHIP = { watch: 'Watching', box: 'Chose a box', typing: 'Typing', photos: 'Sent photos', picked: 'Picked a time' };
+  var SCHIP = { watch: 'Watching', box: 'Chose a box', typing: 'Typing', photos: 'Photos', picked: 'Time picked', saved: 'Binder saved', booked: 'Booked' };
   var PPL = {};
   function sk(kind) { return kind === 'arrive' || kind === 'box' ? 'watch' : kind; }
   function pNote(kind, pid, label, a, b) {
@@ -267,7 +267,51 @@
   function stage(k) { var m = []; Object.keys(PPL).forEach(function (pid) { var p = PPL[pid]; if (p.k === k) m.push({ l: p.l, a: p.a, b: p.b, id: p.id }); }); return { n: m.length, mem: m, lv: nLv(k) }; }
   function chipOf(pid) { var p = PPL[pid]; return p && SCHIP[p.s] ? SCHIP[p.s] : ''; }
   /* named rows hide while the person is still anonymous (watching, chose a box, typing) */
-  function anon(r) { var p = PPL['s' + r.i]; return !!(p && p.o < 3); }
+  /* prospects: the binder is saved on the phone. They stay prospects through photos, time and the booking until the adjuster decides. */
+  var PRO = {};
+  function isPro(id) { var q = PRO[id]; return !!(q && !q.cl && !q.gone); }
+  function proChip(id) { var c = D[id], p = PPL[id]; if (c && c.appt) return 'Booked'; return p && SCHIP[p.s] && p.o >= 4 ? SCHIP[p.s] : 'Binder saved'; }
+  function proList(arch) { return Object.keys(PRO).filter(function (id) { var q = PRO[id]; return !q.cl && !q.gone && !!q.arch === !!arch && D[id]; }); }
+  function proCount() { return proList(0).length; }
+  function proRows(arch) {
+    return proList(arch).map(function (id) { var c = D[id], o = pool()[+id.slice(1)] || {};
+      return '<div class="msi" data-ltpro="' + id + '"><span class="msa">' + esc(String(c.name).charAt(0)) + '</span><div class="msb"><div><b>' + esc(c.name) + '</b><em class="mlat w">' + (arch ? 'Archived' : proChip(id)) + '</em></div><p>' + esc((c.topic || o.t || '')) + '</p><small>' + esc((c.town || o.c || '') + ' · Prospect') + '</small></div></div>'; }).join('');
+  }
+  function archSheet() {
+    var old = document.getElementById('ltcad'); if (old) old.remove();
+    var sh = document.createElement('div'); sh.id = 'ltcad'; sh.className = 'ltcad'; document.body.appendChild(sh);
+    sh.innerHTML = '<div class="ltcb"><div class="ltcbh"><button type="button" data-cadx class="ltbk" aria-label="Back">&#8249; Back</button><b>Archived</b></div><div class="ltnl">' + (proRows(1) || '<p class="mse">Nobody archived.</p>') + '</div></div>';
+    sh.onclick = function (e) { e.stopPropagation(); var x = e.target.closest('[data-ltpro]'); if (e.target === sh || e.target.closest('[data-cadx]')) { sh.remove(); return; } if (x) { var id = x.getAttribute('data-ltpro'); delete PRO[id].arch; sh.remove(); openId = id; if (window.__ctMsg) window.__ctMsg.filter('live'); setTimeout(paint, 60); } };
+  }
+  function proArchN() { return proList(1).length; }
+  function binderSaved(id) {
+    var c = D[id] || (/^s\d+$/.test(id) && pool()[+id.slice(1)] && sconv(+id.slice(1))); if (!c || PRO[id]) return; PRO[id] = {}; var f = String(c.name).split(' ')[0];
+    pNote('saved', id, f, f + ' saved the binder', 'Now a prospect');
+    drop(f + ' saved the binder', 'Now a prospect', id, 0, 'saved', f, 2); paint(); try { if (window.__ctMsg) window.__ctMsg.refresh(); } catch (e) {}
+  }
+  function takeCase(id) {
+    var c = D[id]; if (!c || !PRO[id]) return; PRO[id].cl = 1; var o = pool()[+id.slice(1)] || {};
+    var msgs = c.msgs.map(function (m) { return m[0] === 'me' ? ['c', m[1]] : m[0] === 'p' ? ['h', '[photo]', m[2] || []] : m[0] === 'times' || m[0] === 'n' ? ['n', m[0] === 'n' ? m[1] : 'Times offered'] : [m[0], m[1]]; });
+    try { window.__ctMsg.client({ id: 'ap-' + id, name: c.name, city: c.town || o.c || '', topic: c.topic, msgs: msgs, appt: c.appt ? apLine(c.appt) : '' }); } catch (e) {}
+    toast('Case taken', String(c.name).split(' ')[0] + ' is in Clients now.'); openId = null; if (window.__ctMsg) window.__ctMsg.filter('clients'); 
+  }
+  function proMenu(id, step) {
+    var c = D[id]; if (!c) return; var old = document.getElementById('ltcad'); if (old) old.remove();
+    var sh = document.createElement('div'); sh.id = 'ltcad'; sh.className = 'ltcad'; document.body.appendChild(sh); var f = String(c.name).split(' ')[0];
+    var ck = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+    var h = '<div class="ltcb"><div class="ltcbh">' + (step ? '<button type="button" class="ltbk" data-pmx="m" aria-label="Back">&#8249; Back</button>' : '') + '<b>' + (step === 'fit' ? 'Not a fit' : step === 'del' ? 'Delete ' + esc(f) + '?' : esc(c.name)) + '</b>' + (step ? '' : '<button type="button" data-cadx aria-label="Close">&#215;</button>') + '</div><div class="ltnl">';
+    if (!step) h += '<button type="button" class="ltnr" data-pmx="take"><b class="ltdot lv-g"></b><span style="flex:1">Take the case</span><span>&#8250;</span></button><button type="button" class="ltnr" data-pmx="fit"><b class="ltdot lv-b"></b><span style="flex:1">Not a fit</span><span>&#8250;</span></button>';
+    if (step === 'fit') h += '<button type="button" class="ltnr" data-pmx="arch"><b class="ltdot lv-b"></b><span style="flex:1">Archive<br><small>Hidden from lists. Kept.</small></span><span>&#8250;</span></button><button type="button" class="ltnr" data-pmx="del"><b class="ltdot lv-g"></b><span style="flex:1">Delete</span><span>&#8250;</span></button>';
+    if (step === 'del') h += '<p class="mse" style="margin:8px 0">This removes ' + esc(f) + ' for good. It cannot be undone.</p><button type="button" class="ltgo" data-pmx="delyes">Delete for good</button><button type="button" class="ltgo" style="background:transparent;color:inherit;border:1px solid currentColor" data-pmx="m">Cancel</button>';
+    sh.innerHTML = h + '</div></div>';
+    sh.onclick = function (e) { e.stopPropagation(); var t = e.target, x = t.closest('[data-pmx]');
+      if (t === sh || t.closest('[data-cadx]')) { sh.remove(); return; } if (!x) return; var a = x.getAttribute('data-pmx'); sh.remove();
+      if (a === 'm') return proMenu(id); if (a === 'fit') return proMenu(id, 'fit'); if (a === 'del') return proMenu(id, 'del'); if (a === 'take') return takeCase(id);
+      if (a === 'arch') { PRO[id].arch = 1; toast('Archived', f + ' is hidden from your lists.'); }
+      if (a === 'delyes') { PRO[id].gone = 1; toast('Deleted', f + ' is gone.'); }
+      openId = null; if (window.__ctMsg) window.__ctMsg.filter('people'); paint(); };
+  }
+  function anon(r) { var p = PPL['s' + r.i]; return !!(p && p.o < 3) || !!PRO['s' + r.i]; }
   function named() { return srows().filter(function (r) { return !anon(r); }); }
   /* after any move, the banner on screen follows the counts */
   function syncBanner() {
@@ -337,6 +381,7 @@
     drop(who === 'm' ? 'Someone is watching' : 'Someone is watching', 'Your Attention video is playing.', id, true, 'arrive', first);
     setTimeout(function () { window.ctLiveTab.typing(i); }, 1800);
     setTimeout(function () { drop('Name: ' + first, 'Tap to open', id, 0, 'name', first); }, 3800);
+    setTimeout(function () { binderSaved(id); }, 4800);
     setTimeout(function () { var c = sconv(i); c.typingUntil = 0; c.msgs.push(['p', 'Sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), L.photo]); c.photoNew = 1; drop(first + ' sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), 'Tap to look', id, 0, 'photos', first); paint(); }, 5800);
     setTimeout(function () { try { window.ctLiveTab.push(i, ['a', 'Got them, ' + first + '. Your adjuster will see this and reach out. You can keep typing here.']); } catch (e) {} paint(); }, 7000);
     if (who === 'm') crowd();
@@ -433,7 +478,10 @@
     if (t.closest('[data-ltnot]')) { e.preventDefault(); e.stopPropagation(); return nSheet(); }
     if (t.closest('[data-ltcad]')) { e.preventDefault(); e.stopPropagation(); return cadSheet(); }
     if ((x = t.closest('[data-ltopen]'))) { e.stopPropagation(); openId = x.getAttribute('data-ltopen'); return paint(); }
-    if (t.closest('[data-ltback]')) { e.stopPropagation(); openId = null; return paint(); }
+    if (t.closest('[data-ltarch]')) { e.stopPropagation(); e.preventDefault(); return archSheet(); }
+    if (t.closest('[data-ltpm]')) { e.stopPropagation(); return proMenu(openId); }
+    if ((x = t.closest('[data-ltpro]'))) { e.stopPropagation(); e.preventDefault(); openId = x.getAttribute('data-ltpro'); if (window.__ctMsg) window.__ctMsg.filter('live'); return setTimeout(paint, 60); }
+    if (t.closest('[data-ltback]')) { e.stopPropagation(); var wasPro = openId && PRO[openId] && !PRO[openId].cl; openId = null; if (wasPro && window.__ctMsg) { window.__ctMsg.filter('people'); return; } return paint(); }
     if (t.closest('[data-ltjoin]')) { e.stopPropagation(); var c = cur(); if (!c) return; if (c.sample) { c.joined = true; c.msgs.push(['n', 'You joined. Your assistant stepped back.']); paint(); arriveLater(14000, 'm'); setTimeout(function () { var i = document.getElementById('ltin'); if (i && window.top === window.self) i.focus(); }, 80); return; } t.closest('[data-ltjoin]').disabled = true; return post(c.asked || c.answer === 'yes' ? 'join' : 'offer'); }
     if ((x = t.closest('[data-ltq]'))) { e.stopPropagation(); var k = x.getAttribute('data-ltq'), cq = cur(); if (!cq) return; if (k === 'hi') cq.qHi = 1; if (k === 'visit') { cq.qVisit = 1; if (cq.sample) setTimeout(function () { if (!cq.appt) { cq.msgs.push(['h', 'Tomorrow morning works. Around 10?']); paint(); } }, 1400); } return say(QT[k]); }
     if (t.closest('[data-ltappt]')) { e.stopPropagation(); var ca = cur(); if (ca && t.closest('.ltc')) { ca.calHint = 0; ca.pick = ca.pick ? null : { day: 0, sel: [] }; return paint(); } return apptJump(ca); }
@@ -503,6 +551,7 @@
     o = o || {}; var first = String(o.name || 'them').split(' ')[0];
     if (o.sample || !real()) {
       var id = o.msgId || 'ap-' + String(o.convId || o.name || Date.now()).replace(/\W/g, '');
+      if (/^s\d+$/.test(String(o.convId || '')) && D[o.convId]) { if (!PRO[o.convId]) PRO[o.convId] = {}; return Promise.resolve({ ok: true, id: id, first: first }); }
       if (window.__ctMsg && window.__ctMsg.client) window.__ctMsg.client({ id: id, name: o.name || 'Homeowner', city: (o.address || '').replace(/,\s*FL$/, ''), topic: o.topic, msgs: o.msgs || [], appt: o.label || '' });
       return Promise.resolve({ ok: true, id: id, first: first });
     }
