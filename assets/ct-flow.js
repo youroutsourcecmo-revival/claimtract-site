@@ -98,18 +98,18 @@ function arrowTick(){var a=adoc(),w=aw();
  el.style.left=L+'px';el.style.top=T+'px';el.style.transform='rotate('+ROT[hit.d]+'deg)';el.style.display='block'}
 setInterval(arrowTick,250);
 
-/* ---------- Esther's 'imagine' line, lower right of the page, once per visit ---------- */
+/* ---------- Alex's 'imagine' line (she speaks to the adjuster), lower right of the page, once per visit ---------- */
 var IMG_LINE=['Now imagine this.','What would your business look like if every claim started like this?','It\u2019s a dollar to try.'];
 function imagine(){try{if(sessionStorage.getItem('ct_flow_imagine'))return;sessionStorage.setItem('ct_flow_imagine','1')}catch(e){}
- fetch('/assets/esther/imagine.mp3',{method:'HEAD'}).then(function(r){return r.ok&&/audio/.test(r.headers.get('content-type')||'')}).catch(function(){return false}).then(function(has){
-  if(has){var go=function(){try{window.ctEstherToast.play({audio:'/assets/esther/imagine.mp3?v=1',vtt:'/assets/esther/imagine.vtt?v=1',title:'Imagine this'})}catch(e){}};
-   if(window.ctEstherToast)return go();var s=document.createElement('script');s.src='/assets/ct-esthertoast.js?v=2';s.onload=go;document.head.appendChild(s);return}
-  var t=document.createElement('div');t.className='fl-im';t.setAttribute('role','status');t.setAttribute('aria-label','Esther');
-  t.innerHTML='<img src="/assets/toon/esther-head.jpg" alt=""><div style="flex:1;min-width:0"><b>Esther</b><p></p></div><button type="button" class="fl-x" aria-label="Close">&times;</button>';
+ fetch('/assets/alex/imagine.mp3',{method:'HEAD'}).then(function(r){return r.ok&&/audio/.test(r.headers.get('content-type')||'')}).catch(function(){return false}).then(function(has){
+  var t=document.createElement('div');t.className='fl-im';t.setAttribute('role','status');t.setAttribute('aria-label','Alex');
+  t.innerHTML='<img src="/assets/alex-headshot.jpg" alt=""><div style="flex:1;min-width:0"><b>Alex</b><p></p></div><button type="button" class="fl-x" aria-label="Close">&times;</button>';
   document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add('in')});
-  var p=t.querySelector('p'),i=0,tm=0;function close(){clearTimeout(tm);t.classList.remove('in');setTimeout(function(){t.remove()},320)}
+  var p=t.querySelector('p'),i=0,tm=0,au=null;function close(){clearTimeout(tm);try{au&&au.pause()}catch(e){}t.classList.remove('in');setTimeout(function(){t.remove()},320)}
   t.querySelector('.fl-x').onclick=close;
-  (function next(){if(!t.isConnected)return;p.textContent=IMG_LINE.slice(0,i+1).join(' ');i++;if(i<IMG_LINE.length)tm=setTimeout(next,2300);else tm=setTimeout(close,9000)})()})}
+  function step(ms){if(!t.isConnected)return;p.textContent=IMG_LINE.slice(0,i+1).join(' ');i++;tm=setTimeout(i<IMG_LINE.length?function(){step(ms)}:close,i<IMG_LINE.length?ms:9000)}
+  if(has){au=new Audio('/assets/alex/imagine.mp3?v=1');au.onloadedmetadata=function(){step(Math.max(1500,au.duration*1000/IMG_LINE.length))};au.play().catch(function(){});if(au.readyState>=1&&!i)step(Math.max(1500,au.duration*1000/IMG_LINE.length))}
+  else step(2300)})}
 $('flO').onclick=unlock;$('flK').onclick=relock;$('flR').onclick=reset;
 $('flJ').onclick=function(){try{var v=fc.contentWindow.document.querySelector('.cth-wv video');if(v){v.currentTime=21;v.play()}}catch(e){}};
 })();
