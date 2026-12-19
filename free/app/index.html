@@ -710,12 +710,12 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 function labOpen(){var o=document.createElement('div');o.className='ssh';var pro=typeof plan!=='undefined'&&plan!=='free';
  o.innerHTML='<div class="b"><i class="g"></i><button class="ssx" aria-label="Close">&times;</button><b class="t">The Founders Lab </b>'+
  '<p>The first 40 adjusters, shaping the first tool built to get us found.</p>'+
- '<button class="go2 rm" data-labgo="roadmap">See the roadmap &rsaquo;</button>'+
- (pro?'<button class="go2 rm" data-labgo="idea" style="background:#111;color:#fff;border-color:#111;margin-top:8px">Ezekiel, I have an idea</button><div class="two"><button class="go2 sx" data-labgo="talk">Talk to Ezekiel</button><button class="go2" data-labgo="in">I\'m in for the next lab</button></div>':
- '<button class="go" data-walk="1">Let Sophia show you</button>')+'</div>';
+ '<style>.labg{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.labg .go2{height:40px;width:100%;margin:0;font:800 14px Inter,system-ui,sans-serif;border-radius:10px;padding:0 8px;white-space:nowrap}.labg .go2.full{grid-column:1/3}</style>'+
+ (pro?'<div class="labg"><button class="go2 rm" data-labgo="roadmap">See the roadmap &rsaquo;</button><button class="go2 sx" data-labgo="idea">I have an idea</button><button class="go2 sx" data-labgo="talk">Talk to Ezekiel</button><button class="go2" data-labgo="course">Course</button><button class="go2 full" data-labgo="in">I\'m in for the next lab</button></div>':
+ '<div class="labg"><button class="go2 rm full" data-labgo="roadmap">See the roadmap &rsaquo;</button></div><button class="go" data-walk="1">Let Sophia show you</button>')+'</div>';
  (document.getElementById('app')||document.body).appendChild(o);requestAnimationFrame(function(){o.classList.add('in')});founderClip(o,1);
  function cl(){o.classList.remove('in');setTimeout(function(){o.remove()},250)}
- o.addEventListener('click',function(e){if(e.target===o)return cl();var g=e.target.closest('[data-labgo]');if(g){cl();if(g.dataset.labgo==='roadmap')go('roadmap');else if(g.dataset.labgo==='idea'){setTimeout(function(){window.ctIdea&&window.ctIdea()},260)}else toast('Founders Lab','Coming with your founder seat.')}else if(e.target.closest('[data-act]'))cl()});
+ o.addEventListener('click',function(e){if(e.target===o)return cl();var g=e.target.closest('[data-labgo]');if(g){cl();if(g.dataset.labgo==='roadmap')go('roadmap');else if(g.dataset.labgo==='idea'){setTimeout(function(){window.ctIdea&&window.ctIdea()},260)}else if(g.dataset.labgo==='course'){window.open('/course/','_blank')}else toast('Founders Lab','Coming with your founder seat.')}else if(e.target.closest('[data-act]'))cl()});
  try{track('lab_open',{})}catch(_){}}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-tab="lab"]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();labOpen()},true);
 /* Version label tap (Ezekiel 11/29): what's in this edition and what Sophia is trained on; Esther's explainer video goes on top when rendered */

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Starter Course: Preview</title>
+<meta name="claude:search" content="A preview of a starter course for licensed public adjusters: eight sections, twenty-one short lessons, eight written out in full. Includes new lessons on water mitigation specialists, what mold does to the body, and asbestos. Each lesson is a short spoken text with a note on where it is weak.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f7f5f0;--ink:#1d2330;--mute:#5b6475;--card:#ffffff;--line:#e2ddd2;--gold:#b9820f;--blue:#2c5d9e;--green:#2f7a4f;--red:#a8382f}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--ink:#eceff4;--mute:#a4adbd;--card:#1d222b;--line:#2e3543;--gold:#e0a93a;--blue:#7fb0ee;--green:#6cc08f;--red:#e8857c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:24px;line-height:1.2;margin:0 0 4px}
+h2{font-size:19px;margin:26px 0 4px}
+h3{font-size:16.5px;margin:0 0 4px}
+p{margin:0 0 9px}
+.sub{color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:9px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-bottom:4px}
+.t-done{color:var(--green)}.t-hold{color:var(--gold)}.t-wait{color:var(--blue)}.t-new{color:var(--red)}
+.say{border-left:3px solid var(--gold);padding:0 0 0 12px;margin:8px 0}
+.weak{color:var(--mute);font-size:14px}
+.stat{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.stat div{flex:1 1 110px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:14px}
+.stat b{display:block;font-size:20px}
+.src{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);font-size:14px}.src b{display:block;margin-bottom:2px}.src a{color:var(--blue);display:flex;align-items:center;padding:3px 0;min-height:40px;text-decoration:underline;line-height:1.3}.src span{color:var(--mute);font-size:15px}
+.top{background:var(--bg);z-index:5;padding:8px 0 0}@media(min-width:700px){.top{position:sticky;top:0}}
+.srch{display:block;width:100%;min-height:42px;font:15px system-ui,sans-serif;padding:8px 12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;box-sizing:border-box}
+#sc{color:var(--mute);font-size:14px;min-height:18px;margin:2px 0 0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 0;margin:0 0 4px}@media(min-width:700px){.tabs{grid-template-columns:repeat(6,1fr)}}
+.tabs button{min-height:42px;font:700 14px system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--gold);box-shadow:inset 0 -4px 0 var(--gold)}
+.panel[hidden]{display:none}
+details.lib{padding:0}
+details.lib summary{min-height:44px;display:flex;align-items:center;gap:8px;padding:6px 14px;font-weight:700;font-size:15px;cursor:pointer}
+details.lib summary span{color:var(--mute);font-weight:400}
+details.lib .src{padding:0 14px 8px}
+.jump{display:inline-block;min-height:40px;padding:8px 0;color:var(--blue);font-size:14px}.play{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 4px;margin:0 0 2px;font:600 15px system-ui,sans-serif;color:var(--blue);background:none;border:0;cursor:pointer}
+.srcbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 4px;font:600 15px system-ui,sans-serif;color:var(--blue);background:none;border:0;cursor:pointer}
+.src.sb{display:none}
+#sheet{position:fixed;inset:0;z-index:20;display:none}#sheet.on{display:block}
+#sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#sheet .sh{position:absolute;left:0;right:0;bottom:0;max-height:58vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:16px 16px 0 0;border-top:1px solid var(--line);padding:6px 16px 20px;max-width:720px;margin:0 auto;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+#sheet .hd{position:sticky;top:0;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
+#sheet .hd b{font-size:15px}
+#sheet .x{min-width:44px;min-height:44px;font:400 22px system-ui,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer}
+#sheet .sh a{color:var(--blue);display:flex;align-items:center;min-height:40px;padding:3px 0;font-size:14px;line-height:1.3;text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<h1>Starter Course: Preview</h1>
+<p class="sub">For licensed public adjusters. Short written lessons, spoken by your assistant in a pop-up. No video, nobody on camera.</p>
+
+<div class="stat">
+<div><b>8</b>sections</div>
+<div><b>21</b>lessons planned</div>
+<div><b>8</b>written now</div>
+<div><b>1 min</b>each, spoken</div>
+</div>
+
+<div class="box">
+<h3>Why this course exists</h3>
+<p>What a public adjuster needs to know is spread across a dozen places. The statutes are in one, the department rules in another, the association codes, the policy wording, the agency guides and the law-firm commentary in others. None of it was written for you.</p>
+<p>And in places it is thin. Some topics have almost nothing official in some states. Nobody has pulled it together, so every adjuster pieces it together alone.</p>
+<p>This course pulls it together, in plain words, with every source linked so you can check it yourself. Your license is on the line, so the checking is yours.</p>
+<p><b>It grows.</b> When a law or a rule changes, the lesson changes. When a gap gets filled with a real source, the lesson gets written. As adjusters use ClaimTract and agree on what they run into, those answers become lessons. It is a library that gets better the longer it stands.</p>
+<p>Would you rather start a claim with what is scattered, or with what is already gathered?</p>
+</div>
+
+<div class="box">
+<h3>How it works</h3>
+<p>The course is a starter. It says so up front, and each lesson says where it is weak and why. It grows as adjusters join, use the app and approve lessons. Where adjusters agree, the lesson is rebuilt around what they agree on.</p>
+<p>Every lesson gives the same four voices, each labeled: what the statute says, what the policy says, what other public adjusters find and do, and what the insurance company's adjusters say. You decide which way to lean.</p>
+<p>Every lesson ends the same way: check your state for the current rule. It points. It is not the law.</p>
+<p>Every written lesson ends with clickable sources, each labeled by who is speaking. Where a source is missing, it says so.</p>
+<p class="weak">Status of every lesson below: starter, written from research, not yet confirmed by a licensed adjuster or a lawyer.</p>
+</div>
+
+<div class="top">
+<input id="q" class="srch" type="search" placeholder="Search the course and every source" aria-label="Search the course and every source" autocomplete="off">
+<div id="sc" aria-live="polite"></div>
+<nav class="tabs" role="tablist" aria-label="State">
+<button role="tab" id="t-fl" aria-controls="p-fl" aria-selected="true">Florida</button>
+<button role="tab" id="t-ga" aria-controls="p-ga" aria-selected="false">Georgia</button>
+<button role="tab" id="t-tx" aria-controls="p-tx" aria-selected="false">Texas</button>
+<button role="tab" id="t-fed" aria-controls="p-fed" aria-selected="false">Federal</button>
+<button role="tab" id="t-assoc" aria-controls="p-assoc" aria-selected="false">Associations</button>
+<button role="tab" id="t-comm" aria-controls="p-comm" aria-selected="false">Commentary</button>
+</nav>
+</div>
+<section class="panel" id="p-fl" role="tabpanel" aria-labelledby="t-fl" hidden>
+<h2>Florida: the law and the department</h2>
+<p class="sub">Public information. Each link opens the official or published source. Your license is on the line, so checking is your job.</p>
+<details class="box lib"><summary>Statutes: the licensing law <span>(11)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://flsenate.gov/Laws/Statutes/2024/Chapter626/PART_VI" target="_blank" rel="noopener">Chapter 626, Part VI: all insurance adjuster sections, 626.851 to 626.8797</a><a href="https://flsenate.gov/Laws/Statutes/2025/626.854" target="_blank" rel="noopener">626.854 Public adjuster defined; prohibitions (contract, fees, cancellation, legal advice)</a><a href="https://flsenate.gov/Laws/Statutes/2025/626.8561" target="_blank" rel="noopener">626.8561 Public adjuster apprentice defined</a><a href="https://flsenate.gov/Laws/Statutes/2025/626.8582" target="_blank" rel="noopener">626.8582 Nonresident public adjuster defined</a><a href="https://flsenate.gov/Laws/Statutes/2025/626.860" target="_blank" rel="noopener">626.860 Attorneys at law; exemption</a><a href="https://flsenate.gov/Laws/Statutes/2025/626.865" target="_blank" rel="noopener">626.865 Public adjuster's qualifications, bond</a><a href="https://flsenate.gov/Laws/Statutes/2025/626.8651" target="_blank" rel="noopener">626.8651 Public adjuster apprentice appointment; qualifications</a><a href="https://flsenate.gov/Laws/Statutes/2025/626.869" target="_blank" rel="noopener">626.869 License, adjusters; continuing education</a><a href="https://flsenate.gov/Laws/Statutes/2025/626.8698" target="_blank" rel="noopener">626.8698 Disciplinary guidelines for public adjusters and apprentices</a><a href="https://flsenate.gov/Laws/Statutes/2025/626.8796" target="_blank" rel="noopener">626.8796 Public adjuster contracts; fraud statement</a><a href="https://flsenate.gov/Laws/Statutes/2025/626.8797" target="_blank" rel="noopener">626.8797 Proof of loss; fraud statement</a></div></details>
+<details class="box lib"><summary>Statutes: the claim itself, insurer duties and your clock <span>(5)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://flsenate.gov/Laws/Statutes/2025/627.70131" target="_blank" rel="noopener">627.70131 The insurer's duties on a claim, including the 60-day pay or deny rule</a><a href="https://flsenate.gov/Laws/Statutes/2025/627.70132" target="_blank" rel="noopener">627.70132 Notice of property insurance claim (deadlines)</a><a href="https://flsenate.gov/Laws/Statutes/2025/627.7142" target="_blank" rel="noopener">627.7142 Homeowner Claims Bill of Rights</a><a href="https://flsenate.gov/Laws/Statutes/2025/627.7011" target="_blank" rel="noopener">627.7011 Homeowners' policies (replacement cost and ordinance and law offers)</a><a href="https://flsenate.gov/Laws/Statutes/2025/627.7015" target="_blank" rel="noopener">627.7015 Alternative procedure for resolving disputed property claims (mediation)</a></div></details>
+<details class="box lib"><summary>Department of Financial Services: who we are <span>(4)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://myfloridacfo.com/division/agents/compliance/adjusters" target="_blank" rel="noopener">DFS Compliance Information: Adjusters (what is and is not public adjusting)</a><a href="https://myfloridacfo.com/division/consumers/storm/public-adjusters" target="_blank" rel="noopener">DFS: Public Adjusters (consumer page: fee limits)</a><a href="https://www.myfloridacfo.com/docs-sf/insurance-consumer-advocate-libraries/ica-documents/public-adjuster-consumer-tips.pdf" target="_blank" rel="noopener">Working With A Public Adjuster: Your Consumer Rights (Insurance Consumer Advocate)</a><a href="https://www.myfloridacfo.com/division/ica/fullcoverage/homeowners/insurance-professionals" target="_blank" rel="noopener">Team of Insurance Professionals (where the public adjuster fits)</a></div></details>
+<details class="box lib"><summary>Department of Financial Services: what we must follow <span>(4)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://myfloridacfo.com/docs-sf/consumer-services-libraries/consumerservices-documents/understanding-coverage/pacodeofethicscontractchecklist.pdf" target="_blank" rel="noopener">Public Adjuster Code of Ethics and Contract Checklist</a><a href="https://www.flrules.org/gateway/RuleNo.asp?ID=69B-220.051" target="_blank" rel="noopener">Rule 69B-220.051, Conduct of Public Adjusters and Apprentices</a><a href="https://www.flrules.org/gateway/RuleNo.asp?ID=69B-220.201" target="_blank" rel="noopener">Rule 69B-220.201, Ethical Requirements for All Adjusters and Apprentices</a><a href="https://myfloridacfo.com/division/agents/insurance-insights/details/compliance-corner---july-2026" target="_blank" rel="noopener">Compliance Corner, July 2026 (appointment and the $50,000 surety bond)</a></div></details>
+<details class="box lib"><summary>Department of Financial Services: what the homeowner is told <span>(4)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://myfloridacfo.com/docs-sf/consumer-services-libraries/consumerservices-documents/understanding-coverage/consumer-guides/getting-help-property-insurance-claim_web.pdf" target="_blank" rel="noopener">Getting Help with Your Property Insurance Claim</a><a href="https://myfloridacfo.com/docs-sf/consumer-services-libraries/consumerservices-documents/understanding-coverage/consumer-guides/english---disaster-assistance-guide.pdf" target="_blank" rel="noopener">Disaster Assistance Insurance guide</a><a href="https://myfloridacfo.com/scam-stoppers/reported-scams/filter/unlicensed-professional" target="_blank" rel="noopener">Reported scams: unlicensed professionals</a><a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener">Licensee Search (verify any adjuster's license)</a></div></details>
+<p class="weak">Statute links go to the Florida Senate site.</p>
+<details class="box lib"><summary>Mortgage company on the check (Lesson 14) <span>(2)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://m.flsenate.gov/Statutes/627.70121" target="_blank" rel="noopener">627.70121 Payment of claims for dual interest property</a><a href="https://www.flsenate.gov/Laws/Statutes/2010/0494.0026" target="_blank" rel="noopener">494.0026 Disposition of insurance proceeds by the mortgagee (older version of the statute)</a></div></details>
+<p><a class="jump" href="#lessons">The course lessons are below ↓</a></p>
+</section>
+<section class="panel" id="p-ga" role="tabpanel" aria-labelledby="t-ga" hidden>
+<h2>Georgia: the law and the department</h2>
+<p class="sub">Public information. Each link opens the official or published source. Your license is on the line, so checking is your job.</p>
+<details class="box lib"><summary>Statutes: Georgia Code Title 33, Chapter 23 <span>(6)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://law.justia.com/codes/georgia/title-33/chapter-23/article-1/" target="_blank" rel="noopener">Chapter 23, Article 1: agents, adjusters and public adjusters (index, 2024 code)</a><a href="https://law.justia.com/codes/georgia/2018/title-33/chapter-23/article-1/section-33-23-1/" target="_blank" rel="noopener">33-23-1 Definitions (2018 code)</a><a href="https://codes.findlaw.com/ga/title-33-insurance/ga-code-sect-33-23-43/" target="_blank" rel="noopener">33-23-43 Authority of adjusters; penalty for violation</a><a href="https://law.justia.com/codes/georgia/2022/title-33/chapter-23/article-1/section-33-23-43-2" target="_blank" rel="noopener">33-23-43.2 Requirements for public adjuster contracts (2022 code)</a><a href="https://codes.findlaw.com/ga/title-33-insurance/ga-code-sect-33-23-43-4/" target="_blank" rel="noopener">33-23-43.4 Bond requirements</a><a href="https://gov.georgia.gov/document/2023-signed-legislation/hb-222/download" target="_blank" rel="noopener">HB 222 (2023): changes to public adjuster contracts</a></div></details>
+<details class="box lib"><summary>Office of Commissioner of Insurance: rules and notices <span>(4)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://oci.georgia.gov/document/document/120-2-3-25pdf/download" target="_blank" rel="noopener">Rule 120-2-3-.25 Resident adjusters and public adjusters (licensing)</a><a href="https://rules.sos.ga.gov/gac/120-2-3" target="_blank" rel="noopener">Rules 120-2-3: agents, adjusters and agencies</a><a href="https://oci.georgia.gov/document/bulletin/bulletin-23-ex-1-consumer-warning-regarding-public-adjusters/download" target="_blank" rel="noopener">Bulletin 23-EX-1: consumer warning regarding public adjusters (contract approval)</a><a href="https://oci.georgia.gov/agents-agency-licensing" target="_blank" rel="noopener">License lookup</a></div></details>
+<p class="weak">Georgia section numbers have changed over the years. Where a link shows an older year, read the current code before you rely on it. Georgia has a state contract-approval step for public adjuster contracts; the bulletin above explains it.</p>
+<details class="box lib"><summary>Mortgage company on the check (Lesson 14): no Georgia statute or agency page found <span>(1)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://ociapp.oci.ga.gov/ConsumerService/Complaint.aspx" target="_blank" rel="noopener">Georgia Department of Insurance: consumer complaints and claim-settlement tips</a></div></details>
+<p><a class="jump" href="#lessons">The course lessons are below ↓</a></p>
+</section>
+<section class="panel" id="p-tx" role="tabpanel" aria-labelledby="t-tx" hidden>
+<h2>Texas: the law and the department</h2>
+<p class="sub">Public information. Each link opens the official or published source. Your license is on the line, so checking is your job.</p>
+<details class="box lib"><summary>Statutes: Texas Insurance Code <span>(3)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://statutes.capitol.texas.gov/Docs/IN/htm/IN.4102.htm" target="_blank" rel="noopener">Chapter 4102 Public Insurance Adjusters (official text)</a><a href="https://statutes.capitol.texas.gov/Docs/IN/htm/IN.4101.htm" target="_blank" rel="noopener">Chapter 4101 Insurance Adjusters (official text)</a><a href="https://texas.public.law/statutes/tex._ins._code_title_13_subtitle_c" target="_blank" rel="noopener">Subtitle C, Adjusters: chapter list</a></div></details>
+<details class="box lib"><summary>Texas Department of Insurance: rules <span>(4)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://law.cornell.edu/regulations/texas/title-28/part-1/chapter-19/subchapter-H" target="_blank" rel="noopener">28 TAC Chapter 19, Subchapter H: licensing of public insurance adjusters</a><a href="https://regulations.justia.com/states/texas/title-28/part-1/chapter-19/subchapter-h/section-19-713" target="_blank" rel="noopener">28 TAC 19.713 Public Insurance Adjuster Rules of Professional Conduct and Ethics</a><a href="https://www.tdi.texas.gov/tips/mold-coverage.html" target="_blank" rel="noopener">TDI: when are water damage and mold covered</a><a href="https://www.texasattorneygeneral.gov/consumer-protection/home-real-estate-and-travel/mold-remediation" target="_blank" rel="noopener">Texas Attorney General: mold remediation (licensed assessors and remediators)</a></div></details>
+<p class="weak">The official Texas statute pages are linked first; rule pages are published copies of the Texas Administrative Code.</p>
+<details class="box lib"><summary>Mortgage company on the check (Lesson 14) <span>(4)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://tdi.texas.gov/tips/getting-your-insurance-claim-paid.html" target="_blank" rel="noopener">TDI: getting your insurance claim paid</a><a href="https://tdi.texas.gov/Consumer/storms/home-damaged-faq.html" target="_blank" rel="noopener">TDI: homeowners insurance and disaster claims FAQ (mortgage company and the check)</a><a href="https://agate.tdi.texas.gov/tips/documents/insurance-claims-tips.pdf" target="_blank" rel="noopener">TDI: insurance claims tips (PDF)</a><a href="https://www.tdi.texas.gov/webinfo/westfaq.html" target="_blank" rel="noopener">TDI: FAQ on claim checks and lienholders</a></div></details>
+<p><a class="jump" href="#lessons">The course lessons are below ↓</a></p>
+</section>
+<section class="panel" id="p-fed" role="tabpanel" aria-labelledby="t-fed" hidden>
+<h2>Federal: asbestos and mold</h2>
+<p class="sub">Federal rules apply in all three states. States can add their own on top, so check yours. Handling and disposal rules for Lesson 9B are being collected here.</p>
+<details class="box lib"><summary>Asbestos: federal agencies <span>(4)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://www.epa.gov/node/18017" target="_blank" rel="noopener">EPA: protect your family from exposures to asbestos</a><a href="https://www.epa.gov/node/246131" target="_blank" rel="noopener">EPA: remodeling and asbestos</a><a href="https://cpsc.gov/safety-education/safety-guides/home/asbestos-home" target="_blank" rel="noopener">CPSC: asbestos in the home</a><a href="https://www.atsdr.cdc.gov/asbestos/health-effects/" target="_blank" rel="noopener">ATSDR: asbestos health effects</a></div></details>
+<details class="box lib"><summary>Mold and moisture: federal agencies <span>(5)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home" target="_blank" rel="noopener">EPA: a brief guide to mold, moisture and your home</a><a href="https://www.epa.gov/mold/mold-testing-or-sampling" target="_blank" rel="noopener">EPA: mold testing or sampling</a><a href="https://www.cdc.gov/mold" target="_blank" rel="noopener">CDC: mold</a><a href="https://www.cdc.gov/mold/faqs.htm" target="_blank" rel="noopener">CDC: basic facts about mold and dampness</a><a href="https://www.cdc.gov/niosh/mold/health-problems/" target="_blank" rel="noopener">NIOSH: mold and health problems</a></div></details>
+<p><a class="jump" href="#lessons">The course lessons are below ↓</a></p>
+</section>
+<section class="panel" id="p-assoc" role="tabpanel" aria-labelledby="t-assoc" hidden>
+<h2>Associations: private trade groups</h2>
+<p class="sub">Not government and not law. These are codes and guides from member organizations. The law is in the state and federal tabs.</p>
+<details class="box lib"><summary>FAPIA: Florida Association of Public Insurance Adjusters <span>(10)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://www.fapia.net/code-of-ethics.html" target="_blank" rel="noopener">Code of Ethics</a><a href="https://www.fapia.net/bylaws.html" target="_blank" rel="noopener">Bylaws</a><a href="https://www.fapia.net/legislative-efforts.html" target="_blank" rel="noopener">Legislative Efforts</a><a href="https://www.fapia.net/the-claim-process.html" target="_blank" rel="noopener">The Claim Process (homeowner view)</a><a href="https://www.fapia.net/verify-licensees.html" target="_blank" rel="noopener">Verify Licensees</a><a href="https://www.fapia.net/ws.html" target="_blank" rel="noopener">Warning Signs</a><a href="https://www.fapia.net/value-of-a-public-adjuster.html" target="_blank" rel="noopener">Value of a Public Adjuster</a><a href="https://www.fapia.net/rights.html" target="_blank" rel="noopener">Homeowner Claims Bill of Rights (older claim-handling deadlines: trade-group reference, not current law)</a><a href="https://www.fapia.net/faq.html" target="_blank" rel="noopener">Frequently Asked Questions</a><a href="https://www.fapia.net/report-fraud.html" target="_blank" rel="noopener">Report FRAUD (unlicensed activity)</a></div></details>
+<details class="box lib"><summary>NAPIA: National Association of Public Insurance Adjusters <span>(3)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://napia.com/code-of-conduct" target="_blank" rel="noopener">NAPIA: Code of Conduct (trade-group code, not law)</a><a href="https://www.napia.com/faqs" target="_blank" rel="noopener">NAPIA: FAQs</a><a href="https://www.napia.com/about-napia" target="_blank" rel="noopener">NAPIA: about</a></div></details>
+<details class="box lib"><summary>WIND: Windstorm Insurance Network, annual conference <span>(3)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://www.conferenceharvester.com/uploads/expo/prospectus/461194966782407-1.pdf" target="_blank" rel="noopener">WIND 2027 Insurance Conference: about the conference and hotel (prospectus PDF)</a><a href="https://windnetwork.swoogo.com/WIND2025" target="_blank" rel="noopener">WIND 2025 conference page (educational and networking conference for property claims professionals)</a><a href="https://dev.propertyinsurancecoveragelaw.com/tag/windstorm-insurance-conference" target="_blank" rel="noopener">Merlin posts about the Windstorm Insurance Conference (commentary)</a></div></details>
+<details class="box lib"><summary>Lender rules: Fannie Mae Servicing Guide (lender rules, not law) <span>(1)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://servicing-guide.fanniemae.com/svc/b-5-01/insured-loss-events" target="_blank" rel="noopener">B-5-01 Insured Loss Events (how the servicer releases insurance proceeds; includes a rule on public adjuster fees)</a></div></details>
+<p><a class="jump" href="#lessons">The course lessons are below ↓</a></p>
+</section>
+<section class="panel" id="p-comm" role="tabpanel" aria-labelledby="t-comm" hidden>
+<h2>Commentary: Merlin Law Group</h2>
+<p class="sub">A law firm that represents policyholders and publishes a long-running blog. Commentary, not law, and written by a firm with a side. Posts are from many states and many years, so check that the state and date fit your claim.</p>
+<details class="box lib"><summary>Examinations under oath (Lesson 15 to 18) <span>(3)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://www.propertyinsurancecoveragelaw.com/blog/the-importance-of-examinations-under-oath/" target="_blank" rel="noopener">The importance of examinations under oath</a><a href="https://www.propertyinsurancecoveragelaw.com/blog/examination-under-oath/" target="_blank" rel="noopener">What is an examination under oath?</a><a href="https://propertyinsurancecoveragelaw.com/blog/tag/examination-under-oath" target="_blank" rel="noopener">All Merlin posts tagged examination under oath</a></div></details>
+<details class="box lib"><summary>Actual cash value, depreciation and replacement cost (Lesson 10) <span>(4)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://www.propertyinsurancecoveragelaw.com/blog/common-sense-prevails-in-court-ruling-on-actual-cash-value-and-recoverable-depreciation/" target="_blank" rel="noopener">Common sense prevails: actual cash value and recoverable depreciation</a><a href="https://www.propertyinsurancecoveragelaw.com/blog/what-does-your-insurance-company-mean-when-it-promises-to-pay-actual-cash-value-part-ii/" target="_blank" rel="noopener">What does your insurer mean when it promises to pay actual cash value, Part II</a><a href="https://www.propertyinsurancecoveragelaw.com/blog/understanding-replacement-cost-coverage-valuation-issues-in-florida-part-5/" target="_blank" rel="noopener">Understanding replacement cost coverage valuation issues in Florida, Part 5</a><a href="https://www.propertyinsurancecoveragelaw.com/blog/tag/actual-cash-value/page/2/" target="_blank" rel="noopener">All Merlin posts tagged actual cash value (state by state)</a></div></details>
+<details class="box lib"><summary>Ordinance and law, and matching (Lesson 11) <span>(1)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://propertyinsurancecoveragelaw.com/blog/tag/ordinance-and-law-coverage" target="_blank" rel="noopener">All Merlin posts tagged ordinance and law coverage</a></div></details>
+<details class="box lib"><summary>Appraisal and mediation (Lessons 15 to 18) <span>(5)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://www.propertyinsurancecoveragelaw.com/blog/category/appraisers/" target="_blank" rel="noopener">All Merlin posts on appraisal</a><a href="https://www.propertyinsurancecoveragelaw.com/blog/can-an-insurer-waive-its-right-to-appraisal/" target="_blank" rel="noopener">Can an insurer waive its right to appraisal?</a><a href="https://www.propertyinsurancecoveragelaw.com/blog/much-needed-clarification-of-appraiser-qualifications-in-florida/" target="_blank" rel="noopener">Appraiser qualifications in Florida</a><a href="https://www.propertyinsurancecoveragelaw.com/blog/how-to-force-an-insurer-into-appraisal-in-florida-satisfaction-of-post-loss-obligations/" target="_blank" rel="noopener">How to force an insurer into appraisal in Florida</a><a href="https://propertyinsurancecoveragelaw.com/blog/tag/mediation" target="_blank" rel="noopener">Mediation, arbitration, appraisal and litigation compared (tag page)</a></div></details>
+<details class="box lib"><summary>Public adjusters and wind <span>(3)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://www.propertyinsurancecoveragelaw.com/blog/category/public-adjusters/" target="_blank" rel="noopener">All Merlin posts for public adjusters</a><a href="https://www.merlinlawgroup.com/types-of-loss/wind-damage/" target="_blank" rel="noopener">Merlin Law Group: wind damage claims</a><a href="https://propertyinsurancecoveragelaw.com/blog/tag/windstorm-insurance-network/page/2" target="_blank" rel="noopener">Windstorm Insurance Conference posts (tag page)</a></div></details>
+<details class="box lib"><summary>Mortgage clause and the check (Lesson 14) <span>(3)</span></summary><div class="src" style="border-top:0;margin-top:0;padding-top:0"><a href="https://www.irmi.com/articles/expert-commentary/fair-claims-versus-property-insurance-mortgage-clause" target="_blank" rel="noopener">IRMI: fair claims versus the property insurance mortgage clause</a><a href="https://www.propertycasualty360.com/fcs/2014/02/10/standard-mortgage-clause/" target="_blank" rel="noopener">PropertyCasualty360: the standard mortgage clause</a><a href="https://www.propertyinsurancecoveragelaw.com/blog/the-check-for-payment-of-your-insurance-claim-was-sent-to-your-mortgage-company-now-what/" target="_blank" rel="noopener">Merlin: the check was sent to your mortgage company, now what? (Texas)</a></div></details>
+<p><a class="jump" href="#lessons">The course lessons are below ↓</a></p>
+</section>
+<div id="lessons"></div>
+<h2>1. Before You Sign</h2>
+<div class="box">
+<span class="tag t-done">Written</span>
+<h3>Lesson 1. The contract is the whole relationship</h3>
+<div class="say">
+<p>Start with the contract. It says who you work for, what you will do, and how you get paid. Each state decides what must be in it, how long the homeowner has to cancel, and what you may charge. Those rules differ in Florida, Georgia and Texas, and they change, so know yours.</p>
+<p>Here is the part that holds everywhere. Go through it out loud with the homeowner, line by line, before anyone signs. Other public adjusters say this prevents regrets and complaints. Some states also want the insurer told in writing before you make contact, so check that first.</p>
+<p>This lesson is a starter. We have not confirmed the current approved contract form in every state, and a licensed adjuster has not signed off on it yet. Check your state for the current rule.</p>
+</div>
+<div class="src"><b>Sources</b><a href="https://flsenate.gov/Laws/Statutes/2025/626.854" target="_blank" rel="noopener">Fla. Stat. 626.854, public adjuster defined; prohibitions <span>(Florida law)</span></a><p class="weak" style="margin:6px 0">Gap: No Georgia or Texas link yet. Added once a licensed adjuster or lawyer confirms those states</p></div>
+</div>
+
+<div class="box">
+<span class="tag t-done">Written</span>
+<h3>Lesson 2. Know where your job ends</h3>
+<div class="say">
+<p>You can describe what you see and what you measured. You cannot tell the homeowner what the law requires, or argue legal points with the insurer. In Florida, giving legal advice is off limits to a public adjuster, and Georgia and Texas draw their own lines.</p>
+<p>A habit that helps: say what you observed, not what the policy means. "This damage looks consistent with wind," not "your policy covers this." Carrier adjusters complain about the opposite, adjusters who argue coverage when they should be showing facts.</p>
+<p>When a claim moves toward a sworn examination, a denial or a bad-faith fight, bring in a lawyer. We are weak here: the exact line between explaining and interpreting is unsettled, and a lawyer has not reviewed this. Check your state for the current rule.</p>
+</div>
+<div class="src"><b>Sources</b><a href="https://www.flsenate.gov/laws/statutes/2021/626.854" target="_blank" rel="noopener">Fla. Stat. 626.854, no legal advice (see the older text of subsection 3) <span>(Florida law)</span></a><a href="https://flsenate.gov/Laws/Statutes/2025/626.854" target="_blank" rel="noopener">Same section, 2025 text <span>(Florida law)</span></a><p class="weak" style="margin:6px 0">Gap: No Georgia or Texas link yet</p></div>
+</div>
+
+<h2>2. The Clock</h2>
+<div class="box">
+<span class="tag t-done">Written</span>
+<h3>Lesson 3. Report it early</h3>
+<div class="say">
+<p>Report the loss early. In Florida, a new or reopened claim has to be reported within one year of the loss, and a supplemental claim within eighteen months. Georgia and Texas have their own clocks, and policies add their own, often shorter.</p>
+<p>Most policies also ask for prompt notice. Public adjusters say to send written notice right away with your letter of representation, and to ask for a certified copy of the policy on day one. What backfires is waiting until your estimate is finished. Carrier adjusters then argue that the delay hurt their investigation.</p>
+<p>We are weak here: we have not confirmed the Georgia and Texas deadlines for this course, and courts disagree on what "prompt" means. Check your state for the current rule.</p>
+</div>
+<div class="src"><b>Sources</b><a href="https://flsenate.gov/laws/statutes/2025/627.70132" target="_blank" rel="noopener">Fla. Stat. 627.70132, notice of property insurance claim <span>(Florida law)</span></a><a href="https://www.flsenate.gov/Laws/Statutes/2020/626.854" target="_blank" rel="noopener">Fla. Stat. 626.854, adjuster must ensure prompt notice <span>(Florida law)</span></a><p class="weak" style="margin:6px 0">Check: This section was amended several times. The 2021 text gave 3 years for supplemental claims; later versions are shorter. Read the current text before teaching a number</p></div>
+</div>
+
+<div class="box">
+<span class="tag t-hold">Needs more research</span>
+<h3>Lesson 4. Proof of loss</h3>
+<p class="weak">The sworn statement, its deadline, and why a late or inflated one hurts. Research sources disagree on how ready this is, so it is held until a licensed adjuster weighs in.</p>
+</div>
+
+<h2>3. The Evidence</h2>
+<div class="box">
+<span class="tag t-done">Written</span>
+<h3>Lesson 5. Documenting damage</h3>
+<div class="say">
+<p>Evidence wins claims quietly. Take photos wide, then medium, then close. Wide shows the room, medium shows the wall or slope, close shows the damage, ideally with a scale. Label them by room or elevation.</p>
+<p>Carrier adjusters say what helps them: clear photos, the location named, the cause described, the whole affected area shown, and notes another adjuster can follow. What hurts is a pile of hundreds of unlabeled pictures, or an estimate padded with items nobody can explain. The policy also puts duties on the homeowner: protect the property, keep records, list damaged belongings.</p>
+<p>We are weak here: no state sets a standard for photos or estimates, and carrier preferences vary. Check your state and the policy.</p>
+</div>
+<div class="src"><b>Sources</b><a href="https://www.reddit.com/r/adjusters/comments/134pk85/" target="_blank" rel="noopener">r/adjusters: supplements stall when documentation is thin <span>(Carrier adjusters)</span></a><a href="https://www.reddit.com/r/adjusters/comments/kb9vye/" target="_blank" rel="noopener">r/adjusters: a desk adjuster favors an organized, photographed explanation <span>(Carrier adjusters)</span></a><a href="https://www.reddit.com/r/adjusters/comments/18lyhdp/" target="_blank" rel="noopener">r/adjusters: supplement departments <span>(Carrier adjusters)</span></a><p class="weak" style="margin:6px 0">Gap: No state photo standard exists; policy duties not linked yet</p></div>
+</div>
+
+<h2>4. Water, Mold and Asbestos</h2>
+<p class="sub">New in this version. Three of these four lessons are about the homeowner's health and safety, so they are written to point you to the right professional, not to make you one.</p>
+
+<div class="box">
+<span class="tag t-new">New</span> <span class="tag t-done">Written</span>
+<h3>Lesson 6. When to call a water mitigation specialist, and why</h3>
+<div class="say">
+<p>Call one early. Water keeps doing damage while everyone argues about the claim, and drying is a race. The EPA says to dry wet materials within a day or two to help keep mold from starting.</p>
+<p>Call when water has soaked into walls, ceilings, insulation or flooring, when more than one room is wet, when the water has been sitting for a day or more, or when it was not clean water. A sewage backup, a toilet overflow, or water that has sat and turned dirty is a different job from a fresh supply-line leak, and the restoration industry grades them by how contaminated the water is. A professional decides the grade from the conditions. Rain coming through a roof is not automatically the worst grade, the industry's own standards group said in 2026.</p>
+<p>Why it matters to you: a specialist brings moisture meters and drying equipment, and the drying logs, readings and photos become your evidence. Most policies also expect the homeowner to protect the property from further damage, so a delay can hurt the claim. Tell the homeowner to call one, and to keep every receipt.</p>
+<p>Carrier adjusters say not every line on a restoration bill is automatically payable, so the work has to be explained. Being technically necessary and being paid by the policy are two separate questions. We are weak here: we have not read the full restoration standard, and rules about who can sign mitigation paperwork differ by state. Check your state for the current rule.</p>
+</div>
+<div class="src"><b>Sources</b><a href="https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home" target="_blank" rel="noopener">EPA, a brief guide to mold, moisture and your home <span>(Official)</span></a><a href="https://iicrc.org/wp-content/uploads/2026/04/Weather-Related-Position-Statement_2026.pdf" target="_blank" rel="noopener">IICRC position statement 2026: weather water is not automatically Category 3 <span>(Industry standard)</span></a><a href="https://www.mass.gov/doc/quick-reference-water-damage-response-in-buildings-0/download" target="_blank" rel="noopener">Massachusetts quick reference: water damage response, clean water <span>(State guidance)</span></a><p class="weak" style="margin:6px 0">Gap: The full restoration standard is paid and was not read</p></div>
+</div>
+
+<div class="box">
+<span class="tag t-done">Written</span>
+<h3>Lesson 7. Mold begins with moisture</h3>
+<div class="say">
+<p>Mold needs water to grow. But finding mold does not mean you have found a covered claim. Ask where the water came from, what it touched, and what the policy says. Mold and water damage are often treated differently.</p>
+<p>Visible mold usually does not need a lab test, say the EPA and the CDC. Adjusters on both sides agree on proof: document the moisture source separately from the mold, because nothing reliable tells you how old mold is by looking at it. Record what you see, like stains, odor and moisture readings.</p>
+<p>In Florida and Texas, assessing and removing mold is regulated work for licensed professionals, so bring one in when it is needed. We are weak here: coverage depends on the actual policy, Georgia's rules are unclear, and a lawyer and an industrial hygienist have not reviewed this. Check your state for the current rule.</p>
+</div>
+<div class="src"><b>Sources</b><a href="https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home" target="_blank" rel="noopener">EPA, a brief guide to mold, moisture and your home <span>(Official)</span></a><a href="https://www.epa.gov/mold/mold-testing-or-sampling" target="_blank" rel="noopener">EPA, mold testing or sampling <span>(Official)</span></a><a href="https://www.cdc.gov/mold" target="_blank" rel="noopener">CDC, mold <span>(Official)</span></a><a href="https://www.tdi.texas.gov/tips/mold-coverage.html" target="_blank" rel="noopener">TDI, when are water damage and mold covered <span>(Texas regulator)</span></a><a href="https://www.texasattorneygeneral.gov/consumer-protection/home-real-estate-and-travel/mold-remediation" target="_blank" rel="noopener">Texas Attorney General, mold remediation: assessors and remediators are licensed <span>(Texas)</span></a><a href="https://www.reddit.com/r/adjusters/comments/11cxvjk/" target="_blank" rel="noopener">r/adjusters: long-standing moisture and mold complicate coverage <span>(Carrier adjusters)</span></a><p class="weak" style="margin:6px 0">Gap: Florida licensing statute and Georgia rules: links still to be confirmed</p></div>
+</div>
+
+<div class="box">
+<span class="tag t-new">New</span> <span class="tag t-done">Written</span>
+<h3>Lesson 8. What mold does to the body, and why it matters</h3>
+<div class="say">
+<p>For many people, mold does nothing. For others, it causes a stuffy nose, sore throat, cough, wheezing, burning eyes or a skin rash. The CDC says people with asthma or mold allergies can have severe reactions, and people with weak immune systems or chronic lung disease can get lung infections.</p>
+<p>That is why the homeowner's household matters. Ask who lives there: children, older relatives, anyone with asthma, allergies, a lung condition or a weakened immune system. A small patch in a house with an asthmatic child is a bigger deal than the same patch in an empty guest room. It also explains why homeowners push to fix it fast.</p>
+<p>Keep your role clear. You are not a doctor and you do not diagnose. There is no blood test that proves where or when someone was exposed to mold, the CDC says, so do not write that mold caused anyone's illness. Write down what the household reports, tell them to ask their doctor, and keep health questions out of your estimate. Wear a mask when you go into a space with visible growth.</p>
+<p>We are weak here: the science on longer-term effects is still debated, and a doctor has not reviewed this lesson. Check your state for the current rule.</p>
+</div>
+<div class="src"><b>Sources</b><a href="https://www.cdc.gov/mold" target="_blank" rel="noopener">CDC, mold: health effects <span>(Official)</span></a><a href="https://www.cdc.gov/mold/faqs.htm" target="_blank" rel="noopener">CDC, basic facts about mold and dampness (no blood test for exposure) <span>(Official)</span></a><a href="https://www.cdc.gov/niosh/mold/health-problems/" target="_blank" rel="noopener">CDC NIOSH, mold health problems <span>(Official)</span></a></div>
+</div>
+
+<div class="box">
+<span class="tag t-new">New</span> <span class="tag t-done">Written</span>
+<h3>Lesson 9. Asbestos: when to stop, when to test, and what it does</h3>
+<div class="say">
+<p>Older homes can have asbestos in floor tile, ceiling tile, pipe wrap, insulation, siding and roofing. You cannot tell by looking. The EPA says to treat suspect material as if it has asbestos and leave it alone. Asbestos that is in good shape and stays untouched is usually not the danger. The danger starts when it is damaged or disturbed, because tiny fibers go into the air.</p>
+<p>That is exactly what a storm, a leak or a repair does. So test when the suspect material is damaged, or when work is going to disturb it. The EPA says to use a trained, accredited professional, and the sample goes to an accredited lab. Do not scrape, cut or sample it yourself, and do not let the homeowner.</p>
+<p>What it does to the body: breathed in, the fibers lodge in the lungs. Over many years that can cause scarring of the lungs, lung cancer and mesothelioma, a cancer of the lining around the lungs. The illness often appears decades later, and smoking raises the risk of lung cancer. That is why the homeowner will want it handled before anyone starts demolition.</p>
+<p>For you, it affects the claim too. Testing and safe removal can add cost and delay, and the policy may treat them differently. Document and report it. Do not promise coverage. We are weak here: rules on who may sample and how differ by state, and no one has checked how carriers pay for it. Check your state for the current rule.</p>
+</div>
+<div class="src"><b>Sources</b><a href="https://www.epa.gov/node/18017" target="_blank" rel="noopener">EPA, protect your family from asbestos: leave it alone, test only if damaged or disturbed <span>(Official)</span></a><a href="https://www.epa.gov/node/246131" target="_blank" rel="noopener">EPA, remodeling and asbestos: you can't tell by looking <span>(Official)</span></a><a href="https://cpsc.gov/safety-education/safety-guides/home/asbestos-home" target="_blank" rel="noopener">CPSC, asbestos in the home <span>(Federal safety agency)</span></a><a href="https://www.atsdr.cdc.gov/asbestos/health-effects/" target="_blank" rel="noopener">ATSDR, health effects of asbestos <span>(Official)</span></a><a href="https://archive.cdc.gov/www_atsdr_cdc_gov/csem/asbestos/respiratory_conditions_associated_with_asbestos.html" target="_blank" rel="noopener">ATSDR: respiratory conditions and how long they take to appear <span>(Official)</span></a><p class="weak" style="margin:6px 0">Gap: State rules on who may sample: not linked yet</p></div>
+</div>
+
+<div class="box"><span class="tag t-new">New</span> <span class="tag t-hold">Needs research</span><h3>Lesson 9B. Asbestos found: proper handling and disposal</h3><p class="weak">Who may remove it, what must be bagged and sealed, where it may go, what the homeowner must not do, and who has to be notified, in Florida, Georgia and Texas. Sources requested: EPA, OSHA, and each state's environmental and health agencies. Written once the links come back.</p></div>
+
+<div class="box"><span class="tag t-new">New</span> <span class="tag t-hold">Needs research</span><h3>Lesson 9C. Wind and hail damage</h3><p class="weak">What wind and hail do to roofs, siding and openings; direct versus indirect wind damage; wear and tear versus storm damage; wind and hurricane deductibles in Florida, Georgia and Texas; weather records for the date of loss. Sources requested: NOAA and National Weather Service, Insurance Institute for Business and Home Safety, state insurance departments, and the Windstorm Insurance Network. Written once the links come back.</p></div>
+
+<h2>5. The Money</h2>
+<div class="box"><span class="tag t-hold">Next to write</span><h3>Lesson 10. Actual cash value, replacement cost and depreciation</h3><p class="weak">Two of three research results put this in the first group. Written next.</p></div>
+<div class="box"><span class="tag t-hold">Needs more research</span><h3>Lesson 11. Matching, and ordinance and law</h3><p class="weak">Florida has a matching rule. Georgia and Texas are thin.</p></div>
+
+<h2>6. The Other Side</h2>
+<div class="box"><span class="tag t-hold">Next to write</span><h3>Lesson 12. Carrier field and desk adjusters</h3><p class="weak">Who has authority, and what each one wants to see.</p></div>
+<div class="box"><span class="tag t-hold">Next to write</span><h3>Lesson 13. Supplements and reopened claims</h3><p class="weak">Send only what changed. Florida defines the difference between supplemental and reopened.</p></div>
+<div class="box"><span class="tag t-hold">Needs more research</span><h3>Lesson 14. The mortgage company on the check</h3><p class="weak">Sources now gathered on the state, Associations and Commentary tabs. Florida, Texas and lender rules found; Georgia has no statute or agency page yet. Written once the adjuster-side questions are settled.</p></div>
+
+<h2>7. When It Gets Hard</h2>
+<div class="box"><span class="tag t-hold">Held</span><h3>Lessons 15 to 18. Reservation of rights, examinations under oath, appraisal, mediation and attorneys, denials</h3><p class="weak">All three research results call these too thin and too legal for beginners. They wait for a lawyer's review and for what adjusters in the app tell us.</p></div>
+
+<h2>8. Finding the Claims</h2>
+<div class="box"><span class="tag t-wait">Waits for adjusters</span><h3>Lesson 19. What adjusters find that homeowners miss</h3><p class="weak">The research found almost nothing reliable here. This lesson is built from what adjusters using the app agree on, and only after enough of them agree.</p></div>
+
+
+<script>
+(function(){var tabs=document.querySelectorAll('.tabs button');function show(k){tabs.forEach(function(b){b.setAttribute('aria-selected',b.id==='t-'+k?'true':'false')});document.querySelectorAll('.panel').forEach(function(x){x.hidden=x.id!=='p-'+k});try{sessionStorage.setItem('st',k)}catch(e){}}
+tabs.forEach(function(b){b.addEventListener('click',function(){show(b.id.slice(2))})});var k='fl';try{k=sessionStorage.getItem('st')||'fl'}catch(e){}show(k)})();
+
+(function(){var q=document.getElementById('q'),sc=document.getElementById('sc');if(!q)return;
+var main=document.querySelector('main')||document.body;
+function boxes(){return Array.prototype.slice.call(document.querySelectorAll('.box'))}
+function reset(){boxes().forEach(function(b){b.hidden=false;if(b.tagName==='DETAILS'&&b.dataset.so){b.open=false;delete b.dataset.so}});
+document.querySelectorAll('.src a').forEach(function(a){a.hidden=false});document.querySelectorAll('main h2:not(.keep)').forEach(function(h){h.hidden=false});
+var k='fl';try{k=sessionStorage.getItem('st')||'fl'}catch(e){}var t=document.getElementById('t-'+k);if(t)t.click();sc.textContent=''}
+function run(){var v=q.value.trim().toLowerCase();if(!v){reset();return}
+document.querySelectorAll('.panel').forEach(function(x){x.hidden=false});var n=0;
+boxes().forEach(function(b){var txt=b.textContent.toLowerCase();
+if(b.tagName==='DETAILS'){var links=b.querySelectorAll('.src a'),sum=b.querySelector('summary').textContent.toLowerCase().indexOf(v)>-1,any=0;
+links.forEach(function(a){var m=sum||a.textContent.toLowerCase().indexOf(v)>-1;a.hidden=!m;if(m)any++});
+b.hidden=!any;if(any){b.open=true;b.dataset.so=1;n+=any}}
+else{var m=txt.indexOf(v)>-1;b.hidden=!m;if(m)n++}});
+document.querySelectorAll('main h2').forEach(function(h){var p=h.parentNode,vis=false;
+if(p.classList&&p.classList.contains('panel')){var nx=h.nextElementSibling;while(nx){if(nx.classList.contains('box')&&!nx.hidden){vis=true;break}nx=nx.nextElementSibling}}
+else{var nx=h.nextElementSibling;while(nx&&nx.tagName!=='H2'){if(nx.classList.contains('box')&&!nx.hidden){vis=true;break}nx=nx.nextElementSibling}}
+h.hidden=!vis});
+sc.textContent=n?n+' found':'Nothing found. Try a shorter word.'}
+q.addEventListener('input',run);q.addEventListener('search',run)})();
+
+(function(){var ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance==='undefined')return;
+var cur=null;function stop(){ss.cancel();if(cur){cur.textContent='\u25B6 Play';cur=null}}
+function targets(){var out=[];document.querySelectorAll('.say').forEach(function(e){out.push(e)});
+document.querySelectorAll('.box').forEach(function(b){var h=b.querySelector('h3');if(h&&/^(Why this course exists|How it works)/.test(h.textContent))out.push(b)});return out}
+targets().forEach(function(el){var btn=document.createElement('button');btn.type='button';btn.className='play';btn.textContent='\u25B6 Play';btn.setAttribute('aria-label','Play this section aloud');
+btn.addEventListener('click',function(){if(cur===btn){stop();return}stop();
+var t=Array.prototype.map.call(el.querySelectorAll('p'),function(p){return p.textContent}).join(' ');
+var u=new SpeechSynthesisUtterance(t);u.rate=1.1;u.onend=u.onerror=function(){if(cur===btn){btn.textContent='\u25B6 Play';cur=null}};
+cur=btn;btn.textContent='\u25A0 Stop';ss.speak(u)});
+var h=el.querySelector('h3');if(el.classList.contains('say'))el.insertBefore(btn,el.firstChild);else if(h)h.insertAdjacentElement('afterend',btn)});
+window.addEventListener('pagehide',function(){ss.cancel()})})();
+
+(function(){var sh=document.createElement('div');sh.id='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Sources');
+sh.innerHTML='<div class="bd"></div><div class="sh"><div class="hd"><b id="shT"></b><button type="button" class="x" aria-label="Close sources">\u2715</button></div><div id="shB"></div></div>';document.body.appendChild(sh);
+var last=null;function close(){sh.classList.remove('on');if(last)last.focus()}
+sh.querySelector('.bd').addEventListener('click',close);sh.querySelector('.x').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('on'))close()});
+document.querySelectorAll('.box .src').forEach(function(src){if(src.closest('details.lib'))return;
+var links=src.querySelectorAll('a'),box=src.closest('.box'),h=box.querySelector('h3');
+var b=document.createElement('button');b.type='button';b.className='srcbtn';b.textContent='Sources ('+links.length+')';
+b.addEventListener('click',function(){last=b;document.getElementById('shT').textContent=h?h.textContent:'Sources';
+var body=document.getElementById('shB');body.innerHTML='';Array.prototype.forEach.call(src.childNodes,function(n){body.appendChild(n.cloneNode(true))});
+body.querySelectorAll('b').forEach(function(x){x.remove()});sh.classList.add('on');sh.querySelector('.x').focus()});
+src.classList.add('sb');src.insertAdjacentElement('afterend',b)})})();
+</script>
+</main>
+</body>
+</html>
