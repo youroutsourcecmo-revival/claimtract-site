@@ -124,6 +124,7 @@ function arrowTick(){var a=adoc(),w=aw();
  try{if(st.idx>=0&&w&&w.ctLiveTab&&w.ctLiveTab.joined(st.idx))adv(6)}catch(e){}
  var hit=null,k;for(k=st.arr;k<=6;k++){hit=tgt(k);if(hit)break}
  ARS.forEach(function(el){el.style.display='none'});
+ if(a&&a.getElementById('ctlbx'))return;
  if(!hit||st.arr>6)return;
  if(a&&a.querySelector('.lthint'))return;var el=ARS[hit.w],cr=el.parentNode.getBoundingClientRect(),L=0,T=0;
  if(hit.d==='down'){L=hit.x-15;T=hit.y-30}else if(hit.d==='up'){L=hit.x-15;T=hit.y}else if(hit.d==='left'){L=hit.x;T=hit.y-15}else{L=hit.x-30;T=hit.y-15}

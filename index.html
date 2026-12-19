@@ -2733,6 +2733,6 @@ html.ct-full #rail .fdx{display:block}
 <script>/* CT-PRESENCE-BEAT (20261216 round 6): a NAMED visit (the address carries ?lid=) sends a small "still here" beat every 30 s while the tab is showing, at most 40 beats (20 minutes), so the dashboard can say "on the site right now". An anonymous visit sends nothing extra. It rides on ct-tap.js (window.ctLog), so a browser opened once with ?ctowner=1 stays silent. */
 (function(){var q=new URLSearchParams(location.search),lid=String(q.get("lid")||"").replace(/[^0-9A-Za-z_-]/g,"").slice(0,40),n=0;if(!lid)return;setInterval(function(){if(document.hidden||n>=40||!window.ctLog)return;n++;window.ctLog("beat",{lid:lid})},30000)})();</script>
 <script src="/assets/ct-alex-sales.js?v=1214a" defer></script>
-<script src="/assets/ct-flow.js?v=1219zl" defer></script>
+<script src="/assets/ct-flow.js?v=1219zm" defer></script>
 </body>
 </html>
