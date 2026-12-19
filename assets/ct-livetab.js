@@ -52,9 +52,25 @@
     return c;
   }
   function cur() { if (!openId) return null; return openId.charAt(0) === 's' ? sconv(+openId.slice(1)) : rconv(openId.slice(1)); }
-  function count() { return real() ? rlist().length : srows().length; }
+  function count() { return real() ? rlist().length : named().length; }
 
   /* ---------- views ---------- */
+  /* the two no-name group rows: live head counts from the same person record as the lock screen */
+  function grpRow(k, ttl) { var n = stage(k).n; if (!n) return ''; return '<div class="lti ltgrp" role="button" tabindex="0" data-ltgrp="' + k + '"><span class="lta ltga"><i></i></span><div><b>' + esc(ttl) + '</b><small>' + (k === 'typing' ? 'Nothing to do.' : 'Your Attention video is playing.') + '</small></div><s class="ltbdg2">' + n + '</s></div>'; }
+  function visSheet(k) {
+    var g = stage(k), old = document.getElementById('ltcad'); if (old) old.remove();
+    var sh = document.createElement('div'); sh.id = 'ltcad'; sh.className = 'ltcad'; document.body.appendChild(sh);
+    function draw() {
+      var m = []; Object.keys(PPL).forEach(function (pid) { var p = PPL[pid]; if (p.k === k) m.push({ pid: pid, p: p }); });
+      var h = '<div class="ltcb"><div class="ltcbh"><button type="button" data-cadx class="ltbk" aria-label="Back">&#8249; Back</button><b>' + esc(k === 'typing' ? 'Typing to your assistant' : 'Visiting your website') + '</b></div><div class="ltnl">';
+      if (!m.length) h += '<p class="mse">Nobody right now.</p>';
+      m.forEach(function (x, ix) { var t = /^Someone in (.+)$/.exec(x.p.l), o = x.p.id ? pool()[+x.p.id.slice(1)] : null, town = t ? t[1] : (o && o.c) || '', mins = Math.floor((Date.now() - x.p.t) / 60000);
+        h += '<div class="ltnr ltgr"><b class="ltdot lv-b"></b><span style="flex:1">Visitor ' + (ix + 1) + (town ? ', ' + esc(town) : '') + '<br><small>' + esc(SCHIP[x.p.s] || 'Watching') + '</small></span><time>' + ago(mins) + '</time></div>'; });
+      sh.innerHTML = h + '</div></div>';
+    }
+    sh.onclick = function (e) { e.stopPropagation(); if (e.target === sh || e.target.closest('[data-cadx]')) sh.remove(); };
+    draw(); sh._t = setInterval(function () { if (!sh.parentNode) { clearInterval(sh._t); return; } draw(); }, 1000);
+  }
   function listHtml() {
     var h = '<div class="ltl card">';
     if (real()) {
@@ -62,7 +78,8 @@
       if (!L.length) return '<p class="mse">Nobody on your website this minute. When a homeowner talks with your assistant, the conversation shows here, live.</p>';
       L.forEach(function (r) { var nm = r.who || (r.topic ? cap(r.topic) : 'A homeowner'); h += '<div class="lti" data-ltopen="r' + esc(r.sid) + '"><span class="lta">' + esc(nm.charAt(0)) + '<i></i></span><div><b>' + esc(nm) + (r.town ? ' <span>· ' + esc(r.town) + '</span>' : '') + '</b><small>' + (r.asked ? 'Asked for you' : r.photos ? r.photos + ' photo' + (r.photos > 1 ? 's' : '') : 'Reading your site') + '</small></div><time>' + ago(r.mins) + '</time></div>'; });
     } else {
-      srows().forEach(function (r) { var o = pool()[r.i]; h += '<div class="lti' + (r.ty ? ' lti-typ' : '') + '" data-ltopen="s' + r.i + '"><span class="lta" style="background:' + o.k + '">' + esc(o.n.charAt(0)) + '<i></i></span><div><b>' + esc(o.n) + ' <span>· ' + esc(o.c) + ' ·</span> <em>' + esc(o.t) + '</em></b><small>' + (r.ty || typedNow(D['s' + r.i]) ? '<span class="ltty"><i></i><i></i><i></i></span> is typing' : esc(o.s)) + '</small>' + (function () { var z = stat(r.i); return '<span class="ltchip ' + z[1] + '">' + z[0] + '</span>'; })() + '</div><time>' + ago(r.a) + '</time></div>'; });
+      h += grpRow('watch', 'Visiting your website') + grpRow('typing', 'Typing to your assistant');
+      named().forEach(function (r) { var o = pool()[r.i]; h += '<div class="lti' + (r.ty ? ' lti-typ' : '') + '" data-ltopen="s' + r.i + '"><span class="lta" style="background:' + o.k + '">' + esc(o.n.charAt(0)) + '<i></i></span><div><b>' + esc(o.n) + ' <span>· ' + esc(o.c) + ' ·</span> <em>' + esc(o.t) + '</em></b><small>' + (r.ty || typedNow(D['s' + r.i]) ? '<span class="ltty"><i></i><i></i><i></i></span> is typing' : esc(o.s)) + '</small>' + (function () { var z = stat(r.i); return '<span class="ltchip ' + z[1] + '">' + z[0] + '</span>'; })() + '</div><time>' + ago(r.a) + '</time></div>'; });
     }
     h += '</div>';
     if (!real()) h += '<p class="ltn">Sample. These are the people on the Home card. Tap one to see the conversation and join it.</p>';
@@ -100,7 +117,7 @@
 
   /* open Messages on the Live now tab, optionally with one conversation open */
   function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { note: function (k, pid, l, a, b) { if (!pNote(k, pid, l, a, b)) return null; syncBanner(); var K = sk(k); return GK.indexOf(K) >= 0 ? { n: stage(K).n, lv: nLv(K), k: K } : { n: 1, lv: nLv(K), k: null }; }, rename: function (from, to, l) { if (PPL[from] && !PPL[to]) { PPL[to] = PPL[from]; PPL[to].id = /^s\d+$/.test(to) ? to : null; PPL[to].l = l || PPL[to].l; delete PPL[from]; } }, stage: stage, group: function (k) { grpSheet(k); }, banner: function (a, b, id, k, who, pid, mode) { drop(a, b, id, 0, k, who, mode || 1, pid); }, typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing', first); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, nLv: nLv, snd: snd, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
+  window.ctLiveTab = { note: function (k, pid, l, a, b) { if (!pNote(k, pid, l, a, b)) return null; syncBanner(); var K = sk(k); return GK.indexOf(K) >= 0 ? { n: stage(K).n, lv: stage(K).n > 1 ? nLv(K) : nLv(k), k: K } : { n: 1, lv: nLv(K), k: null }; }, rename: function (from, to, l) { if (PPL[from] && !PPL[to]) { PPL[to] = PPL[from]; PPL[to].id = /^s\d+$/.test(to) ? to : null; PPL[to].l = l || PPL[to].l; delete PPL[from]; } }, stage: stage, group: function (k) { grpSheet(k); }, banner: function (a, b, id, k, who, pid, mode) { drop(a, b, id, 0, k, who, mode || 1, pid); }, typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing', first); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, nLv: nLv, snd: snd, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
 
   /* ---------- pick-three scheduling (Ezekiel Dec 19) ----------
      The calendar icon in the Live thread opens a small picker: a week strip, time chips, up to three picks, one Send times.
@@ -114,7 +131,7 @@
   function cad() { var o = null; try { o = JSON.parse(localStorage.getItem(CADK) || 'null'); } catch (e) {} if (!o || !o.days || !o.days.length) return JSON.parse(JSON.stringify(CAD0)); o.len = Math.min(3, Math.max(1, +o.len || 2)); o.start = +o.start; o.end = +o.end; if (!(o.end > o.start)) { o.start = 8; o.end = 18; } o.win = o.win === 0 ? 0 : 1; return o; }
   /* notification switches: one per event type, saved with the other sample settings */
   var NSK = 'ct_nsw_demo' + (window.top !== window.self ? '_f' : '');
-  var NEV = [['watch', 'Someone is watching your video'], ['box', 'Someone chose a box'], ['name', 'Someone left a name'], ['typing', 'Someone is typing'], ['talking', 'Your assistant is talking with someone'], ['photos', 'Someone uploaded photos'], ['picked', 'Someone picked a time'], ['other', 'Someone needed other times'], ['booked', 'Booked'], ['arrive', 'A new person arrives']];
+  var NEV = [['watch', 'People are watching'], ['box', 'Someone chose a box'], ['name', 'Someone left a name'], ['typing', 'People are typing'], ['talking', 'Your assistant is talking with someone'], ['photos', 'Someone uploaded photos'], ['picked', 'Someone picked a time'], ['other', 'Someone needed other times'], ['booked', 'Booked'], ['arrive', 'A new person arrives']];
   var NPRE = { all: NEV.map(function (e) { return e[0]; }), imp: ['name', 'photos', 'booked', 'other'], quiet: ['booked'] };
   /* one level per event: b = blue, nothing to do, silent. w = white, normal, quiet sound. g = gold, needs him now, strong sound. Change a level here and every banner, lock notice and Settings dot follows. */
   var NLV = { watch: 'b', box: 'w', name: 'g', typing: 'b', talking: 'b', photos: 'w', picked: 'w', other: 'w', booked: 'b', arrive: 'w' };
@@ -236,19 +253,22 @@
   /* one person model: every homeowner is in exactly one stage; the badges are live head counts per stage */
   var STAGES = ['watch', 'box', 'typing', 'name', 'photos', 'picked', 'booked']; /* the one stage order table */
   var SORD = { watch: 0, arrive: 0, box: 1, typing: 2, name: 3, photos: 4, picked: 5, booked: 6 };
-  var GK = ['watch', 'box', 'typing', 'photos']; /* stages that group; name, picked and booked stay per person */
-  var GT = { watch: ['People are watching', 'Your Attention video is playing.'], box: ['People chose a box', 'Tap to see who.'], typing: ['People are typing', 'Nothing to do.'], photos: ['People sent photos', 'Tap to look.'] };
+  var GK = ['watch', 'typing', 'photos']; /* stages that group; name, picked and booked stay per person */
+  var GT = { watch: ['People are watching', 'Your Attention video is playing.'], typing: ['People are typing', 'Nothing to do.'], photos: ['People sent photos', 'Tap to look.'] };
   var SCHIP = { watch: 'Watching', box: 'Chose a box', typing: 'Typing', photos: 'Sent photos', picked: 'Picked a time' };
   var PPL = {};
-  function sk(kind) { return kind === 'arrive' ? 'watch' : kind; }
+  function sk(kind) { return kind === 'arrive' || kind === 'box' ? 'watch' : kind; }
   function pNote(kind, pid, label, a, b) {
     var o = SORD[kind]; if (o == null || !pid) return false;
     var p = PPL[pid]; if (p && o <= p.o) return false;
-    PPL[pid] = { l: label || 'Someone', o: o, k: STAGES[o], a: a || '', b: b || '', id: /^s\d+$/.test(pid) ? pid : null };
+    PPL[pid] = { l: label || 'Someone', o: o, s: STAGES[o], k: o <= 1 ? 'watch' : STAGES[o], t: Date.now(), a: a || '', b: b || '', id: /^s\d+$/.test(pid) ? pid : null };
     return true;
   }
   function stage(k) { var m = []; Object.keys(PPL).forEach(function (pid) { var p = PPL[pid]; if (p.k === k) m.push({ l: p.l, a: p.a, b: p.b, id: p.id }); }); return { n: m.length, mem: m, lv: nLv(k) }; }
-  function chipOf(pid) { var p = PPL[pid]; return p && SCHIP[p.k] ? SCHIP[p.k] : ''; }
+  function chipOf(pid) { var p = PPL[pid]; return p && SCHIP[p.s] ? SCHIP[p.s] : ''; }
+  /* named rows hide while the person is still anonymous (watching, chose a box, typing) */
+  function anon(r) { var p = PPL['s' + r.i]; return !!(p && p.o < 3); }
+  function named() { return srows().filter(function (r) { return !anon(r); }); }
   /* after any move, the banner on screen follows the counts */
   function syncBanner() {
     var d = document.getElementById('ltdrop'); if (!d) return; var k = d.getAttribute('data-g'); if (!k) return;
@@ -277,8 +297,8 @@
     if (SORD[kind] != null) {
       pid = pid || id || ('x' + (who || a));
       moved = noreg === 1 ? true : noreg ? false : pNote(kind, pid, who || String(a).split(' ')[0], a, b);
-      if (moved) { syncBanner(); }
-      if (moved && GK.indexOf(K) >= 0) g = stage(K);
+      if (moved) { syncBanner(); try { paint(); } catch (e) {} }
+      if (moved && GK.indexOf(K) >= 0) g = stage(K); if (g.n < 2) g.lv = nLv(kind);
     }
     try { if (noreg !== 1 && noreg !== 2 && window.ctLockNotify && window.ctLockNotify(a, b, id, kind, g && { n: g.n, lv: g.lv, k: K })) return null; } catch (e) {}
     if (!arrow && openId === id && !(g && g.n > 1)) return null;
@@ -409,6 +429,7 @@
     if (t.closest('[data-golive],[data-go="livechat"]')) { e.preventDefault(); e.stopPropagation(); return openLive(null); }
     var x;
     if (t.closest('.ltph img')) { var cph = cur(); if (cph && cph.photoNew) { cph.photoNew = 0; cph.calHint = 1; setTimeout(paint, 500); } }
+    if ((x = t.closest('[data-ltgrp]'))) { e.preventDefault(); e.stopPropagation(); return visSheet(x.getAttribute('data-ltgrp')); }
     if (t.closest('[data-ltnot]')) { e.preventDefault(); e.stopPropagation(); return nSheet(); }
     if (t.closest('[data-ltcad]')) { e.preventDefault(); e.stopPropagation(); return cadSheet(); }
     if ((x = t.closest('[data-ltopen]'))) { e.stopPropagation(); openId = x.getAttribute('data-ltopen'); return paint(); }
@@ -627,6 +648,7 @@
     '@media(max-width:360px){.seg.msf>span{font-size:13px!important;padding-left:2px!important;padding-right:2px!important}}.view .scr input[type=text],.view .scr input[type=search],.view .scr input:not([type]){min-height:40px}' +
     '@media(max-width:360px){.ltcb{padding-left:8px;padding-right:8px}.ltcdays{gap:3px}.ltcdays button{min-width:40px}}' +
     '.ltdrop:has(.ltbdg){padding-right:48px}.ltbdg{position:absolute;right:12px;bottom:8px;min-width:24px;height:24px;line-height:24px;padding:0 7px;border-radius:12px;background:#fff;color:#111;font:800 13px/24px Inter,system-ui,sans-serif;text-align:center;text-decoration:none}.ltcbh .ltbk{width:auto!important;padding:0 14px;border-radius:20px;font-size:15px}.ltgr{min-height:44px}.ltdrop.lv-b{border-left:6px solid #3B82F6;background:linear-gradient(90deg,rgba(59,130,246,.32),#14161A 75%)}.ltdrop.lv-w{border-left:6px solid #fff}.ltdrop.lv-g{border-left:6px solid #F5A524;background:linear-gradient(90deg,rgba(245,165,36,.34),#14161A 75%)}' +
+    '.ltgrp{min-height:56px}.ltga{background:#3B82F6!important;position:relative}.ltga i{display:none}.ltbdg2{flex:none;min-width:28px;height:28px;line-height:28px;padding:0 8px;border-radius:14px;background:#3B82F6;color:#fff;font:700 14px/28px system-ui;text-align:center;text-decoration:none}.ltgr small{font-size:13px;opacity:.7}.ltgr time{font-size:13px;opacity:.7}',
     '.ltdot{flex:none;width:12px;height:12px;border-radius:50%;margin-right:10px}.ltdot.lv-b{background:#3B82F6}.ltdot.lv-w{background:#fff;border:1px solid #8a8f9a}.ltdot.lv-g{background:#F5A524}' +
     '.ltnl{margin:6px 0}.ltnr{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--ln);background:transparent;color:inherit;font:600 14px Inter,system-ui;text-align:left;cursor:pointer;padding:0 2px}.ltnr i{flex:0 0 46px;height:28px;border-radius:14px;background:#4a4f5a;position:relative;transition:background .15s}.ltnr i:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.ltnr i.on{background:var(--go)}.ltnr i.on:after{left:21px}' +
     '.ltcsel{display:flex;gap:8px;margin:8px 0}.ltcsel label{flex:1;font:700 13px Inter,system-ui;display:flex;flex-direction:column;gap:4px}.ltcsel select{min-height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:inherit;font:15px Inter,system-ui;padding:0 8px}.ltcpv{font-weight:700}.ltcb .ltgo{margin-top:8px}';

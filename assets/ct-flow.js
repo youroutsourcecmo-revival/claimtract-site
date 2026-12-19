@@ -48,7 +48,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function nOn(k){try{var o=JSON.parse(localStorage.getItem('ct_nsw_demo_f')||'null');return !o||!o.on||o.on.indexOf(k)>=0}catch(e){return true}}
 function lvOf(k){try{return aw().ctLiveTab.nLv(k)}catch(e){return 'w'}}
-var GKS={watch:1,box:1,typing:1,photos:1},GTS={watch:['People are watching','Your Attention video is playing.'],box:['People chose a box','Tap to see who.'],typing:['People are typing','Nothing to do.'],photos:['People sent photos','Tap to look.']};
+var GKS={watch:1,typing:1,photos:1},GTS={watch:['People are watching','Your Attention video is playing.'],typing:['People are typing','Nothing to do.'],photos:['People sent photos','Tap to look.']};
 function pid(){return st.idx>=0?'s'+st.idx:'D'}
 function notify(title,body,tap,thumbs,go,kind,gi,who,nid){if(kind&&!nOn(kind))return;var w=$('flW');if(w)w.remove();
  var flowOwn=!gi;
