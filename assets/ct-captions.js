@@ -61,7 +61,7 @@
   var CSS = '.ctcap{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;display:none;justify-content:center;box-sizing:border-box}' +
     '.ctcap span{display:inline-block;max-width:100%;box-sizing:border-box;padding:3px 10px 4px;border-radius:8px;' +
     'background:none;color:#fff;font:600 16px/1.32 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;letter-spacing:.005em;' +
-    'text-shadow:0 0 3px #000,0 0 3px #000,0 1px 4px rgba(0,0,0,.9),1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;white-space:pre-line;overflow-wrap:break-word;-webkit-box-decoration-break:clone;box-decoration-break:clone}';
+    'white-space:pre-line;overflow-wrap:break-word;-webkit-box-decoration-break:clone;box-decoration-break:clone}';
   function addCss(d) { if (d.getElementById('ctcap-css')) return; var s = d.createElement('style'); s.id = 'ctcap-css'; s.textContent = CSS; (d.head || d.documentElement).appendChild(s); }
 
   var LIVE = [], raf = 0;
