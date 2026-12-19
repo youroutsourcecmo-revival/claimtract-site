@@ -134,7 +134,7 @@
   var NEV = [['watch', 'People are watching'], ['box', 'Someone chose a box'], ['name', 'Someone left a name'], ['typing', 'People are typing'], ['talking', 'Your assistant is talking with someone'], ['photos', 'Someone uploaded photos'], ['picked', 'Someone picked a time'], ['other', 'Someone needed other times'], ['saved', 'Someone saved the binder'], ['booked', 'Booked'], ['arrive', 'A new person arrives']];
   var NPRE = { all: NEV.map(function (e) { return e[0]; }), imp: ['name', 'saved', 'photos', 'booked', 'other'], quiet: ['booked'] };
   /* one level per event: b = blue, nothing to do, silent. w = white, normal, quiet sound. g = gold, needs him now, strong sound. Change a level here and every banner, lock notice and Settings dot follows. */
-  var NLV = { saved: 'w', watch: 'b', box: 'w', name: 'g', typing: 'b', talking: 'b', photos: 'w', picked: 'w', other: 'w', booked: 'b', arrive: 'w' };
+  var NLV = { saved: 'w', watch: 'b', box: 'w', name: 'g', typing: 'b', talking: 'b', photos: 'g', picked: 'w', other: 'w', booked: 'b', arrive: 'w' };
   function nLv(k) { return NLV[k] || 'w'; }
   function snd(lv) {
     if (lv === 'b') return;
