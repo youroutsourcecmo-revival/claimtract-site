@@ -37,7 +37,7 @@
       ['h', /water|leak|pipe|ceiling|laundry/.test(t) ? 'Last night. There\'s a stain now and the floor by it feels soft.' : 'After the storm Tuesday. Some shingles are in the yard.'],
       ['a', 'That helps. Could you send a photo or two? Your adjuster reads every word of this.'],
       ['p', /photo/i.test(o.s || '') ? o.s : 'Sent 2 photos', photosFor(t, +((/(\d+) photo/i.exec(o.s || '') || [])[1]) || 2)]];
-    return (D['s' + i] = { id: 's' + i, sample: 1, name: n, town: o.c, topic: t, k: o.k, msgs: M, joined: false });
+    return (D['s' + i] = { id: 's' + i, sample: 1, name: n, town: o.c, topic: t, k: o.k, msgs: M, joined: false, asst: o.asst });
   }
   /* ---------- real ---------- */
   function rlist() { var L = window.__ctLN; return (L && L.live) || []; }
@@ -77,7 +77,7 @@
     c.msgs.forEach(function (m) {
       if (m[0] === 'n') h += m[2] === 'binder' ? '<button class="ltnote ltnb" data-ltbinder>' + esc(m[1]) + ' &#8250;</button>' : '<div class="ltnote' + (m[2] === 'appt' ? ' ltna' : '') + '">' + esc(m[1]) + '</div>';
       else if (m[0] === 'p') h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltph">' + (m[2] && m[2].length ? m[2].map(function (u) { return '<img src="' + esc(u) + '" alt="Photo she sent" loading="lazy">'; }).join('') : '<i></i><i></i>') + '</span>' + esc(m[1]) + '</div></div>';
-      else h += '<div class="ltr ' + m[0] + '">' + (m[0] === 'a' ? AAV : m[0] === 'h' ? hav(c) : '') + '<div class="ltbub">' + (m[0] === 'a' ? '<small>Your assistant</small>' : '') + esc(m[1]) + '</div></div>';
+      else h += '<div class="ltr ' + m[0] + '">' + (m[0] === 'a' ? (c.asst ? '<img class="ltav" src="/assets/alex-headshot.jpg" alt="">' : AAV) : m[0] === 'h' ? hav(c) : '') + '<div class="ltbub">' + (m[0] === 'a' ? '<small>' + esc(c.asst || 'Your assistant') + '</small>' : '') + esc(m[1]) + '</div></div>';
     });
     if (typing(c)) h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltty"><i></i><i></i><i></i></span></div></div>';
     if (c.loading) h += '<div class="ltnote">Loading the conversation…</div>';
@@ -104,7 +104,7 @@
   var QT = { hi: 'Hi, it\'s me. I\'ve been reading along. Do you have a couple of minutes?', visit: 'Would tomorrow morning or afternoon be better for me to come take a look?' };
   function say(t) {
     t = String(t || '').trim(); var c = cur(); if (!t || !c) return; c.draft = '';
-    if (c.sample) { c.msgs.push(['me', t]); toast('Sample', 'Nothing was sent. On your account it goes to her for real.'); paint(); return; }
+    if (c.sample) { c.msgs.push(['me', t]); if (window.ctLiveSay) { try { window.ctLiveSay(t); } catch (e) {} } else toast('Sample', 'Nothing was sent. On your account it goes to her for real.'); paint(); return; }
     c.msgs.push(['me', t]); paint(); post('say', { t: t });
   }
   document.addEventListener('click', function (e) {

@@ -49,20 +49,21 @@ function notify(title,body,tap,thumbs,go){var w=$('flW');if(w)w.remove();var b=d
 function unlock(){lock.classList.add('fl-off')}function relock(){lock.classList.remove('fl-off')}
 function later(f,ms){st.timers.push(setTimeout(f,ms))}
 function openLive(i){var w=aw();try{w.ctLiveTab.open(i<0?null:'s'+i)}catch(e){try{w.__ct.go('messages')}catch(x){}}}
-function mkConv(label){var w=aw();if(!w||!w.__lcPool)return -1;var P=w.__lcPool;
- P.push({n:'Sample',c:'Jacksonville',t:'a stucco crack',s:'Sent 2 photos',k:'#E07A1F',m:[['h',label],['a','I\'m sorry to hear that. I\'m Esther, the adjuster\'s assistant. What\'s your first name?'],['h','Sample.']]});
- var i=P.length-1;try{w.__lcS.rows.unshift({i:i,a:0})}catch(e){}return i}
-function script(i){var w=aw();function P(m,ms,f){later(function(){if(!w.ctLiveTab||w.ctLiveTab.joined(i))return;w.ctLiveTab.push(i,m);f&&f()},ms)}
- P(['a','Thanks, Sample. When did you first notice it?'],3000);
- P(['h','After the storm last week. It runs down from the corner of the window.'],7500);
- P(['a','That helps. Could you send a photo or two? Your adjuster reads every word of this.'],11000);
- var ph=['/assets/claimphotos/house.jpg','/assets/claimphotos/roof3.jpg'];
- P(['p','Sent 2 photos',ph],16000,function(){notify('Sample uploaded 2 photos','Sample sent photos to your assistant.','Tap to view the photos',ph,function(){openLive(i)})})}
-function reset(){st.timers.forEach(clearTimeout);st.timers=[];st.n=0;st.idx=-1;nl.innerHTML='<p class="fl-wt" id="flW">Waiting for someone to watch your video.</p>';relock();loadedA=false;fc.src='about:blank';fa.src='about:blank';load()}
+function mkConv(label,greet,name){var w=aw();if(!w||!w.__lcPool)return -1;var P=w.__lcPool;
+ P.push({n:name,c:'Jacksonville',t:label.replace(/\.$/,'').toLowerCase(),s:'Sent 2 photos',k:'#E07A1F',asst:'Alex',m:[['h',label],['a',greet],['h',name]]});
+ var i=P.length-1;try{w.__lcS.rows.unshift({i:i,a:0})}catch(e){}
+ w.ctLiveSay=function(t){try{fc.contentWindow.postMessage({ctflow:'adjuster',text:t},location.origin)}catch(e){}};return i}
+function reset(){st.timers.forEach(clearTimeout);st.timers=[];st.n=0;st.idx=-1;st.buf=[];st.label='';nl.innerHTML='<p class="fl-wt" id="flW">Waiting for someone to watch your video.</p>';relock();loadedA=false;fc.src='about:blank';fa.src='about:blank';load()}
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.ctflow)return;var m=e.data;
  if(m.ctflow==='play'&&st.n<1){st.n=1;notify('Someone is watching','Your Attention Homeowner video is playing.','',null,function(){openLive(-1)})}
- if(m.ctflow==='pick'&&st.n<2){st.n=2;var lb=String(m.label||'a box');notify('Someone chose a box',lb,'',null,function(){openLive(-1)});
-  later(function(){var i=mkConv(lb);if(i<0)return;st.idx=i;st.n=3;notify('Sample is speaking with Esther','Your assistant is talking with Sample now.','Tap to monitor',null,function(){openLive(i)});script(i)},3500)}});
+ if(m.ctflow==='pick'&&st.n<2){st.n=2;st.label=String(m.label||'a box');notify('Someone chose a box',st.label,'',null,function(){openLive(-1)})}
+ var w=aw();
+ if(m.ctflow==='chat'){
+  if(st.idx<0){st.buf=st.buf||[];st.buf.push(m);if(m.role==='h'&&st.buf.some(function(x){return x.role==='a'})){var nm=String(m.text||'Sample').split(/\s+/)[0].slice(0,20)||'Sample',gr=(st.buf.filter(function(x){return x.role==='a'})[0]||{}).text||'';
+    var i=mkConv(st.label||'I ticked a box.',gr,nm);if(i<0)return;st.idx=i;st.n=3;notify('Sample is speaking with your assistant','Your assistant is talking with '+nm+' now.','Tap to monitor',null,function(){openLive(i)})}}
+  else if(w&&w.ctLiveTab&&!w.ctLiveTab.joined(st.idx)){w.ctLiveTab.push(st.idx,[m.role==='h'?'h':'a',String(m.text||'')])}
+  else if(w&&w.ctLiveTab&&m.role==='h'){w.ctLiveTab.push(st.idx,['h',String(m.text||'')])}}
+ if(m.ctflow==='photos'&&st.idx>=0&&w&&w.ctLiveTab){var ph=m.urls||[];w.ctLiveTab.push(st.idx,['p','Sent '+ph.length+' photos',ph]);notify('Sample uploaded '+ph.length+' photos','Sample sent photos to your assistant.','Tap to view the photos',ph,function(){openLive(st.idx)})}});
 $('flO').onclick=unlock;$('flK').onclick=relock;$('flR').onclick=reset;
 $('flJ').onclick=function(){try{var v=fc.contentWindow.document.querySelector('.cth-wv video');if(v){v.currentTime=21;v.play()}}catch(e){}};
 })();
