@@ -504,13 +504,13 @@ function ctShare(via) { /* Dec 2: share buttons work (were dead) */
   if (!u || /\/card\//.test(u)) u = location.origin + location.pathname.replace(/card\/?$/, '');
   /* Dec 20: the share link rotates between two preview titles and two pictures (relay pages /s1/ to /s4/, made by tools/make-share-relays.py); only where the relays exist */
   if (ADJ === 'cedric-moore' && u.replace(/\/+$/, '').slice(-ADJ.length - 1) === '/' + ADJ) u = u.replace(/\/*$/, '/') + ('s' + (1 + Math.floor(Math.random() * 4)) + '/');
-  const msg = 'I think you need to see this: ';
+  const msg = ''; /* Dec 20 (founder): the link goes out alone; the preview card does the talking */
   const e = encodeURIComponent;
   const go = (href) => { try { const w = window.open(href, '_blank', 'noopener'); if (!w) location.href = href; } catch (x) { location.href = href; } };
   if (via === 'Text') location.href = 'sms:?&body=' + e(msg + u);
   else if (via === 'WhatsApp') go('https://wa.me/?text=' + e(msg + u));
   else if (via === 'Facebook') go('https://www.facebook.com/sharer/sharer.php?u=' + e(u));
-  else if (via === 'Email') location.href = ('mailto:?subject=' + e('A public adjuster worth seeing') + '&body=' + e(msg + u));
+  else if (via === 'Email') location.href = ('mailto:?subject=' + e('Worth a look') + '&body=' + e(msg + u));
   else { const done = () => { try { const t = document.createElement('div'); t.textContent = 'Link copied'; t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#17212B;color:#fff;font-size:13px;padding:9px 14px;border-radius:99px;z-index:99'; document.body.appendChild(t); setTimeout(() => t.remove(), 1600); } catch (x) {} };
     try { navigator.clipboard.writeText(u).then(done, done); } catch (x) { done(); } }
   ctPost({ ev: 'share', via: via });
