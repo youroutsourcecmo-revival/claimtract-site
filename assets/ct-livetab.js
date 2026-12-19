@@ -131,6 +131,7 @@
     var first = String(c.name).split(' ')[0], a = { name: String(c.name || ''), address: c.addr || smpAddr(c.town ? c.town + ', FL' : ''), phone: c.phone || '', date: slot.date, time: slot.time, end: '', kind: 'in_person', convId: c.id, sid: '', topic: c.topic || '', sample: true };
     a.label = apLine(a);
     var msgs = c.msgs.map(function (m) { return m[0] === 'me' ? ['c', m[1]] : m[0] === 'p' ? ['h', '[photo]', m[2] || []] : m[0] === 'times' || m[0] === 'n' ? ['n', m[0] === 'n' ? m[1] : 'Times offered'] : [m[0], m[1]]; }).concat([['n', 'Appointment set · ' + a.label]]);
+    if (c.appt) { a.id = c.appt.id; var ai = APPTS.map(function (x) { return x.id; }).indexOf(a.id); if (ai >= 0) APPTS[ai] = a; c.appt = JSON.parse(JSON.stringify(a)); c.draft = ''; c.msgs.push(['n', 'Appointment changed · ' + a.label, 'appt']); toast('Appointment changed', 'It\'s updated on your calendar.'); return paint(); }
     window.ctApptMade({ sample: 1, convId: c.id, name: a.name, address: a.address, topic: a.topic, msgs: msgs, label: a.label }).then(function (r) {
       if (!r || !r.ok) { toast('Not saved', 'Try again.'); return; }
       a.id = 'a' + Date.now(); APPTS.push(a); APPTS.sort(function (x, y) { return (x.date + x.time) < (y.date + y.time) ? -1 : 1; });
@@ -167,7 +168,7 @@
     if (t.closest('[data-ltback]')) { e.stopPropagation(); openId = null; return paint(); }
     if (t.closest('[data-ltjoin]')) { e.stopPropagation(); var c = cur(); if (!c) return; if (c.sample) { c.joined = true; c.msgs.push(['n', 'You joined. Your assistant stepped back.']); paint(); setTimeout(function () { var i = document.getElementById('ltin'); if (i && window.top === window.self) i.focus(); }, 80); return; } t.closest('[data-ltjoin]').disabled = true; return post(c.asked || c.answer === 'yes' ? 'join' : 'offer'); }
     if ((x = t.closest('[data-ltq]'))) { e.stopPropagation(); var k = x.getAttribute('data-ltq'), cq = cur(); if (!cq) return; if (k === 'hi') cq.qHi = 1; if (k === 'visit') { cq.qVisit = 1; if (cq.sample) setTimeout(function () { if (!cq.appt) { cq.msgs.push(['h', 'Tomorrow morning works. Around 10?']); paint(); } }, 1400); } return say(QT[k]); }
-    if (t.closest('[data-ltappt]')) { e.stopPropagation(); var ca = cur(); if (ca && ca.joined && !ca.appt && t.closest('.ltc')) { ca.pick = ca.pick ? null : { day: 0, sel: [] }; return paint(); } return apptJump(ca); }
+    if (t.closest('[data-ltappt]')) { e.stopPropagation(); var ca = cur(); if (ca && t.closest('.ltc')) { ca.pick = ca.pick ? null : { day: 0, sel: [] }; return paint(); } return apptJump(ca); }
     if (t.closest('[data-ltpkx]')) { e.stopPropagation(); var cx = cur(); if (cx) { cx.pick = null; paint(); } return; }
     if ((x = t.closest('[data-ltpkd]'))) { e.stopPropagation(); var cd = cur(); if (cd && cd.pick) { cd.pick.day = +x.getAttribute('data-ltpkd'); paint(); } return; }
     if ((x = t.closest('[data-ltpkt]'))) { e.stopPropagation(); var cp = cur(); if (cp && cp.pick && !x.disabled) { var k = x.getAttribute('data-ltpkt'), ix = cp.pick.sel.indexOf(k); if (ix >= 0) cp.pick.sel.splice(ix, 1); else if (cp.pick.sel.length < 3) cp.pick.sel.push(k); paint(); } return; }
