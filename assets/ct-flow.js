@@ -93,7 +93,10 @@ function noticeEl(t){var L=[].slice.call(nl.querySelectorAll('.fl-n')).filter(fu
 /* each step returns {w:0|1 (card or app side), x,y: where the tip points (viewport), d: direction} or null */
 function tgt(k){var c=cdoc(),a=adoc(),r;
  if(k===0&&c){r=fromFrame(fc,c.querySelector('.cth-wv'));var v=c.querySelector('.cth-wv video');if(r&&v&&v.paused&&v.currentTime<1)return{w:0,x:r.left+r.width*.9,y:r.top+r.height*.72-26,d:'down'}}
- if(k===1&&c){r=fromFrame(fc,c.querySelector('ul.cta-list li'));if(r)return{w:0,x:r.right-34,y:r.top+r.height/2,d:'left'}}
+ if(k===1&&c){var lis=[].slice.call(c.querySelectorAll('ul.cta-list li')),vh=c.defaultView.innerHeight,pick=null,any=lis.length>0,i,q,t;
+  for(i=0;i<lis.length&&!pick;i++){q=lis[i].getBoundingClientRect();if(q.height<4||q.top<0||q.bottom>vh)continue;if(lis[i].querySelector('input:checked,.on,.cta-on'))continue;t=c.elementFromPoint(q.right-40,q.top+q.height/2);if(t&&lis[i].contains(t))pick=lis[i]}
+  if(pick){r=fromFrame(fc,pick);if(r)return{w:0,x:r.right-34,y:r.top+r.height/2,d:'left'}}
+  if(any){var f=fc.getBoundingClientRect();return{w:0,x:f.left+f.width/2,y:f.bottom-70,d:'up'}}}
  if(k===2&&c){r=fromFrame(fc,c.querySelector('.cta-alex'));if(r)return{w:0,x:r.left+r.width/2,y:r.bottom+4,d:'up'}}
  if(k===3){var n=noticeEl('talking with');r=vis(n);if(r)return{w:1,x:r.left+r.width/2,y:r.top-4,d:'down'}}
  if(k===4){var n2=noticeEl('uploaded');r=vis(n2);if(r)return{w:1,x:r.left+r.width/2,y:r.top-4,d:'down'}}
