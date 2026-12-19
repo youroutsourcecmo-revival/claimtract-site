@@ -502,8 +502,8 @@ function ctShare(via) { /* Dec 2: share buttons work (were dead) */
   let u = ''; try { u = new URLSearchParams(location.search).get('page') || ''; } catch (e) {}
   if (!u) { try { u = (window.parent !== window && document.referrer) ? document.referrer : ''; } catch (e) {} }
   if (!u || /\/card\//.test(u)) u = location.origin + location.pathname.replace(/card\/?$/, '');
-  /* Dec 20: the share link rotates between two preview titles (relay pages /s1/ and /s2/, made by tools/make-share-relays.py); only where the relays exist */
-  if (ADJ === 'cedric-moore' && u.replace(/\/+$/, '').slice(-ADJ.length - 1) === '/' + ADJ) u = u.replace(/\/*$/, '/') + (Math.random() < 0.5 ? 's1/' : 's2/');
+  /* Dec 20: the share link rotates between two preview titles and two pictures (relay pages /s1/ to /s4/, made by tools/make-share-relays.py); only where the relays exist */
+  if (ADJ === 'cedric-moore' && u.replace(/\/+$/, '').slice(-ADJ.length - 1) === '/' + ADJ) u = u.replace(/\/*$/, '/') + ('s' + (1 + Math.floor(Math.random() * 4)) + '/');
   const msg = 'I think you need to see this: ';
   const e = encodeURIComponent;
   const go = (href) => { try { const w = window.open(href, '_blank', 'noopener'); if (!w) location.href = href; } catch (x) { location.href = href; } };

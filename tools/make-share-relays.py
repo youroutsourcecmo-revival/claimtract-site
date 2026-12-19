@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """Share-preview relays. Usage: make-share-relays.py <slug> <First name>
-Writes /<slug>/s1/index.html and /<slug>/s2/index.html: tiny pages whose only job is the
+Writes /<slug>/s1 .. s4 (index.html each): tiny pages whose only job is the
 link preview (picture, title, grey text) that phone apps read, then they send a person on to /<slug>/."""
 import sys, os, html
 slug, first = sys.argv[1], sys.argv[2]
-V = {
- 's1': "Who might owe you money?",
- 's2': "Is anyone holding money that's yours?",
-}
+T1, T2 = "Who might owe you money?", "Is anyone holding money that's yours?"
+I1, I2 = "https://claimtract.com/assets/toon/owed-og.jpg", "https://claimtract.com/assets/toon/owed-og2.jpg"
+# two titles x two pictures = four share links: s1..s4
+V = {'s1': (T1, I1), 's2': (T2, I1), 's3': (T1, I2), 's4': (T2, I2)}
 DESC = "Most homeowners never think to ask. %s made a short video that takes about two minutes." % first
-IMG = "https://claimtract.com/assets/toon/owed-og.jpg"
-for k, title in V.items():
+for k, (title, IMG) in V.items():
     d = os.path.join(slug, k); os.makedirs(d, exist_ok=True)
     t, ds = html.escape(title, quote=True), html.escape(DESC, quote=True)
     url = "https://claimtract.com/%s/%s/" % (slug, k)
