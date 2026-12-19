@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Share-preview relays. Usage: make-share-relays.py <slug> <First name>
+Writes /<slug>/s1/index.html and /<slug>/s2/index.html: tiny pages whose only job is the
+link preview (picture, title, grey text) that phone apps read, then they send a person on to /<slug>/."""
+import sys, os, html
+slug, first = sys.argv[1], sys.argv[2]
+V = {
+ 's1': "Who might owe you money?",
+ 's2': "Is anyone holding money that's yours?",
+}
+DESC = "Most homeowners never think to ask. %s made a short video that takes about two minutes." % first
+IMG = "https://claimtract.com/assets/toon/owed-og.jpg"
+for k, title in V.items():
+    d = os.path.join(slug, k); os.makedirs(d, exist_ok=True)
+    t, ds = html.escape(title, quote=True), html.escape(DESC, quote=True)
+    url = "https://claimtract.com/%s/%s/" % (slug, k)
+    open(os.path.join(d, 'index.html'), 'w').write(
+'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>%s</title><meta name="description" content="%s"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s"><script>location.replace("/%s/"+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=/%s/"></noscript></head><body style="font:16px system-ui;padding:24px"><a href="/%s/">Continue</a></body></html>
+''' % (t, ds, t, ds, url, IMG, t, ds, IMG, slug, slug, slug))
+print('ok', slug)
