@@ -48,17 +48,24 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function nOn(k){try{var o=JSON.parse(localStorage.getItem('ct_nsw_demo_f')||'null');return !o||!o.on||o.on.indexOf(k)>=0}catch(e){return true}}
 function lvOf(k){try{return aw().ctLiveTab.nLv(k)}catch(e){return 'w'}}
-var GKS={watch:1,box:1,typing:1,arrive:1,photos:1},GTS={watch:['People are watching','Your Attention video is playing.'],box:['People chose a box','Tap to see who.'],typing:['People are typing','Nothing to do.'],arrive:['New people on your website','Tap to see who.'],photos:['New photos','Tap to look.']};
+var GKS={watch:1,box:1,typing:1,photos:1},GTS={watch:['People are watching','Your Attention video is playing.'],box:['People chose a box','Tap to see who.'],typing:['People are typing','Nothing to do.'],photos:['People sent photos','Tap to look.']};
+function pid(){return st.idx>=0?'s'+st.idx:'D'}
 function notify(title,body,tap,thumbs,go,kind,gi,who,nid){if(kind&&!nOn(kind))return;var w=$('flW');if(w)w.remove();
- if(kind&&GKS[kind]&&!gi){try{gi=aw().ctLiveTab.note(kind,who||'Someone',nid||null)}catch(e){}}
- var lv=gi?gi.lv:(kind?lvOf(kind):'w'),n=gi?gi.n:1,grp=n>1&&GTS[kind],ttl=grp?GTS[kind][0]:title,bd=grp?GTS[kind][1]:body,showing=!lock.classList.contains('fl-off');
- var ex=grp?nl.querySelector('.fl-n[data-g="'+kind+'"]'):null;
- function open(){if(grp&&gi&&gi.n>1){unlock();try{aw().ctLiveTab.group(kind)}catch(e){}return}if(kind==='talking'||kind==='name')adv(3);if(kind==='photos')adv(4);go&&go();unlock()}
- if(ex){ex.className='fl-n lv-'+lv;ex.querySelector('em').textContent=ttl;ex.querySelector('span').textContent=bd;var bg=ex.querySelector('.fl-bd');if(!bg){bg=document.createElement('s');bg.className='fl-bd';ex.appendChild(bg)}bg.textContent=n;ex.onclick=open;nl.insertBefore(ex,nl.firstChild)}
- else{var b=document.createElement('button');b.type='button';b.className='fl-n lv-'+lv;if(gi)b.setAttribute('data-g',kind);
+ var flowOwn=!gi;
+ if(kind&&flowOwn&&!/^(talking|other)$/.test(kind)){try{gi=aw().ctLiveTab.note(kind,nid||pid(),who||'Someone',title,body)}catch(e){}}
+ var K=gi&&gi.k||null,lv=gi?gi.lv:(kind?lvOf(kind):'w'),n=gi?gi.n:1,grp=K&&n>1,ttl=grp?GTS[K][0]:title,bd=grp?GTS[K][1]:body,showing=!lock.classList.contains('fl-off');
+ var ex=K?nl.querySelector('.fl-n[data-g="'+K+'"]'):null;
+ function open(){var s=null;if(K){try{s=aw().ctLiveTab.stage(K)}catch(e){}}if(s&&s.n>1){unlock();try{aw().ctLiveTab.group(K)}catch(e){}return}if(kind==='talking'||kind==='name')adv(3);if(kind==='photos')adv(4);go&&go();unlock()}
+ if(ex){ex.className='fl-n lv-'+lv;ex.querySelector('em').textContent=ttl;ex.querySelector('span').textContent=bd;var bg=ex.querySelector('.fl-bd');if(grp){if(!bg){bg=document.createElement('s');bg.className='fl-bd';ex.appendChild(bg)}bg.textContent=n}else if(bg)bg.remove();ex.onclick=open;nl.insertBefore(ex,nl.firstChild)}
+ else{var b=document.createElement('button');b.type='button';b.className='fl-n lv-'+lv;if(K)b.setAttribute('data-g',K);
   b.innerHTML='<img class="fl-ic" src="/assets/app-192.png" alt=""><div style="flex:1;min-width:0"><b><em style="font-style:normal">'+esc(ttl)+'</em><i>now</i></b><span>'+esc(bd)+'</span>'+(thumbs?'<div class="fl-th">'+thumbs.map(function(u){return'<img src="'+esc(u)+'" alt="">'}).join('')+'</div>':'')+(tap?'<u>'+esc(tap)+'</u>':'')+'</div>'+(grp?'<s class="fl-bd">'+n+'</s>':'');
   b.onclick=open;nl.insertBefore(b,nl.firstChild)}
- if(showing){try{aw().ctLiveTab.snd(lv)}catch(e){}}else{try{aw().ctLiveTab.banner(title,body,nid||null,kind,who)}catch(e){}}}
+ if(showing){try{aw().ctLiveTab.snd(lv)}catch(e){}}else{try{aw().ctLiveTab.banner(title,body,nid||null,kind,who,nid||pid(),gi?1:2)}catch(e){}}}
+/* the lock list follows the live head counts: a stage that empties quietly disappears, a stage of one shows that person's own line */
+function syncGroups(){var w=aw();if(!w||!w.ctLiveTab||!w.ctLiveTab.stage)return;Object.keys(GKS).forEach(function(K){var el=nl.querySelector('.fl-n[data-g="'+K+'"]');if(!el)return;var s=w.ctLiveTab.stage(K),bg=el.querySelector('.fl-bd');if(!s.n){el.remove();return}
+ if(s.n===1){el.querySelector('em').textContent=s.mem[0].a||el.querySelector('em').textContent;el.querySelector('span').textContent=s.mem[0].b||el.querySelector('span').textContent;if(bg)bg.remove()}
+ else{el.querySelector('em').textContent=GTS[K][0];el.querySelector('span').textContent=GTS[K][1];if(!bg){bg=document.createElement('s');bg.className='fl-bd';el.appendChild(bg)}bg.textContent=s.n}})}
+setInterval(syncGroups,200);
 function unlock(){lock.classList.add('fl-off')}function relock(){lock.classList.remove('fl-off')}
 function later(f,ms){st.timers.push(setTimeout(f,ms))}
 function openLive(i){var w=aw();try{w.ctLiveTab.open(i<0?null:'s'+i)}catch(e){try{w.__ct.go('messages')}catch(x){}}}
@@ -85,7 +92,7 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.
  var w=aw();
  if(m.ctflow==='chat'){adv(2);
   if(st.idx<0){st.buf=st.buf||[];st.buf.push(m);if(m.role==='h'&&!st.mk&&st.buf.some(function(x){return x.role==='a'})){st.mk=1;var nm=String(m.text||'Sample').split(/\s+/)[0].slice(0,20)||'Sample',ms=st.buf.map(function(x){return[x.role==='h'?'h':'a',String(x.text||'')]}),tp=String((st.buf[0]||{}).text||st.label||'').replace(/\.\s*/g,' ').trim().toLowerCase().slice(0,60);
-    mkConv(ms,nm,tp,function(i){st.idx=i;st.n=3;notify('Name: '+nm,'Your assistant has it.','Tap to open',null,function(){openLive(i)},'name',null,nm,'s'+i)})}}
+    mkConv(ms,nm,tp,function(i){st.idx=i;st.n=3;try{w.ctLiveTab.rename('D','s'+i,nm)}catch(e){}notify('Name: '+nm,'Your assistant has it.','Tap to open',null,function(){openLive(i)},'name',null,nm,'s'+i)})}}
   else if(w&&w.ctLiveTab&&(m.role==='h'||!w.ctLiveTab.joined(st.idx))){w.ctLiveTab.push(st.idx,[m.role==='h'?'h':'a',String(m.text||'')])}}
  if(m.ctflow==='time'&&st.idx>=0&&w&&w.ctLiveTab){if(m.none)w.ctLiveTab.timesNone(st.idx);else if(m.slot)w.ctLiveTab.timeChosen(st.idx,m.slot)}
  if(m.ctflow==='photos'&&st.idx>=0&&w&&w.ctLiveTab){var ph=m.urls||[];w.ctLiveTab.push(st.idx,['p','Sent '+ph.length+' photos',ph]);notify('Someone uploaded '+ph.length+' photos','Your assistant has them.','Tap to view the photos',ph,function(){openLive(st.idx)},'photos',null,'Someone','s'+st.idx)}});
