@@ -552,6 +552,7 @@
     if (t.dataset.msloc) { var tl = curT(), lm = tl && tl.msgs && tl.msgs[+t.dataset.msloc]; if (tl && lm) { t = { dataset: { msappt: tl.id } }; tl._locAddr = lm[2]; } }
     if (t.dataset.msappt) {
       var x = list.filter(function (y) { return y.id === t.dataset.msappt; })[0]; if (!x) return;
+      if (t.classList && t.classList.contains('mtcal') && window.ctLiveTab && window.ctLiveTab.pickIn) { e.stopPropagation(); return window.ctLiveTab.pickIn({ name: x.name, msgId: x.id, host: document.querySelector('.view[data-v=thread]') || document.getElementById('tnpv') }); }
       if (!window.ctLiveTab || !window.ctLiveTab.appt) { note = 'Appointments open in Bookings.'; return refresh(); }
       var smp = !real() || !!x._s, said = (x.msgs || []).filter(function (m) { return m[0] === 'h'; }).map(function (m) { return m[1]; }).join(' ').toLowerCase();
       var tp = /shingle|roof/.test(said) ? 'roof damage' : /water heater/.test(said) ? 'water heater leak' : /ceiling/.test(said) ? 'ceiling leak' : /water|leak|pipe/.test(said) ? 'water leak' : '';

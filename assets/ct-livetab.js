@@ -117,7 +117,7 @@
 
   /* open Messages on the Live now tab, optionally with one conversation open */
   function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { binderSaved: binderSaved, proRows: proRows, proCount: proCount, proArchN: proArchN, isPro: isPro, takeCase: takeCase, note: function (k, pid, l, a, b) { if (!pNote(k, pid, l, a, b)) return null; syncBanner(); var K = sk(k); return GK.indexOf(K) >= 0 ? { n: stage(K).n, lv: stage(K).n > 1 ? nLv(K) : nLv(k), k: K } : { n: 1, lv: nLv(K), k: null }; }, rename: function (from, to, l) { if (PPL[from] && !PPL[to]) { PPL[to] = PPL[from]; PPL[to].id = /^s\d+$/.test(to) ? to : null; PPL[to].l = l || PPL[to].l; delete PPL[from]; } }, stage: stage, group: function (k) { grpSheet(k); }, banner: function (a, b, id, k, who, pid, mode) { drop(a, b, id, 0, k, who, mode || 1, pid); }, typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing', first); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, nLv: nLv, snd: snd, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
+  window.ctLiveTab = { binderSaved: binderSaved, proRows: proRows, proCount: proCount, proArchN: proArchN, isPro: isPro, takeCase: takeCase, note: function (k, pid, l, a, b) { if (!pNote(k, pid, l, a, b)) return null; syncBanner(); var K = sk(k); return GK.indexOf(K) >= 0 ? { n: stage(K).n, lv: stage(K).n > 1 ? nLv(K) : nLv(k), k: K } : { n: 1, lv: nLv(K), k: null }; }, rename: function (from, to, l) { if (PPL[from] && !PPL[to]) { PPL[to] = PPL[from]; PPL[to].id = /^s\d+$/.test(to) ? to : null; PPL[to].l = l || PPL[to].l; delete PPL[from]; } }, stage: stage, group: function (k) { grpSheet(k); }, banner: function (a, b, id, k, who, pid, mode) { drop(a, b, id, 0, k, who, mode || 1, pid); }, typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing', first); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, nLv: nLv, snd: snd, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, pickIn: function (o) { return pickIn(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
 
   /* ---------- pick-three scheduling (Ezekiel Dec 19) ----------
      The calendar icon in the Live thread opens a small picker: a week strip, time chips, up to three picks, one Send times.
@@ -171,6 +171,24 @@
     wins(o).forEach(function (w) { var k = dd + '|' + t2(w[0]) + '|' + (w[1] ? t2(w[1]) : ''), busy = isBusy(dd, w[0]), on = P.sel.indexOf(k) >= 0; h += '<button type="button" data-ltpkt="' + k + '"' + (busy ? ' disabled' : '') + ' class="' + (on ? 'on' : '') + '">' + chipLbl(w[0], w[1]) + '</button>'; });
     h += '</div><div class="ltpkf"><span>' + (P.sel.length ? P.sel.length + ' of 3 picked' : 'Pick up to 3') + '</span><button type="button" data-ltpksend' + (P.sel.length ? '' : ' disabled') + '>Send ' + (o.win ? 'windows' : 'times') + '</button></div></div>';
     return h;
+  }
+  /* Dec 19: the same pick-three picker as a sheet over any Messages conversation (calendar icon beside the message box); Send puts the times into that conversation's message box and sends */
+  var PKS = null;
+  function pickIn(o) {
+    o = o || {}; var host = o.host; if (!host) return; if (PKS) { PKS.el.remove(); PKS = null; }
+    var el = document.createElement('div'); el.id = 'ltpks'; PKS = { c: { name: o.name || '', id: o.msgId || '', pick: { day: 0, sel: [] }, msgs: [], sample: 1 }, el: el }; host.appendChild(el); pksDraw();
+  }
+  function pksDraw() { if (PKS) PKS.el.innerHTML = pickHtml(PKS.c); }
+  function pksClose() { if (PKS) { PKS.el.remove(); PKS = null; } }
+  function pksClick(t, e) {
+    var c = PKS.c, x; e.stopPropagation();
+    if (t.closest('[data-ltpkx]')) return pksClose();
+    if ((x = t.closest('[data-ltpkd]'))) { c.pick.day = +x.getAttribute('data-ltpkd'); return pksDraw(); }
+    if ((x = t.closest('[data-ltpkt]'))) { if (x.disabled) return; var k = x.getAttribute('data-ltpkt'), ix = c.pick.sel.indexOf(k); if (ix >= 0) c.pick.sel.splice(ix, 1); else if (c.pick.sel.length < 3) c.pick.sel.push(k); return pksDraw(); }
+    if (t.closest('[data-ltpksend]') && c.pick.sel.length) {
+      var sl = c.pick.sel.slice().sort().map(function (k) { var a = k.split('|'); return mkSlot(a[0], +a[1].slice(0, 2), a[2] ? +a[2].slice(0, 2) : 0); }), inp = document.getElementById('mti'), b = document.querySelector('[data-mssend]');
+      pksClose(); if (inp && b) { inp.value = (cad().win ? 'Windows: ' : 'Times: ') + sl.map(function (y) { return y.label; }).join(', '); b.click(); }
+    }
   }
   function lastTimes(c) { for (var i = c.msgs.length - 1; i >= 0; i--) if (c.msgs[i][0] === 'times') return c.msgs[i]; return null; }
   var arrived = 0, arrT = 0, marcusId = '';
@@ -484,6 +502,7 @@
     if (t.closest('[data-ltback]')) { e.stopPropagation(); var wasPro = openId && PRO[openId] && !PRO[openId].cl; openId = null; if (wasPro && window.__ctMsg) { window.__ctMsg.filter('people'); return; } return paint(); }
     if (t.closest('[data-ltjoin]')) { e.stopPropagation(); var c = cur(); if (!c) return; if (c.sample) { c.joined = true; c.msgs.push(['n', 'You joined. Your assistant stepped back.']); paint(); arriveLater(14000, 'm'); setTimeout(function () { var i = document.getElementById('ltin'); if (i && window.top === window.self) i.focus(); }, 80); return; } t.closest('[data-ltjoin]').disabled = true; return post(c.asked || c.answer === 'yes' ? 'join' : 'offer'); }
     if ((x = t.closest('[data-ltq]'))) { e.stopPropagation(); var k = x.getAttribute('data-ltq'), cq = cur(); if (!cq) return; if (k === 'hi') cq.qHi = 1; if (k === 'visit') { cq.qVisit = 1; if (cq.sample) setTimeout(function () { if (!cq.appt) { cq.msgs.push(['h', 'Tomorrow morning works. Around 10?']); paint(); } }, 1400); } return say(QT[k]); }
+    if (PKS && t.closest('#ltpks')) return pksClick(t, e);
     if (t.closest('[data-ltappt]')) { e.stopPropagation(); var ca = cur(); if (ca && t.closest('.ltc')) { ca.calHint = 0; ca.pick = ca.pick ? null : { day: 0, sel: [] }; return paint(); } return apptJump(ca); }
     if (t.closest('[data-ltpkx]')) { e.stopPropagation(); var cx = cur(); if (cx) { cx.pick = null; paint(); } return; }
     if ((x = t.closest('[data-ltpkd]'))) { e.stopPropagation(); var cd = cur(); if (cd && cd.pick) { cd.pick.day = +x.getAttribute('data-ltpkd'); paint(); } return; }
@@ -704,3 +723,5 @@
   document.head.appendChild(css2);
   document.head.appendChild(css);
 })();
+
+(function(){var st=document.createElement('style');st.textContent='#ltpks{position:absolute;left:0;right:0;bottom:0;z-index:70;padding:8px 8px max(8px,env(safe-area-inset-bottom));background:var(--bg,#0B0C0E);box-shadow:0 -12px 30px rgba(0,0,0,.35)}#ltpks .ltpk{margin:0}#ltpks .ltpkf button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--go,#F5A524);color:#111;font:800 14px Inter,system-ui;cursor:pointer;margin-left:auto}#ltpks .ltpkf button:disabled{opacity:.4}';document.head.appendChild(st)})();
