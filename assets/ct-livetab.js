@@ -380,7 +380,7 @@
       pid = pid || id || ('x' + (who || a));
       moved = noreg === 1 ? true : noreg ? false : pNote(kind, pid, who || String(a).split(' ')[0], a, b);
       if (moved) { syncBanner(); try { paint(); } catch (e) {} }
-      if (moved && GK.indexOf(K) >= 0) g = stage(K); if (g.n < 2) g.lv = nLv(kind);
+      if (moved && GK.indexOf(K) >= 0) g = stage(K); if (g && g.n < 2) g.lv = nLv(kind);
     }
     if (!FORCE && nLv(kind) === 'b' && nOn(kind)) escalate(a, b, id, kind, who);
     try { if (noreg !== 1 && noreg !== 2 && window.ctLockNotify && window.ctLockNotify(a, b, id, kind, g && { n: g.n, lv: g.lv, k: K })) return null; } catch (e) {}
