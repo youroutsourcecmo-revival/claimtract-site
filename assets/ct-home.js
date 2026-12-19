@@ -4,7 +4,7 @@
    Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, save to home screen, Call + Message pairs, drawer questions, and homeowner events.
    Dec 11: the "Tools for your claim" section and rail list are gone (binder is issued when an appointment is set; search = browser find; no printed handout).
-   Include: <script src="/assets/ct-home.js?v=1219z4" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
+   Include: <script src="/assets/ct-home.js?v=1219z5" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';window.ctSample=SAMPLE;window.ctFirst=FIRST;
@@ -95,7 +95,7 @@ function hoTop(m,first){try{var q=new URLSearchParams(location.search).get('m')|
  if(!document.getElementById('cth-hot-css')){var st=document.createElement('style');st.id='cth-hot-css';st.textContent='.cth-hot{display:flex;align-items:center;margin-left:auto;flex:none}.cth-hot a{flex:none;width:44px;height:44px;margin:-4px -6px;display:flex;align-items:center;justify-content:center;text-decoration:none;background:none;color:#1B1D21}.cth-hot svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.cth-bare .cth-mx{background:transparent!important;box-shadow:none!important;border-radius:0!important;color:#1B1D21!important}';document.head.appendChild(st)}
  var ph='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',vd='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4z"/></svg>';
  var d=document.createElement('div');d.className='cth-hot';d.innerHTML=(rtc?'<a href="#" data-hoc="call" aria-label="Call '+esc(first)+'">'+ph+'</a><a href="#" data-hoc="video" aria-label="Video call '+esc(first)+'">'+vd+'</a>':'<a href="tel:+1'+PH+'" aria-label="Call '+esc(first)+'">'+ph+'</a>');
- m.classList.add('cth-bare');var h=m.querySelector('.cth-wh');if(h){h.appendChild(d)}else{var w=m.querySelector('.cth-wi')||m;w.insertBefore(d,w.firstChild)}}catch(e){}}
+ m.classList.add('cth-bare');var h=m.querySelector('.cth-wh'),rb=h&&h.querySelector('.cth-rtcb');if(rb&&rtc){var pa=d.querySelector('[data-hoc=call]');if(pa)pa.remove();rb.insertAdjacentElement('afterend',d)}else if(h){h.appendChild(d)}else{var w=m.querySelector('.cth-wi')||m;w.insertBefore(d,w.firstChild)}}catch(e){}}
 function hoGo(call,vid){try{ev(call?'call_tap':'chat_tap',{src:'card',how:vid?'video':call?'app':'binder'})}catch(e){}var dq=vid?'&dial=video':call?'&dial=1':'';var u=myBinder();if(u){location.href=u+dq;return}
  if(isSamp()){hoFrame('/binder/?c=sample'+dq);return}
  if(window.ctOpenFloat){window.ctOpenFloat();return}location.href='/'+SLUG+'/card/'}
