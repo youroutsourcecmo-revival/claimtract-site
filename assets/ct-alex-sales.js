@@ -45,7 +45,7 @@ function openDrawerQuestion(){
 /* ---------- styles ---------- */
 var AV="/assets/alex-headshot.jpg";
 var css="\
-#alx-tab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:71;width:56px;height:56px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.22);background:#F5A524 url("+AV+") center/cover no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;pointer-events:none;transform:scale(.7);transition:opacity .25s,transform .25s}\
+#alx-tab{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:71;width:56px;height:56px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.22);background:#F5A524 url("+AV+") center/cover no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;pointer-events:none;transform:scale(.7);transition:opacity .25s,transform .25s}\
 #alx-tab.sh{opacity:1;pointer-events:auto;transform:scale(1)}\
 #alx-tab .dot{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;background:#2ECC71;border:2px solid #0E1726}\
 html.rail-on #alx-tab,html.ct-story-on #alx-tab,html.look-on #alx-tab,html.sheet-on #alx-tab,html.tour-on #alx-tab,html.alx-open #alx-tab{opacity:0!important;pointer-events:none!important}\
