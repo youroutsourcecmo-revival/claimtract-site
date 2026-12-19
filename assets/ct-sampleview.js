@@ -3,7 +3,7 @@
 if(!/^\/backoffice\/sampleadjuster/.test(location.pathname))return;
 var H=document.documentElement,K='ct_sa_view',v='full';
 try{var q=new URLSearchParams(location.search).get('view');if(q==='phone'||q==='full'){v=q;try{localStorage.setItem(K,q)}catch(e){}}else{var s=localStorage.getItem(K);if(s==='phone'||s==='full')v=s}}catch(e){}
-function apply(){H.classList.toggle('ctfull',v==='full');H.classList.toggle('ctframe',v==='phone');var b=document.querySelectorAll('#ctview button');for(var i=0;i<b.length;i++){var on=b[i].getAttribute('data-v')===v;b[i].setAttribute('aria-pressed',on?'true':'false')}}
+function apply(){H.classList.toggle('ctfull',v==='full');H.classList.toggle('ctframe',v==='phone');var b=document.querySelectorAll('#ctview button');for(var i=0;i<b.length;i++){if(b[i].getAttribute('data-wr'))continue;var on=b[i].getAttribute('data-v')===v;b[i].setAttribute('aria-pressed',on?'true':'false')}}
 H.classList.add('ctfull');
 var st=document.createElement('style');
 st.textContent='#ctview{display:none}'+
@@ -13,7 +13,7 @@ st.textContent='#ctview{display:none}'+
 'html.ctfull,html.ctfull body{background:#0b0c0e!important}'+
 'html.ctfull #esb,html.ctfull #esc{right:auto!important;left:446px!important}'+
 'html.ctfull.ctdt #tysh{left:0!important;right:auto!important;top:auto!important;bottom:0!important;width:min(430px,100vw)!important;max-width:none!important;max-height:86%!important;border-radius:16px 16px 0 0!important;margin:0!important}'+
-'#ctview{display:flex;flex-direction:column;position:fixed;right:4px;top:40%;z-index:60;width:44px;border-radius:14px;background:rgba(20,22,26,.92);border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 20px rgba(0,0,0,.35);overflow:hidden}'+
+'#wr{display:none!important}.mti{padding-left:8px!important}#ctview{display:flex;flex-direction:column;position:fixed;right:4px;top:40%;z-index:2147483000;width:44px;border-radius:14px;background:rgba(20,22,26,.92);border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 20px rgba(0,0,0,.35);overflow:hidden}'+
 '#ctview button{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;border:0;background:transparent;color:#C9CDD3;cursor:pointer;display:grid;place-items:center}'+
 '#ctview button+button{border-top:1px solid rgba(255,255,255,.14)}'+
 '#ctview button[aria-pressed=true]{background:#F5A524;color:#111}'+
@@ -23,8 +23,8 @@ st.textContent='#ctview{display:none}'+
 '@media (min-width:760px) and (max-width:1099px){html.ctframe.ctdt body #app.app{right:56px!important}}';
 document.head.appendChild(st);
 function mk(){if(document.getElementById('ctview'))return;var d=document.createElement('div');d.id='ctview';d.setAttribute('role','group');d.setAttribute('aria-label','Phone view');
-d.innerHTML='<button type="button" data-v="full" aria-label="Phone view: Full" title="Phone view: Full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/></svg></button><button type="button" data-v="phone" aria-label="Phone view: Phone frame" title="Phone view: Phone frame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button>';
-d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();v=b.getAttribute('data-v');try{localStorage.setItem(K,v)}catch(x){}apply()});
+d.innerHTML='<button type="button" data-v="full" aria-label="Phone view: Full" title="Phone view: Full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/></svg></button><button type="button" data-v="phone" aria-label="Phone view: Phone frame" title="Phone view: Phone frame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button><button type="button" data-wr="1" aria-label="Report a problem or send an idea" title="Report a problem or send an idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></button>';
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.getAttribute('data-wr')){var w=document.getElementById('wr');if(w)w.click();return}v=b.getAttribute('data-v');try{localStorage.setItem(K,v)}catch(x){}apply()});
 document.body.appendChild(d);apply()}
 apply();
 if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk);

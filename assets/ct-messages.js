@@ -334,9 +334,8 @@
     }).join('') + '</div>';
     /* Dec 11 (founder rule): a claim binder is issued only when an appointment is set. Set appointment opens Bookings prefilled;
        saving it issues the binder and moves the person to Clients (ct-livetab.js window.ctApptMade). */
-    if (t.kind === 'lead') h += '<button class="ghost" data-msappt="' + esc(t.id) + '" style="margin-top:6px">Set appointment</button>';
     if (note) h += '<p class="mse" style="padding:8px 4px;color:#C4473A">' + esc(note) + '</p>';
-    h += '<div class="mti"><input id="mti" placeholder="Message ' + esc(t.name.split(' ')[0]) + '" autocomplete="off"><button class="cta" data-mssend="' + esc(t.id) + '">Send</button></div>';
+    h += '<div class="mti">' + (t.kind === 'lead' ? '<button type="button" class="mtcal" data-msappt="' + esc(t.id) + '" aria-label="Set appointment" title="Set appointment"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>' : '') + '<input id="mti" placeholder="Message ' + esc(t.name.split(' ')[0]) + '" autocomplete="off"><button class="cta mtsd" data-mssend="' + esc(t.id) + '" aria-label="Send"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></button></div>';
     return h;
   }
   /* Dec 11: tells a page that shows the app inside it (the client hand-off viewer, /scratch/handoff/) that this person just moved to Clients. Nothing else listens. */
@@ -760,3 +759,6 @@
     'html #mbp .mbft{margin-top:4px}html #mbp .mblip{padding:2px 0 0}html #mbp .mblip button{width:36px;height:36px}html #mbp .mblip svg{width:18px;height:18px}html #mbp .mbx{min-height:10px;padding:3px 0 4px!important}';
     document.head.appendChild(c); })();
 })();
+
+/* Dec 19: icon-only composer controls (calendar + paper plane), same look as the Live thread; no circle, border or fill */
+(function(){var st=document.createElement('style');st.textContent='.mti .mtcal,.mti .mtsd,.cbb .cbsd{flex:none;display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0!important;margin:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--go,#F5A524)!important;cursor:pointer}.mti{align-items:center}';document.head.appendChild(st)})();
