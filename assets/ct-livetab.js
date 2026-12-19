@@ -116,8 +116,8 @@
   function paint() { try { if (window.__ctMsg) window.__ctMsg.refresh(); } catch (e) {} setTimeout(function () { var m = document.getElementById('ltm'); if (m) m.scrollTop = m.scrollHeight; }, 30); }
 
   /* open Messages on the Live now tab, optionally with one conversation open */
-  function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { binderSaved: binderSaved, proRows: proRows, proCount: proCount, proArchN: proArchN, isPro: isPro, takeCase: takeCase, note: function (k, pid, l, a, b) { if (!pNote(k, pid, l, a, b)) return null; syncBanner(); var K = sk(k); return GK.indexOf(K) >= 0 ? { n: stage(K).n, lv: stage(K).n > 1 ? nLv(K) : nLv(k), k: K } : { n: 1, lv: nLv(K), k: null }; }, rename: function (from, to, l) { if (PPL[from] && !PPL[to]) { PPL[to] = PPL[from]; PPL[to].id = /^s\d+$/.test(to) ? to : null; PPL[to].l = l || PPL[to].l; delete PPL[from]; } }, stage: stage, group: function (k) { grpSheet(k); }, banner: function (a, b, id, k, who, pid, mode) { drop(a, b, id, 0, k, who, mode || 1, pid); }, typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing', first); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, nLv: nLv, snd: snd, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, pickIn: function (o) { return pickIn(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
+  function openLive(id) { openId = id || null; seen(id); if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
+  window.ctLiveTab = { insurerEmail: function (i) { var c = sconv(i); drop('Insurer email', 'Filed in ' + String(c.name).split(' ')[0] + '\'s binder', c.id, 0, 'insurer', String(c.name).split(' ')[0], 2); }, escMs: function (m) { var o = nsw(); o.t = m; nSave(o); }, seen: seen, binderSaved: binderSaved, proRows: proRows, proCount: proCount, proArchN: proArchN, isPro: isPro, takeCase: takeCase, note: function (k, pid, l, a, b) { if (!pNote(k, pid, l, a, b)) return null; syncBanner(); var K = sk(k); return GK.indexOf(K) >= 0 ? { n: stage(K).n, lv: stage(K).n > 1 ? nLv(K) : nLv(k), k: K } : { n: 1, lv: nLv(K), k: null }; }, rename: function (from, to, l) { if (PPL[from] && !PPL[to]) { PPL[to] = PPL[from]; PPL[to].id = /^s\d+$/.test(to) ? to : null; PPL[to].l = l || PPL[to].l; delete PPL[from]; } }, stage: stage, group: function (k) { grpSheet(k); }, banner: function (a, b, id, k, who, pid, mode) { drop(a, b, id, 0, k, who, mode || 1, pid); }, typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing', first); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, nLv: nLv, snd: snd, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, pickIn: function (o) { return pickIn(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
 
   /* ---------- pick-three scheduling (Ezekiel Dec 19) ----------
      The calendar icon in the Live thread opens a small picker: a week strip, time chips, up to three picks, one Send times.
@@ -131,11 +131,21 @@
   function cad() { var o = null; try { o = JSON.parse(localStorage.getItem(CADK) || 'null'); } catch (e) {} if (!o || !o.days || !o.days.length) return JSON.parse(JSON.stringify(CAD0)); o.len = Math.min(3, Math.max(1, +o.len || 2)); o.start = +o.start; o.end = +o.end; if (!(o.end > o.start)) { o.start = 8; o.end = 18; } o.win = o.win === 0 ? 0 : 1; return o; }
   /* notification switches: one per event type, saved with the other sample settings */
   var NSK = 'ct_nsw_demo' + (window.top !== window.self ? '_f' : '');
-  var NEV = [['watch', 'People are watching'], ['box', 'Someone chose a box'], ['name', 'Someone left a name'], ['typing', 'People are typing'], ['talking', 'Your assistant is talking with someone'], ['photos', 'Someone uploaded photos'], ['picked', 'Someone picked a time'], ['other', 'Someone needed other times'], ['saved', 'Someone saved the binder'], ['booked', 'Booked'], ['arrive', 'A new person arrives']];
+  var NEV = [['watch', 'People are watching'], ['box', 'Someone chose a box'], ['name', 'Someone left a name'], ['typing', 'People are typing'], ['talking', 'Your assistant is talking with someone'], ['photos', 'Someone uploaded photos'], ['picked', 'Someone picked a time'], ['other', 'Someone needed other times'], ['saved', 'Someone saved the binder'], ['booked', 'Booked'], ['insurer', 'Insurer email'], ['arrive', 'A new person arrives']];
   var NPRE = { all: NEV.map(function (e) { return e[0]; }), imp: ['name', 'saved', 'photos', 'booked', 'other'], quiet: ['booked'] };
   /* one level per event: b = blue, nothing to do, silent. w = white, normal, quiet sound. g = gold, needs him now, strong sound. Change a level here and every banner, lock notice and Settings dot follows. */
-  var NLV = { saved: 'w', watch: 'b', box: 'w', name: 'g', typing: 'b', talking: 'b', photos: 'g', picked: 'w', other: 'w', booked: 'b', arrive: 'w' };
-  function nLv(k) { return NLV[k] || 'w'; }
+  /* one colour per event, set by him in My notifications; these are the defaults. blue = needs a look, silent; gold = needs him now; white = filed, nothing to do */
+  var NLV = { saved: 'b', watch: 'b', box: 'b', name: 'g', typing: 'b', talking: 'b', photos: 'g', picked: 'b', other: 'b', booked: 'b', arrive: 'b', insurer: 'w' };
+  var FORCE = null;
+  function nLv(k) { if (FORCE) return FORCE; var o = null; try { o = nsw().lv; } catch (e) {} return (o && o[k]) || NLV[k] || 'b'; }
+  /* blue that nobody opens comes back gold after his timer (default 15 min). Visitor counts do not escalate. */
+  var SEEN = {}, ESC = {};
+  function seen(key) { if (key) SEEN[key] = 1; }
+  function escAfter() { var o = nsw(); return (o.t || 15) * 60000; }
+  function escalate(a, b, id, kind, who, ms) {
+    var key = id || kind; if (!key || SEEN[key] || ESC[key] || /^(watch|box|typing|arrive)$/.test(kind)) return; ESC[key] = 1;
+    setTimeout(function () { if (SEEN[key]) return; FORCE = 'g'; try { drop(a, b, id, 0, kind, who, 2); } finally { FORCE = null; } }, ms || escAfter());
+  }
   function snd(lv) {
     if (lv === 'b') return;
     try { (window.ctSndLog = window.ctSndLog || []).push(lv); } catch (e) {}
@@ -217,7 +227,7 @@
       a.id = 'a' + Date.now(); APPTS.push(a); APPTS.sort(function (x, y) { return (x.date + x.time) < (y.date + y.time) ? -1 : 1; });
       c.appt = JSON.parse(JSON.stringify(a)); c.qVisit = 1; c.binder = r.id || c.binder; c.draft = '';
       c.msgs.push(['n', 'Appointment set · ' + a.label, 'appt']); c.msgs.push(['n', 'Claim binder issued to ' + first, 'binder']);
-      toast('Appointment set', first + ' is a prospect now, with a claim binder.'); paint(); arriveLater(3500, 'm');
+      toast('Appointment set', first + ' is a prospect now, with a claim binder.'); paint(); arriveLater(3500, 'm'); setTimeout(function () { try { window.ctLiveTab.insurerEmail(+c.id.slice(1)); } catch (e) {} }, 9000);
       var bl = slot.label.replace(' ', ', '); try { if (window.ctLiveBooked) window.ctLiveBooked(c.id, first, bl); } catch (e) {} drop(first + ' is booked: ' + bl, 'Tap to see', c.id, 0, 'booked');
     });
   }
@@ -362,6 +372,7 @@
       if (moved) { syncBanner(); try { paint(); } catch (e) {} }
       if (moved && GK.indexOf(K) >= 0) g = stage(K); if (g.n < 2) g.lv = nLv(kind);
     }
+    if (!FORCE && nLv(kind) === 'b' && nOn(kind)) escalate(a, b, id, kind, who);
     try { if (noreg !== 1 && noreg !== 2 && window.ctLockNotify && window.ctLockNotify(a, b, id, kind, g && { n: g.n, lv: g.lv, k: K })) return null; } catch (e) {}
     if (!arrow && openId === id && !(g && g.n > 1)) return null;
     try {
@@ -458,13 +469,16 @@
       var o = nsw(), h = '<div class="ltcb"><div class="ltcbh"><b>My notifications</b><button type="button" data-cadx aria-label="Close">&#215;</button></div><div class="ltcseg">';
       [['all', 'Everything'], ['imp', 'Important only'], ['quiet', 'Quiet']].forEach(function (x) { h += '<button type="button" data-ltnp="' + x[0] + '" class="' + (o.p === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; });
       h += '</div><div class="ltnl">';
-      NEV.forEach(function (e) { var on = o.on.indexOf(e[0]) >= 0; h += '<button type="button" class="ltnr" role="switch" aria-checked="' + on + '" data-ltne="' + e[0] + '"><b class="ltdot lv-' + nLv(e[0]) + '"></b><span style="flex:1">' + e[1] + '</span><i class="' + (on ? 'on' : '') + '"></i></button>'; });
+      NEV.forEach(function (e) { var on = o.on.indexOf(e[0]) >= 0; h += '<div class="ltnw"><button type="button" class="ltnc" data-ltnl="' + e[0] + '" aria-label="Color"><b class="ltdot lv-' + nLv(e[0]) + '"></b></button><button type="button" class="ltnr" role="switch" aria-checked="' + on + '" data-ltne="' + e[0] + '"><span style="flex:1">' + e[1] + '</span><i class="' + (on ? 'on' : '') + '"></i></button></div>'; });
+      h += '</div><div class="ltcseg"><span class="ltnt">Blue turns gold after</span>'; [5, 15, 30].forEach(function (m) { h += '<button type="button" data-ltnt="' + m + '" class="' + ((o.t || 15) === m ? 'on' : '') + '">' + m + ' min</button>'; }); h += '</div><div>';
       sh.innerHTML = h + '</div><button type="button" class="ltgo" data-cadx>Done</button></div>';
     }
     sh.onclick = function (e) {
       var t = e.target, o = nsw(), x; e.stopPropagation();
       if (t === sh || t.closest('[data-cadx]')) { sh.remove(); var rw = document.querySelector('[data-ltnot] small'); if (rw) rw.textContent = nLine(); return; }
       if ((x = t.closest('[data-ltnp]'))) { o.p = x.getAttribute('data-ltnp'); o.on = NPRE[o.p].slice(); }
+      else if ((x = t.closest('[data-ltnl]'))) { var kk = x.getAttribute('data-ltnl'), cy = { b: 'g', g: 'w', w: 'b' }; o.lv = o.lv || {}; o.lv[kk] = cy[nLv(kk)]; if (o.p !== 'custom') o.p = 'custom'; }
+      else if ((x = t.closest('[data-ltnt]'))) { o.t = +x.getAttribute('data-ltnt'); }
       else if ((x = t.closest('[data-ltne]'))) { var k = x.getAttribute('data-ltne'), ix = o.on.indexOf(k); if (ix >= 0) o.on.splice(ix, 1); else o.on.push(k); o.p = 'custom'; for (var q in NPRE) if (NPRE[q].length === o.on.length && NPRE[q].every(function (z) { return o.on.indexOf(z) >= 0; })) o.p = q; }
       else return;
       nSave(o); draw();
@@ -495,10 +509,10 @@
     if ((x = t.closest('[data-ltgrp]'))) { e.preventDefault(); e.stopPropagation(); return visSheet(x.getAttribute('data-ltgrp')); }
     if (t.closest('[data-ltnot]')) { e.preventDefault(); e.stopPropagation(); return nSheet(); }
     if (t.closest('[data-ltcad]')) { e.preventDefault(); e.stopPropagation(); return cadSheet(); }
-    if ((x = t.closest('[data-ltopen]'))) { e.stopPropagation(); openId = x.getAttribute('data-ltopen'); return paint(); }
+    if ((x = t.closest('[data-ltopen]'))) { e.stopPropagation(); openId = x.getAttribute('data-ltopen'); seen(openId); return paint(); }
     if (t.closest('[data-ltarch]')) { e.stopPropagation(); e.preventDefault(); return archSheet(); }
     if (t.closest('[data-ltpm]')) { e.stopPropagation(); return proMenu(openId); }
-    if ((x = t.closest('[data-ltpro]'))) { e.stopPropagation(); e.preventDefault(); openId = x.getAttribute('data-ltpro'); if (window.__ctMsg) window.__ctMsg.filter('live'); return setTimeout(paint, 60); }
+    if ((x = t.closest('[data-ltpro]'))) { e.stopPropagation(); e.preventDefault(); openId = x.getAttribute('data-ltpro'); seen(openId); if (window.__ctMsg) window.__ctMsg.filter('live'); return setTimeout(paint, 60); }
     if (t.closest('[data-ltback]')) { e.stopPropagation(); var wasPro = openId && PRO[openId] && !PRO[openId].cl; openId = null; if (wasPro && window.__ctMsg) { window.__ctMsg.filter('people'); return; } return paint(); }
     if (t.closest('[data-ltjoin]')) { e.stopPropagation(); var c = cur(); if (!c) return; if (c.sample) { c.joined = true; c.msgs.push(['n', 'You joined. Your assistant stepped back.']); paint(); arriveLater(14000, 'm'); setTimeout(function () { var i = document.getElementById('ltin'); if (i && window.top === window.self) i.focus(); }, 80); return; } t.closest('[data-ltjoin]').disabled = true; return post(c.asked || c.answer === 'yes' ? 'join' : 'offer'); }
     if ((x = t.closest('[data-ltq]'))) { e.stopPropagation(); var k = x.getAttribute('data-ltq'), cq = cur(); if (!cq) return; if (k === 'hi') cq.qHi = 1; if (k === 'visit') { cq.qVisit = 1; if (cq.sample) setTimeout(function () { if (!cq.appt) { cq.msgs.push(['h', 'Tomorrow morning works. Around 10?']); paint(); } }, 1400); } return say(QT[k]); }
@@ -717,6 +731,7 @@
     '@media(max-width:360px){.ltcb{padding-left:8px;padding-right:8px}.ltcdays{gap:3px}.ltcdays button{min-width:40px}}' +
     '.ltdrop:has(.ltbdg){padding-right:48px}.ltbdg{position:absolute;right:12px;bottom:8px;min-width:24px;height:24px;line-height:24px;padding:0 7px;border-radius:12px;background:#fff;color:#111;font:800 13px/24px Inter,system-ui,sans-serif;text-align:center;text-decoration:none}.ltcbh .ltbk{width:auto!important;padding:0 14px;border-radius:20px;font-size:15px}.ltgr{min-height:44px}.ltdrop.lv-b{border-left:6px solid #3B82F6;background:linear-gradient(90deg,rgba(59,130,246,.32),#14161A 75%)}.ltdrop.lv-w{border-left:6px solid #fff}.ltdrop.lv-g{border-left:6px solid #F5A524;background:linear-gradient(90deg,rgba(245,165,36,.34),#14161A 75%)}' +
     '.ltgrp{min-height:56px}.ltga{background:#3B82F6!important;position:relative}.ltga i{display:none}.ltbdg2{flex:none;min-width:28px;height:28px;line-height:28px;padding:0 8px;border-radius:14px;background:#3B82F6;color:#fff;font:700 14px/28px system-ui;text-align:center;text-decoration:none}.ltgr small{font-size:13px;opacity:.7}.ltgr time{font-size:13px;opacity:.7}',
+    '.ltnw{display:flex;align-items:center;border-bottom:1px solid var(--ln)}.ltnw .ltnr{border-bottom:0;flex:1}.ltnc{flex:none;width:44px;min-height:48px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}.ltnc .ltdot{margin:0;width:16px;height:16px}.ltnt{font:600 13px Inter,system-ui;padding:0 6px;align-self:center}',
     '.ltdot{flex:none;width:12px;height:12px;border-radius:50%;margin-right:10px}.ltdot.lv-b{background:#3B82F6}.ltdot.lv-w{background:#fff;border:1px solid #8a8f9a}.ltdot.lv-g{background:#F5A524}' +
     '.ltnl{margin:6px 0}.ltnr{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--ln);background:transparent;color:inherit;font:600 14px Inter,system-ui;text-align:left;cursor:pointer;padding:0 2px}.ltnr i{flex:0 0 46px;height:28px;border-radius:14px;background:#4a4f5a;position:relative;transition:background .15s}.ltnr i:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.ltnr i.on{background:var(--go)}.ltnr i.on:after{left:21px}' +
     '.ltcsel{display:flex;gap:8px;margin:8px 0}.ltcsel label{flex:1;font:700 13px Inter,system-ui;display:flex;flex-direction:column;gap:4px}.ltcsel select{min-height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:inherit;font:15px Inter,system-ui;padding:0 8px}.ltcpv{font-weight:700}.ltcb .ltgo{margin-top:8px}';
