@@ -383,7 +383,7 @@
       if (moved && GK.indexOf(K) >= 0) g = stage(K); if (g && g.n < 2) g.lv = nLv(kind);
     }
     if (!FORCE && nLv(kind) === 'b' && nOn(kind)) escalate(a, b, id, kind, who);
-    try { if (noreg !== 1 && noreg !== 2 && window.ctLockNotify && window.ctLockNotify(a, b, id, kind, g && { n: g.n, lv: g.lv, k: K })) return null; } catch (e) {}
+    try { if (noreg !== 1 && window.ctLockNotify && window.ctLockNotify(a, b, id, kind, g && { n: g.n, lv: g.lv, k: K })) return null; } catch (e) {}
     if (!arrow && openId === id && !(g && g.n > 1)) return null;
     try {
       var n = g ? g.n : 1, lv = g ? g.lv : nLv(kind), grp = n > 1 && GT[K], ttl = grp ? GT[K][0] : a, bd = grp ? GT[K][1] : b;
