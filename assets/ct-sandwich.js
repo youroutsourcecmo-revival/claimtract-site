@@ -103,7 +103,7 @@
  function isVid(x){return x&&x.src&&x.kind!=='slate'&&x.kind!=='end'&&x.kind!=='done'&&!toastOf(x)}
 
  /* ===== ATTENTION CHAIN: bumper + the six pieces, then the page's next step ===== */
- var ATTENTION={src:'/assets/toon/owed-v7.mp4',poster:'/assets/toon/owed-poster.jpg?v=4'};
+ var ATTENTION={src:'/assets/toon/owed-v7.mp4',poster:'/assets/toon/owed-poster.jpg?v=5'};
  var BUMPER='/assets/esther/word-v2.mp4?v=2';
  var CHAIN_PIECES=['who','what','side','jog','next','invite'];
  /* After the landscape cartoon the placeholders play LANDSCAPE (founder, Dec 9): instr-<piece>-wide.mp4, 1280x720, the founder on the left,
