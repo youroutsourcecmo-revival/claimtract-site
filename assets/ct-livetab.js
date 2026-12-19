@@ -76,7 +76,7 @@
     var h = '<div class="ltc"><div class="lth"><button class="ltb" data-ltback aria-label="Back to Live now">&#8249;</button><span class="lta"' + (c.k ? ' style="background:' + c.k + '"' : '') + '>' + esc((c.name || '?').charAt(0)) + '<i></i></span><div><b>' + esc(c.name) + '</b><small>' + esc([c.town, c.topic].filter(Boolean).join(' · ') || 'On your website now') + (c.sample ? ' · Sample' : '') + '</small></div>' + (c.binder ? '<button class="ltbn" data-ltbinder aria-label="Open ' + esc(String(c.name).split(' ')[0]) + '\'s claim binder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Binder</button>' : '') + '</div><div class="ltm" id="ltm">';
     c.msgs.forEach(function (m) {
       if (m[0] === 'n') h += m[2] === 'binder' ? '<button class="ltnote ltnb" data-ltbinder>' + esc(m[1]) + ' &#8250;</button>' : '<div class="ltnote' + (m[2] === 'appt' ? ' ltna' : '') + '">' + esc(m[1]) + '</div>';
-      else if (m[0] === 'times') h += '<div class="ltr me"><div class="ltbub"><b class="ltth">Times for ' + esc(String(c.name).split(' ')[0]) + ' to choose</b><span class="ltpl">' + m[1].map(function (x) { return '<i' + (m[3] && m[3].date === x.date && m[3].time === x.time ? ' class="on"' : '') + '>' + esc(slotLbl(x)) + '</i>'; }).join('') + '</span></div></div>';
+      else if (m[0] === 'times') h += '<div class="ltr ' + (m[4] ? 'a' : 'me') + '">' + (m[4] ? AAV : '') + '<div class="ltbub"><b class="ltth">' + (m[4] ? 'Esther sent new ' : '') + (cad().win ? 'Windows' : 'Times') + ' for ' + esc(String(c.name).split(' ')[0]) + ' to choose</b><span class="ltpl">' + m[1].map(function (x) { return '<i' + (m[3] && m[3].date === x.date && m[3].time === x.time ? ' class="on"' : '') + '>' + esc(slotLbl(x)) + '</i>'; }).join('') + '</span></div></div>';
       else if (m[0] === 'p') h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltph">' + (m[2] && m[2].length ? m[2].map(function (u) { return '<img src="' + esc(u) + '" alt="Photo she sent" loading="lazy">'; }).join('') : '<i></i><i></i>') + '</span>' + esc(m[1]) + '</div></div>';
       else h += '<div class="ltr ' + m[0] + '">' + (m[0] === 'a' ? AAV : m[0] === 'h' ? hav(c) : '') + '<div class="ltbub">' + (m[0] === 'a' ? '<small>' + esc(c.asst || 'Your assistant') + '</small>' : '') + esc(m[1]) + '</div></div>';
     });
@@ -86,7 +86,7 @@
     if (c.joined) {
       /* Dec 11 (Ezekiel): a quick button that has done its job goes away. Set appointment is there from the moment the adjuster joins. */
       if (c.pick) h += pickHtml(c);
-      h += '<div class="lts"><button type="button" class="ltcal' + (c.appt ? ' ok' : '') + '" data-ltappt aria-label="' + (c.appt ? 'Appointment set' : 'Set appointment') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>' + (c.appt ? '<path d="M9 15.2l2.2 2.2L15.5 13"/>' : '') + '</svg></button><input type="text" id="ltin" maxlength="600" placeholder="Type to ' + esc(String(c.name).split(' ')[0]) + '…" aria-label="Type your message" value="' + esc(c.draft || '') + '"><button data-ltsay aria-label="Send">Send</button></div>';
+      h += '<div class="lts"><button type="button" class="ltcal' + (c.appt ? ' ok' : '') + '" data-ltappt aria-label="' + (c.appt ? 'Appointment set' : 'Set appointment') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>' + (c.appt ? '<path d="M9 15.2l2.2 2.2L15.5 13"/>' : '') + '</svg></button><input type="text" id="ltin" maxlength="600" placeholder="Type to ' + esc(String(c.name).split(' ')[0]) + '…" aria-label="Type your message" value="' + esc(c.draft || '') + '"><button type="button" class="ltsd" data-ltsay aria-label="Send"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></button></div>';
     }
     else if (!c.sample && c.offered && !c.asked && c.answer !== 'yes') h += '<button class="ltgo" disabled>' + (c.answer === 'no' ? 'Not right now, she said' : 'Asked · waiting on her yes') + '</button>';
     else h += '<button class="ltgo" data-ltjoin>Join the chat</button><small class="ltsm">Your assistant steps back and you type to ' + esc(String(c.name).split(' ')[0]) + ' yourself.</small>';
@@ -97,38 +97,60 @@
 
   /* open Messages on the Live now tab, optionally with one conversation open */
   function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { push: function (i, m) { var c = sconv(i); c.msgs.push(m); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); c.msgs.push(['h', 'Confirmed: ' + slotLbl(sl)]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these work']); timesNone(c); }, html: html, count: count, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
+  window.ctLiveTab = { push: function (i, m) { var c = sconv(i); c.msgs.push(m); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', 'Confirmed: ' + sl.long]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these work']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
 
   /* ---------- pick-three scheduling (Ezekiel Dec 19) ----------
      The calendar icon in the Live thread opens a small picker: a week strip, time chips, up to three picks, one Send times.
      The homeowner gets ONE message with those times as buttons; one tap confirms and the appointment is set the usual way
      (ctApptMade: claim binder issued). Availability here is sample; Google Calendar sync is on the roadmap. */
-  var PKH = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
-  function pkDays() { var o = [], x = new Date(); for (var i = 1; i <= 7; i++) { var y = new Date(x.getFullYear(), x.getMonth(), x.getDate() + i); o.push(iso(y)); } return o; }
-  function pkBusy(di, si, dow) { return (dow === 0 && si % 2 === 0) || (di * 3 + si * 7) % 5 === 0 || (si === 4 && di % 2 === 0); }
-  function slotLbl(x) { var d = pd(x.date); return (d ? DN[d.getDay()] : '') + ' ' + tS(x.time); }
+  /* ---------- appointment cadence (Ezekiel Dec 19) ----------
+     Each adjuster sets their own days, window length and hours in Settings > My appointment windows. His own: Mon to Fri, five 2-hour arrival windows, 8 AM to 6 PM.
+     The picker in the Live thread reads it, and the homeowner's wording follows it. Real accounts will save it server side. */
+  var CADK = 'ct_cad_demo' + (window.top !== window.self ? '_f' : '');
+  var CAD0 = { days: [1, 2, 3, 4, 5], len: 2, start: 8, end: 18, win: 1 };
+  function cad() { var o = null; try { o = JSON.parse(localStorage.getItem(CADK) || 'null'); } catch (e) {} if (!o || !o.days || !o.days.length) return JSON.parse(JSON.stringify(CAD0)); o.len = Math.min(3, Math.max(1, +o.len || 2)); o.start = +o.start; o.end = +o.end; if (!(o.end > o.start)) { o.start = 8; o.end = 18; } o.win = o.win === 0 ? 0 : 1; return o; }
+  function cadSave(o) { try { localStorage.setItem(CADK, JSON.stringify(o)); } catch (e) {} }
+  function wins(o) { var r = [], s; if (o.win) { for (s = o.start; s + o.len <= o.end; s += o.len) r.push([s, s + o.len]); } else for (s = o.start; s < o.end; s++) r.push([s, 0]); return r; }
+  function t2(h) { return ('0' + h).slice(-2) + ':00'; }
+  function h12(h) { return (h + 11) % 12 + 1; }
+  function ap(h) { return h < 12 ? 'AM' : 'PM'; }
+  function slotEnd(x) { return x.end ? +String(x.end).slice(0, 2) : 0; }
+  function chipLbl(s, e) { return e ? h12(s) + (ap(s) !== ap(e) ? ' ' + ap(s) : '') + '-' + h12(e) + ' ' + ap(e) : h12(s) + ' ' + ap(s); }
+  function slotLbl(x) { var d = pd(x.date), s = +String(x.time).slice(0, 2); return (d ? DN[d.getDay()] : '') + ' ' + chipLbl(s, slotEnd(x)); }
+  function slotLong(x) { var d = pd(x.date), s = +String(x.time).slice(0, 2), e = slotEnd(x), dn = d ? DN[d.getDay()] : ''; return e ? dn + ', between ' + h12(s) + (ap(s) !== ap(e) ? ' ' + ap(s) : '') + ' and ' + h12(e) + ' ' + ap(e) : dn + ' at ' + h12(s) + ' ' + ap(s); }
+  function mkSlot(d, s, e) { var o = { date: d, time: t2(s), end: e ? t2(e) : '' }; o.label = slotLbl(o); o.long = slotLong(o); return o; }
+  function cadLine() { var o = cad(), D = o.days.slice().sort(), nm = D.join() === '1,2,3,4,5' ? 'Mon to Fri' : D.map(function (d) { return DN[d]; }).join(', '); return nm + ' · ' + (o.win ? o.len + '-hour windows' : 'exact times') + ' · ' + h12(o.start) + ' ' + ap(o.start) + ' to ' + h12(o.end) + ' ' + ap(o.end); }
+  function pkDays() { var o = cad(), r = [], x = new Date(), n = Math.min(o.days.length, 7); for (var i = 1; i <= 21 && r.length < n; i++) { var y = new Date(x.getFullYear(), x.getMonth(), x.getDate() + i); if (o.days.indexOf(y.getDay()) >= 0) r.push(iso(y)); } return r; }
+  function takenAt(date, time) { return APPTS.some(function (a) { return a.date === date && a.time === time; }); }
+  function isBusy(date, s) { var k = Math.floor(pd(date).getTime() / 864e5); return (k * 2 + s * 3) % 7 === 0 || takenAt(date, t2(s)); }
+  function nextOpen(c, n) { var o = cad(), W = wins(o), out = [], x = new Date(), ref = c.refused || []; for (var i = 1; i <= 28 && out.length < n; i++) { var y = new Date(x.getFullYear(), x.getMonth(), x.getDate() + i); if (o.days.indexOf(y.getDay()) < 0) continue; var d = iso(y); for (var j = 0; j < W.length && out.length < n; j++) { if (isBusy(d, W[j][0]) || ref.indexOf(d + '|' + t2(W[j][0])) >= 0) continue; out.push(mkSlot(d, W[j][0], W[j][1])); } } return out; }
   function pickHtml(c) {
-    var P = c.pick, D7 = pkDays(), di = Math.min(P.day || 0, 6), dd = D7[di], first = String(c.name).split(' ')[0];
-    var h = '<div class="ltpk"><div class="ltpkh"><b>Pick up to 3 times for ' + esc(first) + '</b><button type="button" class="ltpkx" data-ltpkx aria-label="Close">&#215;</button></div><div class="ltpkd">';
+    var o = cad(), P = c.pick, D7 = pkDays(), di = Math.min(P.day || 0, D7.length - 1), dd = D7[di], first = String(c.name).split(' ')[0];
+    var h = '<div class="ltpk"><div class="ltpkh"><b>Pick up to 3 ' + (o.win ? 'windows' : 'times') + ' for ' + esc(first) + '</b><button type="button" class="ltpkx" data-ltpkx aria-label="Close">&#215;</button></div>' + (o.win ? '<p class="ltpkw">Windows keep you on time. You arrive any time inside it; the homeowner is told to be ready.</p>' : '') + '<div class="ltpkd">';
     D7.forEach(function (d, i) { var x = pd(d), n = P.sel.filter(function (k) { return k.indexOf(d) === 0; }).length; h += '<button type="button" data-ltpkd="' + i + '" class="' + (i === di ? 'on' : '') + '"><small>' + DN[x.getDay()] + '</small>' + x.getDate() + (n ? '<u>' + n + '</u>' : '') + '</button>'; });
-    h += '</div><div class="ltpkt">';
-    var dow = pd(dd).getDay();
-    PKH.forEach(function (hr, si) { var tm = ('0' + hr).slice(-2) + ':00', k = dd + '|' + tm, busy = pkBusy(di, si, dow), on = P.sel.indexOf(k) >= 0; h += '<button type="button" data-ltpkt="' + k + '"' + (busy ? ' disabled' : '') + ' class="' + (on ? 'on' : '') + '">' + tS(tm) + '</button>'; });
-    h += '</div><div class="ltpkf"><span>' + (P.sel.length ? P.sel.length + ' of 3 picked' : 'Tap up to 3 open times') + '</span><button type="button" data-ltpksend' + (P.sel.length ? '' : ' disabled') + '>Send times</button></div></div>';
+    h += '</div><div class="ltpkt' + (o.win ? ' w' : '') + '">';
+    wins(o).forEach(function (w) { var k = dd + '|' + t2(w[0]) + '|' + (w[1] ? t2(w[1]) : ''), busy = isBusy(dd, w[0]), on = P.sel.indexOf(k) >= 0; h += '<button type="button" data-ltpkt="' + k + '"' + (busy ? ' disabled' : '') + ' class="' + (on ? 'on' : '') + '">' + chipLbl(w[0], w[1]) + '</button>'; });
+    h += '</div><div class="ltpkf"><span>' + (P.sel.length ? P.sel.length + ' of 3 picked' : 'Tap up to 3 open ' + (o.win ? 'windows' : 'times')) + '</span><button type="button" data-ltpksend' + (P.sel.length ? '' : ' disabled') + '>Send ' + (o.win ? 'windows' : 'times') + '</button></div></div>';
     return h;
   }
   function lastTimes(c) { for (var i = c.msgs.length - 1; i >= 0; i--) if (c.msgs[i][0] === 'times') return c.msgs[i]; return null; }
+  var arrived = 0, arrT = 0, marcusId = '';
+  function offerSim(c, slots) {
+    var nf = c.id === marcusId && !c.autoSent;
+    setTimeout(function () { if (nf) { c.msgs.push(['h', 'None of these work']); timesNone(c); paint(); } else { var pick = slots[Math.min(1, slots.length - 1)]; c.msgs.push(['h', 'Confirmed: ' + pick.long]); timeChosen(c, pick); } }, nf ? 2200 : 1800);
+  }
   function sendTimes(c) {
-    var slots = c.pick.sel.slice().sort().map(function (k) { var a = k.split('|'); return { date: a[0], time: a[1], label: slotLbl({ date: a[0], time: a[1] }) }; });
+    var slots = c.pick.sel.slice().sort().map(function (k) { var a = k.split('|'); return mkSlot(a[0], +a[1].slice(0, 2), a[2] ? +a[2].slice(0, 2) : 0); });
     c.pick = null; var first = String(c.name).split(' ')[0];
-    if (!c.sample) { say('Times for me to come out: ' + slots.map(function (x) { return x.label; }).join(', ') + '. Reply with the one that works.'); return; }
-    c.msgs.push(['times', slots, 'wait']); c.timesOut = slots; paint();
-    if (window.ctLiveTimes) { try { window.ctLiveTimes(slots); } catch (e) {} }
-    else setTimeout(function () { var pick = slots[Math.min(1, slots.length - 1)]; c.msgs.push(['h', 'Confirmed: ' + pick.label]); timeChosen(c, pick); }, 1600);
+    if (!c.sample) { say('I can come out ' + slots.map(function (x) { return x.label; }).join(', ') + '. Reply with the one that works.'); return; }
+    c.msgs.push(['times', slots, 'wait']); paint();
+    var ok = false; if (window.ctLiveTimes) { try { ok = window.ctLiveTimes(slots, c.id, '', !!cad().win); } catch (e) {} }
+    if (!ok) offerSim(c, slots);
   }
   function timeChosen(c, slot) {
+    if (!slot.long) slot = mkSlot(slot.date, +String(slot.time).slice(0, 2), slot.end ? +String(slot.end).slice(0, 2) : 0);
     var t = lastTimes(c); if (t) { t[2] = 'done'; t[3] = slot; }
-    var first = String(c.name).split(' ')[0], a = { name: String(c.name || ''), address: c.addr || smpAddr(c.town ? c.town + ', FL' : ''), phone: c.phone || '', date: slot.date, time: slot.time, end: '', kind: 'in_person', convId: c.id, sid: '', topic: c.topic || '', sample: true };
+    var first = String(c.name).split(' ')[0], a = { name: String(c.name || ''), address: c.addr || smpAddr(c.town ? c.town + ', FL' : ''), phone: c.phone || '', date: slot.date, time: slot.time, end: slot.end || '', kind: 'in_person', convId: c.id, sid: '', topic: c.topic || '', sample: true };
     a.label = apLine(a);
     var msgs = c.msgs.map(function (m) { return m[0] === 'me' ? ['c', m[1]] : m[0] === 'p' ? ['h', '[photo]', m[2] || []] : m[0] === 'times' || m[0] === 'n' ? ['n', m[0] === 'n' ? m[1] : 'Times offered'] : [m[0], m[1]]; }).concat([['n', 'Appointment set · ' + a.label]]);
     if (c.appt) { a.id = c.appt.id; var ai = APPTS.map(function (x) { return x.id; }).indexOf(a.id); if (ai >= 0) APPTS[ai] = a; c.appt = JSON.parse(JSON.stringify(a)); c.draft = ''; c.msgs.push(['n', 'Appointment changed · ' + a.label, 'appt']); toast('Appointment changed', 'It\'s updated on your calendar.'); return paint(); }
@@ -137,12 +159,74 @@
       a.id = 'a' + Date.now(); APPTS.push(a); APPTS.sort(function (x, y) { return (x.date + x.time) < (y.date + y.time) ? -1 : 1; });
       c.appt = JSON.parse(JSON.stringify(a)); c.qVisit = 1; c.binder = r.id || c.binder; c.draft = '';
       c.msgs.push(['n', 'Appointment set · ' + a.label, 'appt']); c.msgs.push(['n', 'Claim binder issued to ' + first, 'binder']);
-      toast('Appointment set', first + ' is in Clients now, with a claim binder.'); paint();
+      toast('Appointment set', first + ' is in Clients now, with a claim binder.'); paint(); arriveLater(3500);
     });
   }
+  /* the homeowner says none of these. The adjuster may have put the phone away, so Esther does not wait on him: she offers the next three open windows, then a call or text. */
   function timesNone(c) {
-    var t = lastTimes(c); if (t) t[2] = 'none';
-    c.msgs.push(['n', String(c.name).split(' ')[0] + ' can\'t do those times. Pick new ones.']); c.pick = { day: 0, sel: [] }; paint();
+    var t = lastTimes(c), first = String(c.name).split(' ')[0], o = cad(), kind = o.win ? 'windows' : 'times';
+    if (t) { t[2] = 'none'; c.refused = (c.refused || []).concat(t[1].map(function (x) { return x.date + '|' + x.time; })); }
+    var nx = c.autoSent ? [] : nextOpen(c, 3);
+    if (nx.length) {
+      c.autoSent = 1; c.msgs.push(['n', first + ' needed other times. Esther sent ' + nx.length + ' new ' + kind + '.']); c.msgs.push(['times', nx, 'wait', null, 'esther']);
+      var ok = false; if (window.ctLiveTimes) { try { ok = window.ctLiveTimes(nx, c.id, 'esther', !!o.win); } catch (e) {} }
+      if (!ok) offerSim(c, nx);
+      if (openId !== c.id) drop(first + ' needed other times', 'Esther sent ' + nx.length + ' new ' + kind + '. Tap to change.', c.id);
+    } else {
+      c.msgs.push(['n', first + ' could not do those either. Esther will have you call or text to confirm a time.']);
+      if (window.ctLiveCall) { try { window.ctLiveCall(c.id); } catch (e) {} }
+      if (openId !== c.id) drop(first + ' needs a call or text', 'None of the windows worked. Tap to open.', c.id);
+    }
+    paint();
+  }
+  /* drop-down banner inside the app: new person, new times, tap to open that thread */
+  function drop(a, b, id, arrow) {
+    var d = null;
+    try {
+      var old = document.getElementById('ltdrop'); if (old) old.remove();
+      d = document.createElement('button'); d.type = 'button'; d.id = 'ltdrop'; d.className = 'ltdrop';
+      d.innerHTML = '<img src="/assets/app-192.png" alt=""><span><b>' + esc(a) + '</b><em>' + esc(b) + '</em></span>' + (arrow ? '<svg class="ltarr" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 17h-8v11H11V17H3z" fill="#E11D2E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>' : '');
+      d.onclick = function (e) { e.stopPropagation(); d.remove(); openLive(id); };
+      document.body.appendChild(d); setTimeout(function () { d.classList.add('on'); }, 30); setTimeout(function () { if (d.parentNode) d.remove(); }, 25000);
+    } catch (e) {}
+    return d;
+  }
+  /* a second homeowner arrives while he is busy: the point of the section is that many of these run at once */
+  function arriveLater(ms) { if (arrived || arrT || real()) return; arrT = setTimeout(arrive, ms); }
+  function arrive() {
+    if (arrived || !window.__lcPool) return; arrived = 1; var P = window.__lcPool, ph = ['/assets/claimphotos/roof3.jpg', '/assets/claimphotos/house.jpg'];
+    P.push({ n: 'Marcus', c: 'Jacksonville', t: 'roof leak', s: 'Sent 2 photos', k: '#2F6FE0', asst: 'Esther', m: [['h', 'Hi. Our roof is leaking in the back bedroom since the storm.'], ['a', 'I\'m sorry, Marcus. You\'re in the right place. When did you first notice it?'], ['h', 'Yesterday morning.'], ['a', 'That helps. Could you send a photo or two? Your adjuster reads every word of this.'], ['p', 'Sent 2 photos', ph]] });
+    var i = P.length - 1; marcusId = 's' + i;
+    try { if (window.__lcS && window.__lcS.rows) window.__lcS.rows.unshift({ i: i, a: 0 }); else window.__lcS = { rows: [{ i: i, a: 0 }, { i: 0, a: 1 }, { i: 1, a: 2 }, { i: 2, a: 3 }] }; } catch (e) {}
+    var d = drop('Someone else is on your website', 'A new homeowner is reading right now.', marcusId, true);
+    setTimeout(function () { try { if (d && d.parentNode) { d.querySelector('b').textContent = 'Someone just left their name'; d.querySelector('em').textContent = 'Marcus · tap to see the conversation'; } } catch (e) {} }, 1900);
+    setTimeout(function () { try { window.ctLiveTab.push(i, ['a', 'Got them, Marcus. Your adjuster will see this and reach out. You can keep typing here.']); } catch (e) {} paint(); }, 5200);
+    paint();
+  }
+  /* Settings > My appointment windows */
+  function cadSheet() {
+    var old = document.getElementById('ltcad'); if (old) old.remove();
+    var sh = document.createElement('div'); sh.id = 'ltcad'; sh.className = 'ltcad'; document.body.appendChild(sh);
+    function draw() {
+      var o = cad(), h = '<div class="ltcb"><div class="ltcbh"><b>My appointment windows</b><button type="button" data-cadx aria-label="Close">&#215;</button></div><p>Pick the days you take appointments and how you offer them. The picker in your chats follows this.</p><div class="ltcdays">';
+      [1, 2, 3, 4, 5, 6, 0].forEach(function (d) { h += '<button type="button" data-cadd="' + d + '" class="' + (o.days.indexOf(d) >= 0 ? 'on' : '') + '">' + DN[d] + '</button>'; });
+      h += '</div><div class="ltcseg"><button type="button" data-cadm="1" class="' + (o.win ? 'on' : '') + '">Arrival windows</button><button type="button" data-cadm="0" class="' + (o.win ? '' : 'on') + '">Exact times</button></div>';
+      if (o.win) { h += '<div class="ltcseg">'; [1, 2, 3].forEach(function (n) { h += '<button type="button" data-cadl="' + n + '" class="' + (o.len === n ? 'on' : '') + '">' + n + ' hour' + (n > 1 ? 's' : '') + '</button>'; }); h += '</div>'; }
+      h += '<div class="ltcsel"><label>First start<select data-cads>'; for (var a = 5; a <= 12; a++) h += '<option value="' + a + '"' + (o.start === a ? ' selected' : '') + '>' + h12(a) + ' ' + ap(a) + '</option>'; h += '</select></label><label>Last end<select data-cade>'; for (var b = 12; b <= 22; b++) h += '<option value="' + b + '"' + (o.end === b ? ' selected' : '') + '>' + h12(b) + ' ' + ap(b) + '</option>'; h += '</select></label></div>';
+      h += '<p class="ltcpv">' + wins(o).map(function (w) { return chipLbl(w[0], w[1]); }).join(' · ') + '</p>' + (o.win ? '<p class="ltcnote">Homeowners are told you arrive any time inside the window you pick, so be ready the whole time.</p>' : '') + '<button type="button" class="ltgo" data-cadx>Done</button></div>';
+      sh.innerHTML = h;
+    }
+    sh.onclick = function (e) {
+      var t = e.target, o = cad(), x; e.stopPropagation();
+      if (t === sh || t.closest('[data-cadx]')) { sh.remove(); var rw = document.querySelector('[data-ltcad] small'); if (rw) rw.textContent = cadLine(); return; }
+      if ((x = t.closest('[data-cadd]'))) { var d = +x.getAttribute('data-cadd'), ix = o.days.indexOf(d); if (ix >= 0) { if (o.days.length > 1) o.days.splice(ix, 1); } else o.days.push(d); }
+      else if ((x = t.closest('[data-cadm]'))) o.win = +x.getAttribute('data-cadm');
+      else if ((x = t.closest('[data-cadl]'))) o.len = +x.getAttribute('data-cadl');
+      else return;
+      cadSave(o); draw();
+    };
+    sh.onchange = function (e) { var o = cad(), t = e.target; if (t.matches('[data-cads]')) o.start = +t.value; if (t.matches('[data-cade]')) o.end = +t.value; if (!(o.end > o.start)) { if (t.matches('[data-cads]')) o.end = Math.min(22, o.start + 1); else o.start = Math.max(5, o.end - 1); } cadSave(o); draw(); };
+    draw();
   }
 
   /* actions */
@@ -150,7 +234,7 @@
   var QT = { hi: 'Hi, it\'s me. I\'ve been reading along. Do you have a couple of minutes?', visit: 'Would tomorrow morning or afternoon be better for me to come take a look?' };
   function say(t) {
     t = String(t || '').trim(); var c = cur(); if (!t || !c) return; c.draft = '';
-    if (c.sample) { c.msgs.push(['me', t]); if (window.ctLiveSay) { try { window.ctLiveSay(t); } catch (e) {} } else toast('Sample', 'Nothing was sent. On your account it goes to her for real.'); paint(); return; }
+    if (c.sample) { c.msgs.push(['me', t]); if (window.ctLiveSay) { try { window.ctLiveSay(t, c.id); } catch (e) {} } else toast('Sample', 'Nothing was sent. On your account it goes to her for real.'); paint(); return; }
     c.msgs.push(['me', t]); paint(); post('say', { t: t });
   }
   document.addEventListener('click', function (e) {
@@ -164,9 +248,10 @@
     /* anything still pointing at the old Live chat screen */
     if (t.closest('[data-golive],[data-go="livechat"]')) { e.preventDefault(); e.stopPropagation(); return openLive(null); }
     var x;
+    if (t.closest('[data-ltcad]')) { e.preventDefault(); e.stopPropagation(); return cadSheet(); }
     if ((x = t.closest('[data-ltopen]'))) { e.stopPropagation(); openId = x.getAttribute('data-ltopen'); return paint(); }
     if (t.closest('[data-ltback]')) { e.stopPropagation(); openId = null; return paint(); }
-    if (t.closest('[data-ltjoin]')) { e.stopPropagation(); var c = cur(); if (!c) return; if (c.sample) { c.joined = true; c.msgs.push(['n', 'You joined. Your assistant stepped back.']); paint(); setTimeout(function () { var i = document.getElementById('ltin'); if (i && window.top === window.self) i.focus(); }, 80); return; } t.closest('[data-ltjoin]').disabled = true; return post(c.asked || c.answer === 'yes' ? 'join' : 'offer'); }
+    if (t.closest('[data-ltjoin]')) { e.stopPropagation(); var c = cur(); if (!c) return; if (c.sample) { c.joined = true; c.msgs.push(['n', 'You joined. Your assistant stepped back.']); paint(); arriveLater(9000); setTimeout(function () { var i = document.getElementById('ltin'); if (i && window.top === window.self) i.focus(); }, 80); return; } t.closest('[data-ltjoin]').disabled = true; return post(c.asked || c.answer === 'yes' ? 'join' : 'offer'); }
     if ((x = t.closest('[data-ltq]'))) { e.stopPropagation(); var k = x.getAttribute('data-ltq'), cq = cur(); if (!cq) return; if (k === 'hi') cq.qHi = 1; if (k === 'visit') { cq.qVisit = 1; if (cq.sample) setTimeout(function () { if (!cq.appt) { cq.msgs.push(['h', 'Tomorrow morning works. Around 10?']); paint(); } }, 1400); } return say(QT[k]); }
     if (t.closest('[data-ltappt]')) { e.stopPropagation(); var ca = cur(); if (ca && t.closest('.ltc')) { ca.pick = ca.pick ? null : { day: 0, sel: [] }; return paint(); } return apptJump(ca); }
     if (t.closest('[data-ltpkx]')) { e.stopPropagation(); var cx = cur(); if (cx) { cx.pick = null; paint(); } return; }
@@ -370,7 +455,13 @@
     '.ltpkd{display:flex;gap:3px;margin:4px 0 6px;overflow-x:auto;scrollbar-width:none}.ltpkd button{position:relative;flex:1 0 42px;min-width:42px;min-height:44px;border:1px solid var(--ln);border-radius:10px;background:transparent;color:inherit;font:800 14px Inter,system-ui;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:0}.ltpkd small{font:600 13px Inter,system-ui;opacity:.75}.ltpkd button.on{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}.ltpkd u{position:absolute;top:1px;right:1px;min-width:17px;height:17px;border-radius:9px;background:var(--go);color:#111;font:800 13px/17px Inter,system-ui;text-decoration:none;text-align:center}' +
     '.ltpkt{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.ltpkt button{min-height:42px;min-width:0;border:1px solid var(--ln);border-radius:10px;background:transparent;color:inherit;font:700 14px Inter,system-ui;cursor:pointer;padding:0}.ltpkt button:disabled{opacity:.3;text-decoration:line-through;cursor:default}.ltpkt button.on{background:var(--go);border-color:var(--go);color:#111}' +
     '.ltpkf{display:flex;align-items:center;gap:8px;margin-top:8px}.ltpkf span{flex:1;font-size:13px;opacity:.8}.ltpkf button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--go);color:#111;font:800 14px Inter,system-ui;cursor:pointer}.ltpkf button:disabled{opacity:.4;cursor:default}' +
-    '.ltth{display:block;font-size:13px;margin-bottom:4px}.ltpl{display:flex;flex-wrap:wrap;gap:4px}.ltpl i{font-style:normal;font:700 13px Inter,system-ui;border:1px solid rgba(17,17,17,.45);border-radius:99px;padding:3px 9px}.ltpl i.on{background:#111;color:#fff;border-color:#111}';
+    '.ltth{display:block;font-size:13px;margin-bottom:4px}.ltpl{display:flex;flex-wrap:wrap;gap:4px}.ltpl i{font-style:normal;font:700 13px Inter,system-ui;border:1px solid rgba(17,17,17,.45);border-radius:99px;padding:3px 9px}.ltpl i.on{background:#111;color:#fff;border-color:#111}' +
+    '.ltpkw{margin:2px 2px 4px;font-size:13px;line-height:1.35;opacity:.8}.ltpkt.w{grid-template-columns:repeat(2,1fr)}.ltpkh b{padding-left:2px}' +
+    '.lts .ltcal,.lts .ltsd{background:transparent!important;border:0!important;border-radius:0!important;width:40px;min-width:40px;padding:0;color:var(--go)!important;display:flex;align-items:center;justify-content:center}.lts .ltsd{min-height:42px}' +
+    '.ltdrop{position:fixed;top:8px;left:8px;right:8px;z-index:2147483000;display:flex;gap:10px;align-items:center;text-align:left;min-height:56px;padding:10px 12px;border:0;border-radius:16px;background:#14161A;color:#fff;box-shadow:0 12px 36px rgba(0,0,0,.45);font-family:Inter,system-ui;cursor:pointer;transform:translateY(-130%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}.ltdrop.on{transform:none}.ltdrop img{flex:none;width:34px;height:34px;border-radius:8px}.ltdrop span{flex:1;min-width:0}.ltdrop b{display:block;font-size:14px}.ltdrop em{display:block;font-style:normal;font-size:13px;opacity:.8}.ltarr{position:absolute;left:50%;bottom:-38px;width:32px;height:32px;margin-left:-16px;animation:ltbob 1s ease-in-out infinite;pointer-events:none}@keyframes ltbob{50%{transform:translateY(7px)}}' +
+    '.ltcad{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}.ltcb{width:100%;max-width:520px;max-height:92%;overflow:auto;background:var(--cd);color:inherit;border-radius:18px 18px 0 0;padding:12px 14px 16px;font-family:Inter,system-ui}.ltcb p{font-size:13px;line-height:1.4;margin:6px 0;opacity:.85}.ltcbh{display:flex;align-items:center}.ltcbh b{flex:1;font-size:16px}.ltcbh button{width:40px;height:40px;border:0;background:transparent;color:inherit;font-size:26px;cursor:pointer}' +
+    '.ltcdays,.ltcseg{display:flex;gap:5px;margin:8px 0}.ltcdays button,.ltcseg button{flex:1;min-width:0;min-height:44px;border:1px solid var(--ln);border-radius:10px;background:transparent;color:inherit;font:700 13px Inter,system-ui;cursor:pointer;padding:0 2px}.ltcdays button.on,.ltcseg button.on{background:var(--go);border-color:var(--go);color:#111}' +
+    '.ltcsel{display:flex;gap:8px;margin:8px 0}.ltcsel label{flex:1;font:700 13px Inter,system-ui;display:flex;flex-direction:column;gap:4px}.ltcsel select{min-height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:inherit;font:15px Inter,system-ui;padding:0 8px}.ltcpv{font-weight:700}.ltcb .ltgo{margin-top:8px}';
   document.head.appendChild(css2);
   document.head.appendChild(css);
 })();
