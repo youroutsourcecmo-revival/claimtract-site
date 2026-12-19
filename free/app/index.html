@@ -2110,7 +2110,7 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==='
 /* ===== The Claim Engine inside the Back office (crm.claimtract.app) ===== */
 var CRM_URL='https://crm.claimtract.app/';
 function crmOn(){return !R||!!(ME&&(ME.plan==='founder'||ME.founder||ME.plan_founder||(ME.settings&&ME.settings.founder)||ME.crm))}
-function crmCard(){var on=crmOn();return '<div class="card row" data-go="crm" style="margin-top:8px;border-radius:16px">'+ic('user')+'<div><b>Inbox and pipeline'+((!R||!on)?'':'')+'</b><small>'+(on?'Unified inbox, calendar, pipelines and automations':'Part of your system · tap to see')+'</small></div>'+CH+'</div>'}
+function crmCard(){return '';var on=crmOn();return '<div class="card row" data-go="crm" style="margin-top:8px;border-radius:16px">'+ic('user')+'<div><b>Inbox and pipeline'+((!R||!on)?'':'')+'</b><small>'+(on?'Unified inbox, calendar, pipelines and automations':'Part of your system · tap to see')+'</small></div>'+CH+'</div>'}
 var CRM_HB='yGB9UA9FagDP';try{hbResolve(CRM_HB)}catch(e){}
 function crmExplain(){try{if(localStorage.getItem('ct_wrx_crm')==='1')return;localStorage.setItem('ct_wrx_crm','1')}catch(e){}
  if(typeof lg==='function')lg('crm','explainer');hbWant=true;hbExplain(CRM_HB)}
