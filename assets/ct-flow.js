@@ -75,7 +75,7 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.
  var w=aw();
  if(m.ctflow==='chat'){adv(2);
   if(st.idx<0){st.buf=st.buf||[];st.buf.push(m);if(m.role==='h'&&!st.mk&&st.buf.some(function(x){return x.role==='a'})){st.mk=1;var nm=String(m.text||'Sample').split(/\s+/)[0].slice(0,20)||'Sample',ms=st.buf.map(function(x){return[x.role==='h'?'h':'a',String(x.text||'')]}),tp=String((st.buf[0]||{}).text||st.label||'').replace(/\.\s*/g,' ').trim().toLowerCase().slice(0,60);
-    mkConv(ms,nm,tp,function(i){st.idx=i;st.n=3;notify('Sample is speaking with Esther','Esther is talking with '+nm+' now.','Tap to monitor',null,function(){openLive(i)})})}}
+    mkConv(ms,nm,tp,function(i){st.idx=i;st.n=3;notify('Your assistant is talking with '+nm,'Your assistant has '+nm+' now.','Tap to monitor',null,function(){openLive(i)})})}}
   else if(w&&w.ctLiveTab&&(m.role==='h'||!w.ctLiveTab.joined(st.idx))){w.ctLiveTab.push(st.idx,[m.role==='h'?'h':'a',String(m.text||'')])}}
  if(m.ctflow==='time'&&st.idx>=0&&w&&w.ctLiveTab){if(m.none)w.ctLiveTab.timesNone(st.idx);else if(m.slot)w.ctLiveTab.timeChosen(st.idx,m.slot)}
  if(m.ctflow==='photos'&&st.idx>=0&&w&&w.ctLiveTab){var ph=m.urls||[];w.ctLiveTab.push(st.idx,['p','Sent '+ph.length+' photos',ph]);notify('Sample uploaded '+ph.length+' photos','Sample sent photos to Esther.','Tap to view the photos',ph,function(){openLive(st.idx)})}});
