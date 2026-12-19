@@ -180,7 +180,7 @@
       c.negot = 1; c.msgs.push(['n', 'Your assistant is lining up a time with ' + first + '.']);
       var ok2 = false; if (window.ctLiveCall) { try { ok2 = window.ctLiveCall(c.id); } catch (e) {} }
       if (!ok2) setTimeout(function () { c.msgs.push(['h', 'Thursday afternoon?']); negot(c, 'Thursday afternoon?'); paint(); }, 2400);
-      drop('Your assistant is lining up a time', first + ' needed other times. Nothing for you to do.', c.id);
+      drop('Your assistant is lining up a time with ' + first, 'Nothing for you to do.', c.id);
     }
     paint();
   }
