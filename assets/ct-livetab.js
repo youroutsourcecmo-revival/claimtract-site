@@ -100,7 +100,7 @@
 
   /* open Messages on the Live now tab, optionally with one conversation open */
   function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing'); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, nLv: nLv, snd: snd, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
+  window.ctLiveTab = { note: function (k, l, id) { if (GK.indexOf(k) < 0) return null; var g = gAdd(k, l, id); return { n: g.n, lv: g.lv }; }, group: function (k) { grpSheet(k); }, banner: function (a, b, id, k, who) { drop(a, b, id, 0, k, who, 1); }, typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing', first); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, nLv: nLv, snd: snd, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
 
   /* ---------- pick-three scheduling (Ezekiel Dec 19) ----------
      The calendar icon in the Live thread opens a small picker: a week strip, time chips, up to three picks, one Send times.
@@ -117,7 +117,7 @@
   var NEV = [['watch', 'Someone is watching your video'], ['box', 'Someone chose a box'], ['name', 'Someone left their name'], ['typing', 'Someone is typing'], ['talking', 'Your assistant is talking with someone'], ['photos', 'Someone uploaded photos'], ['picked', 'Someone picked a time'], ['other', 'Someone needed other times'], ['booked', 'Booked'], ['arrive', 'A new person arrives']];
   var NPRE = { all: NEV.map(function (e) { return e[0]; }), imp: ['name', 'photos', 'booked', 'other'], quiet: ['booked'] };
   /* one level per event: b = blue, nothing to do, silent. w = white, normal, quiet sound. g = gold, needs him now, strong sound. Change a level here and every banner, lock notice and Settings dot follows. */
-  var NLV = { watch: 'w', box: 'w', name: 'g', typing: 'b', talking: 'b', photos: 'w', picked: 'w', other: 'w', booked: 'b', arrive: 'w' };
+  var NLV = { watch: 'b', box: 'w', name: 'g', typing: 'b', talking: 'b', photos: 'w', picked: 'w', other: 'w', booked: 'b', arrive: 'w' };
   function nLv(k) { return NLV[k] || 'w'; }
   function snd(lv) {
     if (lv === 'b') return;
@@ -233,17 +233,48 @@
     say2(c, 'Three more ' + (cad().win ? 'windows' : 'times') + ':', out);
   }
   /* drop-down banner inside the app: new person, new times, tap to open that thread */
-  function drop(a, b, id, arrow, kind) {
-    var d = null;
+  /* same-type notices collapse into one with a count badge; the group keeps the highest level in it */
+  var GK = ['watch', 'box', 'typing', 'arrive', 'photos'];
+  var GT = { watch: ['People are watching', 'Your Attention video is playing.'], box: ['People chose a box', 'Tap to see who.'], typing: ['People are typing', 'Nothing to do.'], arrive: ['New people on your website', 'Tap to see who.'], photos: ['New photos', 'Tap to look.'] };
+  var NG = {};
+  function lvMax(a, b) { var o = { b: 0, w: 1, g: 2 }; return o[b] > o[a] ? b : a; }
+  function gAdd(kind, label, id) {
+    var g = NG[kind]; if (!g) g = NG[kind] = { n: 0, mem: [], lv: nLv(kind), t: 0 };
+    g.n++; g.mem.push({ l: label || 'Someone', id: id || null }); g.lv = lvMax(g.lv, nLv(kind));
+    clearTimeout(g.t); g.t = setTimeout(function () { delete NG[kind]; }, 25000); return g;
+  }
+  function grpSheet(kind) {
+    var g = NG[kind]; if (!g) return;
+    var old = document.getElementById('ltcad'); if (old) old.remove();
+    var sh = document.createElement('div'); sh.id = 'ltcad'; sh.className = 'ltcad'; document.body.appendChild(sh);
+    var h = '<div class="ltcb"><div class="ltcbh"><button type="button" data-cadx class="ltbk" aria-label="Back">&#8249; Back</button><b>' + esc(GT[kind][0]) + '</b></div><div class="ltnl">';
+    g.mem.forEach(function (m, ix) { h += '<button type="button" class="ltnr ltgr" data-ltg="' + ix + '"><b class="ltdot lv-' + g.lv + '"></b><span style="flex:1">' + esc(m.l) + '</span><span>&#8250;</span></button>'; });
+    sh.innerHTML = h + '</div></div>';
+    sh.onclick = function (e) {
+      e.stopPropagation(); var t = e.target; if (t === sh || t.closest('[data-cadx]')) { sh.remove(); return; }
+      var x = t.closest('[data-ltg]'); if (x) { var m = g.mem[+x.getAttribute('data-ltg')]; sh.remove(); var dd = document.getElementById('ltdrop'); if (dd) dd.remove(); if (m && m.id) openLive(m.id); }
+    };
+  }
+  /* drop-down banner inside the app: new person, new times, tap to open that thread */
+  function drop(a, b, id, arrow, kind, who, noreg) {
+    var d = null, g = null;
     if (kind && !nOn(kind)) return null;
-    try { if (window.ctLockNotify && window.ctLockNotify(a, b, id, kind)) return null; } catch (e) {}
-    if (!arrow && openId === id) return null;
+    if (GK.indexOf(kind) >= 0) g = noreg ? (NG[kind] || null) : gAdd(kind, who || String(a).split(' ')[0], id);
+    try { if (!noreg && window.ctLockNotify && window.ctLockNotify(a, b, id, kind, g && { n: g.n, lv: g.lv })) return null; } catch (e) {}
+    if (!arrow && openId === id && !(g && g.n > 1)) return null;
     try {
-      var old = document.getElementById('ltdrop'); if (old) old.remove();
-      d = document.createElement('button'); d.type = 'button'; d.id = 'ltdrop'; d.className = 'ltdrop lv-' + nLv(kind); snd(nLv(kind));
-      d.innerHTML = '<img src="/assets/app-192.png" alt=""><span><b>' + esc(a) + '</b><em>' + esc(b) + '</em></span>' + (arrow ? '<svg class="ltarr" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 17h-8v11H11V17H3z" fill="#E11D2E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>' : '');
-      d.onclick = function (e) { e.stopPropagation(); d.remove(); openLive(id); };
-      document.body.appendChild(d); setTimeout(function () { d.classList.add('on'); }, 30); setTimeout(function () { if (d.parentNode) d.remove(); }, 25000);
+      var n = g ? g.n : 1, lv = g ? g.lv : nLv(kind), grp = n > 1 && GT[kind], ttl = grp ? GT[kind][0] : a, bd = grp ? GT[kind][1] : b;
+      var old = document.getElementById('ltdrop'); snd(nLv(kind));
+      if (old && g && old.getAttribute('data-g') === kind) {
+        d = old; d.className = 'ltdrop on lv-' + lv; d.querySelector('b').textContent = ttl; d.querySelector('em').textContent = bd;
+        var bg = d.querySelector('.ltbdg'); if (!bg) { bg = document.createElement('s'); bg.className = 'ltbdg'; d.appendChild(bg); } bg.textContent = n;
+        clearTimeout(d._rm); d._rm = setTimeout(function () { if (d.parentNode) d.remove(); }, 25000); return d;
+      }
+      if (old) old.remove();
+      d = document.createElement('button'); d.type = 'button'; d.id = 'ltdrop'; d.className = 'ltdrop lv-' + lv; if (g) d.setAttribute('data-g', kind);
+      d.innerHTML = '<img src="/assets/app-192.png" alt=""><span><b>' + esc(ttl) + '</b><em>' + esc(bd) + '</em></span>' + (arrow ? '<svg class="ltarr" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 17h-8v11H11V17H3z" fill="#E11D2E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>' : '') + (grp ? '<s class="ltbdg">' + n + '</s>' : '');
+      d.onclick = function (e) { e.stopPropagation(); if (g && NG[kind] && NG[kind].n > 1) { d.remove(); grpSheet(kind); return; } d.remove(); if (id) openLive(id); };
+      document.body.appendChild(d); setTimeout(function () { d.classList.add('on'); }, 30); d._rm = setTimeout(function () { if (d.parentNode) d.remove(); }, 25000);
     } catch (e) {}
     return d;
   }
@@ -263,11 +294,12 @@
     P.push({ n: L.n, c: 'Jacksonville', t: L.t, s: 'Sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), k: L.k, asst: 'Your assistant', m: L.m.slice() });
     var i = P.length - 1, id = 's' + i; ids[who] = id; if (who === 'm') marcusId = id;
     try { if (window.__lcS && window.__lcS.rows) window.__lcS.rows.unshift({ i: i, a: 0 }); else window.__lcS = { rows: [{ i: i, a: 0 }, { i: 0, a: 1 }, { i: 1, a: 2 }, { i: 2, a: 3 }] }; } catch (e) {}
-    var d = drop(who === 'm' ? 'Someone else is on your website' : 'Another homeowner is on your website', 'A new homeowner is reading right now.', id, true, 'arrive');
+    var d = drop(who === 'm' ? 'Someone else is on your website' : 'Another homeowner is on your website', 'A new homeowner is reading right now.', id, true, 'arrive', first);
     setTimeout(function () { try { if (d && d.parentNode) { if (nOn('name')) { d.querySelector('b').textContent = 'Someone just left their name'; d.querySelector('em').textContent = first + ' · tap to see the conversation'; d.className = 'ltdrop on lv-' + nLv('name'); snd(nLv('name')); } } else drop('Someone just left their name', first + ' · tap to see the conversation', id, 0, 'name'); } catch (e) {} }, 1900);
     setTimeout(function () { window.ctLiveTab.typing(i); }, 3200);
-    setTimeout(function () { var c = sconv(i); c.typingUntil = 0; c.msgs.push(['p', 'Sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), L.photo]); c.photoNew = 1; drop(first + ' sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), 'Tap to look', id, 0, 'photos'); paint(); }, 5400);
+    setTimeout(function () { var c = sconv(i); c.typingUntil = 0; c.msgs.push(['p', 'Sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), L.photo]); c.photoNew = 1; drop(first + ' sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), 'Tap to look', id, 0, 'photos', first); paint(); }, 5400);
     setTimeout(function () { try { window.ctLiveTab.push(i, ['a', 'Got them, ' + first + '. Your adjuster will see this and reach out. You can keep typing here.']); } catch (e) {} paint(); }, 7000);
+    if (who === 'm') [9000, 10700, 12400].forEach(function (ms, k) { setTimeout(function () { drop('Someone is watching', 'Your Attention video is playing.', null, 0, 'watch', ['Someone in Tampa', 'Someone in Ocala', 'Someone in Miami'][k]); }, ms); });
     paint();
   }
   /* someone is typing: a dot row in the list, a line in the thread, one notice per person */
@@ -562,7 +594,7 @@
     '.lts small,.ltm small,.ltbub small{font-size:13px!important}.ltav{font-size:13px!important}.ltnote,.ltnote.ltnb,.ltsm{font-size:13px!important}.seg.msf span,.seg.msf button{font-size:13px!important}' +
     '@media(max-width:360px){.seg.msf>span{font-size:13px!important;padding-left:2px!important;padding-right:2px!important}}.view .scr input[type=text],.view .scr input[type=search],.view .scr input:not([type]){min-height:40px}' +
     '@media(max-width:360px){.ltcb{padding-left:8px;padding-right:8px}.ltcdays{gap:3px}.ltcdays button{min-width:40px}}' +
-    '.ltdrop.lv-b{border-left:6px solid #3B82F6;background:linear-gradient(90deg,rgba(59,130,246,.32),#14161A 75%)}.ltdrop.lv-w{border-left:6px solid #fff}.ltdrop.lv-g{border-left:6px solid #F5A524;background:linear-gradient(90deg,rgba(245,165,36,.34),#14161A 75%)}' +
+    '.ltdrop:has(.ltbdg){padding-right:48px}.ltbdg{position:absolute;right:12px;bottom:8px;min-width:24px;height:24px;line-height:24px;padding:0 7px;border-radius:12px;background:#fff;color:#111;font:800 13px/24px Inter,system-ui,sans-serif;text-align:center;text-decoration:none}.ltcbh .ltbk{width:auto!important;padding:0 14px;border-radius:20px;font-size:15px}.ltgr{min-height:44px}.ltdrop.lv-b{border-left:6px solid #3B82F6;background:linear-gradient(90deg,rgba(59,130,246,.32),#14161A 75%)}.ltdrop.lv-w{border-left:6px solid #fff}.ltdrop.lv-g{border-left:6px solid #F5A524;background:linear-gradient(90deg,rgba(245,165,36,.34),#14161A 75%)}' +
     '.ltdot{flex:none;width:12px;height:12px;border-radius:50%;margin-right:10px}.ltdot.lv-b{background:#3B82F6}.ltdot.lv-w{background:#fff;border:1px solid #8a8f9a}.ltdot.lv-g{background:#F5A524}' +
     '.ltnl{margin:6px 0}.ltnr{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--ln);background:transparent;color:inherit;font:600 14px Inter,system-ui;text-align:left;cursor:pointer;padding:0 2px}.ltnr i{flex:0 0 46px;height:28px;border-radius:14px;background:#4a4f5a;position:relative;transition:background .15s}.ltnr i:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.ltnr i.on{background:var(--go)}.ltnr i.on:after{left:21px}' +
     '.ltcsel{display:flex;gap:8px;margin:8px 0}.ltcsel label{flex:1;font:700 13px Inter,system-ui;display:flex;flex-direction:column;gap:4px}.ltcsel select{min-height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:inherit;font:15px Inter,system-ui;padding:0 8px}.ltcpv{font-weight:700}.ltcb .ltgo{margin-top:8px}';
