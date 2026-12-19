@@ -371,7 +371,7 @@
   /* drop-down banner inside the app: new person, new times, tap to open that thread */
   /* desktop Full view: a toast slides in, stays about 3 s, slides off, and waits in the tray; phones keep 25 s */
   function dk() { return window.top === window.self && document.documentElement.classList.contains('ctfull') && window.innerWidth >= 760; }
-  function dkOff(d) { if (!dk()) return setTimeout(function () { if (d.parentNode) d.remove(); }, 25000); return setTimeout(function () { d.classList.remove('on'); setTimeout(function () { if (d.parentNode && !d.classList.contains('on')) d.remove(); }, 450); }, 3000); }
+  function dkOff(d) { if (!dk()) return setTimeout(function () { if (d.parentNode) d.remove(); }, 25000); return setTimeout(function () { d.classList.remove('on'); setTimeout(function () { if (d.parentNode && !d.classList.contains('on')) d.remove(); }, 450); }, d.classList.contains('lv-g') ? 8000 : 3000); }
   function trayAdd(a, b, id, lv, n, key) { try { if (dk() && window.ctTray) window.ctTray.add({ a: a, b: b, id: id, lv: lv, n: n, key: key }); } catch (e) {} }
   function drop(a, b, id, arrow, kind, who, noreg, pid) {
     var d = null, g = null, K = sk(kind), moved = false;
