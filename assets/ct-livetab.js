@@ -372,7 +372,8 @@
   /* desktop Full view: a toast slides in, stays about 3 s, slides off, and waits in the tray; phones keep 25 s */
   function dk() { return window.top === window.self && document.documentElement.classList.contains('ctfull') && window.innerWidth >= 760; }
   function dkOff(d) { if (!dk()) return setTimeout(function () { if (d.parentNode) d.remove(); }, 25000); return setTimeout(function () { d.classList.remove('on'); setTimeout(function () { if (d.parentNode && !d.classList.contains('on')) d.remove(); }, 450); }, d.classList.contains('lv-g') ? 8000 : 3000); }
-  function trayAdd(a, b, id, lv, n, key) { try { if (dk() && window.ctTray) window.ctTray.add({ a: a, b: b, id: id, lv: lv, n: n, key: key }); } catch (e) {} }
+  function thumbs(id, kind) { try { if (kind !== 'photos' || !dk()) return []; var c = sconv(+String(id).slice(1)), m = c && c.msgs || [], u = []; for (var i = m.length - 1; i >= 0 && !u.length; i--) if (m[i][0] === 'p' && m[i][2]) u = m[i][2].map(function (x) { return typeof x === 'string' ? x : x.url; }); return u.slice(0, 3); } catch (e) { return []; } }
+  function trayAdd(a, b, id, lv, n, key, im) { try { if (dk() && window.ctTray) window.ctTray.add({ a: a, b: b, id: id, lv: lv, n: n, key: key, im: im }); } catch (e) {} }
   function drop(a, b, id, arrow, kind, who, noreg, pid) {
     var d = null, g = null, K = sk(kind), moved = false;
     if (kind && !nOn(kind)) return null;
@@ -391,13 +392,13 @@
       if (old && g && old.getAttribute('data-g') === K) {
         d = old; d.className = 'ltdrop on lv-' + lv; d.querySelector('b').textContent = ttl; d.querySelector('em').textContent = bd;
         var bg = d.querySelector('.ltbdg'); if (grp) { if (!bg) { bg = document.createElement('s'); bg.className = 'ltbdg'; d.appendChild(bg); } bg.textContent = n; } else if (bg) bg.remove();
-        clearTimeout(d._rm); d._rm = dkOff(d); trayAdd(ttl, bd, id, lv, n, grp ? K : a + '|' + b); return d;
+        clearTimeout(d._rm); d._rm = dkOff(d); trayAdd(ttl, bd, id, lv, n, grp ? K : a + '|' + b, thumbs(id, kind)); return d;
       }
       if (old) old.remove();
       d = document.createElement('button'); d.type = 'button'; d.id = 'ltdrop'; d.setAttribute('data-k', id || kind || ''); d.className = 'ltdrop lv-' + lv; if (g) d.setAttribute('data-g', K);
-      d.innerHTML = '<img src="/assets/app-192.png" alt=""><span><b>' + esc(ttl) + '</b><em>' + esc(bd) + '</em></span>' + (arrow ? '<svg class="ltarr" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 17h-8v11H11V17H3z" fill="#E11D2E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>' : '') + (grp ? '<s class="ltbdg">' + n + '</s>' : '');
+      d.innerHTML = '<img src="/assets/app-192.png" alt=""><span><b>' + esc(ttl) + '</b><em>' + esc(bd) + '</em></span>' + thumbs(id, kind).map(function (u) { return '<img class="ltth" alt="" src="' + esc(u) + '">'; }).join('') + (arrow ? '<svg class="ltarr" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 17h-8v11H11V17H3z" fill="#E11D2E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>' : '') + (grp ? '<s class="ltbdg">' + n + '</s>' : '');
       d.onclick = function (e) { e.stopPropagation(); if (g && stage(K).n > 1) { d.remove(); grpSheet(K); return; } d.remove(); if (id) openLive(id); };
-      document.body.appendChild(d); setTimeout(function () { d.classList.add('on'); }, 30); d._rm = dkOff(d); trayAdd(ttl, bd, id, lv, n, grp ? K : a + '|' + b);
+      document.body.appendChild(d); setTimeout(function () { d.classList.add('on'); }, 30); d._rm = dkOff(d); trayAdd(ttl, bd, id, lv, n, grp ? K : a + '|' + b, thumbs(id, kind));
     } catch (e) {}
     return d;
   }
