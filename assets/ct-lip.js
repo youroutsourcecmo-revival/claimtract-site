@@ -72,6 +72,7 @@
     if (D.getElementById('ctl-css')) return;
     var s = D.createElement('style'); s.id = 'ctl-css';
     s.textContent =
+      'body:has(.cth-wp) .ctl-lip,body:has(.cth-pfr) .ctl-lip{display:none!important}' +
       '.ctl-lip,.ctl-back,.ctl-sheet,.ctl-take{font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;box-sizing:border-box}' +
       '.ctl-lip *,.ctl-sheet *,.ctl-take *{box-sizing:border-box}' +
       /* lip */
