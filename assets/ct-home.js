@@ -4,7 +4,7 @@
    Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, save to home screen, Call + Message pairs, drawer questions, and homeowner events.
    Dec 11: the "Tools for your claim" section and rail list are gone (binder is issued when an appointment is set; search = browser find; no printed handout).
-   Include: <script src="/assets/ct-home.js?v=1220a" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
+   Include: <script src="/assets/ct-home.js?v=1220d" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';window.ctSample=SAMPLE;window.ctFirst=FIRST;
@@ -218,7 +218,7 @@ var MX=['/assets/toon/owed-v8.mp4']; /* The Attention Homeowner cartoon (founder
 /* Dec 9 (founder): after the Attention Homeowner cartoon, EVERY time: Esther's bumper + the adjuster's six intro pieces, in the same frame
    (assets/ct-sandwich.js chain), then whatever came next before. Homeowners: unrecorded pieces skipped, none recorded = straight on.
    Sample and the adjuster's preview: instructional placeholders, labelled "Placeholder: record yours". */
-function swLoad(cb){if(window.ctSandwich&&window.ctSandwich.chain)return cb();var q=swLoad.q=swLoad.q||[];q.push(cb);if(q.length>1)return;var s=document.createElement('script');s.src='/assets/ct-sandwich.js?v=1219w8';s.onload=s.onerror=function(){swLoad.q.splice(0).forEach(function(f){try{f()}catch(e){}})};document.head.appendChild(s)}
+function swLoad(cb){if(window.ctSandwich&&window.ctSandwich.chain)return cb();var q=swLoad.q=swLoad.q||[];q.push(cb);if(q.length>1)return;var s=document.createElement('script');s.src='/assets/ct-sandwich.js?v=1220d';s.onload=s.onerror=function(){swLoad.q.splice(0).forEach(function(f){try{f()}catch(e){}})};document.head.appendChild(s)}
 function attn(vd,next){if(!vd)return;var ctl=null,box=vd.parentNode;swLoad(function(){}); /* engine loads now so it can unlock its players on the first tap (phones) */
  function mk(){if(ctl||!window.ctSandwich||!ctSandwich.chain||!box||!box.isConnected)return ctl;var md=ctSandwich.mode();if(md==='homeowner'&&SAMPLE)md='sample';ctl=ctSandwich.chain({mount:box,mode:md,name:FIRST==='your adjuster'?'':FIRST,wait:true,onDone:function(){ctl=null;next()}});return ctl}
  vd.addEventListener('play',function(){swLoad(mk)});
@@ -306,7 +306,7 @@ function estherStandIn(av,key,fb){ldToast();var s=document.createElement('span')
  return s}
 function ub64(t){try{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)))}catch(e){return ''}}
 function openMsg(){if(phoneWrap())return;var q=new URLSearchParams(location.search),t=ub64(q.get('t')||''),to=(q.get('to')||'').slice(0,30),first=FIRST==='your adjuster'?'your adjuster':FIRST;if(q.get('m')==='meet'){openThanks(q,t,to,first);return}if(!t)return;
- var share=location.origin+location.pathname+'?watch=video&s=share'+(to?'&via='+encodeURIComponent(to):'') /* pass-along from a message card: cartoon first (11/28) */,sb='I thought of you. This is '+NAME+', the public adjuster who helped me. Worth 60 seconds: '+share;
+ var share=location.origin+relayPath()+'?watch=video&s=share'+(to?'&via='+encodeURIComponent(to):'') /* pass-along from a message card: cartoon first (11/28); Dec 20: preview-card link, alone */,sb=share;
  var m=el('div','cth cth-wp cth-mg','<div class="cth-wi"><button class="cth-mx" aria-label="Close">&times;</button>'+
   '<div class="cth-wh"><span style="background-image:url('+esc(headUrl())+')"></span><div><b>'+esc(NAME)+', Public Adjuster</b></div></div>'+lvBadge()+
   '<div class="cth-mm">'+(to?'<b>'+esc(to)+',</b>':'')+'<p>'+esc(t).replace(/\n+/g,'</p><p>')+'</p><em>&mdash; '+esc(first)+'</em></div>'+
@@ -321,7 +321,7 @@ function openMsg(){if(phoneWrap())return;var q=new URLSearchParams(location.sear
  /* Dec 19 (Ezekiel): no video chain on these cards; the written message plus Esther's toast with captions is the whole card */
  v.addEventListener('ended',function(){all();setTimeout(gone,900)});v.addEventListener('pause',function(){if(!v.ended&&v.currentTime>1)all()});v.addEventListener('play',function(){ev('alex_play',{kind:'late'})},{once:true})})(); /* Alex messenger + share icons on the right (Ezekiel 11/28) */
  m.addEventListener('click',function(x){if(x.target.closest('.cth-bnd')){ev('msg_share',{via:'binder'});m.remove();document.documentElement.style.overflow='';openBinder();return}});
- m.addEventListener('click',function(x){var b=x.target.closest('[data-sh]');if(b){ev('msg_share',{via:b.dataset.sh});if(b.dataset.sh==='native'&&navigator.share){navigator.share({text:sb,title:NAME}).catch(function(){})}else{try{navigator.clipboard.writeText(share);b.textContent='Copied'}catch(e){}}return}var a=x.target.closest('.cth-srb a');if(a){ev('msg_share',{via:a.textContent.trim()});return}if(x.target===m||x.target.closest('.cth-mx')){m.remove();document.documentElement.style.overflow=''}})}
+ m.addEventListener('click',function(x){var b=x.target.closest('[data-sh]');if(b){ev('msg_share',{via:b.dataset.sh});if(b.dataset.sh==='native'&&navigator.share){navigator.share({url:share}).catch(function(){})}else{try{navigator.clipboard.writeText(share);b.textContent='Copied'}catch(e){}}return}var a=x.target.closest('.cth-srb a');if(a){ev('msg_share',{via:a.textContent.trim()});return}if(x.target===m||x.target.closest('.cth-mx')){m.remove();document.documentElement.style.overflow=''}})}
 /* Thanks for meeting card, redesigned (Ezekiel, Dec 12 call). Sally's side: Cedric's photo, name, "Public adjuster", the verified badge;
    Esther's clip (the same one this card always used) loops muted with her words as captions over it, tap for sound;
    her message; one Share button that shows up when Esther reaches the share line and opens the phone's own share sheet
@@ -335,7 +335,7 @@ function openThanks(q,t,to,first){
   say=t||('Hi'+(fw?'':' '+(to||'there'))+', this is Esther, '+fn+'\u2019s chief of staff. '+(via?via+' thought you should know about '+fn+'. ':'')+fn+' may be able to help you find money owed to you that you don\u2019t even know about. '+SHL);
  if(say.indexOf('share this')<0)say+=' '+SHL+' '+fn+' may be able to help them find money owed to them that they don\u2019t even know about.';
  var tg=(to&&!fw)?to:via,link=SAMPLE?location.origin+'/'+SLUG+'/thanks/'+(tg?'?v='+encodeURIComponent(tg):''):location.origin+location.pathname+'?m=meet&fw=1'+(tg?'&via='+encodeURIComponent(tg):''), /* the short page with preview tags exists for the sample page tonight; real pages get theirs when the page service bakes it */
-  sb=(fw?'':'I thought of you. ')+'This is '+NAME+', the public adjuster who helped me. Worth a minute: '+link;
+  sb=link; /* Dec 20: the link goes out alone */
  if(!document.getElementById('cty-css')){var st=document.createElement('style');st.id='cty-css';st.textContent=
   '.cty .cth-wi{background:#F5F5F2!important;color:#15171C}.cty-h{display:flex;align-items:center;gap:10px;margin:2px 36px 6px 2px}.cty-h>span{flex:none;width:46px;height:46px;border-radius:50%;background:#ddd center/cover;display:grid;place-items:center;font:800 16px Inter,sans-serif;color:#fff}.cty-h b{display:block;font:800 16px/1.2 Inter,sans-serif}.cty-h small{display:block;font:600 12.5px Inter,sans-serif;color:#5f6368}'+
   '.cty .cth-lv{margin:0 0 8px}.cty-v{position:relative;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:16/7.2}.cty-v video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}'+
@@ -368,9 +368,9 @@ function openThanks(q,t,to,first){
   u.onend=function(){if(!spk)return;spk=false;snd.innerHTML='&#128263; Tap for sound';if(!watched){watched=true;ev('msg_watched',{kind:'meet',via:via,sound:1})}showSh();run(C.length)};
   try{S.cancel();S.speak(u)}catch(_){spk=false;run(0)}});
  sb2.addEventListener('click',function(e){e.stopPropagation();ev('msg_share',{via:'native',from:to||via});
-  if(navigator.share){navigator.share({title:NAME+', Public Adjuster',text:sb,url:link}).catch(function(){})}else{location.href='sms:?&body='+encodeURIComponent(sb)}});
+  if(navigator.share){navigator.share({url:link}).catch(function(){})}else{location.href='sms:?&body='+encodeURIComponent(sb)}});
  m.addEventListener('click',function(x){if(x.target===m||x.target.closest('.cth-mx')){clearTimeout(tm);try{window.speechSynthesis&&speechSynthesis.cancel()}catch(_){}m.remove();document.documentElement.style.overflow=''}})}
-function openCard(){if(phoneWrap())return;var first=FIRST==='your adjuster'?'your adjuster':FIRST,page=location.origin+location.pathname,share=page+'?watch=video&s=share',sb='This is '+NAME+', a public adjuster. Worth saving: '+share,ph=PH?'('+PH.slice(0,3)+') '+PH.slice(3,6)+'-'+PH.slice(6):'',pro=SAMPLE||(!!D.plan&&D.plan!=='free');
+function openCard(){if(phoneWrap())return;var first=FIRST==='your adjuster'?'your adjuster':FIRST,page=location.origin+location.pathname,share=location.origin+relayPath()+'?watch=video&s=share',sb=share,ph=PH?'('+PH.slice(0,3)+') '+PH.slice(3,6)+'-'+PH.slice(6):'',pro=SAMPLE||(!!D.plan&&D.plan!=='free');
  var m=el('div','cth cth-wp cth-mg cth-cc','<div class="cth-wi"><button class="cth-mx" aria-label="Close">&times;</button>'+
   '<div class="cth-cch"><span style="background-image:url('+esc(headUrl())+')"></span><b>'+esc(NAME)+'</b><small>Licensed Public Adjuster</small>'+(ph?'<a href="tel:+1'+PH+'">'+ph+'</a>':'')+lvBadge()+'</div>'+
   (PH?'<div class="cth-wc"><a href="tel:+1'+PH+'">&#128222; Call</a><a href="sms:+1'+PH+'">&#128172; Text</a><a href="#" data-vcf="1">&#128100; Save</a></div>':'')+
@@ -382,7 +382,7 @@ function openCard(){if(phoneWrap())return;var first=FIRST==='your adjuster'?'you
   if(x.target.closest('[data-vcf]')){x.preventDefault();var v='BEGIN:VCARD\nVERSION:3.0\nFN:'+NAME+'\nTITLE:Licensed Public Adjuster\n'+(PH?'TEL;TYPE=CELL:+1'+PH+'\n':'')+'URL:'+page+'\nEND:VCARD\n',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download=NAME.replace(/[^\w ]/g,'')+'.vcf';document.body.appendChild(a);a.click();a.remove();ev('msg_share',{via:'vcf'});return}
   if(x.target.closest('.cth-ccv')){m.remove();document.documentElement.style.overflow='';openWatch();return}
   if(t=x.target.closest('[data-cpro]')){var n=m.querySelector('.cth-pn');ev('pro_tap',{what:'video'});n.hidden=false;n.textContent=SAMPLE?'SAMPLE · The homeowner picks a time and the video call books itself.':(pro?'Tap Text above and ask '+first+' for a time. They\'ll send you the video call link.':'Video calls with '+first+' aren\'t switched on yet. Call or text them and they\'ll set one up.');return}
-  if(t=x.target.closest('[data-sh]')){ev('msg_share',{via:t.dataset.sh});if(t.dataset.sh==='native'&&navigator.share){navigator.share({text:sb}).catch(function(){})}else{try{navigator.clipboard.writeText(share)}catch(e){}t.textContent='Copied'}return}
+  if(t=x.target.closest('[data-sh]')){ev('msg_share',{via:t.dataset.sh});if(t.dataset.sh==='native'&&navigator.share){navigator.share({url:share}).catch(function(){})}else{try{navigator.clipboard.writeText(share)}catch(e){}t.textContent='Copied'}return}
   if(x.target.closest('.cth-srb a')){ev('msg_share',{via:x.target.closest('a').textContent.trim()});return}
   if(x.target===m||x.target.closest('.cth-mx')){m.remove();document.documentElement.style.overflow=''}})}
 function watchPage(){if(/[?&]binder=1/.test(location.search)){setTimeout(function(){openBinder()},400);return}if(/[?&]watch=card/.test(location.search)){setTimeout(openCard,300);return}if(/[?&]m=\w+/.test(location.search)&&(/[?&]t=/.test(location.search)||/[?&]fw=1/.test(location.search))){setTimeout(openMsg,300);return}if(/[?&](watch=video|s=ticket|s=door|qr=)/.test(location.search))setTimeout(openWatch,500)}
@@ -426,9 +426,9 @@ function cwInit(){var WS=/^(preview|sample)$/.test(SLUG)?'cedric-moore':SLUG;fun
   [].forEach.call(document.querySelectorAll('.ctw'),function(b){if(b.querySelector('.ctw-t'))trig(b)});scan()}).catch(function(){})}catch(e){}
  scan();try{new MutationObserver(function(){if(document.querySelector('aside.abrk'))scan()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
  /* The page's share buttons send the conversion widget, not the article (Ezekiel 12/1 23:39) */
- var W=location.origin+'/'+WS+'/card/?s=share&r='+encodeURIComponent(vid()),RE=new RegExp('https%3A%2F%2F[^&]*?%2F'+WS+'(?:%2F[\\w-]*)*(?:%2F)?','gi'),RR=new RegExp('https?://[^\'"\\s]*?/'+WS+'(?:/[\\w-]*)*/?','gi');
+ var W=(WS==='cedric-moore'?location.origin+'/'+WS+'/s'+(1+Math.floor(Math.random()*4))+'/?watch=video&s=share&r=':location.origin+'/'+WS+'/card/?s=share&r=')+encodeURIComponent(vid()),RE=new RegExp('https%3A%2F%2F[^&]*?%2F'+WS+'(?:%2F[\\w-]*)*(?:%2F)?','gi'),RR=new RegExp('https?://[^\'"\\s]*?/'+WS+'(?:/[\\w-]*)*/?','gi');
  [].forEach.call(document.querySelectorAll('.hsh-g a'),function(a){var h=a.getAttribute('href')||'';a.setAttribute('href',h.replace(RE,encodeURIComponent(W)).replace(RR,W));var oc=a.getAttribute('onclick');if(oc)a.setAttribute('onclick',oc.replace(RR,W))});
- var mb=document.getElementById('hshMms');if(mb){var nb=mb.cloneNode(true);mb.parentNode.replaceChild(nb,mb);nb.addEventListener('click',function(e){e.preventDefault();var t='This made me think of you. It\'s from '+NAME+', a public adjuster: ';ev('msg_share',{via:'widget_text'});if(navigator.share){navigator.share({text:t,url:W}).catch(function(){})}else location.href='sms:?&body='+encodeURIComponent(t+W)})}}
+ var mb=document.getElementById('hshMms');if(mb){var nb=mb.cloneNode(true);mb.parentNode.replaceChild(nb,mb);nb.addEventListener('click',function(e){e.preventDefault();ev('msg_share',{via:'widget_text'});if(navigator.share){navigator.share({url:W}).catch(function(){})}else location.href='sms:?&body='+encodeURIComponent(W)})}}
 
 /* Get a quick answer (Pro, tool 34): photos + question + how to reply. Demoed on sample pages. Contact required; photos expire in 24h (Ezekiel 11/29) */
 function qaInit(){if(!SAMPLE||qaInit.on)return;qaInit.on=1;var re=/(text\s.*a\s*photo|text a photo)/i;

@@ -202,7 +202,8 @@
   for(var j=at+1;j<seq.length;j++){if(isVid(seq[j])){load(V[cur],seq[j]);break}}
   var t0=Date.now(),bar=st.querySelector('.sw-bar i');slateT=setInterval(function(){var f=Math.min(1,(Date.now()-t0)/SLATE_MS);if(bar)bar.style.width=(f*100)+'%';if(f>=1&&seq[at]===x)next()},100)}
 
- function end(){var st=stage(),u=PAGE||'https://claimtract.com/cedric-moore/',t=SHARE_ASK+' '+u;
+ function shareLink(){var u=PAGE||'https://claimtract.com/cedric-moore/';var m=u.match(/^(https?:\/\/[^\/]+\/cedric-moore)\/?$/);return m?m[1]+'/s'+(1+Math.floor(Math.random()*4))+'/?watch=video&s=share':u} /* Dec 20: preview-card link, alone */
+ function end(){var st=stage(),u=shareLink(),t=u;
   st.insertAdjacentHTML('beforeend','<div class="sw-end">'+faceHtml()+'<h3>'+esc(who())+'</h3><p>'+esc(SHARE_ASK)+'</p>'+
    '<div class="sw-rail"><a href="sms:?&amp;body='+encodeURIComponent(t)+'"><i>&#128172;</i>Text</a><a href="https://wa.me/?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener"><i>&#128241;</i>WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u)+'" target="_blank" rel="noopener"><i>f</i>Facebook</a><button type="button" data-sw="copy"><i>&#128279;</i>Copy</button></div>'+
    '<div class="sw-row"><button type="button" data-sw="again">&#8634; Play again</button>'+(PAGE?'<button type="button" data-sw="page">The page they land on &rsaquo;</button>':'')+'</div></div>');
@@ -238,7 +239,7 @@
    if(a==='snd'){b.remove();V.forEach(function(v){v.muted=false});V[cur].play().catch(function(){});return}
    if(a==='again'){V.forEach(function(v){v._x=null});return play(0)}
    if(a==='rec'){close();if(window.ctIntroPieces)window.ctIntroPieces.open();return}
-   if(a==='copy'){var t=SHARE_ASK+' '+(PAGE||'https://claimtract.com/cedric-moore/');try{navigator.clipboard.writeText(t).then(function(){say('Copied','Paste it anywhere.')})}catch(x){}return}
+   if(a==='copy'){var t=shareLink();try{navigator.clipboard.writeText(t).then(function(){say('Copied','Paste it anywhere.')})}catch(x){}return}
    if(a==='page'){var p=PAGE;close();var o=document.createElement('div');o.className='cvo';o.innerHTML='<iframe title="What your homeowner sees" allow="autoplay" src="'+esc(p)+'"></iframe><button class="cvx" aria-label="Back to Your viral engine">&lsaquo; Back</button>';(document.querySelector('.app')||document.body).appendChild(o);o.querySelector('.cvx').onclick=function(){o.remove()};return}})}
 
  function open(type,page,opt){if(!CARD_PIECES[type])return false;close();TYPE=type;PAGE=page||'';HO=!!(opt&&opt.homeowner);MODE=HO?'homeowner':'preview';

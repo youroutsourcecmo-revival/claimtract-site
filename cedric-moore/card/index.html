@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#17212B">
 <title>Cedric Moore, Public Adjuster</title>
-<meta property="og:title" content="Cedric Moore, Public Adjuster">
-<meta property="og:description" content="Did any of these happen at your house? Tap the ones you remember to see if you may be owed huge sums of money right now and not even know it.">
+<meta property="og:title" content="Who might owe you money?">
+<meta property="og:description" content="Most homeowners never think to ask. Cedric made a short video that takes about two minutes.">
 <meta property="og:image" content="https://claimtract.com/assets/toon/owed-og.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://claimtract.com/assets/toon/owed-og.jpg">
 <meta property="og:url" content="https://claimtract.app/cedric-moore/card/">
 <link rel="manifest" href="/cedric-moore/card/manifest.json">
@@ -503,7 +503,7 @@ function ctShare(via) { /* Dec 2: share buttons work (were dead) */
   if (!u) { try { u = (window.parent !== window && document.referrer) ? document.referrer : ''; } catch (e) {} }
   if (!u || /\/card\//.test(u)) u = location.origin + location.pathname.replace(/card\/?$/, '');
   /* Dec 20: the share link rotates between two preview titles and two pictures (relay pages /s1/ to /s4/, made by tools/make-share-relays.py); only where the relays exist */
-  if (ADJ === 'cedric-moore' && u.replace(/\/+$/, '').slice(-ADJ.length - 1) === '/' + ADJ) u = u.replace(/\/*$/, '/') + ('s' + (1 + Math.floor(Math.random() * 4)) + '/');
+  if (ADJ === 'cedric-moore' && u.replace(/\/+$/, '').slice(-ADJ.length - 1) === '/' + ADJ) u = u.replace(/\/*$/, '/') + ('s' + (1 + Math.floor(Math.random() * 4)) + '/?watch=video&s=share');
   const msg = ''; /* Dec 20 (founder): the link goes out alone; the preview card does the talking */
   const e = encodeURIComponent;
   const go = (href) => { try { const w = window.open(href, '_blank', 'noopener'); if (!w) location.href = href; } catch (x) { location.href = href; } };
@@ -703,7 +703,7 @@ const AUD = {"A closed closet keeps secrets. That smell may point to brand new w
    One engine for every player: assets/ct-sandwich.js (chain). Homeowners: unrecorded pieces are skipped, and with none recorded the bumper is skipped
    too. The sample (cedric-moore) and the adjuster's own preview show the instructional placeholders, labelled "Placeholder: record yours". */
 const CT_CHAIN = { ctl: null, done: null, cbs: [] };
-function ctSw(cb) { if (window.ctSandwich && window.ctSandwich.chain) return cb(); CT_CHAIN.cbs.push(cb); if (CT_CHAIN.cbs.length > 1) return; const s = document.createElement('script'); s.src = '/assets/ct-sandwich.js?v=1219w8'; const run = () => { CT_CHAIN.cbs.splice(0).forEach((f) => { try { f(); } catch (e) {} }); }; s.onload = run; s.onerror = run; document.head.appendChild(s); }
+function ctSw(cb) { if (window.ctSandwich && window.ctSandwich.chain) return cb(); CT_CHAIN.cbs.push(cb); if (CT_CHAIN.cbs.length > 1) return; const s = document.createElement('script'); s.src = '/assets/ct-sandwich.js?v=1220d'; const run = () => { CT_CHAIN.cbs.splice(0).forEach((f) => { try { f(); } catch (e) {} }); }; s.onload = run; s.onerror = run; document.head.appendChild(s); }
 function ctChainMake() { if (/[?&]m=before\b/.test(location.search)) return null; const box = document.querySelector('.ctVid'); if (!box || !window.ctSandwich || !window.ctSandwich.chain) return null; const nm = (((document.querySelector('.ctId img') || {}).alt || '') + '').trim().split(/\s+/)[0]; return window.ctSandwich.chain({ mount: box, mode: window.ctSandwich.mode(), name: nm, wait: true, onDone: () => { CT_CHAIN.ctl = null; const f = CT_CHAIN.done; CT_CHAIN.done = null; if (f) f(); } }); }
 function ctChainPrep() { ctSw(() => { if (!CT_CHAIN.ctl) CT_CHAIN.ctl = ctChainMake(); }); }
 function ctChainGo(next) { CT_CHAIN.done = next; ctSw(() => { if (!CT_CHAIN.ctl) CT_CHAIN.ctl = ctChainMake(); if (CT_CHAIN.ctl) CT_CHAIN.ctl.go(); else { CT_CHAIN.done = null; next(); } }); }
