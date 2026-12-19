@@ -40,7 +40,7 @@ function guard(w){if(!w||w.__flg)return;w.__flg=1;var d=w.document;
  var XO=w.XMLHttpRequest.prototype.open,XS=w.XMLHttpRequest.prototype.send;w.XMLHttpRequest.prototype.open=function(m){this.__m=String(m||'GET').toUpperCase();return XO.apply(this,arguments)};w.XMLHttpRequest.prototype.send=function(){if(this.__m&&this.__m!=='GET'&&this.__m!=='HEAD')return;return XS.apply(this,arguments)};
  d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^#|^javascript:/i.test(h))return;var u;try{u=new URL(h,w.location.href)}catch(x){return}if(!/^https?:$/.test(u.protocol)||u.origin!==w.location.origin||a.target==='_blank'||!/^\/free\/app\//.test(u.pathname)){e.preventDefault();e.stopImmediatePropagation()}},true);
  d.addEventListener('submit',function(e){e.preventDefault()},true)}
-function load(){if(loadedA)return;loadedA=true;fc.src=CARD;fa.src=APP;fa.addEventListener('load',function(){var w=aw(),n=0,iv=setInterval(function(){n++;if(w&&w.__ct&&w.__ct.go||n>80){clearInterval(iv);guard(w)}},100)})}
+function load(){if(loadedA)return;loadedA=true;try{localStorage.setItem('ct_spl_done',String(Date.now()))}catch(e){}fc.src=CARD;fa.src=APP;fa.addEventListener('load',function(){var w=aw(),n=0,iv=setInterval(function(){n++;if(w&&w.__ct&&w.__ct.go||n>80){clearInterval(iv);guard(w)}},100)})}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){load();io.disconnect()}},{rootMargin:'700px 0px'});io.observe(sec)}else load();
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function notify(title,body,tap,thumbs,go){var w=$('flW');if(w)w.remove();var b=document.createElement('button');b.type='button';b.className='fl-n';
@@ -60,7 +60,7 @@ function script(i){var w=aw();function P(m,ms,f){later(function(){if(!w.ctLiveTa
  P(['p','Sent 2 photos',ph],16000,function(){notify('Sample uploaded 2 photos','Sample sent photos to your assistant.','Tap to view the photos',ph,function(){openLive(i)})})}
 function reset(){st.timers.forEach(clearTimeout);st.timers=[];st.n=0;st.idx=-1;nl.innerHTML='<p class="fl-wt" id="flW">Waiting for someone to watch your video.</p>';relock();loadedA=false;fc.src='about:blank';fa.src='about:blank';load()}
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.ctflow)return;var m=e.data;
- if(m.ctflow==='play'&&st.n<1){st.n=1;notify('Someone is watching','Someone is watching your Attention Homeowner video.','',null,function(){openLive(-1)})}
+ if(m.ctflow==='play'&&st.n<1){st.n=1;notify('Someone is watching','Your Attention Homeowner video is playing.','',null,function(){openLive(-1)})}
  if(m.ctflow==='pick'&&st.n<2){st.n=2;var lb=String(m.label||'a box');notify('Someone chose a box',lb,'',null,function(){openLive(-1)});
   later(function(){var i=mkConv(lb);if(i<0)return;st.idx=i;st.n=3;notify('Sample is speaking with Esther','Your assistant is talking with Sample now.','Tap to monitor',null,function(){openLive(i)});script(i)},3500)}});
 $('flO').onclick=unlock;$('flK').onclick=relock;$('flR').onclick=reset;
