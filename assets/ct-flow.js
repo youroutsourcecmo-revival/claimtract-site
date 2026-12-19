@@ -46,7 +46,8 @@ function guard(w){if(!w||w.__flg)return;w.__flg=1;var d=w.document;
 function rename(w){try{var d=w.document;function fx(t){return t.replace(/Cedric Moore/g,'Sample Adjuster').replace(/\bCedric\b/g,'Sample')}function walk(n){if(n.nodeType===3){if(/Cedric/.test(n.nodeValue))n.nodeValue=fx(n.nodeValue);return}if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.nodeName))return;for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}walk(d.body);new w.MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')walk(m.target);m.addedNodes.forEach(walk)})}).observe(d.body,{childList:true,subtree:true,characterData:true})}catch(e){}}var HAD=null;function load(){if(loadedA)return;loadedA=true;try{localStorage.setItem('ct_spl_done',String(Date.now()));HAD=sessionStorage.getItem('ct_sx_once');sessionStorage.setItem('ct_sx_once','1')}catch(e){}fc.src=CARD;fa.src=APP;fa.addEventListener('load',function(){setTimeout(function(){try{if(HAD!=='1')sessionStorage.removeItem('ct_sx_once')}catch(e){}},5000);var w=aw(),n=0,iv=setInterval(function(){n++;if(w&&w.__ct&&w.__ct.go||n>80){clearInterval(iv);guard(w);rename(w)}},100)})}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){load();io.disconnect()}},{rootMargin:'700px 0px'});io.observe(sec)}else load();
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function notify(title,body,tap,thumbs,go){var w=$('flW');if(w)w.remove();var b=document.createElement('button');b.type='button';b.className='fl-n';
+function nOn(k){try{var o=JSON.parse(localStorage.getItem('ct_nsw_demo_f')||'null');return !o||!o.on||o.on.indexOf(k)>=0}catch(e){return true}}
+function notify(title,body,tap,thumbs,go,kind){if(kind&&!nOn(kind))return;var w=$('flW');if(w)w.remove();var b=document.createElement('button');b.type='button';b.className='fl-n';
  b.innerHTML='<img class="fl-ic" src="/assets/app-192.png" alt=""><div style="flex:1;min-width:0"><b><em style="font-style:normal">'+esc(title)+'</em><i>now</i></b><span>'+esc(body)+'</span>'+(thumbs?'<div class="fl-th">'+thumbs.map(function(u){return'<img src="'+esc(u)+'" alt="">'}).join('')+'</div>':'')+(tap?'<u>'+esc(tap)+'</u>':'')+'</div>';
  b.onclick=function(){if(title.indexOf('speaking')>-1)adv(3);if(title.indexOf('uploaded')>-1)adv(4);go&&go();unlock()};nl.insertBefore(b,nl.firstChild)}
 function unlock(){lock.classList.add('fl-off')}function relock(){lock.classList.remove('fl-off')}
@@ -67,18 +68,18 @@ function autoOn(k){if(st.autoStep<0)return;if(k===1&&st.autoStep===0){st.autoSte
 function reset(){st.autoStep=0;st.exp=0;(st.at||[]).forEach(clearTimeout);st.at=[];st.timers.forEach(clearTimeout);st.timers=[];st.n=0;st.arr=0;st.idx=-1;st.buf=[];st.label='';st.mk=0;nl.innerHTML='<p class="fl-wt" id="flW">Waiting for someone to watch your video.</p>';relock();loadedA=false;fc.src='about:blank';fa.src='about:blank';load()}
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.ctflow)return;var m=e.data;
  if(m.ctflow==='play'){adv(0)}
- if(m.ctflow==='play'&&st.n<1){st.n=1;notify('Someone is watching','Your Attention Homeowner video is playing.','',null,function(){openLive(-1)})}
+ if(m.ctflow==='play'&&st.n<1){st.n=1;notify('Someone is watching','Your Attention Homeowner video is playing.','',null,function(){openLive(-1)},'watch')}
  if((m.ctflow==='time')||(m.ctflow==='chat'&&m.role==='h')){if(st.exp>0)st.exp--;else if(st.autoStep>0)autoStop()}
  if(m.ctflow==='typing'&&st.idx>=0){var wt=aw();try{wt.ctLiveTab.typing(st.idx)}catch(e){}}
  if(m.ctflow==='pick'){adv(1)}
- if(m.ctflow==='pick'&&st.n<2){st.n=2;st.label=String(m.label||'a box');notify('Someone chose a box',st.label,'',null,function(){openLive(-1)})}
+ if(m.ctflow==='pick'&&st.n<2){st.n=2;st.label=String(m.label||'a box');notify('Someone chose a box',st.label,'',null,function(){openLive(-1)},'box')}
  var w=aw();
  if(m.ctflow==='chat'){adv(2);
   if(st.idx<0){st.buf=st.buf||[];st.buf.push(m);if(m.role==='h'&&!st.mk&&st.buf.some(function(x){return x.role==='a'})){st.mk=1;var nm=String(m.text||'Sample').split(/\s+/)[0].slice(0,20)||'Sample',ms=st.buf.map(function(x){return[x.role==='h'?'h':'a',String(x.text||'')]}),tp=String((st.buf[0]||{}).text||st.label||'').replace(/\.\s*/g,' ').trim().toLowerCase().slice(0,60);
-    mkConv(ms,nm,tp,function(i){st.idx=i;st.n=3;notify('Your assistant is talking with '+nm,'Your assistant has '+nm+' now.','Tap to monitor',null,function(){openLive(i)})})}}
+    mkConv(ms,nm,tp,function(i){st.idx=i;st.n=3;notify('Your assistant is talking with '+nm,'Your assistant has '+nm+' now.','Tap to monitor',null,function(){openLive(i)},'talking')})}}
   else if(w&&w.ctLiveTab&&(m.role==='h'||!w.ctLiveTab.joined(st.idx))){w.ctLiveTab.push(st.idx,[m.role==='h'?'h':'a',String(m.text||'')])}}
  if(m.ctflow==='time'&&st.idx>=0&&w&&w.ctLiveTab){if(m.none)w.ctLiveTab.timesNone(st.idx);else if(m.slot)w.ctLiveTab.timeChosen(st.idx,m.slot)}
- if(m.ctflow==='photos'&&st.idx>=0&&w&&w.ctLiveTab){var ph=m.urls||[];w.ctLiveTab.push(st.idx,['p','Sent '+ph.length+' photos',ph]);notify('Sample uploaded '+ph.length+' photos','Sample sent photos to Esther.','Tap to view the photos',ph,function(){openLive(st.idx)})}});
+ if(m.ctflow==='photos'&&st.idx>=0&&w&&w.ctLiveTab){var ph=m.urls||[];w.ctLiveTab.push(st.idx,['p','Sent '+ph.length+' photos',ph]);notify('Sample uploaded '+ph.length+' photos','Sample sent photos to Esther.','Tap to view the photos',ph,function(){openLive(st.idx)},'photos')}});
 
 /* ---------- red arrows: one at a time, what to tap next (founder, Dec 19) ---------- */
 var ARS=[0,1].map(function(k){var d=document.createElement('div');d.className='fl-ar';d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 30 30"><path d="M15 2 27 17h-8v11H11V17H3z" fill="#E11D2E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';($(k?'flA':'flC').parentNode).appendChild(d);return d});
