@@ -1186,12 +1186,15 @@ document.addEventListener('click',function(e){var h=e.target.closest&&e.target.c
   function tyVoice(){return new Promise(function(ok){setTimeout(function(){ok(1)},2600)})}
   snB.onclick=async function(){if(subd)return;if(!ctIntroOk()){await new Promise(function(res){ctIntroGate(res)});if(!ctIntroOk())return}
    subd=true;snB.disabled=true;snB.innerHTML=SVm+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Recording';await Promise.race([tyVoice().catch(function(){}),new Promise(function(ok){setTimeout(ok,20000)})]);snB.innerHTML=SVm+'<path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sent';
+   if(!real)try{landMsg(full(),nm())}catch(_){}
    var body='Hi '+(nm()||'there')+', '+fn+' sent you a thank-you note: '+link();
    try{if(navigator.share&&real){await navigator.share({text:body,title:d.name});track();return}}catch(e){if(e&&e.name==='AbortError')return}
    if(real){location.href='sms:?&body='+encodeURIComponent(body);track();return}
    if(bye('Sent','Your thank-you note went to '+(nm()||'them')+'.'))return;say('Sent.','This is a sample, so here is what you see after it goes out.');track();}}
 
+ function landMsg(txt,to){try{var M=window.__ctMsg;if(!M||!M.sample||!M.sample()||!M._apply)return false;var id=(M.find&&to?M.find(to)[0]:null)||M.cur()||((M.all()||[])[0]||{}).id;if(!id)return false;M._apply(id,[['c',txt]],txt);window.__ctLanded=(window.__ctLanded||0)+1;return true}catch(e){return false}}
  async function go(k,who){var d=info();if(k==='meet'){thanksSheet(d,who);return}var r=await preview(d,k,text(k,d));if(!r)return;if(!ctIntroOk()){await new Promise(function(res){ctIntroGate(res)});if(!ctIntroOk())return}var link=hosted(d,k,r.t,r.to),body=r.t+'\n\n'+link;
+  if(!(typeof R!=='undefined'&&R&&typeof ME!=='undefined'&&ME)&&landMsg(r.t,r.to))return; /* Dec 19: Sent stays in the thread, no text/share hand-off */
   try{if(navigator.share){await navigator.share({text:body,title:d.name});return}}catch(e){if(e&&e.name==='AbortError')return}
   location.href='sms:?&body='+encodeURIComponent(body)}
  app.addEventListener('click',function(e){var t=e.target.closest('[data-shr]');if(!t)return;e.preventDefault();e.stopPropagation();var due=t.closest('.due'),w=due&&due.querySelector('b'),who=w?(w.textContent.split('\u00b7')[1]||'').trim():'';go(t.dataset.shr,who)},true);
