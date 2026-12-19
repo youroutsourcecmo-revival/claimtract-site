@@ -1159,7 +1159,7 @@ document.addEventListener('click',function(e){var h=e.target.closest&&e.target.c
    '<div class="lb">WHO IS IT FOR</div>'+(anyone?'<select class="to" aria-label="Who is it for">'+(P.people.length?'<optgroup label="Prospects">'+opt(P.people)+'</optgroup>':'')+(P.clients.length?'<optgroup label="Clients">'+opt(P.clients)+'</optgroup>':'')+'</select>':'<input class="to" placeholder="Their first name" value="'+hx(who||'')+'">')+
    '<div class="lb">YOUR WORDS</div><div class="yw"><textarea class="yw-t" rows="3" aria-label="Your words" placeholder="Type, or tap the microphone and talk"></textarea><button class="mic" type="button" aria-label="Talk instead of typing"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>'+
    '<div class="lb">ESTHER WILL SAY</div><div class="es"><img src="/assets/esther/share-v2.jpg" alt=""><p><span class="et"></span> <span class="sl"></span></p></div>'+
-   '<button class="pv" type="button">See what <span class="pn"></span> gets</button>'+
+   '<span class="pn" hidden></span>'+
    '<div class="sw" hidden><input type="datetime-local" aria-label="When to send"></div>'+
    '<p class="nt" hidden></p><div class="tr" hidden><div class="t1"><i>&#10003;</i>Delivered<small></small></div><div class="t2"><i>&#10003;</i>Opened<small></small></div><div class="t3"><i>&#10003;</i>Watched<small></small></div><div class="t4" hidden><i>&#10003;</i><span></span><small></small></div></div>'+
    '</div><div class="ft"><button class="sc" type="button">Schedule</button><button class="sn" type="button">Submit</button></div>';
@@ -1175,7 +1175,6 @@ document.addEventListener('click',function(e){var h=e.target.closest&&e.target.c
    if(rec){rec.stop();return}rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=false;var base=ta.value.trim();base=base?base+' ':'';mic.classList.add('on');
    rec.onresult=function(e){var s='';for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;ta.value=base+s;draw()};rec.onend=function(){mic.classList.remove('on');rec=null};rec.onerror=function(){mic.classList.remove('on');rec=null};try{rec.start()}catch(_){mic.classList.remove('on');rec=null}};
   function link(){return hosted(d,'meet',full(),nm())}
-  m.querySelector('.pv').onclick=function(){var o=document.createElement('div');o.id='typv';o.innerHTML='<div class="hd"><b>What '+hx(nm()||'they')+' gets</b><button class="x" type="button" aria-label="Close">&times;</button></div><iframe title="What they get" allow="autoplay;web-share"></iframe>';m.appendChild(o);o.querySelector('iframe').src=link()+'&pv=1&embed=1';o.querySelector('.x').onclick=function(){o.remove()}};
   m.querySelector('.x').onclick=function(){if(rec)try{rec.stop()}catch(_){}if(subd){m.style.display='none';return}m.remove()};
   var sw=m.querySelector('.sw'),tr=m.querySelector('.tr');
   /* Ezeke Dec 13: one Schedule path: the first tap shows when, the same button then schedules it; on the desktop the pop-up goes away once it's done */
@@ -1189,13 +1188,22 @@ document.addEventListener('click',function(e){var h=e.target.closest&&e.target.c
   function tyVoice(){return new Promise(function(ok){setTimeout(function(){ok(1)},2600)})}
   snB.onclick=async function(){if(subd)return;if(!ctIntroOk()){await new Promise(function(res){ctIntroGate(res)});if(!ctIntroOk())return}
    subd=true;snB.disabled=true;snB.innerHTML=SVm+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Recording';await Promise.race([tyVoice().catch(function(){}),new Promise(function(ok){setTimeout(ok,20000)})]);snB.innerHTML=SVm+'<path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sent';
-   if(!real)try{landMsg(full(),nm())}catch(_){}
+   if(!real){var lid=null;try{lid=landMsg(full(),nm())}catch(_){}
+    if(lid){/* Dec 19: the note renders in the claim thread first; Esther pops up as a toast, reads it, and fades. Only then is it Sent. */
+     if(rec)try{rec.stop()}catch(_){}m.style.display='none';try{window.__ctMsg.openThread(lid)}catch(_){}
+     await new Promise(function(r){setTimeout(r,700)});await tyToast(full(),fn);m.remove();try{toast('Sent','Your thank-you note went to '+(nm()||'them')+'.')}catch(_){}return}}
    var body='Hi '+(nm()||'there')+', '+fn+' sent you a thank-you note: '+link();
    try{if(navigator.share&&real){await navigator.share({text:body,title:d.name});track();return}}catch(e){if(e&&e.name==='AbortError')return}
    if(real){location.href='sms:?&body='+encodeURIComponent(body);track();return}
    if(bye('Sent','Your thank-you note went to '+(nm()||'them')+'.'))return;say('Sent.','This is a sample, so here is what you see after it goes out.');track();}}
 
- function landMsg(txt,to){try{var M=window.__ctMsg;if(!M||!M.sample||!M.sample()||!M._apply)return false;var id=(M.find&&to?M.find(to)[0]:null)||M.cur()||((M.all()||[])[0]||{}).id;if(!id)return false;M._apply(id,[['c',txt]],txt);window.__ctLanded=(window.__ctLanded||0)+1;return true}catch(e){return false}}
+ /* Esther as a toast: shows what she is about to say, holds long enough to read, then fades away. */
+ function tyToast(txt,fn){return new Promise(function(done){var t=document.createElement('div');t.setAttribute('role','status');
+  t.style.cssText='position:fixed;left:50%;top:72px;transform:translate(-50%,-12px);opacity:0;transition:opacity .3s,transform .3s;z-index:2147483500;width:calc(100% - 24px);max-width:420px;box-sizing:border-box;background:#fff;color:#15171C;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.35);padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font:500 14px/1.45 Inter,system-ui,sans-serif';
+  t.innerHTML='<img src="/assets/esther/share-v2.jpg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none"><div><b style="display:block;font-size:14px">Esther</b><span></span></div>';t.querySelector('span').textContent=txt;document.body.appendChild(t);
+  requestAnimationFrame(function(){t.style.opacity='1';t.style.transform='translate(-50%,0)'});
+  setTimeout(function(){t.style.opacity='0';t.style.transform='translate(-50%,-12px)';setTimeout(function(){t.remove();done()},350)},Math.min(14000,3500+txt.length*55))})}
+ function landMsg(txt,to){try{var M=window.__ctMsg;if(!M||!M.sample||!M.sample()||!M._apply)return false;var id=(M.find&&to?M.find(to)[0]:null)||M.cur()||((M.all()||[])[0]||{}).id;if(!id)return false;M._apply(id,[['c',txt]],txt);window.__ctLanded=(window.__ctLanded||0)+1;return id}catch(e){return false}}
  async function go(k,who){var d=info();if(k==='meet'){thanksSheet(d,who);return}var r=await preview(d,k,text(k,d));if(!r)return;if(!ctIntroOk()){await new Promise(function(res){ctIntroGate(res)});if(!ctIntroOk())return}var link=hosted(d,k,r.t,r.to),body=r.t+'\n\n'+link;
   if(!(typeof R!=='undefined'&&R&&typeof ME!=='undefined'&&ME)&&landMsg(r.t,r.to))return; /* Dec 19: Sent stays in the thread, no text/share hand-off */
   try{if(navigator.share){await navigator.share({text:body,title:d.name});return}}catch(e){if(e&&e.name==='AbortError')return}
