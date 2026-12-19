@@ -100,7 +100,7 @@
 
   /* open Messages on the Live now tab, optionally with one conversation open */
   function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing'); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
+  window.ctLiveTab = { typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing to do.', c.id, 0, 'typing'); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', sl.label]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, nOn: nOn, nLine: nLine, nSheet: nSheet, nLv: nLv, snd: snd, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
 
   /* ---------- pick-three scheduling (Ezekiel Dec 19) ----------
      The calendar icon in the Live thread opens a small picker: a week strip, time chips, up to three picks, one Send times.
@@ -116,6 +116,17 @@
   var NSK = 'ct_nsw_demo' + (window.top !== window.self ? '_f' : '');
   var NEV = [['watch', 'Someone is watching your video'], ['box', 'Someone chose a box'], ['name', 'Someone left their name'], ['typing', 'Someone is typing'], ['talking', 'Your assistant is talking with someone'], ['photos', 'Someone uploaded photos'], ['picked', 'Someone picked a time'], ['other', 'Someone needed other times'], ['booked', 'Booked'], ['arrive', 'A new person arrives']];
   var NPRE = { all: NEV.map(function (e) { return e[0]; }), imp: ['name', 'photos', 'booked', 'other'], quiet: ['booked'] };
+  /* one level per event: b = blue, nothing to do, silent. w = white, normal, quiet sound. g = gold, needs him now, strong sound. Change a level here and every banner, lock notice and Settings dot follows. */
+  var NLV = { watch: 'w', box: 'w', name: 'g', typing: 'b', talking: 'b', photos: 'w', picked: 'w', other: 'w', booked: 'b', arrive: 'w' };
+  function nLv(k) { return NLV[k] || 'w'; }
+  function snd(lv) {
+    if (lv === 'b') return;
+    try { (window.ctSndLog = window.ctSndLog || []).push(lv); } catch (e) {}
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return; var x = snd.x || (snd.x = new A()); if (x.resume) x.resume(); var t = x.currentTime, g = lv === 'g' ? 0.2 : 0.06;
+      (lv === 'g' ? [[660, 0, 0.16], [990, 0.18, 0.24]] : [[880, 0, 0.12]]).forEach(function (n) { var o = x.createOscillator(), v = x.createGain(); o.type = 'sine'; o.frequency.value = n[0]; v.gain.setValueAtTime(g, t + n[1]); v.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + n[2]); o.connect(v); v.connect(x.destination); o.start(t + n[1]); o.stop(t + n[1] + n[2] + 0.02); });
+    } catch (e) {}
+  }
   function nsw() { var o = null; try { o = JSON.parse(localStorage.getItem(NSK) || 'null'); } catch (e) {} if (!o || !o.on) o = { p: 'all', on: NPRE.all.slice() }; return o; }
   function nSave(o) { try { localStorage.setItem(NSK, JSON.stringify(o)); } catch (e) {} }
   function nOn(k) { return nsw().on.indexOf(k) >= 0; }
@@ -225,11 +236,11 @@
   function drop(a, b, id, arrow, kind) {
     var d = null;
     if (kind && !nOn(kind)) return null;
-    try { if (window.ctLockNotify && window.ctLockNotify(a, b, id)) return null; } catch (e) {}
+    try { if (window.ctLockNotify && window.ctLockNotify(a, b, id, kind)) return null; } catch (e) {}
     if (!arrow && openId === id) return null;
     try {
       var old = document.getElementById('ltdrop'); if (old) old.remove();
-      d = document.createElement('button'); d.type = 'button'; d.id = 'ltdrop'; d.className = 'ltdrop';
+      d = document.createElement('button'); d.type = 'button'; d.id = 'ltdrop'; d.className = 'ltdrop lv-' + nLv(kind); snd(nLv(kind));
       d.innerHTML = '<img src="/assets/app-192.png" alt=""><span><b>' + esc(a) + '</b><em>' + esc(b) + '</em></span>' + (arrow ? '<svg class="ltarr" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 17h-8v11H11V17H3z" fill="#E11D2E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>' : '');
       d.onclick = function (e) { e.stopPropagation(); d.remove(); openLive(id); };
       document.body.appendChild(d); setTimeout(function () { d.classList.add('on'); }, 30); setTimeout(function () { if (d.parentNode) d.remove(); }, 25000);
@@ -253,7 +264,7 @@
     var i = P.length - 1, id = 's' + i; ids[who] = id; if (who === 'm') marcusId = id;
     try { if (window.__lcS && window.__lcS.rows) window.__lcS.rows.unshift({ i: i, a: 0 }); else window.__lcS = { rows: [{ i: i, a: 0 }, { i: 0, a: 1 }, { i: 1, a: 2 }, { i: 2, a: 3 }] }; } catch (e) {}
     var d = drop(who === 'm' ? 'Someone else is on your website' : 'Another homeowner is on your website', 'A new homeowner is reading right now.', id, true, 'arrive');
-    setTimeout(function () { try { if (d && d.parentNode) { d.querySelector('b').textContent = 'Someone just left their name'; d.querySelector('em').textContent = first + ' · tap to see the conversation'; } else drop('Someone just left their name', first + ' · tap to see the conversation', id, 0, 'name'); } catch (e) {} }, 1900);
+    setTimeout(function () { try { if (d && d.parentNode) { if (nOn('name')) { d.querySelector('b').textContent = 'Someone just left their name'; d.querySelector('em').textContent = first + ' · tap to see the conversation'; d.className = 'ltdrop on lv-' + nLv('name'); snd(nLv('name')); } } else drop('Someone just left their name', first + ' · tap to see the conversation', id, 0, 'name'); } catch (e) {} }, 1900);
     setTimeout(function () { window.ctLiveTab.typing(i); }, 3200);
     setTimeout(function () { var c = sconv(i); c.typingUntil = 0; c.msgs.push(['p', 'Sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), L.photo]); c.photoNew = 1; drop(first + ' sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), 'Tap to look', id, 0, 'photos'); paint(); }, 5400);
     setTimeout(function () { try { window.ctLiveTab.push(i, ['a', 'Got them, ' + first + '. Your adjuster will see this and reach out. You can keep typing here.']); } catch (e) {} paint(); }, 7000);
@@ -300,7 +311,7 @@
       var o = nsw(), h = '<div class="ltcb"><div class="ltcbh"><b>My notifications</b><button type="button" data-cadx aria-label="Close">&#215;</button></div><div class="ltcseg">';
       [['all', 'Everything'], ['imp', 'Important only'], ['quiet', 'Quiet']].forEach(function (x) { h += '<button type="button" data-ltnp="' + x[0] + '" class="' + (o.p === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; });
       h += '</div><div class="ltnl">';
-      NEV.forEach(function (e) { var on = o.on.indexOf(e[0]) >= 0; h += '<button type="button" class="ltnr" role="switch" aria-checked="' + on + '" data-ltne="' + e[0] + '"><span>' + e[1] + '</span><i class="' + (on ? 'on' : '') + '"></i></button>'; });
+      NEV.forEach(function (e) { var on = o.on.indexOf(e[0]) >= 0; h += '<button type="button" class="ltnr" role="switch" aria-checked="' + on + '" data-ltne="' + e[0] + '"><b class="ltdot lv-' + nLv(e[0]) + '"></b><span style="flex:1">' + e[1] + '</span><i class="' + (on ? 'on' : '') + '"></i></button>'; });
       sh.innerHTML = h + '</div><button type="button" class="ltgo" data-cadx>Done</button></div>';
     }
     sh.onclick = function (e) {
@@ -548,6 +559,10 @@
     '.ltdrop{position:fixed;top:8px;left:8px;right:8px;z-index:2147483000;display:flex;gap:10px;align-items:center;text-align:left;min-height:56px;padding:10px 12px;border:0;border-radius:16px;background:#14161A;color:#fff;box-shadow:0 12px 36px rgba(0,0,0,.45);font-family:Inter,system-ui;cursor:pointer;transform:translateY(-130%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}.ltdrop.on{transform:none}.ltdrop img{flex:none;width:34px;height:34px;border-radius:8px}.ltdrop span{flex:1;min-width:0}.ltdrop b{display:block;font-size:14px}.ltdrop em{display:block;font-style:normal;font-size:13px;opacity:.8}.ltarr{position:absolute;left:50%;bottom:-38px;width:32px;height:32px;margin-left:-16px;animation:ltbob 1s ease-in-out infinite;pointer-events:none}@keyframes ltbob{50%{transform:translateY(7px)}}' +
     '.ltcad{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}.ltcb{width:100%;max-width:520px;max-height:92%;overflow:auto;background:var(--cd);color:inherit;border-radius:18px 18px 0 0;padding:12px 14px 16px;font-family:Inter,system-ui}.ltcb p{font-size:13px;line-height:1.4;margin:6px 0;opacity:.85}.ltcbh{display:flex;align-items:center}.ltcbh b{flex:1;font-size:16px}.ltcbh button{width:40px;height:40px;border:0;background:transparent;color:inherit;font-size:26px;cursor:pointer}' +
     '.ltcdays,.ltcseg{display:flex;gap:5px;margin:8px 0}.ltcdays button,.ltcseg button{flex:1;min-width:0;min-height:44px;border:1px solid var(--ln);border-radius:10px;background:transparent;color:inherit;font:700 13px Inter,system-ui;cursor:pointer;padding:0 2px}.ltcdays button.on,.ltcseg button.on{background:var(--go);border-color:var(--go);color:#111}' +
+    '.lts small,.ltm small,.ltbub small{font-size:13px!important}.ltav{font-size:13px!important}.ltnote,.ltnote.ltnb,.ltsm{font-size:13px!important}.seg.msf span,.seg.msf button{font-size:13px!important}' +
+    '@media(max-width:360px){.ltcb{padding-left:8px;padding-right:8px}.ltcdays{gap:3px}.ltcdays button{min-width:40px}}' +
+    '.ltdrop.lv-b{border-left:6px solid #3B82F6;background:linear-gradient(90deg,rgba(59,130,246,.32),#14161A 75%)}.ltdrop.lv-w{border-left:6px solid #fff}.ltdrop.lv-g{border-left:6px solid #F5A524;background:linear-gradient(90deg,rgba(245,165,36,.34),#14161A 75%)}' +
+    '.ltdot{flex:none;width:12px;height:12px;border-radius:50%;margin-right:10px}.ltdot.lv-b{background:#3B82F6}.ltdot.lv-w{background:#fff;border:1px solid #8a8f9a}.ltdot.lv-g{background:#F5A524}' +
     '.ltnl{margin:6px 0}.ltnr{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--ln);background:transparent;color:inherit;font:600 14px Inter,system-ui;text-align:left;cursor:pointer;padding:0 2px}.ltnr i{flex:0 0 46px;height:28px;border-radius:14px;background:#4a4f5a;position:relative;transition:background .15s}.ltnr i:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.ltnr i.on{background:var(--go)}.ltnr i.on:after{left:21px}' +
     '.ltcsel{display:flex;gap:8px;margin:8px 0}.ltcsel label{flex:1;font:700 13px Inter,system-ui;display:flex;flex-direction:column;gap:4px}.ltcsel select{min-height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:inherit;font:15px Inter,system-ui;padding:0 8px}.ltcpv{font-weight:700}.ltcb .ltgo{margin-top:8px}';
   document.head.appendChild(css2);
