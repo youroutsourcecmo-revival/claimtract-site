@@ -50,7 +50,7 @@ function unlock(){lock.classList.add('fl-off')}function relock(){lock.classList.
 function later(f,ms){st.timers.push(setTimeout(f,ms))}
 function openLive(i){var w=aw();try{w.ctLiveTab.open(i<0?null:'s'+i)}catch(e){try{w.__ct.go('messages')}catch(x){}}}
 function mkConv(msgs,name,topic,cb){var n=0;(function tryit(){var w=aw();if(w&&w.__lcPool&&w.__lcS&&w.ctLiveTab){var P=w.__lcPool;
-  P.push({n:name,c:'Jacksonville',t:topic,s:'Sent 2 photos',k:'#E07A1F',asst:'Alex',m:msgs});var i=P.length-1;try{w.__lcS.rows.unshift({i:i,a:0})}catch(e){}
+  P.push({n:name,c:'Jacksonville',t:topic,s:'Sent 2 photos',k:'#E07A1F',asst:'Esther',m:msgs});var i=P.length-1;try{w.__lcS.rows.unshift({i:i,a:0})}catch(e){}
   w.ctLiveSay=function(t){try{fc.contentWindow.postMessage({ctflow:'adjuster',text:t},location.origin)}catch(e){}};cb(i);return}
   if(++n<50)setTimeout(tryit,200)})()}
 function reset(){st.timers.forEach(clearTimeout);st.timers=[];st.n=0;st.idx=-1;st.buf=[];st.label='';st.mk=0;nl.innerHTML='<p class="fl-wt" id="flW">Waiting for someone to watch your video.</p>';relock();loadedA=false;fc.src='about:blank';fa.src='about:blank';load()}
@@ -60,9 +60,9 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.
  var w=aw();
  if(m.ctflow==='chat'){
   if(st.idx<0){st.buf=st.buf||[];st.buf.push(m);if(m.role==='h'&&!st.mk&&st.buf.some(function(x){return x.role==='a'})){st.mk=1;var nm=String(m.text||'Sample').split(/\s+/)[0].slice(0,20)||'Sample',ms=st.buf.map(function(x){return[x.role==='h'?'h':'a',String(x.text||'')]}),tp=String((st.buf[0]||{}).text||st.label||'').replace(/\.\s*/g,' ').trim().toLowerCase().slice(0,60);
-    mkConv(ms,nm,tp,function(i){st.idx=i;st.n=3;notify('Sample is speaking with your assistant','Your assistant is talking with '+nm+' now.','Tap to monitor',null,function(){openLive(i)})})}}
+    mkConv(ms,nm,tp,function(i){st.idx=i;st.n=3;notify('Sample is speaking with Esther','Esther is talking with '+nm+' now.','Tap to monitor',null,function(){openLive(i)})})}}
   else if(w&&w.ctLiveTab&&(m.role==='h'||!w.ctLiveTab.joined(st.idx))){w.ctLiveTab.push(st.idx,[m.role==='h'?'h':'a',String(m.text||'')])}}
- if(m.ctflow==='photos'&&st.idx>=0&&w&&w.ctLiveTab){var ph=m.urls||[];w.ctLiveTab.push(st.idx,['p','Sent '+ph.length+' photos',ph]);notify('Sample uploaded '+ph.length+' photos','Sample sent photos to your assistant.','Tap to view the photos',ph,function(){openLive(st.idx)})}});
+ if(m.ctflow==='photos'&&st.idx>=0&&w&&w.ctLiveTab){var ph=m.urls||[];w.ctLiveTab.push(st.idx,['p','Sent '+ph.length+' photos',ph]);notify('Sample uploaded '+ph.length+' photos','Sample sent photos to Esther.','Tap to view the photos',ph,function(){openLive(st.idx)})}});
 $('flO').onclick=unlock;$('flK').onclick=relock;$('flR').onclick=reset;
 $('flJ').onclick=function(){try{var v=fc.contentWindow.document.querySelector('.cth-wv video');if(v){v.currentTime=21;v.play()}}catch(e){}};
 })();

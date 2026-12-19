@@ -77,7 +77,7 @@
     c.msgs.forEach(function (m) {
       if (m[0] === 'n') h += m[2] === 'binder' ? '<button class="ltnote ltnb" data-ltbinder>' + esc(m[1]) + ' &#8250;</button>' : '<div class="ltnote' + (m[2] === 'appt' ? ' ltna' : '') + '">' + esc(m[1]) + '</div>';
       else if (m[0] === 'p') h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltph">' + (m[2] && m[2].length ? m[2].map(function (u) { return '<img src="' + esc(u) + '" alt="Photo she sent" loading="lazy">'; }).join('') : '<i></i><i></i>') + '</span>' + esc(m[1]) + '</div></div>';
-      else h += '<div class="ltr ' + m[0] + '">' + (m[0] === 'a' ? (c.asst ? '<img class="ltav" src="/assets/alex-headshot.jpg" alt="">' : AAV) : m[0] === 'h' ? hav(c) : '') + '<div class="ltbub">' + (m[0] === 'a' ? '<small>' + esc(c.asst || 'Your assistant') + '</small>' : '') + esc(m[1]) + '</div></div>';
+      else h += '<div class="ltr ' + m[0] + '">' + (m[0] === 'a' ? AAV : m[0] === 'h' ? hav(c) : '') + '<div class="ltbub">' + (m[0] === 'a' ? '<small>' + esc(c.asst || 'Your assistant') + '</small>' : '') + esc(m[1]) + '</div></div>';
     });
     if (typing(c)) h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltty"><i></i><i></i><i></i></span></div></div>';
     if (c.loading) h += '<div class="ltnote">Loading the conversation…</div>';
