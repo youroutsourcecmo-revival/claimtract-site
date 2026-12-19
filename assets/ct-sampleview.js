@@ -22,6 +22,7 @@ st.textContent='#ctview{display:none}'+
 '#ctview svg{width:22px;height:22px;display:block}'+
 '}'+
 '@media (min-width:760px){html.ctframe #ctws{display:none!important}html.ctframe #ctnt{right:64px!important;left:auto!important}html.ctframe #esb{right:92px!important}#ctnt .ctbg{flex:none;min-width:24px;height:24px;line-height:24px;padding:0 7px;border-radius:12px;background:#fff;color:#111;font:800 13px/24px Inter,system-ui,sans-serif;text-align:center;text-decoration:none}}'+
+'@media (min-width:760px){html.ctframe #ltcad{align-items:center!important}html.ctframe #ltcad .ltcb{max-width:380px!important;width:380px;border-radius:18px!important;max-height:80%!important}}'+
 '@media (min-width:760px) and (max-width:1099px){html.ctframe.ctdt body #app.app{right:56px!important}}';
 document.head.appendChild(st);
 function mk(){if(document.getElementById('ctview'))return;var d=document.createElement('div');d.id='ctview';d.setAttribute('role','group');d.setAttribute('aria-label','Phone view');
