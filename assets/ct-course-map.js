@@ -33,14 +33,14 @@
   try{fetch('/api/app/course-consent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agreed_at:d}),credentials:'same-origin'}).catch(function(){})}catch(e){}}
  function css(){if(document.getElementById('ctcm-css'))return;var s=document.createElement('style');s.id='ctcm-css';
   s.textContent='.ctcm-o{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}'+
-  '.ctcm{box-sizing:border-box;width:100%;max-width:420px;max-height:80%;overflow:auto;background:var(--cd,#16181C);color:var(--tx,#E8EAED);border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));font:400 14px/1.45 Inter,system-ui,sans-serif}'+
+  '.ctcm{box-sizing:border-box;width:100%;max-width:420px;max-height:88%;overflow:auto;background:var(--cd,#16181C);color:var(--tx,#E8EAED);border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));font:400 14px/1.45 Inter,system-ui,sans-serif}'+
   '.app.light .ctcm,.light .ctcm{background:#fff;color:#16181C}'+
   '.ctcm h4{margin:0 0 8px;font:700 16px/1.3 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between}'+
   '.ctcm h4 button{appearance:none;border:0;background:none;color:inherit;width:40px;height:40px;font-size:22px;cursor:pointer;margin:-8px -10px 0 0}'+
   '.ctcm .ls{border-top:1px solid rgba(127,127,127,.25);padding:10px 0}.ctcm .ls b{display:block;font-size:14px}.ctcm .ls small{display:block;font-size:13px;opacity:.8;margin:2px 0 6px}'+
   '.ctcm .tg{display:inline-block;font:700 12px Inter;border-radius:999px;padding:2px 8px;background:#2A2E35;color:#C9D1D6;margin-left:6px}'+
   '.ctcm .go{appearance:none;border:0;border-radius:10px;background:#F5A524;color:#111;font:700 14px Inter;min-height:40px;padding:0 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}'+
-  '.ctcm .cv{font-size:13px;opacity:.75;margin:8px 0 0}'+
+  '.ctcm .cv{font-size:13px;opacity:.75;margin:8px 0 0}.ctcm .lt p{margin:8px 0;font-size:14px;line-height:1.5}.ctcm .lk{display:inline-flex;align-items:center;min-height:40px;color:#F5A524;font:600 14px Inter;text-decoration:none}.ctcm .ls .go{margin:6px 0 0}'+
   '.ctcm label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:14px}.ctcm label input{width:22px;height:22px}'+
   '.ctcm .go[disabled]{opacity:.4;cursor:default}'+
   '.mtcr{position:relative;appearance:none;border:0;background:none;padding:0;width:26px;height:22px;display:flex;align-items:center;justify-content:center;color:var(--go,#F5A524);cursor:pointer;flex:none}'+
@@ -50,7 +50,19 @@
   document.head.appendChild(s)}
  var ICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6"/></svg>';
  var ICOD='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
- function close(){var o=document.querySelector('.ctcm-o');if(o)o.remove()}
+
+ var cdoc=null;
+ function course(cb){if(cdoc)return cb(cdoc);try{fetch('/course/').then(function(r){return r.text()}).then(function(t){cdoc=new DOMParser().parseFromString(t,'text/html');cb(cdoc)}).catch(function(){cb(null)})}catch(e){cb(null)}}
+ function ltext(doc,id){var h=doc&&doc.getElementById(id);if(!h)return null;var box=h.closest?h.closest('.box'):null;var say=box&&box.querySelector('.say');if(!say)return null;return [].map.call(say.querySelectorAll('p'),function(p){return p.textContent.trim()}).filter(Boolean)}
+ var speaking=null;
+ function stopSpeak(){try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}if(speaking){speaking.textContent='\u25B6 Play';speaking=null}}
+ function fill(b){course(function(doc){[].forEach.call(b.querySelectorAll('[data-lt]'),function(el){var ps=ltext(doc,el.getAttribute('data-lt'));el.innerHTML=ps?ps.map(function(t){return '<p>'+esc(t)+'</p>'}).join(''):'<p>The lesson could not load. Open the full course below.</p>';el._ps=ps||[]})});
+  [].forEach.call(b.querySelectorAll('[data-play]'),function(btn){btn.onclick=function(){
+   if(speaking===btn){stopSpeak();return}stopSpeak();var el=b.querySelector('[data-lt="'+btn.getAttribute('data-play')+'"]');var ps=el&&el._ps;
+   if(!ps||!ps.length||!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){btn.textContent='Not available here';return}
+   var u=new SpeechSynthesisUtterance(ps.join(' '));u.rate=1.1;u.onend=u.onerror=function(){if(speaking===btn){btn.textContent='\u25B6 Play';speaking=null}};
+   speaking=btn;btn.textContent='\u25A0 Stop';window.speechSynthesis.speak(u)}})}
+ function close(){stopSpeak();var o=document.querySelector('.ctcm-o');if(o)o.remove()}
  function sheet(ids){css();close();var o=document.createElement('div');o.className='ctcm-o';
   o.innerHTML='<div class="ctcm" role="dialog" aria-label="From the course"></div>';document.body.appendChild(o);
   o.addEventListener('click',function(e){if(e.target===o)close()});
@@ -60,8 +72,9 @@
     var ck=b.querySelector('#ctcmck'),go=b.querySelector('#ctcmgo');ck.onchange=function(){go.disabled=!ck.checked};go.onclick=function(){if(ck.checked){setOk();draw()}};return}
    var h='<h4>From the course<button type="button" aria-label="Close" data-x="1">&times;</button></h4>';
    if(!ids.length)h+='<p style="margin:0">Nothing in the course matches this yet.</p>';
-   ids.forEach(function(id){var l=get(id);if(!l)return;h+='<div class="ls"><b>'+esc(l[1])+(l[2]?'':'<span class="tg">Coming</span>')+'</b><small>'+esc(l[4])+'</small>'+(l[2]?'<a class="go" href="/course/#'+l[0]+'" target="_blank" rel="noopener">Read the lesson &rsaquo;</a>':'')+'</div>'});
-   h+='<p class="cv">Directional only. Not 100%. Check it yourself. Your license is on the line.</p>';b.innerHTML=h}
+   ids.forEach(function(id){var l=get(id);if(!l)return;
+    h+='<div class="ls" data-lid="'+l[0]+'"><b>'+esc(l[1])+(l[2]?'':'<span class="tg">Coming</span>')+'</b>'+(l[2]?'<button type="button" class="go" data-play="'+l[0]+'">&#9654; Play</button><div class="lt" data-lt="'+l[0]+'"><p style="opacity:.7">Loading the lesson...</p></div><a class="lk" href="/course/#'+l[0]+'" target="_blank" rel="noopener">Sources and full course &rsaquo;</a>':'<small>This lesson is not written yet.</small>')+'</div>'});
+   h+='<p class="cv">Directional only. Not 100%. Check it yourself. Your license is on the line.</p>';b.innerHTML=h;fill(b)}
   b.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});draw()}
  document.addEventListener('click',function(e){
   var t=e.target.closest('[data-mtcr]');if(t){e.preventDefault();e.stopPropagation();sheet(String(t.getAttribute('data-mtcr')).split(',').filter(Boolean));return}
