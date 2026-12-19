@@ -142,7 +142,7 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#17
 </helmet>
 <div class="ctRoot" data-chat="{{chatOn}}" style="width:100%;max-width:480px;margin:0 auto;min-height:100vh;box-sizing:border-box;background:{{pageBg}};transition:background 0.5s ease;font-family:Inter,system-ui,sans-serif;color:#17212B;display:flex;flex-direction:column">
 <sc-if value="{{genie}}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="position:fixed;left:50%;top:44px;width:100%;max-width:480px;transform:translateX(-50%);z-index:40;pointer-events:none"><img src="/assets/toon/owed-poster.jpg?v=6" alt="" style="width:100%;display:block;transform-origin:calc(100% - 60px) -26px;animation:ctGenie 0.75s cubic-bezier(.55,0,.75,.2) forwards"></div>
+<div aria-hidden="true" style="position:fixed;left:50%;top:44px;width:100%;max-width:480px;transform:translateX(-50%);z-index:40;pointer-events:none"><img src="/assets/toon/owed-poster.jpg?v=7" alt="" style="width:100%;display:block;transform-origin:calc(100% - 60px) -26px;animation:ctGenie 0.75s cubic-bezier(.55,0,.75,.2) forwards"></div>
 </sc-if>
 <sc-if value="{{credOn}}" hint-placeholder-val="{{ false }}">
 <div style="position:fixed;inset:0;z-index:60;background:rgba(6,10,14,0.7);display:flex;align-items:flex-start;justify-content:center;padding:max(50px,calc(env(safe-area-inset-top,0px) + 10px)) 10px 10px;animation:ctFade 0.2s ease both">
@@ -472,7 +472,7 @@ const THEMES = [["Brand", "#17212B", "#F5A524", "#111111", "#F5A524", "#17212B",
 const ROT_MS = 12000;
 /* The "Attention homeowner" video. Dec 9 (founder): the default everywhere is the cartoon /assets/toon/owed-v7.mp4 (3:06: natural pauses kept, 1.10x).
    Swap it here, or per page with ?ahv=/assets/<file>.mp4 (&ahp=<poster>.jpg), for subject-specific versions. */
-const AH_VIDEO = (() => { const d = { src: '/assets/toon/owed-v7.mp4', poster: '/assets/toon/owed-poster.jpg?v=6' }; try { const q = new URLSearchParams(location.search); const v = q.get('ahv') || '', pp = q.get('ahp') || ''; if (/^\/[A-Za-z0-9_\/.-]+\.(mp4|webm)$/i.test(v)) d.src = v; if (/^\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i.test(pp)) d.poster = pp; } catch (e) {} return d; })();
+const AH_VIDEO = (() => { const d = { src: '/assets/toon/owed-v7.mp4', poster: '/assets/toon/owed-poster.jpg?v=7' }; try { const q = new URLSearchParams(location.search); const v = q.get('ahv') || '', pp = q.get('ahp') || ''; if (/^\/[A-Za-z0-9_\/.-]+\.(mp4|webm)$/i.test(v)) d.src = v; if (/^\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i.test(pp)) d.poster = pp; } catch (e) {} return d; })();
 const AI_URL = "/api/esther/homeowner";
 const AI_SPEAK = "/api/esther/homeowner/speak";
 const HINTS = [["Shingles in the yard", "Stain on a ceiling", "It's an older roof"],
