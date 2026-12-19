@@ -148,7 +148,7 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#17
 <div style="position:fixed;inset:0;z-index:60;background:rgba(6,10,14,0.7);display:flex;align-items:flex-start;justify-content:center;padding:max(50px,calc(env(safe-area-inset-top,0px) + 10px)) 10px 10px;animation:ctFade 0.2s ease both">
 <div role="dialog" aria-label="Who sent this" style="width:100%;max-width:400px;background:#FFFFFF;border-radius:14px;padding:12px;box-sizing:border-box;animation:ctIn 0.25s ease both;color:#17212B">
 <div style="display:flex;align-items:center;gap:10px">
-<img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid {{cP}};flex:none">
+<img src="/assets/ezekiel-sample-head.jpg" alt="Cedric Moore" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid {{cP}};flex:none">
 <div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">Cedric Moore, PA</div><div style="font-size:13px;color:#4A5561;margin-top:1px">Licensed Public Insurance Adjuster, FL</div><div style="font-size:13px;color:#17212B;margin-top:1px;font-weight:600">License #{{lic}}</div></div>
 <button onClick="{{credClose}}" aria-label="Close" style="flex:none;width:40px;height:40px;border:0;background:#F1F3F2;border-radius:20px;font-size:15px;color:#17212B;cursor:pointer">&#x2715;</button>
 </div>
@@ -177,7 +177,7 @@ textarea::placeholder{color:#7A838E}textarea:focus{outline:none;border-color:#17
 </sc-if>
 <sc-if value="{{preChat}}" hint-placeholder-val="{{ true }}">
 <div class="ctHdRow" style="display:flex;gap:{{hdGap}};align-items:center">
-<img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:{{photo}};height:{{photo}};border-radius:50%;object-fit:cover;border:2px solid {{cA}};flex:none;transition:width 0.55s cubic-bezier(.4,0,.2,1),height 0.55s cubic-bezier(.4,0,.2,1)">
+<img src="/assets/ezekiel-sample-head.jpg" alt="Cedric Moore" style="width:{{photo}};height:{{photo}};border-radius:50%;object-fit:cover;border:2px solid {{cA}};flex:none;transition:width 0.55s cubic-bezier(.4,0,.2,1),height 0.55s cubic-bezier(.4,0,.2,1)">
 <div style="display:flex;flex-direction:column;gap:{{nmGap}};min-width:0">
 <div style="display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0"><span style="font-size:{{nmSize}};font-weight:700">Cedric Moore</span><span style="font-size:13px;color:#9FB0BC;overflow:hidden;text-overflow:ellipsis">FL Lic. #{{lic}}</span></div>
 <a href="#verify" onClick="{{credOpenA}}" style="display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:{{cBd}};border:1px solid {{cA}};color:{{cA}};border-radius:14px;padding:{{bdPad}};font-size:{{bdSize}};font-weight:600;text-decoration:none;white-space:nowrap">
@@ -219,7 +219,7 @@ Public Adjuster</a>
 <div class="ctDock" style="padding:{{dockPad}};display:flex;flex-direction:column;gap:{{dockGap}};transition:padding 0.55s cubic-bezier(.4,0,.2,1)">
 <sc-if value="{{preChat}}" hint-placeholder-val="{{ true }}">
 <div class="ctId">
-<img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:116px;height:116px;border-radius:50%;object-fit:cover;border:3px solid {{cA}};display:block">
+<img src="/assets/ezekiel-sample-head.jpg" alt="Cedric Moore" style="width:116px;height:116px;border-radius:50%;object-fit:cover;border:3px solid {{cA}};display:block">
 <div style="font-size:26px;font-weight:800;color:#FFFFFF;margin-top:14px;line-height:1.15">Cedric Moore</div>
 <div style="font-size:14px;color:#C9D1D9;margin-top:4px;line-height:1.4">Licensed Public Insurance Adjuster · Florida</div>
 <div style="font-size:13px;color:#9FB0BC;margin-top:2px">License #{{lic}}</div>
@@ -326,11 +326,11 @@ Public Adjuster</a>
 <div style="align-self:flex-end;max-width:88%;background:{{cP}};color:#FFFFFF;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:14px;animation:ctIn 0.35s ease both">{{it.t}}</div>
 </sc-if>
 <sc-if value="{{it.sys}}" hint-placeholder-val="{{ false }}">
-<div style="align-self:center;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:{{cPd}};background:{{cT}};border-radius:12px;padding:3px 10px 3px 3px;animation:ctIn 0.35s ease both"><img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:20px;height:20px;border-radius:10px;object-fit:cover;display:block">{{it.t}}</div>
+<div style="align-self:center;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:{{cPd}};background:{{cT}};border-radius:12px;padding:3px 10px 3px 3px;animation:ctIn 0.35s ease both"><img src="/assets/ezekiel-sample-head.jpg" alt="" aria-hidden="true" style="width:20px;height:20px;border-radius:10px;object-fit:cover;display:block">{{it.t}}</div>
 </sc-if>
 <sc-if value="{{it.ced}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;display:flex;align-items:flex-end;gap:6px;max-width:94%;animation:ctIn 0.35s ease both">
-<img src="/assets/cedric-headshot.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
+<img src="/assets/ezekiel-sample-head.jpg" alt="" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:13px;object-fit:cover;display:block">
 <div style="max-width:84%;background:#FFFFFF;border:1px solid #E1E6E4;border-left:3px solid {{cP}};border-radius:14px 14px 14px 4px;padding:5px 11px 7px;font-size:14px;line-height:1.4"><div style="font-size:13px;font-weight:800;color:{{cPd}};margin-bottom:1px">Cedric</div>{{it.t}}<sc-if value="{{it.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{it.url}}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:40px;margin:6px 0 2px;border:1.5px solid {{cP}};color:{{cP}};border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">{{it.go}}</a></sc-if><sc-if value="{{it.isAh}}" hint-placeholder-val="{{ false }}"><video src="{{ahSrc}}" poster="{{ahPoster}}" controls playsInline preload="metadata" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if><sc-if value="{{it.isPa}}" hint-placeholder-val="{{ false }}"><video src="/assets/card/pa-v3.mp4" poster="/assets/card/pa-poster.jpg" controls playsInline preload="metadata" onPlay="{{vidPlay}}" style="width:100%;min-width:220px;aspect-ratio:16/9;display:block;margin:6px 0 2px;border-radius:10px;background:#000"></video></sc-if></div>
 </div>
 </sc-if>
@@ -365,7 +365,7 @@ Public Adjuster</a>
 <sc-if value="{{it.vid}}" hint-placeholder-val="{{ false }}">
 <div style="align-self:flex-start;width:88%;border-radius:14px;overflow:hidden;border:1px solid #E1E6E4;background:#17212B;animation:ctIn 0.35s ease both">
 <div style="position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#17212B">
-<img src="/assets/cedric-headshot.jpg" alt="Cedric Moore" style="width:72px;height:72px;border-radius:36px;object-fit:cover;border:2px solid {{cA}}">
+<img src="/assets/ezekiel-sample-head.jpg" alt="Cedric Moore" style="width:72px;height:72px;border-radius:36px;object-fit:cover;border:2px solid {{cA}}">
 <div style="position:absolute;width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;right:12px;bottom:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{cP}}" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg></div>
 </div>
 <div style="padding:8px 11px;color:#FFFFFF;font-size:13px;line-height:1.4"><b>Cedric</b> · A thank-you from me (Cedric records this)</div>
