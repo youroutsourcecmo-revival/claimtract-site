@@ -97,7 +97,7 @@ function tgt(k){var c=cdoc(),a=adoc(),r;
   for(i=0;i<lis.length&&!pick;i++){q=lis[i].getBoundingClientRect();if(q.height<4||q.top<0||q.bottom>vh)continue;if(lis[i].querySelector('input:checked,.on,.cta-on'))continue;t=c.elementFromPoint(q.right-40,q.top+q.height/2);if(t&&lis[i].contains(t))pick=lis[i]}
   if(pick){r=fromFrame(fc,pick);if(r)return{w:0,x:r.right-34,y:r.top+r.height/2,d:'left'}}
   if(any){var f=fc.getBoundingClientRect();return{w:0,x:f.left+f.width/2,y:f.bottom-70,d:'up'}}}
- if(k===2&&c){r=fromFrame(fc,c.querySelector('.cta-alex'));if(r)return{w:0,x:r.left+r.width/2,y:r.bottom+4,d:'up'}}
+ if(k===2&&c){r=fromFrame(fc,c.querySelector('.cta-alex'));if(r)return{w:0,x:r.left+r.width*.86,y:r.top-2,d:'down'}}
  if(k===3){var n=noticeEl('talking with');r=vis(n);if(r)return{w:1,x:r.left+r.width/2,y:r.top-4,d:'down'}}
  if(k===4){var n2=noticeEl('uploaded');r=vis(n2);if(r)return{w:1,x:r.left+r.width/2,y:r.top-4,d:'down'}}
  if(k===5&&a){var im=a.querySelectorAll('.ltph img');r=fromFrame(fa,im[im.length-1]);if(r&&lock.classList.contains('fl-off'))return{w:1,x:r.right+6,y:r.top+r.height/2,d:'left'}}
