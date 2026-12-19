@@ -33,7 +33,9 @@
     '/assets/sw/sw-s08-v2', '/assets/sw/sw-s09-v2', '/assets/sw/sw-s10-v2',
     '/assets/sw/ez-demo-1-wind-wave-v2', '/assets/sw/ez-demo-2-disposal-wave-v2', '/assets/sw/ez-demo-3-dryout-wave-v2'
   ];
-  var SET = {}; HAS.forEach(function (k) { SET[k] = 1; });
+  /* Dec 20 (founder): no captions over the live-action adjuster clips, they look bad over a real face. Captions stay on the cartoon (ToonBee) and voice parts. */
+  var LIVE_ACTION = /^\/assets\/(pieces\/|sample-video|door-avatar)/;
+  var SET = {}; HAS.forEach(function (k) { if (!LIVE_ACTION.test(k)) SET[k] = 1; });
   /* the visible stand-ins for media that is drawn on a canvas or plays as a separate voice, newest wins */
   var ANCHORS = '.cte,.ctl-fe,.ctx-e,.mbesf,#ez,#ctez';
   var FLOAT = /(^|\s)(cte|ctl-fe)(\s|$)/;
