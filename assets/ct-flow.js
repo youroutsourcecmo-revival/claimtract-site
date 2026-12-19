@@ -21,7 +21,7 @@ var css=document.createElement('style');css.textContent=
 '#flow .fl-th{display:flex;gap:6px;margin-top:6px}#flow .fl-th img{width:56px;height:56px;border-radius:8px;object-fit:cover}#flow .fl-wt{margin:auto;text-align:center;font:600 14px/1.45 Inter,sans-serif;color:#B8C2D2;padding:0 24px}'+
 '#flow .fl-op{margin:6px 10px 12px;min-height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.16);color:#fff;font:700 14px/1 Inter,sans-serif;cursor:pointer}'+
 '#flow .fl-bt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#flow .fl-bt button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid #3C4A63;background:transparent;color:#E6ECF5;font:700 13px/1 Inter,sans-serif;cursor:pointer}#flow .fl-bt button:hover{border-color:#F5A524;color:#F5A524}'+
-'@media (max-width:640px){#flow h2{font-size:26px}}';
+'@media (max-width:700px){#flow h2{font-size:26px}#flow .fl-fr{padding:0;background:none;box-shadow:none;border-radius:0}#flow .fl-sc{border-radius:18px;border:1.5px solid #3C4A63;box-sizing:border-box}#flow .fl-col{width:min(360px,calc(100vw - 32px))}}';
 document.head.appendChild(css);
 var sec=document.createElement('section');sec.className='s dk';sec.id='flow';
 sec.innerHTML='<div class="fl-w"><p class="fl-eb">The share mechanics</p><h2>Someone watches. Your phone tells you.</h2>'+
