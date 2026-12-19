@@ -241,7 +241,7 @@
   function gAdd(kind, label, id) {
     var g = NG[kind]; if (!g) g = NG[kind] = { n: 0, mem: [], lv: nLv(kind), t: 0 };
     g.n++; g.mem.push({ l: label || 'Someone', id: id || null }); g.lv = lvMax(g.lv, nLv(kind));
-    clearTimeout(g.t); g.t = setTimeout(function () { delete NG[kind]; }, 25000); return g;
+    clearTimeout(g.t); g.t = setTimeout(function () { delete NG[kind]; }, 120000); return g;
   }
   function grpSheet(kind) {
     var g = NG[kind]; if (!g) return;
