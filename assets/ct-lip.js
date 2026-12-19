@@ -192,7 +192,9 @@
     lip.type = 'button'; lip.setAttribute('aria-label', 'Every page comes with 3 posts. See them'); show(lip, 'flex');
     lip.addEventListener('click', openSheet);
   }
-  function lipOn(on) { if (!lip) return; if (on) { lip.style.setProperty('display', 'flex', 'important'); requestAnimationFrame(function () { requestAnimationFrame(function () { lip.classList.add('on'); }); }); } else { lip.classList.remove('on'); } }
+  function cardUp() { return !!document.querySelector('.cth-wp,.cth-pfr'); }
+  try { new MutationObserver(function () { if (!lip) return; if (cardUp()) { if (lip.style.display !== 'none') { lip.style.setProperty('display', 'none', 'important'); lip.setAttribute('data-ch', '1'); } } else if (lip.getAttribute('data-ch')) { lip.removeAttribute('data-ch'); lip.style.setProperty('display', 'flex', 'important'); } }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  function lipOn(on) { if (!lip) return; if (on) { lip.style.setProperty('display', cardUp() ? 'none' : 'flex', 'important'); requestAnimationFrame(function () { requestAnimationFrame(function () { lip.classList.add('on'); }); }); } else { lip.classList.remove('on'); } }
 
   /* ---------- sheet ---------- */
   function openSheet() {
@@ -426,7 +428,7 @@
     var t = take; take = null; t.classList.remove('on');
     setTimeout(function () { t.remove(); }, RM ? 0 : 300);
     if (sheet) sheet.style.removeProperty('visibility');
-    if (lip) lip.style.setProperty('display', 'flex', 'important');
+    if (lip) lip.style.setProperty('display', cardUp() ? 'none' : 'flex', 'important');
     if (!(sheet && sheet.classList.contains('on'))) { D.documentElement.style.overflow = was !== null ? was : ''; was = null; }
   }
 
