@@ -31,7 +31,7 @@ sec.innerHTML='<div class="fl-w"><p class="fl-eb">The share mechanics</p><h2>Som
 '<p class="fl-p">Every article is a door. Every box a homeowner ticks is a conversation, and every share sends your assistant out to bring one back.</p>'+
 '<p class="fl-q">Would you rather find out tomorrow, or while they are still there?</p>'+
 '<div class="fl-ph2"><div class="fl-col"><div class="fl-fr"><div class="fl-sc"><iframe id="flC" title="The homeowner\'s card" allow="autoplay;clipboard-write;web-share"></iframe></div></div><p class="fl-cap">1. The homeowner. Press play, then tick a box.</p><div class="fl-bt"><button type="button" id="flJ">Jump to the boxes</button></div></div>'+
-'<div class="fl-col"><div class="fl-fr"><div class="fl-sc"><iframe id="flA" title="Your ClaimTract app" ></iframe><div class="fl-lock" id="flL"><div class="fl-clk"><b>9:41</b><span>Saturday</span></div><div class="fl-ns" id="flN"><p class="fl-wt" id="flW">Waiting for someone to watch your video.</p></div><button type="button" class="fl-op" id="flO">Open the app</button></div></div></div><p class="fl-cap">2. You. This is the real app. Tap in any time.</p><div class="fl-bt"><button type="button" id="flK">Lock screen</button><button type="button" id="flR">Start over</button></div></div></div><p class="fl-many">This is not one website. It is hundreds of doors, every one working while you are on a roof. How many are open for you right now?</p></div>';
+'<div class="fl-col"><div class="fl-fr"><div class="fl-sc"><iframe id="flA" title="Your ClaimTract app" ></iframe><div class="fl-lock" id="flL"><div class="fl-clk"><b>9:41</b><span>Saturday</span></div><div class="fl-ns" id="flN"><p class="fl-wt" id="flW">Waiting for someone to watch your video.</p></div><button type="button" class="fl-op" id="flO">Open the app</button></div></div></div><p class="fl-cap">2. You. This is the real app. Tap in any time.</p><div class="fl-bt"><button type="button" id="flK">Lock screen</button><button type="button" id="flR">Start over</button></div></div></div><p class="fl-many">This is not one website. It is hundreds of doors, every one working while you are on a roof. How many are open for you right now?</p><p class="fl-many">You walk properties. Your assistant keeps every door open. How many conversations could you run if none of them needed you to wait?</p></div>';
 how.parentNode.insertBefore(sec,how.nextSibling);
 var $=function(i){return document.getElementById(i)},fc=$('flC'),fa=$('flA'),lock=$('flL'),nl=$('flN');
 var st={n:0,idx:-1,timers:[]},loadedA=false;
@@ -69,6 +69,7 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.
  if(m.ctflow==='play'){adv(0)}
  if(m.ctflow==='play'&&st.n<1){st.n=1;notify('Someone is watching','Your Attention Homeowner video is playing.','',null,function(){openLive(-1)})}
  if((m.ctflow==='time')||(m.ctflow==='chat'&&m.role==='h')){if(st.exp>0)st.exp--;else if(st.autoStep>0)autoStop()}
+ if(m.ctflow==='typing'&&st.idx>=0){var wt=aw();try{wt.ctLiveTab.typing(st.idx)}catch(e){}}
  if(m.ctflow==='pick'){adv(1)}
  if(m.ctflow==='pick'&&st.n<2){st.n=2;st.label=String(m.label||'a box');notify('Someone chose a box',st.label,'',null,function(){openLive(-1)})}
  var w=aw();

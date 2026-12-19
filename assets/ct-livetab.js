@@ -62,34 +62,37 @@
       if (!L.length) return '<p class="mse">Nobody on your website this minute. When a homeowner talks with your assistant, the conversation shows here, live.</p>';
       L.forEach(function (r) { var nm = r.who || (r.topic ? cap(r.topic) : 'A homeowner'); h += '<div class="lti" data-ltopen="r' + esc(r.sid) + '"><span class="lta">' + esc(nm.charAt(0)) + '<i></i></span><div><b>' + esc(nm) + (r.town ? ' <span>· ' + esc(r.town) + '</span>' : '') + '</b><small>' + (r.asked ? 'Asked for you' : r.photos ? r.photos + ' photo' + (r.photos > 1 ? 's' : '') : 'Reading your site') + '</small></div><time>' + ago(r.mins) + '</time></div>'; });
     } else {
-      srows().forEach(function (r) { var o = pool()[r.i]; h += '<div class="lti' + (r.ty ? ' lti-typ' : '') + '" data-ltopen="s' + r.i + '"><span class="lta" style="background:' + o.k + '">' + esc(o.n.charAt(0)) + '<i></i></span><div><b>' + esc(o.n) + ' <span>· ' + esc(o.c) + ' ·</span> <em>' + esc(o.t) + '</em></b><small>' + (r.ty ? '<span class="ltty"><i></i><i></i><i></i></span> is typing' : esc(o.s)) + '</small></div><time>' + ago(r.a) + '</time></div>'; });
+      srows().forEach(function (r) { var o = pool()[r.i]; h += '<div class="lti' + (r.ty ? ' lti-typ' : '') + '" data-ltopen="s' + r.i + '"><span class="lta" style="background:' + o.k + '">' + esc(o.n.charAt(0)) + '<i></i></span><div><b>' + esc(o.n) + ' <span>· ' + esc(o.c) + ' ·</span> <em>' + esc(o.t) + '</em></b><small>' + (r.ty || typedNow(D['s' + r.i]) ? '<span class="ltty"><i></i><i></i><i></i></span> is typing' : esc(o.s)) + '</small>' + (function () { var z = stat(r.i); return '<span class="ltchip ' + z[1] + '">' + z[0] + '</span>'; })() + '</div><time>' + ago(r.a) + '</time></div>'; });
     }
     h += '</div>';
     if (!real()) h += '<p class="ltn">Sample. These are the people on the Home card. Tap one to see the conversation and join it.</p>';
     return h;
   }
-  function typing(c) { if (!c.sample) return false; var r = srows().filter(function (x) { return 's' + x.i === c.id; })[0]; return !!(r && r.ty) && !c.joined; }
+  function typing(c) { if (!c.sample) return false; if (typedNow(c)) return true; var r = srows().filter(function (x) { return 's' + x.i === c.id; })[0]; return !!(r && r.ty) && !c.joined; }
   /* Dec 11 (Ezekiel): a tiny face beside each bubble: Esther's headshot on the assistant's, the homeowner's initial in their circle on theirs */
   function hav(c) { return '<span class="ltav" style="background:' + (c.k || '#2F6FE0') + '">' + esc((c.name || '?').charAt(0)) + '</span>'; }
+  var HINT = '<div class="lthint"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 17h-8v11H11V17H3z" fill="#E11D2E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>', HINTD = HINT.replace('lthint', 'lthint dn');
   var AAV = '<img class="ltav" src="/assets/esther-face.png" alt="">';
   function convHtml(c) {
     var h = '<div class="ltc"><div class="lth"><button class="ltb" data-ltback aria-label="Back to Live now">&#8249;</button><span class="lta"' + (c.k ? ' style="background:' + c.k + '"' : '') + '>' + esc((c.name || '?').charAt(0)) + '<i></i></span><div><b>' + esc(c.name) + '</b><small>' + esc([c.town, c.topic].filter(Boolean).join(' · ') || 'On your website now') + (c.sample ? ' · Sample' : '') + '</small></div>' + (c.binder ? '<button class="ltbn" data-ltbinder aria-label="Open ' + esc(String(c.name).split(' ')[0]) + '\'s claim binder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Binder</button>' : '') + '</div><div class="ltm" id="ltm">';
-    c.msgs.forEach(function (m) {
+    var hint = c.id === marcusId || c.id === ids.p ? (!c.joined ? 'join' : c.photoNew ? 'photo' : c.calHint ? 'cal' : '') : '', lastP = -1; c.msgs.forEach(function (m, mi) { if (m[0] === 'p') lastP = mi; });
+    c.msgs.forEach(function (m, mi) {
       if (m[0] === 'n') h += m[2] === 'binder' ? '<button class="ltnote ltnb" data-ltbinder>' + esc(m[1]) + ' &#8250;</button>' : '<div class="ltnote' + (m[2] === 'appt' ? ' ltna' : '') + '">' + esc(m[1]) + '</div>';
       else if (m[0] === 'times') h += '<div class="ltr ' + (m[4] ? 'a' : 'me') + '">' + (m[4] ? AAV : '') + '<div class="ltbub"><b class="ltth">' + (m[4] ? 'Your assistant offered ' + (cad().win ? 'windows' : 'times') + ' to ' + esc(String(c.name).split(' ')[0]) : (cad().win ? 'Windows' : 'Times') + ' for ' + esc(String(c.name).split(' ')[0]) + ' to choose') + '</b><span class="ltpl">' + m[1].map(function (x) { return '<i' + (m[3] && m[3].date === x.date && m[3].time === x.time ? ' class="on"' : '') + '>' + esc(slotLbl(x)) + '</i>'; }).join('') + '</span></div></div>';
-      else if (m[0] === 'p') h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltph">' + (m[2] && m[2].length ? m[2].map(function (u) { return '<img src="' + esc(u) + '" alt="Photo she sent" loading="lazy">'; }).join('') : '<i></i><i></i>') + '</span>' + esc(m[1]) + '</div></div>';
+      else if (m[0] === 'p') h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltph">' + (m[2] && m[2].length ? m[2].map(function (u) { return '<img src="' + esc(u) + '" alt="Photo she sent" loading="lazy">'; }).join('') : '<i></i><i></i>') + '</span>' + esc(m[1]) + '</div></div>' + (hint === 'photo' && mi === lastP ? HINT : '');
       else h += '<div class="ltr ' + m[0] + '">' + (m[0] === 'a' ? AAV : m[0] === 'h' ? hav(c) : '') + '<div class="ltbub">' + (m[0] === 'a' ? '<small>' + esc(c.asst || 'Your assistant') + '</small>' : '') + esc(m[1]) + '</div></div>';
     });
-    if (typing(c)) h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltty"><i></i><i></i><i></i></span></div></div>';
+    if (typing(c)) h += '<div class="ltr h">' + hav(c) + '<div class="ltbub"><span class="ltty"><i></i><i></i><i></i></span> <small class="lttl">' + esc(String(c.name).split(' ')[0]) + ' is typing…</small></div></div>';
     if (c.loading) h += '<div class="ltnote">Loading the conversation…</div>';
     h += '</div><div class="ltf">';
     if (c.joined) {
       /* Dec 11 (Ezekiel): a quick button that has done its job goes away. Set appointment is there from the moment the adjuster joins. */
       if (c.pick) h += pickHtml(c);
+      else if (hint === 'cal') h += HINTD;
       h += '<div class="lts"><button type="button" class="ltcal' + (c.appt ? ' ok' : '') + '" data-ltappt aria-label="' + (c.appt ? 'Appointment set' : 'Set appointment') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>' + (c.appt ? '<path d="M9 15.2l2.2 2.2L15.5 13"/>' : '') + '</svg></button><input type="text" id="ltin" maxlength="600" placeholder="Type to ' + esc(String(c.name).split(' ')[0]) + '…" aria-label="Type your message" value="' + esc(c.draft || '') + '"><button type="button" class="ltsd" data-ltsay aria-label="Send"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></button></div>';
     }
     else if (!c.sample && c.offered && !c.asked && c.answer !== 'yes') h += '<button class="ltgo" disabled>' + (c.answer === 'no' ? 'Not right now, she said' : 'Asked · waiting on her yes') + '</button>';
-    else h += '<button class="ltgo" data-ltjoin>Join the chat</button><small class="ltsm">Your assistant steps back and you type to ' + esc(String(c.name).split(' ')[0]) + ' yourself.</small>';
+    else h += (hint === 'join' ? HINTD : '') + '<button class="ltgo" data-ltjoin>Join the chat</button><small class="ltsm">Your assistant steps back and you type to ' + esc(String(c.name).split(' ')[0]) + ' yourself.</small>';
     return h + '</div></div>';
   }
   function html() { var c = cur(); clearTimeout(poll); if (c && !c.sample && openId) poll = setTimeout(function () { if (openId === c.id) { c.t = 0; rconv(c.sid); } }, 4500); return c ? convHtml(c) : listHtml(); }
@@ -97,7 +100,7 @@
 
   /* open Messages on the Live now tab, optionally with one conversation open */
   function openLive(id) { openId = id || null; if (window.__ctMsg) window.__ctMsg.filter('live'); else C.go('messages'); setTimeout(paint, 60); }
-  window.ctLiveTab = { push: function (i, m) { var c = sconv(i); c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', 'Confirmed: ' + sl.long]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these work']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
+  window.ctLiveTab = { typing: function (i) { var c = sconv(i), first = String(c.name).split(' ')[0]; c.typingUntil = Date.now() + 3600; if (!c.typedNote) { c.typedNote = 1; drop(first + ' is typing to your assistant', 'Nothing for you to do.', c.id); } paint(); setTimeout(paint, 3800); }, push: function (i, m) { var c = sconv(i); if (m[0] === 'h' || m[0] === 'p') c.typingUntil = 0; c.msgs.push(m); if (m[0] === 'h' && c.negot && !c.appt) negot(c, m[1]); if (openId === 's' + i) paint(); }, joined: function (i) { return !!sconv(i).joined; }, timeChosen: function (i, sl) { var c = sconv(i); if (!sl.long) sl = mkSlot(sl.date, +String(sl.time).slice(0, 2), sl.end ? +String(sl.end).slice(0, 2) : 0); c.msgs.push(['h', 'Confirmed: ' + sl.long]); timeChosen(c, sl); }, timesNone: function (i) { var c = sconv(i); c.msgs.push(['h', 'None of these work']); timesNone(c); }, html: html, count: count, cadLine: cadLine, cadSheet: cadSheet, arrive: arrive, open: openLive, appt: function (o) { return apptFor(o); }, formName: function () { return form && form.name ? String(form.name) : ''; } };
 
   /* ---------- pick-three scheduling (Ezekiel Dec 19) ----------
      The calendar icon in the Live thread opens a small picker: a week strip, time chips, up to three picks, one Send times.
@@ -143,7 +146,7 @@
     var slots = c.pick.sel.slice().sort().map(function (k) { var a = k.split('|'); return mkSlot(a[0], +a[1].slice(0, 2), a[2] ? +a[2].slice(0, 2) : 0); });
     c.pick = null; var first = String(c.name).split(' ')[0];
     if (!c.sample) { say('I can come out ' + slots.map(function (x) { return x.label; }).join(', ') + '. Reply with the one that works.'); return; }
-    c.msgs.push(['times', slots, 'wait']); c.msgs.push(['n', 'Sent. Your assistant has it from here.']); paint();
+    c.msgs.push(['times', slots, 'wait']); c.msgs.push(['n', 'Sent. Your assistant has it from here.']); c.msgs.push(['n', 'Your assistant is lining up a time with ' + first + '.']); c.calHint = 0; arriveLater(c.id === marcusId ? 3500 : 5000, c.id === marcusId ? 'p' : 'm'); paint();
     var ok = false; if (window.ctLiveTimes) { try { ok = window.ctLiveTimes(slots, c.id, '', !!cad().win); } catch (e) {} }
     if (!ok) offerSim(c, slots);
   }
@@ -160,7 +163,7 @@
       a.id = 'a' + Date.now(); APPTS.push(a); APPTS.sort(function (x, y) { return (x.date + x.time) < (y.date + y.time) ? -1 : 1; });
       c.appt = JSON.parse(JSON.stringify(a)); c.qVisit = 1; c.binder = r.id || c.binder; c.draft = '';
       c.msgs.push(['n', 'Appointment set · ' + a.label, 'appt']); c.msgs.push(['n', 'Claim binder issued to ' + first, 'binder']);
-      toast('Appointment set', first + ' is in Clients now, with a claim binder.'); paint(); arriveLater(3500);
+      toast('Appointment set', first + ' is in Clients now, with a claim binder.'); paint(); arriveLater(3500, 'm');
       var bl = slot.label.replace(' ', ', '); try { if (window.ctLiveBooked) window.ctLiveBooked(c.id, first, bl); } catch (e) {} drop(first + ' is booked: ' + bl, 'Tap to see', c.id);
     });
   }
@@ -224,17 +227,35 @@
     } catch (e) {}
     return d;
   }
-  /* a second homeowner arrives while he is busy: the point of the section is that many of these run at once */
-  function arriveLater(ms) { if (arrived || arrT || real()) return; arrT = setTimeout(arrive, ms); }
-  function arrive() {
-    if (arrived || !window.__lcPool) return; arrived = 1; var P = window.__lcPool, ph = ['/assets/claimphotos/roof3.jpg', '/assets/claimphotos/house.jpg'];
-    P.push({ n: 'Marcus', c: 'Jacksonville', t: 'roof leak', s: 'Sent 2 photos', k: '#2F6FE0', asst: 'Esther', m: [['h', 'Hi. Our roof is leaking in the back bedroom since the storm.'], ['a', 'I\'m sorry, Marcus. You\'re in the right place. When did you first notice it?'], ['h', 'Yesterday morning.'], ['a', 'That helps. Could you send a photo or two? Your adjuster reads every word of this.'], ['p', 'Sent 2 photos', ph]] });
-    var i = P.length - 1; marcusId = 's' + i;
+  /* more homeowners arrive while he is busy: the point of the section is that many of these run at once */
+  var arrAt = 0, ids = { m: '', p: '' }, got = { m: 0, p: 0 };
+  function arriveLater(ms, who) {
+    who = who || 'm'; if (got[who] || real() || (who === 'p' && !got.m)) return;
+    var at = Date.now() + ms; if (arrT && arrAt <= at) return; clearTimeout(arrT); arrAt = at; arrT = setTimeout(function () { arrT = 0; arrive(who); }, ms);
+  }
+  var PH = ['/assets/claimphotos/roof3.jpg', '/assets/claimphotos/house.jpg'];
+  var LEADS = {
+    m: { n: 'Marcus', t: 'roof leak', k: '#2F6FE0', m: [['h', 'Hi. Our roof is leaking in the back bedroom since the storm.'], ['a', 'I\'m sorry, Marcus. You\'re in the right place. When did you first notice it?'], ['h', 'Yesterday morning.'], ['a', 'That helps. Could you send a photo or two? Your adjuster reads every word of this.']], photo: PH },
+    p: { n: 'Priya', t: 'ceiling stain', k: '#8B5CF6', m: [['h', 'Hello. There is a brown stain spreading on our kitchen ceiling.'], ['a', 'I\'m sorry, Priya. You\'re in the right place. When did you first notice it?'], ['h', 'This morning.'], ['a', 'That helps. Could you send a photo or two? Your adjuster reads every word of this.']], photo: ['/assets/claimphotos/house.jpg'] }
+  };
+  function arrive(who) {
+    var L = LEADS[who]; if (!L || got[who] || !window.__lcPool) return; got[who] = 1; var P = window.__lcPool, first = L.n;
+    P.push({ n: L.n, c: 'Jacksonville', t: L.t, s: 'Sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), k: L.k, asst: 'Your assistant', m: L.m.slice() });
+    var i = P.length - 1, id = 's' + i; ids[who] = id; if (who === 'm') marcusId = id;
     try { if (window.__lcS && window.__lcS.rows) window.__lcS.rows.unshift({ i: i, a: 0 }); else window.__lcS = { rows: [{ i: i, a: 0 }, { i: 0, a: 1 }, { i: 1, a: 2 }, { i: 2, a: 3 }] }; } catch (e) {}
-    var d = drop('Someone else is on your website', 'A new homeowner is reading right now.', marcusId, true);
-    setTimeout(function () { try { if (d && d.parentNode) { d.querySelector('b').textContent = 'Someone just left their name'; d.querySelector('em').textContent = 'Marcus · tap to see the conversation'; } else drop('Someone just left their name', 'Marcus · tap to see the conversation', marcusId); } catch (e) {} }, 1900);
-    setTimeout(function () { try { window.ctLiveTab.push(i, ['a', 'Got them, Marcus. Your adjuster will see this and reach out. You can keep typing here.']); } catch (e) {} paint(); }, 5200);
+    var d = drop(who === 'm' ? 'Someone else is on your website' : 'Another homeowner is on your website', 'A new homeowner is reading right now.', id, true);
+    setTimeout(function () { try { if (d && d.parentNode) { d.querySelector('b').textContent = 'Someone just left their name'; d.querySelector('em').textContent = first + ' · tap to see the conversation'; } else drop('Someone just left their name', first + ' · tap to see the conversation', id); } catch (e) {} }, 1900);
+    setTimeout(function () { window.ctLiveTab.typing(i); }, 3200);
+    setTimeout(function () { var c = sconv(i); c.typingUntil = 0; c.msgs.push(['p', 'Sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), L.photo]); c.photoNew = 1; drop(first + ' sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), 'Tap to look', id); paint(); }, 5400);
+    setTimeout(function () { try { window.ctLiveTab.push(i, ['a', 'Got them, ' + first + '. Your adjuster will see this and reach out. You can keep typing here.']); } catch (e) {} paint(); }, 7000);
     paint();
+  }
+  /* someone is typing: a dot row in the list, a line in the thread, one notice per person */
+  function typedNow(c) { return !!(c && c.typingUntil && c.typingUntil > Date.now()); }
+  function stat(i) {
+    var c = D['s' + i]; if (!c) return ['New', 'n']; if (c.appt) return ['Booked', 'b'];
+    var t = lastTimes(c); if (c.negot || c.autoSent || (t && t[2] === 'wait')) return ['Assistant lining up a time', 'w'];
+    return c.joined ? ['You are talking', 't'] : ['New', 'n'];
   }
   /* Settings > My appointment windows */
   function cadSheet() {
@@ -281,12 +302,13 @@
     /* anything still pointing at the old Live chat screen */
     if (t.closest('[data-golive],[data-go="livechat"]')) { e.preventDefault(); e.stopPropagation(); return openLive(null); }
     var x;
+    if (t.closest('.ltph img')) { var cph = cur(); if (cph && cph.photoNew) { cph.photoNew = 0; cph.calHint = 1; setTimeout(paint, 500); } }
     if (t.closest('[data-ltcad]')) { e.preventDefault(); e.stopPropagation(); return cadSheet(); }
     if ((x = t.closest('[data-ltopen]'))) { e.stopPropagation(); openId = x.getAttribute('data-ltopen'); return paint(); }
     if (t.closest('[data-ltback]')) { e.stopPropagation(); openId = null; return paint(); }
-    if (t.closest('[data-ltjoin]')) { e.stopPropagation(); var c = cur(); if (!c) return; if (c.sample) { c.joined = true; c.msgs.push(['n', 'You joined. Your assistant stepped back.']); paint(); arriveLater(9000); setTimeout(function () { var i = document.getElementById('ltin'); if (i && window.top === window.self) i.focus(); }, 80); return; } t.closest('[data-ltjoin]').disabled = true; return post(c.asked || c.answer === 'yes' ? 'join' : 'offer'); }
+    if (t.closest('[data-ltjoin]')) { e.stopPropagation(); var c = cur(); if (!c) return; if (c.sample) { c.joined = true; c.msgs.push(['n', 'You joined. Your assistant stepped back.']); paint(); arriveLater(14000, 'm'); setTimeout(function () { var i = document.getElementById('ltin'); if (i && window.top === window.self) i.focus(); }, 80); return; } t.closest('[data-ltjoin]').disabled = true; return post(c.asked || c.answer === 'yes' ? 'join' : 'offer'); }
     if ((x = t.closest('[data-ltq]'))) { e.stopPropagation(); var k = x.getAttribute('data-ltq'), cq = cur(); if (!cq) return; if (k === 'hi') cq.qHi = 1; if (k === 'visit') { cq.qVisit = 1; if (cq.sample) setTimeout(function () { if (!cq.appt) { cq.msgs.push(['h', 'Tomorrow morning works. Around 10?']); paint(); } }, 1400); } return say(QT[k]); }
-    if (t.closest('[data-ltappt]')) { e.stopPropagation(); var ca = cur(); if (ca && t.closest('.ltc')) { ca.pick = ca.pick ? null : { day: 0, sel: [] }; return paint(); } return apptJump(ca); }
+    if (t.closest('[data-ltappt]')) { e.stopPropagation(); var ca = cur(); if (ca && t.closest('.ltc')) { ca.calHint = 0; ca.pick = ca.pick ? null : { day: 0, sel: [] }; return paint(); } return apptJump(ca); }
     if (t.closest('[data-ltpkx]')) { e.stopPropagation(); var cx = cur(); if (cx) { cx.pick = null; paint(); } return; }
     if ((x = t.closest('[data-ltpkd]'))) { e.stopPropagation(); var cd = cur(); if (cd && cd.pick) { cd.pick.day = +x.getAttribute('data-ltpkd'); paint(); } return; }
     if ((x = t.closest('[data-ltpkt]'))) { e.stopPropagation(); var cp = cur(); if (cp && cp.pick && !x.disabled) { var k = x.getAttribute('data-ltpkt'), ix = cp.pick.sel.indexOf(k); if (ix >= 0) cp.pick.sel.splice(ix, 1); else if (cp.pick.sel.length < 3) cp.pick.sel.push(k); paint(); } return; }
@@ -489,7 +511,7 @@
     '.ltpkt{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.ltpkt button{min-height:42px;min-width:0;border:1px solid var(--ln);border-radius:10px;background:transparent;color:inherit;font:700 14px Inter,system-ui;cursor:pointer;padding:0}.ltpkt button:disabled{opacity:.3;text-decoration:line-through;cursor:default}.ltpkt button.on{background:var(--go);border-color:var(--go);color:#111}' +
     '.ltpkf{display:flex;align-items:center;gap:8px;margin-top:8px}.ltpkf span{flex:1;font-size:13px;opacity:.8}.ltpkf button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--go);color:#111;font:800 14px Inter,system-ui;cursor:pointer}.ltpkf button:disabled{opacity:.4;cursor:default}' +
     '.ltth{display:block;font-size:13px;margin-bottom:4px}.ltpl{display:flex;flex-wrap:wrap;gap:4px}.ltpl i{font-style:normal;font:700 13px Inter,system-ui;border:1px solid rgba(17,17,17,.45);border-radius:99px;padding:3px 9px}.ltpl i.on{background:#111;color:#fff;border-color:#111}' +
-    '.ltpkw{margin:2px 2px 4px;font-size:13px;line-height:1.35;opacity:.8}.ltpkt.w{grid-template-columns:repeat(2,1fr)}.ltpkh b{padding-left:2px}' +
+    '.lthint{display:flex;justify-content:center;height:34px;margin:2px 0}.lthint svg{width:30px;height:30px;animation:ltbob 1s ease-in-out infinite}.lthint.dn{justify-content:flex-start;padding-left:6px}.lthint.dn svg{transform:rotate(180deg);animation:ltbobd 1s ease-in-out infinite}@keyframes ltbobd{50%{transform:rotate(180deg) translateY(7px)}}.ltchip{display:inline-block;margin-top:3px;padding:1px 9px;border-radius:99px;font:700 13px Inter,system-ui;border:1px solid var(--ln)}.ltchip.b{background:#16A34A;color:#fff;border-color:#16A34A}.ltchip.w{background:var(--go);color:#111;border-color:var(--go)}.ltchip.t{color:var(--go);border-color:var(--go)}.lttl{font-size:13px;opacity:.75}.ltpkw{margin:2px 2px 4px;font-size:13px;line-height:1.35;opacity:.8}.ltpkt.w{grid-template-columns:repeat(2,1fr)}.ltpkh b{padding-left:2px}' +
     '.lts .ltcal,.lts .ltsd{background:transparent!important;border:0!important;border-radius:0!important;width:40px;min-width:40px;padding:0;color:var(--go)!important;display:flex;align-items:center;justify-content:center}.lts .ltsd{min-height:42px}' +
     '.ltdrop{position:fixed;top:8px;left:8px;right:8px;z-index:2147483000;display:flex;gap:10px;align-items:center;text-align:left;min-height:56px;padding:10px 12px;border:0;border-radius:16px;background:#14161A;color:#fff;box-shadow:0 12px 36px rgba(0,0,0,.45);font-family:Inter,system-ui;cursor:pointer;transform:translateY(-130%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}.ltdrop.on{transform:none}.ltdrop img{flex:none;width:34px;height:34px;border-radius:8px}.ltdrop span{flex:1;min-width:0}.ltdrop b{display:block;font-size:14px}.ltdrop em{display:block;font-style:normal;font-size:13px;opacity:.8}.ltarr{position:absolute;left:50%;bottom:-38px;width:32px;height:32px;margin-left:-16px;animation:ltbob 1s ease-in-out infinite;pointer-events:none}@keyframes ltbob{50%{transform:translateY(7px)}}' +
     '.ltcad{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}.ltcb{width:100%;max-width:520px;max-height:92%;overflow:auto;background:var(--cd);color:inherit;border-radius:18px 18px 0 0;padding:12px 14px 16px;font-family:Inter,system-ui}.ltcb p{font-size:13px;line-height:1.4;margin:6px 0;opacity:.85}.ltcbh{display:flex;align-items:center}.ltcbh b{flex:1;font-size:16px}.ltcbh button{width:40px;height:40px;border:0;background:transparent;color:inherit;font-size:26px;cursor:pointer}' +
