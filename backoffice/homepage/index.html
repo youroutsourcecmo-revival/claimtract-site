@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Your homepage · ClaimTract</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0B0D;--card:#1B1C1F;--line:#2A2E36;--tx:#F4F4F5;--mut:#9AA3B2;--gold:#F5A524}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+.app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr;min-height:100vh}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;height:56px;padding:0 8px 0 4px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar h1{flex:1;margin:0;font:800 17px Inter;letter-spacing:-.2px}
+.ib{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--tx)}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.save{height:40px;padding:0 16px;border:0;border-radius:99px;background:var(--gold);color:#0A0B0D;font-weight:800;cursor:pointer}
+.edit{padding:6px 14px 120px}
+.sec{border-bottom:1px solid var(--line)}
+.sec>button{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;background:none;border:0;text-align:left;font-weight:800;font-size:16px;cursor:pointer}
+.sec>button span{flex:1}.sec>button svg{width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:2.4;transition:transform .15s}
+.sec.on>button svg{transform:rotate(180deg)}
+.body{display:none;padding:2px 0 18px}.sec.on .body{display:block}
+.lead{margin:0 0 12px;color:var(--mut);font-size:13.5px}
+label{display:block;margin:12px 0 5px;font-weight:700;font-size:13.5px}
+label small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:1px}
+input[type=text],input[type=tel],input[type=url],textarea,select{width:100%;min-height:44px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;outline:0}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.look{min-height:92px;padding:10px 6px;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;text-align:center;font-size:13px;font-weight:700}
+.look i{display:block;height:36px;border-radius:7px;margin-bottom:7px}
+.look.on{border-color:var(--gold)}
+.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#1f2a1f;color:#8fd19e;font-size:13px;font-weight:700}
+.up{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px;background:var(--card);border:1px dashed #3a4050;border-radius:12px;cursor:pointer}
+.up img{width:56px;height:56px;object-fit:cover;border-radius:9px;background:#2A2E36}
+.up b{display:block;font-size:14px}.up span{display:block;font-size:13px;color:var(--mut)}
+.up input{display:none}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cs{display:flex;align-items:center;gap:4px;min-height:52px;padding:4px 4px 4px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.cs span{flex:1;font-size:14px;font-weight:600}
+.cs.off span{opacity:.45;text-decoration:line-through}
+.mini{width:40px;height:40px;display:grid;place-items:center;background:none;border:0;color:var(--mut);cursor:pointer}
+.mini svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--gold);background:none;color:var(--gold);border-radius:10px;font-weight:800;cursor:pointer}
+.pv{display:none;background:#111317}
+.pvh{display:flex;align-items:center;gap:6px;padding:8px 10px}
+.seg{display:flex;background:var(--card);border-radius:99px;padding:3px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:99px;background:none;color:var(--mut);font-weight:700;cursor:pointer}
+.seg button.on{background:var(--gold);color:#0A0B0D}
+.frame{margin:4px auto 0;background:#000;border-radius:28px;padding:10px;width:fit-content;max-width:100%}
+.frame.ph{width:410px}.frame.ip{width:min(100%,860px);border-radius:22px}
+.frame iframe{display:block;width:100%;height:640px;border:0;border-radius:18px;background:#fff}
+.frame.ph iframe{width:390px;max-width:100%}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#fff;color:#0A0B0D;padding:11px 18px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
+.fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;display:flex;gap:10px}
+.fab button{flex:1;height:52px;border:0;border-radius:99px;font-weight:800;font-size:16px;cursor:pointer}
+.fab .p{background:var(--tx);color:#0A0B0D}
+body.showpv .edit{display:none}body.showpv .pv{display:block}body.showpv .fab .p{display:none}
+@media(min-width:900px){
+ .app{grid-template-columns:minmax(380px,460px) 1fr}
+ .bar{grid-column:1/3}
+ .pv{display:block;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;border-left:1px solid var(--line)}
+ .fab{display:none}.edit{padding-bottom:40px}
+}
+</style></head><body>
+<div class="app">
+<header class="bar">
+ <button class="ib" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <h1>Your homepage</h1>
+ <button class="save" id="save">Save</button>
+</header>
+
+<main class="edit" id="edit">
+ <p class="lead" style="margin-top:12px">Fill in the boxes. Your page updates as you type.</p>
+
+ <section class="sec on" data-s="look"><button><span>Pick a look</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">
+  <p class="lead">Same page underneath. Only the look changes.</p>
+  <div class="looks" id="looks"></div>
+ </div></section>
+
+ <section class="sec" data-s="photos"><button><span>Photos</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">
+  <label class="up" for="f-cover"><img id="p-cover" alt=""><div><b>Cover photo</b><span>1600 × 900 px, wide</span></div><input id="f-cover" type="file" accept="image/*"></label>
+  <label class="up" for="f-head" style="margin-top:8px"><img id="p-head" alt=""><div><b>Headshot</b><span>800 × 800 px, square</span></div><input id="f-head" type="file" accept="image/*"></label>
+  <label>Truck, car or your work<small>Up to 4 photos, 1200 × 800 px each</small></label>
+  <div class="photos" id="work"></div>
+ </div></section>
+
+ <section class="sec" data-s="you"><button><span>You</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">
+  <label>Name <span class="tag">From your license</span></label><input type="text" id="name">
+  <div class="row2"><div><label>License <span class="tag">State record</span></label><input type="text" id="lic"></div>
+  <div><label>City</label><input type="text" id="city"></div></div>
+  <label>Where you work<small>Cities or counties, one line</small></label><input type="text" id="area">
+ </div></section>
+
+ <section class="sec" data-s="reach"><button><span>Reach you</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">
+  <div class="row2"><div><label>Phone</label><input type="tel" id="phone"></div><div><label>Text</label><input type="tel" id="text"></div></div>
+  <label>Hours</label><input type="text" id="hours">
+  <label>Facebook</label><input type="url" id="fb" placeholder="Paste your page link">
+  <label>Instagram</label><input type="url" id="ig" placeholder="Paste your page link">
+  <label>Google</label><input type="url" id="gg" placeholder="Paste your listing link">
+ </div></section>
+
+ <section class="sec" data-s="about"><button><span>About you</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">
+  <p class="lead">Answer in a sentence or two. Then build your About.</p>
+  <label>Why did you become an adjuster?</label><textarea id="q1"></textarea>
+  <label>What do homeowners say about working with you?</label><textarea id="q2"></textarea>
+  <label>What do you want a homeowner to know first?</label><textarea id="q3"></textarea>
+  <div style="margin-top:12px"><button class="btn" id="mk">Build my About</button></div>
+  <label>Your About<small>Change anything you like</small></label><textarea id="about" style="min-height:150px"></textarea>
+ </div></section>
+
+ <section class="sec" data-s="cases"><button><span>Case studies</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">
+  <p class="lead">One for each claim you work. Homeowners are never named. Move them, or hide one.</p>
+  <div id="cs"></div>
+ </div></section>
+</main>
+
+<aside class="pv" id="pv">
+ <div class="pvh"><div class="seg" id="seg"><button data-w="ph" class="on">Phone</button><button data-w="ip">iPad</button></div><span style="flex:1"></span><button class="ib" id="close" aria-label="Back to edit"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="frame ph" id="frame"><iframe id="ifr" title="Your homepage"></iframe></div>
+</aside>
+</div>
+
+<div class="fab"><button class="p" id="peek">See your page</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var K='ct_homepage_draft_v1';
+var LOOKS=[{id:'coastal',n:'Coastal',c:'linear-gradient(135deg,#F7E6E4,#F5A524)'},{id:'editorial',n:'Neighborhood',c:'linear-gradient(135deg,#f5f3ed,#c65a3d)'},{id:'field',n:'Field Notes',c:'linear-gradient(135deg,#dce8c6,#356b55)'}];
+var D={look:'coastal',name:'Sample Adjuster',lic:'W123456',city:'Jacksonville, FL',area:'Jacksonville and nearby Northeast Florida',phone:'904-555-0142',text:'904-555-0142',hours:'Mon–Fri, 8am–6pm',fb:'',ig:'',gg:'',q1:'',q2:'',q3:'',about:'Sample Adjuster helps Jacksonville-area homeowners make sense of property damage claims. Listen first, look closely, explain the moving parts, and show you what comes next.',cover:'',head:'',work:['','','',''],
+ cs:[{t:'When the first estimate left questions',on:1},{t:'Looking beyond the obvious damage',on:1},{t:'Water damage that kept showing up',on:1}]};
+var S=JSON.parse(JSON.stringify(D));
+try{var raw=localStorage.getItem(K);if(raw){var j=JSON.parse(raw);for(var k in j)if(k!=='cover'&&k!=='head'&&k!=='work')S[k]=j[k]}}catch(e){}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var ico={up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',dn:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
+/* looks */
+$('looks').innerHTML=LOOKS.map(function(l){return '<button class="look" data-l="'+l.id+'"><i style="background:'+l.c+'"></i>'+l.n+'</button>'}).join('');
+function paintLooks(){[].forEach.call(document.querySelectorAll('.look'),function(b){b.classList.toggle('on',b.dataset.l===S.look)})}
+$('looks').addEventListener('click',function(e){var b=e.target.closest('.look');if(!b)return;S.look=b.dataset.l;paintLooks();draw()});
+/* fields */
+['name','lic','city','area','phone','text','hours','fb','ig','gg','q1','q2','q3','about'].forEach(function(id){var el=$(id);el.value=S[id]||'';el.addEventListener('input',function(){S[id]=el.value;draw()})});
+/* photos */
+function pick(inp,img,set){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var u=URL.createObjectURL(f);set(u);if(img)img.src=u;draw()})}
+pick($('f-cover'),$('p-cover'),function(u){S.cover=u});pick($('f-head'),$('p-head'),function(u){S.head=u});
+$('work').innerHTML=[0,1,2,3].map(function(i){return '<label class="up" for="w'+i+'"><img id="pw'+i+'" alt=""><div><b>Photo '+(i+1)+'</b></div><input id="w'+i+'" type="file" accept="image/*"></label>'}).join('');
+[0,1,2,3].forEach(function(i){pick($('w'+i),$('pw'+i),function(u){S.work[i]=u})});
+/* case studies */
+function paintCs(){$('cs').innerHTML=S.cs.map(function(c,i){return '<div class="cs'+(c.on?'':' off')+'"><span>'+esc(c.t)+'</span><button class="mini" data-a="up" data-i="'+i+'" aria-label="Move up">'+ico.up+'</button><button class="mini" data-a="dn" data-i="'+i+'" aria-label="Move down">'+ico.dn+'</button><button class="mini" data-a="eye" data-i="'+i+'" aria-label="Show or hide">'+ico.eye+'</button></div>'}).join('')}
+$('cs').addEventListener('click',function(e){var b=e.target.closest('.mini');if(!b)return;var i=+b.dataset.i,a=b.dataset.a,c=S.cs;if(a==='eye')c[i].on=c[i].on?0:1;else{var j=a==='up'?i-1:i+1;if(j<0||j>=c.length)return;var t=c[i];c[i]=c[j];c[j]=t}paintCs();draw()});
+/* about builder: assembles the three answers, nothing more */
+$('mk').addEventListener('click',function(){var p=[S.q1,S.q2,S.q3].map(function(x){return (x||'').trim()}).filter(Boolean);if(!p.length){toast('Answer one question first');return}S.about=p.join(' ');$('about').value=S.about;draw();toast('Your About is ready to edit')});
+/* sections */
+document.querySelector('.edit').addEventListener('click',function(e){var b=e.target.closest('.sec>button');if(!b)return;b.parentNode.classList.toggle('on')});
+/* preview */
+var THEME={
+coastal:'--ink:#0A0B0D;--muted:#5B6472;--paper:#FAF6EE;--accent:#9A5300;--btn:#F5A524;--btnt:#0A0B0D;--pale:#F7E6E4;--sand:#F1EADB;--dark:#1B1C1F;--bar:#EFE9DD;--hf:"Source Serif 4",Georgia,serif;--r:12px',
+editorial:'--ink:#172b35;--muted:#5d6d70;--paper:#f5f3ed;--accent:#c65a3d;--btn:#c65a3d;--btnt:#fff;--pale:#e8e5dc;--sand:#e8e5dc;--dark:#172b35;--bar:#f5f3ed;--hf:Georgia,serif;--r:0px',
+field:'--ink:#1c2926;--muted:#5a6962;--paper:#f2f5f0;--accent:#356b55;--btn:#356b55;--btnt:#fff;--pale:#dce8c6;--sand:#e6ece5;--dark:#1c2926;--bar:#fff;--hf:Inter,Arial,sans-serif;--r:6px'};
+function img(u,fb){return u?'background:url('+u+') center/cover':fb}
+function page(){
+ var n=esc(S.name),ini=esc((S.name||'?').split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2).toUpperCase());
+ var ph=esc(S.phone),tx=esc(S.text||S.phone),tel=(S.phone||'').replace(/\D/g,''),sm=(S.text||S.phone||'').replace(/\D/g,'');
+ var cs=S.cs.filter(function(c){return c.on});
+ var wk=S.work.map(function(u,i){return u?'<div class="photo" style="background:url('+u+') center/cover"></div>':''}).join('');
+ var soc=[['Facebook',S.fb],['Instagram',S.ig],['Google',S.gg]].filter(function(x){return x[1]}).map(function(x){return '<a href="'+esc(x[1])+'">'+x[0]+' ↗</a>'}).join('');
+ var css='*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}a{color:inherit;text-decoration:none}h1,h2,h3{font-family:var(--hf)}'+
+ '.top{height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:var(--paper)}.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px}.mono{width:34px;height:34px;border-radius:var(--r);background:var(--ink);color:var(--btn);display:grid;place-items:center;font-size:13px}.menu{font-size:14px;font-weight:800;color:var(--accent);min-height:44px;display:flex;align-items:center}'+
+ '.nav{display:flex;gap:6px;overflow:auto;white-space:nowrap;padding:0 12px;background:var(--bar);font-size:14px}.nav a{color:var(--muted);min-height:44px;padding:0 8px;display:flex;align-items:center}.nav a.on{color:var(--accent);font-weight:800}'+
+ '.hero{padding:16px 18px 24px;background:var(--pale)}.cover{height:200px;border-radius:var(--r);position:relative;overflow:hidden}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0008,transparent 65%)}.cover b{position:absolute;z-index:1;left:14px;bottom:12px;color:#fff;font-size:13px;letter-spacing:1px}'+
+ '.eb{font-size:13px;letter-spacing:1.3px;font-weight:800;color:var(--accent);margin:16px 0 8px}h1{font-size:32px;line-height:1.08;letter-spacing:-1px;margin:0 0 10px}h2{font-size:26px;line-height:1.12;letter-spacing:-.5px;margin:0 0 10px}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 14px;color:var(--muted);font-size:14.5px}'+
+ '.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pri,.sec{min-height:46px;padding:0 16px;display:inline-flex;align-items:center;font-weight:800;font-size:14px;border-radius:calc(var(--r)/1.6)}.pri{background:var(--btn);color:var(--btnt)}.sec{border:1px solid var(--accent);color:var(--accent)}'+
+ '.trust{display:flex;justify-content:space-between;gap:8px;padding:14px 18px;background:var(--dark);color:#fff}.trust strong,.trust span{display:block;font-size:13px}.trust strong{color:var(--btn)}.trust span{color:#cdd3dc}'+
+ 'section.s{padding:28px 18px}.about{background:var(--paper)}.who{display:flex;gap:12px;align-items:center;margin-top:16px}.por{width:62px;height:68px;border-radius:calc(var(--r)*.8);display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(145deg,var(--btn),var(--accent))}.who strong,.who span{display:block}.who span{font-size:13px;color:var(--muted)}'+
+ '.work{background:var(--sand)}.ph2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.photo{height:116px;border-radius:calc(var(--r)*.8)}'+
+ '.cases{background:var(--paper)}.case{display:grid;grid-template-columns:104px 1fr;gap:12px;margin-bottom:12px;background:#fff;border-radius:var(--r);overflow:hidden}.ci{min-height:112px;background:linear-gradient(145deg,#2B3038,#0A0B0D)}.case:nth-child(even) .ci{background:linear-gradient(145deg,#F5C451,#B4570F)}.case>div:last-child{padding:10px 10px 10px 0}.tag{font-size:13px;letter-spacing:1px;font-weight:800;color:var(--accent)}.case h3{font-size:15px;margin:4px 0}.case a{font-size:13.5px;font-weight:800;color:var(--accent);display:inline-block;min-height:30px}'+
+ '.blog{background:var(--bar)}.post{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:52px;padding:10px 0;border-bottom:1px solid #0001;font-weight:700;font-size:15px}.post b{color:var(--accent)}'+
+ '.contact{background:var(--ink);color:#fff}.contact p{color:#cdd3dc}.contact .eb{color:var(--btn)}.contact .sec{color:#fff;border-color:var(--btn)}.meta{display:grid;gap:6px;margin-top:18px;font-size:13.5px;color:#e6e7ea}.soc{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;color:var(--btn);font-size:14px}.soc a{min-height:40px;display:flex;align-items:center}'+
+ 'footer{padding:14px 18px;background:#000;color:#a9aeb7;font-size:13px}'+
+ '@media(min-width:700px){.hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:30px 36px}.cover{height:300px;order:2}h1{font-size:42px}section.s{padding:40px 36px}.top,.trust{padding-left:36px;padding-right:36px}.nav{padding:0 28px}.ph2{grid-template-columns:repeat(4,1fr)}.photo{height:150px}.cases .cl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.case{margin:0}}';
+ var h='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet"><style>:root{'+THEME[S.look]+'}'+css+'</style></head><body>'+
+ '<header class="top"><a class="brand" href="#h"><span class="mono">'+ini+'</span>'+n+'</a><a class="menu" href="#c">Contact</a></header>'+
+ '<nav class="nav"><a class="on" href="#h">Home</a><a href="#a">About</a><a href="#cs">Case studies</a><a href="#b">Blog</a><a href="#c">Contact</a></nav>'+
+ '<section class="hero" id="h"><div class="cover" style="'+img(S.cover,'background:linear-gradient(135deg,#3A4049,#0A0B0D)')+'"><b>'+esc((S.city||'').toUpperCase())+'</b></div><div><div class="eb">'+esc((S.city||'').toUpperCase())+' · LICENSE '+esc(S.lic)+'</div><h1>When property damage gets complicated, get a clear next step.</h1><p>Local public adjusting for homeowners who want a closer look at an insurance claim.</p><div class="act"><a class="pri" href="tel:'+tel+'">Call '+ph+'</a><a class="sec" href="sms:'+sm+'">Text '+tx+'</a></div></div></section>'+
+ '<div class="trust"><div><strong>'+esc((S.city||'').split(',')[0])+'</strong><span>Based locally</span></div><div><strong>'+esc(S.lic)+'</strong><span>License</span></div><div><strong>Homeowners</strong><span>Property claims</span></div></div>'+
+ '<section class="s about" id="a"><div class="eb">MEET YOUR PUBLIC ADJUSTER</div><h2>Local knowledge. A steady hand.</h2><p>'+esc(S.about)+'</p><div class="who"><div class="por" style="'+(S.head?'background:url('+S.head+') center/cover':'')+'">'+(S.head?'':ini)+'</div><div><strong>'+n+'</strong><span>Public Adjuster · '+esc(S.city)+'</span></div></div></section>'+
+ '<section class="s work"><div class="eb">LOCAL PRESENCE</div><h2>Here when questions come up.</h2><p>Serving '+esc(S.area)+'.</p>'+(wk?'<div class="ph2">'+wk+'</div>':'')+'</section>'+
+ (cs.length?'<section class="s cases" id="cs"><div class="eb">CLAIM STORIES</div><h2>Take a closer look.</h2><div class="cl">'+cs.map(function(c){return '<article class="case"><div class="ci"></div><div><span class="tag">CASE STUDY</span><h3>'+esc(c.t)+'</h3><a href="#b">Read the story ↗</a></div></article>'}).join('')+'</div></section>':'')+
+ '<section class="s blog" id="b"><div class="eb">BLOG</div><h2>Useful answers for homeowners.</h2><a class="post" href="#c">What to do when an estimate seems incomplete<b>↗</b></a><a class="post" href="#c">Questions to ask after discovering a leak<b>↗</b></a><a class="post" href="#c">Understanding the next step after a decision<b>↗</b></a></section>'+
+ '<section class="s contact" id="c"><div class="eb">LET’S TALK</div><h2>Start with what happened.</h2><p>Tell '+n+' what you are seeing and where the property is.</p><div class="act"><a class="pri" href="tel:'+tel+'">Call '+ph+'</a><a class="sec" href="sms:'+sm+'">Text</a></div><div class="meta"><span>'+esc(S.city)+'</span>'+(S.hours?'<span>Hours: '+esc(S.hours)+'</span>':'')+'<span>License '+esc(S.lic)+'</span></div>'+(soc?'<div class="soc">'+soc+'</div>':'')+'</section>'+
+ '<footer>© '+n+' · '+esc(S.city)+'</footer></body></html>';
+ return h}
+var t;function draw(){clearTimeout(t);t=setTimeout(function(){$('ifr').srcdoc=page()},120)}
+$('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});$('frame').className='frame '+b.dataset.w});
+$('peek').addEventListener('click',function(){document.body.classList.add('showpv');window.scrollTo(0,0)});
+$('close').addEventListener('click',function(){document.body.classList.remove('showpv')});
+$('back').addEventListener('click',function(){if(document.body.classList.contains('showpv')){document.body.classList.remove('showpv')}else if(history.length>1)history.back()});
+function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
+$('save').addEventListener('click',function(){try{var c=JSON.parse(JSON.stringify(S));c.cover='';c.head='';c.work=['','','',''];localStorage.setItem(K,JSON.stringify(c));toast('Saved on this device')}catch(e){toast('Could not save here')}});
+paintLooks();paintCs();draw();
+})();
+</script></body></html>
