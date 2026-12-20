@@ -1708,7 +1708,7 @@ aif.addEventListener("load",function(){if(aif.getAttribute("src")==="about:blank
 function guard(w){if(!w||w.__v9g)return;w.__v9g=1;var d=w.document;
  var lastU=0;["pointerdown","keydown","touchstart"].forEach(function(t){d.addEventListener(t,function(){lastU=Date.now()},true)});
  function say(){if(Date.now()-lastU>2500)return;try{w.__ct&&w.__ct.toast("Preview only","In your own system this goes out for real.")}catch(x){}}
- w.open=function(){say();return null};
+ var wo=w.open.bind(w);w.open=function(u){if(typeof u==="string"&&/^\/course\/?(#.*)?$/.test(u))return wo(u,"_blank");say();return null};
  try{Object.defineProperty(w.navigator,"share",{configurable:true,value:function(){say();return Promise.resolve()}})}catch(x){}
  try{w.navigator.sendBeacon=function(){return true}}catch(x){}
  var of=w.fetch&&w.fetch.bind(w);if(of)w.fetch=function(u,o){var m=String((o&&o.method)||(u&&u.method)||"GET").toUpperCase();if(m!=="GET"&&m!=="HEAD"){say();return Promise.resolve(new w.Response(JSON.stringify({ok:false,preview:true,error:"Preview only. Nothing is sent from this page."}),{status:200,headers:{"Content-Type":"application/json"}}))}return of(u,o)};
