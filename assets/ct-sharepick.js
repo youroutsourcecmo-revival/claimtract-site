@@ -30,15 +30,19 @@ function build(o){
  ];
 }
 function cur(){for(var i=0;i<STATE.cards.length;i++)if(STATE.cards[i].k===STATE.sel)return STATE.cards[i];return STATE.cards[0]}
+function note(){var n=document.querySelector('#shpk .shpk-n');return n?n.value.trim():''}
+function bodyOf(c){var t=note();return t?t+' '+c.u:c.u}
 function links(c,o){
- var body=c.t+' '+c.u;
+ var body=bodyOf(c);
  return {sms:'sms:?&body='+encodeURIComponent(body),mail:'mailto:?subject='+encodeURIComponent(o.subject||'My page')+'&body='+encodeURIComponent(body)};
 }
 function paint(){
  var box=document.getElementById('shpk');if(!box)return;
  var o=STATE.o,c=cur(),l=links(c,o);
  [].forEach.call(box.querySelectorAll('[data-shpick]'),function(b){var on=b.dataset.shpick===c.k;b.setAttribute('aria-pressed',on?'true':'false');b.style.borderColor=on?'#F5A524':'';b.style.background=on?'rgba(245,165,36,.14)':''});
- var bub=box.querySelector('.shpk-b');if(bub)bub.textContent=c.t;
+ var ttl=box.querySelector('.shpk-t');if(ttl)ttl.textContent=o.title||'My page';
+ var ds=box.querySelector('.shpk-d');if(ds)ds.textContent=c.n+' · '+c.s;
+ var nn=box.querySelector('.shpk-n');if(nn)nn.setAttribute('placeholder','Add a note (optional). Leave empty and the card goes alone.');
  var lk=box.querySelector('.shpk-l');if(lk)lk.textContent=c.u.replace(/^https?:\/\//,'').replace(/\?.*$/,'');
  var a=box.querySelector('[data-shs="sms"]');if(a)a.setAttribute('href',l.sms);
  var m=box.querySelector('[data-shs="mail"]');if(m)m.setAttribute('href',l.mail);
@@ -50,7 +54,10 @@ window.ctSharePick=function(o){
  var c=cur(),l=links(c,o);
  var html='<div id="shpk"><p class="lb">Pick a card</p>'+
   '<div class="shpk-r" style="display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none">'+chips+'</div>'+
-  '<p class="lb">What they get</p><div class="bub shpk-b">'+esc(c.t)+'</div>'+
+  '<p class="lb">What they see</p>'+
+  '<div class="shpk-card" style="border-radius:12px;overflow:hidden;border:1px solid var(--ln,#333);background:var(--cd,#1b1b1b)"><div style="position:relative;aspect-ratio:16/9;background:#000 url(/assets/text-card-demo.jpg) center/cover"><span style="position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#F5A524"></span><svg viewBox="0 0 24 24" width="22" height="22" style="position:absolute;left:50%;top:50%;margin:-11px 0 0 -9px"><path d="M8 5v14l11-7z" fill="#000"/></svg></div>'+
+  '<div style="padding:8px 10px"><b class="shpk-t" style="display:block;font:700 14px Inter,sans-serif;color:#fff">'+esc(o.title||'My page')+'</b><span class="shpk-d" style="display:block;font:500 13px Inter,sans-serif;opacity:.8"></span><span style="display:block;font:500 12px Inter,sans-serif;opacity:.6">claimtract.com</span></div></div>'+
+  '<textarea class="shpk-n" rows="2" aria-label="Note under the card" style="width:100%;box-sizing:border-box;margin-top:6px;min-height:48px;border:1px solid var(--ln,#333);background:var(--cd,#1b1b1b);color:#fff;border-radius:12px;padding:10px;font:500 14px Inter,sans-serif;resize:none"></textarea>'+
   '<div class="lnk" style="margin-top:6px">'+(I('shield',14)||'')+'<em class="shpk-l">'+esc(c.u.replace(/^https?:\/\//,'').replace(/\?.*$/,''))+'</em></div>'+
   '<div class="b2" style="grid-template-columns:repeat(4,1fr)">'+
    '<a class="rxb" data-shs="sms" data-ch="text" href="'+esc(l.sms)+'">'+I('msg',17)+'Text</a>'+
@@ -60,14 +67,15 @@ window.ctSharePick=function(o){
  setTimeout(paint,0);
  return html;
 };
+document.addEventListener('input',function(e){if(e.target.classList&&e.target.classList.contains('shpk-n'))paint()},false);
 document.addEventListener('click',function(e){
  var p=e.target.closest&&e.target.closest('[data-shpick]');
  if(p){STATE.sel=p.dataset.shpick;paint();return}
  var n=e.target.closest&&e.target.closest('[data-shnative]');
  if(n){var c=cur(),o=STATE.o||{};
-  var data={title:o.title||'My page',text:c.t,url:c.u};
+  var nt=note(),data={title:o.title||'My page',url:c.u};if(nt)data.text=nt;
   if(navigator.share){navigator.share(data).catch(function(){})}
-  else{var t=c.t+' '+c.u;try{navigator.clipboard.writeText(t);n.lastChild.textContent='Copied';setTimeout(function(){n.lastChild.textContent='Share'},1500)}catch(_){prompt('Copy this:',t)}}
+  else{var t=bodyOf(c);try{navigator.clipboard.writeText(t);n.lastChild.textContent='Copied';setTimeout(function(){n.lastChild.textContent='Share'},1500)}catch(_){prompt('Copy this:',t)}}
   try{if(o.track)o.track('page_shared',{channel:'link'})}catch(_){}
  }
 },false);
