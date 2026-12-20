@@ -1691,7 +1691,7 @@ var APP=document.getElementById("app"),aph=document.getElementById("apph"),aif=d
 var Q=new URLSearchParams(location.search),lead={};try{lead=JSON.parse(localStorage.getItem("ct_lead")||"{}")||{}}catch(x){}
 function cl(v){return String(v||"").replace(/[<>&"]/g,"").trim().slice(0,60)}
 var REC=null;(function(){var fn=cl(Q.get("fn")||lead.fn),ln=cl(Q.get("ln")||lead.ln),lic=cl(Q.get("lic")||lead.lic),city=cl(Q.get("city")||lead.city),stt=cl(Q.get("st")||lead.st||"FL").toUpperCase().slice(0,2);if(fn&&ln)REC={fn:fn,ln:ln,full:fn+" "+ln,lic:lic,city:city,st:stt,code:""}})();
-var C=Q.get("c");if(C&&/^[A-Za-z0-9_-]{6,40}$/.test(C)){fetch("/api/pages/lead/"+encodeURIComponent(C)).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok)return;REC={fn:cl(d.first),ln:cl(d.last),full:cl(d.full_name||(d.first+" "+d.last)),lic:cl(d.license),city:cl(d.city),st:cl(d.state||"FL"),code:d.code||C};markPA();label();if(inp&&!inp.value)inp.value=REC.ln}).catch(function(){})}
+var C=Q.get("c");if(C&&/^[A-Za-z0-9_-]{6,40}$/.test(C)){fetch("/api/pages/lead/"+encodeURIComponent(C)).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok)return;REC={fn:cl(d.first),ln:cl(d.last),full:cl(d.full_name||(d.first+" "+d.last)),lic:cl(d.license),city:cl(d.city),st:cl(d.state||"FL"),code:d.code||C};markPA();label();if(inp&&!inp.value)inp.value=REC.ln;try{window.dispatchEvent(new CustomEvent("ctme",{detail:{fn:REC.fn,ln:REC.ln,full:REC.full,lic:REC.lic,city:REC.city,st:REC.st}}))}catch(x){}}).catch(function(){})}
 if(REC&&inp)inp.value=REC.ln;
 /* Dec 11 (founder): the app's crown jewels (full Seeds of inspiration, talking to Sophia) open only for a verified public adjuster.
    Here that means a visitor we can tie to a PA license: arrived from the owner's personal link (REC from the link), or said "Yes, that's me".
@@ -2620,7 +2620,7 @@ function apply(P){if(!P)return;window.ctMe=P;try{localStorage.setItem("ct_me",JS
  var h1=document.querySelector("#hero h1");if(h1&&!h1.querySelector("[data-k]")&&/^\s*Every claim/.test(h1.textContent))h1.textContent=P.fn+", every claim you work finds you the next one."}
 var Q=new URLSearchParams(location.search),P=null;
 if(Q.get("fn")&&Q.get("ln"))P=norm({fn:Q.get("fn"),ln:Q.get("ln"),lic:Q.get("lic"),city:Q.get("city"),st:Q.get("st")});
-if(!P){try{P=norm(JSON.parse(localStorage.getItem("ct_me")||"null"))}catch(e){}}
+if(!P&&!Q.get("c")){try{P=norm(JSON.parse(localStorage.getItem("ct_me")||"null"))}catch(e){}}
 apply(P);
 addEventListener("ctme",function(e){var n=norm(e.detail);if(n)apply(n)});
 })();</script>
