@@ -41,7 +41,7 @@
   <div class="r"><span>Loss</span><span>Roof and ceiling, wind</span></div>
   <div class="r"><span>Insurance inspection</span><span>Fri, 1:00 PM</span></div>
 
-  <div class="sb"><span class="av sa">S</span><p>Hi, I&#8217;m Sophia, Cedric&#8217;s assistant. Here&#8217;s what Cedric needs for Gloria&#8217;s roof before Friday&#8217;s inspection. Tap a button below and I&#8217;ll check it off.</p></div>
+  <div class="sb"><span class="av sa">E</span><p>Hi, I&#8217;m Esther, Cedric&#8217;s assistant. Here&#8217;s what Cedric needs for Gloria&#8217;s roof before Friday&#8217;s inspection. Tap a button below and I&#8217;ll check it off.</p></div>
   <p class="lb">What I need</p>
   <div id="asks"></div>
 
@@ -56,7 +56,7 @@
   <button data-t="mic" id="mic" aria-label="Voice note to Cedric"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></button>
  </div></div>
 </div>
-<div class="es" id="es"><img src="/assets/esther-face.png" alt="Esther"><div class="esb"><b>Hi, I&#8217;m Esther.</b><p><em>Who:</em> the homeowner picked you for this job. The public adjuster on the claim is at the top of this page.</p><p><em>What and where:</em> the property and the damage are listed under The job.</p><p><em>When:</em> if an insurance inspection is set, the date is there too.</p><p><em>How:</em> Sophia, the claim coordinator on this file, lists what they need. Tap the buttons at the bottom to send it. No app, no account.</p><p><em>Why it matters:</em> everything you send goes straight into the public adjuster&#8217;s claim file, so the family&#8217;s claim is backed by your photos and your numbers. A well-documented claim is easier to pay, and so is your invoice.</p><button id="esx">Got it</button></div></div>
+<div class="es" id="es"><img src="/assets/esther-face.png" alt="Esther"><div class="esb"><b>Hi, I&#8217;m Esther.</b><p><em>Who:</em> the homeowner picked you for this job. The public adjuster on the claim is at the top of this page.</p><p><em>What and where:</em> the property and the damage are listed under The job.</p><p><em>When:</em> if an insurance inspection is set, the date is there too.</p><p><em>How:</em> Esther, the assistant on this file, lists what they need. Tap the buttons at the bottom to send it. No app, no account.</p><p><em>Why it matters:</em> everything you send goes straight into the public adjuster&#8217;s claim file, so the family&#8217;s claim is backed by your photos and your numbers. A well-documented claim is easier to pay, and so is your invoice.</p><button id="esx">Got it</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
@@ -68,7 +68,7 @@ function now(){var d=new Date(),h=d.getHours();return((h+11)%12+1)+':'+('0'+d.ge
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
 function paint(){
  $('asks').innerHTML=asks.map(function(a){return '<div class="ask'+(a[2]?' ok':'')+'"><span class="ck">'+(a[2]?'&#10003;':'')+'</span><span>'+esc(a[0])+'</span>'+(a[2]?'<em>Sent</em>':'')+'</div>'}).join('');
- $('done').innerHTML=asks.every(function(a){return a[2]})?'<div class="sb"><span class="av sa">S</span><p>That&#8217;s everything Cedric asked for. Thank you! Cedric will reach out if anything else is needed.</p></div>':'';
+ $('done').innerHTML=asks.every(function(a){return a[2]})?'<div class="sb"><span class="av sa">E</span><p>That&#8217;s everything Cedric asked for. Thank you! Cedric will reach out if anything else is needed.</p></div>':'';
  $('items').innerHTML=items.length?items.map(function(x){return '<div class="it"><i>'+x.ic+'</i><div>'+esc(x.l)+'<small>'+esc(x.t)+' · to Cedric</small></div></div>'}).join(''):'<div class="empty">Nothing yet. Use the buttons below.</div>';
 }
 function add(kind,label,ic){items.unshift({l:label,t:now(),ic:ic});for(var i=0;i<asks.length;i++){if(!asks[i][2]&&asks[i][1]===kind){asks[i][2]=1;break}}paint();toast('Got it. Sent to Cedric.')}
