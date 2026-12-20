@@ -152,4 +152,18 @@
   window.addEventListener('ct-mine', draw);
   setInterval(function () { var el = document.getElementById('lnow'); if (el && el !== seen) { seen = el; if (LN) draw(); load(); } }, 500);
   timer = setInterval(function () { if (!document.hidden) load(); }, 8000);
+  // Photos the moment a homeowner sends them: listen for the server's photo signal while Home is on screen; the 8-second poll above stays as the fallback.
+  var es = null, esFails = 0;
+  function stream() {
+    var want = !document.hidden && (document.getElementById('lnow') || document.querySelector('[data-rlc]')) && esFails < 3 && window.EventSource;
+    if (!want) { if (es) { try { es.close(); } catch (x) {} es = null; } return; }
+    if (es) return;
+    try {
+      es = new EventSource('/api/app/live-now/stream');
+      es.addEventListener('photos', function () { esFails = 0; load(); });
+      es.onerror = function () { esFails++; if (es && (es.readyState === 2 || esFails >= 3)) { try { es.close(); } catch (x) {} es = null; } };
+    } catch (x) { esFails = 3; es = null; }
+  }
+  setInterval(stream, 2000);
+  document.addEventListener('visibilitychange', stream);
 })();
