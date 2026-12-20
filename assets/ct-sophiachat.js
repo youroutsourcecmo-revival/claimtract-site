@@ -333,7 +333,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
  /* ask: the one way a message goes to Sophia (keyboard, speak, harvest). from: 'keys' puts a failed message back in the box. */
  function ask(text,o){o=o||{};if(busy||!text)return;busy=true;sendB.disabled=true;typing(true);
   var sd=o.seed||'',meEl=o.meEl||null;
-  if(smp){setTimeout(function(){busy=false;sendB.disabled=false;var r=sampleReply(o.kind||'keys');her(r.t,r.go?{go:1}:null);if(r.sys)sys(r.sys);if(sd){cur.seed='';}},900+Math.random()*700);return}
+  if(smp){setTimeout(function(){busy=false;sendB.disabled=false;if(WHO==='esther'&&/website|home ?page|customi[sz]e/i.test(text)){her('Opening your homepage editor. Pick a look, add your photos and tell your story.');try{var U='/backoffice/homepage/',T=window.top;if(T.__ctWS&&T.__ctWS.open)T.__ctWS.open({k:'url',v:U,u:U,t:'Your homepage'});else window.open(U,'_blank')}catch(e){try{window.open('/backoffice/homepage/','_blank')}catch(e2){}}return}var r=sampleReply(o.kind||'keys');her(r.t,r.go?{go:1}:null);if(r.sys)sys(r.sys);if(sd){cur.seed='';}},900+Math.random()*700);return}
   if(WHO!=='sophia')return askTo(WHO,text,o,meEl);
   var P=chunks(text,sd),i=0,done=false;
   var t=setTimeout(function(){fail('Sophia is taking longer than usual.',true)},60000);
