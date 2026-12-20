@@ -333,7 +333,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
  /* ask: the one way a message goes to Sophia (keyboard, speak, harvest). from: 'keys' puts a failed message back in the box. */
  function ask(text,o){o=o||{};if(busy||!text)return;busy=true;sendB.disabled=true;typing(true);
   var sd=o.seed||'',meEl=o.meEl||null;
-  if(smp){setTimeout(function(){busy=false;sendB.disabled=false;if(WHO==='esther'&&/website|home ?page|customi[sz]e/i.test(text)){her('Opening your homepage editor. Pick a look, add your photos and tell your story.');try{var U='/backoffice/homepage/',T=window.top;if(T.__ctWS&&T.__ctWS.open)T.__ctWS.open({k:'url',v:U,u:U,t:'Your homepage'});else window.open(U,'_blank')}catch(e){try{window.open('/backoffice/homepage/','_blank')}catch(e2){}}return}var r=sampleReply(o.kind||'keys');her(r.t,r.go?{go:1}:null);if(r.sys)sys(r.sys);if(sd){cur.seed='';}},900+Math.random()*700);return}
+  if(smp){setTimeout(function(){busy=false;sendB.disabled=false;if(WHO==='esther'&&(o.kind||'keys')==='keys'){try{var T=window.top,Q=String(text).toLowerCase().replace(/\b(jump|take|show|open|go|get|me|to|where|i|can|the|a|my|please|find|want|need|do|how|and|of|for|is|it)\b/g,' ').replace(/\s+/g,' ').trim();var H=Q&&T.__ctFind?T.__ctFind(Q).filter(function(d){return d[2]&&!/^(hd|ms|th|ar):/.test(d[2])})[0]:null;if(H){her('Opening '+H[0]+'.');T.__ctRun(H[2],text);return}}catch(e){}}var r=sampleReply(o.kind||'keys');her(r.t,r.go?{go:1}:null);if(r.sys)sys(r.sys);if(sd){cur.seed='';}},900+Math.random()*700);return}
   if(WHO!=='sophia')return askTo(WHO,text,o,meEl);
   var P=chunks(text,sd),i=0,done=false;
   var t=setTimeout(function(){fail('Sophia is taking longer than usual.',true)},60000);
