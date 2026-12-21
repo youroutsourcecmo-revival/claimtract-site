@@ -1,0 +1,11 @@
+name: Strip lines check
+on:
+  push:
+    branches: [landing]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/strip-lines-check.js

@@ -1,24 +1,26 @@
-/* DRAFT, not wired to any page and not live (note 20261204-1421, North Star 9dl + 9dn).
-   Logic for the binder's Share button. Adding the button to the binder lip is a screen change, so it is not done here.
+/* The share button in the homeowner's header (Dec 21, wired in /binder/).
    Link: the adjuster's page in its pass-along form (?watch=video&s=share), which assets/ct-home.js opens with the
-   Attention Homeowners cartoon first. NOT verified: that Esther is reachable from that page for every adjuster.
-   "Share" uses the phone's share sheet (her contacts live there); "Text" opens a text message with the same words. */
+   Attention Homeowners card first. The link goes out with her own message only, never words from us.
+   share(nav, loc, slug, msg) -> { done: Promise } or null. done resolves 'sheet' (her phone's share sheet was used),
+   'copy' (a phone without one: the link, with her message, was copied) and rejects when she closes the sheet. */
 (function (root) {
   'use strict';
-  var LINE = "Please share this with every homeowner you know.";
-  function shareData(origin, slug) {
+  function shareData(origin, slug, msg) {
     if (!/^[a-z0-9][a-z0-9-]*$/i.test(String(slug || ''))) return null;
     var url = String(origin).replace(/\/+$/, '') + '/' + slug + '?watch=video&s=share';
-    return { text: LINE, url: url, sms: 'sms:?&body=' + encodeURIComponent(LINE + '\n' + url) };
+    msg = String(msg || '').trim().slice(0, 300);
+    var d = { url: url };
+    if (msg) d.text = msg;
+    return d;
   }
-  /* Opens the share sheet; a phone without one gets the text message. */
-  function share(nav, loc, slug) {
-    var d = shareData(loc.origin, slug);
+  function share(nav, loc, slug, msg) {
+    var d = shareData(loc.origin, slug, msg);
     if (!d) return null;
-    if (nav.share) { nav.share({ text: d.text, url: d.url }).catch(function () {}); return 'sheet'; }
-    loc.href = d.sms;
-    return 'sms';
+    if (nav.share) return { done: nav.share(d).then(function () { return 'sheet'; }) };
+    var line = d.text ? d.text + '\n' + d.url : d.url;
+    var ok = nav.clipboard && nav.clipboard.writeText ? nav.clipboard.writeText(line) : Promise.reject(new Error('no clipboard'));
+    return { done: ok.then(function () { return 'copy'; }, function () { try { var t = document.createElement('textarea'); t.value = line; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); return 'copy'; } catch (e) { throw e; } }) };
   }
-  var api = { LINE: LINE, shareData: shareData, share: share };
+  var api = { shareData: shareData, share: share };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CTBinderShare = api;
 })(this);

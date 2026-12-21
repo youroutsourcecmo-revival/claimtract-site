@@ -1,5 +1,4 @@
-/* Sample Adjuster back office (Dec 21): the other side's phones. Two bare icons in the right-hand menu (homeowner, contractor) open the person's phone
-   and claim binder beside the adjuster's phone. No words on the phones: the phones do the talking.
+/* Sample Adjuster back office (Dec 21): the other side's phones. Two bare icons in the right-hand menu (homeowner, contractor) open ONE phone per person beside the adjuster's phone; the homeowner's papers and photos open inside that same phone. No words on the phones: the phones do the talking.
    - Content: the person currently open in Messages / Live / My People / My Clients. Each phone is an iframe of the EXISTING working page
      (the homeowner's /binder/ page, the contractor's page), fed the person's name, claim, appointment and chat. Nothing is a look-alike.
    - Nobody open: the sample homeowner (/binder/?c=sample), so the button never opens empty.
@@ -73,7 +72,7 @@
     var t = Date.now();
     if (k === 'cc') return '/backoffice/sampleadjuster/contractor.html?lbl=' + encodeURIComponent('Contractor binder') + (o ? '&n=' + encodeURIComponent(o.first) + '&t=' + t : '');
     if (o) { try { localStorage.setItem('ct_hov', JSON.stringify({ first: o.first, claim: o.claim || '', appt: o.appt || '', adj: o.adj || 'Cedric', adjFull: o.adjFull || '', photo: o.photo || '', msgs: o.msgs || [], at: t })); } catch (e) {} }
-    return '/binder/?c=sample&lbl=' + encodeURIComponent('Homeowner binder') + (o ? '&pv=1' : '') + (k === 'hb' ? '&open=1' : '') + '&t=' + t;
+    return '/binder/?c=sample&lbl=' + encodeURIComponent('Homeowner binder') + (o ? '&pv=1' : '') + '&t=' + t;
   }
   function reload() {
     var o = data(); sig = sigOf(o);
@@ -135,7 +134,7 @@
     var ex = P.filter(function (p) { return p.k === k; })[0];
     if (ex) { if (hand) ex.hand = true; return ex; }
     var o = data(), p = { k: k, hand: !!hand, min: false, max: false, custom: false };
-    var e = el('div', 'ctop'), lab = k === 'cc' ? 'Contractor phone' : k === 'hb' ? 'Claim binder' : 'Homeowner phone';
+    var e = el('div', 'ctop'), lab = k === 'cc' ? 'Contractor phone' : 'Homeowner phone';
     e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', lab);
     e.innerHTML = '<div class="ctoh"><button type="button" data-a="mn" aria-label="Minimize">' + IC.mn + '</button><button type="button" data-a="mx" aria-label="Maximize or restore">' + IC.mx + '</button><button type="button" data-a="x" aria-label="Close">' + IC.x + '</button></div><iframe class="ctof" title="' + lab + '" allow="autoplay;clipboard-write;web-share"></iframe><div class="ctoz" aria-label="Resize"></div>';
     p.el = e; p.hd = e.querySelector('.ctoh'); p.fr = e.querySelector('iframe');
@@ -183,7 +182,7 @@
 
   /* ---------- the two menu icons ---------- */
   function toggle(kind) {
-    var keys = kind === 'ho' ? ['hc', 'hb'] : ['cc'];
+    var keys = kind === 'ho' ? ['hc'] : ['cc']; /* one phone per person (Dec 21): the papers and photos open inside the homeowner's own phone */
     var on = P.filter(function (p) { return keys.indexOf(p.k) >= 0; });
     if (on.length) { on.forEach(function (p) { remove(p, false); }); return; }
     poll(); keys.forEach(function (k) { add(k, true); });
@@ -214,7 +213,7 @@
       autoKey = key;
       /* the previous thread's self-opened phones go; ones opened by hand stay */
       P.slice().forEach(function (p) { if (!p.hand) remove(p, false); });
-      if (key) { poll(); SEL = { src: 'm', id: key }; lastM = key; ['hc', 'hb'].forEach(function (k) { if (!dismissed[key + k]) { var q = add(k, false); } }); }
+      if (key) { poll(); SEL = { src: 'm', id: key }; lastM = key; ['hc'].forEach(function (k) { if (!dismissed[key + k]) { var q = add(k, false); } }); }
     }
   }
   /* ---------- focus: while other-side phones are open, the rest of the workspace is hidden; closing the last phone brings it back exactly as it was ---------- */

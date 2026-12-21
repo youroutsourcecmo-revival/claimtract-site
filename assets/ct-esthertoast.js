@@ -60,12 +60,16 @@
     'button:hover{background:rgba(255,255,255,.08)}button:focus-visible{outline:2px solid #F5A524;outline-offset:-2px}' +
     'svg{width:18px;height:18px;fill:currentColor}' +
     '.pg{position:absolute;left:0;bottom:0;height:3px;width:0;background:#F5A524;border-radius:0 2px 2px 0}' +
+    '.w.m{align-items:flex-start}.w.m .fc{margin-top:2px}.ls{margin-top:2px;max-height:46vh;overflow-y:auto;overscroll-behavior:contain}' +
+    '.ln{display:flex;align-items:center;gap:6px;min-height:40px;font-size:14px;line-height:1.35;color:#fff}.li{flex:none;width:24px;height:24px;display:grid;place-items:center;color:#7FF0DC}.li svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lt{flex:1;min-width:0}' +
+    '.ln button.sp{flex:none;width:40px;height:40px}.ln button.sp.on{color:#F5A524}' +
     '@media (max-width:359px){.cp{font-size:14px}.w{gap:8px}}';
   function addCss(d) { if (d.getElementById('cetst-css')) return; var s = d.createElement('style'); s.id = 'cetst-css'; s.textContent = CSS; (d.head || d.documentElement).appendChild(s); }
 
   var ICON = {
     pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    spk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z" transform="translate(1.2 0)"/></svg>'
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -155,24 +159,27 @@
   function play(o) {
     o = o || {};
     stopCur();
-    if (!o.audio) { if (o.onEnd) try { o.onEnd(); } catch (e) {} return null; }
+    var manual = !!(o.lines && o.lines.length);
+    if (!o.audio && !manual) { if (o.onEnd) try { o.onEnd(); } catch (e) {} return null; }
     var host = pickHost(o), doc = host.ownerDocument, win = doc.defaultView || window, inApp = host !== doc.body;
     addCss(doc);
     var el = doc.createElement('div'); el.className = 'cetst' + (inApp ? ' abs' : '');
     el.setAttribute('role', 'status'); el.setAttribute('aria-label', 'Esther' + (o.title ? ': ' + o.title : ''));
     var R = el.attachShadow ? el.attachShadow({ mode: 'open' }) : el;
-    R.innerHTML = '<style>' + IN + '</style><div class="w"><div class="fc"><canvas width="132" height="132" aria-hidden="true"></canvas><i class="rg"></i></div>' +
-      '<div class="bd"><div class="hd"><b>Esther</b>' + (o.title ? '<span>&middot; ' + esc(o.title) + '</span>' : '') + '</div><div class="cp dim" aria-live="polite">' + esc(o.title ? 'Talking about ' + o.title.toLowerCase() : 'Talking...') + '</div></div>' +
+    var LS = '';
+    if (manual) o.lines.forEach(function (l, i) { LS += '<div class="ln" data-i="' + i + '"><span class="li">' + (l.icon || '') + '</span><span class="lt">' + esc(l.text) + '</span><button type="button" class="sp" style="display:none" aria-label="Hear this">' + ICON.spk + '</button></div>'; });
+    R.innerHTML = '<style>' + IN + '</style><div class="w' + (manual ? ' m' : '') + '"><div class="fc"><canvas width="132" height="132" aria-hidden="true"></canvas><i class="rg"></i></div>' +
+      '<div class="bd"><div class="hd"><b>Esther</b>' + (o.title ? '<span>&middot; ' + esc(o.title) + '</span>' : '') + '</div>' + (manual ? '<div class="ls">' + LS + '</div>' : '<div class="cp dim" aria-live="polite">' + esc(o.title ? 'Talking about ' + o.title.toLowerCase() : 'Talking...') + '</div>') + '</div>' +
       '<div class="bt"><button type="button" class="pp" aria-label="Pause">' + ICON.pause + '</button><button type="button" class="x" aria-label="Close">' + ICON.x + '</button></div><i class="pg"></i></div>';
     var Q = function (q) { return R.querySelector(q); };
     var cv = Q('canvas'), ring = Q('.rg'), fc = Q('.fc'), cp = Q('.cp'), pp = Q('.pp'), pg = Q('.pg');
     var img = new Image(); img.src = o.face || FACE; var draw = Face(cv, img); img.onload = function () { draw(0); };
 
-    var au = new Audio(); au.preload = 'auto'; au._ctNoCap = true; au.src = o.audio;
+    var au = new Audio(); au._ctNoCap = true; if (!manual) { au.preload = 'auto'; au.src = o.audio; } else au.preload = 'none';
     var live = true, raf = 0, cues = [], lastLine = null, lvl = 0, an = null, buf = null, ac = null;
-    loadVtt(o.vtt).then(function (c) { cues = c; });
+    if (!manual) loadVtt(o.vtt).then(function (c) { cues = c; });
 
-    function setLine(t) { if (t === lastLine) return; lastLine = t; if (t) { cp.textContent = t; cp.classList.remove('dim'); } }
+    function setLine(t) { if (manual || t === lastLine) return; lastLine = t; if (t) { cp.textContent = t; cp.classList.remove('dim'); } }
     function level() {
       if (an) { an.getByteTimeDomainData(buf); var s = 0; for (var i = 0; i < buf.length; i++) { var d = (buf[i] - 128) / 128; s += d * d; } return Math.min(1, Math.sqrt(s / buf.length) * 5.5); }
       /* no Web Audio: a gentle made-up talking rhythm while it plays */
@@ -206,9 +213,9 @@
     function setPP() { var p = au.paused; pp.innerHTML = p ? ICON.play : ICON.pause; pp.setAttribute('aria-label', p ? 'Play' : 'Pause'); }
     au.addEventListener('playing', function () { setPP(); kick(); });
     au.addEventListener('pause', function () { setPP(); kick(); });
-    au.addEventListener('ended', function () { pg.style.width = '100%'; setTimeout(function () { finish(true); }, 500); });
-    /* the voice file isn't there (or won't play): close quietly */
-    au.addEventListener('error', function () { finish(false); });
+    au.addEventListener('ended', function () { pg.style.width = '100%'; if (manual) { lineEnded(); return; } setTimeout(function () { finish(true); }, 500); });
+    /* the voice file isn't there (or won't play): close quietly (a written toast stays; only the X closes it) */
+    au.addEventListener('error', function () { if (!manual) { finish(false); return; } if (curI >= 0 && sps[curI]) { voiced[curI] = false; sps[curI].style.display = 'none'; chain = false; curI = -1; sync(); } });
     pp.addEventListener('click', function (e) { e.stopPropagation(); if (au.paused) start(); else au.pause(); });
     el.x = Q('.x'); el.x.addEventListener('click', function (e) { e.stopPropagation(); try { window.track && track('esther_toast_close', { at: Math.round(au.currentTime) }); } catch (_) {} finish(false); });
     el.addEventListener('click', function (e) { e.stopPropagation(); });
@@ -224,12 +231,40 @@
       var p = au.play(); if (p && p.catch) p.catch(function () { setPP(); });
     }
 
+    /* written toast (Dec 21): the words stay until the X is tapped, no timer; a speaker shows on a line only once its voice file is really there; sound only on a tap */
+    var sps = [], voiced = [], curI = -1, chain = false;
+    function sync() { sps.forEach(function (b, i) { if (!b) return; var on = i === curI && !au.paused; b.innerHTML = on ? ICON.pause : ICON.spk; b.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Pause' : 'Hear this'); }); }
+    function playLine(i) {
+      if (!voiced[i]) return false;
+      if (curI === i && !au.paused) { au.pause(); chain = false; sync(); return true; }
+      curI = i; au.src = o.lines[i].audio; start(); sync(); return true;
+    }
+    function lineEnded() {
+      var n = curI;
+      if (chain) { for (var j = n + 1; j < voiced.length; j++) if (voiced[j]) { playLine(j); return; } chain = false; }
+      curI = -1; sync();
+    }
+    au.addEventListener('playing', sync); au.addEventListener('pause', sync);
+    el.playLine = playLine;
+    el.readAll = function () { for (var j = 0; j < voiced.length; j++) if (voiced[j]) { chain = true; playLine(j); return true; } return false; };
+    if (manual) {
+      o.lines.forEach(function (l, i) {
+        var b = R.querySelector('.ln[data-i="' + i + '"] .sp'); sps[i] = b; voiced[i] = false;
+        b.addEventListener('click', function (e) { e.stopPropagation(); chain = false; playLine(i); });
+        if (l.voiced && l.audio) { voiced[i] = true; b.style.display = 'flex'; }
+        if (!l.audio) return;
+        var pr = new Audio(); pr.preload = 'metadata';
+        pr.addEventListener('loadedmetadata', function () { voiced[i] = true; b.style.display = 'flex'; });
+        pr.src = l.audio;
+      });
+      pp.style.display = 'none';
+    }
     host.appendChild(el);
     var lift = barLift(host);
     el.style.bottom = inApp ? (lift + 10) + 'px' : 'calc(' + (win.innerWidth >= 700 ? 24 : 16) + 'px + env(safe-area-inset-bottom))';
     doc.documentElement.classList.add('ct-esther-talk');
     requestAnimationFrame(function () { if (!inApp) el.style.bottom = (parseFloat(gcs(el).bottom) || 16) + 'px'; clear(el); el.classList.add('in'); });
-    start(); setPP();
+    if (!manual) { start(); setPP(); }
     return el;
   }
 
