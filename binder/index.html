@@ -197,7 +197,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  function smpSaid(){}
  function smp(path,opt){var p=String(path).split('?')[0],isPost=!!(opt&&opt.method==='POST');
   if(!isPost)return p==='/api/binder/claim'?SD:p==='/api/binder/story'?SS:{ok:true};
-  if(p==='/api/binder/claim/msg'){try{var b=JSON.parse(opt.body||'{}');if(b.t)SD.timeline.push({id:Date.now(),who:'homeowner',kind:'msg',text:b.t,claim_title:claims().length>1?(SCL[SCUR]||{}).title:'',at:new Date().toISOString()})}catch(e){}}
+  if(p==='/api/binder/claim/msg'){try{var b=JSON.parse(opt.body||'{}');if(b.t&&window.parent!==window){try{window.parent.postMessage({ct:'ho-msg',t:String(b.t)},location.origin)}catch(e){}}if(b.t)SD.timeline.push({id:Date.now(),who:'homeowner',kind:'msg',text:b.t,claim_title:claims().length>1?(SCL[SCUR]||{}).title:'',at:new Date().toISOString()})}catch(e){}}
   if(p==='/api/binder/story/permission'){try{SS.permission.on=!!JSON.parse(opt.body||'{}').on}catch(e){}smpSaid();return SS}
   smpSaid();return {ok:true}}
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}

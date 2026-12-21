@@ -667,6 +667,7 @@
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
     cur: function () { return open; },
     /* Dec 21: the back office 'other side' phones read the open person through these two (ct-otherside.js) */
+    homeSent: function (id, x) { var t = (list || []).filter(function (y) { return y.id === id; })[0]; if (!t || !x) return false; t.msgs.push(['h', String(x)]); t.last = String(x); refresh(); return true; },
     hoData: function (id) { var t = (list || []).filter(function (x) { return x.id === id; })[0]; return t ? hoSee(t, true) : null; }, adj: function () { return hoSee({ name: 'x', msgs: [] }, true); }, name: function () { var t = curT(); return t ? t.name : ''; },
     openThread: function (id) { if (!id) return; load(); binTab = 0; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); },
     addPhoto: function (urls) { var t = curT(); if (!t || C.cur() !== 'thread') return 'nothread'; if (real()) return 'real'; t.msgs = t.msgs || []; t.msgs.push(['c', '[photo]', [].concat(urls)]); refresh(); return 'ok'; },

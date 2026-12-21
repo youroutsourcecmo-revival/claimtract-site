@@ -267,6 +267,8 @@
   }
 
   addEventListener('resize', function () { if (P.length) layout(); });
+  /* Dec 21: a message typed on the homeowner phone lands in the open conversation on the adjuster's side */
+  addEventListener('message', function (e) { try { var d = e.data; if (e.origin !== location.origin || !d || d.ct !== 'ho-msg' || !d.t || !SEL) return; var ok = false; if (SEL.src === 'l' && window.ctLiveTab && window.ctLiveTab.homeSent) ok = window.ctLiveTab.homeSent(SEL.id, d.t); else if (SEL.src === 'm') { var tw = threads().filter(function (x) { return x.id === SEL.id; })[0], M = tw && tw.win && tw.win.__ctMsg && tw.win.__ctMsg.homeSent ? tw.win.__ctMsg : window.__ctMsg; if (M && M.homeSent) ok = M.homeSent(SEL.id, d.t); } } catch (x) {} });
   var tm = setInterval(function () { mkMenus(); tick(); }, 800);
   window.ctOther = { toggle: toggle, count: function () { return P.length; }, refresh: reload, selected: function () { return SEL; } };
 })();
