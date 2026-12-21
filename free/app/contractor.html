@@ -98,4 +98,9 @@ function fx(t){return t.replace(/Cedric Moore/g,P.name).replace(/\bCedric\b/g,P.
 function walk(n){if(n.nodeType===3){if(/Cedric/.test(n.nodeValue))n.nodeValue=fx(n.nodeValue);return}if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.nodeName))return;['aria-label','title','placeholder'].forEach(function(a){var v=n.getAttribute(a);if(v&&/Cedric/.test(v))n.setAttribute(a,fx(v))});for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
 var av=document.querySelector('.hd .av');if(av)av.textContent=P.name.split(' ').map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();
 walk(document.body);new MutationObserver(function(m){m.forEach(function(r){[].forEach.call(r.addedNodes,walk)})}).observe(document.body,{childList:true,subtree:true})})();</script>
+<script>/* Dec 21: opened in the back office's other-side phone, it names the homeowner who is open there (?n=First) */
+(function(){var n=(new URLSearchParams(location.search).get('n')||'').replace(/[^A-Za-z' .-]/g,'').slice(0,30);if(!n||n==='Gloria')return;
+function fx(t){return t.replace(/Gloria Grant/g,n).replace(/\bGloria\b/g,n)}
+function walk(x){if(x.nodeType===3){if(/Gloria/.test(x.nodeValue))x.nodeValue=fx(x.nodeValue);return}if(x.nodeType!==1||/^(SCRIPT|STYLE)$/.test(x.nodeName))return;['aria-label','title'].forEach(function(a){var v=x.getAttribute(a);if(v&&/Gloria/.test(v))x.setAttribute(a,fx(v))});for(var c=x.firstChild;c;c=c.nextSibling)walk(c)}
+document.title=fx(document.title);walk(document.body);new MutationObserver(function(m){m.forEach(function(r){[].forEach.call(r.addedNodes,walk)})}).observe(document.body,{childList:true,subtree:true})})();</script>
 </body></html>

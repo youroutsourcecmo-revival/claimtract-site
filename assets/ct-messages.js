@@ -646,7 +646,7 @@
   }
   /* "See what <name> sees" (Ezekiel Dec 11): the homeowner's own claim binder, as it lands on the homeowner's phone (assets/ct-hoview.js).
      Always a sample copy with this person's name, claim, appointment and chat; adjuster-only things (notes, call log, paperwork) never go in. */
-  function hoSee(t) {
+  function hoSee(t, retOnly) {
     var me = {}; try { me = (st().ME && st().ME.profile) || {}; } catch (e) {}
     var bp = window.__boProf || null, adjFull = real() ? (me.name || '') : (bp ? bp.name : 'Cedric Moore'), adj = real() ? (me.first_name || String(me.name || '').split(' ')[0] || 'Your adjuster') : (bp ? bp.first : 'Cedric');
     var b = t.bin || {}, m = null;
@@ -654,7 +654,9 @@
     var claim = m ? (m.title || '') : (b.tabs && b.tabs[0] ? b.tabs[0].k : (b.claim || ''));
     var ap = t.ap || (m && (m.appointment_label || (m.appointment && m.appointment.label))) || '';
     var msgs = (t.msgs || []).filter(function (x) { return x[0] === 'h' || x[0] === 'a' || x[0] === 'c'; }).map(function (x) { if (x[1] === '[photo]' && x[2]) return [x[0], '[photo]', [].concat(x[2])]; var s1 = String(x[1] || ''); if (s1.indexOf('[req]') === 0) { var rr = null; try { rr = (window.ctReq && window.ctReq.all ? window.ctReq.all() : []).filter(function (q) { return q.id === s1.slice(5); })[0]; } catch (e) {} if (!rr) return null; return [x[0], 'Please send: ' + rr.items.map(function (q) { return q.n.toLowerCase(); }).join(', ') + ', by ' + window.ctReq.fd(rr.due) + '.' + (rr.note ? ' ' + rr.note : '')]; } return [x[0], s1]; }).filter(Boolean);
-    var go = function () { window.ctHoView.open({ first: t.name.split(' ')[0], full: t.name, claim: claim, appt: ap, adj: adj, adjFull: adjFull, photo: real() ? (me.photo_url || '') : (bp && bp.photo ? bp.photo : '/assets/cedric-headshot.jpg'), msgs: msgs }); };
+    var OBJ = { first: t.name.split(' ')[0], full: t.name, claim: claim, appt: ap, adj: adj, adjFull: adjFull, photo: real() ? (me.photo_url || '') : (bp && bp.photo ? bp.photo : '/assets/cedric-headshot.jpg'), msgs: msgs };
+    if (retOnly) return OBJ;
+    var go = function () { window.ctHoView.open(OBJ); };
     if (window.ctHoView) return go();
     var s = document.createElement('script'); s.src = '/assets/ct-hoview.js?v=1213s'; s.onload = go; document.head.appendChild(s);
   }
@@ -663,7 +665,9 @@
     /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */
     sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
-    cur: function () { return open; }, name: function () { var t = curT(); return t ? t.name : ''; },
+    cur: function () { return open; },
+    /* Dec 21: the back office 'other side' phones read the open person through these two (ct-otherside.js) */
+    hoData: function (id) { var t = (list || []).filter(function (x) { return x.id === id; })[0]; return t ? hoSee(t, true) : null; }, adj: function () { return hoSee({ name: 'x', msgs: [] }, true); }, name: function () { var t = curT(); return t ? t.name : ''; },
     openThread: function (id) { if (!id) return; load(); binTab = 0; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); },
     addPhoto: function (urls) { var t = curT(); if (!t || C.cur() !== 'thread') return 'nothread'; if (real()) return 'real'; t.msgs = t.msgs || []; t.msgs.push(['c', '[photo]', [].concat(urls)]); refresh(); return 'ok'; },
     hasScript: function () { var t = curT(); return !!(t && t.sc); },

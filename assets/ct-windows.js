@@ -50,6 +50,8 @@ function btnClose(el,sel){return function(){var b=sel&&el.querySelector(sel);if(
 function scan(n){if(n.nodeType!==1)return;if(n.id==='tysh')adoptTysh(n);else if(n.id==='shpv')adoptWrap(n,'w-card',(function(){var t=((n.querySelector('.hx')||{}).textContent||'Card').split('\u00b7')[0].trim().toLowerCase();return t.replace(/(^|\s)(\w)/g,function(m,a,b){return a+b.toUpperCase()})})(),btnClose(n,'.xx'));else if(n.id==='ltcad')adoptWrap(n,'w-'+slug((n.querySelector('.ltcbh b')||{}).textContent||'sheet'),((n.querySelector('.ltcbh b')||{}).textContent||'Settings').slice(0,40),btnClose(n,'[data-cadx]'));else if(n.classList&&(n.classList.contains('ssh')||n.classList.contains('avsh')))adoptSheet(n);else if(n.querySelectorAll)[].forEach.call(n.querySelectorAll('.ssh,.avsh,#tysh,#shpv,#ltcad'),scan)}
 /* a conversation opens as its own window: the same app, one conversation in it */
 var TH={};
+/* Dec 21: the other-side phones (ct-otherside.js) ask which conversation windows are open; the last one is the one in use, and its own window holds the live chat */
+window.ctThreadWins=function(){return Object.keys(TH).filter(function(k){return TH[k]&&document.body.contains(TH[k].p)}).map(function(k){var f=TH[k].p.querySelector('iframe'),w=null;try{w=f&&f.contentWindow}catch(e){}return {id:k,win:w}})};
 function openThreadWin(id){
  var ex=TH[id];if(ex&&document.body.contains(ex.p)){front(ex);return}
  var f=document.createElement('iframe');f.title='Conversation';f.setAttribute('allow','microphone; clipboard-write');
