@@ -70,7 +70,7 @@
     /* the live pool row (Live tab and Home card): the same person with the same words */
     var pm = [['h', tp[1]], ['a', 'I\'m sorry, ' + f + '. You\'re in the right place. When did you first notice it?'], ['h', 'Last night. I wanted to ask whether insurance covers it.']];
     if (ph) pm.push(['p', 'Sent a photo', [photo]]);
-    var po = { tag: src === 'mc' ? (batch === 'Business card' ? 'Business card' : 'Marketing codes \u00b7 ' + batch) : ({ s1: 'S1', s2: 'S2', s3: 'S3' }[src] || LABEL[src]), n: f, c: c[0], t: tp[0], s: ph ? 'Sent a photo' : 'Asked if it\u2019s covered', k: rnd(COLORS), m: pm };
+    var po = { tid: id, tag: src === 'mc' ? (batch === 'Business card' ? 'Business card' : 'Marketing codes \u00b7 ' + batch) : LABEL[src], n: f, c: c[0], t: tp[0], s: ph ? 'Sent a photo' : 'Asked if it\u2019s covered', k: rnd(COLORS), m: pm };
     return { th: th, po: po, src: src, batch: batch, name: name };
   }
 
