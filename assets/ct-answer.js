@@ -50,10 +50,10 @@ function doc(D,slug,O){O=O||{};var CT=root.CTPage&&root.CTPage.CT;if(!CT)throw n
  var title=TK(a.title)+' | '+esc(name)+', Public Adjuster',desc=TK(a.short).slice(0,155);
  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="description" content="'+desc+'">'+
   '<meta name="robots" content="'+(O.index?'index,follow':'noindex,follow')+'"><link rel="canonical" href="'+url+'"><link rel="icon" href="/favicon.ico?v=3">'+
-  '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/ct-page.css?v=1209dn"><link rel="stylesheet" href="/assets/ct-answer.css">'+(O.head||'')+'</head><body>'+(O.top||'')+
+  '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/ct-page.css?v=1221c1"><link rel="stylesheet" href="/assets/ct-answer.css">'+(O.head||'')+'</head><body>'+(O.top||'')+
   '<div class="pv '+esc(S.tpl||'paper')+' ans">'+top+hero+trust+art+faq+rel+share+foot+'</div>'+
   /* in-article check cards (ct-starters.js): the writer's checks for this article, D.qc[slug] (or a.qc / an array in D.qc) */
   (function(){var Q=a.qc||(D.qc&&(Array.isArray(D.qc)?D.qc:D.qc[slug]));return Q?'<script type="application/json" id="ct-qc">'+JSON.stringify(Q).replace(/</g,'\\u003c')+'</script>':''})()+
-  '<script src="/assets/ct-footer.js?v=1218a" defer></script><script src="/assets/ct-hero.js?v=1207h" defer></script><script src="/assets/ct-home.js?v=1220d" data-slug="'+esc(ps)+'" data-first="'+esc(fn)+'" data-name="'+esc(name)+'" data-phone="'+esc(d)+'"'+(((D.plan&&D.plan!=='free')||D.starters===true||O.starters)?' data-starters="1"':'')+' defer></script>'+(O.body||'')+'</body></html>'}
+  '<script src="/assets/ct-footer.js?v=1221c1" defer></script><script src="/assets/ct-hero.js?v=1207h" defer></script><script src="/assets/ct-home.js?v=1221c1" data-slug="'+esc(ps)+'" data-first="'+esc(fn)+'" data-name="'+esc(name)+'" data-phone="'+esc(d)+'"'+(((D.plan&&D.plan!=='free')||D.starters===true||O.starters)?' data-starters="1"':'')+' defer></script>'+(O.body||'')+'</body></html>'}
 root.CTAnswer={doc:doc,slugs:function(){return root.CTPage.CT.articles.map(function(a){return a.slug})}};
 })(typeof window!=='undefined'?window:globalThis);
