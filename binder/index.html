@@ -104,7 +104,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 <link rel="stylesheet" href="/assets/ct-hdr.css?v=1">
 <script src="/assets/ct-msgbar.js?v=2" defer></script>
 <script src="/assets/ct-captions.js?v=1220c" id="ctcap-js"></script>
-<style>/* Dec 22: icons on the name row, same size as the adjuster phone (wasted glass) */.hd{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important}.hd .r1{flex:1 1 auto;min-width:0}.hd .r2{flex:none;display:flex;gap:0;margin:0 0 0 auto}.hd .r2 .ib{min-width:34px!important;width:34px;height:40px;padding:0}.hd .r2 .ib svg{width:18px!important;height:18px!important}</style>
+<style>/* Dec 22: icons on the name row, same size as the adjuster phone (wasted glass) */.hd{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important}.hd .r1{flex:1 1 auto;min-width:0}.hd .r2{flex:none;display:flex;flex-wrap:nowrap;gap:0;margin:0 0 0 auto}.hd .r1 .who{min-width:0;overflow:hidden}.hd .r2 .ib{min-width:30px!important;width:30px}.hd .r2 .ib{min-width:34px!important;width:34px;height:40px;padding:0}.hd .r2 .ib svg{width:18px!important;height:18px!important}</style>
 </head>
 <body>
 <div class="app">
@@ -189,7 +189,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
    if(PV.appt)tl.push({id:++k,who:'system',kind:'event',text:'Appointment set: '+PV.appt,at:tt(2)});
    tl.push({id:++k,who:'assistant',kind:'msg',src:'esther-handoff',text:"Hi "+hf+", I'm Esther, "+af+"'s assistant. I'm right here in this chat any time "+af+" is out on a roof or with an insurance company. Ask me anything about your claim.",at:tt(1)});
    SCL={'sample':{title:PV.claim||'Your claim',carrier:'',number:'',loss_date:'',stands:PV.appt?'Appointment set':'Claim started'}};
-   SD={ok:true,id:'sample',name:hf,adjuster:{name:PV.adjFull||af,first:af,phone:'',slug:'',photo:PV.photo||''},claim:SCL.sample,timeline:tl,
+   SD={ok:true,id:'sample',name:hf,adjuster:{name:PV.adjFull||af,first:af,phone:'',slug:'cedric-moore',photo:PV.photo||'',license:'W123456',license_state:'FL'},claim:SCL.sample,timeline:tl,
     photos:tl.some(function(m){return m.kind==='photo'})?[{id:'p1',at:tt(5),who:'homeowner',url:PVph||(/roof|shingle|wind|hail/i.test(PV.claim||'')?'/assets/claimphotos/roof1.jpg':'/assets/claimphotos/ceiling.jpg')}]:[],letters:[],requests:[],request:null,calls:[],items:[],voice_notes:[],
     appointment:PV.appt?{label:PV.appt,with:af}:null};
    SS={ok:true,stories:[],scans:[],permission:{on:true,text:""}};SCT={ok:false}}
