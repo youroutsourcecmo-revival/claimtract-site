@@ -36,9 +36,9 @@ button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:10px;he
 audio{display:block;width:230px;max-width:100%;height:36px}
 .rq{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rq>span{flex:1 1 100%;min-width:0}.rq>button{flex:none;white-space:nowrap;padding:0 12px}
 .st{flex:none;font-size:13px;color:#9A3412;padding:2px 10px;background:#FFF7ED}
-.bar{flex:none;display:flex;gap:6px;padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #DCE3E1}
+.bar{flex:none;display:flex;align-items:flex-end;gap:6px;padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #DCE3E1}
 .bar input{flex:1;min-width:0;height:40px;border:1px solid #C9D1CF;border-radius:20px;padding:0 14px;font:inherit;font-size:16px}
-.bar button{height:40px;min-width:40px;border-radius:20px;flex:none}
+.bar>button{height:40px;min-width:40px;border-radius:20px;flex:none}
 .bar svg{width:20px;height:20px;vertical-align:middle}
 .bar button.on{background:#B91C1C;color:#fff}
 #scrim{position:absolute;inset:0;background:rgba(23,33,43,.35);z-index:1}
@@ -102,6 +102,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 #bx{position:absolute;top:0;right:0;z-index:4;width:44px;height:40px;display:grid;place-items:center;padding:0;background:none;border:0;border-radius:0;color:#0F766E}#binder #tabs{padding-right:44px}#binder .fx{margin-right:40px}
 </style>
 <link rel="stylesheet" href="/assets/ct-hdr.css?v=1">
+<script src="/assets/ct-msgbar.js?v=1" defer></script>
 <script src="/assets/ct-captions.js?v=1220c" id="ctcap-js"></script>
 </head>
 <body>
@@ -114,8 +115,6 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
    <button type="button" class="ib" id="hspk" aria-label="Esther explains these buttons"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
    <button type="button" class="ib" id="hphn" aria-label="Call"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
    <button type="button" class="ib" id="hvid" aria-label="Video call"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button>
-   <button type="button" class="ib" id="hmic" aria-label="Voice message"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
-   <button type="button" class="ib" id="hcam" aria-label="Photo or video"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
   </nav>
  </header>
  <button type="button" id="grab" aria-expanded="false" aria-controls="binder" aria-label="Papers and photos" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -124,10 +123,9 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   <main id="talk" aria-live="polite"></main>
   <div class="st" id="say" role="status" hidden></div>
   <footer class="bar">
-   <input id="msg" type="text" placeholder="Message" maxlength="1000" autocomplete="off" aria-label="Message">
+   <button type="button" class="mbc" id="bcam" aria-label="Photo or video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+   <div class="mbx"><textarea id="msg" rows="1" placeholder="Message" maxlength="1000" autocomplete="off" aria-label="Message"></textarea><button type="button" class="mbb mbm" id="voice" aria-label="Voice message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button><button type="button" class="mbb mbs" id="send" aria-label="Send" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
    <button type="button" id="vcancel" hidden>Cancel</button>
-   <button type="button" id="voice" aria-label="Voice message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
-   <button type="button" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
   </footer>
   <div id="scrim" hidden></div>
   <section id="binder" aria-label="Papers and photos">
@@ -282,7 +280,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   var first=true;
  function load(){return Promise.all([api('/api/binder/claim?'+QS),api('/api/binder/story?'+QS)]).then(function(a){
   if(!a[0].ok){if(!D)$('talk').innerHTML='<div class="err">'+(a[0].__s===404?'Link not valid':'Not loaded')+'</div>';return}
-  D=a[0];if(a[1].ok)S=a[1];$('nm').textContent=D.adjuster.name||D.adjuster.first;paintStrip();$('sub').textContent='';(function(){var g=D.green_light,el=$('gl');if(!el)return;if(!g){el.style.display='none';return}el.style.display='inline-block';el.className=g.mode==='breathing'?'br':'';el.title=(g.label||'')+(g.back_label?' · '+g.back_label:'');if(g.mode==='breathing'&&g.back_label)$('sub').textContent=g.label+' · '+g.back_label})();paintAppt();paintTalk();paintTabs();if(isOpen)paintBinder();(function(){var f=D.sophia_float,el=document.getElementById('sfl');if(!f||!f.show){if(el)el.remove();return}if(!el){el=document.createElement('div');el.id='sfl';el.style.cssText='position:fixed;left:12px;bottom:96px;z-index:40;display:flex;align-items:center;gap:8px;background:rgba(17,24,39,.85);color:#fff;border-radius:99px;padding:4px 12px 4px 4px;font:600 13px Inter,system-ui;box-shadow:0 6px 18px rgba(0,0,0,.3)';document.body.appendChild(el)}el.innerHTML='<img src="/assets/sophia-face.jpg" alt="" style="width:34px;height:34px;border-radius:50%"><span>'+esc(f.label||'Sophia is here')+'</span>'})();
+  D=a[0];if(a[1].ok)S=a[1];$('nm').textContent=D.adjuster.name||D.adjuster.first;paintStrip();$('sub').textContent='';(function(){var g=D.green_light,el=$('gl');if(!el)return;if(!g){el.style.display='none';return}el.style.display='inline-block';el.className=g.mode==='breathing'?'br':'';el.title=(g.label||'')+(g.back_label?' · '+g.back_label:'');if(g.mode==='breathing'&&g.back_label)$('sub').textContent=g.label+' · '+g.back_label})();paintAppt();paintTalk();paintTabs();if(isOpen)paintBinder();(function(){var f=D.sophia_float,el=document.getElementById('sfl');if(!f||!f.show){if(el)el.remove();return}if(!el){el=document.createElement('div');el.id='sfl';el.style.cssText='position:fixed;left:12px;bottom:calc(var(--mbh,48px) + 48px);z-index:40;display:flex;align-items:center;gap:8px;background:rgba(17,24,39,.85);color:#fff;border-radius:99px;padding:4px 12px 4px 4px;font:600 13px Inter,system-ui;box-shadow:0 6px 18px rgba(0,0,0,.3)';document.body.appendChild(el)}el.innerHTML='<img src="/assets/sophia-face.jpg" alt="" style="width:34px;height:34px;border-radius:50%"><span>'+esc(f.label||'Sophia is here')+'</span>'})();
   if(first){first=false;try{ctrLoad()}catch(x){}if(Q.get('open')==='1')show(true)}})}
 
 
@@ -295,8 +293,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   $('hphn').setAttribute('aria-label','Call '+(a.first||'your adjuster'));$('hvid').setAttribute('aria-label','Video call with '+(a.first||'your adjuster'))}
  $('hfld').onclick=function(){show(!isOpen)};
  $('hphn').onclick=function(){dial(false)};$('hvid').onclick=function(){dial(true)};
- $('hmic').onclick=function(){record('voice',voice)}; /* the same recorder as the message bar's microphone, reachable while the folder view is open */
- $('hcam').onclick=function(){photo()};
+ $('bcam').onclick=function(){photo()};
  /* Share: the Attention Homeowners card as a sheet, her optional message, then her phone's own share sheet */
  function shareOpen(){if(!D||!D.adjuster||!D.adjuster.slug){status('Not ready. Try again.');return}var fr=$('shfr'),u='/'+encodeURIComponent(D.adjuster.slug)+'/?watch=video&s=share&embed=1&nosh=1';
   if(fr.getAttribute('data-u')!==u){fr.setAttribute('data-u',u);fr.style.visibility='hidden';var n=0,t=setInterval(function(){var ok=false;try{ok=!!fr.contentDocument.querySelector('.cth-wp')}catch(e){}if(ok||++n>40){clearInterval(t);fr.style.visibility='';shNamePush()}},150);fr.src=u}$('shsheet').hidden=false;$('shmsg').value='';$('shfor').value='';$('shmsg').placeholder='Add a caption (optional)';$('shmsg').className='';try{$('shback').focus()}catch(e){}}
@@ -349,7 +346,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  function raw(url,blob,ok){sent(api(url,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:blob}),ok)}
  function story(blob){raw('/api/binder/story/record?'+QS+(shared()?'':'&share=0'),blob,'Story saved.')}
  function voice(blob){var ty=(blob.type||'audio/webm').split(';')[0];sent(api('/api/binder/claim/file?'+QS+'&voice=1&name=voice.'+(/mp4|m4a|aac/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm'),{method:'POST',headers:{'Content-Type':ty},body:blob}),'')}
- function buttons(){var m=rec&&rec.btn;$('mic').classList.toggle('on',m==='mic');$('hmic').classList.toggle('on',m==='voice');$('hmic').setAttribute('aria-label',m==='voice'?'Send':'Voice message');$('mic').setAttribute('aria-label',m==='mic'?'Stop':'Tell your story');$('voice').classList.toggle('on',m==='voice');$('voice').setAttribute('aria-label',m==='voice'?'Send':'Voice message');$('vcancel').hidden=m!=='voice';$('send').hidden=m==='voice'}
+ function buttons(){var m=rec&&rec.btn;$('mic').classList.toggle('on',m==='mic');$('mic').setAttribute('aria-label',m==='mic'?'Stop':'Tell your story');$('voice').classList.toggle('on',m==='voice');$('voice').setAttribute('aria-label',m==='voice'?'Send':'Voice message');$('vcancel').hidden=m!=='voice';$('send').hidden=m==='voice'}
  function record(btn,done){
   if(rec){if(rec.btn===btn&&rec.m)rec.m.stop();return}
   /* phones that cannot record in the page use their own recorder */
@@ -370,7 +367,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  $('vcancel').onclick=function(){if(rec&&rec.m){rec.drop=true;rec.m.stop()}};
 
  function send(){var v=$('msg').value.trim();if(!v)return;$('msg').value='';post('/api/binder/claim/msg',{t:v}).then(function(j){if(!j.ok){$('msg').value=v;tell('say','Not sent. Try again.')}else tell('say','');load()})}
- $('send').onclick=send;$('msg').onkeydown=function(e){if(e.key==='Enter')send()};
+ $('send').onclick=send;$('msg').onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey&&window.matchMedia&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}};
  $('talk').addEventListener('click',function(e){var q=e.target.closest('[data-act]');if(!q)return;if(q.getAttribute('data-act')==='snap')photo();else post('/api/binder/claim/later',{req:+q.closest('[data-r]').getAttribute('data-r')}).then(load)});
  
 
@@ -405,7 +402,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 <script src="/assets/ct-binder-share.js?v=4"></script>
 <script src="/assets/ct-thumbs.js?v=1"></script>
 <script id="cetst-js" src="/assets/ct-esthertoast.js?v=3"></script>
-<script src="/assets/ct-hoesther.js?v=6"></script>
+<script src="/assets/ct-hoesther.js?v=7"></script>
 <style>.ctag{align-self:flex-end;font-size:13px;font-weight:700;opacity:.7;margin:4px 8px 0;text-align:right}</style>
 <style>/* ct-size-law */.hd button,#grab,#tabs button,#kinds button,#push,.rq button,#ctrc button,#ctrb button{height:40px;min-height:40px}#ctrc summary,#ctrb summary{min-height:40px;display:flex;align-items:center}#ctrc input,#ctrb input{height:40px;font-size:16px}a.it,.b a{min-height:40px}audio{height:40px}</style>
 <style>/* ct-scan-320 */#kinds{gap:2px;padding-left:2px;padding-right:2px}#kinds button{flex:1 1 auto;padding:0}</style>

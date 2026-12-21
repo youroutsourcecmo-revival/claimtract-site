@@ -6,9 +6,7 @@
    {"id": "hshr", "label": "Share", "text": "The arrow shares your adjuster with every homeowner you know.", "audio": "/assets/esther/strip-ho-share.mp3"},
    {"id": "hspk", "label": "Esther explains these buttons", "text": "The speaker is me, Esther. I show these words and read them out loud.", "audio": "/assets/esther/strip-ho-speaker.mp3"},
    {"id": "hphn", "label": "Call {name}", "text": "The phone calls your adjuster, or a contractor you picked.", "audio": "/assets/esther/strip-ho-phone.mp3"},
-   {"id": "hvid", "label": "Video call with {name}", "text": "The video camera starts a video call.", "audio": "/assets/esther/strip-ho-video.mp3"},
-   {"id": "hmic", "label": "Voice message", "text": "The microphone sends a voice message. Talk instead of typing.", "audio": "/assets/esther/strip-ho-mic.mp3"},
-   {"id": "hcam", "label": "Photo or video", "text": "The camera takes a photo or video, or picks one you have, and sends it.", "audio": "/assets/esther/strip-ho-camera.mp3"}
+   {"id": "hvid", "label": "Video call with {name}", "text": "The video camera starts a video call.", "audio": "/assets/esther/strip-ho-video.mp3"}
   ]
  }
 }
