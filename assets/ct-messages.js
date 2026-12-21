@@ -65,12 +65,43 @@
   function bcast(id, ent, last, si) { frames().forEach(function (w) { try { if (w.__ctMsg && w.__ctMsg._apply) w.__ctMsg._apply(id, ent, last, si); } catch (e) {} }); }
   function notify(t, txt) { var w = window.top, a = t.name + ' · ' + t.city; try { if (w.__ctNotify) return w.__ctNotify(a, txt, t.id); w.__ct.toast(a, txt); } catch (e) { try { C.toast(a, txt); } catch (_) {} } }
   function scrReply(t) { if (!t.sc || t._rt) return; t._rt = 1; setTimeout(function () { t._rt = 0; var k = t.si || 0, r = k < t.sc.length ? t.sc[k] : ENDR[(k - t.sc.length) % ENDR.length], ent = [['h', r[0]]]; if (r[1]) ent.push(['h', '[photo]', [].concat(r[1])]); bcast(t.id, ent, r[0], k + 1); notify(t, r[0]); }, 3000 + Math.random() * 2500); }
-  function smpList() { var c = JSON.parse(JSON.stringify(SAMPLE)); if (window.ctSample && ctSample.scrub) c = ctSample.scrub(c); return c.map(function (x) { x._s = 1; return x; }); }
+
+  /* Dec 22 (Ezekiel, "sell the dream"): the sample is Cedric a year in, about 600 pages out, every stage busy at once. The same busy list is built in every window (fixed seed), sample only. */
+  var BIG = null;
+  function bigSeed() {
+    if (BIG) return BIG; var a = 20261222; function r() { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+    function pk(x) { return x[Math.floor(r() * x.length)]; }
+    var F = ['Marisol', 'Greg', 'Tanya', 'Wes', 'Priya', 'Carla', 'Devon', 'Lena', 'Marcus', 'Joyce', 'Hector', 'Nina', 'Bryce', 'Alma', 'Terrell', 'Heidi', 'Omar', 'Rosa', 'Kyle', 'Brenda', 'Ivan', 'Tessa', 'Raul', 'Gwen', 'Dale', 'Mia', 'Curtis', 'Yolanda', 'Sam', 'Noreen', 'Andre', 'Paula', 'Victor', 'Lacey', 'Ben', 'Shira', 'Walt', 'Jasmine', 'Eddie', 'Colleen', 'Dana', 'Ruth', 'Pete', 'Luz', 'Hank', 'Opal', 'Ray', 'Tina', 'Lou', 'Vera'],
+      L = ['Alvarez', 'Bennett', 'Carter', 'Delgado', 'Ellis', 'Foster', 'Gibson', 'Hamilton', 'Ingram', 'Jensen', 'Keller', 'Lopez', 'Monroe', 'Nguyen', 'Ortega', 'Patel', 'Quinn', 'Ramirez', 'Sutton', 'Turner', 'Vasquez', 'Whitaker', 'Young', 'Baldwin', 'Cruz', 'Dawson', 'Fisher', 'Garrett', 'Hudson', 'Jordan', 'Kim', 'Lowe', 'Mills', 'Nash', 'Pruitt', 'Reyes', 'Shaw', 'Tran', 'Wells', 'Yates'],
+      C = ['Orlando', 'Winter Park', 'Kissimmee', 'Sanford', 'Lake Mary', 'Oviedo', 'Apopka', 'Clermont', 'Jacksonville', 'Orange Park', 'Ponte Vedra', 'St. Augustine', 'Tampa', 'Brandon', 'Largo', 'Naples', 'Fort Myers', 'Cape Coral', 'Pensacola', 'Gainesville', 'Ocala', 'Daytona Beach', 'Melbourne', 'Boca Raton', 'Hollywood', 'Sarasota', 'Mandarin', 'Fleming Island'],
+      TP = ['A tree limb came down on the roof and now there is a gap near the chimney.', 'My dishwasher hose let go and the kitchen floor is soaked.', 'A pipe burst under the bathroom sink and water ran into the closet.', 'The air handler in the hall closet leaked and the ceiling below it is stained.', 'Hail hit our roof Tuesday. A roofer says there are dents all over it.', 'The washer hose let go and the laundry room floor feels soft.', 'A brown stain showed up on the living room ceiling and it keeps getting bigger.', 'The water heater leaked into the garage overnight.'],
+      SRCS = ['s1', 's1', 's1', 's1', 'wb', 'wb', 'door', 'door', 's2', 's2', 'mc', 's3'],
+      CL = ['Inspection set for Thursday at 10.', 'Claim filed with the carrier.', 'Estimate came in.', 'Check received. Thank you.', 'Waiting on the carrier.', 'Referred a neighbor.', 'Supplement sent.', 'Letter of representation signed.', 'Inspection done. Photos are in.'],
+      out = [], used = {}, n = 0;
+    function mk(kind, stage) {
+      var nm, g = 0; do { nm = pk(F) + ' ' + pk(L); } while (used[nm] && g++ < 20); used[nm] = 1; var f = nm.split(' ')[0], c = pk(C), tp = pk(TP), src = pk(SRCS), id = 'G' + (++n);
+      var t = { id: id, name: nm, city: c, addr: (100 + Math.floor(r() * 9000)) + ' ' + pk(['Oak St', 'Palm Dr', 'Lakeview Rd', 'Cypress Ln', 'Maple Ave', 'Heron Way']) + ', ' + c + ', FL', src: src, kind: kind, unread: 0, live: 0, nw: 0, last: tp, msgs: [['n', src === 's1' || src === 's2' || src === 's3' ? 'Started from a share.' : src === 'wb' ? 'Started on your website.' : 'Direct marketing piece scanned in ' + c + '.'], ['h', tp]], at: 'Now' };
+      if (kind === 'lead' && stage) { t._stg = stage; t.live = (stage === 'read' || stage === 'type' || stage === 'photo') ? 1 : 0; t.unread = stage === 'name' || stage === 'human' ? (r() < .6 ? 1 : 0) : 1; }
+      return t;
+    }
+    var live = [], mix = [], i, t;
+    var LS = ['photo', 'read', 'photo', 'type', 'read', 'photo', 'read', 'type', 'photo', 'read', 'photo', 'read', 'type', 'photo', 'read', 'photo', 'read', 'read', 'type', 'photo', 'read', 'photo', 'read', 'photo', 'read', 'type', 'read'];
+    for (i = 0; i < LS.length; i++) { t = mk('lead', LS[i]); t.at = i < 6 ? 'Now' : (i + 1) + 'm'; t.last = LS[i] === 'read' ? t.name.split(' ')[0] + ' is reading an article on your site.' : LS[i] === 'photo' ? 'Sent 2 photos.' : t.last; if (LS[i] === 'photo') t.msgs.push(['h', '[photo]', thumbsOf(t)]); live.push(t); }
+    var days = ['9:12 AM', '8:40 AM', '7:55 AM', 'Yesterday', 'Yesterday', 'Mon', 'Mon', 'Sun', 'Sat', 'Fri', 'Fri', 'Thu', 'Wed', 'Wed', 'Tue', 'Dec 14', 'Dec 13', 'Dec 12', 'Dec 10', 'Dec 9', 'Dec 8', 'Dec 6', 'Dec 5', 'Dec 3'];
+    for (i = 0; i < 74; i++) {
+      var cl = i % 2 === 1, d = days[Math.min(days.length - 1, Math.floor(i / 3.1))];
+      if (cl) { t = mk('client'); t.last = pk(CL); t.at = d; t._stg = 'sched'; t.ap = 'Thursday, 10 AM'; t.msgs.push(['n', 'Appointment set · Thursday · 10 AM'], ['c', t.last]); t.bin = { claim: pk(['Water, kitchen', 'Roof, wind', 'Hail', 'Water, ceiling', 'Wind and water']), carrier: pk(['Citizens', 'Universal', 'Heritage', 'State Farm', 'Progressive']), no: 'CL-' + (1000 + Math.floor(r() * 8999)), steps: [['Appointment set', 1], ['Letter of representation signed', 1], ['Claim opened with the carrier', 1]], calls: [], docs: [] }; }
+      else { var sg = r() < .5 ? 'name' : 'human'; t = mk('lead', sg); t.at = d; t.last = t.name.split(' ')[0] + (sg === 'name' ? ' gave a name and number.' : ' asked for a human.'); }
+      mix.push(t);
+    }
+    out = { live: live, mix: mix }; return (BIG = out);
+  }
+  function smpList() { var B = bigSeed(), c = JSON.parse(JSON.stringify(B.live.concat(SAMPLE, B.mix))); if (window.ctSample && ctSample.scrub) c = ctSample.scrub(c); return c.map(function (x) { x._s = 1; return x; }); }
   function raw(m, u, b) { var h = { 'X-CT-App': '1' }; if (b) h['Content-Type'] = 'application/json'; return fetch(u, { method: m, credentials: 'include', headers: h, body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j = j || {}; j._s = r.status; return j; }); }); }
   /* Dec 11: the wrench's Sample data switch (index.html smpOn); Off = no sample conversations, also in the demo */
   function smpOK() { try { return !window.ctSmpOn || !!window.ctSmpOn(); } catch (e) { return true; } }
   window.addEventListener('ct-samples', function () { if (loading) return; list = null; open = null; if (!real()) list = smpOK() ? SAMPLE : []; try { bPaint(); } catch (e) {} });
-  var list = null, loading = false, filt = 'all', q = '', open = null, pro = true, note = '';
+  var lim0 = 60, list = null, loading = false, filt = 'all', q = '', open = null, pro = true, note = '';
   function load() {
     if (!real()) { list = smpOK() ? SAMPLE : []; return; }
     if (loading || list) return; loading = true;
@@ -83,15 +114,16 @@
     if (q) { var k = q.toLowerCase(); L = L.filter(function (t) { return (t.name + ' ' + t.city + ' ' + t.last + ' ' + (t.msgs || []).map(function (m) { return m[1]; }).join(' ')).toLowerCase().indexOf(k) >= 0; }); }
     return L;
   }
+  function moreRow(n) { return '<div class="msi" data-msmore="1" role="button" tabindex="0" style="min-height:44px;justify-content:center;align-items:center;font:700 14px Inter,system-ui">See more &middot; ' + n + ' more</div>'; }
   function view() {
     load();
     var all = list || [], live = all.filter(function (t) { return t.live && !(t._s && real()); });
-    var smx = !real(), nL = all.filter(function (t) { return t.kind === 'lead' && t.live; }).length, nP = all.filter(function (t) { return t.kind === 'lead' && (smx ? !t.live : t.unread); }).length + (window.ctLiveTab && window.ctLiveTab.proCount ? window.ctLiveTab.proCount() : 0), nC = all.filter(function (t) { return t.kind === 'client' && (smx || t.unread); }).length;
+    var smx = !real(); var lim = smx ? lim0 : 9999; var nL = all.filter(function (t) { return t.kind === 'lead' && t.live; }).length, nP = all.filter(function (t) { return t.kind === 'lead' && (smx ? !t.live : t.unread); }).length + (window.ctLiveTab && window.ctLiveTab.proCount ? window.ctLiveTab.proCount() : 0), nC = all.filter(function (t) { return t.kind === 'client' && (smx || t.unread); }).length;
     var h = '<div class="msq"><input id="msq" type="search" placeholder="Search names and words" value="' + esc(q) + '" autocomplete="off"></div>';
     h += '<div class="seg msf">' + [['all', 'All' + (smx && all.length ? ' <em class="g">' + all.length + '</em>' : '')], ['live', 'Live now' + (smx ? (nL ? ' <em class="g">' + nL + '</em>' : '') : (window.ctLiveTab && window.ctLiveTab.count() ? ' <em class="g">' + window.ctLiveTab.count() + '</em>' : ''))], ['people', 'Prospects' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]].map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
     /* Dec 11: live conversations live here, in the Live now tab (ct-livetab.js). The old Live chat screen is gone. */
     /* Dec 22 (Ezekiel): in the sample, Live now lists the same people, with the same rows, as the Front Desk and Home. One list, one count. */
-    if (filt === 'live' && smx && pro && !(window.ctLiveTab && window.ctLiveTab.openId && window.ctLiveTab.openId())) { var LR = all.filter(function (t) { return t.kind === 'lead' && t.live; }).filter(function (t) { return !q || (t.name + ' ' + t.city + ' ' + t.last).toLowerCase().indexOf(q.toLowerCase()) >= 0; }); if (tf) LR = LR.filter(hasTag); return h + filterRow() + (LR.length ? '<div class="card msr">' + LR.map(function (t) { return rowH(t, t.id === window.__ctTypId); }).join('') + '</div>' : '<p class="mse">' + (q ? 'Nothing matches "' + esc(q) + '".' : 'Nobody on your site this minute. The next visitor shows here.') + '</p>') + '<p class="ltn">Sample. These visitors are on your page or talking with Esther right now. When one gives a name or number, they move to Prospects. Same people as on your Home card. Tap one to open the conversation.</p>'; }
+    if (filt === 'live' && smx && pro && !(window.ctLiveTab && window.ctLiveTab.openId && window.ctLiveTab.openId())) { var LR = all.filter(function (t) { return t.kind === 'lead' && t.live; }).filter(function (t) { return !q || (t.name + ' ' + t.city + ' ' + t.last).toLowerCase().indexOf(q.toLowerCase()) >= 0; }); if (tf) LR = LR.filter(hasTag); return h + filterRow() + (LR.length ? '<div class="card msr">' + LR.slice(0, lim).map(function (t) { return rowH(t, t.id === window.__ctTypId); }).join('') + (LR.length > lim ? moreRow(LR.length - lim) : '') + '</div>' : '<p class="mse">' + (q ? 'Nothing matches "' + esc(q) + '".' : 'Nobody on your site this minute. The next visitor shows here.') + '</p>') + '<p class="ltn">Sample. These visitors are on your page or talking with Esther right now. When one gives a name or number, they move to Prospects. Same people as on your Home card. Tap one to open the conversation.</p>'; }
     if (filt === 'live' && window.ctLiveTab) return h + window.ctLiveTab.html();
     h += filterRow();
     var R = rows();
@@ -100,7 +132,7 @@
     if (list === null) h += '<p class="mse">Loading...</p>';
     else if (tf && real() && !tfIds && (list || []).some(function (t) { return !t._s; })) h += '<p class="mse">Finding everyone tagged ' + esc(tf) + '...</p>';
     else if (!R.length) h += '<p class="mse">' + (tf ? 'Nobody here is tagged ' + esc(tf) + (filt !== 'all' || q ? ' with this filter' : '') + '.' : q ? 'Nothing matches "' + esc(q) + '".' : filt === 'clients' ? 'Set an appointment inside any conversation and that person shows here, with a claim binder.' : 'When a homeowner talks to your assistant, the conversation lands here.') + '</p>';
-    else h += (R.some(function (t) { return t._s; }) && window.ctSample ? ctSample.what() : '') + '<div class="card msr">' + R.map(function (t) { return rowH(t, t.id === window.__ctTypId); }).join('') + '</div>';
+    else h += (R.some(function (t) { return t._s; }) && window.ctSample ? ctSample.what() : '') + '<div class="card msr">' + R.slice(0, lim).map(function (t) { return rowH(t, t.id === window.__ctTypId); }).join('') + (R.length > lim ? moreRow(R.length - lim) : '') + '</div>';
     return h;
   }
   var PG = [['Pillar', 'Public Adjuster vs. Insurance Adjuster: Who Works for You on Your Claim?', '/cedric-moore/'],['Answer', 'Why Is My First Insurance Check Smaller Than My Estimate?', '/cedric-moore/first-check-smaller/'],['Answer', 'Should I Cash My Insurance Check If It Is Too Low?', '/cedric-moore/cash-the-check/'],['Answer', 'What To Do When the Adjuster Only Looked at Part of the Damage', '/cedric-moore/adjuster-only-roof/'],['Answer', 'My Claim Was Denied for Wear and Tear. Now What?', '/cedric-moore/wear-and-tear-denial/'],['Answer', 'How Much Does a Public Adjuster Cost in Florida?', '/cedric-moore/public-adjuster-cost-florida/'],['Answer', 'Will My Insurance Company Drop Me If I Hire a Public Adjuster?', '/cedric-moore/will-insurer-drop-me/'],['Answer', 'Should I Make Repairs Before the Insurance Adjuster Comes?', '/cedric-moore/repairs-before-adjuster/'],['Answer', 'What Is Recoverable Depreciation and How Do I Get It Back?', '/cedric-moore/recoverable-depreciation/'],['Answer', 'Can My Roofer or Contractor Handle My Insurance Claim?', '/cedric-moore/roofer-handle-claim/'],['Answer', 'How Long Do I Have to File or Reopen a Claim in Florida?', '/cedric-moore/claim-deadlines-florida/'],['Answer', 'What Does a Reservation of Rights Letter Mean?', '/cedric-moore/reservation-of-rights-letter/'],['Answer', 'My Insurance Claim Is Taking Forever. What Can I Do?', '/cedric-moore/claim-taking-too-long/']];
@@ -357,7 +389,7 @@
   }
   /* Dec 11: tells a page that shows the app inside it (the client hand-off viewer, /scratch/handoff/) that this person just moved to Clients. Nothing else listens. */
   function movedHook(x) { var d = { id: x.id, name: x.name }; try { window.dispatchEvent(new CustomEvent('ct:moved-to-client', { detail: d })); } catch (e) {} try { if (window.parent !== window) window.parent.postMessage({ ct: 'moved-to-client', id: d.id, name: d.name }, location.origin); } catch (e) {} }
-  function paintHome() { try { var els = document.querySelectorAll('[data-hmfd]'); if (!els.length || real()) return; var h = view().replace('id="msq"', 'id="hmq"'); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; var a = document.activeElement, keep = a && a.id === 'hmq' && els[i].contains(a), pos = keep ? a.selectionStart : 0; els[i].__sig = h; els[i].innerHTML = h; if (keep) { var n = els[i].querySelector('#hmq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } } var ns = document.querySelectorAll('[data-lcn]'), N = (list || []).length; for (var k = 0; k < ns.length; k++) ns[k].textContent = N; } catch (e) {} }
+  function paintHome() { try { var els = document.querySelectorAll('[data-hmfd]'); if (!els.length || real()) return; var h = view().replace('id="msq"', 'id="hmq"'); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; var a = document.activeElement, keep = a && a.id === 'hmq' && els[i].contains(a), pos = keep ? a.selectionStart : 0; els[i].__sig = h; els[i].innerHTML = h; if (keep) { var n = els[i].querySelector('#hmq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } } var ns = document.querySelectorAll('[data-lcn]'), N = real() ? (list || []).length : (list || []).filter(function (t) { return t.kind === 'lead' && t.live; }).length; for (var k = 0; k < ns.length; k++) ns[k].textContent = N; } catch (e) {} }
   function refresh() { paintHome(); var el = (C.cur && document.querySelector('.view[data-v="' + C.cur() + '"] #tnpv')) || document.getElementById('tnpv'); if (!el || !C.cur) return; if (C.cur() === 'messages') el.innerHTML = view(); else if (C.cur() === 'thread') { el.innerHTML = tviewS(); var c = el.querySelector('.mtc'); if (c) { c.scrollTop = c.scrollHeight; var pb = estB === 'chat' && c.querySelector('.ctbec.pul'); if (pb) estInView(pb.closest('.mtn') || pb); } estMount(el); } }
 
   /* Messages tab badge (Ezekiel Dec 9): a count of unread homeowner conversations on the Messages icon, on every screen. */
@@ -552,7 +584,8 @@
     /* Ezekiel Dec 9: first tap on a crowned call button (phone or video) plays floating ToonBee Esther explaining the Pro calls, once */
     var cx = e.target.closest && e.target.closest('[data-mscall],[data-mbt="meet"]');
     if (cx && !callsSeen()) { e.stopPropagation(); e.preventDefault(); callsExplain(); return; }
-    var t = e.target.closest && e.target.closest('[data-mbes],[data-msf],[data-msopen],[data-msappt],[data-mssend],[data-mbo],[data-mbx],[data-mscall],[data-mbt],[data-mbvn],[data-mbfwd],[data-mbtab],[data-mbpr],[data-mbdial],[data-mbdoc],[data-mdvx],[data-mdva],[data-mbjump],[data-mbex],[data-mpick],[data-mpdone],[data-msloc],[data-masel],[data-maact],[data-mah],[data-maback],[data-rq]'); if (!t) return;
+    var t = e.target.closest && e.target.closest('[data-mbes],[data-msf],[data-msmore],[data-msopen],[data-msappt],[data-mssend],[data-mbo],[data-mbx],[data-mscall],[data-mbt],[data-mbvn],[data-mbfwd],[data-mbtab],[data-mbpr],[data-mbdial],[data-mbdoc],[data-mdvx],[data-mdva],[data-mbjump],[data-mbex],[data-mpick],[data-mpdone],[data-msloc],[data-masel],[data-maact],[data-mah],[data-maback],[data-rq]'); if (!t) return;
+    if (t.dataset.msmore) { e.stopPropagation(); e.preventDefault(); lim0 += 60; return refresh(); }
     if (t.dataset.rq) { e.stopPropagation(); e.preventDefault(); return window.ctReq && window.ctReq.act(t, curT(), refresh); }
     if (t.dataset.masel) { e.stopPropagation(); aSel = +t.dataset.masel; var tA = curT(), aA = tA && tA.arts && tA.arts[aSel]; if (aA && aA[5] && artTab()) { window.ctArts.open(aA[5]); return refresh(); } aRead = aSel; aOpen = 2; return refresh(); }
     if (t.dataset.maback) { e.stopPropagation(); aRead = -1; return refresh(); }
@@ -703,14 +736,14 @@
     if (vis && leaving) setTimeout(apply, 650); else apply(); return true;
   }
   function pickMove() {
-    if (real() || !list) return null; var now = Date.now(), C = {}, by = {}, live = [];
+    if (real() || !list) return null; var now = Date.now(), C = {}, by = {}, live = [], tgt = 0;
     STORD.forEach(function (k) { C[k] = 0; by[k] = []; });
     list.forEach(function (t) { var g = stg(t); if (!g) return; if (!t._b) t._b = now; if (g === 'sched' && t.kind !== 'client') return; C[g]++; by[g].push(t); if (t.kind === 'lead' && t.live) live.push(t); });
-    function oldest(g) { var a = by[g]; return a.length ? a[a.length - 1] : null; }
     function mv(t, to) { return t ? { id: t.id, to: to } : null; }
     /* never let Live now pile up */
-    if (live.length > 5) { var o = live[live.length - 1]; return mv(o, 'name'); }
+    if (live.length > (tgt = 26 + Math.floor(Math.random() * 7))) { var o = live[live.length - 1]; return mv(o, 'name'); }
     var m = null;
+    function oldest(g) { var a = by[g].slice(0, 8); return a.length ? a[Math.floor(Math.random() * a.length)] : null; }
     if (!C.sched && by.human.length) m = mv(oldest('human'), 'sched');
     else if (!C.human && by.name.length) m = mv(oldest('name'), 'human');
     else if (!C.name && C.photo > 1) m = mv(oldest('photo'), 'name');
@@ -730,7 +763,7 @@
     homeView: function () { return view().replace('id="msq"', 'id="hmq"'); },
     paintHome: paintHome,
     homeRows: function (n, tyId) { load(); var L = list || [], h = L.slice(0, n).map(function (t) { return rowH(t, t.id === tyId).replace('class="msi"', 'class="msi" role="button" tabindex="0"'); }).join(''); return '<div class="msr ctlc-m">' + h + (L.length > n ? '<div class="msi ctlc-all" role="button" tabindex="0">See all ' + L.length + ' &rsaquo;</div>' : '') + '</div>'; },
-    homeCount: function () { load(); return (list || []).length; },
+    homeCount: function () { load(); return real() ? (list || []).length : (list || []).filter(function (t) { return t.kind === 'lead' && t.live; }).length; },
     rowHtml: function (id, ty) { var t = SAMPLE.filter(function (y) { return y.id === id; })[0]; return t ? rowH(t, ty) : ''; },
     addSample: function (t, cap) { if (real() || !smpOK() || !t) return false; var arrs = SAMPLE.filter(function (y) { return y.arr; }); while (arrs.length >= (cap || 25)) { var old = arrs.shift(), ix = SAMPLE.indexOf(old); if (ix >= 0) SAMPLE.splice(ix, 1); if (list && list !== SAMPLE) { var jx = list.indexOf(old); if (jx >= 0) list.splice(jx, 1); } } var at = 0; SAMPLE.splice(at, 0, t); if (list && list !== SAMPLE && list.indexOf(t) < 0) list.unshift(t); try { bPaint(); } catch (e) {} return true; },
     /* Dec 21: the back office 'other side' phones read the open person through these two (ct-otherside.js) */

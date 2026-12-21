@@ -53,7 +53,7 @@
     for(var k=0;k<g.pg.length;k++){var p=g.pg[k];p.classList.toggle('on',m>=+p.getAttribute('data-m')-0.05)}
     var vw=m>=12?100:views(m);odoSet(el.querySelector('[data-odo="v"]'),vw);odoSet(el.querySelector('[data-odo="y"]'),m>=12?36500:vw*365);
     var a=el.querySelector('[data-sb="a"]'),mo=el.querySelector('[data-sb="m"]'),mu=el.querySelector('[data-sb="mu"]'),mr=Math.max(1,Math.floor(m+1e-6));
-    if(a)a.textContent=Math.round(m>=12?590:pages(m));if(mo)mo.textContent=mr;if(mu)mu.textContent=mr===1?'month':'months'}
+    if(a)a.textContent=m>=12?'About 600':Math.round(pages(m));if(mo)mo.textContent=mr;if(mu)mu.textContent=mr===1?'month':'months'}
 
   /* Seen = on screen and not under the intro video (the genie layer lets taps through, so it is checked by name), a sheet or the splash */
   function seen(el){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||document.hidden||document.getElementById('sgx'))return false;var x=r.left+r.width/2,ys=[r.top+r.height*.35,r.top+r.height*.7];
