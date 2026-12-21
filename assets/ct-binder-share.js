@@ -23,6 +23,14 @@
     var ok = nav.clipboard && nav.clipboard.writeText ? nav.clipboard.writeText(line) : Promise.reject(new Error('no clipboard'));
     return { done: ok.then(function () { return 'copy'; }, function () { try { var t = document.createElement('textarea'); t.value = line; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); return 'copy'; } catch (e) { throw e; } }) };
   }
-  var api = { shareData: shareData, share: share };
+  /* the own-contractor Send icon: her phone's share sheet with the contractor card link only. TODO(Atlas): serve /<slug>/contractor/ (the contractor's own card). */
+  function shareContractor(nav, loc, slug) {
+    if (!/^[a-z0-9][a-z0-9-]*$/i.test(String(slug || ''))) return null;
+    var d = { url: String(loc.origin).replace(/\/+$/, '') + '/' + slug + '/contractor/' };
+    if (nav.share) return { done: nav.share(d).then(function () { return 'sheet'; }) };
+    var ok = nav.clipboard && nav.clipboard.writeText ? nav.clipboard.writeText(d.url) : Promise.reject(new Error('no clipboard'));
+    return { done: ok.then(function () { return 'copy'; }) };
+  }
+  var api = { shareData: shareData, share: share, shareContractor: shareContractor };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CTBinderShare = api;
 })(this);
