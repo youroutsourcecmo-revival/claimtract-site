@@ -738,14 +738,14 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 /* Version label tap (Ezekiel 11/29): what's in this edition and what Sophia is trained on; Esther's explainer video goes on top when rendered */
 function verOpen(){var o=document.createElement('div');o.className='ssh';
  o.innerHTML='<div class="b"><i class="g"></i><button class="ssx" aria-label="Close">&times;</button><b class="t">FL PA Edition v2.0</b>'+
- '<p>Built for Florida public adjusters. Here is what this edition gives you, and what Sophia knows.</p>'+
+ '<p>Built for Florida public adjusters. Here is what this edition gives you, and what Esther knows.</p>'+
  '<div class="lab"><div><b>In this version</b><small>Your visibility system, 94 tools, marketing codes with your QR code, messages that carry your face and verified license, the count strip, and the Founders Lab.</small></div>'+
- '<div><b>What Sophia is trained on</b><small>The Florida PA corpus, plus everything in ClaimTract. It keeps growing: when more than one adjuster runs into the same thing, it becomes part of what Sophia knows. Ask her how to use any tool, what to upload from a claim, or what a letter from the carrier is asking for.</small></div>'+
+ '<div><b>What Esther is trained on</b><small>The Florida PA corpus, plus everything in ClaimTract. It keeps growing: when more than one adjuster runs into the same thing, it becomes part of what Esther knows. Ask her how to use any tool, what to upload from a claim, or what a letter from the carrier is asking for.</small></div>'+
  '<div><b>Next editions</b><small>Texas PA Edition, trained on the Texas corpus. Then California.</small></div></div>'+
- '<button class="go" data-vergo="sophia">Ask Sophia something</button></div>';
+ '<button class="go" data-vergo="esther">Ask Esther something</button></div>';
  (document.getElementById('app')||document.body).appendChild(o);requestAnimationFrame(function(){o.classList.add('in')});
  function cl(){o.classList.remove('in');setTimeout(function(){o.remove()},250)}
- o.addEventListener('click',function(e){if(e.target===o)return cl();if(e.target.closest('[data-vergo]')){cl();setTimeout(function(){var tb=document.querySelector('[data-tab="sophia"]');tb&&tb.click()},260)}});
+ o.addEventListener('click',function(e){if(e.target===o)return cl();if(e.target.closest('[data-vergo]')){cl();setTimeout(function(){var eb=document.getElementById('esb'),ec=document.getElementById('esc');if(eb&&(!ec||ec.hidden))eb.click();else if(!eb){var tb=document.querySelector('[data-tab="sophia"]');tb&&tb.click()}},260)}});
  try{track('version_open',{})}catch(_){}}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ver]');if(!t)return;e.stopPropagation();verOpen()},true);
 /* Founder clip (Ezekiel 11/29): green-screen Ezekiel lower-left on the Pro sheets and the Lab sheet, a gold "Meet Sophia" button under his feet
