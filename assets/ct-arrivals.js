@@ -116,13 +116,8 @@
   };
 
   /* ---------- the clock ---------- */
-  function paused() {
-    if (document.hidden) return true;
-    if (document.querySelector('.ssh.in,.avsh.in,.cvo,#ctlf,#qm.on,#sx.on,#sx.show')) return true;
-    var d = document.querySelector('#deskx .dke.dkopen'); if (d) { var r = d.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && getComputedStyle(d).display !== 'none') return true; }
-    var g = document.querySelector('.gb [data-g="skip"]'); if (g) { var q = g.getBoundingClientRect(); if (q.width > 0) return true; }
-    return false;
-  }
+  function paused() { return false; } /* Dec 21: arrivals never wait for a window, thread, sheet, tour or hidden tab; Sample data On means one every 40 to 60 seconds */
+
   function arrive() {
     var p = build(); bump(p);
     st.hist.push(p);
