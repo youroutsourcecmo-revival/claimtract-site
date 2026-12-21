@@ -109,9 +109,9 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 #shsheet .shh b{font-size:16px}
 #shsheet .ib{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:40px;background:none;border:0;border-radius:0;color:#7FF0DC;padding:0}
 #shfr{flex:1;min-height:0;width:100%;border:0;background:#0E141B}
-#shsheet .shb{flex:none;display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(18,20,23,.96);border-top:1px solid rgba(255,255,255,.16)}
+#shsheet .shb{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(18,20,23,.96);border-top:1px solid rgba(255,255,255,.16)}
 #shsheet .shb input{flex:1;min-width:0;height:40px;border:1px solid rgba(255,255,255,.32);border-radius:20px;padding:0 14px;font:inherit;font-size:16px;background:rgba(255,255,255,.1);color:#F2F5F7}
-#shsheet .shb input::placeholder{color:#B8C2CC}
+#shsheet .shb #shfor{flex:1 1 100%}#shsheet .shb input::placeholder{color:#B8C2CC}
 #shsheet .shb button{flex:none;height:40px;min-width:72px;border-radius:20px;background:#0F766E;border:0;color:#fff;font-size:15px}
 #bx{position:absolute;top:0;right:0;z-index:4;width:44px;height:40px;display:grid;place-items:center;padding:0;background:none;border:0;border-radius:0;color:#0F766E}#binder #tabs{padding-right:44px}#binder .fx{margin-right:40px}
 </style>
@@ -157,7 +157,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  <div id="shsheet" role="dialog" aria-label="Share" hidden>
   <div class="shh"><button type="button" class="ib" id="shback" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><b>Share</b></div>
   <iframe id="shfr" title="What your friends will see" allow="autoplay;clipboard-write;web-share"></iframe>
-  <form class="shb" id="shform"><input id="shmsg" type="text" maxlength="300" placeholder="Add a caption (optional)" autocomplete="off" aria-label="Your caption, optional"><button type="submit" id="shgo">Share</button></form>
+  <form class="shb" id="shform"><input id="shfor" type="text" maxlength="20" placeholder="Who is it for?" autocomplete="off" autocapitalize="words" aria-label="First name of who it is for, optional"><input id="shmsg" type="text" maxlength="300" placeholder="Add a caption (optional)" autocomplete="off" aria-label="Your caption, optional"><button type="submit" id="shgo">Share</button></form>
  </div>
 </div>
 <script>
@@ -311,10 +311,13 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  $('hcam').onclick=function(){photo()};
  /* Share: the Attention Homeowners card as a sheet, her optional message, then her phone's own share sheet */
  function shareOpen(){if(!D||!D.adjuster||!D.adjuster.slug){status('Not ready. Try again.');return}var fr=$('shfr'),u='/'+encodeURIComponent(D.adjuster.slug)+'/?watch=video&s=share&embed=1&nosh=1';
-  if(fr.getAttribute('data-u')!==u){fr.setAttribute('data-u',u);fr.src=u}$('shsheet').hidden=false;$('shmsg').value='';try{$('shback').focus()}catch(e){}}
+  if(fr.getAttribute('data-u')!==u){fr.setAttribute('data-u',u);fr.src=u}$('shsheet').hidden=false;$('shmsg').value='';$('shfor').value='';try{$('shback').focus()}catch(e){}}
  function shareClose(){$('shsheet').hidden=true;var fr=$('shfr');fr.removeAttribute('data-u');fr.src='about:blank'}
  $('hshr').onclick=shareOpen;$('shback').onclick=shareClose;
  $('shsheet').addEventListener('keydown',function(e){if(e.key==='Escape')shareClose()});
+ /* Her "Who is it for?" is kept as a clean first name (letters, 20 max, capitalized). Today nothing extra goes out with it: the name needs the per-share short link the server will provide. */
+ $('shfor').oninput=function(){this.value=this.value.replace(/[^A-Za-z]/g,'').slice(0,20)};
+ function shFor(){var n=$('shfor').value.replace(/[^A-Za-z]/g,'').slice(0,20);return n?n.charAt(0).toUpperCase()+n.slice(1).toLowerCase():''}
  $('shform').onsubmit=function(e){e.preventDefault();var m=$('shmsg').value.trim(),r=window.CTBinderShare&&window.CTBinderShare.share(navigator,location,D.adjuster.slug,m);
   if(!r){status('Not ready. Try again.');return}
   r.done.then(function(how){shareClose();if(how==='copy')status('Link copied.')}).catch(function(err){if(err&&err.name==='AbortError')return;var u=window.CTBinderShare.shareData(location.origin,D.adjuster.slug,m),line=u.text?u.text+'\n'+u.url:u.url;try{navigator.clipboard.writeText(line).then(function(){shareClose();status('Link copied.')},function(){status('Not shared. Try again.')})}catch(x){status('Not shared. Try again.')}})};

@@ -1,13 +1,13 @@
 /* The share button in the homeowner's header (Dec 21, wired in /binder/).
-   Link: the adjuster's page in its pass-along form (?watch=video&s=share), which assets/ct-home.js opens with the
-   Attention Homeowners card first. The link goes out with her own message only, never words from us.
+   Link: the adjuster's clean card address (/<slug>/card/, no tail). Its preview tags draw the card in messages; opened in a
+   browser it sends the person to the adjuster's page with the Attention Homeowners card first (s=share recorded). The link goes out with her own message only, never words from us.
    share(nav, loc, slug, msg) -> { done: Promise } or null. done resolves 'sheet' (her phone's share sheet was used),
    'copy' (a phone without one: the link, with her message, was copied) and rejects when she closes the sheet. */
 (function (root) {
   'use strict';
   function shareData(origin, slug, msg) {
     if (!/^[a-z0-9][a-z0-9-]*$/i.test(String(slug || ''))) return null;
-    var url = String(origin).replace(/\/+$/, '') + '/' + slug + '?watch=video&s=share';
+    var url = String(origin).replace(/\/+$/, '') + '/' + slug + '/card/';
     msg = String(msg || '').trim().slice(0, 300);
     var d = { url: url };
     if (msg) d.text = msg;
