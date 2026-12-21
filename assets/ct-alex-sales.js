@@ -145,6 +145,14 @@ function open(seed){
 }
 function close(){wrap.classList.remove("op");document.documentElement.classList.remove("alx-open")}
 window.ctAlexOpen=open;
+/* After the sample Esther chat: open the real Alex and tell her what just happened so she does not re-ask. */
+window.ctAlexHandoff=function(tr){
+ open();
+ if(busy)return;
+ var lines=(tr||[]).map(function(t){return(t[0]==="h"?"Visitor: ":"Esther: ")+t[1]}).join("\n");
+ var msg="[Hand-off, not typed by the visitor] The visitor is an adjuster who just played the ClaimTract demo: they acted as a homeowner chatting with Esther, the adjuster's chief of staff inside the product. You are Alex, the front desk, and you take over the conversation with this adjuster now. Esther is what they get inside the product; you are the person who talks with them here. Do not re-ask anything they already answered. Greet them in one or two short sentences, say you saw the demo, and ask what they want to know. What was said in the demo:\n"+lines;
+ ask(msg,{handoff:"sample-chat-end"});
+};
 tab.addEventListener("click",function(){open()});
 bd.addEventListener("click",close);
 x.addEventListener("click",close);
@@ -158,8 +166,13 @@ var busy=false;
 function go(){
  var msg=input.value.trim();if(!msg||busy)return;
  bubble("user",msg);input.value="";input.style.height="auto";
+ ask(msg,null);
+}
+/* Real Alex, same endpoint. hidden = text sent to her that the visitor did not type (the demo hand-off). */
+function ask(msg,extra){
  busy=true;send.disabled=true;dotsOn();
  var body={session:sid(),message:msg,page:currentPage()};
+ if(extra)for(var xk in extra)body[xk]=extra[xk];
  var dq=openDrawerQuestion();if(dq)body.drawer=dq;
  var k=known();if(k)body.known=k;
  fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})

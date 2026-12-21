@@ -84,6 +84,7 @@ function autoOn(k){if(st.autoStep<0)return;if(k===1&&st.autoStep===0){st.autoSte
  else if(k===4&&st.autoStep===3){st.autoStep=4;autoOp('tap','',3800)}}
 function reset(){try{localStorage.removeItem("ct_attn_seen")}catch(e){}try{sessionStorage.removeItem("ct_attn_seen")}catch(e){}st.autoStep=0;st.exp=0;(st.at||[]).forEach(clearTimeout);st.at=[];st.timers.forEach(clearTimeout);st.timers=[];st.n=0;st.arr=0;st.idx=-1;st.buf=[];st.label='';st.mk=0;nl.innerHTML='<p class="fl-wt" id="flW">Waiting for someone to watch your video.</p>';relock();loadedA=false;fc.src='about:blank';fa.src='about:blank';load()}
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.ctflow)return;var m=e.data;
+ if(m.ctflow==='sampleend'){alexToast(m.tr)}
  if(m.ctflow==='play'){adv(0)}
  if(m.ctflow==='play'&&st.n<1){st.n=1;notify('Someone is watching','Your Attention Homeowner video is playing.','',null,function(){openLive(-1)},'watch')}
  if((m.ctflow==='time')||(m.ctflow==='chat'&&m.role==='h')){if(st.exp>0)st.exp--;else if(st.autoStep>0)autoStop()}
@@ -154,4 +155,17 @@ function imagine(){try{if(sessionStorage.getItem('ct_flow_imagine'))return;sessi
   else step(2300)})}
 $('flO').onclick=unlock;$('flK').onclick=relock;$('flR').onclick=reset;
 $('flJ').onclick=function(){try{var v=fc.contentWindow.document.querySelector('.cth-wv video');if(v){v.currentTime=21;v.play()}}catch(e){}};
+})();
+
+/* ---------- Alex toast: after the sample Esther chat ends (Tue 0315-B). X-only dismiss; audio only on tap. ---------- */
+(function(){
+var CLIP='/assets/toon/alex-meet.m4a',TX="I'm Alex, the front desk. Esther is your chief of staff. I'll take it from here.",el=null,au=null;
+var css=document.createElement('style');css.textContent='.alt{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;width:min(94vw,430px);box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:12px 8px 12px 12px;background:#10161f;color:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:500 15px/1.35 Inter,system-ui,sans-serif}.alt img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}.alt p{margin:0;flex:1;min-width:0}.alt b{display:block;font-weight:800}.alt button{border:0;background:none;color:inherit;cursor:pointer;font:inherit}.alt .alt-go{flex:none;min-height:44px;padding:0 14px;border-radius:24px;background:#F5A524;color:#111;font-weight:800;font-size:15px}.alt .alt-ic{flex:none;width:44px;height:44px;display:none;align-items:center;justify-content:center}.alt .alt-ic.on{display:flex}.alt .alt-x{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;opacity:.8}.alt svg{width:22px;height:22px}';document.head.appendChild(css);
+window.alexToast=function(tr){if(el)return;el=document.createElement('div');el.className='alt';el.setAttribute('role','status');
+ el.innerHTML='<img src="/assets/alex-headshot.jpg" alt=""><p><b>Alex</b>'+TX+'</p><button type="button" class="alt-ic" aria-label="Listen to Alex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button><button type="button" class="alt-go">Meet Alex</button><button type="button" class="alt-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+ document.body.appendChild(el);
+ var ic=el.querySelector('.alt-ic');au=new Audio();au.preload='metadata';au.addEventListener('loadedmetadata',function(){ic.classList.add('on')});au.src=CLIP;
+ ic.onclick=function(){try{au.currentTime=0;au.playbackRate=1.1;au.play()}catch(e){}};
+ el.querySelector('.alt-x').onclick=function(){try{au.pause()}catch(e){}el.remove();el=null};
+ el.querySelector('.alt-go').onclick=function(){try{au.pause()}catch(e){}el.remove();el=null;if(window.ctAlexHandoff)window.ctAlexHandoff(tr);else if(window.ctAlexOpen)window.ctAlexOpen()}};
 })();
