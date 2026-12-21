@@ -212,7 +212,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  function smpSaid(){}
  function smp(path,opt){var p=String(path).split('?')[0],isPost=!!(opt&&opt.method==='POST');
   if(!isPost)return p==='/api/binder/claim'?SD:p==='/api/binder/story'?SS:{ok:true};
-  if(p==='/api/binder/claim/msg'){try{var b=JSON.parse(opt.body||'{}');if(b.t)SD.timeline.push({id:Date.now(),who:'homeowner',kind:'msg',text:b.t,at:new Date().toISOString()})}catch(e){}}
+  if(p==='/api/binder/claim/msg'){try{var b=JSON.parse(opt.body||'{}');if(b.t)SD.timeline.push({id:Date.now(),who:'homeowner',kind:'msg',text:b.t,claim_title:claims().length>1?(SCL[SCUR]||{}).title:'',at:new Date().toISOString()})}catch(e){}}
   if(p==='/api/binder/story/permission'){try{SS.permission.on=!!JSON.parse(opt.body||'{}').on}catch(e){}smpSaid();return SS}
   smpSaid();return {ok:true}}
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -276,7 +276,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   return '<div class="b'+(mine?' me':'')+'">'+body+'</div>'}
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-vplay]');if(!b)return;var a=new Audio();a.preload='none';a.src=b.getAttribute('data-vplay');b.disabled=true;b.textContent='Playing\u2026';a.play().catch(function(){b.textContent='Could not play'});a.onended=function(){load()}});
  function paintTalk(){var reqs={},last='',h='';D.requests.forEach(function(r){reqs[r.id]=r});
-  D.timeline.forEach(function(m){var d=day(m.at);if(d!==last){h+='<div class="day">'+esc(d)+'</div>';last=d}h+=(m.kind==='voice_note'?vbubble(m):bubble(m,reqs))});
+  D.timeline.forEach(function(m){var d=day(m.at);if(d!==last){h+='<div class="day">'+esc(d)+'</div>';last=d}h+=(m.claim_title?'<div class="ctag">'+esc(m.claim_title)+'</div>':'')+(m.kind==='voice_note'?vbubble(m):bubble(m,reqs))});
   h=h||'<div class="day">No messages</div>';if(h===drawn)return;var p=$('talk'),end=!drawn||p.scrollHeight-p.scrollTop-p.clientHeight<80;drawn=h;p.innerHTML=h;if(end)p.scrollTop=p.scrollHeight}
 
  /* Your appointment (Dec 11): shows only when the claim has one (D.appointment: {label} or {at, kind}); otherwise nothing */
@@ -342,7 +342,8 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 
  /* ---------- the lip: everything goes straight into the binder */
  function pick(accept,capture,done){var i=document.createElement('input');i.type='file';i.accept=accept;if(capture)i.setAttribute('capture',capture);i.hidden=true;document.body.appendChild(i);i.onchange=function(){if(i.files&&i.files[0])done(i.files[0]);i.remove()};i.click()}
- function sent(p,ok){status('Sending');return p.then(function(j){status(j.ok?ok:j.error||'Not sent. Try again.');return load()})}
+ function tagNow(txt){if(SAMPLE&&SD&&claims().length>1)SD.timeline.push({id:Date.now()+Math.random(),who:'homeowner',kind:'msg',text:txt,claim_title:(SCL[SCUR]||{}).title,at:new Date().toISOString()})}
+ function sent(p,ok){if(SAMPLE)tagNow(ok||'Voice message sent.');status('Sending');return p.then(function(j){status(j.ok?ok:j.error||'Not sent. Try again.');return load()})}
  function upload(url,fields,file,ok){var fd=new FormData();fd.append('c',C);fd.append('k',K);Object.keys(fields).forEach(function(n){fd.append(n,fields[n])});fd.append('photo',file,file.name||'photo.jpg');sent(api(url,{method:'POST',body:fd}),ok)}
  function sendFile(file,ok){var fd=new FormData();fd.append('c',C);fd.append('k',K);fd.append('file',file,file.name||'file');sent(api('/api/binder/claim/file',{method:'POST',body:fd}),ok)}
  function photo(){pick('image/*,video/*','environment',function(f){var v=/^video/.test(f.type||'');if(v)sendFile(f,'Video added.');else upload('/api/binder/claim/photo',{kind:'photo'},f,'Photo added.')})}
@@ -371,7 +372,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  $('mic').onclick=function(){record('mic',story)};
  /* Share passes on the adjuster's own card, never her claim. Ask Esther opens her one chat with Esther (the adjuster sees all of it). */
  $('shr').onclick=shareOpen;
- $('ask').onclick=function(){if(SAMPLE){status('On a real claim this opens Esther, who answers questions about the claim.');return}location.href='/api/binder/esther-answers?'+QS};
+ $('ask').onclick=function(){if(SAMPLE){tagNow('Asked Esther.');paintTalk();status('On a real claim this opens Esther, who answers questions about the claim.');return}location.href='/api/binder/esther-answers?'+QS};
  $('voice').onclick=function(){record('voice',voice)};
  $('vcancel').onclick=function(){if(rec&&rec.m){rec.drop=true;rec.m.stop()}};
 
@@ -405,6 +406,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 <script src="/assets/ct-thumbs.js?v=1"></script>
 <script id="cetst-js" src="/assets/ct-esthertoast.js?v=3"></script>
 <script src="/assets/ct-hoesther.js?v=6"></script>
+<style>.ctag{align-self:flex-end;font-size:13px;font-weight:700;opacity:.7;margin:4px 8px 0;text-align:right}</style>
 <style>/* ct-size-law */.hd button,#grab,#tabs button,#kinds button,#push,.rq button,#ctrc button{height:40px;min-height:40px}#ctrc summary{min-height:40px;display:flex;align-items:center}#ctrc input{height:40px;font-size:16px}a.it,.b a{min-height:40px}audio{height:40px}</style>
 <style>/* ct-scan-320 */#kinds{gap:2px;padding-left:2px;padding-right:2px}#kinds button{flex:1 1 auto;padding:0}</style>
 </body>
