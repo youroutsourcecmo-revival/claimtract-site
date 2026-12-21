@@ -677,6 +677,8 @@
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
     cur: function () { return open; },
     /* Dec 21: the sample arrival engine (ct-arrivals.js) adds a new sample person to the top of the sample pile; the newest arrivals (cap) stay, nothing is saved */
+    homeRows: function (n, tyId) { load(); var L = list || [], h = L.slice(0, n).map(function (t) { return rowH(t, t.id === tyId).replace('class="msi"', 'class="msi" role="button" tabindex="0"'); }).join(''); return '<div class="msr ctlc-m">' + h + (L.length > n ? '<div class="msi ctlc-all" role="button" tabindex="0">See all ' + L.length + ' &rsaquo;</div>' : '') + '</div>'; },
+    homeCount: function () { load(); return (list || []).length; },
     rowHtml: function (id, ty) { var t = SAMPLE.filter(function (y) { return y.id === id; })[0]; return t ? rowH(t, ty) : ''; },
     addSample: function (t, cap) { if (real() || !smpOK() || !t) return false; var arrs = SAMPLE.filter(function (y) { return y.arr; }); while (arrs.length >= (cap || 25)) { var old = arrs.shift(), ix = SAMPLE.indexOf(old); if (ix >= 0) SAMPLE.splice(ix, 1); if (list && list !== SAMPLE) { var jx = list.indexOf(old); if (jx >= 0) list.splice(jx, 1); } } var at = 0; SAMPLE.splice(at, 0, t); if (list && list !== SAMPLE && list.indexOf(t) < 0) list.unshift(t); try { bPaint(); } catch (e) {} return true; },
     /* Dec 21: the back office 'other side' phones read the open person through these two (ct-otherside.js) */

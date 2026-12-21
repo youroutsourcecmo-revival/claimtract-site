@@ -105,7 +105,7 @@
   var B7 = { mc: 9, wb: 21, s1: 6, s2: 3, s3: 1 };
   function cnt(k) { return (B7[k] || 0) + (st[k] || 0); }
   /* the Home card's count: the three already on the site, plus everyone who has arrived since */
-  window.ctLcN = function () { var T = 0; try { T = (window.top.ctArr || window.ctArr).total(); } catch (e) { T = window.ctArr ? window.ctArr.total() : 0; } return 3 + Math.min(22, T); };
+  window.ctLcN = function () { try { if (window.__ctMsg && window.__ctMsg.homeCount && window.__ctMsg.sample && window.__ctMsg.sample()) return window.__ctMsg.homeCount(); } catch (e) {}  var T = 0; try { T = (window.top.ctArr || window.ctArr).total(); } catch (e) { T = window.ctArr ? window.ctArr.total() : 0; } return 3 + Math.min(22, T); };
   window.ctArr = {
     deliver: function (p) { deliver(p, true); bump(p); },
     count: function (k) { return st[k] || 0; },

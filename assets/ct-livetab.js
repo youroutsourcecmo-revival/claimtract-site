@@ -510,6 +510,7 @@
     /* Home card: a person opens their conversation, the header opens the list */
     var card = t.closest('.ctlc');
     if (card) { e.preventDefault(); e.stopPropagation(); var p = t.closest('[data-lcp]'), s = t.closest('[data-lcsid]');
+      var mo = t.closest('[data-msopen]'); if (mo && window.__ctMsg && window.__ctMsg.openThread) return window.__ctMsg.openThread(mo.getAttribute('data-msopen'));
       if (p) return openLive('s' + p.getAttribute('data-lcp'));
       if (s && s.getAttribute('data-lcsid')) return openLive('r' + s.getAttribute('data-lcsid'));
       return openLive(null); }
@@ -538,7 +539,7 @@
   }, true);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target && e.target.id === 'ltin') { e.preventDefault(); var v = e.target.value; e.target.value = ''; say(v); }
-    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest && e.target.closest('.ctlc [data-lcp],.ctlc [data-lcsid]')) { e.preventDefault(); e.target.click(); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest && e.target.closest('.ctlc [data-lcp],.ctlc [data-lcsid],.ctlc [data-msopen],.ctlc .ctlc-all')) { e.preventDefault(); e.target.click(); }
   });
   /* JS callers of the old screen name (help search, desktop shortcuts) */
   var g0 = C.go; C.go = function (n) { if (n === 'livechat') return openLive(null); return g0.apply(this, arguments); };
