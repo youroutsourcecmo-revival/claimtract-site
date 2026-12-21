@@ -472,7 +472,7 @@ const THEMES = [["Brand", "#17212B", "#F5A524", "#111111", "#F5A524", "#17212B",
 const ROT_MS = 12000;
 /* The "Attention homeowner" video. Dec 9 (founder): the default everywhere is the cartoon /assets/toon/owed-v8.mp4 (3:06: natural pauses kept, 1.10x).
    Swap it here, or per page with ?ahv=/assets/<file>.mp4 (&ahp=<poster>.jpg), for subject-specific versions. */
-const AH_VIDEO = (() => { const d = { src: '/assets/toon/owed-v8.mp4', poster: '/assets/toon/owed-poster.jpg?v=7' }; try { const q = new URLSearchParams(location.search); const v = q.get('ahv') || '', pp = q.get('ahp') || ''; if (/^\/[A-Za-z0-9_\/.-]+\.(mp4|webm)$/i.test(v)) d.src = v; if (/^\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i.test(pp)) d.poster = pp; } catch (e) {} return d; })();
+const AH_VIDEO = (() => { const d = { src: '/assets/toon/owed-v8.mp4', poster: '/assets/toon/owed-poster.jpg?v=7' }; try { const q = new URLSearchParams(location.search); if (q.get('ah') === 'live') { d.src = '/assets/toon/owed-live.mp4?v=1221a'; d.poster = '/assets/toon/owed-live-poster.jpg?v=1221a'; } const v = q.get('ahv') || '', pp = q.get('ahp') || ''; if (/^\/[A-Za-z0-9_\/.-]+\.(mp4|webm)$/i.test(v)) d.src = v; if (/^\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i.test(pp)) d.poster = pp; } catch (e) {} return d; })();
 const AI_URL = "/api/esther/homeowner";
 const AI_SPEAK = "/api/esther/homeowner/speak";
 const HINTS = [["Shingles in the yard", "Stain on a ceiling", "It's an older roof"],
