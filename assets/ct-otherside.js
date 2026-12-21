@@ -163,7 +163,7 @@
   }
   function remove(p, user) {
     var i = P.indexOf(p); if (i < 0) return; P.splice(i, 1); p.el.remove();
-    if (user && SEL) dismissed[SEL.id + p.k] = 1;
+    if (user && (autoKey || SEL)) dismissed[(autoKey || (SEL && SEL.id)) + p.k] = 1;
     P.forEach(function (q) { q.custom = false; });
     layout(); focusSync();
   }
@@ -220,18 +220,25 @@
   function auto() {
     var inThread = false, id = null, tw = threads();
     try { inThread = window.__ct && window.__ct.cur && window.__ct.cur() === 'thread'; id = window.__ctMsg && window.__ctMsg.cur && window.__ctMsg.cur(); } catch (e) {}
-    var key = narrow() ? '' : tw.length ? tw[tw.length - 1].id : (inThread && id ? id : '');
+    /* Dec 21: a live conversation (the Live chat card, Join the chat) counts too: the person's phone appears before anything is typed. A contractor conversation brings the contractor phone. */
+    var lid = null, pro = false;
+    try { lid = window.ctLiveTab && window.ctLiveTab.openId && window.ctLiveTab.openId(); if (lid && !(window.__ct && window.__ct.cur && window.__ct.cur() === 'messages')) lid = null; pro = !!(lid && window.ctLiveTab.isContractor && window.ctLiveTab.isContractor(lid)); } catch (e) { lid = null; }
+    var key = narrow() ? '' : tw.length ? tw[tw.length - 1].id : (inThread && id ? id : lid ? 'l:' + lid : '');
     if (key !== autoKey) {
       autoKey = key;
       /* the previous thread's self-opened phones go; ones opened by hand stay */
       P.slice().forEach(function (p) { if (!p.hand) remove(p, false); });
-      if (key) { poll(); SEL = { src: 'm', id: key }; lastM = key; ['hc'].forEach(function (k) { if (!dismissed[key + k]) { var q = add(k, false); } }); }
+      if (key) {
+        poll();
+        if (key.indexOf('l:') === 0) { SEL = { src: 'l', id: lid }; lastL = lid; } else { SEL = { src: 'm', id: key }; lastM = key; }
+        [pro ? 'cc' : 'hc'].forEach(function (k) { if (!dismissed[key + k]) { add(k, false); } });
+      }
     }
   }
   /* ---------- focus: while other-side phones are open, the rest of the workspace is hidden; closing the last phone brings it back exactly as it was ---------- */
   var HIDE = '.ctwp,#ctws,#ctnt,#dkr,.dlv-qr,.dke,#toast,#esb,#esc', HID = null;
   function lastThw() { var x = document.querySelectorAll('.ctthw'); return x[x.length - 1] || null; }
-  function exempt(e) { return !!(e.__os || (autoKey && e === lastThw())); } /* the conversation window he types in stays, over the adjuster's own column */
+  function exempt(e) { return !!(e.__os || e.classList.contains('ctsw') || (autoKey && e === lastThw())); } /* the conversation window he types in stays, over the adjuster's own column */
   function put(e, v) { if (v === null) { e.style.removeProperty('visibility'); e.style.removeProperty('pointer-events'); } else { e.style.setProperty('visibility', v[0], v[1]); e.style.setProperty('pointer-events', v[2], v[3]); } }
   function focusSync() {
     if (P.length && !HID) {

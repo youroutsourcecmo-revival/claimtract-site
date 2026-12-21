@@ -91,7 +91,7 @@
       if (isOpen && i.id === 'vids') {
         h += '<div class="sub" style="padding:0"><p class="sus" style="padding:10px 12px 0">Four short videos. Open one, read the script on camera, hit Send. It attaches where it belongs.</p>' + SLOTS.map(slotHtml).join('') +
           '<div class="sui"><div class="suh" data-suv="hello"><i class="suk"></i><div><b>Your 5-second card hello</b><small>Closes every card you send</small></div><span class="suc">&#8250;</span></div></div>' +
-          '<div class="sui"><div class="suh" data-suv="pieces"><i class="suk"></i><div><b>Your introduction in short pieces</b><small>Plays on your website and for anyone who scans your door ticket</small></div><span class="suc">&#8250;</span></div></div></div>';
+          '<div class="sui"><div class="suh" data-suv="pieces"><i class="suk"></i><div><b>Your introduction in short pieces</b><small>Plays on your website and for anyone who scans your direct marketing piece</small></div><span class="suc">&#8250;</span></div></div></div>';
       }
       h += '</div>';
     });
