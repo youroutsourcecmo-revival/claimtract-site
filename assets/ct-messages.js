@@ -53,7 +53,7 @@
 
   ]);
   /* samples in a real account: names written for the demo (Gloria, Cedric) swapped for his own */
-  var SRC = { door: 'Direct marketing', web: 'Your website', share: 'A share', mc: 'Marketing codes', wb: 'Website', s1: 'Share 1', s2: 'Share 2', s3: 'Share 3' };
+  var SRC = { door: 'Direct marketing', web: 'Your website', share: 'A share', mc: 'Marketing codes', wb: 'Website', s1: 'S1', s2: 'S2', s3: 'S3' };
   function srcTag(t) { return t.src && SRC[t.src] ? esc(SRC[t.src]) + ' · ' : ''; }
   var ENDR = [['Sounds good, thank you.'], ['Okay, talk soon.']];
   /* the phone and each workspace tab are separate copies of the app: a scripted lead's messages go to all of them */

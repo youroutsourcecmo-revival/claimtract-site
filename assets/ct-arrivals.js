@@ -37,7 +37,9 @@
 
   /* the next source: a shuffled bag of all five, so every source shows up regularly */
   function nextSrc() {
-    if (!st.bag.length) { st.bag = SRCKEY.slice(); for (var i = st.bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = st.bag[i]; st.bag[i] = st.bag[j]; st.bag[j] = t; } }
+    if (!st.bag.length) { /* the three shares come first, in shuffled order, so S1, S2 and S3 all show within the first few arrivals; then the other two */
+      var sh = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+      st.bag = sh(['mc', 'wb']).concat(sh(['s1', 's2', 's3'])); }
     return st.bag.pop();
   }
   var EARLIER = { s1: ['Rita Vance'], s2: ['Angela Brooks'], s3: ['Robert Hayes'] };
@@ -68,7 +70,7 @@
     /* the live pool row (Live tab and Home card): the same person with the same words */
     var pm = [['h', tp[1]], ['a', 'I\'m sorry, ' + f + '. You\'re in the right place. When did you first notice it?'], ['h', 'Last night. I wanted to ask whether insurance covers it.']];
     if (ph) pm.push(['p', 'Sent a photo', [photo]]);
-    var po = { tag: src === 'mc' ? (batch === 'Business card' ? 'Business card' : 'Marketing codes \u00b7 ' + batch) : LABEL[src], n: f, c: c[0], t: tp[0], s: ph ? 'Sent a photo' : 'Asked if it\u2019s covered', k: rnd(COLORS), m: pm };
+    var po = { tag: src === 'mc' ? (batch === 'Business card' ? 'Business card' : 'Marketing codes \u00b7 ' + batch) : ({ s1: 'S1', s2: 'S2', s3: 'S3' }[src] || LABEL[src]), n: f, c: c[0], t: tp[0], s: ph ? 'Sent a photo' : 'Asked if it\u2019s covered', k: rnd(COLORS), m: pm };
     return { th: th, po: po, src: src, batch: batch, name: name };
   }
 
