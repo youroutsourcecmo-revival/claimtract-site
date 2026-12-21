@@ -9,6 +9,8 @@
  '.mbx textarea::placeholder{color:var(--mbp,#B8C2CC);font-size:16px}'+
  '.mbx .mbb,.mbc{flex:none;width:44px;height:40px;min-width:44px;padding:0!important;margin:0;display:flex;align-items:center;justify-content:center;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--mbc,#7FF0DC)!important;cursor:pointer}'+
  '.mbx .mbb.on{color:#FCA5A5!important}.mbx [hidden]{display:none!important}.mbx svg,.mbc svg{width:24px;height:24px}'+
+ '.mbx:hover,.mbx:focus-within,.mbx:active{background:var(--mbg,rgba(255,255,255,.1));border-color:var(--mbl,rgba(255,255,255,.32));color:inherit}'+
+ '.mbx textarea:hover,.mbx textarea:focus,.mbx textarea:active{background:none!important;color:inherit;-webkit-text-fill-color:currentColor;box-shadow:none!important;outline:0}'+
  '.mbx .mbb:focus-visible,.mbc:focus-visible{outline:2px solid #F5A524;outline-offset:-2px}';
  document.head.appendChild(css);
  function sync(b){var ta=b.querySelector('textarea'),m=b.querySelector('.mbm'),s=b.querySelector('.mbs');if(!ta)return;
