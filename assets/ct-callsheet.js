@@ -61,6 +61,7 @@
     '.ctcs .cs-n{margin:0 0 6px 48px;padding:8px 10px;border-radius:10px;background:#F6F4F0;font:500 12.5px/1.45 Inter,system-ui;color:#3A3F4A}' +
     '.ctcs .cs-e{padding:14px 4px;font:500 13px/1.5 Inter,system-ui;color:#3A3F4A}.ctcs .cs-up{margin:2px 0 8px;padding:9px 11px;border-radius:12px;background:#FFF8EA;border:1px solid #F0D49A;font:500 12.5px/1.45 Inter,system-ui;color:#2A2E36}' +
     '.ctcs .cs-up button{display:block;width:100%;height:40px;margin-top:8px;border:0;border-radius:10px;background:#F5A524;color:#111;font:800 13px Inter,system-ui;cursor:pointer}' +
+    '.ctcs .cs-sw{display:block;min-height:40px;margin:0 0 4px;padding:0;border:0;background:transparent;color:#0F766E;font:700 13px Inter,system-ui;cursor:pointer;text-align:left}' +
     '.ctcs .cs-l{max-height:min(52vh,420px);overflow:auto;overscroll-behavior:contain;margin:0 -2px}';
   document.head.appendChild(css);
 
@@ -89,13 +90,14 @@
     if (O) close();
     kind = k === 'video' ? 'video' : 'voice'; openNote = null;
     var o = document.createElement('div'); o.className = 'ssh ctcs'; O = o;
-    o.innerHTML = '<div class="b" role="dialog" aria-label="' + (kind === 'video' ? 'Video call' : 'Call') + '"><i class="g"></i><button class="ssx" aria-label="Close">&times;</button><b class="t">' + svg(kind === 'video' ? VD : PH, 17) + (kind === 'video' ? 'Video call' : 'Call') + '</b><small class="cs-s">Tap a name. It rings her inside her claim binder.</small><div data-csb></div></div>';
+    o.innerHTML = '<div class="b" role="dialog" aria-label="' + (kind === 'video' ? 'Video call' : 'Call') + '"><i class="g"></i><button class="ssx" aria-label="Close">&times;</button><b class="t">' + svg(kind === 'video' ? VD : PH, 17) + (kind === 'video' ? 'Video call' : 'Call') + '</b><small class="cs-s">Tap a name. It rings her inside her claim binder.</small><button type="button" class="cs-sw" data-cssw="' + (kind === 'video' ? 'voice' : 'video') + '">' + (kind === 'video' ? 'Phone call instead' : 'Video call instead') + '</button><div data-csb></div></div>';
     var app = document.getElementById('app'); (app || document.body).appendChild(o);
     /* the app frame can be nudged sideways by a wide splash video; a sheet always sits square in it */
     function sq() { if (app && app.scrollLeft) app.scrollLeft = 0; } sq();
     requestAnimationFrame(function () { sq(); o.classList.add('in'); }); setTimeout(sq, 300);
     o.addEventListener('click', function (e) {
       if (e.target === o) return close();
+      var sw = e.target.closest('[data-cssw]'); if (sw) { e.stopPropagation(); return open(sw.getAttribute('data-cssw')); }
       if (e.target.closest('[data-cspro]')) { close(); return; } /* data-go="plans" carries on to the Plans screen */
       var r = e.target.closest('[data-csp]'); if (!r) return;
       e.preventDefault(); e.stopPropagation();
