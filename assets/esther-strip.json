@@ -4,14 +4,11 @@
   "lines": [
    {"id": "hfld", "label": "Your papers and photos", "text": "The folder opens your papers and photos.", "audio": "/assets/esther/strip-ho-folder.mp3"},
    {"id": "hshr", "label": "Share", "text": "The arrow shares your adjuster with every homeowner you know.", "audio": "/assets/esther/strip-ho-share.mp3"},
-   {"id": "hest", "label": "Esther explains these buttons", "text": "That is me. Tap me any time to see this again.", "audio": "/assets/esther/strip-ho-esther.mp3"},
-   {"id": "hspk", "label": "Hear it read aloud", "text": "The speaker reads these out loud.", "audio": "/assets/esther/strip-ho-speaker.mp3"},
+   {"id": "hspk", "label": "Esther explains these buttons", "text": "The speaker is me, Esther. I show these words and read them out loud.", "audio": "/assets/esther/strip-ho-speaker.mp3"},
    {"id": "hphn", "label": "Call {name}", "text": "The phone calls your adjuster.", "audio": "/assets/esther/strip-ho-phone.mp3"},
-   {"id": "hvid", "label": "Video call with {name}", "text": "The camera starts a video call.", "audio": "/assets/esther/strip-ho-video.mp3"},
-   {"id": "hmic", "label": "Say a quick note", "text": "The microphone records a quick note. It is written out for your adjuster.", "audio": "/assets/esther/strip-ho-mic.mp3"},
-   {"id": "cbk", "ico": "hphn", "text": "Call back asks your adjuster to call you when you can talk.", "audio": "/assets/esther/strip-ho-callback.mp3"},
-   {"id": "call", "ico": "hphn", "text": "Call rings your adjuster.", "audio": "/assets/esther/strip-ho-call.mp3"},
-   {"id": "vcall", "ico": "hvid", "text": "Video starts a video call.", "audio": "/assets/esther/strip-ho-vcall.mp3"}
+   {"id": "hvid", "label": "Video call with {name}", "text": "The video camera starts a video call.", "audio": "/assets/esther/strip-ho-video.mp3"},
+   {"id": "hmic", "label": "Voice message", "text": "The microphone sends a voice message. Talk instead of typing.", "audio": "/assets/esther/strip-ho-mic.mp3"},
+   {"id": "hcam", "label": "Photo or video", "text": "The camera takes a photo or video, or picks one you have, and sends it.", "audio": "/assets/esther/strip-ho-camera.mp3"}
   ]
  }
 }

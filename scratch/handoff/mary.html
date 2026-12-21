@@ -166,7 +166,7 @@ button{font:inherit;cursor:pointer}
    <div class="ppwpg"><div class="ppwpgh"><b>Letter of representation</b><small>Page 2 of 2</small></div><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div>
    <label class="ppwlbl" for="sgnm">Your full name</label><input id="sgnm" class="ppwin" value="Mary Collins" autocomplete="off">
    <div class="ppwpadh"><span>Sign with your finger</span><button type="button" class="ppwclr" data-ev="signClr">Clear</button></div><canvas class="ppwpad" id="pad" aria-label="Signature box"></canvas>
-   <label class="stry"><input type="checkbox" checked><span>It's okay to use my story, without my name or address, to help other homeowners.</span></label>
+   <label class="stry"><input type="checkbox" checked><span>It's okay to share this claim's chain of events, name and address removed, to teach others how claims should be run.</span></label>
   </div>
   <p class="sgn" id="sgn" role="status"></p>
   <div class="ppwff"><button type="button" class="ppwcan" data-ev="signX">Not now</button><button type="button" class="ppwgo" data-ev="signGo">Sign</button></div>
@@ -197,7 +197,7 @@ function paintBinder(s){withB(function(){var w=bw,B=w.ctBinderSample.data(),D=B.
  D.letters=s.signed?[{id:'l1',at:(s.msgs[s.msgs.length-1]||{}).at||iso(0,10,5),who:'adjuster',url:'/free/app/sample-doc.html'}]:[];
  D.requests=[];D.request=null;D.calls=[];D.items=[];D.voice_notes=[];
  D.timeline=s.msgs.map(function(m,i){return {id:i+1,who:m.who,kind:m.kind||'msg',text:m.text,ref:m.ref,src:m.src,at:m.at}});
- S.scans=s.signed?[{id:'l1',label:'Letter of representation, signed',state:'done'}]:[];S.permission={on:true,text:'Cedric may share my story with my name and address taken out.'};
+ S.scans=s.signed?[{id:'l1',label:'Letter of representation, signed',state:'done'}]:[];S.permission={on:true,text:'Cedric may share this claim\'s chain of events, name and address removed, to teach others how claims should be run.'};
  var d=w.document,g=d.getElementById('grab');if(g)g.style.display=s.grab?'':'none';
  var cc=d.getElementById('ctrc');if(cc)cc.style.display='none'; /* the sample's roofing contractors belong to the binder's own roof sample, not Mary's kitchen */
  w.ctBinderSample.redraw().then(function(){w.ctBinderSample.open(!!s.open);var t=d.getElementById('talk');if(t)t.scrollTop=t.scrollHeight})})}

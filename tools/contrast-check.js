@@ -14,7 +14,7 @@ const PAGES=[
  ['Card: shared','/cedric-moore/?watch=video&s=share&to=Janet&via=Mary'],
  ['Card: contact','/cedric-moore/?watch=card&s=shield'],['Card: door ticket','/cedric-moore/?s=ticket'],
  ['Card: thanks','/cedric-moore/?m=thanks&to=Mary&t='+b64('Thanks for having me out today, Mary.')],
- ['Claim binder','/binder/?c=sample'],['Free (adjuster home)','/free/'],['Builder preview','/free/build/?view=preview'],
+ ['Claim phone','/binder/?c=sample'],['Claim phone, papers open','/binder/?c=sample&open=1'],['Free (adjuster home)','/free/'],['Builder preview','/free/build/?view=preview'],
  ['Home','/'],['Course','/course/']];
 if(process.env.URL)PAGES.push(['Extra',process.env.URL]);
 const WIDTHS=(process.env.W||'360,393,1280').split(',').map(Number);

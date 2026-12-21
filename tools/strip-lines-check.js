@@ -15,4 +15,11 @@ for(const [app,file,nav] of APPS){
   if(!l.text||/\b(binder|portal|free|freemium|mold)\b/i.test(l.text+' '+(l.label||''))){console.log('FAIL',app,'bad words in line:',l.id);bad++}}
  if(!bad)console.log('ok',app,ids.length,'icons, all have a line');
 }
+/* "binder" is forbidden anywhere a homeowner or contractor can see it (Ezekiel, Dec 21). Comments, ids, paths and file names are fine. */
+const VIS=['binder/index.html','backoffice/sampleadjuster/contractor.html','assets/ct-otherside.js','assets/ct-hoesther.js','assets/ct-binder-share.js','assets/esther-strip.json'];
+function strip(t){return t.replace(/<!--[\s\S]*?-->/g,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/(^|[^:'"\\])\/\/[^\n]*/g,'$1')}
+for(const f of VIS){if(!fs.existsSync(f))continue;const t=strip(fs.readFileSync(f,'utf8'));
+ t.split('\n').forEach((ln,i)=>{const m=ln.match(/(?<![\/#\-_.\w'"=$])[Bb]inder\b(?!\/)/g);if(m&&!/aria-controls|getElementById/.test(ln)){console.log('FAIL word "binder" in',f,':',ln.trim().slice(0,110));bad++}})}
+const ck=JSON.parse(fs.readFileSync('assets/esther-clips.json','utf8'));
+for(const k of Object.keys(ck))if(/^ho_/.test(k)&&/binder/i.test((ck[k].words||'')+' '+(ck[k].caption||''))){console.log('FAIL word "binder" in Esther line',k);bad++}
 process.exit(bad?1:0);

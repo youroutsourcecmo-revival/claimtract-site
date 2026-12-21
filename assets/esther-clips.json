@@ -40,8 +40,8 @@
   "video": "/assets/esther/sophia.mp4"
  },
  "ho_intro": {
-  "words": "Hi, I'm Esther. This is your claim binder. Everything you add here goes straight to your public adjuster, in one place, in order. You don't have to remember who said what to whom. It's all written down here.",
-  "caption": "Your claim binder",
+  "words": "Hi, I'm Esther. This is your claim. Everything you add here goes straight to your public adjuster, in one place, in order. You don't have to remember who said what to whom. It's all written down here.",
+  "caption": "Your claim",
   "video": "/assets/esther/ho_intro.mp4"
  },
  "ho_sophia": {
@@ -70,7 +70,7 @@
   "video": "/assets/esther/ho_photo.mp4"
  },
  "ho_file": {
-  "words": "Letters, estimates, receipts, anything. It lands in your binder and with the person handling your claim.",
+  "words": "Letters, estimates, receipts, anything. It lands in your papers and with the person handling your claim.",
   "caption": "Add a file",
   "video": "/assets/esther/ho_file.mp4"
  },
@@ -85,18 +85,18 @@
   "video": "/assets/esther/ho_story.mp4"
  },
  "ho_voice": {
-  "words": "Talk instead of typing. The expert in your corner hears it once, and the words stay written in your binder.",
+  "words": "Talk instead of typing. The expert in your corner hears it once, and the words stay written with your claim.",
   "caption": "Voice message",
   "video": "/assets/esther/ho_voice.mp4"
  },
  "ho_ask": {
-  "words": "Questions about how your binder works. For questions about your claim, your licensed adjuster is the one to ask.",
+  "words": "Questions about how this works. For questions about your claim, your licensed adjuster is the one to ask.",
   "caption": "Ask Esther",
   "video": "/assets/esther/ho_ask.mp4"
  },
  "ho_binder": {
   "words": "Every call, every letter and every photo, in order.",
-  "caption": "Claim binder",
+  "caption": "Papers and photos",
   "video": "/assets/esther/ho_binder.mp4"
  },
  "ho_share": {

@@ -10,12 +10,12 @@ const PAGES=[
  ['Card: shared','/cedric-moore/?watch=video&s=share&to=Janet&via=Mary'],
  ['Card: contact','/cedric-moore/?watch=card&s=shield'],
  ['Card: door ticket','/cedric-moore/?s=ticket'],
- ['Claim binder','/binder/?c=sample'],
+ ['Claim phone','/binder/?c=sample'],['Claim phone, papers open','/binder/?c=sample&open=1'],
  ['Free (adjuster home)','/free/'],['Builder preview','/free/build/?view=preview']];
 const WIDTHS=(process.env.W||'320,375,414,768').split(',').map(Number);
 (async()=>{const br=await chromium.launch({executablePath:'/usr/bin/google-chrome'});let bad=0;
  for(const w of WIDTHS){const c=await br.newContext({viewport:{width:w,height:w>700?1024:740},deviceScaleFactor:2,isMobile:w<700,hasTouch:true});const p=await c.newPage();
-  for(const [name,u] of PAGES){try{await p.goto(B+u,{waitUntil:'domcontentloaded'});await p.waitForTimeout(2200)}catch(e){console.log(w,name,'LOAD FAIL');continue}
+  for(const [name,u] of PAGES){if(process.env.ONLY&&!name.includes(process.env.ONLY))continue;try{await p.goto(B+u,{waitUntil:'domcontentloaded'});await p.waitForTimeout(2200)}catch(e){console.log(w,name,'LOAD FAIL');continue}
    const r=await p.evaluate(()=>{const W=innerWidth,over=[],tiny=[],small=[];
     document.querySelectorAll('body *').forEach(e=>{if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;const s=getComputedStyle(e);if(s.visibility==='hidden'||+s.opacity===0)return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;
      if(r.right>W+1||r.left<-1){let a=e.parentElement,ok=false;while(a&&a!==document.documentElement){const o=getComputedStyle(a).overflowX;if(o!=='visible'&&a.getBoundingClientRect().right<=W+1){ok=true;break}a=a.parentElement}if(!ok&&s.position!=='fixed')over.push((e.className||e.tagName).toString().slice(0,30))}

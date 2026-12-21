@@ -4,7 +4,7 @@
 (function(){
   'use strict';
   var H={'X-CT-App':'1','Content-Type':'application/json'},L={},stamp={},busy=false;
-  var STORY="It's okay to use my story, without my name or address, to help other homeowners.";
+  var STORY="It's okay to share this claim's chain of events, name and address removed, to teach others how claims should be run.";
   function get(u){return fetch(u,{credentials:'same-origin',headers:{'X-CT-App':'1'}}).then(function(r){return r.status===200?r.json():null}).catch(function(){return null})}
   function post(u,b){return fetch(u,{method:'POST',credentials:'same-origin',headers:H,body:JSON.stringify(b||{})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j.__s=r.status;return j})})}
   function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
