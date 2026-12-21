@@ -8,10 +8,12 @@
   'use strict';
   if (!/^\/backoffice\/sampleadjuster/.test(location.pathname)) return;
   try { if (window.top !== window.self) return; } catch (e) { return; }
-  var H = document.documentElement, GAP = 12, MINW = 360, MAXW = 430, HB = 40, NARROW = 760;
+  var H = document.documentElement, GAP = 12, MINW = 320, MAXW = 480, HB = 40, NARROW = 760;
   var P = [];            /* open phones: {k, el, hd, fr, min, max, custom, hand, r} */
   var SEL = null, lastM, lastL, sig = '', zTop = 10, savedCw = null, dismissed = {}, autoKey = '';
-  var box = null, bar = null;
+  var box = null, bar = null, SZ = { w: 0, h: 0 }, tight = false; /* SZ: the one size every other-side phone shares (0 = follow the adjuster's phone) */
+  try { var z0 = JSON.parse(localStorage.getItem('ct_os_sz') || 'null'); if (z0 && z0.w) SZ = { w: Math.max(MINW, Math.min(MAXW, +z0.w || 0)), h: +z0.h || 0 }; } catch (e) {}
+  function saveSz() { try { localStorage.setItem('ct_os_sz', JSON.stringify(SZ)); } catch (e) {} }
 
   function narrow() { return innerWidth < NARROW; }
   function frameView() { return H.classList.contains('ctframe'); }
@@ -35,6 +37,7 @@
     '#ctox .ctoh svg{width:20px;height:20px}' +
     '#ctox .ctof{flex:1;min-height:0;border:0;width:100%;background:#000;border-radius:0 0 26px 26px;display:block}#ctox .ctop.ctomn .fr{display:none}#ctox .ctop.ctomn{padding-bottom:0;border-radius:20px}' +
     '#ctox .ctoz{position:absolute;right:0;bottom:0;width:40px;height:40px;cursor:nwse-resize;touch-action:none;z-index:3}#ctox .ctoz:after{content:"";position:absolute;right:11px;bottom:11px;width:12px;height:12px;border-right:3px solid rgba(255,255,255,.55);border-bottom:3px solid rgba(255,255,255,.55);border-radius:0 0 8px 0}#ctox .ctop.ctomn .rz{display:none}' +
+    '#ctox .ctoe{position:absolute;top:44px;bottom:44px;width:16px;cursor:ew-resize;touch-action:none;z-index:3;display:flex;align-items:center;justify-content:center}#ctox .ctoe.l{left:0}#ctox .ctoe.r{right:0}#ctox .ctoe:before{content:"";width:4px;height:44px;border-radius:2px;background:rgba(255,255,255,.7);opacity:0;transition:opacity .15s}#ctox .ctoe:hover:before,#ctox .ctoe:active:before{opacity:1}@media (pointer:coarse){#ctox .ctoe:before{opacity:.35}}#ctox .ctop.ctomn .ctoe{display:none}#ctox.ctonw .ctoe{display:none}' +
     '#ctox.ctonw{position:fixed;left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;box-sizing:border-box;background:rgba(0,0,0,.72);pointer-events:auto;overflow-x:auto;overflow-y:hidden;display:none;scroll-snap-type:x mandatory;padding:0}#ctox.ctonw.ctoon{display:flex;gap:10px;padding:8px 14px}' +
     '#ctox.ctonw .ctop{position:relative!important;left:auto!important;top:auto!important;flex:none;width:calc(100vw - 36px)!important;height:calc(100% - 0px)!important;scroll-snap-align:center;max-height:100%}#ctox.ctonw .ctop.ctomn{height:40px!important;align-self:flex-start}#ctox.ctonw .ctoz{display:none}#ctox.ctonw .ctoh{cursor:default}' +
     '#ctox.ctonw .ctop.ctomx{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100%!important;border-radius:0;z-index:5}' +
@@ -98,24 +101,29 @@
     var n = P.length;
     box.classList.toggle('ctoon', n > 0);
     document.querySelectorAll('[data-os]').forEach(function (b) { var k = b.getAttribute('data-os'); b.setAttribute('aria-pressed', P.some(function (p) { return p.k.charAt(0) === (k === 'ho' ? 'h' : 'c'); }) ? 'true' : 'false'); });
-    if (narrow()) { box.classList.add('ctonw'); box.style.cssText = ''; box.classList.toggle('ctoon', n > 0); P.forEach(function (p) { p.el.style.cssText = ''; p.el.classList.toggle('ctomn', !!p.min); p.el.classList.toggle('ctomx', !!p.max); }); return; }
+    /* Auto-fit: every phone is the same width. It starts at the adjuster's phone width (or the size he chose), shrinks equally to fit beside the adjuster's phone,
+       and when even the smallest size cannot fit two, phones show one at a time (swipe) like a narrow screen. */
+    var S0 = stage(), cnt = n + (frameView() ? 0 : 1), avail = innerWidth - 60 - (frameView() ? S0.l : 12);
+    var want = SZ.w || (frameView() ? (function () { var a = document.querySelector('.app'), r = a && a.getBoundingClientRect(); return r && r.width ? Math.round(r.width) : 430; })() : (parseInt(localStorage.getItem('ct_sa_cw')) || 430));
+    want = Math.max(MINW, Math.min(MAXW, want));
+    var fit = Math.floor((avail - GAP * (cnt - 1)) / cnt), W = Math.min(want, fit);
+    tight = n > 1 && fit < MINW;
+    if (narrow() || tight) { box.classList.add('ctonw'); box.style.cssText = ''; box.classList.toggle('ctoon', n > 0); P.forEach(function (p) { p.el.style.cssText = ''; p.el.classList.toggle('ctomn', !!p.min); p.el.classList.toggle('ctomx', !!p.max); }); return; }
+    W = Math.max(MINW, W);
     box.classList.remove('ctonw');
-    var S = stage();
-    /* equal width: the adjuster's phone counts too (Full view); never below 360 or above 430 */
-    var cnt = n + (frameView() ? 0 : 1), avail = innerWidth - 60 - (frameView() ? S.l : 12);
-    var W = Math.max(MINW, Math.min(MAXW, Math.floor((avail - GAP * (cnt - 1)) / cnt)));
+    var S = S0;
     if (!frameView() && n) { if (savedCw === null) savedCw = H.style.getPropertyValue('--ctcw'); H.style.setProperty('--ctcw', W + 'px'); S = stage(); }
     else if (!n && savedCw !== null) { var v = null; try { v = parseInt(localStorage.getItem('ct_sa_cw')); } catch (e) {} H.style.setProperty('--ctcw', (v || 430) + 'px'); savedCw = null; }
-    var ph = Math.min(S.h, 880), need = n * W + (n - 1) * GAP;
+    var ph = Math.max(320, Math.min(SZ.h || Math.min(S.h, 880), S.h)), need = n * W + (n - 1) * GAP;
     box.style.cssText = 'left:' + S.l + 'px;top:' + S.t + 'px;width:' + S.w + 'px;height:' + S.h + 'px';
     box.classList.toggle('ctosc', need > S.w);
     var i = 0;
     P.forEach(function (p) {
       var r;
       if (p.max) r = { l: 0, t: 0, w: S.w, h: S.h };
-      else if (p.custom) r = p.r;
+      else if (p.custom) r = { l: p.r.l, t: p.r.t, w: W, h: ph };
       else r = { l: i * (W + GAP), t: 0, w: W, h: ph };
-      if (!p.custom) p.r = r;
+      if (!p.custom) p.r = r; else { p.r.w = W; p.r.h = ph; }
       i++;
       var s = p.el.style; s.left = r.l + 'px'; s.top = r.t + 'px'; s.width = r.w + 'px'; s.height = (p.min ? HB + 8 : r.h) + 'px';
       p.el.classList.toggle('ctomn', !!p.min); p.el.classList.toggle('ctomx', !!p.max);
@@ -136,7 +144,7 @@
     var o = data(), p = { k: k, hand: !!hand, min: false, max: false, custom: false };
     var e = el('div', 'ctop'), lab = k === 'cc' ? 'Contractor phone' : 'Homeowner phone';
     e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', lab);
-    e.innerHTML = '<div class="ctoh"><button type="button" data-a="mn" aria-label="Minimize">' + IC.mn + '</button><button type="button" data-a="mx" aria-label="Maximize or restore">' + IC.mx + '</button><button type="button" data-a="x" aria-label="Close">' + IC.x + '</button></div><iframe class="ctof" title="' + lab + '" allow="autoplay;clipboard-write;web-share"></iframe><div class="ctoz" aria-label="Resize"></div>';
+    e.innerHTML = '<div class="ctoh"><button type="button" data-a="mn" aria-label="Minimize">' + IC.mn + '</button><button type="button" data-a="mx" aria-label="Maximize or restore">' + IC.mx + '</button><button type="button" data-a="x" aria-label="Close">' + IC.x + '</button></div><iframe class="ctof" title="' + lab + '" allow="autoplay;clipboard-write;web-share"></iframe><div class="ctoe l" aria-label="Make thinner or wider"></div><div class="ctoe r" aria-label="Make thinner or wider"></div><div class="ctoz" aria-label="Resize"></div>';
     p.el = e; p.hd = e.querySelector('.ctoh'); p.fr = e.querySelector('iframe');
     p.fr.src = srcFor(k, o); sig = sigOf(o);
     e.style.zIndex = ++zTop;
@@ -161,23 +169,27 @@
   }
   function drag(p) {
     function begin(ev, mode) {
-      if (narrow() || p.max) return; if (ev.button !== undefined && ev.button !== 0) return;
+      if (narrow() || tight || p.max) return; if (ev.button !== undefined && ev.button !== 0) return;
       if (mode === 'm' && ev.target.closest('button')) return;
       ev.preventDefault(); var r0 = { l: p.r.l, t: p.r.t, w: p.r.w, h: p.r.h }, x0 = ev.clientX, y0 = ev.clientY, tg = ev.currentTarget, S = stage();
       try { tg.setPointerCapture(ev.pointerId); } catch (x) {}
-      p.custom = true;
+      if (mode === 'm') p.custom = true;
       function mv(e) {
-        var dx = e.clientX - x0, dy = e.clientY - y0, r;
-        if (mode === 'm') r = { l: Math.max(0, Math.min(Math.max(S.w, box.scrollWidth) - 80, r0.l + dx)), t: Math.max(0, Math.min(S.h - 240, r0.t + dy)), w: r0.w, h: r0.h };
-        if (mode === 'm') r.h = Math.max(240, Math.min(r0.h, S.h - r.t));
-        else r = { l: r0.l, t: r0.t, w: Math.max(320, r0.w + dx), h: Math.max(HB + 160, Math.min(S.h - r0.t, r0.h + dy)) };
-        p.r = r; layout();
+        var dx = e.clientX - x0, dy = e.clientY - y0;
+        if (mode === 'm') { p.r = { l: Math.max(0, Math.min(Math.max(S.w, box.scrollWidth) - 80, r0.l + dx)), t: Math.max(0, Math.min(S.h - 240, r0.t + dy)), w: r0.w, h: r0.h }; }
+        /* every size change applies to all the phones together */
+        else if (mode === 'l') SZ.w = Math.max(MINW, Math.min(MAXW, r0.w - dx));
+        else if (mode === 'e') SZ.w = Math.max(MINW, Math.min(MAXW, r0.w + dx));
+        else { SZ.w = Math.max(MINW, Math.min(MAXW, r0.w + dx)); SZ.h = Math.max(HB + 280, Math.min(S.h, r0.h + dy)); }
+        layout();
       }
-      function up() { tg.removeEventListener('pointermove', mv); tg.removeEventListener('pointerup', up); tg.removeEventListener('pointercancel', up); }
+      function up() { tg.removeEventListener('pointermove', mv); tg.removeEventListener('pointerup', up); tg.removeEventListener('pointercancel', up); if (mode !== 'm') saveSz(); }
       tg.addEventListener('pointermove', mv); tg.addEventListener('pointerup', up); tg.addEventListener('pointercancel', up);
     }
     p.hd.addEventListener('pointerdown', function (e) { begin(e, 'm'); });
     p.el.querySelector('.ctoz').addEventListener('pointerdown', function (e) { begin(e, 'r'); });
+    p.el.querySelector('.ctoe.l').addEventListener('pointerdown', function (e) { begin(e, 'l'); });
+    p.el.querySelector('.ctoe.r').addEventListener('pointerdown', function (e) { begin(e, 'e'); });
   }
 
   /* ---------- the two menu icons ---------- */
