@@ -97,7 +97,7 @@
     if (list === null) h += '<p class="mse">Loading...</p>';
     else if (tf && real() && !tfIds && (list || []).some(function (t) { return !t._s; })) h += '<p class="mse">Finding everyone tagged ' + esc(tf) + '...</p>';
     else if (!R.length) h += '<p class="mse">' + (tf ? 'Nobody here is tagged ' + esc(tf) + (filt !== 'all' || q ? ' with this filter' : '') + '.' : q ? 'Nothing matches "' + esc(q) + '".' : filt === 'clients' ? 'Set an appointment inside any conversation and that person shows here, with a claim binder.' : 'When a homeowner talks to your assistant, the conversation lands here.') + '</p>';
-    else h += (R.some(function (t) { return t._s; }) && window.ctSample ? ctSample.what() : '') + '<div class="card msr">' + R.map(function (t) { return rowH(t); }).join('') + '</div>';
+    else h += (R.some(function (t) { return t._s; }) && window.ctSample ? ctSample.what() : '') + '<div class="card msr">' + R.map(function (t) { return rowH(t, t.id === window.__ctTypId); }).join('') + '</div>';
     return h;
   }
   var PG = [['Pillar', 'Public Adjuster vs. Insurance Adjuster: Who Works for You on Your Claim?', '/cedric-moore/'],['Answer', 'Why Is My First Insurance Check Smaller Than My Estimate?', '/cedric-moore/first-check-smaller/'],['Answer', 'Should I Cash My Insurance Check If It Is Too Low?', '/cedric-moore/cash-the-check/'],['Answer', 'What To Do When the Adjuster Only Looked at Part of the Damage', '/cedric-moore/adjuster-only-roof/'],['Answer', 'My Claim Was Denied for Wear and Tear. Now What?', '/cedric-moore/wear-and-tear-denial/'],['Answer', 'How Much Does a Public Adjuster Cost in Florida?', '/cedric-moore/public-adjuster-cost-florida/'],['Answer', 'Will My Insurance Company Drop Me If I Hire a Public Adjuster?', '/cedric-moore/will-insurer-drop-me/'],['Answer', 'Should I Make Repairs Before the Insurance Adjuster Comes?', '/cedric-moore/repairs-before-adjuster/'],['Answer', 'What Is Recoverable Depreciation and How Do I Get It Back?', '/cedric-moore/recoverable-depreciation/'],['Answer', 'Can My Roofer or Contractor Handle My Insurance Claim?', '/cedric-moore/roofer-handle-claim/'],['Answer', 'How Long Do I Have to File or Reopen a Claim in Florida?', '/cedric-moore/claim-deadlines-florida/'],['Answer', 'What Does a Reservation of Rights Letter Mean?', '/cedric-moore/reservation-of-rights-letter/'],['Answer', 'My Insurance Claim Is Taking Forever. What Can I Do?', '/cedric-moore/claim-taking-too-long/']];
@@ -354,12 +354,13 @@
   }
   /* Dec 11: tells a page that shows the app inside it (the client hand-off viewer, /scratch/handoff/) that this person just moved to Clients. Nothing else listens. */
   function movedHook(x) { var d = { id: x.id, name: x.name }; try { window.dispatchEvent(new CustomEvent('ct:moved-to-client', { detail: d })); } catch (e) {} try { if (window.parent !== window) window.parent.postMessage({ ct: 'moved-to-client', id: d.id, name: d.name }, location.origin); } catch (e) {} }
-  function refresh() { var el = (C.cur && document.querySelector('.view[data-v="' + C.cur() + '"] #tnpv')) || document.getElementById('tnpv'); if (!el || !C.cur) return; if (C.cur() === 'messages') el.innerHTML = view(); else if (C.cur() === 'thread') { el.innerHTML = tviewS(); var c = el.querySelector('.mtc'); if (c) { c.scrollTop = c.scrollHeight; var pb = estB === 'chat' && c.querySelector('.ctbec.pul'); if (pb) estInView(pb.closest('.mtn') || pb); } estMount(el); } }
+  function paintHome() { try { var els = document.querySelectorAll('[data-hmfd]'); if (!els.length || real()) return; var h = view().replace('id="msq"', 'id="hmq"'); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; var a = document.activeElement, keep = a && a.id === 'hmq' && els[i].contains(a), pos = keep ? a.selectionStart : 0; els[i].__sig = h; els[i].innerHTML = h; if (keep) { var n = els[i].querySelector('#hmq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } } var ns = document.querySelectorAll('[data-lcn]'), N = (list || []).length; for (var k = 0; k < ns.length; k++) ns[k].textContent = N; } catch (e) {} }
+  function refresh() { paintHome(); var el = (C.cur && document.querySelector('.view[data-v="' + C.cur() + '"] #tnpv')) || document.getElementById('tnpv'); if (!el || !C.cur) return; if (C.cur() === 'messages') el.innerHTML = view(); else if (C.cur() === 'thread') { el.innerHTML = tviewS(); var c = el.querySelector('.mtc'); if (c) { c.scrollTop = c.scrollHeight; var pb = estB === 'chat' && c.querySelector('.ctbec.pul'); if (pb) estInView(pb.closest('.mtn') || pb); } estMount(el); } }
 
   /* Messages tab badge (Ezekiel Dec 9): a count of unread homeowner conversations on the Messages icon, on every screen. */
   var bN = -1, bPoll = 0;
   function bCount() { return (list || []).filter(function (t) { return t.unread && !(t._s && real()); }).length; }
-  function bPaint() {
+  function bPaint() { paintHome();
     var n = bCount();
     document.querySelectorAll('.nav span[data-tab="messages"]').forEach(function (sp) {
       var i = sp.querySelector('i.bd.mbd');
@@ -607,7 +608,7 @@
       return;
     }
   }, true);
-  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'msq') { q = e.target.value; var el = document.getElementById('tnpv'), pos = e.target.selectionStart; if (el && C.cur() === 'messages') { el.innerHTML = view(); var n = document.getElementById('msq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } });
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'hmq') { q = e.target.value; paintHome(); return; } if (e.target && e.target.id === 'msq') { q = e.target.value; var el = document.getElementById('tnpv'), pos = e.target.selectionStart; if (el && C.cur() === 'messages') { el.innerHTML = view(); var n = document.getElementById('msq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } });
   var ay = null;
   document.addEventListener('touchstart', function (e) { var m = document.getElementById('mas'); if (m && m.classList.contains('on') && e.target.closest && (e.target.closest('.mah') || e.target.closest('.mat'))) ay = e.touches[0].clientY; else ay = null; }, { passive: true });
   document.addEventListener('touchmove', function (e) { if (ay === null) return; var dy = e.touches[0].clientY - ay, m = document.getElementById('mas'); if (!m) return;
@@ -677,6 +678,8 @@
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
     cur: function () { return open; },
     /* Dec 21: the sample arrival engine (ct-arrivals.js) adds a new sample person to the top of the sample pile; the newest arrivals (cap) stay, nothing is saved */
+    homeView: function () { return view().replace('id="msq"', 'id="hmq"'); },
+    paintHome: paintHome,
     homeRows: function (n, tyId) { load(); var L = list || [], h = L.slice(0, n).map(function (t) { return rowH(t, t.id === tyId).replace('class="msi"', 'class="msi" role="button" tabindex="0"'); }).join(''); return '<div class="msr ctlc-m">' + h + (L.length > n ? '<div class="msi ctlc-all" role="button" tabindex="0">See all ' + L.length + ' &rsaquo;</div>' : '') + '</div>'; },
     homeCount: function () { load(); return (list || []).length; },
     rowHtml: function (id, ty) { var t = SAMPLE.filter(function (y) { return y.id === id; })[0]; return t ? rowH(t, ty) : ''; },

@@ -76,7 +76,7 @@
 
   /* ---------- delivery into this window's own lists (top window and any workspace window frame) ---------- */
   function deliver(p, quiet) {
-    var w = window, M = w.__ctMsg;
+    var w = window, M = w.__ctMsg; w.__ctTypId = p.th.id;
     if (M && M.addSample) M.addSample(JSON.parse(JSON.stringify(p.th)), CAP);
     try {
       var POOL = w.__lcPool, S = w.__lcS;
