@@ -775,3 +775,6 @@
 
 /* one shared message block (mic/send in one slot, grows upward) */
 (function(){if(!window.CTMsgBar){var sc=document.createElement('script');sc.src='/assets/ct-msgbar.js?v=1';document.head.appendChild(sc)}})();
+
+/* Dec 21: the adjuster's own message box stays dark with light typing (the white box hid what was typed) */
+(function(){var st=document.createElement('style');st.textContent='.mti .mbx{background:#1C1F24!important;border-color:#2A2E35!important;color:#fff!important}.mti .mbx textarea{color:#fff!important;-webkit-text-fill-color:#fff!important;caret-color:#F5A524}.mti .mbx textarea::placeholder{color:#9AA4AD!important;-webkit-text-fill-color:#9AA4AD}';document.head.appendChild(st)})();
