@@ -375,7 +375,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  $('mic').onclick=function(){record('mic',story)};
  /* Share passes on the adjuster's own card, never her claim. Ask Esther opens her one chat with Esther (the adjuster sees all of it). */
  $('shr').onclick=shareOpen;
- $('ask').onclick=function(){if(SAMPLE){tagNow('Asked Esther.');paintTalk();status('On a real claim this opens Esther, who answers questions about the claim.');return}location.href='/api/binder/esther-answers?'+QS};
+ $('ask').onclick=function(){if(SAMPLE){tagNow('Asked Esther.');paintTalk();return}location.href='/api/binder/esther-answers?'+QS};
  $('voice').onclick=function(){record('voice',voice)};
  $('vcancel').onclick=function(){if(rec&&rec.m){rec.drop=true;rec.m.stop()}};
 
@@ -392,7 +392,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   poll:function(c,s){return cget('?'+QS+'&call='+c+'&since='+(s||0))}};
  function info(){if(!D)return {};var f=D.claim,fn=D.adjuster.first;return {photo:D.adjuster.photo||'',sub:f.title,replyChat:function(){show(false);var m=$('msg');m.value="Can't talk now, I'll call you back";try{m.focus()}catch(e){}},rows:[['Adjuster',fn],['Claim',f.title],['Insurance',f.carrier],['Date of loss',f.loss_date],['Stands',f.stands],['Items',String(D.items.length)]],
   chat:D.timeline.filter(function(m){return m.kind==='msg'}).slice(-3).map(function(m){return (m.who==='homeowner'?'You':m.who==='adjuster'?fn:'Helper')+': '+m.text}),photos:D.photos.map(function(p){return p.url})}}
- function dial(v){if(SAMPLE&&D){status('On a real claim this '+(v?'starts a video call with ':'calls ')+D.adjuster.first+'.');return}if(!window.CTRTC||!D)return;show(false);window.CTRTC.sound.unlock();window.CTRTC.dial(AD,{video:v,name:D.adjuster.first,info:info})}
+ function dial(v){if(SAMPLE&&D){tagNow(v?'Video call with '+D.adjuster.first+'.':'Called '+D.adjuster.first+'.');paintTalk();return}if(!window.CTRTC||!D)return;show(false);window.CTRTC.sound.unlock();window.CTRTC.dial(AD,{video:v,name:D.adjuster.first,info:info})}
  
  setInterval(function(){if(document.hidden||!window.CTRTC||window.CTRTC.busy()||!D)return;cget('?'+QS).then(function(j){if(j&&j.ok&&j.incoming&&!window.CTRTC.busy())window.CTRTC.ring(AD,{call:j.incoming.call,kind:j.incoming.kind,offer:j.incoming.offer,name:D.adjuster.first,info:info})})},3000);
  /* ?dial=1 (or dial=video): the homeowner tapped "Call <adjuster>" on a card (Dec 9). Once her claim is in, the call starts through the same
