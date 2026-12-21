@@ -71,9 +71,9 @@
   function sigOf(o) { return o ? o.full + '|' + (o.msgs || []).length + '|' + JSON.stringify((o.msgs || []).slice(-1)).slice(0, 80) + '|' + (o.appt || '') : 'none'; }
   function srcFor(k, o) {
     var t = Date.now();
-    if (k === 'cc') return '/backoffice/sampleadjuster/contractor.html' + (o ? '?n=' + encodeURIComponent(o.first) + '&t=' + t : '');
+    if (k === 'cc') return '/backoffice/sampleadjuster/contractor.html?lbl=' + encodeURIComponent('Contractor binder') + (o ? '&n=' + encodeURIComponent(o.first) + '&t=' + t : '');
     if (o) { try { localStorage.setItem('ct_hov', JSON.stringify({ first: o.first, claim: o.claim || '', appt: o.appt || '', adj: o.adj || 'Cedric', adjFull: o.adjFull || '', photo: o.photo || '', msgs: o.msgs || [], at: t })); } catch (e) {} }
-    return '/binder/?c=sample' + (o ? '&pv=1' : '') + (k === 'hb' ? '&open=1' : '') + '&t=' + t;
+    return '/binder/?c=sample&lbl=' + encodeURIComponent('Homeowner binder') + (o ? '&pv=1' : '') + (k === 'hb' ? '&open=1' : '') + '&t=' + t;
   }
   function reload() {
     var o = data(); sig = sigOf(o);
