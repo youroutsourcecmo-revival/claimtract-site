@@ -720,6 +720,11 @@
   function thumbsOf(t) { var h = 0, k = String(t.id); for (var i = 0; i < k.length; i++) h += k.charCodeAt(i) * (i + 3); return [THUMBS[h % THUMBS.length], THUMBS[(h + 4) % THUMBS.length]].map(function (f) { return '/assets/claimphotos/' + f; }); }
   function moveStage(id, to) {
     if (real() || !list) return false; var t = list.filter(function (y) { return y.id === id; })[0]; if (!t) return false;
+    if (to === 'gone') { /* Dec 22 (Ezekiel): visitors come and go; someone on the site leaves and the live number ticks down */
+      var gl = document.querySelectorAll('[data-msopen="' + id + '"]'), gv = false; for (var gi = 0; gi < gl.length; gi++) { if (gl[gi].offsetWidth) { gl[gi].classList.add('mvout'); gv = true; } }
+      var gdo = function () { var ix = list.indexOf(t); if (ix >= 0) list.splice(ix, 1); try { bPaint(); } catch (e) {} refresh(); };
+      if (gv) setTimeout(gdo, 650); else gdo(); return true;
+    }
     var from = stg(t), leaving = (from === 'read' || from === 'type' || from === 'photo') !== (to === 'read' || to === 'type' || to === 'photo') || to === 'sched';
     var els = document.querySelectorAll('[data-msopen="' + id + '"]'), vis = false; for (var i = 0; i < els.length; i++) { if (els[i].offsetWidth) { if (leaving) els[i].classList.add('mvout'); vis = true; } }
     var f = String(t.name).split(' ')[0];
@@ -754,7 +759,8 @@
     var order = ['type', 'photo', 'read', 'human', 'name'], pick = order[Math.floor(Math.random() * order.length)], t2 = oldest(pick) || oldest('read') || oldest('name');
     if (!t2) return null; var gg = stg(t2); return mv(t2, STORD[STORD.indexOf(gg) + 1]);
   }
-  window.__ctMsg = { moveStage: moveStage, pickMove: pickMove, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'all'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
+  function pickLeave() { if (real() || !list) return null; var a = list.filter(function (t) { var g = stg(t); return t.kind === 'lead' && t.live && (g === 'read' || g === 'type' || g === 'photo') && t.id !== open; }); return a.length ? a[Math.floor(Math.random() * a.length)].id : null; }
+  window.__ctMsg = { moveStage: moveStage, pickMove: pickMove, pickLeave: pickLeave, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'all'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
     /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */
     sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },

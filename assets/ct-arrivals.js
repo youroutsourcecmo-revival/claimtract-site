@@ -166,7 +166,17 @@
     var m = window.__ctMsg.pickMove(); if (!m) { mvLeft = 4; return; }
     window.ctArr.move(m.id, m.to); frames().forEach(function (w) { try { w.ctArr.move(m.id, m.to); } catch (e) {} });
   }
-  if (TOP) { st.left = ri(5, 8); setInterval(tick, 1000); setInterval(moveTick, 1000); }
+  /* Dec 22 (Ezekiel): "5 people on your site, 19 people, 2 people": the crowd on a big site swings up and down. A wandering target (2 to 28);
+     above it, visitors leave; below it, more arrive. The headline, the Live now tab and the Home list are all the same count. */
+  var crowdT = 14, crowdLeft = ri(5, 9), crowdX = 0, CROWD = [2, 3, 5, 7, 9, 12, 15, 19, 23, 27];
+  function crowdTick() {
+    if (!on() || isReal()) return; var M = window.__ctMsg; if (!(M && M.pickLeave && M.homeCount && M.addSample)) return;
+    if (--crowdLeft <= 0) { var nt = crowdT; while (nt === crowdT) nt = CROWD[Math.floor(Math.random() * CROWD.length)]; crowdT = nt; crowdLeft = ri(7, 14); }
+    var n = M.homeCount(), k;
+    if (n > crowdT) { for (k = 0; k < 2 && n > crowdT && n > 2; k++, n--) { var id = M.pickLeave(); if (!id) break; window.ctArr.move(id, 'gone'); frames().forEach(function (w) { try { w.ctArr.move(id, 'gone'); } catch (e) {} }); } }
+    else if (n < crowdT && Date.now() - crowdX > 1500) { crowdX = Date.now(); arrive(); }
+  }
+  if (TOP) { st.left = ri(5, 8); setInterval(tick, 1000); setInterval(moveTick, 1000); setInterval(crowdTick, 1200); }
   else {
     /* a workspace window opened later: replay what has already arrived, quietly */
     var tries = 0, rep = setInterval(function () {
