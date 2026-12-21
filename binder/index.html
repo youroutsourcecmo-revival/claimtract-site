@@ -147,7 +147,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
    <nav id="tabs" aria-label="Claims" hidden></nav>
    <div id="scr"><div id="inside"></div><div id="ctrc" style="padding:0 16px"></div></div><div id="ctrb" style="padding:0 16px"></div>
    <div class="st" id="note" role="status" hidden></div>
-   <div id="perm" hidden><label><input type="checkbox" id="share"><span id="line"></span></label><a href="/api/binder/story/terms" target="_blank" rel="noopener">Terms</a></div>
+   <div id="perm" hidden></div>
    <div id="kinds" hidden><button type="button" data-doc="dec_front">Policy front</button><button type="button" data-doc="dec_back">Policy back</button><button type="button" data-doc="carrier_letter">Insurer letter</button><button type="button" data-doc="other">Other</button></div>
    <nav id="lip" aria-label="Add to your papers"><button type="button" id="cam" aria-label="Photo or video"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" id="scan" aria-expanded="false" aria-label="Scan a document"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button><button type="button" id="clip" aria-label="Add a file"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button><button type="button" id="mic" aria-label="Tell your story"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></button><button type="button" id="shr" aria-label="Share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg></button><button type="button" id="ask" aria-label="Ask Esther"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 2.2M12 14.5h.01"/></svg></button></nav>
    <button type="button" id="bx" aria-label="Close" class="ib"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -189,7 +189,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
    photos:[{id:'p1',at:t(97.6),who:'homeowner',url:'/assets/claimphotos/ceiling2.jpg'}],letters:[{id:'l1',at:t(29),who:'adjuster',url:'/free/app/sample-doc.html'}],
    requests:[{id:1,status:'open'}],request:{id:1},calls:[{who:'Sample Mutual claims line',notes:'Three claims opened, one desk adjuster for all',at:t(28)}],
    items:[{room:'Bedroom',item:'Ceiling drywall',notes:'Stained and soft near the light',at:t(29)}],voice_notes:[]};
-  SS={ok:true,stories:[],scans:[{id:'l1',label:'Letter of representation',state:'done'}],permission:{on:true,text:"Cedric may share this claim's chain of events, name and address removed, to teach others how claims should be run."}};
+  SS={ok:true,stories:[],scans:[{id:'l1',label:'Letter of representation',state:'done'}],permission:{on:true,text:""}};
   SCT={ok:true,trade:'roofing',words:'Cedric suggests these. You choose.',cards:[{name:'Marsh Point Roofing',trade:'Roofing',city:'Orlando',ref:'a'},{name:'Dry Fast Restoration',trade:'Water cleanup',city:'Winter Park',ref:'b'}]};
   /* Dec 11 (Ezekiel: "I just created the binder. I need to see what the homeowner sees."): ?c=sample&pv=1 is the adjuster's
      "See what <name> sees" preview (assets/ct-hoview.js). It reads the person, claim, appointment and their chat from this
@@ -206,7 +206,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
    SD={ok:true,id:'sample',name:hf,adjuster:{name:PV.adjFull||af,first:af,phone:'',slug:'',photo:PV.photo||''},claim:SCL.sample,timeline:tl,
     photos:tl.some(function(m){return m.kind==='photo'})?[{id:'p1',at:tt(5),who:'homeowner',url:PVph||(/roof|shingle|wind|hail/i.test(PV.claim||'')?'/assets/claimphotos/roof1.jpg':'/assets/claimphotos/ceiling.jpg')}]:[],letters:[],requests:[],request:null,calls:[],items:[],voice_notes:[],
     appointment:PV.appt?{label:PV.appt,with:af}:null};
-   SS={ok:true,stories:[],scans:[],permission:{on:true,text:af+" may share this claim's chain of events, name and address removed, to teach others how claims should be run."}};SCT={ok:false}}
+   SS={ok:true,stories:[],scans:[],permission:{on:true,text:""}};SCT={ok:false}}
   /* Dec 21: no orange strip. The header already says whose phone it is; in sample mode nothing is sent (api() answers from the sample data). */
   })()}
  function smpSaid(){}
@@ -260,7 +260,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   var st=(S&&S.stories)||[];
   h+='<h2>Your story</h2>'+(st.length?st.map(function(s){return row(s.state==='done'?s.text:s.state==='writing'?'Writing it out':'Recording saved',s.at)}).join(''):'<div class="none">'+(S?'Not recorded yet':'Not loaded')+'</div>');
   $('inside').innerHTML=h;$('scr').scrollTop=top;
-  $('perm').hidden=!S;if(S){$('line').textContent=S.permission.text;$('share').checked=shared()}
+  $('perm').hidden=true
   size()}
 
  function bubble(m,reqs){var me=m.who==='homeowner',cls='b'+(m.kind==='event'?' sy':me?' me':m.who==='assistant'?' es':''),t='<small>'+esc(clock(m.at))+'</small>';
@@ -340,8 +340,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  $('hspk').onclick=function(){toastOn(true)};
  fetch('/assets/esther-strip.json?v=1221b').then(function(r){return r.json()}).then(function(j){LN=j&&j.homeowner;labels();voices();paintStrip()}).catch(function(){}) /* ---------- permission: checked from the day the binder is issued; her uncheck holds on this phone even if saving it failed */
  function shared(){return !off&&!(S&&!S.permission.on)}
- $('share').onchange=function(){var on=this.checked;off=!on;if(on&&S)S.permission.on=true;status('Saving');
-  post('/api/binder/story/permission',{on:on}).then(function(j){if(j.ok){S=j;status(on?'Turned on.':'Turned off.')}else status('Not saved. Try again.');paintBinder()})};
+ 
 
  /* ---------- the lip: everything goes straight into the binder */
  function pick(accept,capture,done){var i=document.createElement('input');i.type='file';i.accept=accept;if(capture)i.setAttribute('capture',capture);i.hidden=true;document.body.appendChild(i);i.onchange=function(){if(i.files&&i.files[0])done(i.files[0]);i.remove()};i.click()}
