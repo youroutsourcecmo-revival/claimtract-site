@@ -15,13 +15,40 @@
     if (msg) d.text = msg;
     return d;
   }
+  /* Short address (Atlas): POST /api/pages/share-link makes one code per name and draws the name picture before it answers.
+     One call per name per open Share screen (cache); anything but ok + a claimtract.com/c/ address falls back to the long address. */
+  var cache = {};
+  function clean(name) { name = String(name || '').replace(/[^A-Za-z]/g, '').slice(0, 20); return name ? name.charAt(0).toUpperCase() + name.slice(1).toLowerCase() : ''; }
+  function shortFor(loc, slug, name) {
+    name = clean(name);
+    if (!name || !/^[a-z0-9][a-z0-9-]*$/i.test(String(slug || ''))) return null;
+    var k = slug + '|' + name;
+    if (cache[k]) return cache[k];
+    var e = cache[k] = { url: '', done: false };
+    var f = (api.fetchImpl || (typeof fetch !== 'undefined' ? fetch : null));
+    e.p = new Promise(function (res) {
+      if (!f) { e.done = true; return res(''); }
+      var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); e.done = true; res(''); }, 4000);
+      f('/api/pages/share-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: slug, name: name }), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { clearTimeout(t); if (j && j.ok === true && typeof j.url === 'string' && j.url.indexOf('https://claimtract.com/c/') === 0) e.url = j.url; e.done = true; res(e.url); },
+              function () { clearTimeout(t); e.done = true; res(''); });
+    });
+    return e;
+  }
+  function resetShort() { cache = {}; }
+  function send(nav, d) {
+    if (nav.share) return nav.share(d).then(function () { return 'sheet'; });
+    var line = d.text ? d.text + '\n' + d.url : d.url;
+    var ok = nav.clipboard && nav.clipboard.writeText ? nav.clipboard.writeText(line) : Promise.reject(new Error('no clipboard'));
+    return ok.then(function () { return 'copy'; }, function () { try { var t = document.createElement('textarea'); t.value = line; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); return 'copy'; } catch (e) { throw e; } });
+  }
   function share(nav, loc, slug, msg, name) {
     var d = shareData(loc.origin, slug, msg, name);
     if (!d) return null;
-    if (nav.share) return { done: nav.share(d).then(function () { return 'sheet'; }) };
-    var line = d.text ? d.text + '\n' + d.url : d.url;
-    var ok = nav.clipboard && nav.clipboard.writeText ? nav.clipboard.writeText(line) : Promise.reject(new Error('no clipboard'));
-    return { done: ok.then(function () { return 'copy'; }, function () { try { var t = document.createElement('textarea'); t.value = line; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); return 'copy'; } catch (e) { throw e; } }) };
+    var e = shortFor(loc, slug, name), text = d.text;
+    if (!e || e.done) { if (e && e.url) d.url = e.url; return { done: send(nav, d) }; }
+    return { done: e.p.then(function (u) { if (u) d.url = u; return send(nav, d); }) };
   }
   /* the own-contractor Send icon: her phone's share sheet with the contractor card link only. TODO(Atlas): serve /<slug>/contractor/ (the contractor's own card). */
   function shareContractor(nav, loc, slug) {
@@ -31,6 +58,6 @@
     var ok = nav.clipboard && nav.clipboard.writeText ? nav.clipboard.writeText(d.url) : Promise.reject(new Error('no clipboard'));
     return { done: ok.then(function () { return 'copy'; }) };
   }
-  var api = { shareData: shareData, share: share, shareContractor: shareContractor };
+  var api = { shareData: shareData, share: share, shareContractor: shareContractor, shortFor: shortFor, resetShort: resetShort, fetchImpl: null };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CTBinderShare = api;
 })(this);
