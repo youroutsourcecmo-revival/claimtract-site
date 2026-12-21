@@ -612,14 +612,14 @@ function rfCard(){return '<div class="card ctrf" data-go="earn" role="button" ta
    Off = only the adjuster's own data, honest empty states, no SAMPLE labels. Remembered on this device, per account.
    No choice yet: the demo starts On; a real account is On until it has real pages (approved articles), then Off. */
 function smpKey(){if(typeof R==='undefined'||!R||typeof ME==='undefined'||!ME||/[?&]demo=/.test(location.search))return 'ct_smp_demo'+(window.top!==window.self?'_f':'');var M=ME;return 'ct_smp_'+String(M.id||M.uid||(M.adjuster&&M.adjuster.id)||(M.user&&M.user.id)||(M.profile&&M.profile.email)||'me')}
-function smpPref(){try{var v=localStorage.getItem(smpKey());return v==='1'?true:v==='0'?false:null}catch(e){return null}}
+function smpPref(){/* Dec 21: a workspace window (?stage=1) follows the page it sits in, so it shows the same sample people as the phone next to it */try{if(window.top!==window.self&&/[?&]stage=1/.test(location.search)&&typeof window.top.ctSmpState==='function'){var tv=window.top.ctSmpState();if(tv!==null&&tv!==undefined)return tv;var to=window.top.ctSmpOn;if(typeof to==='function')return !!to()}}catch(e){}try{var v=localStorage.getItem(smpKey());return v==='1'?true:v==='0'?false:null}catch(e){return null}}
 function smpReal(){return typeof R!=='undefined'&&!!R&&typeof ME!=='undefined'&&!!ME&&!/[?&]demo=/.test(location.search)}
 function smpHasPages(){return smpReal()&&+((ME.google&&ME.google.total)||0)>0}
 function smpOn(){var p=smpPref();if(p!==null)return p;return !smpHasPages()}
 /* for the section modules (assets/ct-samples.js): true = explicitly on, false = off, null = no choice, use the server's own rule */
 window.ctSmpState=function(){var p=smpPref();if(p!==null)return p;return smpHasPages()?false:null};
 window.ctSmpOn=smpOn;
-function smpSet(on){try{localStorage.setItem(smpKey(),on?'1':'0')}catch(e){}try{if(cur&&cur.dataset&&cur.dataset.v&&V[cur.dataset.v])render(cur.dataset.v)}catch(e){}try{window.dispatchEvent(new CustomEvent('ct-samples',{detail:{on:on}}))}catch(e){}}
+function smpSet(on){try{localStorage.setItem(smpKey(),on?'1':'0')}catch(e){}try{if(cur&&cur.dataset&&cur.dataset.v&&V[cur.dataset.v])render(cur.dataset.v)}catch(e){}try{window.dispatchEvent(new CustomEvent('ct-samples',{detail:{on:on}}))}catch(e){}try{[].forEach.call(document.querySelectorAll('iframe'),function(f){try{f.contentWindow.dispatchEvent(new CustomEvent('ct-samples',{detail:{on:on}}))}catch(e){}})}catch(e){}}
 function ssVals(){var paid=typeof plan==='undefined'||plan!=='free';
  if(!smpOn()&&!smpReal())return {views:0,calls:0,booked:0,scans:0,articles:0,facebook:0,instagram:0,google:0};
  if(typeof R!=='undefined'&&R&&typeof ME!=='undefined'&&ME){var list=((typeof ALR!=='undefined'&&ALR&&(ALR.alerts||ALR.items))||[]).filter(function(a){return !a._smp}),wk=Date.now()-7*864e5,c={views:0,calls:0,booked:0,scans:0,facebook:0,instagram:0,google:0};
