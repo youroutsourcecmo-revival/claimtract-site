@@ -68,7 +68,7 @@
     /* the live pool row (Live tab and Home card): the same person with the same words */
     var pm = [['h', tp[1]], ['a', 'I\'m sorry, ' + f + '. You\'re in the right place. When did you first notice it?'], ['h', 'Last night. I wanted to ask whether insurance covers it.']];
     if (ph) pm.push(['p', 'Sent a photo', [photo]]);
-    var po = { n: f, c: c[0], t: tp[0], s: ph ? 'Sent a photo' : 'Asked if it\u2019s covered', k: rnd(COLORS), m: pm };
+    var po = { tag: src === 'mc' ? (batch === 'Business card' ? 'Business card' : 'Marketing codes \u00b7 ' + batch) : LABEL[src], n: f, c: c[0], t: tp[0], s: ph ? 'Sent a photo' : 'Asked if it\u2019s covered', k: rnd(COLORS), m: pm };
     return { th: th, po: po, src: src, batch: batch, name: name };
   }
 
@@ -86,7 +86,7 @@
         S.rows = S.rows.filter(function (r) { return r.i !== i; }); S.rows.forEach(function (r) { r.ty = 0; r.a += 1; });
         S.rows.unshift({ i: i, a: 0, ty: 1 }); S.rows = S.rows.slice(0, 3);
         if (w.ctLcRows) [].forEach.call(w.document.querySelectorAll('[data-lcf]'), function (f) { f.innerHTML = w.ctLcRows(); });
-        [].forEach.call(w.document.querySelectorAll('[data-lcn]'), function (e) { e.textContent = S.rows.length; });
+        var NN = w.ctLcN ? w.ctLcN() : S.rows.length; [].forEach.call(w.document.querySelectorAll('[data-lcn]'), function (e) { e.textContent = NN; });
       }
     } catch (e) {}
     try { if (M && M.refresh) M.refresh(); } catch (e) {}
@@ -102,6 +102,8 @@
   }
   var B7 = { mc: 9, wb: 21, s1: 6, s2: 3, s3: 1 };
   function cnt(k) { return (B7[k] || 0) + (st[k] || 0); }
+  /* the Home card's count: the three already on the site, plus everyone who has arrived since */
+  window.ctLcN = function () { var T = 0; try { T = (window.top.ctArr || window.ctArr).total(); } catch (e) { T = window.ctArr ? window.ctArr.total() : 0; } return 3 + Math.min(22, T); };
   window.ctArr = {
     deliver: function (p) { deliver(p, true); bump(p); },
     count: function (k) { return st[k] || 0; },

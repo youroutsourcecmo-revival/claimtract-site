@@ -1,0 +1,3 @@
+#!/bin/sh
+# fails the push if any script or style address in the back office page carries an old version
+node "$(git rev-parse --show-toplevel)/tools/stamp-versions.js" --check || exit 1

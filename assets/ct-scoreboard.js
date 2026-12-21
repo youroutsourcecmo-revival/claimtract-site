@@ -88,11 +88,13 @@
   function stHtml(r,o){return r.ty?'<span class="ctlc-ty"><span class="ctlc-tyd"><i></i><i></i><i></i></span>is typing</span>':'<span>'+esc(o.s)+'</span>'}
   function ago(a){return a?a+'m':'now'}
   window.__lcPool=POOL;
-  function row(r,cls){var o=POOL[r.i];return '<div class="ctlc-b'+(cls?' '+cls:'')+'" data-lcp="'+r.i+'" role="button" tabindex="0" aria-label="Open '+esc(o.n)+'\'s conversation"><span class="ctlc-a" style="background:'+o.k+'">'+o.n.charAt(0)+'</span><div><b>'+esc(o.n)+' <span>· '+esc(o.c)+' ·</span> <em>'+esc(o.t)+'</em></b><small>'+stHtml(r,o)+(r.ty?'<time class="ctlc-pill">TYPING NOW</time>':'<time>'+ago(r.a)+'</time>')+'</small></div></div>'}
+  function row(r,cls){var o=POOL[r.i];return '<div class="ctlc-b'+(cls?' '+cls:'')+'" data-lcp="'+r.i+'" role="button" tabindex="0" aria-label="Open '+esc(o.n)+'\'s conversation"><span class="ctlc-a" style="background:'+o.k+'">'+o.n.charAt(0)+'</span><div><b>'+esc(o.n)+' <span>· '+esc(o.c)+' ·</span> <em>'+esc(o.t)+'</em></b><small>'+stHtml(r,o)+(o.tag?'<span class="ctlc-src">'+esc(o.tag)+'</span>':'')+(r.ty?'<time class="ctlc-pill">TYPING NOW</time>':'<time>'+ago(r.a)+'</time>')+'</small></div></div>'}
+  (function(){var c=document.createElement('style');c.textContent='.ctlc-b small span.ctlc-src{flex:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;font:700 13px/16px Inter,system-ui;color:#B7791F;white-space:nowrap}';document.head.appendChild(c)})();
   window.ctLcRows=function(){return ST.rows.map(function(r,j){return row(r,r.ty?'ctlc-nw ctlc-typ':'')}).join('')};
   function feedSeen(f){var r=f.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0}
+  function arrivalsOn(){try{return !!(window.ctArr&&window.ctArr.state.pool.length&&(!window.ctSmpOn||window.ctSmpOn()))}catch(e){return false}}
   function tick(){var fs=document.querySelectorAll('[data-lcf]'),vis=false;for(var q=0;q<fs.length;q++)if(feedSeen(fs[q]))vis=true;
-    if(vis&&!document.hidden){
+    if(vis&&!document.hidden&&!arrivalsOn()){
       var on={};ST.rows.forEach(function(r){on[r.i]=1});var ni=ST.nx,g=0;while(on[ni]&&g++<POOL.length)ni=(ni+1)%POOL.length;ST.nx=(ni+1)%POOL.length;
       ST.rows.forEach(function(r){r.ty=0;r.a+=1+(Math.random()<.4?1:0)});
       var nr={i:ni,a:0,ty:1};ST.rows.unshift(nr);ST.rows=ST.rows.slice(0,3);
