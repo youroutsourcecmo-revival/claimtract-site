@@ -55,7 +55,8 @@
   /* samples in a real account: names written for the demo (Gloria, Cedric) swapped for his own */
   var SRC = { door: 'Direct marketing', web: 'Your website', share: 'A share', mc: 'Marketing codes', wb: 'Website', s1: 'Share 1', s2: 'Share 2', s3: 'Share 3' };
   function rowH(t, ty) {
-      return '<div class="msi' + (t._mvAt && Date.now() - t._mvAt < 3500 ? ' mvin' : '') + '" data-msopen="' + esc(t.id) + '"><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + (t.live ? '<i class="mslive"></i>' : '') + '</span><div class="msb"><div><b>' + esc(t.name) + '</b>' + (t.nw ? '<em class="mlat n">New</em>' : (askIdx(t) >= 0 && !askDone) ? '<em class="mlat">Needs you</em>' : (pickIdx(t) >= 0 && !pickDone) ? '<em class="mlat w">Waiting</em>' : '') + (ty ? '<em class="mlat ty">Typing now</em>' : '<small>' + esc(t.at) + '</small>') + '</div><p>' + esc(t.last) + '</p><small>' + (t._s && window.ctSample ? ctSample.tag.replace('class="ctsmp"', 'class="ctsmp" style="margin:0 4px 0 0"') : '') + srcTag(t) + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'Prospect') + '</small></div>' + (t.unread ? '<span class="msd ' + (t.kind === 'client' ? 'y' : 'r') + '"></span>' : '') + '</div>';
+      if (!real()) { var sg = stg(t); ty = !!(sg === 'type' && t.live); }
+      return '<div class="msi' + (t._mvAt && Date.now() - t._mvAt < 3500 ? ' mvin' : '') + '" data-msopen="' + esc(t.id) + '"><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + (t.live ? '<i class="mslive"></i>' : '') + '</span><div class="msb"><div><b>' + esc(t.name) + '</b>' + (t.nw ? '<em class="mlat n">New</em>' : (askIdx(t) >= 0 && !askDone) ? '<em class="mlat">Needs you</em>' : (pickIdx(t) >= 0 && !pickDone) ? '<em class="mlat w">Waiting</em>' : '') + (ty ? '<em class="mlat ty">Typing now</em>' : '<small>' + esc(t.at) + '</small>') + '</div><p>' + esc(t.last) + '</p>' + (!real() && stg(t) === 'photo' && t.live ? '<span class="msth">' + thumbsOf(t).map(function (u) { return '<img src="' + esc(u) + '" alt="Photo sent" loading="lazy">'; }).join('') + '</span>' : '') + '<small>' + (t._s && window.ctSample ? ctSample.tag.replace('class="ctsmp"', 'class="ctsmp" style="margin:0 4px 0 0"') : '') + srcTag(t) + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'Prospect') + '</small></div>' + (t.unread ? '<span class="msd ' + (t.kind === 'client' ? 'y' : 'r') + '"></span>' : '') + '</div>';
   }
   function srcTag(t) { return t.src && SRC[t.src] ? esc(SRC[t.src]) + ' · ' : ''; }
   var ENDR = [['Sounds good, thank you.'], ['Okay, talk soon.']];
@@ -678,25 +679,47 @@
   /* Dec 22 (Ezekiel): people move between lists as they progress. Live now (on the page, talking with Esther) -> Prospects (gave a name or number) -> Clients (appointment set).
      ct-arrivals.js asks pickMove() for the next step every 20 to 30 seconds, then tells every window moveStage(id, to). A row fades out of its tab, then shows in the next one with a soft glow. Sample only. */
   (function () { var c = document.createElement('style'); c.textContent = '.msi{transition:opacity .6s,transform .6s,max-height .6s}.msi.mvout{opacity:0;transform:translateX(34px)}.msi.mvin{animation:ctmvin 3s ease-out}@keyframes ctmvin{0%{background:rgba(245,165,36,.38)}100%{background:transparent}}@media(prefers-reduced-motion:reduce){.msi,.msi.mvout{transition:none}.msi.mvin{animation:none}}'; document.head.appendChild(c); })();
+  /* stages, in order: read (reading an article) -> type (typing to Esther) -> photo (just sent photos) -> name (gave a name) -> human (asked for a human) -> sched (scheduled = client).
+     read, type, photo sit in Live now; name and human in Prospects; sched in Clients. A few seed people carry a starting stage so every stage shows from the first second. */
+  var STORD = ['read', 'type', 'photo', 'name', 'human', 'sched'], SEEDSTG = { L5: 'read', m1: 'photo', L1: 'human', L2: 'name', L3: 'name', L4: 'human' };
+  var THUMBS = ['ceiling.jpg', 'kitchen-floor.jpg', 'roof1.jpg', 'roof4.jpg', 'wet-floor.jpg', 'sink-cabinet.jpg', 'ceiling3.jpg', 'ceiling2.jpg', 'roof3.jpg'];
+  function stg(t) { if (real() || !t) return ''; if (t._stg) return t._stg; if (SEEDSTG[t.id]) return SEEDSTG[t.id]; if (t.arr && t.kind === 'lead') return (t.src === 'mc' || t.src === 'wb') ? 'read' : 'type'; return ''; }
+  function thumbsOf(t) { var h = 0, k = String(t.id); for (var i = 0; i < k.length; i++) h += k.charCodeAt(i) * (i + 3); return [THUMBS[h % THUMBS.length], THUMBS[(h + 4) % THUMBS.length]].map(function (f) { return '/assets/claimphotos/' + f; }); }
   function moveStage(id, to) {
     if (real() || !list) return false; var t = list.filter(function (y) { return y.id === id; })[0]; if (!t) return false;
-    var els = document.querySelectorAll('[data-msopen="' + id + '"]'), vis = false; for (var i = 0; i < els.length; i++) { if (els[i].offsetWidth) { els[i].classList.add('mvout'); vis = true; } }
+    var from = stg(t), leaving = (from === 'read' || from === 'type' || from === 'photo') !== (to === 'read' || to === 'type' || to === 'photo') || to === 'sched';
+    var els = document.querySelectorAll('[data-msopen="' + id + '"]'), vis = false; for (var i = 0; i < els.length; i++) { if (els[i].offsetWidth) { if (leaving) els[i].classList.add('mvout'); vis = true; } }
     var f = String(t.name).split(' ')[0];
     function apply() {
-      if (to === 'prospect') { t.live = 0; t.nw = 0; t.at = 'Just now'; t.last = f + ' gave a name and number.'; (t.msgs = t.msgs || []).push(['n', f + ' gave a name and number. Moved to Prospects.']); t._mvAt = Date.now(); }
-      else if (to === 'client') { addClient({ id: t.id, name: t.name, city: t.city, appt: 'Thursday · 10 AM', topic: '' }); t.live = 0; t.nw = 0; t._mvAt = Date.now(); }
+      t._stg = to; t.nw = 0; t._mvAt = Date.now();
+      if (to === 'read') { t.live = 1; t.last = f + ' is reading an article on your site.'; }
+      else if (to === 'type') { t.live = 1; }
+      else if (to === 'photo') { t.live = 1; t.last = 'Sent 2 photos.'; (t.msgs = t.msgs || []).push(['h', '[photo]', thumbsOf(t)]); }
+      else if (to === 'name') { t.live = 0; t.at = 'Just now'; t.last = f + ' gave a name and number.'; (t.msgs = t.msgs || []).push(['n', f + ' gave a name and number. Moved to Prospects.']); }
+      else if (to === 'human') { t.live = 0; t.at = 'Just now'; t.last = f + ' asked for a human.'; (t.msgs = t.msgs || []).push(['n', f + ' asked to talk with you.']); }
+      else if (to === 'sched') { t.live = 0; addClient({ id: t.id, name: t.name, city: t.city, appt: 'Thursday · 10 AM', topic: '' }); t._stg = 'sched'; t._mvAt = Date.now(); }
       try { bPaint(); } catch (e) {} refresh();
     }
-    if (vis) setTimeout(apply, 650); else apply(); return true;
+    if (vis && leaving) setTimeout(apply, 650); else apply(); return true;
   }
   function pickMove() {
-    if (real() || !list) return null; var now = Date.now(), live = [], pros = [];
-    list.forEach(function (t) { if (!t._b) t._b = now; if (t.kind === 'lead' && t.live) live.push(t); else if (t.kind === 'lead' && t.arr && now - (t._mvAt || t._b) > 50000) pros.push(t); });
-    var oldest = live[live.length - 1];
-    if (pros.length && Math.random() < .45) return { id: pros[pros.length - 1].id, to: 'client' };
-    if (oldest && live.length >= 3) return { id: oldest.id, to: 'prospect' };
-    if (pros.length) return { id: pros[pros.length - 1].id, to: 'client' };
-    return null;
+    if (real() || !list) return null; var now = Date.now(), C = {}, by = {}, live = [];
+    STORD.forEach(function (k) { C[k] = 0; by[k] = []; });
+    list.forEach(function (t) { var g = stg(t); if (!g) return; if (!t._b) t._b = now; if (g === 'sched' && t.kind !== 'client') return; C[g]++; by[g].push(t); if (t.kind === 'lead' && t.live) live.push(t); });
+    function oldest(g) { var a = by[g]; return a.length ? a[a.length - 1] : null; }
+    function mv(t, to) { return t ? { id: t.id, to: to } : null; }
+    /* never let Live now pile up */
+    if (live.length > 5) { var o = live[live.length - 1]; return mv(o, 'name'); }
+    var m = null;
+    if (!C.sched && by.human.length) m = mv(oldest('human'), 'sched');
+    else if (!C.human && by.name.length) m = mv(oldest('name'), 'human');
+    else if (!C.name && C.photo > 1) m = mv(oldest('photo'), 'name');
+    else if (!C.photo && by.type.length) m = mv(oldest('type'), 'photo');
+    else if (!C.type && by.read.length) m = mv(oldest('read'), 'type');
+    if (m) return m;
+    /* otherwise keep things turning: push one person a step, typists and photo senders first so the rows keep changing */
+    var order = ['type', 'photo', 'read', 'human', 'name'], pick = order[Math.floor(Math.random() * order.length)], t2 = oldest(pick) || oldest('read') || oldest('name');
+    if (!t2) return null; var gg = stg(t2); return mv(t2, STORD[STORD.indexOf(gg) + 1]);
   }
   window.__ctMsg = { moveStage: moveStage, pickMove: pickMove, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'all'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
     /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */

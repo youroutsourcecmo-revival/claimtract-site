@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   if (window.ctArr) return;
-  var TOP = window.top === window, CAP = 25, BASE = null;
+  var TOP = window.top === window, CAP = 60, BASE = null;
   var FIRST = ['Marisol', 'Greg', 'Tanya', 'Wes', 'Priya', 'Carla', 'Devon', 'Lena', 'Marcus', 'Joyce', 'Hector', 'Nina', 'Bryce', 'Alma', 'Terrell', 'Heidi', 'Omar', 'Rosa', 'Kyle', 'Brenda', 'Ivan', 'Tessa', 'Raul', 'Gwen', 'Dale', 'Mia', 'Curtis', 'Yolanda', 'Sam', 'Noreen', 'Andre', 'Paula', 'Victor', 'Lacey', 'Ben', 'Shira', 'Walt', 'Jasmine', 'Eddie', 'Colleen'];
   var LAST = ['Alvarez', 'Bennett', 'Carter', 'Delgado', 'Ellis', 'Foster', 'Gibson', 'Hamilton', 'Ingram', 'Jensen', 'Keller', 'Lopez', 'Monroe', 'Nguyen', 'Ortega', 'Patel', 'Quinn', 'Ramirez', 'Sutton', 'Turner', 'Underwood', 'Vasquez', 'Whitaker', 'Young', 'Zimmerman', 'Baldwin', 'Cruz', 'Dawson', 'Fisher', 'Garrett', 'Hudson', 'Jordan'];
   var CITY = [['Orlando', '32801', '407'], ['Winter Park', '32789', '407'], ['Kissimmee', '34741', '407'], ['Sanford', '32771', '407'], ['Lake Mary', '32746', '407'], ['Oviedo', '32765', '407'], ['Apopka', '32703', '407'], ['Clermont', '34711', '352'], ['Jacksonville', '32205', '904'], ['Orange Park', '32073', '904'], ['Ponte Vedra', '32082', '904'], ['St. Augustine', '32084', '904'], ['Tampa', '33602', '813'], ['Brandon', '33511', '813'], ['Largo', '33770', '727'], ['Naples', '34102', '239'], ['Fort Myers', '33901', '239'], ['Cape Coral', '33904', '239'], ['Pensacola', '32501', '850'], ['Gainesville', '32601', '352'], ['Ocala', '34470', '352'], ['Daytona Beach', '32114', '386'], ['Melbourne', '32901', '321'], ['Boca Raton', '33432', '561'], ['Hollywood', '33020', '954'], ['Aventura', '33180', '305'], ['Plantation', '33317', '954'], ['Sarasota', '34236', '941']];
@@ -147,7 +147,7 @@
     frames().forEach(function (w) { try { w.ctArr.deliver(p); } catch (e) {} });
     try {
       var a = p.th.name + ' \u00b7 ' + p.th.city, txt = 'Esther: ' + p.th.last.replace(/^Sent a photo\.$/, 'Sent a photo.');
-      var T = window; if (T.__ctNotify) T.__ctNotify(a, p.th.last, p.th.id); else if (T.__ct && T.__ct.toast) T.__ct.toast(a, p.th.last);
+      if (p.th.id.slice(1) % 3 !== 1) return; var T = window; if (T.__ctNotify) T.__ctNotify(a, p.th.last, p.th.id); else if (T.__ct && T.__ct.toast) T.__ct.toast(a, p.th.last);
     } catch (e) {}
   }
   function tick() {
@@ -155,17 +155,17 @@
     if (!(window.__ctMsg && window.__ctMsg.addSample)) return;
     if (paused()) return;
     if (--st.left > 0) return;
-    arrive(); st.left = ri(40, 60);
+    arrive(); st.left = ri(10, 15);
   }
   /* people move between lists every 20 to 30 seconds: Live now -> Prospects -> Clients (assets/ct-messages.js pickMove / moveStage) */
-  var mvLeft = ri(14, 22);
+  var mvLeft = ri(6, 9);
   function moveTick() {
     if (!on() || isReal()) return; if (!(window.__ctMsg && window.__ctMsg.pickMove)) return;
-    if (--mvLeft > 0) return; mvLeft = ri(20, 30);
-    var m = window.__ctMsg.pickMove(); if (!m) { mvLeft = 6; return; }
+    if (--mvLeft > 0) return; mvLeft = ri(8, 12);
+    var m = window.__ctMsg.pickMove(); if (!m) { mvLeft = 4; return; }
     window.ctArr.move(m.id, m.to); frames().forEach(function (w) { try { w.ctArr.move(m.id, m.to); } catch (e) {} });
   }
-  if (TOP) { st.left = ri(25, 40); setInterval(tick, 1000); setInterval(moveTick, 1000); }
+  if (TOP) { st.left = ri(5, 8); setInterval(tick, 1000); setInterval(moveTick, 1000); }
   else {
     /* a workspace window opened later: replay what has already arrived, quietly */
     var tries = 0, rep = setInterval(function () {
