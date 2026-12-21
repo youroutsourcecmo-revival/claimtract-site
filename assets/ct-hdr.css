@@ -1,0 +1,14 @@
+/* Dec 21: one dense header (WhatsApp-dense). Row 1: photo, name, license. Row 2: bare icons, no circles or boxes. */
+.hd{flex-direction:column;align-items:stretch;gap:0;padding:4px 4px 0}
+.hd .r1{display:flex;align-items:center;gap:8px;min-width:0;min-height:40px}
+.hd .ph{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:#2A3340}
+.hd .ph.in{display:grid;place-items:center;font-size:14px;font-weight:700;color:#F2F5F7}
+.hd .r1 .who{flex:1 1 auto}
+.hd .sb{flex:0 1 38%;min-width:0;text-align:right;font-size:13px;color:#B8C2CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lic{font-size:13px;color:#B8C2CC}.hd .sb:empty{display:none}
+.hd .r2{display:flex;flex-wrap:wrap;align-items:center;gap:0;min-height:40px}
+.hd .ib{flex:1 1 40px;max-width:64px;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:40px;height:40px;padding:0 4px;background:none;border:0;border-radius:0;color:#7FF0DC}
+.hd .ib:focus-visible,#grab:focus-visible{outline:2px solid #F5A524;outline-offset:-2px}
+.hd .ib.on{color:#FCA5A5}
+.hd .ib#hfn,.hd #hfn{font-size:13px;font-weight:700}
+.hd [hidden]{display:none!important}

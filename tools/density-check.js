@@ -10,7 +10,7 @@ const PAGES=[
  ['Card: shared','/cedric-moore/?watch=video&s=share&to=Janet&via=Mary'],
  ['Card: contact','/cedric-moore/?watch=card&s=shield'],
  ['Card: door ticket','/cedric-moore/?s=ticket'],
- ['Claim phone','/binder/?c=sample'],['Claim phone, papers open','/binder/?c=sample&open=1'],
+ ['Claim phone','/binder/?c=sample'],['Contractor phone','/free/app/contractor.html'],['Claim phone, papers open','/binder/?c=sample&open=1'],
  ['Free (adjuster home)','/free/'],['Builder preview','/free/build/?view=preview']];
 const WIDTHS=(process.env.W||'320,375,414,768').split(',').map(Number);
 (async()=>{const br=await chromium.launch({executablePath:'/usr/bin/google-chrome'});let bad=0;
