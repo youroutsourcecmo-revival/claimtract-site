@@ -20,7 +20,7 @@ st.textContent='#ctview{display:none}'+
 '#ctview button[aria-pressed=true]{background:#F5A524;color:#111}'+
 '#ctview button:focus-visible{outline:2px solid #fff;outline-offset:-3px}'+
 '#ctview button[data-hide][aria-pressed=true]{background:transparent;color:#F5A524}'+
-'html.cthidea #app.app{visibility:hidden!important;pointer-events:none!important}html.cthidea #ctcol,html.cthidea #esb{display:none!important}'+
+'html.cthidea #app.app,html.cthidea body #app.app{display:none!important}html.cthidea #ctcol,html.cthidea #esb{display:none!important}'+
 '#ctview svg{width:22px;height:22px;display:block}'+
 '}'+
 '@media (min-width:760px){html.ctframe #ctws{display:none!important}html.ctframe #ctnt{right:64px!important;left:auto!important}html.ctframe #esb{right:92px!important}#ctnt .ctbg{flex:none;min-width:24px;height:24px;line-height:24px;padding:0 7px;border-radius:12px;background:#fff;color:#111;font:800 13px/24px Inter,system-ui,sans-serif;text-align:center;text-decoration:none}}'+
