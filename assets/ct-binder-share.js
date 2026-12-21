@@ -5,16 +5,18 @@
    'copy' (a phone without one: the link, with her message, was copied) and rejects when she closes the sheet. */
 (function (root) {
   'use strict';
-  function shareData(origin, slug, msg) {
+  function shareData(origin, slug, msg, name) {
     if (!/^[a-z0-9][a-z0-9-]*$/i.test(String(slug || ''))) return null;
     var url = String(origin).replace(/\/+$/, '') + '/' + slug + '/card/';
+    name = String(name || '').replace(/[^A-Za-z]/g, '').slice(0, 20);
+    if (name) url += '?nm=' + name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
     msg = String(msg || '').trim().slice(0, 300);
     var d = { url: url };
     if (msg) d.text = msg;
     return d;
   }
-  function share(nav, loc, slug, msg) {
-    var d = shareData(loc.origin, slug, msg);
+  function share(nav, loc, slug, msg, name) {
+    var d = shareData(loc.origin, slug, msg, name);
     if (!d) return null;
     if (nav.share) return { done: nav.share(d).then(function () { return 'sheet'; }) };
     var line = d.text ? d.text + '\n' + d.url : d.url;

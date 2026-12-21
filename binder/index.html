@@ -311,16 +311,17 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  $('hcam').onclick=function(){photo()};
  /* Share: the Attention Homeowners card as a sheet, her optional message, then her phone's own share sheet */
  function shareOpen(){if(!D||!D.adjuster||!D.adjuster.slug){status('Not ready. Try again.');return}var fr=$('shfr'),u='/'+encodeURIComponent(D.adjuster.slug)+'/?watch=video&s=share&embed=1&nosh=1';
-  if(fr.getAttribute('data-u')!==u){fr.setAttribute('data-u',u);fr.style.visibility='hidden';var n=0,t=setInterval(function(){var ok=false;try{ok=!!fr.contentDocument.querySelector('.cth-wp')}catch(e){}if(ok||++n>40){clearInterval(t);fr.style.visibility=''}},150);fr.src=u}$('shsheet').hidden=false;$('shmsg').value='';$('shfor').value='';try{$('shback').focus()}catch(e){}}
+  if(fr.getAttribute('data-u')!==u){fr.setAttribute('data-u',u);fr.style.visibility='hidden';var n=0,t=setInterval(function(){var ok=false;try{ok=!!fr.contentDocument.querySelector('.cth-wp')}catch(e){}if(ok||++n>40){clearInterval(t);fr.style.visibility='';shNamePush()}},150);fr.src=u}$('shsheet').hidden=false;$('shmsg').value='';$('shfor').value='';$('shmsg').placeholder='Add a caption (optional)';try{$('shback').focus()}catch(e){}}
  function shareClose(){$('shsheet').hidden=true;var fr=$('shfr');fr.removeAttribute('data-u');fr.src='about:blank';fr.style.visibility=''}
  $('hshr').onclick=shareOpen;$('shback').onclick=shareClose;
  $('shsheet').addEventListener('keydown',function(e){if(e.key==='Escape')shareClose()});
  /* Her "Who is it for?" is kept as a clean first name (letters, 20 max, capitalized). Today nothing extra goes out with it: the name needs the per-share short link the server will provide. */
- $('shfor').oninput=function(){this.value=this.value.replace(/[^A-Za-z]/g,'').slice(0,20)};
  function shFor(){var n=$('shfor').value.replace(/[^A-Za-z]/g,'').slice(0,20);return n?n.charAt(0).toUpperCase()+n.slice(1).toLowerCase():''}
- $('shform').onsubmit=function(e){e.preventDefault();var m=$('shmsg').value.trim(),r=window.CTBinderShare&&window.CTBinderShare.share(navigator,location,D.adjuster.slug,m);
+ function shNamePush(){var n=shFor();$('shmsg').placeholder=n?'What do you want to say to '+n+'?':'Add a caption (optional)';try{$('shfr').contentWindow.postMessage({ctNm:n},location.origin)}catch(e){}}
+ $('shfor').oninput=function(){this.value=this.value.replace(/[^A-Za-z]/g,'').slice(0,20);shNamePush()};
+ $('shform').onsubmit=function(e){e.preventDefault();var m=$('shmsg').value.trim(),r=window.CTBinderShare&&window.CTBinderShare.share(navigator,location,D.adjuster.slug,m,shFor());
   if(!r){status('Not ready. Try again.');return}
-  r.done.then(function(how){shareClose();if(how==='copy')status('Link copied.')}).catch(function(err){if(err&&err.name==='AbortError')return;var u=window.CTBinderShare.shareData(location.origin,D.adjuster.slug,m),line=u.text?u.text+'\n'+u.url:u.url;try{navigator.clipboard.writeText(line).then(function(){shareClose();status('Link copied.')},function(){status('Not shared. Try again.')})}catch(x){status('Not shared. Try again.')}})};
+  r.done.then(function(how){shareClose();if(how==='copy')status('Link copied.')}).catch(function(err){if(err&&err.name==='AbortError')return;var u=window.CTBinderShare.shareData(location.origin,D.adjuster.slug,m,shFor()),line=u.text?u.text+'\n'+u.url:u.url;try{navigator.clipboard.writeText(line).then(function(){shareClose();status('Link copied.')},function(){status('Not shared. Try again.')})}catch(x){status('Not shared. Try again.')}})};
  /* Esther's toast: ONE list (/assets/esther-strip.json) gives the icons their labels and the toast its words, so they cannot drift.
     It shows only the icons on screen right now, stays until the X is tapped, and never makes a sound on its own. */
  var LN=null,VOICE={},tst=null;
@@ -404,7 +405,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 })();
 </script>
 <script src="/assets/ct-rtc.js?v=3"></script>
-<script src="/assets/ct-binder-share.js?v=2"></script>
+<script src="/assets/ct-binder-share.js?v=3"></script>
 <script src="/assets/ct-thumbs.js?v=1"></script>
 <script id="cetst-js" src="/assets/ct-esthertoast.js?v=3"></script>
 <script src="/assets/ct-hoesther.js?v=6"></script>
