@@ -694,7 +694,7 @@
     list.forEach(function (t) { if (!t._b) t._b = now; if (t.kind === 'lead' && t.live) live.push(t); else if (t.kind === 'lead' && t.arr && now - (t._mvAt || t._b) > 50000) pros.push(t); });
     var oldest = live[live.length - 1];
     if (pros.length && Math.random() < .45) return { id: pros[pros.length - 1].id, to: 'client' };
-    if (oldest && (live.length >= 3 || (live.length === 2 && now - oldest._b > 60000))) return { id: oldest.id, to: 'prospect' };
+    if (oldest && live.length >= 3) return { id: oldest.id, to: 'prospect' };
     if (pros.length) return { id: pros[pros.length - 1].id, to: 'client' };
     return null;
   }
