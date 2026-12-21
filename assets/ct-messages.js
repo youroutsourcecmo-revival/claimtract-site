@@ -53,7 +53,7 @@
 
   ]);
   /* samples in a real account: names written for the demo (Gloria, Cedric) swapped for his own */
-  var SRC = { door: 'Direct marketing', web: 'Your website', share: 'A share' };
+  var SRC = { door: 'Direct marketing', web: 'Your website', share: 'A share', mc: 'Marketing codes', wb: 'Website', s1: 'Share 1', s2: 'Share 2', s3: 'Share 3' };
   function srcTag(t) { return t.src && SRC[t.src] ? esc(SRC[t.src]) + ' · ' : ''; }
   var ENDR = [['Sounds good, thank you.'], ['Okay, talk soon.']];
   /* the phone and each workspace tab are separate copies of the app: a scripted lead's messages go to all of them */
@@ -675,6 +675,8 @@
     sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
     cur: function () { return open; },
+    /* Dec 21: the sample arrival engine (ct-arrivals.js) adds a new sample person to the top of the sample pile; the newest arrivals (cap) stay, nothing is saved */
+    addSample: function (t, cap) { if (real() || !smpOK() || !t) return false; var arrs = SAMPLE.filter(function (y) { return y.arr; }); while (arrs.length >= (cap || 25)) { var old = arrs.shift(), ix = SAMPLE.indexOf(old); if (ix >= 0) SAMPLE.splice(ix, 1); if (list && list !== SAMPLE) { var jx = list.indexOf(old); if (jx >= 0) list.splice(jx, 1); } } var at = 0; SAMPLE.splice(at, 0, t); if (list && list !== SAMPLE && list.indexOf(t) < 0) list.unshift(t); try { bPaint(); } catch (e) {} return true; },
     /* Dec 21: the back office 'other side' phones read the open person through these two (ct-otherside.js) */
     homeSent: function (id, x) { var t = (list || []).filter(function (y) { return y.id === id; })[0]; if (!t || !x) return false; t.msgs.push(['h', String(x)]); t.last = String(x); refresh(); return true; },
     hoData: function (id) { var t = (list || []).filter(function (x) { return x.id === id; })[0]; return t ? hoSee(t, true) : null; }, adj: function () { return hoSee({ name: 'x', msgs: [] }, true); }, name: function () { var t = curT(); return t ? t.name : ''; },
