@@ -106,7 +106,7 @@
     try {
       var ar = window.ctArr; if (!ar) return;
       var v = document.querySelector('button[data-ss="views"] b'), sc = document.querySelector('button[data-ss="scans"] b');
-      if (v) countUp(v, 3100 + ar.total()); if (sc) countUp(sc, 140 + ar.count('mc'));
+      if (v) countUp(v, 100 + (ar.total() % 9) - 4); if (sc) countUp(sc, 140 + ar.count('mc'));
       [['dm', 'mc'], ['wl', 'wb'], ['s1', 's1'], ['s2', 's2'], ['s3', 's3']].forEach(function (x) { var el = document.querySelector('[data-arrt="' + x[0] + '"]'); if (el) countUp(el, B7[x[1]] + ar.count(x[1])); });
       var mx = Math.max(cnt('mc'), cnt('wb'), cnt('s1'), cnt('s2'), cnt('s3'), 1);
       SRCKEY.forEach(function (k) { var b = document.querySelector('[data-arrk="' + k + '"]'), e = document.querySelector('[data-arrw="' + k + '"]'); if (b) countUp(b, cnt(k)); if (e) e.style.width = Math.round(cnt(k) / mx * 100) + '%'; });
