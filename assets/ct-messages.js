@@ -55,7 +55,7 @@
   /* samples in a real account: names written for the demo (Gloria, Cedric) swapped for his own */
   var SRC = { door: 'Direct marketing', web: 'Your website', share: 'A share', mc: 'Marketing codes', wb: 'Website', s1: 'Share 1', s2: 'Share 2', s3: 'Share 3' };
   function rowH(t, ty) {
-      return '<div class="msi" data-msopen="' + esc(t.id) + '"><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + (t.live ? '<i class="mslive"></i>' : '') + '</span><div class="msb"><div><b>' + esc(t.name) + '</b>' + (t.nw ? '<em class="mlat n">New</em>' : (askIdx(t) >= 0 && !askDone) ? '<em class="mlat">Needs you</em>' : (pickIdx(t) >= 0 && !pickDone) ? '<em class="mlat w">Waiting</em>' : '') + (ty ? '<em class="mlat ty">Typing now</em>' : '<small>' + esc(t.at) + '</small>') + '</div><p>' + esc(t.last) + '</p><small>' + (t._s && window.ctSample ? ctSample.tag.replace('class="ctsmp"', 'class="ctsmp" style="margin:0 4px 0 0"') : '') + srcTag(t) + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'Prospect') + '</small></div>' + (t.unread ? '<span class="msd ' + (t.kind === 'client' ? 'y' : 'r') + '"></span>' : '') + '</div>';
+      return '<div class="msi' + (t._mvAt && Date.now() - t._mvAt < 3500 ? ' mvin' : '') + '" data-msopen="' + esc(t.id) + '"><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + (t.live ? '<i class="mslive"></i>' : '') + '</span><div class="msb"><div><b>' + esc(t.name) + '</b>' + (t.nw ? '<em class="mlat n">New</em>' : (askIdx(t) >= 0 && !askDone) ? '<em class="mlat">Needs you</em>' : (pickIdx(t) >= 0 && !pickDone) ? '<em class="mlat w">Waiting</em>' : '') + (ty ? '<em class="mlat ty">Typing now</em>' : '<small>' + esc(t.at) + '</small>') + '</div><p>' + esc(t.last) + '</p><small>' + (t._s && window.ctSample ? ctSample.tag.replace('class="ctsmp"', 'class="ctsmp" style="margin:0 4px 0 0"') : '') + srcTag(t) + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'Prospect') + '</small></div>' + (t.unread ? '<span class="msd ' + (t.kind === 'client' ? 'y' : 'r') + '"></span>' : '') + '</div>';
   }
   function srcTag(t) { return t.src && SRC[t.src] ? esc(SRC[t.src]) + ' · ' : ''; }
   var ENDR = [['Sounds good, thank you.'], ['Okay, talk soon.']];
@@ -77,7 +77,7 @@
   }
   function ini(n) { return n.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
   function rows() {
-    var L = (list || []).filter(function (t) { return filt === 'all' || (filt === 'people' ? t.kind === 'lead' : t.kind === 'client'); });
+    var L = (list || []).filter(function (t) { return filt === 'all' || (filt === 'people' ? (t.kind === 'lead' && !(!real() && t.live)) : t.kind === 'client'); });
     if (tf) L = L.filter(hasTag);
     if (q) { var k = q.toLowerCase(); L = L.filter(function (t) { return (t.name + ' ' + t.city + ' ' + t.last + ' ' + (t.msgs || []).map(function (m) { return m[1]; }).join(' ')).toLowerCase().indexOf(k) >= 0; }); }
     return L;
@@ -85,12 +85,12 @@
   function view() {
     load();
     var all = list || [], live = all.filter(function (t) { return t.live && !(t._s && real()); });
-    var smx = !real(), nP = all.filter(function (t) { return t.kind === 'lead' && (smx || t.unread); }).length + (window.ctLiveTab && window.ctLiveTab.proCount ? window.ctLiveTab.proCount() : 0), nC = all.filter(function (t) { return t.kind === 'client' && (smx || t.unread); }).length;
+    var smx = !real(), nL = all.filter(function (t) { return t.kind === 'lead' && t.live; }).length, nP = all.filter(function (t) { return t.kind === 'lead' && (smx ? !t.live : t.unread); }).length + (window.ctLiveTab && window.ctLiveTab.proCount ? window.ctLiveTab.proCount() : 0), nC = all.filter(function (t) { return t.kind === 'client' && (smx || t.unread); }).length;
     var h = '<div class="msq"><input id="msq" type="search" placeholder="Search names and words" value="' + esc(q) + '" autocomplete="off"></div>';
-    h += '<div class="seg msf">' + [['all', 'All' + (smx && all.length ? ' <em class="g">' + all.length + '</em>' : '')], ['live', 'Live now' + (smx ? (all.length ? ' <em class="g">' + all.length + '</em>' : '') : (window.ctLiveTab && window.ctLiveTab.count() ? ' <em class="g">' + window.ctLiveTab.count() + '</em>' : ''))], ['people', 'Prospects' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]].map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
+    h += '<div class="seg msf">' + [['all', 'All' + (smx && all.length ? ' <em class="g">' + all.length + '</em>' : '')], ['live', 'Live now' + (smx ? (nL ? ' <em class="g">' + nL + '</em>' : '') : (window.ctLiveTab && window.ctLiveTab.count() ? ' <em class="g">' + window.ctLiveTab.count() + '</em>' : ''))], ['people', 'Prospects' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]].map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
     /* Dec 11: live conversations live here, in the Live now tab (ct-livetab.js). The old Live chat screen is gone. */
     /* Dec 22 (Ezekiel): in the sample, Live now lists the same people, with the same rows, as the Front Desk and Home. One list, one count. */
-    if (filt === 'live' && smx && pro && !(window.ctLiveTab && window.ctLiveTab.openId && window.ctLiveTab.openId())) { var LR = all.filter(function (t) { return !q || (t.name + ' ' + t.city + ' ' + t.last).toLowerCase().indexOf(q.toLowerCase()) >= 0; }); if (tf) LR = LR.filter(hasTag); return h + filterRow() + (LR.length ? '<div class="card msr">' + LR.map(function (t) { return rowH(t, t.id === window.__ctTypId); }).join('') + '</div>' : '<p class="mse">' + (q ? 'Nothing matches "' + esc(q) + '".' : 'Nobody here yet.') + '</p>') + '<p class="ltn">Sample. These are the same people as on your Home card and in your Front Desk. Tap one to open the conversation.</p>'; }
+    if (filt === 'live' && smx && pro && !(window.ctLiveTab && window.ctLiveTab.openId && window.ctLiveTab.openId())) { var LR = all.filter(function (t) { return t.kind === 'lead' && t.live; }).filter(function (t) { return !q || (t.name + ' ' + t.city + ' ' + t.last).toLowerCase().indexOf(q.toLowerCase()) >= 0; }); if (tf) LR = LR.filter(hasTag); return h + filterRow() + (LR.length ? '<div class="card msr">' + LR.map(function (t) { return rowH(t, t.id === window.__ctTypId); }).join('') + '</div>' : '<p class="mse">' + (q ? 'Nothing matches "' + esc(q) + '".' : 'Nobody on your site this minute. The next visitor shows here.') + '</p>') + '<p class="ltn">Sample. These visitors are on your page or talking with Esther right now. When one gives a name or number, they move to Prospects. Same people as on your Home card. Tap one to open the conversation.</p>'; }
     if (filt === 'live' && window.ctLiveTab) return h + window.ctLiveTab.html();
     h += filterRow();
     var R = rows();
@@ -674,7 +674,31 @@
     var s = document.createElement('script'); s.src = '/assets/ct-hoview.js?v=1213s'; s.onload = go; document.head.appendChild(s);
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-mbsee]'); if (!b) return; e.preventDefault(); e.stopPropagation(); var t = (list || []).filter(function (x) { return x.id === open; })[0]; if (t) hoSee(t); }, true);
-  window.__ctMsg = { client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'all'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
+
+  /* Dec 22 (Ezekiel): people move between lists as they progress. Live now (on the page, talking with Esther) -> Prospects (gave a name or number) -> Clients (appointment set).
+     ct-arrivals.js asks pickMove() for the next step every 20 to 30 seconds, then tells every window moveStage(id, to). A row fades out of its tab, then shows in the next one with a soft glow. Sample only. */
+  (function () { var c = document.createElement('style'); c.textContent = '.msi{transition:opacity .6s,transform .6s,max-height .6s}.msi.mvout{opacity:0;transform:translateX(34px)}.msi.mvin{animation:ctmvin 3s ease-out}@keyframes ctmvin{0%{background:rgba(245,165,36,.38)}100%{background:transparent}}@media(prefers-reduced-motion:reduce){.msi,.msi.mvout{transition:none}.msi.mvin{animation:none}}'; document.head.appendChild(c); })();
+  function moveStage(id, to) {
+    if (real() || !list) return false; var t = list.filter(function (y) { return y.id === id; })[0]; if (!t) return false;
+    var els = document.querySelectorAll('[data-msopen="' + id + '"]'), vis = false; for (var i = 0; i < els.length; i++) { if (els[i].offsetWidth) { els[i].classList.add('mvout'); vis = true; } }
+    var f = String(t.name).split(' ')[0];
+    function apply() {
+      if (to === 'prospect') { t.live = 0; t.nw = 0; t.at = 'Just now'; t.last = f + ' gave a name and number.'; (t.msgs = t.msgs || []).push(['n', f + ' gave a name and number. Moved to Prospects.']); t._mvAt = Date.now(); }
+      else if (to === 'client') { addClient({ id: t.id, name: t.name, city: t.city, appt: 'Thursday · 10 AM', topic: '' }); t.live = 0; t.nw = 0; t._mvAt = Date.now(); }
+      try { bPaint(); } catch (e) {} refresh();
+    }
+    if (vis) setTimeout(apply, 650); else apply(); return true;
+  }
+  function pickMove() {
+    if (real() || !list) return null; var now = Date.now(), live = [], pros = [];
+    list.forEach(function (t) { if (!t._b) t._b = now; if (t.kind === 'lead' && t.live) live.push(t); else if (t.kind === 'lead' && t.arr && now - (t._mvAt || t._b) > 50000) pros.push(t); });
+    var oldest = live[live.length - 1];
+    if (pros.length && Math.random() < .45) return { id: pros[pros.length - 1].id, to: 'client' };
+    if (oldest && (live.length >= 3 || (live.length === 2 && now - oldest._b > 60000))) return { id: oldest.id, to: 'prospect' };
+    if (pros.length) return { id: pros[pros.length - 1].id, to: 'client' };
+    return null;
+  }
+  window.__ctMsg = { moveStage: moveStage, pickMove: pickMove, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'all'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
     /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */
     sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },

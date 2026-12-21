@@ -22,7 +22,7 @@
     ['ceiling stain', 'A brown stain showed up on the living room ceiling and it keeps getting bigger.', 'ceiling3.jpg'],
     ['water heater', 'The water heater leaked into the garage overnight and soaked the boxes.', 'wet-floor.jpg']];
   var COLORS = ['#B7791F', '#2F7D6D', '#7A4FA0', '#2D6CA8', '#A8445B', '#5B7A2E', '#9A5B2A', '#4E5D9C', '#0F766E', '#8A5A00'];
-  var BATCHES = ['Ponte Vedra street run', 'Orange Park', 'Fleming Island', 'Mandarin', 'Business card'];
+  var BATCHES = ['Ponte Vedra street run', 'Orange Park', 'Fleming Island', 'Mandarin', 'Door ticket', 'Business card'];
   var SRCKEY = ['mc', 'wb', 's1', 's2', 's3'];
   var LABEL = { mc: 'Marketing codes', wb: 'Website', s1: 'Share 1', s2: 'Share 2', s3: 'Share 3' };
   var SC = [[['Thanks for getting back to me. I am home all day tomorrow.'], ['Anytime after 3 works for me.'], ['Great, see you then.']],
@@ -96,7 +96,24 @@
   function frames() { var o = []; try { [].forEach.call(document.querySelectorAll('iframe'), function (f) { try { if (f.contentWindow && f.contentWindow.ctArr && f.contentWindow.ctArr.deliver) o.push(f.contentWindow); } catch (e) {} }); } catch (e) {} return o; }
 
   /* ---------- the Home stats and the Marketing codes page ---------- */
+  function countUp(el, to) {
+    if (!el) return; var from = parseInt(el.textContent, 10); if (isNaN(from) || from === to) { el.textContent = to; return; }
+    if (el.__cu) cancelAnimationFrame(el.__cu); var t0 = null, D = 900, rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) { el.textContent = to; return; }
+    el.classList.add('ctcu'); (function f(ts) { if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / D); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) el.__cu = requestAnimationFrame(f); else { el.__cu = 0; setTimeout(function () { el.classList.remove('ctcu'); }, 600); } })(0.01);
+  }
+  function paintCounts() {
+    try {
+      var ar = window.ctArr; if (!ar) return;
+      var v = document.querySelector('button[data-ss="views"] b'), sc = document.querySelector('button[data-ss="scans"] b');
+      if (v) countUp(v, 61 + ar.total()); if (sc) countUp(sc, 9 + ar.count('mc'));
+      var mx = Math.max(cnt('mc'), cnt('wb'), cnt('s1'), cnt('s2'), cnt('s3'), 1);
+      SRCKEY.forEach(function (k) { var b = document.querySelector('[data-arrk="' + k + '"]'), e = document.querySelector('[data-arrw="' + k + '"]'); if (b) countUp(b, cnt(k)); if (e) e.style.width = Math.round(cnt(k) / mx * 100) + '%'; });
+    } catch (e) {}
+  }
+  (function () { var c = document.createElement('style'); c.textContent = '.ctcu{color:#F5A524!important;transition:color .6s}[data-arrk].ctcu{color:#F5A524}'; document.head.appendChild(c); })();
   function bump(p) {
+    setTimeout(paintCounts, 60);
     st[p.src]++; if (p.batch) st.batch[p.batch] = (st.batch[p.batch] || 0) + 1;
     if (p.src === 's1') st.last.s1 = p.name;
     if (p.src === 's2') st.last.s2 = p.name;
@@ -108,12 +125,13 @@
   window.ctLcN = function () { try { if (window.__ctMsg && window.__ctMsg.homeCount && window.__ctMsg.sample && window.__ctMsg.sample()) return window.__ctMsg.homeCount(); } catch (e) {}  var T = 0; try { T = (window.top.ctArr || window.ctArr).total(); } catch (e) { T = window.ctArr ? window.ctArr.total() : 0; } return 3 + Math.min(22, T); };
   window.ctArr = {
     deliver: function (p) { deliver(p, true); bump(p); },
+    move: function (id, to) { try { return window.__ctMsg && window.__ctMsg.moveStage(id, to); } catch (e) { return false; } },
     count: function (k) { return st[k] || 0; },
     total: function () { return st.mc + st.wb + st.s1 + st.s2 + st.s3; },
     state: st,
     card: function () {
       var mx = Math.max(cnt('mc'), cnt('wb'), cnt('s1'), cnt('s2'), cnt('s3'), 1);
-      var rows = SRCKEY.map(function (k) { return '<div class="dtb"><span>' + LABEL[k] + '</span><i><em style="width:' + Math.round(cnt(k) / mx * 100) + '%"></em></i><b>' + cnt(k) + '</b></div>'; }).join('');
+      var rows = SRCKEY.map(function (k) { return '<div class="dtb"><span>' + LABEL[k] + '</span><i><em data-arrw="' + k + '" style="width:' + Math.round(cnt(k) / mx * 100) + '%"></em></i><b data-arrk="' + k + '">' + cnt(k) + '</b></div>'; }).join('');
       var bt = Object.keys(st.batch).map(function (b) { return b + ' ' + st.batch[b]; }).join(' · ');
       return '<p class="lb">Last 7 days</p><div class="card" style="padding:12px">' + rows + (bt ? '<small class="dtm">New today by piece: ' + bt + '</small>' : '') + '<small class="dtm">Every Share 1 shows who passed it on, so you see who earned the lead.</small></div>';
     }
@@ -139,7 +157,15 @@
     if (--st.left > 0) return;
     arrive(); st.left = ri(40, 60);
   }
-  if (TOP) { st.left = ri(25, 40); setInterval(tick, 1000); }
+  /* people move between lists every 20 to 30 seconds: Live now -> Prospects -> Clients (assets/ct-messages.js pickMove / moveStage) */
+  var mvLeft = ri(14, 22);
+  function moveTick() {
+    if (!on() || isReal()) return; if (!(window.__ctMsg && window.__ctMsg.pickMove)) return;
+    if (--mvLeft > 0) return; mvLeft = ri(20, 30);
+    var m = window.__ctMsg.pickMove(); if (!m) { mvLeft = 6; return; }
+    window.ctArr.move(m.id, m.to); frames().forEach(function (w) { try { w.ctArr.move(m.id, m.to); } catch (e) {} });
+  }
+  if (TOP) { st.left = ri(25, 40); setInterval(tick, 1000); setInterval(moveTick, 1000); }
   else {
     /* a workspace window opened later: replay what has already arrived, quietly */
     var tries = 0, rep = setInterval(function () {
