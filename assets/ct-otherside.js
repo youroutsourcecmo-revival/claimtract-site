@@ -151,14 +151,14 @@
       layout();
     });
     drag(p);
-    box.appendChild(e); P.push(p); layout();
+    box.appendChild(e); P.push(p); layout(); focusSync();
     return p;
   }
   function remove(p, user) {
     var i = P.indexOf(p); if (i < 0) return; P.splice(i, 1); p.el.remove();
     if (user && SEL) dismissed[SEL.id + p.k] = 1;
     P.forEach(function (q) { q.custom = false; });
-    layout();
+    layout(); focusSync();
   }
   function drag(p) {
     function begin(ev, mode) {
@@ -217,6 +217,30 @@
       if (key) { poll(); SEL = { src: 'm', id: key }; lastM = key; ['hc', 'hb'].forEach(function (k) { if (!dismissed[key + k]) { var q = add(k, false); } }); }
     }
   }
+  /* ---------- focus: while other-side phones are open, the rest of the workspace is hidden; closing the last phone brings it back exactly as it was ---------- */
+  var HIDE = '.ctwp,#ctws,#ctnt,#dkr,.dlv-qr,.dke,#toast,#esb,#esc', HID = null;
+  function lastThw() { var x = document.querySelectorAll('.ctthw'); return x[x.length - 1] || null; }
+  function exempt(e) { return !!(e.__os || (autoKey && e === lastThw())); } /* the conversation window he types in stays, over the adjuster's own column */
+  function put(e, v) { if (v === null) { e.style.removeProperty('visibility'); e.style.removeProperty('pointer-events'); } else { e.style.setProperty('visibility', v[0], v[1]); e.style.setProperty('pointer-events', v[2], v[3]); } }
+  function focusSync() {
+    if (P.length && !HID) {
+      HID = new Map();
+      document.querySelectorAll(HIDE).forEach(function (e) {
+        if (e.closest('#ctox,#ctox2,#ctview,#ctcol,#app') && !e.classList.contains('ctwp')) return;
+        if (exempt(e)) return;
+        HID.set(e, { v: e.style.getPropertyValue('visibility'), vp: e.style.getPropertyPriority('visibility'), p: e.style.getPropertyValue('pointer-events'), pp: e.style.getPropertyPriority('pointer-events') });
+        e.style.setProperty('visibility', 'hidden', 'important'); e.style.setProperty('pointer-events', 'none', 'important');
+      });
+    } else if (P.length && HID) {
+      HID.forEach(function (o, e) { if (exempt(e)) { restore(e, o); HID.delete(e); } }); /* a window the conversation just claimed */
+    } else if (!P.length && HID) {
+      HID.forEach(function (o, e) { restore(e, o); }); HID = null;
+    }
+  }
+  function restore(e, o) {
+    e.style.removeProperty('visibility'); e.style.removeProperty('pointer-events');
+    if (o.v) e.style.setProperty('visibility', o.v, o.vp); if (o.p) e.style.setProperty('pointer-events', o.p, o.pp);
+  }
   /* the conversation window sits over the adjuster's own column, so the other side's phones have the open space to themselves */
   function nudge() {
     if (narrow() || frameView() || !P.length) return;
@@ -226,7 +250,7 @@
     [['left', 8], ['top', 8], ['width', w], ['height', innerHeight - 16]].forEach(function (x) { b.style.setProperty(x[0], x[1] + 'px', 'important'); });
   }
   function tick() {
-    poll(); auto(); nudge();
+    poll(); auto(); nudge(); focusSync();
     if (P.length && sigOf(data()) !== sig) reload();
     if (P.length && !(box && box.classList.contains('ctoon'))) layout();
   }
