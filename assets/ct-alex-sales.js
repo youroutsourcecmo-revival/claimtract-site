@@ -147,7 +147,7 @@ function close(){wrap.classList.remove("op");document.documentElement.classList.
 window.ctAlexOpen=open;
 /* After the sample Esther chat: open the real Alex and tell her what just happened so she does not re-ask. */
 window.ctAlexHandoff=function(tr){
- open();
+ greeted=true;open();
  if(busy)return;
  var lines=(tr||[]).map(function(t){return(t[0]==="h"?"Visitor: ":"Esther: ")+t[1]}).join("\n");
  var msg="[Hand-off, not typed by the visitor] The visitor is an adjuster who just played the ClaimTract demo: they acted as a homeowner chatting with Esther, the adjuster's chief of staff inside the product. You are Alex, the front desk, and you take over the conversation with this adjuster now. Esther is what they get inside the product; you are the person who talks with them here. Do not re-ask anything they already answered. Greet them in one or two short sentences, say you saw the demo, and ask what they want to know. What was said in the demo:\n"+lines;
