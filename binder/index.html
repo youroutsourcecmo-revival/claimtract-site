@@ -165,7 +165,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   var bn=document.createElement('div');bn.textContent=PV&&PV.first?'SAMPLE of '+PV.first+'’s claim binder. Nothing is sent.':'SAMPLE claim binder. Nothing is sent.';
   bn.style.cssText='flex:none;background:#F5A524;color:#111;font:700 11.5px/1.25 Inter,system-ui,sans-serif;text-align:center;padding:3px 8px';
   try{if(window.frameElement&&window.frameElement.closest('.cth-pfw'))bn.style.paddingTop='36px'}catch(e){} /* under the phone frame's notch on the sample adjuster page */
-  var ap=document.querySelector('.app');ap.insertBefore(bn,ap.firstChild)})()}
+  var ap=document.querySelector('.app');if(!(PV&&PV.first))ap.insertBefore(bn,ap.firstChild) /* Dec 21: no Sample strip on the other-side phones (Ezekiel: get rid of it) */})()}
  function smpSaid(){setTimeout(function(){status('Sample. Nothing was sent.')},60)}
  function smp(path,opt){var p=String(path).split('?')[0],isPost=!!(opt&&opt.method==='POST');
   if(!isPost)return p==='/api/binder/claim'?SD:p==='/api/binder/story'?SS:{ok:true};
