@@ -13,6 +13,7 @@
     'html.ctfull.ctsqo #deskx>*:not(.dkrow){display:none!important}' +
     'html.ctfull.ctsqo #deskx>.dkrow{position:fixed!important;top:10px!important;left:calc(var(--ctcw,430px) + 24px)!important;right:84px!important;width:auto!important;max-width:820px;transform:none!important;pointer-events:auto}' +
     'html.ctfull.ctsqo #deskx>.dkrow>*:not(.dkes){display:none!important}' +
+    'html.ctfull .ctbd .ctbd-i{width:40px!important;height:40px!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important}html.ctfull .ctbd .hd.ctbd-t{column-gap:4px!important;row-gap:0!important}' +
     'html.ctfull .ctsqd{display:none!important}html.ctframe .ctsqph{display:none!important}' +
     '}@media (max-width:759px){.ctsqph{display:none!important}}' +
     '[data-ctsearch].on{color:#F5A524!important}';
