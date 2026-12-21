@@ -220,6 +220,13 @@
     var card = '<div class="card row ctsu" data-go="setup" style="margin:0 0 8px;border-radius:16px;min-height:54px;padding:11px 12px 11px 14px"><div><span style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><b style="font-size:15px;line-height:1.25">Finish your setup</b><span style="font-weight:800;font-size:12px;color:var(--go);white-space:nowrap">' + n + '/' + L.length + '</span></span><span role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + n + '" style="display:flex;gap:3px;margin-top:7px">' + seg + '</span></div><span style="color:var(--mu);font-size:20px">&#8250;</span></div>';
     return h.indexOf('<!--ctsu-->') >= 0 ? h.replace('<!--ctsu-->', card) : h.replace('<div class="scr">', '<div class="scr">' + card);
   };
+  /* Home can paint a moment before this card is wired in; if so, paint it again once, so the card is never missing */
+  [300, 900, 2000, 4000].forEach(function (ms) { setTimeout(function () { try {
+    if (!C.cur || C.cur() !== 'home' || document.querySelector('.ctsu')) return;
+    var el = document.querySelector('.view[data-v="home"] .scr'); if (!el) return;
+    var ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) return;
+    var h = C.V.home(); if (h.indexOf('class="card row ctsu"') < 0) return; el.outerHTML = h;
+  } catch (e) {} }, ms); });
 })();
 
 /* First thing after he signs in with Google: Set up opens on its own, once, until it's finished (Ezekiel 12/5) */
