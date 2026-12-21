@@ -209,7 +209,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
    SS={ok:true,stories:[],scans:[],permission:{on:true,text:af+" may share this claim's chain of events, name and address removed, to teach others how claims should be run."}};SCT={ok:false}}
   /* Dec 21: no orange strip. The header already says whose phone it is; in sample mode nothing is sent (api() answers from the sample data). */
   })()}
- function smpSaid(){setTimeout(function(){status('Sample. Nothing was sent.')},60)}
+ function smpSaid(){}
  function smp(path,opt){var p=String(path).split('?')[0],isPost=!!(opt&&opt.method==='POST');
   if(!isPost)return p==='/api/binder/claim'?SD:p==='/api/binder/story'?SS:{ok:true};
   if(p==='/api/binder/claim/msg'){try{var b=JSON.parse(opt.body||'{}');if(b.t)SD.timeline.push({id:Date.now(),who:'homeowner',kind:'msg',text:b.t,at:new Date().toISOString()})}catch(e){}}
@@ -289,7 +289,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  h+=(j.cards||[]).map(function(c){return '<div style="border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:10px;margin-bottom:8px"><b>'+e(c.name)+'</b><div style="font-size:13px;opacity:.75">'+e([c.trade,c.city].filter(Boolean).join(' · '))+(c.label?' · '+e(c.label):'')+'</div>'+(c.tapped?'<div style="font-size:13px;margin-top:6px">'+(c.phone?'<a href="tel:'+e(c.phone)+'">'+e(c.phone)+'</a> ':'')+(c.email?'<a href="mailto:'+e(c.email)+'">'+e(c.email)+'</a>':'')+'</div>':'<div style="display:flex;gap:6px;margin-top:8px"><button type="button" data-ctrpick="'+e(c.ref)+'">I pick this one</button><button type="button" data-ctrpass="'+e(c.ref)+'">Not this one</button></div>')+'</div>'}).join('');
  h+='<details style="margin-top:4px"><summary style="font-size:13px;cursor:pointer">I have my own contractor</summary><input id="ctrown" placeholder="Name or company" style="width:100%;margin-top:6px"><button type="button" data-ctrown style="margin-top:6px">Save</button></details>';el.innerHTML=h})}
  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ctrpick],[data-ctrpass],[data-ctrown]');if(!b)return;var body={c:C,k:K},u;
- if(SAMPLE){status('Sample. Nothing was sent.');return}if(b.dataset.ctrpick){u='pick';body.ref=b.dataset.ctrpick}else if(b.dataset.ctrpass){u='pass';body.ref=b.dataset.ctrpass}else{u='own';body.name=(document.getElementById('ctrown')||{}).value||'';if(!body.name.trim())return}
+ if(SAMPLE)return;if(b.dataset.ctrpick){u='pick';body.ref=b.dataset.ctrpick}else if(b.dataset.ctrpass){u='pass';body.ref=b.dataset.ctrpass}else{u='own';body.name=(document.getElementById('ctrown')||{}).value||'';if(!body.name.trim())return}
  fetch('/api/binder/contractors/'+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(){ctrLoad()})});
   var first=true;
  function load(){return Promise.all([api('/api/binder/claim?'+QS),api('/api/binder/story?'+QS)]).then(function(a){
@@ -371,7 +371,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  $('mic').onclick=function(){record('mic',story)};
  /* Share passes on the adjuster's own card, never her claim. Ask Esther opens her one chat with Esther (the adjuster sees all of it). */
  $('shr').onclick=shareOpen;
- $('ask').onclick=function(){if(SAMPLE){status('Sample. On a real claim this opens Esther, who answers questions about the claim.');return}location.href='/api/binder/esther-answers?'+QS};
+ $('ask').onclick=function(){if(SAMPLE){status('On a real claim this opens Esther, who answers questions about the claim.');return}location.href='/api/binder/esther-answers?'+QS};
  $('voice').onclick=function(){record('voice',voice)};
  $('vcancel').onclick=function(){if(rec&&rec.m){rec.drop=true;rec.m.stop()}};
 
@@ -388,7 +388,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   poll:function(c,s){return cget('?'+QS+'&call='+c+'&since='+(s||0))}};
  function info(){if(!D)return {};var f=D.claim,fn=D.adjuster.first;return {photo:D.adjuster.photo||'',sub:f.title,replyChat:function(){show(false);var m=$('msg');m.value="Can't talk now, I'll call you back";try{m.focus()}catch(e){}},rows:[['Adjuster',fn],['Claim',f.title],['Insurance',f.carrier],['Date of loss',f.loss_date],['Stands',f.stands],['Items',String(D.items.length)]],
   chat:D.timeline.filter(function(m){return m.kind==='msg'}).slice(-3).map(function(m){return (m.who==='homeowner'?'You':m.who==='adjuster'?fn:'Helper')+': '+m.text}),photos:D.photos.map(function(p){return p.url})}}
- function dial(v){if(SAMPLE&&D){status('Sample. On a real claim this '+(v?'starts a video call with ':'calls ')+D.adjuster.first+'.');return}if(!window.CTRTC||!D)return;show(false);window.CTRTC.sound.unlock();window.CTRTC.dial(AD,{video:v,name:D.adjuster.first,info:info})}
+ function dial(v){if(SAMPLE&&D){status('On a real claim this '+(v?'starts a video call with ':'calls ')+D.adjuster.first+'.');return}if(!window.CTRTC||!D)return;show(false);window.CTRTC.sound.unlock();window.CTRTC.dial(AD,{video:v,name:D.adjuster.first,info:info})}
  
  setInterval(function(){if(document.hidden||!window.CTRTC||window.CTRTC.busy()||!D)return;cget('?'+QS).then(function(j){if(j&&j.ok&&j.incoming&&!window.CTRTC.busy())window.CTRTC.ring(AD,{call:j.incoming.call,kind:j.incoming.kind,offer:j.incoming.offer,name:D.adjuster.first,info:info})})},3000);
  /* ?dial=1 (or dial=video): the homeowner tapped "Call <adjuster>" on a card (Dec 9). Once her claim is in, the call starts through the same
