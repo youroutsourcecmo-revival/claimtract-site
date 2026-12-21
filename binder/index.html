@@ -130,7 +130,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
    <button type="button" class="ib" id="hcam" aria-label="Photo or video"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
   </nav>
  </header>
- <button type="button" id="grab" aria-expanded="false" aria-controls="binder" aria-label="Papers and photos"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+ <button type="button" id="grab" aria-expanded="false" aria-controls="binder" aria-label="Papers and photos" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
  <div class="stage" id="stage">
   <div id="appt" role="note" hidden></div>
   <main id="talk" aria-live="polite"></main>
@@ -205,10 +205,8 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
     photos:tl.some(function(m){return m.kind==='photo'})?[{id:'p1',at:tt(5),who:'homeowner',url:PVph||(/roof|shingle|wind|hail/i.test(PV.claim||'')?'/assets/claimphotos/roof1.jpg':'/assets/claimphotos/ceiling.jpg')}]:[],letters:[],requests:[],request:null,calls:[],items:[],voice_notes:[],
     appointment:PV.appt?{label:PV.appt,with:af}:null};
    SS={ok:true,stories:[],scans:[],permission:{on:true,text:af+" may share this claim's chain of events, name and address removed, to teach others how claims should be run."}};SCT={ok:false}}
-  var bn=document.createElement('div');bn.textContent=PV&&PV.first?'SAMPLE of '+PV.first+'’s claim. Nothing is sent.':'SAMPLE. Nothing is sent.';
-  bn.style.cssText='flex:none;background:#F5A524;color:#111;font:700 13px/1.25 Inter,system-ui,sans-serif;text-align:center;padding:3px 8px';
-  try{if(window.frameElement&&window.frameElement.closest('.cth-pfw'))bn.style.paddingTop='36px'}catch(e){} /* under the phone frame's notch on the sample adjuster page */
-  var ap=document.querySelector('.app');var LBL=Q.get('lbl');if(LBL){bn.textContent=LBL;ap.insertBefore(bn,ap.firstChild)}else if(!(PV&&PV.first))ap.insertBefore(bn,ap.firstChild) /* Dec 21: the other-side phones keep the orange strip but it says whose binder it is (Ezekiel) */})()}
+  /* Dec 21: no orange strip. The header already says whose phone it is; in sample mode nothing is sent (api() answers from the sample data). */
+  })()}
  function smpSaid(){setTimeout(function(){status('Sample. Nothing was sent.')},60)}
  function smp(path,opt){var p=String(path).split('?')[0],isPost=!!(opt&&opt.method==='POST');
   if(!isPost)return p==='/api/binder/claim'?SD:p==='/api/binder/story'?SS:{ok:true};
@@ -229,7 +227,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   var last=inside.lastElementChild,need=last?last.offsetTop+last.offsetHeight-inside.firstElementChild.offsetTop+10:0;
   b.style.height=Math.min(Math.max(other+need,Math.round(window.innerHeight*0.5)),room-24)+'px'}
  function show(on){if(!on&&rec&&rec.btn==='mic'&&rec.m)rec.m.stop(); /* its Stop button is in the binder: closing saves the story */
-  isOpen=on;$('binder').classList.toggle('open',on);$('scrim').hidden=!on;$('grab').setAttribute('aria-expanded',String(on));if(!on){$('kinds').hidden=true;$('scan').setAttribute('aria-expanded','false');tell('note','')}else{tell('say','');paintBinder();size()}}
+  isOpen=on;$('binder').classList.toggle('open',on);$('scrim').hidden=!on;$('grab').setAttribute('aria-expanded',String(on));$('hfld').setAttribute('aria-expanded',String(on));if(!on){$('kinds').hidden=true;$('scan').setAttribute('aria-expanded','false');tell('note','')}else{tell('say','');paintBinder();size()}}
  function drag(el){var y=null,dragged=false;
   el.addEventListener('pointerdown',function(e){y=e.clientY;dragged=false;try{el.setPointerCapture(e.pointerId)}catch(x){}});
   el.addEventListener('pointerup',function(e){if(y===null)return;var dy=e.clientY-y;y=null;if(Math.abs(dy)>30){dragged=true;show(dy>0)}});
