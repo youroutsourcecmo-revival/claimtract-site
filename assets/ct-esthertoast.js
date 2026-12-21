@@ -16,7 +16,7 @@
    an entry in esther-clips.json can carry "audio" and "vtt" fields. Call it from a tap: phones block sound that starts on its own. */
 (function () {
   'use strict';
-  if (window.ctEstherToast) return;
+  if (window.ctEstherToast && window.ctEstherToast.manual) return;
 
   /* video or voice path the page plays today -> the toast that replaces it (founder approved all six, Dec 11) */
   var E = '/assets/esther/', TV = '?v=1';
@@ -271,7 +271,7 @@
   function norm(u) { try { return new URL(u, location.href).pathname; } catch (e) { return String(u || '').split('?')[0]; } }
   function lookup(u) { if (!u) return null; var k = norm(u); return TOASTS[k] || null; }
 
-  window.ctEstherToast = { play: play, stop: stopCur, lookup: lookup, list: TOASTS };
+  window.ctEstherToast = { manual: true, play: play, stop: stopCur, lookup: lookup, list: TOASTS };
   try { window.dispatchEvent(new CustomEvent('ct-esthertoast-ready')); } catch (e) {}
 })();
 
