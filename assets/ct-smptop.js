@@ -8,6 +8,11 @@
 (function () {
   'use strict';
   if (window.__ctSmpTop) return; window.__ctSmpTop = 1;
+  /* Dec 21 (founder): the SAMPLE strip shows only while the app's own "Sample data" switch is on (the wrench sheet in /free/app/, kept per device as ct_smp_*; '0' = off). When Cedric turns it off the strip goes too, here and in the Share preview. */
+  function smpOff() { try { return localStorage.getItem('ct_smp_demo') === '0' || localStorage.getItem('ct_smp_demo_f') === '0'; } catch (e) { return false; } }
+  var sw = document.createElement('style'); sw.id = 'ct-smpsw-css'; document.head.appendChild(sw);
+  function swApply() { sw.textContent = smpOff() ? '.smp,.smpk{display:none!important}.smp~.pv .nv{right:0!important}' : ''; }
+  swApply(); window.addEventListener('storage', swApply); window.addEventListener('ct-samples', swApply); window.addEventListener('focus', swApply);
   if (/(^|&)client=1(&|$)/.test(location.search.slice(1)) || window.name === 'ct-client') return;
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 

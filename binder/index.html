@@ -47,7 +47,7 @@ audio{display:block;width:230px;max-width:100%;height:36px}
 #tabs{flex:none;display:flex;gap:4px;padding:4px 8px 0;overflow-x:auto}
 #tabs button{flex:1 0 auto;height:32px;font-size:13px;background:#fff;border:1px solid #C9D1CF;color:#17212B}
 #tabs button.on{background:#0F766E;border-color:#0F766E;color:#fff}
-#inside{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 8px 6px}
+#scr{flex:1;min-height:60px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}#scr::-webkit-scrollbar{display:none}#inside{flex:none;padding:2px 8px 6px}#ctrb{flex:none}.fx1{margin:4px 40px 0 0;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fx1b{margin:2px 40px 0 0;font-size:13px;color:#4A5561}
 h2{font-size:14px;margin:8px 0 4px}
 .fx{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:4px;font-size:13px}
 .fx div{min-width:0}.fx span{color:#4A5561;display:block}
@@ -145,7 +145,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   <div id="scrim" hidden></div>
   <section id="binder" aria-label="Papers and photos">
    <nav id="tabs" aria-label="Claims" hidden></nav>
-   <div id="inside"></div><div id="ctrc" style="padding:0 16px"></div>
+   <div id="scr"><div id="inside"></div><div id="ctrc" style="padding:0 16px"></div></div><div id="ctrb" style="padding:0 16px"></div>
    <div class="st" id="note" role="status" hidden></div>
    <div id="perm" hidden><label><input type="checkbox" id="share"><span id="line"></span></label><a href="/api/binder/story/terms" target="_blank" rel="noopener">Terms</a></div>
    <div id="kinds" hidden><button type="button" data-doc="dec_front">Policy front</button><button type="button" data-doc="dec_back">Policy back</button><button type="button" data-doc="carrier_letter">Insurer letter</button><button type="button" data-doc="other">Other</button></div>
@@ -224,9 +224,9 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  function status(t){tell(isOpen?'note':'say',t);if(isOpen)size()}
 
  /* ---------- the binder: height fits what is in it, from half the screen to nearly all of it */
- function size(){if(!isOpen)return;var b=$('binder'),room=$('stage').clientHeight,inside=$('inside'),other=0;
-  [].forEach.call(b.children,function(x){if(x!==inside&&!x.hidden)other+=x.offsetHeight});
-  var last=inside.lastElementChild,need=last?last.offsetTop+last.offsetHeight-inside.firstElementChild.offsetTop+10:0;
+ function size(){if(!isOpen)return;var b=$('binder'),room=$('stage').clientHeight,scr=$('scr'),other=0;
+  [].forEach.call(b.children,function(x){if(x!==scr&&!x.hidden)other+=x.offsetHeight});
+  var need=$('inside').offsetHeight+$('ctrc').offsetHeight+10;
   b.style.height=Math.min(Math.max(other+need,Math.round(window.innerHeight*0.5)),room-24)+'px'}
  function show(on){if(!on&&rec&&rec.btn==='mic'&&rec.m)rec.m.stop(); /* its Stop button is in the binder: closing saves the story */
   isOpen=on;$('binder').classList.toggle('open',on);$('scrim').hidden=!on;$('grab').setAttribute('aria-expanded',String(on));$('hfld').setAttribute('aria-expanded',String(on));if(!on){$('kinds').hidden=true;$('scan').setAttribute('aria-expanded','false');tell('note','')}else{tell('say','');paintBinder();size()}}
@@ -247,19 +247,19 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  $('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b&&SAMPLE){SCUR=b.getAttribute('data-c');SD.claim=SCL[SCUR]||SD.claim;paintTabs();paintBinder();return}if(!b||b.getAttribute('data-c')===C)return;location.search='?c='+encodeURIComponent(b.getAttribute('data-c'))+'&k='+encodeURIComponent(b.getAttribute('data-k'))+'&open=1'});
 
  function row(text,at){return '<div class="it"><span data-user>'+esc(text)+'</span>'+(at?'<time>'+esc(day(at))+'</time>':'')+'</div>'}
- function paintBinder(){if(!D)return;var f=D.claim,top=$('inside').scrollTop;
-  var facts=[['Insurance',f.carrier],['Claim number',f.number],['Loss date',f.loss_date],['Status',f.stands]].filter(function(r){return r[1]});
+ function paintBinder(){if(!D)return;var f=D.claim,top=$('scr').scrollTop;
+  var fd=function(v){v=String(v||'').trim();if(!v)return '';var d=new Date(v),hasY=/\b(19|20)\d\d\b/.test(v);if(isNaN(d.getTime()))return v;if(!hasY){d.setFullYear(new Date().getFullYear());if(d.getTime()>Date.now()+864e5)d.setFullYear(d.getFullYear()-1)}return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
   var line=D.timeline.filter(function(m){return m.kind!=='msg'&&m.kind!=='voice'}).map(function(m){return {t:m.text,at:m.at}})
    .concat((D.calls||[]).map(function(c){return {t:'Call: '+[c.who,c.notes].filter(Boolean).join(', '),at:c.at}}),(D.items||[]).map(function(i){return {t:'Item: '+[i.room,i.item,i.notes].filter(Boolean).join(', '),at:i.at}}))
    .sort(function(a,b){return String(b.at).localeCompare(String(a.at))});
   var scans={};((S&&S.scans)||[]).forEach(function(s){scans[s.id]=s});
-  var h='<div class="fx">'+facts.map(function(r){return '<div><span>'+esc(r[0])+'</span><div data-user>'+esc(r[1])+'</div></div>'}).join('')+'</div>';
+  var h='<div class="fx1" data-user>'+esc([f.carrier,f.number,fd(f.loss_date)].filter(Boolean).join(' \u00B7 '))+'</div>'+(f.stands?'<div class="fx1b" data-user>'+esc(f.stands)+'</div>':'');
   h+='<h2>Timeline</h2>'+(line.length?line.map(function(x){return row(x.t,x.at)}).join(''):'<div class="none">Nothing yet</div>');
   h+='<h2>Documents</h2>'+(D.letters.length?D.letters.map(function(p){var s=scans[p.id],label=s?s.label:'Letter',state=s&&s.state==='retake'?' · scan again':s&&s.state==='reading'?' · reading':'';return '<a class="it" href="'+esc(p.url)+'" target="_blank" rel="noopener"><span data-user>'+esc(label+state)+'</span><time>'+esc(day(p.at))+'</time></a>'}).join(''):'<div class="none">None yet</div>');
   h+='<h2>Photos</h2>'+(D.photos.length?'<div class="gg">'+D.photos.map(function(p){return '<a href="'+esc(p.url)+'" target="_blank" rel="noopener" aria-label="Photo"><img src="'+esc(p.url)+'" alt="" loading="lazy"></a>'}).join('')+'</div>':'<div class="none">None yet</div>');
   var st=(S&&S.stories)||[];
   h+='<h2>Your story</h2>'+(st.length?st.map(function(s){return row(s.state==='done'?s.text:s.state==='writing'?'Writing it out':'Recording saved',s.at)}).join(''):'<div class="none">'+(S?'Not recorded yet':'Not loaded')+'</div>');
-  $('inside').innerHTML=h;$('inside').scrollTop=top;
+  $('inside').innerHTML=h;$('scr').scrollTop=top;
   $('perm').hidden=!S;if(S){$('line').textContent=S.permission.text;$('share').checked=shared()}
   size()}
 
@@ -287,7 +287,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  function ctrLoad(){(SAMPLE?Promise.resolve(SCT):fetch('/api/binder/contractors?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)).then(function(r){return r.json()})).then(function(j){var el=document.getElementById('ctrc');if(!el||!j||!j.ok)return;var e=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
  var h='<div style="font:800 13px Inter;margin:12px 0 4px">Contractors'+(j.trade?' for '+e(j.trade):'')+'</div><p style="font-size:13px;margin:0 0 8px;opacity:.75">'+e(j.words||'You choose.')+'</p>';
  h+=(j.cards||[]).map(function(c){return '<div style="border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:10px;margin-bottom:8px"><b>'+e(c.name)+'</b><div style="font-size:13px;opacity:.75">'+e([c.trade,c.city].filter(Boolean).join(' · '))+(c.label?' · '+e(c.label):'')+'</div>'+(c.tapped?'<div style="font-size:13px;margin-top:6px">'+(c.phone?'<a href="tel:'+e(c.phone)+'">'+e(c.phone)+'</a> ':'')+(c.email?'<a href="mailto:'+e(c.email)+'">'+e(c.email)+'</a>':'')+'</div>':'<div style="display:flex;gap:6px;margin-top:8px"><button type="button" data-ctrpick="'+e(c.ref)+'">I pick this one</button><button type="button" data-ctrpass="'+e(c.ref)+'">Not this one</button></div>')+'</div>'}).join('');
- h+='<details style="margin-top:4px"><summary style="font-size:13px;cursor:pointer">I have my own contractor</summary><input id="ctrown" placeholder="Name or company" autocomplete="off" style="width:100%;margin-top:6px"><input id="ctrph" type="tel" inputmode="tel" placeholder="Phone" autocomplete="off" style="width:100%;margin-top:6px"><input id="ctrem" type="email" inputmode="email" placeholder="Email" autocomplete="off" style="width:100%;margin-top:6px"><button type="button" data-ctrown aria-label="Send invite" style="margin-top:6px;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Send</button></details>';el.innerHTML=h})}
+ var ob='<details style="margin-top:4px"><summary style="font-size:13px;cursor:pointer">I have my own contractor</summary><input id="ctrown" placeholder="Name or company" autocomplete="off" style="width:100%;margin-top:6px"><input id="ctrph" type="tel" inputmode="tel" placeholder="Phone" autocomplete="off" style="width:100%;margin-top:6px"><input id="ctrem" type="email" inputmode="email" placeholder="Email" autocomplete="off" style="width:100%;margin-top:6px"><button type="button" data-ctrown aria-label="Send invite" style="margin-top:6px;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Send</button></details>';el.innerHTML=h;var cb=document.getElementById('ctrb');if(cb&&!cb.firstChild){cb.innerHTML=ob;cb.addEventListener('toggle',function(){size()},true)}size()})}
  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ctrpick],[data-ctrpass],[data-ctrown]');if(!b)return;var body={c:C,k:K},u;
  if(SAMPLE){if(b.hasAttribute('data-ctrown')){var sn=(document.getElementById('ctrown')||{}).value||'',sp=((document.getElementById('ctrph')||{}).value||'').replace(/[^0-9+]/g,''),se=((document.getElementById('ctrem')||{}).value||'').trim();if(sn.trim()&&(sp.length>=7||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(se))){tagNow('Invite to '+sn.trim().slice(0,40)+'.');paintTalk();['ctrown','ctrph','ctrem'].forEach(function(i){var x=document.getElementById(i);if(x)x.value=''})}}return}if(b.dataset.ctrpick){u='pick';body.ref=b.dataset.ctrpick}else if(b.dataset.ctrpass){u='pass';body.ref=b.dataset.ctrpass}else{u='own';body.name=(document.getElementById('ctrown')||{}).value||'';body.phone=((document.getElementById('ctrph')||{}).value||'').replace(/[^0-9+]/g,'');body.email=((document.getElementById('ctrem')||{}).value||'').trim();if(!body.name.trim()||!(body.phone.length>=7||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)))return;body.invite=true}
  fetch('/api/binder/contractors/'+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(){ctrLoad()})});
@@ -410,7 +410,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 <script id="cetst-js" src="/assets/ct-esthertoast.js?v=3"></script>
 <script src="/assets/ct-hoesther.js?v=6"></script>
 <style>.ctag{align-self:flex-end;font-size:13px;font-weight:700;opacity:.7;margin:4px 8px 0;text-align:right}</style>
-<style>/* ct-size-law */.hd button,#grab,#tabs button,#kinds button,#push,.rq button,#ctrc button{height:40px;min-height:40px}#ctrc summary{min-height:40px;display:flex;align-items:center}#ctrc input{height:40px;font-size:16px}a.it,.b a{min-height:40px}audio{height:40px}</style>
+<style>/* ct-size-law */.hd button,#grab,#tabs button,#kinds button,#push,.rq button,#ctrc button,#ctrb button{height:40px;min-height:40px}#ctrc summary,#ctrb summary{min-height:40px;display:flex;align-items:center}#ctrc input,#ctrb input{height:40px;font-size:16px}a.it,.b a{min-height:40px}audio{height:40px}</style>
 <style>/* ct-scan-320 */#kinds{gap:2px;padding-left:2px;padding-right:2px}#kinds button{flex:1 1 auto;padding:0}</style>
 </body>
 </html>
