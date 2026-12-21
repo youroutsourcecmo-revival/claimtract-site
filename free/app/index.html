@@ -837,7 +837,7 @@ function alertRow(a,i){var k=a[a.length-1];if(String(a[5]).indexOf('a_')===0)a=a
 
 
 var V={
-home:function(){var so=smpOn()||(typeof R!=='undefined'&&R);return '<div class="scr">'+board({host:'claimtract.com/cedric-moore'})+(so?fdHome():rlcCard())+'<!--ctsu-->'+
+home:function(){var so=smpOn()||(typeof R!=='undefined'&&R);return '<div class="scr">'+board({host:'claimtract.com/cedric-moore'})+'<!--ctsu-->'+(so?fdHome():rlcCard())+
  crmCard()+
  '<div class="card row" data-act="pages" style="margin-top:8px;border-radius:16px">'+ic('book')+'<div><b>'+(plan==='free'?'Your website':'Your website')+'</b><small>'+(plan==='free'?'Your main article and answers':(typeof R!=='undefined'&&R?(window.__rvTxt||'Your claims and answer pages'):so?'3 claims, 38 pages · 13 need your OK':'Your claims and answer pages'))+'</small></div>'+(plan==='free'||!so||(typeof R!=='undefined'&&R&&!window.__rvN)?'':'<span class="bd" style="position:static;min-width:18px;height:18px;border-radius:99px;background:#F5A524;color:#111;font:800 9px/18px Inter;text-align:center;padding:0 5px">'+(typeof R!=='undefined'&&R?window.__rvN:13)+'</span>')+CH+'</div>'+
  ''+
