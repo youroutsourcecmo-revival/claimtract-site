@@ -879,7 +879,7 @@
   function ccSeen(t, g) { if (!t || !CCFE[g]) return; ccTr(t, g); ccEvt(t, CCFE[g]); }
   function ccH(t) { var h = 0, k = String(t.id); for (var i = 0; i < k.length; i++) h += k.charCodeAt(i) * (i + 5); return h; }
   function ccTapped(t, f) { var h = ccH(t), o = []; CUES.forEach(function (c, j) { if (c <= f && (((h >> j) & 1) || j === 0)) o.push(CCCON[j]); }); return o; }
-  function ccTalk() { return (list || []).filter(function (t) { return t._tk && !t._gone; }); }
+  function ccTalk() { return (list || []).filter(function (t) { return t._tk; }); }
   function ccAgo(at) { var s = Math.floor((Date.now() - at) / 1000); return s < 10 ? 'now' : s < 60 ? Math.floor(s / 10) * 10 + 's' : Math.floor(s / 60) + 'm'; }
   function ccPing(t, title, txt) {
     if (!CCDUTY || !ccOn()) return; var now = Date.now(); if (now - CCLASTP < 5000) return; CCLASTP = now;
@@ -896,11 +896,14 @@
     if (!t || real()) return; var f = String(t.name).split(' ')[0];
     if (to === 'type') ccEvt(t, 'started typing to Esther'); else if (to === 'photo') ccEvt(t, 'sent a photo'); else if (to === 'human') ccEvt(t, 'asked for a human'); else if (to === 'name') ccEvt(t, 'gave a name and number');
     if (!CCDUTY || !fromLive || !(to === 'type' || to === 'photo' || to === 'human')) return;
-    t._tk = 1; t._tkAt = Date.now(); t._tkn = 0; t._pq = 0; pbAt = 0; t.live = 1; t.unread = 1;
+    t._tk = 1; t._tkAt = Date.now(); t._tkn = 0; t._pq = 0; pbAt = 0; t.live = 1; t.unread = 0;
     var m = t.msgs || (t.msgs = []), hasA = m.some(function (x) { return x[0] === 'a'; });
-    if (!hasA) { var ix = 0; for (var i = 0; i < m.length; i++) if (m[i][0] === 'n') ix = i + 1; m.splice(ix, 0, ['a', 'Hi ' + f + ', I\u2019m ' + ccFirst() + '\u2019s assistant. What happened at your home?']); }
-    var tk = ccTalk(); while (tk.length > CCCAP) { var o = tk.filter(function (y) { return !y._tkn && y.id !== t.id && y.id !== open; })[0]; if (!o) break; ccRelease(o); tk = ccTalk(); }
-    if (to === 'photo') ccPing(t, f + ' sent a photo', 'Take it and talk to ' + f + ' now.'); else if (to === 'human') ccPing(t, f + ' asked for a human', 'Take it and talk to ' + f + ' now.');
+    if (!hasA) { var ix = 0; for (var i = 0; i < m.length; i++) if (m[i][0] === 'n') ix = i + 1; m.splice(ix, 0, ['a', 'Hi ' + f + ', I\u2019m Esther, ' + ccFirst() + '\u2019s assistant. What happened at your home?']); }
+    var tk = ccTalk(); while (tk.length > 6) { var o = tk.filter(function (y) { return !y._tkn && y.id !== t.id && y.id !== open; })[0]; if (!o) break; ccRelease(o); tk = ccTalk(); }
+    var inT = false; try { inT = C.cur && C.cur() === 'thread' && open && open !== t.id; } catch (e) {}
+    t._tkn = 1; (t.msgs = t.msgs || []).push(['n', ccFirst() + ' joined']); ccEvt(t, 'is talking with ' + ccFirst());
+    if (to === 'photo') ccPing(t, f + ' sent a photo', 'You are in the conversation with ' + f + '.'); else if (to === 'human') ccPing(t, f + ' asked for a human', 'You are in the conversation with ' + f + '.');
+    if (!inT) { try { ccOpen(t.id, false); } catch (e) {} }
   }
   function ccOpen(id, join) {
     var t = (list || []).filter(function (y) { return y.id === id; })[0]; if (!t) return; var f = ccFirst();
@@ -909,20 +912,20 @@
   }
   function ccCounts() {
     var n = { w: 0, r: 0, ty: 0, tk: 0, wt: 0 };
-    (list || []).forEach(function (t) { if (t._gone || t.kind !== 'lead') return; var g = stg(t); if (t._tk) { n.tk++; return; } if (isLiveNow(t)) { if (g === 'read' || g === 'pa') n.w++; else n.r++; } else if (isPros(t)) { n.wt++; if (g === 'type' && t.live) n.ty++; } });
+    (list || []).forEach(function (t) { if (t.kind !== 'lead') return; var g = stg(t); if (t._tk) { n.tk++; return; } if (isLiveNow(t)) { if (g === 'read' || g === 'pa') n.w++; else n.r++; } else if (isPros(t)) { n.wt++; if (g === 'type' && t.live) n.ty++; } });
     return n;
   }
   function ccBtn(k, v, w) { return '<button type="button" class="ccn" data-ccn="' + k + '"><b>' + v + '</b> ' + w + '</button>'; }
   function ccHtml() {
     if (!ccOn()) return ''; load(); var n = ccCounts(), tk = ccTalk(), F = ccFirst();
-    var h = '<div class="cch"><span><b>Command center</b><small>' + (CCDUTY ? 'You are the front desk' : 'Visitors who type go to Prospects') + '</small></span><button type="button" class="ccsw' + (CCDUTY ? ' on' : '') + '" role="switch" aria-checked="' + (CCDUTY ? 'true' : 'false') + '" data-ccduty="1"><i></i><b>' + (CCDUTY ? 'On duty' : 'Off duty') + '</b></button></div>';
+    var h = '<div class="cch"><span><b>Command center</b><small>' + (CCDUTY ? 'You are the front desk. Typers open here' : 'Visitors who type go to Prospects') + '</small></span><button type="button" class="ccsw' + (CCDUTY ? ' on' : '') + '" role="switch" aria-checked="' + (CCDUTY ? 'true' : 'false') + '" data-ccduty="1"><i></i><b>' + (CCDUTY ? 'On duty' : 'Off duty') + '</b></button></div>';
     h += '<div class="ccc">' + ccBtn('live', n.w, 'watching') + ccBtn('live', n.r, 'reading') + ccBtn('live', n.ty, 'typing') + '<button type="button" class="ccn" data-ccn="talk"><b>' + n.tk + '</b> talking to you</button>' + ccBtn('people', n.wt, 'waiting on you') + '</div>';
     h += '<p class="ccl">Talking to you now</p>';
-    if (!tk.length) h += '<p class="cce">' + (CCDUTY ? 'Nobody yet. The next visitor who starts typing shows here, and you can take the conversation.' : 'You are off duty. Turn on duty and visitors who start typing show here so you can talk to them live.') + '</p>';
+    if (!tk.length) h += '<p class="cce">' + (CCDUTY ? 'Nobody yet. The next visitor who starts typing opens here, and you are in the conversation.' : 'You are off duty. Esther handles every visitor. Turn on duty and a visitor who starts typing opens here, live with you.') + '</p>';
     else h += tk.map(function (t) {
-      var tp = ccTapped(t, 1), tr = (t._tr && t._tr.length ? t._tr : [CCTR.read]).slice(-4), g = stg(t), w = t._tkn ? 'With you' : g === 'photo' ? 'Photo' : g === 'human' ? 'Asked you' : 'Typing';
-      return '<div class="cck' + (t._tkn ? ' tk' : '') + '"><span class="ccb">' + vbar(t, true) + '</span><div class="ccr"><span class="cct"><b>' + esc(t.name) + '</b><em>' + w + '</em><small>' + esc(t.city || '') + '</small></span>' +
-        '<span class="ccd">Tapped: ' + (tp.length ? esc(tp.join(', ')) : 'nothing yet') + '</span><span class="ccd">' + esc(tr.join(' \u203A ')) + '</span></div><button type="button" class="cckb" data-cctake="' + esc(t.id) + '" aria-label="' + (t._tkn ? 'Open' : 'Take it') + ' ' + esc(t.name) + '">' + (t._tkn ? 'Open' : 'Take it') + '</button></div>';
+      var tp = ccTapped(t, 1), tr = (t._tr && t._tr.length ? t._tr : [CCTR.read]).slice(-4), g = stg(t), w = 'With you';
+      return '<div class="cck tk" data-cctake="' + esc(t.id) + '" role="button" tabindex="0" aria-label="Back to the conversation with ' + esc(t.name) + '"><span class="ccb">' + vbar(t, true) + '</span><div class="ccr"><span class="cct"><b>' + esc(t.name) + '</b><em>' + w + '</em><small>' + esc(t.city || '') + '</small></span>' +
+        '<span class="ccd">Tapped: ' + (tp.length ? esc(tp.join(', ')) : 'nothing yet') + '</span><span class="ccd">' + esc(tr.join(' \u203A ')) + '</span></div><span class="cckb" aria-hidden="true">&rsaquo;</span></div>';
     }).join('');
     h += '<p class="ccl">Happening now</p>';
     h += CCEV.length ? '<div class="ccf" data-ccfeed="1" role="button" tabindex="0" aria-label="Open Live now">' + CCEV.slice(0, 6).map(function (e) { return '<span class="ccv"><b>' + esc(e.tx) + '</b><em>' + ccAgo(e.at) + '</em></span>'; }).join('') + '</div>' : '<p class="cce">Visitors show here as they arrive.</p>';
@@ -935,10 +938,10 @@
     try { bPaint(); } catch (e) {} ccPaint(); refresh();
   }
   document.addEventListener('click', function (e) {
-    var el = e.target.closest && e.target.closest('[data-cc] button,[data-cc] .ccf'); if (!el || !el.closest('[data-cc]')) return; e.stopPropagation(); e.preventDefault();
+    var el = e.target.closest && e.target.closest('[data-cc] button,[data-cc] .ccf,[data-cc] .cck'); if (!el || !el.closest('[data-cc]')) return; e.stopPropagation(); e.preventDefault();
     if (el.hasAttribute('data-ccduty')) return ccDuty(!CCDUTY);
-    if (el.hasAttribute('data-cctake')) return ccOpen(el.getAttribute('data-cctake'), true);
-    var k = el.getAttribute('data-ccn'); if (k === 'talk') { var tk = ccTalk()[0]; if (tk) return ccOpen(tk.id, true); return ccDuty(true); }
+    if (el.hasAttribute('data-cctake')) return ccOpen(el.getAttribute('data-cctake'), false);
+    var k = el.getAttribute('data-ccn'); if (k === 'talk') { var tk = ccTalk()[0]; if (tk) return ccOpen(tk.id, false); return; }
     if (k === 'people') { filt = 'people'; q = ''; C.go('messages'); return; }
     filt = 'live'; q = ''; C.go('messages');
   }, true);
@@ -946,8 +949,8 @@
     '.ccsw{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;min-width:112px;padding:0 12px 0 6px;border-radius:24px;border:2px solid #6B7280;background:#23262d;color:#F4F4F5;cursor:pointer;font:800 14px Inter,system-ui}.ccsw i{width:26px;height:26px;border-radius:50%;background:#8B93A0;flex:none;transition:transform .2s}.ccsw b{font:800 14px Inter,system-ui;display:inline}.ccsw.on{background:#F5A524;border-color:#F5A524;color:#15171C;flex-direction:row-reverse;padding:0 6px 0 12px}.ccsw.on i{background:#15171C}' +
     '.ccc{display:flex;flex-wrap:wrap;gap:0 4px;margin:2px 0 4px}.ccn{min-height:40px;padding:0 8px;border:0;background:none;color:#D5D8DE;font:500 13px Inter,system-ui;cursor:pointer;border-radius:10px}.ccn b{font:800 15px Inter,system-ui;color:#F5A524}.ccn:active{background:rgba(255,255,255,.1)}' +
     '.ccl{margin:6px 0 2px;font:800 13px Inter,system-ui;letter-spacing:.4px;text-transform:uppercase;color:#C4C8D0}.cce{margin:2px 0 6px;font:500 13px/1.4 Inter,system-ui;color:#C4C8D0}' +
-    '.cck{position:relative;display:flex;align-items:center;gap:8px;padding:10px 0 8px;border-top:1px solid rgba(255,255,255,.1)}.cck.tk .cckb{background:transparent;color:#F5A524;border:2px solid #F5A524}.ccb{position:absolute;left:0;right:0;top:0;height:2px;display:block}.ccb .vbr{position:absolute;left:0;right:0;top:0}.ccr{flex:1;min-width:0;display:block}.cct{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.cct b{font:800 14px/1.3 Inter,system-ui}.cct em{font:700 13px Inter,system-ui;font-style:normal;color:#F5A524}.cct small{font:500 13px Inter,system-ui;color:#C4C8D0}.ccd{display:block;font:500 13px/1.35 Inter,system-ui;color:#D5D8DE;overflow-wrap:anywhere}' +
-    '.cckb{flex:none;min-height:44px;min-width:72px;padding:0 14px;border:0;border-radius:12px;background:#F5A524;color:#15171C;font:800 14px Inter,system-ui;cursor:pointer}' +
+    '.cck{position:relative;display:flex;align-items:center;gap:8px;padding:10px 0 8px;border-top:1px solid rgba(255,255,255,.1)}.ccb{position:absolute;left:0;right:0;top:0;height:2px;display:block}.ccb .vbr{position:absolute;left:0;right:0;top:0}.ccr{flex:1;min-width:0;display:block}.cct{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.cct b{font:800 14px/1.3 Inter,system-ui}.cct em{font:700 13px Inter,system-ui;font-style:normal;color:#F5A524}.cct small{font:500 13px Inter,system-ui;color:#C4C8D0}.ccd{display:block;font:500 13px/1.35 Inter,system-ui;color:#D5D8DE;overflow-wrap:anywhere}' +
+    '.cckb{flex:none;font:400 28px/1 Inter,system-ui;color:#F5A524;padding:0 6px}.cck{cursor:pointer;min-height:56px}' +
     '.ccf{display:block;cursor:pointer;margin:0 0 4px}.ccv{display:flex;gap:8px;min-height:24px;align-items:center;font:500 13px/1.3 Inter,system-ui}.ccv b{flex:1;min-width:0;font-weight:500;color:#E8EAEE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ccv em{flex:none;font:500 13px Inter,system-ui;font-style:normal;color:#A9AEB7}' +
     '#ccpings{position:absolute;left:10px;right:10px;top:max(34px,calc(env(safe-area-inset-top,0px) + 6px));z-index:60;display:flex;flex-direction:column;gap:6px;pointer-events:none}.ccpg{pointer-events:auto;display:flex;align-items:stretch;background:#fff;color:#15171C;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.45);animation:ccin .3s ease-out}.ccpt{flex:1;min-width:0;padding:10px 4px 10px 14px;cursor:pointer}.ccpt b{display:block;font:800 14px/1.3 Inter,system-ui}.ccpt span{display:block;font:500 13px/1.35 Inter,system-ui;color:#4A4F57}.ccpx{flex:none;width:44px;border:0;background:none;color:#15171C;font:400 26px/1 Inter,system-ui;cursor:pointer;border-radius:0 16px 16px 0}@keyframes ccin{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.ccpg{animation:none}.ccsw i{transition:none}}'; document.head.appendChild(c); })();
   /* his live tickers: concerns tapped, and now and then a Call tap, while visitors watch (sample only) */
@@ -956,7 +959,6 @@
     if (!ccTick.c || now > ccTick.c) { ccTick.c = now + 4000 + Math.random() * 5000; var w = list.filter(function (t) { var g = stg(t); return t._cr && !t._gone && (g === 'read' || g === 'pa') && t.id !== open; }), t = w.length ? crPick(w) : null;
       if (t && stg(t) === 'read') { var tp = ccTapped(t, prog(t)); if (tp.length) { var c = crPick(tp); ccEvt(t, 'tapped ' + c); ccPing(t, String(t.name).split(' ')[0] + ' tapped ' + c, 'Watching your video now.'); } } }
     if (!ccTick.k || now > ccTick.k) { ccTick.k = now + 30000 + Math.random() * 20000; var p = list.filter(function (t) { return !t._gone && (t._tk || isPros(t)) && t.kind === 'lead' && t.id !== open; }), q2 = p.length ? crPick(p) : null; if (q2) { ccEvt(q2, 'tapped Call'); ccPing(q2, String(q2.name).split(' ')[0] + ' tapped Call', 'They want to talk by phone.'); } }
-    ccTalk().forEach(function (t) { var age = now - (t._tkAt || now); if (t.id !== open && ((!t._tkn && age > 90000) || (t._tkn && age > 240000))) ccRelease(t); });
     if (!CCDUTY) ccTalk().forEach(function (t) { if (t.id !== open) ccRelease(t); });
   }, 1000);
   function ccTick() {}
