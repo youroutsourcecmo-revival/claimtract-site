@@ -319,7 +319,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  function lineList(){return lines().filter(shown).map(function(l){return {icon:icoOf(l),text:l.text,audio:l.audio||'',voiced:!!(l.audio&&VOICE[l.id])}})}
  function toastOn(read,tries){var T=window.ctEstherToast;
   if(!T||!T.manual){tries=tries||0;if(tries>12){status('Try again in a moment.');return}
-   if(!document.getElementById('cetst-js')||tries===3){var sc=document.createElement('script');sc.src='/assets/ct-esthertoast.js?v=4&r='+Date.now();document.head.appendChild(sc)}
+   if(!document.getElementById('cetst-js')||tries===3){var sc=document.createElement('script');sc.src='/assets/ct-esthertoast.js?v=5&r='+Date.now();document.head.appendChild(sc)}
    setTimeout(function(){toastOn(read,tries+1)},300);return}
   if(tst&&tst.isConnected){if(read&&tst.readAll)tst.readAll();return}
   var L=lineList();if(!L.length){status('Try again in a moment.');return}
@@ -403,7 +403,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 <script src="/assets/ct-binder-share.js?v=5"></script>
 <script src="/assets/ct-thumbs.js?v=1"></script>
 <script id="cetst-js" src="/assets/ct-esthertoast.js?v=4"></script>
-<script src="/assets/ct-hoesther.js?v=7"></script>
+<script src="/assets/ct-hoesther.js?v=8"></script>
 <style>.ctag{align-self:flex-end;font-size:13px;font-weight:700;opacity:.7;margin:4px 8px 0;text-align:right}</style>
 <style>/* ct-size-law */.hd button,#grab,#tabs button,#kinds button,#push,.rq button,#ctrc button,#ctrb button{height:40px;min-height:40px}#ctrc summary,#ctrb summary{min-height:40px;display:flex;align-items:center}#ctrc input,#ctrb input{height:40px;font-size:16px}a.it,.b a{min-height:40px}audio{height:40px}</style>
 <style>/* ct-scan-320 */#kinds{gap:2px;padding-left:2px;padding-right:2px}#kinds button{flex:1 1 auto;padding:0}</style>

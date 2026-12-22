@@ -274,7 +274,7 @@
      webm slots in the same corner when the clip exists). Her words are always on screen. Only the X closes it, no timer.
      A bare play button stays pinned beside the text: it plays just this message, pauses, and replays.
      Voice order: o.audio (the box voice file) -> o.voice(text) returning a promise of a file link -> window.ctBoxVoice.say(text)
-     -> the phone's own voice (the app's existing speechSynthesis read-aloud). Sound starts on a tap, unless o.speakerOn is true. */
+     -> the phone's own voice (the app's existing speechSynthesis read-aloud). The voice follows the homeowner chat's speaker setting (ct_ho_speaker, on unless set to 0; o.speakerOn overrides): on = it starts by itself, and if the browser refuses, on the first tap or key on the page; off = quiet, tap the play icon. */
   var MSGCSS =
     '.cetst:has(.mg){overflow:visible}' +
     '.w.mg{overflow:visible;align-items:stretch;gap:6px;padding:8px 2px 8px 12px;border-radius:18px;background:#14161A;border:1px solid rgba(255,255,255,.14)}' +
@@ -371,14 +371,25 @@
     if (!corner || corner.failed()) { try { var cc = R.querySelector('.co'); if (cc && !cc.querySelector('canvas')) cc.innerHTML = '<img src="' + esc(o.corner || FACE) + '" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:12px;display:block;pointer-events:none">'; } catch (e) {} }
     R.querySelector('.tx').textContent = text;
     var pp = R.querySelector('.pp'), live = true, au = null, speaking = false, tok = 0;
+    /* the homeowner chat's speaker setting (the speaker icon in its header saves it as ct_ho_speaker: 1 on, 0 off); never touched = on, as the chat itself starts; the sample phone is on unless that icon was turned off */
+    function spkOn() { if (o.speakerOn === true) return true; if (o.speakerOn === false) return false; var v = null; try { v = localStorage.getItem('ct_ho_speaker'); } catch (x) {} return v !== '0'; }
     function setPP(on) { pp.innerHTML = on ? ICON.pause : ICON.play; pp.setAttribute('aria-label', on ? 'Pause' : 'Play this message'); }
     function haltVoice() { tok++; speaking = false; if (corner) corner.talk(false); try { au && au.pause(); } catch (e) {} try { win.speechSynthesis && win.speechSynthesis.cancel(); } catch (e) {} setPP(false); }
+    /* the browser may refuse sound that starts on its own: fall back to the bare play icon, and if the speaker is on start the voice on the first tap or key anywhere on the page */
+    var armed = false, gest = ['click', 'keydown', 'touchend'];
+    function onGesture(e) {
+      try { if (e && e.composedPath && e.composedPath().indexOf(el) >= 0) return; } catch (x) {}
+      disarm(); if (live && !speaking && spkOn()) say();
+    }
+    function disarm() { if (!armed) return; armed = false; gest.forEach(function (g) { try { doc.removeEventListener(g, onGesture, true); } catch (x) {} }); }
+    function arm() { if (armed || !live) return; armed = true; gest.forEach(function (g) { try { doc.addEventListener(g, onGesture, true); } catch (x) {} }); }
+    function blocked() { tok++; speaking = false; if (corner) corner.talk(false); setPP(false); arm(); }
     function say() {
-      var my = ++tok;
+      var my = ++tok; disarm();
       var done = function () { if (my === tok) { speaking = false; if (corner) corner.talk(false); setPP(false); if (o.onPlayEnd) try { o.onPlayEnd(); } catch (e) {} } };
       function viaFile(u) {
         if (my !== tok) return; au = au || new Audio(); au._ctNoCap = true; au.onended = done; au.onplaying = function () { if (my === tok && corner) corner.talk(true); }; au.onerror = function () { if (my === tok) speech(); };
-        au.src = u; var p = au.play(); if (p && p.catch) p.catch(function () { if (my === tok) speech(); });
+        au.src = u; var p = au.play(); if (p && p.catch) p.catch(function (er) { if (my !== tok) return; if (er && er.name === 'NotAllowedError') blocked(); else speech(); });
       }
       function speech() {
         if (my !== tok) return;
@@ -386,7 +397,7 @@
           var S = win.speechSynthesis; if (!S || typeof win.SpeechSynthesisUtterance === 'undefined') { done(); return; }
           S.cancel(); var u = new win.SpeechSynthesisUtterance(text), vs = S.getVoices() || [];
           var v = vs.filter(function (x) { return /^en/i.test(x.lang) && /female|samantha|aria|jenny|natural|google us english/i.test(x.name); })[0] || vs.filter(function (x) { return /^en/i.test(x.lang); })[0];
-          if (v) u.voice = v; u.onend = done; u.onerror = done; u.onstart = function () { if (my === tok && corner) corner.talk(true); }; S.speak(u); if (corner) corner.talk(true);
+          if (v) u.voice = v; u.onend = done; u.onerror = function (er) { if (my === tok && er && er.error === 'not-allowed') blocked(); else done(); }; u.onstart = function () { if (my === tok && corner) corner.talk(true); }; S.speak(u); if (corner) corner.talk(true);
         } catch (e) { done(); }
       }
       speaking = true; setPP(true);
@@ -396,7 +407,7 @@
       speech();
     }
     function finish() {
-      if (!live) return; live = false; if (cur === finish) cur = null; haltVoice(); if (corner) corner.stop();
+      if (!live) return; live = false; if (cur === finish) cur = null; disarm(); haltVoice(); if (corner) corner.stop();
       doc.documentElement.classList.remove('ct-esther-talk');
       el.classList.remove('in'); setTimeout(function () { try { el.remove(); } catch (e) {} }, 320);
       if (o.onClose) try { o.onClose(); } catch (e) {}
@@ -409,8 +420,7 @@
     var lift = barLift(host);
     el.style.bottom = inApp ? (lift + 10) + 'px' : 'calc(' + (win.innerWidth >= 700 ? 24 : 16) + 'px + env(safe-area-inset-bottom))';
     requestAnimationFrame(function () { if (!inApp) el.style.bottom = (parseFloat(gcs(el).bottom) || 16) + 'px'; clear(el); el.classList.add('in'); });
-    var sp = o.speakerOn === true; try { sp = sp || localStorage.getItem('ct_ho_speaker') === '1'; } catch (e) {}
-    if (sp) say();
+    if (spkOn()) say();
     return el;
   }
 
