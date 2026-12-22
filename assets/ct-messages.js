@@ -410,7 +410,7 @@
   }
   /* Dec 11: tells a page that shows the app inside it (the client hand-off viewer, /scratch/handoff/) that this person just moved to Clients. Nothing else listens. */
   function movedHook(x) { var d = { id: x.id, name: x.name }; try { window.dispatchEvent(new CustomEvent('ct:moved-to-client', { detail: d })); } catch (e) {} try { if (window.parent !== window) window.parent.postMessage({ ct: 'moved-to-client', id: d.id, name: d.name }, location.origin); } catch (e) {} }
-  function paintHome() { try { var els = document.querySelectorAll('[data-hmfd]'); if (!els.length || real()) return; var h = view().replace('id="msq"', 'id="hmq"'); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; var a = document.activeElement, keep = a && a.id === 'hmq' && els[i].contains(a), pos = keep ? a.selectionStart : 0; els[i].__sig = h; els[i].innerHTML = h; if (keep) { var n = els[i].querySelector('#hmq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } } var ns = document.querySelectorAll('[data-lcn]'), N = real() ? (list || []).length : (list || []).filter(function (t) { return t.kind === 'lead' && t.live && !t._cr; }).length; for (var k = 0; k < ns.length; k++) ns[k].textContent = N; } catch (e) {} }
+  function paintHome() { try { ccPaint(); } catch (e) {} try { var els = document.querySelectorAll('[data-hmfd]'); if (!els.length || real()) return; var h = view().replace('id="msq"', 'id="hmq"'); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; var a = document.activeElement, keep = a && a.id === 'hmq' && els[i].contains(a), pos = keep ? a.selectionStart : 0; els[i].__sig = h; els[i].innerHTML = h; if (keep) { var n = els[i].querySelector('#hmq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } } var ns = document.querySelectorAll('[data-lcn]'), N = real() ? (list || []).length : (list || []).filter(function (t) { return t.kind === 'lead' && t.live && !t._cr; }).length; for (var k = 0; k < ns.length; k++) ns[k].textContent = N; } catch (e) {} }
   function refresh() { paintHome(); var el = (C.cur && document.querySelector('.view[data-v="' + C.cur() + '"] #tnpv')) || document.getElementById('tnpv'); if (!el || !C.cur) return; if (C.cur() === 'messages') el.innerHTML = view(); else if (C.cur() === 'thread') { el.innerHTML = tviewS(); var c = el.querySelector('.mtc'); if (c) { c.scrollTop = c.scrollHeight; var pb = estB === 'chat' && c.querySelector('.ctbec.pul'); if (pb) estInView(pb.closest('.mtn') || pb); } estMount(el); } }
 
   /* Messages tab badge (Ezekiel Dec 9): a count of unread homeowner conversations on the Messages icon, on every screen. */
@@ -751,6 +751,7 @@
     var els = document.querySelectorAll('[data-msopen="' + id + '"]'), vis = false; for (var i = 0; i < els.length; i++) { if (els[i].offsetWidth) { if (leaving) els[i].classList.add('mvout'); vis = true; } }
     var f = String(t.name).split(' ')[0];
     function apply() {
+      if (t._tk && to !== 'type' && to !== 'photo' && to !== 'human') { t._tk = 0; t._tkn = 0; }
       t._stg = to; t.nw = 0; t._mvAt = Date.now(); if (PROSG[to] && !t._pq) { t._pq = ++PQ; pbAt = Date.now(); }
       if (to === 'read') { t.live = 1; t.last = f + ' is reading an article on your site.'; }
       else if (to === 'type') { t.live = 1; }
@@ -758,7 +759,7 @@
       else if (to === 'name') { t.live = 0; t.at = 'Just now'; t.last = f + ' gave a name and number.'; (t.msgs = t.msgs || []).push(['n', f + ' gave a name and number. Moved to Prospects.']); }
       else if (to === 'human') { t.live = 0; t.at = 'Just now'; t.last = f + ' asked for a human.'; (t.msgs = t.msgs || []).push(['n', f + ' asked to talk with you.']); }
       else if (to === 'sched') { t.live = 0; addClient({ id: t.id, name: t.name, city: t.city, appt: 'Thursday · 10 AM', topic: '' }); t._stg = 'sched'; t._mvAt = Date.now(); }
-      try { bPaint(); } catch (e) {} refresh();
+      ccRoute(t, to, from === 'read' || !!LIVEG[from]); try { bPaint(); } catch (e) {} refresh();
     }
     if (vis && leaving) setTimeout(apply, 650); else apply(); return true;
   }
@@ -803,8 +804,8 @@
      A visitor in Live now who engages the assistant (typing, photo, number, asked you) leaves Live now and joins the bottom of Prospects. Sample only.
      Crowd visitors carry _cr so Home (its count and its rows) never sees them. */
   var PQ = 0, pbAt = 0, LIVEG = { arr: 1, art: 1, about: 1, lic: 1, pa: 1, read: 1 }, PROSG = { type: 1, photo: 1, name: 1, human: 1 }, RKL = { human: 0, photo: 1, type: 2, name: 3, read: 4, pa: 5, lic: 6, about: 7, art: 8, arr: 9 };
-  function isLiveNow(t) { if (real() || !t || t.kind !== 'lead' || !t.live) return false; return !PROSG[stg(t)]; }
-  function isPros(t) { return !real() && !!t && t.kind === 'lead' && !isLiveNow(t); }
+  function isLiveNow(t) { if (real() || !t || t.kind !== 'lead' || !t.live || t._tk) return false; return !PROSG[stg(t)]; }
+  function isPros(t) { return !real() && !!t && t.kind === 'lead' && !t._tk && !isLiveNow(t); }
   function pqOf(t) { if (!t._pq) t._pq = ++PQ; return t._pq; }
   function prog(t) { var g = stg(t); if (!t._vs) t._vs = Date.now(); return Math.min(1, (Date.now() - t._vs) / 1000 / (g === 'pa' ? 30 : VLEN / VSPD)); }
   function liveSort(a) { return a.map(function (t, i) { var g = stg(t); return { t: t, r: g in RKL ? RKL[g] : 6, p: (g === 'read' || g === 'pa') ? prog(t) : 0, i: i }; }).sort(function (x, y) { return x.r - y.r || y.p - x.p || x.i - y.i; }).map(function (x) { return x.t; }); }
@@ -822,7 +823,7 @@
     var now = Date.now(); t._stg = g; t._vs = now - (offs || 0) * 1000; t.live = 1; t._mvAt = 0;
     t.last = g === 'arr' ? 'Just landed on your site.' : g === 'art' ? 'Reading "' + crPick(CRA) + '"' : g === 'about' ? 'Looking at About Me.' : g === 'lic' ? 'Checking your license.' : g === 'pa' ? 'Watching "What is a public adjuster?"' : 'Watching "Attention Homeowners".';
     var dur = g === 'arr' ? crInt(2, 5) : g === 'art' ? crInt(4, 9) : g === 'about' ? crInt(3, 7) : g === 'lic' ? crInt(3, 6) : g === 'pa' ? 30 + crInt(1, 5) : VLEN / VSPD + crInt(1, 7);
-    t._nx = t._vs + dur * 1000; if (t._nx < now + 800) t._nx = now + crInt(900, 5000);
+    t._nx = t._vs + dur * 1000; if (t._nx < now + 800) t._nx = now + crInt(900, 5000); ccSeen(t, g);
   }
   function crMake(g, offs) {
     var nm = crName(), c = crPick(CRC), t = { id: 'V' + (++CRN), name: nm, city: c, addr: c + ', FL', phone: '', at: 'Now', kind: 'lead', unread: 0, live: 1, nw: 0, _cr: 1, src: crPick(CRS), last: '', msgs: [['n', 'On your site now.']] };
@@ -841,7 +842,7 @@
       else if (to === 'photo') { t.live = 1; t.last = 'Sent 2 photos.'; t.msgs.push(['h', crPick(CRT)]); t.msgs.push(['h', '[photo]', thumbsOf(t)]); }
       else if (to === 'name') { t.live = 0; t.phone = '(904) 555-01' + crInt(10, 99); t.last = f + ' gave a name and number.'; t.msgs.push(['n', f + ' gave a name and number.']); }
       else { t.live = 0; t.last = f + ' asked for a human.'; t.msgs.push(['n', f + ' asked to talk with you.']); }
-      crPaint(); setTimeout(function () { try { refresh(); } catch (e) {} }, 2400);
+      ccRoute(t, to, true); crPaint(); setTimeout(function () { try { refresh(); } catch (e) {} }, 2400);
     }, 650);
   }
   function crTick() {
@@ -865,9 +866,104 @@
   }
   document.addEventListener('pointerdown', function () { pdn = Date.now(); }, true); document.addEventListener('pointerup', function () { pdn = 0; }, true); document.addEventListener('pointercancel', function () { pdn = 0; }, true);
   setInterval(crTick, 1300);
+  /* Dec 22 (Ezekiel): COMMAND CENTER on Home. Too much visibility is the rule. An On duty switch, one calm line of live counts, "Talking to you now"
+     (people who started typing while he is on duty; he takes the conversation), and a small feed of everything happening. Sample only.
+     On duty: a Live now visitor who starts typing leaves Live now and shows here instead of Prospects. Off duty: Prospects, as before. */
+  var CCDUTY = false, CCEV = [], CCCAP = 4, CCPING = [], CCLASTP = 0, CCCON = ['Roof', 'Water leak', 'Ceiling stain', 'Wind damage', 'Hail', 'Plumbing', 'Denied claim', 'Low estimate', 'Slow carrier', 'Not sure'];
+  var CCTR = { arr: 'Landed on your site', art: 'Read an article', about: 'About Me', lic: 'License check', pa: '\u201CWhat is a public adjuster?\u201D video', read: 'Your video' };
+  var CCFE = { arr: 'landed on your site', art: 'is reading an article', about: 'opened About Me', lic: 'checked your license', pa: 'started \u201CWhat is a public adjuster?\u201D', read: 'started your video' };
+  function ccFirst() { try { var f = window.ctSample && ctSample.first && ctSample.first(); if (f && f !== 'your adjuster') return f; } catch (e) {} return 'Cedric'; }
+  function ccOn() { return !real() && smpOK(); }
+  function ccEvt(t, txt, id) { if (!t) return; CCEV.unshift({ at: Date.now(), tx: String(t.name).split(' ')[0] + ' ' + txt, id: t.id }); if (CCEV.length > 30) CCEV.length = 30; }
+  function ccTr(t, k) { (t._tr = t._tr || []); if (t._tr[t._tr.length - 1] !== CCTR[k]) t._tr.push(CCTR[k]); }
+  function ccSeen(t, g) { if (!t || !CCFE[g]) return; ccTr(t, g); ccEvt(t, CCFE[g]); }
+  function ccH(t) { var h = 0, k = String(t.id); for (var i = 0; i < k.length; i++) h += k.charCodeAt(i) * (i + 5); return h; }
+  function ccTapped(t, f) { var h = ccH(t), o = []; CUES.forEach(function (c, j) { if (c <= f && (((h >> j) & 1) || j === 0)) o.push(CCCON[j]); }); return o; }
+  function ccTalk() { return (list || []).filter(function (t) { return t._tk && !t._gone; }); }
+  function ccAgo(at) { var s = Math.floor((Date.now() - at) / 1000); return s < 10 ? 'now' : s < 60 ? Math.floor(s / 10) * 10 + 's' : Math.floor(s / 60) + 'm'; }
+  function ccPing(t, title, txt) {
+    if (!CCDUTY || !ccOn()) return; var now = Date.now(); if (now - CCLASTP < 5000) return; CCLASTP = now;
+    var host = document.getElementById('app') || document.body, box = document.getElementById('ccpings');
+    if (!box) { box = document.createElement('div'); box.id = 'ccpings'; box.setAttribute('aria-live', 'polite'); host.appendChild(box); }
+    while (box.children.length >= 3) box.removeChild(box.firstChild);
+    var d = document.createElement('div'); d.className = 'ccpg'; d.innerHTML = '<div class="ccpt" role="button" tabindex="0"><b>' + esc(title) + '</b><span>' + esc(txt) + '</span></div><button type="button" class="ccpx" aria-label="Close this alert">&times;</button>';
+    d.querySelector('.ccpx').addEventListener('click', function (e) { e.stopPropagation(); d.remove(); });
+    d.querySelector('.ccpt').addEventListener('click', function () { d.remove(); if (t) ccOpen(t.id, false); });
+    box.appendChild(d);
+  }
+  function ccRelease(t) { if (!t || !t._tk) return; t._tk = 0; t._tkn = 0; t.live = 0; if (stg(t) === 'type' || stg(t) === 'photo' || stg(t) === 'human') { /* back in line in Prospects */ } t._pq = ++PQ; t._mvAt = Date.now(); pbAt = Date.now(); }
+  function ccRoute(t, to, fromLive) {
+    if (!t || real()) return; var f = String(t.name).split(' ')[0];
+    if (to === 'type') ccEvt(t, 'started typing to Esther'); else if (to === 'photo') ccEvt(t, 'sent a photo'); else if (to === 'human') ccEvt(t, 'asked for a human'); else if (to === 'name') ccEvt(t, 'gave a name and number');
+    if (!CCDUTY || !fromLive || !(to === 'type' || to === 'photo' || to === 'human')) return;
+    t._tk = 1; t._tkAt = Date.now(); t._tkn = 0; t._pq = 0; pbAt = 0; t.live = 1; t.unread = 1;
+    var m = t.msgs || (t.msgs = []), hasA = m.some(function (x) { return x[0] === 'a'; });
+    if (!hasA) { var ix = 0; for (var i = 0; i < m.length; i++) if (m[i][0] === 'n') ix = i + 1; m.splice(ix, 0, ['a', 'Hi ' + f + ', I\u2019m ' + ccFirst() + '\u2019s assistant. What happened at your home?']); }
+    var tk = ccTalk(); while (tk.length > CCCAP) { var o = tk.filter(function (y) { return !y._tkn && y.id !== t.id && y.id !== open; })[0]; if (!o) break; ccRelease(o); tk = ccTalk(); }
+    if (to === 'photo') ccPing(t, f + ' sent a photo', 'Take it and talk to ' + f + ' now.'); else if (to === 'human') ccPing(t, f + ' asked for a human', 'Take it and talk to ' + f + ' now.');
+  }
+  function ccOpen(id, join) {
+    var t = (list || []).filter(function (y) { return y.id === id; })[0]; if (!t) return; var f = ccFirst();
+    if (join && t._tk && !t._tkn) { t._tkn = 1; t._tkAt = Date.now(); t.unread = 0; (t.msgs = t.msgs || []).push(['n', f + ' joined']); ccEvt(t, 'is talking with ' + f); }
+    binTab = 0; docOpen = null; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); ccPaint();
+  }
+  function ccCounts() {
+    var n = { w: 0, r: 0, ty: 0, tk: 0, wt: 0 };
+    (list || []).forEach(function (t) { if (t._gone || t.kind !== 'lead') return; var g = stg(t); if (t._tk) { n.tk++; return; } if (isLiveNow(t)) { if (g === 'read' || g === 'pa') n.w++; else n.r++; } else if (isPros(t)) { n.wt++; if (g === 'type' && t.live) n.ty++; } });
+    return n;
+  }
+  function ccBtn(k, v, w) { return '<button type="button" class="ccn" data-ccn="' + k + '"><b>' + v + '</b> ' + w + '</button>'; }
+  function ccHtml() {
+    if (!ccOn()) return ''; load(); var n = ccCounts(), tk = ccTalk(), F = ccFirst();
+    var h = '<div class="cch"><span><b>Command center</b><small>' + (CCDUTY ? 'You are the front desk' : 'Visitors who type go to Prospects') + '</small></span><button type="button" class="ccsw' + (CCDUTY ? ' on' : '') + '" role="switch" aria-checked="' + (CCDUTY ? 'true' : 'false') + '" data-ccduty="1"><i></i><b>' + (CCDUTY ? 'On duty' : 'Off duty') + '</b></button></div>';
+    h += '<div class="ccc">' + ccBtn('live', n.w, 'watching') + ccBtn('live', n.r, 'reading') + ccBtn('live', n.ty, 'typing') + '<button type="button" class="ccn" data-ccn="talk"><b>' + n.tk + '</b> talking to you</button>' + ccBtn('people', n.wt, 'waiting on you') + '</div>';
+    h += '<p class="ccl">Talking to you now</p>';
+    if (!tk.length) h += '<p class="cce">' + (CCDUTY ? 'Nobody yet. The next visitor who starts typing shows here, and you can take the conversation.' : 'You are off duty. Turn on duty and visitors who start typing show here so you can talk to them live.') + '</p>';
+    else h += tk.map(function (t) {
+      var tp = ccTapped(t, 1), tr = (t._tr && t._tr.length ? t._tr : [CCTR.read]).slice(-4), g = stg(t), w = t._tkn ? 'With you' : g === 'photo' ? 'Photo' : g === 'human' ? 'Asked you' : 'Typing';
+      return '<div class="cck' + (t._tkn ? ' tk' : '') + '"><span class="ccb">' + vbar(t, true) + '</span><div class="ccr"><span class="cct"><b>' + esc(t.name) + '</b><em>' + w + '</em><small>' + esc(t.city || '') + '</small></span>' +
+        '<span class="ccd">Tapped: ' + (tp.length ? esc(tp.join(', ')) : 'nothing yet') + '</span><span class="ccd">' + esc(tr.join(' \u203A ')) + '</span></div><button type="button" class="cckb" data-cctake="' + esc(t.id) + '" aria-label="' + (t._tkn ? 'Open' : 'Take it') + ' ' + esc(t.name) + '">' + (t._tkn ? 'Open' : 'Take it') + '</button></div>';
+    }).join('');
+    h += '<p class="ccl">Happening now</p>';
+    h += CCEV.length ? '<div class="ccf" data-ccfeed="1" role="button" tabindex="0" aria-label="Open Live now">' + CCEV.slice(0, 6).map(function (e) { return '<span class="ccv"><b>' + esc(e.tx) + '</b><em>' + ccAgo(e.at) + '</em></span>'; }).join('') + '</div>' : '<p class="cce">Visitors show here as they arrive.</p>';
+    return h;
+  }
+  function ccPaint() { try { if (!ccOn()) return; var els = document.querySelectorAll('[data-cc]'); if (!els.length) return; var h = ccHtml(); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; els[i].__sig = h; els[i].innerHTML = h; } } catch (e) {} }
+  function ccDuty(on) {
+    CCDUTY = !!on; if (!CCDUTY) { ccTalk().forEach(function (t) { if (t.id !== open) ccRelease(t); }); }
+    ccEvt({ name: 'You', id: '' }, CCDUTY ? 'are on duty' : 'are off duty'); CCEV[0].tx = CCDUTY ? 'You are on duty' : 'You are off duty';
+    try { bPaint(); } catch (e) {} ccPaint(); refresh();
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-cc] button,[data-cc] .ccf'); if (!el || !el.closest('[data-cc]')) return; e.stopPropagation(); e.preventDefault();
+    if (el.hasAttribute('data-ccduty')) return ccDuty(!CCDUTY);
+    if (el.hasAttribute('data-cctake')) return ccOpen(el.getAttribute('data-cctake'), true);
+    var k = el.getAttribute('data-ccn'); if (k === 'talk') { var tk = ccTalk()[0]; if (tk) return ccOpen(tk.id, true); return ccDuty(true); }
+    if (k === 'people') { filt = 'people'; q = ''; C.go('messages'); return; }
+    filt = 'live'; q = ''; C.go('messages');
+  }, true);
+  (function () { var c = document.createElement('style'); c.textContent = '[data-cc]:empty{display:none}[data-cc]{color:#F4F4F5;margin:0 0 8px;padding:8px 2px 4px;border-bottom:1px solid rgba(245,165,36,.22);cursor:default}.cch{display:flex;align-items:center;gap:8px;min-height:44px}.cch>span{flex:1;min-width:0}.cch b{font:800 15px/1.2 Inter,system-ui;display:block}.cch small{font:500 13px/1.3 Inter,system-ui;color:#C4C8D0;display:block}' +
+    '.ccsw{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;min-width:112px;padding:0 12px 0 6px;border-radius:24px;border:2px solid #6B7280;background:#23262d;color:#F4F4F5;cursor:pointer;font:800 14px Inter,system-ui}.ccsw i{width:26px;height:26px;border-radius:50%;background:#8B93A0;flex:none;transition:transform .2s}.ccsw b{font:800 14px Inter,system-ui;display:inline}.ccsw.on{background:#F5A524;border-color:#F5A524;color:#15171C;flex-direction:row-reverse;padding:0 6px 0 12px}.ccsw.on i{background:#15171C}' +
+    '.ccc{display:flex;flex-wrap:wrap;gap:0 4px;margin:2px 0 4px}.ccn{min-height:40px;padding:0 8px;border:0;background:none;color:#D5D8DE;font:500 13px Inter,system-ui;cursor:pointer;border-radius:10px}.ccn b{font:800 15px Inter,system-ui;color:#F5A524}.ccn:active{background:rgba(255,255,255,.1)}' +
+    '.ccl{margin:6px 0 2px;font:800 13px Inter,system-ui;letter-spacing:.4px;text-transform:uppercase;color:#C4C8D0}.cce{margin:2px 0 6px;font:500 13px/1.4 Inter,system-ui;color:#C4C8D0}' +
+    '.cck{position:relative;display:flex;align-items:center;gap:8px;padding:10px 0 8px;border-top:1px solid rgba(255,255,255,.1)}.cck.tk .cckb{background:transparent;color:#F5A524;border:2px solid #F5A524}.ccb{position:absolute;left:0;right:0;top:0;height:2px;display:block}.ccb .vbr{position:absolute;left:0;right:0;top:0}.ccr{flex:1;min-width:0;display:block}.cct{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.cct b{font:800 14px/1.3 Inter,system-ui}.cct em{font:700 13px Inter,system-ui;font-style:normal;color:#F5A524}.cct small{font:500 13px Inter,system-ui;color:#C4C8D0}.ccd{display:block;font:500 13px/1.35 Inter,system-ui;color:#D5D8DE;overflow-wrap:anywhere}' +
+    '.cckb{flex:none;min-height:44px;min-width:72px;padding:0 14px;border:0;border-radius:12px;background:#F5A524;color:#15171C;font:800 14px Inter,system-ui;cursor:pointer}' +
+    '.ccf{display:block;cursor:pointer;margin:0 0 4px}.ccv{display:flex;gap:8px;min-height:24px;align-items:center;font:500 13px/1.3 Inter,system-ui}.ccv b{flex:1;min-width:0;font-weight:500;color:#E8EAEE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ccv em{flex:none;font:500 13px Inter,system-ui;font-style:normal;color:#A9AEB7}' +
+    '#ccpings{position:absolute;left:10px;right:10px;top:max(34px,calc(env(safe-area-inset-top,0px) + 6px));z-index:60;display:flex;flex-direction:column;gap:6px;pointer-events:none}.ccpg{pointer-events:auto;display:flex;align-items:stretch;background:#fff;color:#15171C;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.45);animation:ccin .3s ease-out}.ccpt{flex:1;min-width:0;padding:10px 4px 10px 14px;cursor:pointer}.ccpt b{display:block;font:800 14px/1.3 Inter,system-ui}.ccpt span{display:block;font:500 13px/1.35 Inter,system-ui;color:#4A4F57}.ccpx{flex:none;width:44px;border:0;background:none;color:#15171C;font:400 26px/1 Inter,system-ui;cursor:pointer;border-radius:0 16px 16px 0}@keyframes ccin{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.ccpg{animation:none}.ccsw i{transition:none}}'; document.head.appendChild(c); })();
+  /* his live tickers: concerns tapped, and now and then a Call tap, while visitors watch (sample only) */
+  setInterval(function () {
+    if (!ccOn() || !list || list !== SAMPLE || document.hidden) return; var now = Date.now();
+    if (!ccTick.c || now > ccTick.c) { ccTick.c = now + 4000 + Math.random() * 5000; var w = list.filter(function (t) { var g = stg(t); return t._cr && !t._gone && (g === 'read' || g === 'pa') && t.id !== open; }), t = w.length ? crPick(w) : null;
+      if (t && stg(t) === 'read') { var tp = ccTapped(t, prog(t)); if (tp.length) { var c = crPick(tp); ccEvt(t, 'tapped ' + c); ccPing(t, String(t.name).split(' ')[0] + ' tapped ' + c, 'Watching your video now.'); } } }
+    if (!ccTick.k || now > ccTick.k) { ccTick.k = now + 30000 + Math.random() * 20000; var p = list.filter(function (t) { return !t._gone && (t._tk || isPros(t)) && t.kind === 'lead' && t.id !== open; }), q2 = p.length ? crPick(p) : null; if (q2) { ccEvt(q2, 'tapped Call'); ccPing(q2, String(q2.name).split(' ')[0] + ' tapped Call', 'They want to talk by phone.'); } }
+    ccTalk().forEach(function (t) { var age = now - (t._tkAt || now); if (t.id !== open && ((!t._tkn && age > 90000) || (t._tkn && age > 240000))) ccRelease(t); });
+    if (!CCDUTY) ccTalk().forEach(function (t) { if (t.id !== open) ccRelease(t); });
+  }, 1000);
+  function ccTick() {}
+  setInterval(function () { if (!pdn) ccPaint(); }, 1500);
   function pickMoveCalm() { var m = pickMove(); if (!m) return m; var t = (list || []).filter(function (y) { return y.id === m.id; })[0], g = t ? stg(t) : ''; if (PROSG[g] || g === 'sched') { if (Date.now() - lpm < 50000) return null; lpm = Date.now(); } return m; }
 
-  window.__ctMsg = { moveStage: moveStage, pickMove: pickMoveCalm, pickLeave: pickLeave, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'people'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
+  window.__ctMsg = { cc: { html: ccHtml, paint: ccPaint, duty: ccDuty, on: function () { return CCDUTY; } }, moveStage: moveStage, pickMove: pickMoveCalm, pickLeave: pickLeave, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'people'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
     /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */
     sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).filter(function (t) { return !t._cr; }).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
