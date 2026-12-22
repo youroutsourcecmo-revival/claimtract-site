@@ -50,13 +50,17 @@
   function serList(){try{return window.ctSeries?window.ctSeries():[]}catch(e){return []}}
   function serI(el){var l=serList(),i=el.__si;if(i==null)i=window.__ctSerI||0;return Math.max(0,Math.min(i,l.length-1))}
   function serCur(el){var i=serI(el);if(!el.__cur||el.__curI!==i){var s=serList()[i]||{id:'views',label:'Website views',unit:'a day',val:100};el.__cur=s;el.__curI=i;labels(el,s,i)}return el.__cur}
-  function labels(el,s,i){var q=function(k){return el.querySelector('[data-sb="'+k+'"]')},a=q('lb'),u=q('u'),y=q('yr');if(a)a.textContent=s.label;if(u)u.textContent=s.unit||'';if(y)y.style.display=s.id==='views'?'':'none';
-    var tb=el.querySelectorAll('[data-ctab]');for(var k=0;k<tb.length;k++){var on=+tb[k].getAttribute('data-ctab')===i;tb[k].setAttribute('aria-selected',on?'true':'false');tb[k].tabIndex=on?0:-1;tb[k].classList.toggle('on',on)}
+  function labels(el,s,i){var q=function(k){return el.querySelector('[data-sb="'+k+'"]')},a=q('lb'),u=q('u'),y=q('yr');if(a)a.textContent=s.label;if(u)u.textContent=s.unit||'';if(y)y.style.display=s.id==='views'?'':'none';var sb=q('sub');if(sb){sb.textContent=s.sub||'';sb.style.display=s.sub?'':'none'}
+    var tb=el.querySelectorAll('[data-ctab]');for(var k=0;k<tb.length;k++){var on=+tb[k].getAttribute('data-ctab')===i;tb[k].setAttribute('aria-selected',on?'true':'false');tb[k].tabIndex=on?0:-1;tb[k].classList.toggle('on',on);if(on){var bar=tb[k].parentNode,left=tb[k].offsetLeft-(bar.clientWidth-tb[k].offsetWidth)/2;if(bar.scrollTo)bar.scrollTo({left:left,behavior:RM?'auto':'smooth'});else bar.scrollLeft=left}}
     var g=el.querySelector('.ctg');if(g)g.setAttribute('aria-label','Sample growth over 12 months: '+s.label+', '+s.val+(s.unit?' '+s.unit:'')+' by month 12')}
   function pick(el,i){var l=serList();if(!l.length)return;i=Math.max(0,Math.min(i,l.length-1));window.__ctSerI=i;el.__si=i;el.__cur=null;el.__sbDone=1;el.__rpGen=(el.__rpGen||0)+1;serCur(el);build(el);
     if(RM){paint(el,12);return}
     var g=el.__rpGen,t0=null,D=900;function f(ts){if(el.__rpGen!==g||!el.isConnected)return;if(t0===null)t0=ts;var t=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-t,3);paint(el,1+11*e);if(t<1)requestAnimationFrame(f)}paint(el,1);requestAnimationFrame(f)}
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ctab]');if(!t)return;e.stopPropagation();e.preventDefault();var el=t.closest('.ctsb');if(el)pick(el,+t.getAttribute('data-ctab'))},true);
+  /* Dec 22: tap the middle of the card (anything but the tabs, EEAT, FOUND and the Your website row) to go to the next analytic, wrapping around */
+  function nextSer(e){var t=e.target;if(!t.closest)return;var c=t.closest('.ctbd-go');if(!c||t.closest('[data-ctab],[data-eeat],[data-found],.ctsb-h,a'))return;var el=c.closest('.ctsb'),n=serList().length;if(!el||!n)return;e.stopPropagation();e.preventDefault();pick(el,(serI(el)+1)%n)}
+  document.addEventListener('click',nextSer,true);
+  document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ctbd-go'))nextSer(e)},true);
   document.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-ctab]');if(!t||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;e.preventDefault();var el=t.closest('.ctsb'),n=serList().length,i=(+t.getAttribute('data-ctab')+(e.key==='ArrowRight'?1:n-1))%n;if(el){pick(el,i);var nb=el.querySelector('[data-ctab="'+i+'"]');if(nb)nb.focus()}},true);
   /* FOUND strip: a legend for now (no numbers). Tap a letter to see its word; tap it again to go back to the whole line. */
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-found]');if(!t)return;e.stopPropagation();e.preventDefault();var w=t.closest('.ctfound'),c=w&&w.querySelector('.ctfound-c'),on=t.getAttribute('aria-pressed')!=='true';if(!w||!c)return;
