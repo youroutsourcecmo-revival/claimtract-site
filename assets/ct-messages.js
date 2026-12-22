@@ -58,19 +58,19 @@
 
   /* Dec 22 (Ezekiel): one short word per row for where the person is on the way to typing, and a 1 px video bar with a dot where each concern drops
      (hollow = shown, filled = tapped). The video is 4:05; the demo clock runs 4x. Sample only: the real page signals come from Atlas. */
-  var SWD = { read: 'Watching', type: 'Typing', photo: 'Photo', name: 'Number', human: 'Asked you' }, VLEN = 245, VSPD = 4, CUES = [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95];
-  function swd(t) { if (real() || !t) return ''; var g = stg(t); if (g === 'read' && t.src === 'wb') return 'Reading'; if (g === 'type' && !t.live) return ''; return SWD[g] || ''; }
+  var SWD = { read: 'Watching', type: 'Typing', photo: 'Photo', name: 'Number', human: 'Asked you', arr: 'Arrived', art: 'Reading', about: 'About me', lic: 'License', pa: 'Watching' }, VLEN = 245, VSPD = 4, CUES = [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95];
+  function swd(t) { if (real() || !t) return ''; var g = stg(t); if (g === 'read' && t.src === 'wb' && !t._cr) return 'Reading'; if (g === 'type' && !t.live) return ''; return SWD[g] || ''; }
   function vbar(t, full) {
-    if (real() || !t) return ''; var g = stg(t); if (!full && (!g || g === 'sched')) return ''; if (full && (!g || g === 'sched' || t.kind === 'client')) g = 'name';
+    if (real() || !t) return ''; var g = stg(t); if (!full && (!g || g === 'sched' || g === 'arr' || g === 'art' || g === 'about' || g === 'lic')) return ''; if (full && (!g || g === 'sched' || t.kind === 'client')) g = 'name';
     if (!t._vs) t._vs = Date.now(); var h = 0, k = String(t.id); for (var i = 0; i < k.length; i++) h += k.charCodeAt(i) * (i + 5);
-    var tot = VLEN / VSPD, el = (Date.now() - t._vs) / 1000, f = g === 'read' ? Math.min(1, el / tot) : 1, rem = Math.max(0, (1 - f) * tot), dots = '';
-    CUES.forEach(function (c, j) { var d = Math.max(0, (c - f) * tot), tp = ((h >> j) & 1) || j === 0; dots += '<i class="vd' + (tp ? ' t' : '') + '" style="left:' + (c * 100) + '%;' + (c <= f ? '' : 'opacity:0;animation:vdon .01s linear ' + d.toFixed(1) + 's forwards') + '"></i>'; });
+    var paV = g === 'pa', tot = paV ? 30 : VLEN / VSPD, el = (Date.now() - t._vs) / 1000, f = (g === 'read' || paV) ? Math.min(1, el / tot) : 1, rem = Math.max(0, (1 - f) * tot), dots = '';
+    if (!paV) CUES.forEach(function (c, j) { var d = Math.max(0, (c - f) * tot), tp = ((h >> j) & 1) || j === 0; dots += '<i class="vd' + (tp ? ' t' : '') + '" style="left:' + (c * 100) + '%;' + (c <= f ? '' : 'opacity:0;animation:vdon .01s linear ' + d.toFixed(1) + 's forwards') + '"></i>'; });
     return '<span class="vbr"><i class="vbf" style="--f:' + (f * 100).toFixed(1) + '%;width:' + (f * 100).toFixed(1) + '%;' + (rem ? 'animation:vbgo ' + rem.toFixed(1) + 's linear forwards' : '') + '"></i>' + dots + '</span>';
   }
   (function () { var c = document.createElement('style'); c.textContent = '.app.light .vbr{background:rgba(0,0,0,.14)}.app.light .vbf{background:#16181C}.app.light .vd{background:#F6F5F1;border-color:#9A6200}.app.light .vd.t{background:#9A6200}.msr .msi{min-height:68px;padding:12px}.msr .msb>div{flex-wrap:wrap}.msr .msb>div>b{flex:1 1 auto;white-space:normal;overflow:visible;text-overflow:clip;font-size:14px;line-height:1.25}.msr .msb small{font-size:11px}.msr .msb p{white-space:normal;overflow:visible;font-size:13px;line-height:1.35;margin:3px 0}.hop{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui}.hop .hp{width:min(250px,72vw);background:#0B0C0F;border:6px solid #2A2E36;border-radius:26px;padding:10px 8px 8px;color:#fff}.hop .hn{font:700 11px Inter,system-ui;text-align:center;opacity:.7;margin-bottom:6px}.hop .hb{max-width:86%;margin:4px 0;padding:6px 9px;border-radius:12px;font:12px/1.3 Inter,system-ui;background:#2A2E36}.hop .hb.h{margin-left:auto;background:#F5A524;color:#14161A}.hop .hb img{display:block;width:100%;border-radius:8px;margin-top:3px}.hop .hty{display:inline-flex;gap:3px;padding:8px 10px;border-radius:12px;background:#2A2E36}.hop .hty i{width:5px;height:5px;border-radius:50%;background:#fff;opacity:.5;animation:hty 1s infinite}.hop .hty i:nth-child(2){animation-delay:.2s}.hop .hty i:nth-child(3){animation-delay:.4s}@keyframes hty{50%{opacity:1}}.hop .hv{position:relative;height:120px;border-radius:10px;background:#222 center/cover;margin:4px 0}.hop .hv b{position:absolute;left:8px;bottom:8px;font:700 12px Inter,system-ui}.hop .ho{display:block;width:100%;margin-top:8px;min-height:40px;border:0;border-radius:12px;background:#fff;color:#111;font:700 13px Inter,system-ui}.msi,.mth{position:relative}.vbr{position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.16);pointer-events:none}.vbf{display:block;height:1px;background:#fff}.vd{position:absolute;top:-2px;width:5px;height:5px;margin-left:-2px;border-radius:50%;border:1px solid #F5A524;background:#14161A;box-sizing:border-box}.vd.t{background:#F5A524}@keyframes vbgo{from{width:var(--f)}to{width:100%}}@keyframes vdon{to{opacity:1}}@media(prefers-reduced-motion:reduce){.vbf{animation:none!important}}'; document.head.appendChild(c); })();
   function rowH(t, ty) {
       if (!real()) { var sg = stg(t); ty = !!(sg === 'type' && t.live); }
-      return '<div class="msi' + (t._mvAt && Date.now() - t._mvAt < 3500 ? ' mvin' : '') + '" data-msopen="' + esc(t.id) + '">' + vbar(t) + '<span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + (t.live ? '<i class="mslive"></i>' : '') + '</span><div class="msb"><div><b>' + esc(t.name) + '</b>' + (swd(t) ? '<em class="mlat' + ({ Typing: ' ty', 'Asked you': ' n', Photo: '' }[swd(t)] !== undefined ? { Typing: ' ty', 'Asked you': ' n', Photo: '' }[swd(t)] : ' w') + '">' + swd(t) + '</em>' : (askIdx(t) >= 0 && !askDone) ? '<em class="mlat">Needs you</em>' : (pickIdx(t) >= 0 && !pickDone) ? '<em class="mlat w">Waiting</em>' : '') + (ty ? '' : '<small>' + esc(t.at) + '</small>') + '</div><p>' + esc(!real() && stg(t) === 'read' ? (t.src === 'wb' ? 'Reading an article on your site.' : 'Watching your video.') : t.last) + '</p>' + (!real() && stg(t) === 'photo' && t.live ? '<span class="msth">' + thumbsOf(t).map(function (u) { return '<img src="' + esc(u) + '" alt="Photo sent" loading="lazy">'; }).join('') + '</span>' : '') + '<small>' + (t._s && window.ctSample ? ctSample.tag.replace('class="ctsmp"', 'class="ctsmp" style="margin:0 4px 0 0"') : '') + srcTag(t) + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'Prospect') + '</small></div>' + (t.unread ? '<span class="msd ' + (t.kind === 'client' ? 'y' : 'r') + '"></span>' : '') + '</div>';
+      return '<div class="msi' + (t._mvAt && Date.now() - t._mvAt < 3500 ? ' mvin' : '') + '" data-msopen="' + esc(t.id) + '">' + vbar(t) + '<span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + (t.live ? '<i class="mslive"></i>' : '') + '</span><div class="msb"><div><b>' + esc(t.name) + '</b>' + (swd(t) ? '<em class="mlat' + ({ Typing: ' ty', 'Asked you': ' n', Photo: '' }[swd(t)] !== undefined ? { Typing: ' ty', 'Asked you': ' n', Photo: '' }[swd(t)] : ' w') + '">' + swd(t) + '</em>' : (askIdx(t) >= 0 && !askDone) ? '<em class="mlat">Needs you</em>' : (pickIdx(t) >= 0 && !pickDone) ? '<em class="mlat w">Waiting</em>' : '') + (ty ? '' : '<small>' + esc(t.at) + '</small>') + '</div><p>' + esc(!real() && stg(t) === 'read' && !t._cr ? (t.src === 'wb' ? 'Reading an article on your site.' : 'Watching your video.') : t.last) + '</p>' + (!real() && stg(t) === 'photo' && t.live ? '<span class="msth">' + thumbsOf(t).map(function (u) { return '<img src="' + esc(u) + '" alt="Photo sent" loading="lazy">'; }).join('') + '</span>' : '') + '<small>' + (t._s && window.ctSample ? ctSample.tag.replace('class="ctsmp"', 'class="ctsmp" style="margin:0 4px 0 0"') : '') + srcTag(t) + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : (!real() && isLiveNow(t)) ? 'Visitor' : 'Prospect') + '</small></div>' + (t.unread ? '<span class="msd ' + (t.kind === 'client' ? 'y' : 'r') + '"></span>' : '') + '</div>';
   }
   function srcTag(t) { return t.src && SRC[t.src] ? esc(SRC[t.src]) + ' · ' : ''; }
   var ENDR = [['Sounds good, thank you.'], ['Okay, talk soon.']];
@@ -123,10 +123,11 @@
   }
   function ini(n) { return n.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
   function rows() {
-    var L = (list || []).filter(function (t) { return filt === 'all' || (filt === 'people' ? (t.kind === 'lead' && !(!real() && t.live)) : t.kind === 'client'); });
+    var L = (list || []).filter(function (t) { return filt === 'all' || (filt === 'people' ? (real() ? t.kind === 'lead' : isPros(t)) : t.kind === 'client'); });
     if (tf) L = L.filter(hasTag);
     if (q) { var k = q.toLowerCase(); L = L.filter(function (t) { return (t.name + ' ' + t.city + ' ' + t.last + ' ' + (t.msgs || []).map(function (m) { return m[1]; }).join(' ')).toLowerCase().indexOf(k) >= 0; }); }
-    if (!real()) { /* Dec 22 (Ezekiel): highest value on top, clients sink to the bottom */
+    if (!real() && filt === 'people') { L = L.map(function (t) { return { t: t, q: pqOf(t) }; }).sort(function (a, b) { return a.q - b.q; }).map(function (x) { return x.t; }); }
+    else if (!real()) { /* Dec 22 (Ezekiel): highest value on top, clients sink to the bottom */
       var RK = { human: 0, photo: 1, type: 2, name: 3, read: 4 };
       L = L.map(function (t, i) { var g = stg(t), r = t.kind === 'client' ? 9 : (g in RK ? RK[g] : 6); return { t: t, r: r, i: i }; }).sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (x) { return x.t; });
     }
@@ -138,10 +139,12 @@
     var all = list || [], live = all.filter(function (t) { return t.live && !(t._s && real()); });
     var smx = !real(); var lim = smx ? lim0 : 9999; var nL = all.filter(function (t) { return t.kind === 'lead' && t.live; }).length, nP = all.filter(function (t) { return t.kind === 'lead' && (smx ? !t.live : t.unread); }).length + (window.ctLiveTab && window.ctLiveTab.proCount ? window.ctLiveTab.proCount() : 0), nC = all.filter(function (t) { return t.kind === 'client' && (smx || t.unread); }).length;
     var h = '<div class="msq"><input id="msq" type="search" placeholder="Search names and words" value="' + esc(q) + '" autocomplete="off"></div>';
-    h += '<div class="seg msf">' + [['all', 'All' + (smx && all.length ? ' <em class="g">' + all.length + '</em>' : '')], ['live', 'Live now' + (smx ? (nL ? ' <em class="g">' + nL + '</em>' : '') : (window.ctLiveTab && window.ctLiveTab.count() ? ' <em class="g">' + window.ctLiveTab.count() + '</em>' : ''))], ['people', 'Prospects' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]].map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
+    if (smx && filt === 'all' && !q) filt = 'people';
+    if (smx) { nL = all.filter(isLiveNow).length; nP = all.filter(isPros).length; }
+    h += '<div class="seg msf">' + (smx ? [['people', 'Prospects' + (nP ? ' <em class="r' + (Date.now() - pbAt < 2300 ? ' pb' : '') + '">' + nP + '</em>' : '')], ['live', 'Live now' + (nL ? ' <em class="g">' + nL + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]] : [['all', 'All'], ['live', 'Live now' + (window.ctLiveTab && window.ctLiveTab.count() ? ' <em class="g">' + window.ctLiveTab.count() + '</em>' : '')], ['people', 'Prospects' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]]).map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
     /* Dec 11: live conversations live here, in the Live now tab (ct-livetab.js). The old Live chat screen is gone. */
     /* Dec 22 (Ezekiel): in the sample, Live now lists the same people, with the same rows, as the Front Desk and Home. One list, one count. */
-    if (filt === 'live' && smx && pro && !(window.ctLiveTab && window.ctLiveTab.openId && window.ctLiveTab.openId())) { var LR = all.filter(function (t) { return t.kind === 'lead' && t.live; }).filter(function (t) { return !q || (t.name + ' ' + t.city + ' ' + t.last).toLowerCase().indexOf(q.toLowerCase()) >= 0; }); if (tf) LR = LR.filter(hasTag); return h + filterRow() + (LR.length ? '<div class="card msr">' + LR.slice(0, lim).map(function (t) { return rowH(t, t.id === window.__ctTypId); }).join('') + (LR.length > lim ? moreRow(LR.length - lim) : '') + '</div>' : '<p class="mse">' + (q ? 'Nothing matches "' + esc(q) + '".' : 'Nobody on your site this minute. The next visitor shows here.') + '</p>') + '<p class="ltn">Sample. These visitors are on your page or talking with Esther right now. When one gives a name or number, they move to Prospects. Same people as on your Home card. Tap one to open the conversation.</p>'; }
+    if (filt === 'live' && smx && pro && !(window.ctLiveTab && window.ctLiveTab.openId && window.ctLiveTab.openId())) { var LR = liveSort(all.filter(isLiveNow)).filter(function (t) { return !q || (t.name + ' ' + t.city + ' ' + t.last).toLowerCase().indexOf(q.toLowerCase()) >= 0; }); if (tf) LR = LR.filter(hasTag); return h + filterRow() + (LR.length ? '<div class="card msr">' + LR.slice(0, lim).map(function (t) { return rowH(t, t.id === window.__ctTypId); }).join('') + (LR.length > lim ? moreRow(LR.length - lim) : '') + '</div>' : '<p class="mse">' + (q ? 'Nothing matches "' + esc(q) + '".' : 'Nobody on your site this minute. The next visitor shows here.') + '</p>') + '<p class="ltn">Sample. These visitors are on your page or talking with Esther right now. When one gives a name or number, they move to Prospects. Same people as on your Home card. Tap one to open the conversation.</p>'; }
     if (filt === 'live' && window.ctLiveTab) return h + window.ctLiveTab.html();
     h += filterRow();
     var R = rows();
@@ -407,7 +410,7 @@
   }
   /* Dec 11: tells a page that shows the app inside it (the client hand-off viewer, /scratch/handoff/) that this person just moved to Clients. Nothing else listens. */
   function movedHook(x) { var d = { id: x.id, name: x.name }; try { window.dispatchEvent(new CustomEvent('ct:moved-to-client', { detail: d })); } catch (e) {} try { if (window.parent !== window) window.parent.postMessage({ ct: 'moved-to-client', id: d.id, name: d.name }, location.origin); } catch (e) {} }
-  function paintHome() { try { var els = document.querySelectorAll('[data-hmfd]'); if (!els.length || real()) return; var h = view().replace('id="msq"', 'id="hmq"'); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; var a = document.activeElement, keep = a && a.id === 'hmq' && els[i].contains(a), pos = keep ? a.selectionStart : 0; els[i].__sig = h; els[i].innerHTML = h; if (keep) { var n = els[i].querySelector('#hmq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } } var ns = document.querySelectorAll('[data-lcn]'), N = real() ? (list || []).length : (list || []).filter(function (t) { return t.kind === 'lead' && t.live; }).length; for (var k = 0; k < ns.length; k++) ns[k].textContent = N; } catch (e) {} }
+  function paintHome() { try { var els = document.querySelectorAll('[data-hmfd]'); if (!els.length || real()) return; var h = view().replace('id="msq"', 'id="hmq"'); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; var a = document.activeElement, keep = a && a.id === 'hmq' && els[i].contains(a), pos = keep ? a.selectionStart : 0; els[i].__sig = h; els[i].innerHTML = h; if (keep) { var n = els[i].querySelector('#hmq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } } var ns = document.querySelectorAll('[data-lcn]'), N = real() ? (list || []).length : (list || []).filter(function (t) { return t.kind === 'lead' && t.live && !t._cr; }).length; for (var k = 0; k < ns.length; k++) ns[k].textContent = N; } catch (e) {} }
   function refresh() { paintHome(); var el = (C.cur && document.querySelector('.view[data-v="' + C.cur() + '"] #tnpv')) || document.getElementById('tnpv'); if (!el || !C.cur) return; if (C.cur() === 'messages') el.innerHTML = view(); else if (C.cur() === 'thread') { el.innerHTML = tviewS(); var c = el.querySelector('.mtc'); if (c) { c.scrollTop = c.scrollHeight; var pb = estB === 'chat' && c.querySelector('.ctbec.pul'); if (pb) estInView(pb.closest('.mtn') || pb); } estMount(el); } }
 
   /* Messages tab badge (Ezekiel Dec 9): a count of unread homeowner conversations on the Messages icon, on every screen. */
@@ -748,7 +751,7 @@
     var els = document.querySelectorAll('[data-msopen="' + id + '"]'), vis = false; for (var i = 0; i < els.length; i++) { if (els[i].offsetWidth) { if (leaving) els[i].classList.add('mvout'); vis = true; } }
     var f = String(t.name).split(' ')[0];
     function apply() {
-      t._stg = to; t.nw = 0; t._mvAt = Date.now();
+      t._stg = to; t.nw = 0; t._mvAt = Date.now(); if (PROSG[to] && !t._pq) { t._pq = ++PQ; pbAt = Date.now(); }
       if (to === 'read') { t.live = 1; t.last = f + ' is reading an article on your site.'; }
       else if (to === 'type') { t.live = 1; }
       else if (to === 'photo') { t.live = 1; t.last = 'Sent 2 photos.'; (t.msgs = t.msgs || []).push(['h', '[photo]', thumbsOf(t)]); }
@@ -762,9 +765,10 @@
   /* Dec 22 (Ezekiel): tap a live row and the homeowner's phone pops: what they see right now. Sample only. */
   function hpop(id) {
     var t = (list || []).filter(function (y) { return y.id === id; })[0]; if (!t) return false; var g = stg(t);
-    if (g !== 'read' && g !== 'type' && g !== 'photo' && g !== 'human') return false;
+    if (g !== 'read' && g !== 'type' && g !== 'photo' && g !== 'human' && !(t._cr && (g === 'arr' || g === 'art' || g === 'about' || g === 'lic' || g === 'pa' || g === 'name'))) return false;
     var f = String(t.name).split(' ')[0], b = '';
-    if (g === 'read') { b = '<div class="hv" style="background-image:url(' + (t.src === 'wb' ? '/assets/claimphotos/roof3.jpg' : '/assets/claimphotos/ceiling.jpg') + ')"><b>' + (t.src === 'wb' ? 'Reading an article' : 'Watching your video') + '</b>' + vbar(t, true) + '</div>'; }
+    if (t._cr && g !== 'read' && g !== 'type' && g !== 'photo' && g !== 'human') { b = '<div class="hv" style="background-image:url(/assets/claimphotos/roof3.jpg)"><b>' + esc(String(t.last).replace(/^Just landed/, 'Landed')) + '</b>' + (g === 'pa' ? vbar(t, true) : '') + '</div>'; }
+    else if (g === 'read') { b = '<div class="hv" style="background-image:url(' + (t.src === 'wb' ? '/assets/claimphotos/roof3.jpg' : '/assets/claimphotos/ceiling.jpg') + ')"><b>' + (t._cr ? 'Watching Attention Homeowners' : t.src === 'wb' ? 'Reading an article' : 'Watching your video') + '</b>' + vbar(t, true) + '</div>'; }
     else {
       var m = (t.msgs || []).filter(function (x) { return x[0] === 'h' || x[0] === 'a' || x[0] === 'c' || x[0] === 'me'; }).slice(-4);
       b = m.map(function (x) { var im = x[1] === '[photo]' ? [].concat(x[2] || []) : []; if (x[1] !== '[photo]' && String(x[1]).charAt(0) === '[') return ''; return '<div class="hb' + (x[0] === 'h' ? ' h' : '') + '">' + (x[1] === '[photo]' ? 'Photo' + im.map(function (u) { return '<img src="' + esc(u) + '" alt="">'; }).join('') : esc(x[1])) + '</div>'; }).join('');
@@ -778,7 +782,7 @@
   function pickMove() {
     if (real() || !list) return null; var now = Date.now(), C = {}, by = {}, live = [], tgt = 0;
     STORD.forEach(function (k) { C[k] = 0; by[k] = []; });
-    list.forEach(function (t) { var g = stg(t); if (!g) return; if (!t._b) t._b = now; if (g === 'sched' && t.kind !== 'client') return; C[g]++; by[g].push(t); if (t.kind === 'lead' && t.live) live.push(t); });
+    list.forEach(function (t) { if (t._cr) return; var g = stg(t); if (!g) return; if (!t._b) t._b = now; if (g === 'sched' && t.kind !== 'client') return; C[g]++; by[g].push(t); if (t.kind === 'lead' && t.live) live.push(t); });
     function mv(t, to) { return t ? { id: t.id, to: to } : null; }
     /* never let Live now pile up */
     if (live.length > (tgt = 3)) { var o = live[live.length - 1]; return mv(o, 'name'); }
@@ -794,17 +798,85 @@
     var order = ['type', 'photo', 'read', 'human', 'name'], pick = order[Math.floor(Math.random() * order.length)], t2 = oldest(pick) || oldest('read') || oldest('name');
     if (!t2) return null; var gg = stg(t2); return mv(t2, STORD[STORD.indexOf(gg) + 1]);
   }
-  function pickLeave() { if (real() || !list) return null; var a = list.filter(function (t) { var g = stg(t); return t.kind === 'lead' && t.live && (g === 'read' || g === 'type' || g === 'photo') && t.id !== open; }); return a.length ? a[Math.floor(Math.random() * a.length)].id : null; }
-  window.__ctMsg = { moveStage: moveStage, pickMove: pickMove, pickLeave: pickLeave, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'all'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
+  function pickLeave() { if (real() || !list) return null; var a = list.filter(function (t) { var g = stg(t); return !t._cr && t.kind === 'lead' && t.live && (g === 'read' || g === 'type' || g === 'photo') && t.id !== open; }); return a.length ? a[Math.floor(Math.random() * a.length)].id : null; }
+  /* Dec 22 (Ezekiel): Front Desk = three tabs, Prospects (calm, first in line stays first), Live now (chaotic, about twelve visitors at once), Clients.
+     A visitor in Live now who engages the assistant (typing, photo, number, asked you) leaves Live now and joins the bottom of Prospects. Sample only.
+     Crowd visitors carry _cr so Home (its count and its rows) never sees them. */
+  var PQ = 0, pbAt = 0, LIVEG = { arr: 1, art: 1, about: 1, lic: 1, pa: 1, read: 1 }, PROSG = { type: 1, photo: 1, name: 1, human: 1 }, RKL = { human: 0, photo: 1, type: 2, name: 3, read: 4, pa: 5, lic: 6, about: 7, art: 8, arr: 9 };
+  function isLiveNow(t) { if (real() || !t || t.kind !== 'lead' || !t.live) return false; return !PROSG[stg(t)]; }
+  function isPros(t) { return !real() && !!t && t.kind === 'lead' && !isLiveNow(t); }
+  function pqOf(t) { if (!t._pq) t._pq = ++PQ; return t._pq; }
+  function prog(t) { var g = stg(t); if (!t._vs) t._vs = Date.now(); return Math.min(1, (Date.now() - t._vs) / 1000 / (g === 'pa' ? 30 : VLEN / VSPD)); }
+  function liveSort(a) { return a.map(function (t, i) { var g = stg(t); return { t: t, r: g in RKL ? RKL[g] : 6, p: (g === 'read' || g === 'pa') ? prog(t) : 0, i: i }; }).sort(function (x, y) { return x.r - y.r || y.p - x.p || x.i - y.i; }).map(function (x) { return x.t; }); }
+  (function () { var c = document.createElement('style'); c.textContent = '.msf em.pb{display:inline-block;animation:ctpb 1.4s ease-out}@keyframes ctpb{0%{transform:scale(1.5);box-shadow:0 0 0 4px rgba(245,165,36,.75)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(245,165,36,0)}}@media(prefers-reduced-motion:reduce){.msf em.pb{animation:none;box-shadow:0 0 0 2px #F5A524}}'; document.head.appendChild(c); })();
+  var CRN = 0, crDirty = false, pdn = 0, crSeeded = false, lastCap = 0, lastProg = 0, lpm = 0;
+  var CRF = ['Darlene', 'Frank', 'Imani', 'Joel', 'Kendra', 'Luis', 'Maggie', 'Norm', 'Olivia', 'Patrick', 'Renee', 'Stan', 'Tamika', 'Vince', 'Wanda', 'Xavier', 'Yvette', 'Zach', 'Abby', 'Bobby', 'Cheryl', 'Dwayne', 'Elaine', 'Felix', 'Gina', 'Harold', 'Irene', 'Jamal', 'Karen', 'Leon', 'Monica', 'Nate', 'Opal', 'Pablo', 'Rhonda', 'Sergio', 'Trina', 'Ulysses', 'Val', 'Wendell'];
+  var CRL = ['Abbott', 'Barnes', 'Coleman', 'Dixon', 'Edwards', 'Fleming', 'Grant', 'Holt', 'Irwin', 'Jacobs', 'Kemp', 'Lambert', 'Mason', 'Newman', 'Osborne', 'Pierce', 'Reed', 'Stone', 'Tate', 'Underhill', 'Vaughn', 'Walters', 'Yoder', 'Zane', 'Briggs', 'Calhoun', 'Dunn', 'Estes', 'Floyd', 'Greer'];
+  var CRC = ['Orlando', 'Winter Park', 'Sanford', 'Jacksonville', 'Orange Park', 'Ponte Vedra', 'Tampa', 'Brandon', 'Naples', 'Cape Coral', 'Pensacola', 'Ocala', 'Melbourne', 'Sarasota', 'Mandarin', 'Fleming Island', 'St. Augustine', 'Gainesville'];
+  var CRA = ['Why Is My First Insurance Check Smaller Than My Estimate?', 'Should I Cash My Insurance Check If It Is Too Low?', 'My Claim Was Denied for Wear and Tear. Now What?', 'What Is Recoverable Depreciation?', 'My Insurance Claim Is Taking Forever. What Can I Do?', 'What To Do When the Adjuster Only Looked at Part of the Damage'];
+  var CRS = ['s1', 's1', 's2', 's3', 'mc', 'door', 'wb'], CRT = ['The ceiling in the hall has a stain that keeps growing.', 'Wind took shingles off the back of the roof.', 'A pipe let go under the kitchen sink.', 'The A/C drain overflowed into the closet.', 'Hail dented the whole roof last week.'];
+  function crPick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function crInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function crName() { var n, g = 0, used = {}; (list || []).forEach(function (t) { used[t.name] = 1; }); do { n = crPick(CRF) + ' ' + crPick(CRL); } while (used[n] && g++ < 30); return n; }
+  function crSet(t, g, offs) {
+    var now = Date.now(); t._stg = g; t._vs = now - (offs || 0) * 1000; t.live = 1; t._mvAt = 0;
+    t.last = g === 'arr' ? 'Just landed on your site.' : g === 'art' ? 'Reading "' + crPick(CRA) + '"' : g === 'about' ? 'Looking at About Me.' : g === 'lic' ? 'Checking your license.' : g === 'pa' ? 'Watching "What is a public adjuster?"' : 'Watching "Attention Homeowners".';
+    var dur = g === 'arr' ? crInt(2, 5) : g === 'art' ? crInt(4, 9) : g === 'about' ? crInt(3, 7) : g === 'lic' ? crInt(3, 6) : g === 'pa' ? 30 + crInt(1, 5) : VLEN / VSPD + crInt(1, 7);
+    t._nx = t._vs + dur * 1000; if (t._nx < now + 800) t._nx = now + crInt(900, 5000);
+  }
+  function crMake(g, offs) {
+    var nm = crName(), c = crPick(CRC), t = { id: 'V' + (++CRN), name: nm, city: c, addr: c + ', FL', phone: '', at: 'Now', kind: 'lead', unread: 0, live: 1, nw: 0, _cr: 1, src: crPick(CRS), last: '', msgs: [['n', 'On your site now.']] };
+    crSet(t, g, offs); list.push(t); return t;
+  }
+  function crLive() { return list.filter(function (t) { return t._cr && isLiveNow(t) && !t._gone; }); }
+  function crPaint() { if (pdn && Date.now() - pdn < 1500) { crDirty = true; return; } var a = document.activeElement; if (a && (a.id === 'msq' || a.id === 'hmq')) { crDirty = true; return; } crDirty = false; try { bPaint(); } catch (e) {} refresh(); }
+  function crGone(t) { if (t.id === open) { t._nx = Date.now() + 4000; return; } t._gone = 1; moveStage(t.id, 'gone'); }
+  function crEngage(t, to) {
+    if (t.id === open) { t._nx = Date.now() + 4000; return; } t._gone = 0; t._eng = 1;
+    var els = document.querySelectorAll('[data-msopen="' + t.id + '"]'); for (var i = 0; i < els.length; i++) if (els[i].offsetWidth) els[i].classList.add('mvout');
+    var f = String(t.name).split(' ')[0];
+    setTimeout(function () {
+      t._stg = to; t.unread = 1; t.at = 'Just now'; t._mvAt = Date.now(); t._pq = ++PQ; pbAt = Date.now(); t._eng = 0;
+      if (to === 'type') { t.live = 1; t.last = f + ' is typing to Esther.'; t.msgs.push(['h', crPick(CRT)]); }
+      else if (to === 'photo') { t.live = 1; t.last = 'Sent 2 photos.'; t.msgs.push(['h', crPick(CRT)]); t.msgs.push(['h', '[photo]', thumbsOf(t)]); }
+      else if (to === 'name') { t.live = 0; t.phone = '(904) 555-01' + crInt(10, 99); t.last = f + ' gave a name and number.'; t.msgs.push(['n', f + ' gave a name and number.']); }
+      else { t.live = 0; t.last = f + ' asked for a human.'; t.msgs.push(['n', f + ' asked to talk with you.']); }
+      crPaint(); setTimeout(function () { try { refresh(); } catch (e) {} }, 2400);
+    }, 650);
+  }
+  function crTick() {
+    if (real() || !smpOK() || !list || list !== SAMPLE || document.hidden) return;
+    var now = Date.now(), ch = false, lv = crLive(), other = list.filter(function (t) { return !t._cr && isLiveNow(t); }).length, tgt = Math.max(9, 12 - other), k;
+    if (!crSeeded) { crSeeded = true; if (!lv.length) { ['arr', 'art', 'about', 'lic', 'pa', 'pa', 'read', 'read', 'read', 'read', 'read'].forEach(function (g) { crMake(g, g === 'read' ? crInt(4, 58) : g === 'pa' ? crInt(3, 20) : 0); }); crPaint(); return; } }
+    var due = lv.filter(function (t) { return t._nx <= now && !t._eng; }).slice(0, 3);
+    due.forEach(function (t) {
+      var g = stg(t), nx;
+      if (g === 'read') { nx = crPick(['type', 'type', 'type', 'type', 'photo', 'photo', 'name', 'name', 'human', 'human', 'gone']); if (nx === 'gone') crGone(t); else crEngage(t, nx); ch = true; return; }
+      nx = crPick(g === 'arr' ? ['art', 'about'] : g === 'art' ? ['about', 'lic', 'pa'] : g === 'about' ? ['lic', 'pa', 'art'] : g === 'lic' ? ['pa', 'read'] : ['read', 'read', 'gone']);
+      if (nx === 'gone') crGone(t); else crSet(t, nx); ch = true;
+    });
+    if (lv.length < tgt && Math.random() < (lv.length < tgt - 1 ? .9 : .4)) { crMake('arr'); ch = true; }
+    else if (lv.length > tgt - 2 && Math.random() < .16) { var bn = lv.filter(function (t) { var g = stg(t); return g !== 'read' && !t._eng && t.id !== open; }); if (bn.length) { crGone(crPick(bn)); ch = true; } }
+    /* prospects stay calm: nothing re-sorts; a chip changes in place now and then, and the oldest leaves to Clients when the line gets long */
+    var pr = list.filter(isPros);
+    if (now - lastProg > 28000) { var tp = pr.filter(function (t) { return t._cr && (stg(t) === 'type' || stg(t) === 'photo'); })[0]; if (tp) { lastProg = now; tp._stg = 'name'; tp.live = 0; tp.phone = '(904) 555-01' + crInt(10, 99); tp.last = String(tp.name).split(' ')[0] + ' gave a name and number.'; tp.msgs.push(['n', 'Number given.']); ch = true; } }
+    if (pr.length > 8 && now - lastCap > 40000) { var old = pr.slice().sort(function (a, b) { return pqOf(a) - pqOf(b); })[0]; if (old && old.id !== open) { lastCap = now; moveStage(old.id, 'sched'); } }
+    if (ch || crDirty) crPaint();
+  }
+  document.addEventListener('pointerdown', function () { pdn = Date.now(); }, true); document.addEventListener('pointerup', function () { pdn = 0; }, true); document.addEventListener('pointercancel', function () { pdn = 0; }, true);
+  setInterval(crTick, 1300);
+  function pickMoveCalm() { var m = pickMove(); if (!m) return m; var t = (list || []).filter(function (y) { return y.id === m.id; })[0], g = t ? stg(t) : ''; if (PROSG[g] || g === 'sched') { if (Date.now() - lpm < 50000) return null; lpm = Date.now(); } return m; }
+
+  window.__ctMsg = { moveStage: moveStage, pickMove: pickMoveCalm, pickLeave: pickLeave, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'people'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
     /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */
-    sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
+    sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).filter(function (t) { return !t._cr; }).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
     cur: function () { return open; },
     /* Dec 21: the sample arrival engine (ct-arrivals.js) adds a new sample person to the top of the sample pile; the newest arrivals (cap) stay, nothing is saved */
     homeView: function () { return view().replace('id="msq"', 'id="hmq"'); },
     paintHome: paintHome,
-    homeRows: function (n, tyId) { load(); var L = list || [], h = L.slice(0, n).map(function (t) { return rowH(t, t.id === tyId).replace('class="msi"', 'class="msi" role="button" tabindex="0"'); }).join(''); return '<div class="msr ctlc-m">' + h + (L.length > n ? '<div class="msi ctlc-all" role="button" tabindex="0">See all ' + L.length + ' &rsaquo;</div>' : '') + '</div>'; },
-    homeCount: function () { load(); return real() ? (list || []).length : (list || []).filter(function (t) { return t.kind === 'lead' && t.live; }).length; },
+    homeRows: function (n, tyId) { load(); var L = (list || []).filter(function (t) { return !t._cr; }), h = L.slice(0, n).map(function (t) { return rowH(t, t.id === tyId).replace('class="msi"', 'class="msi" role="button" tabindex="0"'); }).join(''); return '<div class="msr ctlc-m">' + h + (L.length > n ? '<div class="msi ctlc-all" role="button" tabindex="0">See all ' + L.length + ' &rsaquo;</div>' : '') + '</div>'; },
+    homeCount: function () { load(); return real() ? (list || []).length : (list || []).filter(function (t) { return t.kind === 'lead' && t.live && !t._cr; }).length; },
     rowHtml: function (id, ty) { var t = SAMPLE.filter(function (y) { return y.id === id; })[0]; return t ? rowH(t, ty) : ''; },
     addSample: function (t, cap) { if (real() || !smpOK() || !t) return false; var arrs = SAMPLE.filter(function (y) { return y.arr; }); while (arrs.length >= (cap || 25)) { var old = arrs.shift(), ix = SAMPLE.indexOf(old); if (ix >= 0) SAMPLE.splice(ix, 1); if (list && list !== SAMPLE) { var jx = list.indexOf(old); if (jx >= 0) list.splice(jx, 1); } } var at = 0; SAMPLE.splice(at, 0, t); if (list && list !== SAMPLE && list.indexOf(t) < 0) list.unshift(t); try { bPaint(); } catch (e) {} return true; },
     /* Dec 21: the back office 'other side' phones read the open person through these two (ct-otherside.js) */
