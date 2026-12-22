@@ -92,11 +92,11 @@
   }
   function srcTag(t) { return t.src && SRC[t.src] ? esc(SRC[t.src]) + ' · ' : ''; }
   /* Dec 22: how this person got here - which source, which piece, which hot button. Real accounts read real fields (t.piece, t.search, t.hot) and show nothing if absent; the sample fills them from SCTX. */
-  var SCTX = { L1: { piece: 'Door ticket, Arlington batch', hot: 'Water damage' }, L2: { piece: 'Storm damage article', search: 'roof leak', hot: 'Roof damage' }, L3: { piece: 'Card from Rita Vance', hot: 'Water damage' }, L4: { piece: 'Door ticket, Aventura batch', hot: 'Ceiling leak' }, L5: { piece: 'Door ticket, Orange Park batch', hot: 'Ceiling stain' }, L6: { piece: 'Door ticket, Mandarin batch', hot: 'Roof damage' }, m1: { piece: 'Ceiling stain article', search: 'ceiling stain', hot: 'Water damage' }, m2: { piece: 'Referral from Gloria', hot: 'Water heater leak' } };
-  function ctxOf(t) { var c = real() ? t : (SCTX[t.id] || t); return { piece: c.piece || '', search: c.search || '', hot: c.hot || '' }; }
+  var SCTX = { L1: { piece: 'Door ticket, Arlington batch', hot: 'Water damage' }, L2: { piece: 'Storm damage article', hot: 'Roof damage' }, L3: { piece: 'Card from Rita Vance', hot: 'Water damage' }, L4: { piece: 'Door ticket, Aventura batch', hot: 'Ceiling leak' }, L5: { piece: 'Door ticket, Orange Park batch', hot: 'Ceiling stain' }, L6: { piece: 'Door ticket, Mandarin batch', hot: 'Roof damage' }, m1: { piece: 'Ceiling stain article', hot: 'Water damage' }, m2: { piece: 'Referral from Gloria', hot: 'Water heater leak' } };
+  function ctxOf(t) { var c = real() ? t : (SCTX[t.id] || t); return { piece: c.piece || '', hot: c.hot || '' }; }
   function ctxHtml(t) {
-    var c = ctxOf(t); if (!c.piece && !c.hot && !c.search) return '';
-    var l1 = (t.src && SRC[t.src] ? SRC[t.src] : '') + (c.piece ? (t.src && SRC[t.src] ? ' \u00b7 ' : '') + c.piece : ''), l2 = (c.hot ? 'Tapped ' + c.hot : '') + (c.search ? (c.hot ? ' \u00b7 ' : '') + 'Searched \u201c' + c.search + '\u201d' : '');
+    var c = ctxOf(t); if (!c.piece && !c.hot) return '';
+    var l1 = (t.src && SRC[t.src] ? SRC[t.src] : '') + (c.piece ? (t.src && SRC[t.src] ? ' \u00b7 ' : '') + c.piece : ''), l2 = (c.hot ? 'Tapped ' + c.hot : '');
     return '<small class="mtx" title="' + esc(l1 + ' | ' + l2 + ' | ' + t.city) + '">' + (l1 ? '<span>' + esc(l1) + '</span>' : '') + (l2 ? '<span>' + esc(l2) + '</span>' : '') + '</small>';
   }
   var ENDR = [['Sounds good, thank you.'], ['Okay, talk soon.']];

@@ -16,6 +16,7 @@
      Sample = Cedric a year in (T 12, N 24). A real account starts at its sign-up month at zero; the future follows the year-ahead rule:
      publishing rises, stopped flattens, stopped long falls (window.ctPubMode(): 'pub' | 'stopped' | 'long'). */
   var GH={7:0.78,10:1.12}; /* sample only: months that were projected and have now passed, projected as a share of the actual */
+  function isSampleCard(){try{return !isReal()}catch(e){return true}}
   function isReal(){try{return typeof smpHasPages==='function'&&smpHasPages()}catch(e){return false}}
   function sinceMs(){try{var x=ME&&(ME.created_at||ME.created||ME.since||ME.joined_at||ME.signup_at||ME.start);var t=x?new Date(x).getTime():0;return t>0?t:0}catch(e){return 0}}
   function model(){var real=isReal(),T=12,mode='pub';try{if(window.ctPubMode)mode=window.ctPubMode()||'pub'}catch(e){}
@@ -67,13 +68,13 @@
   function serCur(el){var i=serI(el);if(!el.__cur||el.__curI!==i){var s=serList()[i]||{id:'views',label:'Website views',unit:'a day',val:100};el.__cur=s;el.__curI=i;labels(el,s,i)}return el.__cur}
   function labels(el,s,i){var q=function(k){return el.querySelector('[data-sb="'+k+'"]')},a=q('lb'),u=q('u'),y=q('yr');if(a)a.textContent=s.label;if(u)u.textContent=s.unit||'';if(y)y.style.display=s.id==='views'?'':'none';var sb=q('sub');if(sb){sb.textContent=s.sub||'';sb.style.display=s.sub?'':'none'}
     var tb=el.querySelectorAll('[data-ctab]');for(var k=0;k<tb.length;k++){var on=+tb[k].getAttribute('data-ctab')===i;tb[k].setAttribute('aria-selected',on?'true':'false');tb[k].tabIndex=on?0:-1;tb[k].classList.toggle('on',on);if(on){var bar=tb[k].parentNode,left=tb[k].offsetLeft-(bar.clientWidth-tb[k].offsetWidth)/2;if(bar.scrollTo)bar.scrollTo({left:left,behavior:RM?'auto':'smooth'});else bar.scrollLeft=left}}
-    var g=el.querySelector('.ctg');if(g)g.setAttribute('aria-label','Sample growth over 12 months: '+s.label+', '+s.val+(s.unit?' '+s.unit:'')+' by month 12')}
+    var g=el.querySelector('.ctg');if(g)g.setAttribute('aria-label','Sample growth over 12 months: '+s.label+', '+s.val+(s.unit?' '+s.unit:'')+' by month 12');try{pdBox(el,s.id==='pieces'&&isSampleCard())}catch(e){}}
   function pick(el,i){var l=serList();if(!l.length)return;i=Math.max(0,Math.min(i,l.length-1));window.__ctSerI=i;el.__si=i;el.__cur=null;el.__sbDone=1;el.__rpGen=(el.__rpGen||0)+1;serCur(el);build(el);var T=el.__g?el.__g.M.T:12;window.__ctSlM=null;
     if(RM){paint(el,T);return}
     var g=el.__rpGen,t0=null,D=900;function f(ts){if(el.__rpGen!==g||!el.isConnected)return;if(t0===null)t0=ts;var t=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-t,3);paint(el,1+(T-1)*e);if(t<1)requestAnimationFrame(f)}paint(el,1);requestAnimationFrame(f)}
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ctab]');if(!t)return;e.stopPropagation();e.preventDefault();var el=t.closest('.ctsb');if(el)pick(el,+t.getAttribute('data-ctab'))},true);
   /* Dec 22: tap the middle of the card (anything but the tabs, EEAT, FOUND and the Your website row) to go to the next analytic, wrapping around */
-  function nextSer(e){var t=e.target;if(!t.closest)return;var c=t.closest('.ctbd-go');if(!c||t.closest('[data-ctab],[data-eeat],[data-found],[data-sl],[data-cn],.ctcn,.ctsb-h,a'))return;var el=c.closest('.ctsb'),n=serList().length;if(!el||!n)return;e.stopPropagation();e.preventDefault();pick(el,(serI(el)+1)%n)}
+  function nextSer(e){var t=e.target;if(!t.closest)return;var c=t.closest('.ctbd-go');if(!c||t.closest('[data-ctab],[data-eeat],[data-found],[data-sl],[data-cn],[data-pd],.ctcn,.ctsb-h,a'))return;var el=c.closest('.ctsb'),n=serList().length;if(!el||!n)return;e.stopPropagation();e.preventDefault();pick(el,(serI(el)+1)%n)}
   document.addEventListener('click',nextSer,true);
   document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ctbd-go'))nextSer(e)},true);
   document.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-ctab]');if(!t||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;e.preventDefault();var el=t.closest('.ctsb'),n=serList().length,i=(+t.getAttribute('data-ctab')+(e.key==='ArrowRight'?1:n-1))%n;if(el){pick(el,i);var nb=el.querySelector('[data-ctab="'+i+'"]');if(nb)nb.focus()}},true);
@@ -128,10 +129,54 @@
   document.addEventListener('keydown',function(e){var k=e.target.closest&&e.target.closest('[data-sl-k]');if(!k)return;var el=k.closest('.ctsb'),g=el&&el.__g;if(!g)return;var cur=window.__ctSlM||g.M.T,n=null;
     if(e.key==='ArrowLeft'||e.key==='ArrowDown')n=cur-1;else if(e.key==='ArrowRight'||e.key==='ArrowUp')n=cur+1;else if(e.key==='Home')n=1;else if(e.key==='End')n=g.M.N;if(n===null)return;e.preventDefault();e.stopPropagation();slSet(el,n)},true);
   /* Counts: tap one to see what it is, in one line under them (same as the FOUND strip). Tap it again, or another one, to change; nothing hides by itself. */
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cn]');if(!t)return;e.stopPropagation();e.preventDefault();var w=t.closest('.ctsb'),c=w&&w.querySelector('[data-cn-l]'),on=t.getAttribute('aria-pressed')!=='true';if(!w||!c)return;
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cn]');if(!t)return;e.stopPropagation();e.preventDefault();if(t.getAttribute('data-cn')==='doors'&&window.ctDoorsSheet){window.ctDoorsSheet();return}var w=t.closest('.ctsb'),c=w&&w.querySelector('[data-cn-l]'),on=t.getAttribute('aria-pressed')!=='true';if(!w||!c)return;
     [].forEach.call(w.querySelectorAll('[data-cn]'),function(b){b.setAttribute('aria-pressed','false')});
     if(on){t.setAttribute('aria-pressed','true');c.textContent=t.getAttribute('data-w');c.classList.add('on')}else{c.textContent=c.getAttribute('data-all');c.classList.remove('on')}},true);
 
+  /* Dec 22: DOORS sheet + PIECES A DAY per code (sample only). A door ticket is useful the day it is handed out or the next, so pieces are per day.
+     Up to five named codes, each with a daily number (step 5). Any day can be planned on its own from the two-week strip. State lives in memory only; sample names, no real data. */
+  var PD=window.__ctPd=window.__ctPd||{codes:[['Maple Heights',5],['Riverside',5],['Associate Dana',5],['Pine Ridge',5],['Associate Sam',0]],ov:{}};
+  function pdKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  function pdDay(o){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+o);return d}
+  function pdVal(o,i){var k=pdKey(pdDay(o)),v=PD.ov[k];if(v&&v[i]!=null)return v[i];var b=PD.codes[i][1];if(o<0)return Math.max(0,b+5*(((-o)*2+i*7)%3-1));return b}
+  function pdTot(o){var t=0;for(var i=0;i<PD.codes.length;i++)t+=pdVal(o,i);return t}
+  function pdSet(o,i,v){var k=pdKey(pdDay(o));v=Math.max(0,Math.min(500,v));if(o===null){PD.codes[i][1]=v;return}var a=PD.ov[k];if(!a){a=PD.ov[k]={};for(var j=0;j<PD.codes.length;j++)a[j]=pdVal(o,j)}a[i]=v}
+  try{Object.defineProperty(window.ctSeriesX=window.ctSeriesX||{},'pieces',{get:function(){return pdTot(0)},set:function(){},configurable:true,enumerable:true})}catch(e){}
+  var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  (function(){if(document.getElementById('ct-pd-css'))return;var s=document.createElement('style');s.id='ct-pd-css';s.textContent=
+   '.pd{margin:8px 0 2px;color:#F4F4F5;font-family:Inter,system-ui,sans-serif;cursor:default}.pd *{box-sizing:border-box}.pd-h{font:800 14px/1.3 Inter,system-ui;margin:6px 0 2px}.pd-n{margin:0 0 6px;font:500 13px/1.35 Inter,system-ui;color:#A9AEB7}'+
+   '.pd-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:3px}.pd-g button{min-height:62px;min-width:0;padding:3px 0;border:1px solid #2a2e36;border-radius:8px;background:#141519;color:#F4F4F5;font:600 13px/1.2 Inter,system-ui;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}'+
+   '.pd-g button small{font:600 13px/1.1 Inter,system-ui;color:#A9AEB7}.pd-g button b{font:800 15px/1.1 Inter,system-ui;color:#fff}.pd-g button.past{opacity:.7}.pd-g button.pdlive{border-color:#F5A524;box-shadow:inset 0 0 0 1px #F5A524;background:rgba(245,165,36,.12)}.pd-g button.pdlive em{font:700 13px/1 Inter,system-ui;font-style:normal;color:#FFE09A}'+
+   '.pd-r{display:flex;align-items:center;gap:4px;min-height:44px}.pd-r>span{flex:1;min-width:0;font:600 14px/1.2 Inter,system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-r>b{min-width:34px;text-align:center;font:800 16px Inter,system-ui}'+
+   '.pd-r button{flex:none;width:44px;height:44px;padding:0;border:0;background:none;color:#F5A524;font:700 26px/1 Inter,system-ui;cursor:pointer}.pd-r button:disabled{opacity:.3;cursor:default}.pd-t{display:flex;justify-content:space-between;padding:6px 4px 2px;border-top:1px solid #2a2e36;font:800 14px Inter,system-ui}'+
+   '.ssh .pd-r>b{font-size:18px}.ssh .pd-r button{color:#B7770A}.ssh .pd-t{border-color:#E3E3DD}.ssh .pd-r>span{font-size:15px}.ssh .four2{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0 2px;text-align:center}.ssh .four2 span{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:56px;font:700 13px/1.2 Inter,system-ui;color:#3A3F4A}'+
+   '.ssh.pdsh .ssx{background:none;box-shadow:none}.ssh .dn{width:100%;min-height:44px;margin-top:8px;border:0;border-radius:12px;background:#F5A524;color:#111;font:800 15px Inter,system-ui;cursor:pointer}.ssh .rs{display:block;min-height:44px;margin:4px auto 0;padding:0 12px;border:0;background:none;color:#5C6170;font:600 14px Inter,system-ui;cursor:pointer;text-decoration:underline}.ssh .pdx{font:600 14px/1.4 Inter,system-ui}';
+   document.head.appendChild(s)})();
+  function pdSheet(inner,cb){var o=document.createElement('div');o.className='ssh pdsh';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+    function paint2(){o.innerHTML='<div class="b"><i class="g"></i><button class="ssx" type="button" aria-label="Close" data-pdx>&times;</button>'+inner()+'</div>'}
+    paint2();(document.getElementById('app')||document.body).appendChild(o);requestAnimationFrame(function(){o.classList.add('in')});
+    function cl(){o.classList.remove('in');document.removeEventListener('keydown',kd,true);setTimeout(function(){o.remove()},250)}
+    function kd(e){if(e.key==='Escape'){e.stopPropagation();cl()}}document.addEventListener('keydown',kd,true);
+    o.addEventListener('click',function(e){e.stopPropagation();if(e.target===o||e.target.closest('[data-pdx],[data-pddone]'))return cl();if(cb&&cb(e,paint2))return});o.__cl=cl;return o}
+  window.ctDoorsSheet=function(){var ic=function(d){return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B7770A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+    pdSheet(function(){return '<b class="t">What is a door?</b><p class="pdx" style="font-size:15px;color:#15171C;margin:8px 0">A door is how a homeowner gets in front of your video. Every answer, ticket, QR code, and share that opens it is one door.</p>'+
+     '<div class="four2"><span>'+ic('<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>')+'Answers</span><span>'+ic('<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v12" stroke-dasharray="2 2"/>')+'Tickets</span><span>'+ic('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/>')+'QR codes</span><span>'+ic('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>')+'Shares</span></div>'+
+     '<button class="dn" type="button" data-pddone>Got it</button>'})};
+  /* the strip and the per-code settings, under the Pieces out graph */
+  function pdBox(el,show){var b=el.querySelector('[data-pd]');if(!show){if(b)b.remove();return}
+    if(!b){b=document.createElement('div');b.className='pd';b.setAttribute('data-pd','1');var a=el.querySelector('.ctsl');if(!a)return;a.parentNode.insertBefore(b,a)}pdPaint(b)}
+  function pdPaint(b){var h='<p class="pd-h">Next two weeks</p><p class="pd-n">Tap a day to plan pieces by code. Gold outline: today and tomorrow, when scans arrive. Earlier days are actual.</p><div class="pd-g">';
+    for(var o=-6;o<=7;o++){var d=pdDay(o),lv=o===0||o===1,ps=o<0;h+='<button type="button" data-pdd="'+o+'" class="'+(ps?'past ':'')+(lv?'pdlive':'')+'" aria-label="'+WD[d.getDay()]+' '+MO[d.getMonth()]+' '+d.getDate()+': '+pdTot(o)+' pieces'+(ps?', actual':lv?', live scan window':'')+'"><small>'+WD[d.getDay()]+' '+d.getDate()+'</small><b>'+pdTot(o)+'</b>'+(lv?'<em>'+(o?'Tmrw':'Today')+'</em>':'')+'</button>'}
+    h+='</div><p class="pd-h">Pieces a day, by code</p><p class="pd-n">Up to five codes, named for a territory or an associate. Sample names.</p>'+pdRows(null)+'<div class="pd-t"><span>Total a day</span><span>'+pdTot(0)+'</span></div>';b.innerHTML=h}
+  function pdRows(o){var h='',ro=o!==null&&o<0;for(var i=0;i<PD.codes.length;i++){var v=o===null?PD.codes[i][1]:pdVal(o,i);h+='<div class="pd-r"><span>'+PD.codes[i][0]+'</span>'+(ro?'':'<button type="button" data-pdm="'+i+'" aria-label="Fewer pieces, '+PD.codes[i][0]+'"'+(v<=0?' disabled':'')+'>&minus;</button>')+'<b>'+v+'</b>'+(ro?'':'<button type="button" data-pdp="'+i+'" aria-label="More pieces, '+PD.codes[i][0]+'">+</button>')+'</div>'}return h}
+  function pdRefresh(){document.querySelectorAll('.ctsb').forEach(function(el){try{el.__cur=null;paint(el,window.__ctSlM||tOf(el))}catch(e){}})}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-pd]');if(!t)return;e.stopPropagation();e.preventDefault();var b;
+    var dd=e.target.closest('[data-pdd]');if(dd){var o=+dd.getAttribute('data-pdd'),d=pdDay(o),ps=o<0;
+      pdSheet(function(){return '<b class="t">'+WD[d.getDay()]+', '+MO[d.getMonth()]+' '+d.getDate()+'</b><p class="pdx" style="color:#3A3F4A;margin:4px 0 4px">'+(ps?'Actual. These pieces went out that day.':o<=1?'Live scan window. Pieces handed out today and tomorrow are the ones that get scanned.':'Plan how many pieces go out, by code.')+'</p>'+pdRows(o)+'<div class="pd-t"><span>Total this day</span><span>'+pdTot(o)+'</span></div>'+(!ps&&PD.ov[pdKey(d)]?'<button type="button" class="rs" data-pdrs>Use the daily setting</button>':'')+'<button class="dn" type="button" data-pddone>Done</button>'},
+       function(ev,rep){var m=ev.target.closest('[data-pdm]'),p=ev.target.closest('[data-pdp]'),r=ev.target.closest('[data-pdrs]');if(!m&&!p&&!r)return false;
+         if(r)delete PD.ov[pdKey(d)];else if(m){var i=+m.getAttribute('data-pdm');pdSet(o,i,pdVal(o,i)-5)}else{var j=+p.getAttribute('data-pdp');pdSet(o,j,pdVal(o,j)+5)}
+         rep();pdRefresh();return true});return}
+    var m=e.target.closest('[data-pdm]'),p=e.target.closest('[data-pdp]');if(m||p){var i=+(m||p).getAttribute(m?'data-pdm':'data-pdp');pdSet(null,i,PD.codes[i][1]+(m?-5:5));if(PD.codes[i][1]<0)PD.codes[i][1]=0;pdRefresh()}},true);
   /* Seen = on screen and not under the intro video (the genie layer lets taps through, so it is checked by name), a sheet or the splash */
   function seen(el){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||document.hidden||document.getElementById('sgx'))return false;var x=r.left+r.width/2,ys=[r.top+r.height*.35,r.top+r.height*.7];
     for(var i=0;i<ys.length;i++){if(ys[i]<0||ys[i]>innerHeight)continue;var h=document.elementFromPoint(x,ys[i]);if(h&&el.contains(h))return true}return false}
