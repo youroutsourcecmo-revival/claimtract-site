@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   if (window.ctArr) return;
-  var TOP = window.top === window, CAP = 60, BASE = null;
+  var TOP = window.top === window, CAP = 8, BASE = null;
   var FIRST = ['Marisol', 'Greg', 'Tanya', 'Wes', 'Priya', 'Carla', 'Devon', 'Lena', 'Marcus', 'Joyce', 'Hector', 'Nina', 'Bryce', 'Alma', 'Terrell', 'Heidi', 'Omar', 'Rosa', 'Kyle', 'Brenda', 'Ivan', 'Tessa', 'Raul', 'Gwen', 'Dale', 'Mia', 'Curtis', 'Yolanda', 'Sam', 'Noreen', 'Andre', 'Paula', 'Victor', 'Lacey', 'Ben', 'Shira', 'Walt', 'Jasmine', 'Eddie', 'Colleen'];
   var LAST = ['Alvarez', 'Bennett', 'Carter', 'Delgado', 'Ellis', 'Foster', 'Gibson', 'Hamilton', 'Ingram', 'Jensen', 'Keller', 'Lopez', 'Monroe', 'Nguyen', 'Ortega', 'Patel', 'Quinn', 'Ramirez', 'Sutton', 'Turner', 'Underwood', 'Vasquez', 'Whitaker', 'Young', 'Zimmerman', 'Baldwin', 'Cruz', 'Dawson', 'Fisher', 'Garrett', 'Hudson', 'Jordan'];
   var CITY = [['Orlando', '32801', '407'], ['Winter Park', '32789', '407'], ['Kissimmee', '34741', '407'], ['Sanford', '32771', '407'], ['Lake Mary', '32746', '407'], ['Oviedo', '32765', '407'], ['Apopka', '32703', '407'], ['Clermont', '34711', '352'], ['Jacksonville', '32205', '904'], ['Orange Park', '32073', '904'], ['Ponte Vedra', '32082', '904'], ['St. Augustine', '32084', '904'], ['Tampa', '33602', '813'], ['Brandon', '33511', '813'], ['Largo', '33770', '727'], ['Naples', '34102', '239'], ['Fort Myers', '33901', '239'], ['Cape Coral', '33904', '239'], ['Pensacola', '32501', '850'], ['Gainesville', '32601', '352'], ['Ocala', '34470', '352'], ['Daytona Beach', '32114', '386'], ['Melbourne', '32901', '321'], ['Boca Raton', '33432', '561'], ['Hollywood', '33020', '954'], ['Aventura', '33180', '305'], ['Plantation', '33317', '954'], ['Sarasota', '34236', '941']];
@@ -156,7 +156,7 @@
     if (!(window.__ctMsg && window.__ctMsg.addSample)) return;
     if (paused()) return;
     if (--st.left > 0) return;
-    arrive(); st.left = ri(10, 15);
+    arrive(); st.left = ri(35, 55);
   }
   /* people move between lists every 20 to 30 seconds: Live now -> Prospects -> Clients (assets/ct-messages.js pickMove / moveStage) */
   var mvLeft = ri(6, 9);
@@ -168,12 +168,12 @@
   }
   /* Dec 22 (Ezekiel): "5 people on your site, 19 people, 2 people": the crowd on a big site swings up and down. A wandering target (2 to 28);
      above it, visitors leave; below it, more arrive. The headline, the Live now tab and the Home list are all the same count. */
-  var crowdT = 14, crowdLeft = ri(5, 9), crowdX = 0, CROWD = [2, 3, 5, 7, 9, 12, 15, 19, 23, 27];
+  var crowdT = 2, crowdLeft = ri(12, 20), crowdX = 0, CROWD = [1, 2, 2, 3]; /* Dec 22 (Ezekiel): calm counts, busy motion: one to three people live at once */
   function crowdTick() {
     if (!on() || isReal()) return; var M = window.__ctMsg; if (!(M && M.pickLeave && M.homeCount && M.addSample)) return;
-    if (--crowdLeft <= 0) { var nt = crowdT; while (nt === crowdT) nt = CROWD[Math.floor(Math.random() * CROWD.length)]; crowdT = nt; crowdLeft = ri(7, 14); }
+    if (--crowdLeft <= 0) { var nt = crowdT; while (nt === crowdT) nt = CROWD[Math.floor(Math.random() * CROWD.length)]; crowdT = nt; crowdLeft = ri(12, 22); }
     var n = M.homeCount(), k;
-    if (n > crowdT) { for (k = 0; k < 2 && n > crowdT && n > 2; k++, n--) { var id = M.pickLeave(); if (!id) break; window.ctArr.move(id, 'gone'); frames().forEach(function (w) { try { w.ctArr.move(id, 'gone'); } catch (e) {} }); } }
+    if (n > crowdT) { for (k = 0; k < 2 && n > crowdT && n > 1; k++, n--) { var id = M.pickLeave(); if (!id) break; window.ctArr.move(id, 'gone'); frames().forEach(function (w) { try { w.ctArr.move(id, 'gone'); } catch (e) {} }); } }
     else if (n < crowdT && Date.now() - crowdX > 1500) { crowdX = Date.now(); arrive(); }
   }
   if (TOP) { st.left = ri(5, 8); setInterval(tick, 1000); setInterval(moveTick, 1000); setInterval(crowdTick, 1200); }

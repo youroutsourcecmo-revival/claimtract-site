@@ -54,9 +54,22 @@
   ]);
   /* samples in a real account: names written for the demo (Gloria, Cedric) swapped for his own */
   var SRC = { door: 'Direct marketing', web: 'Your website', share: 'A share', mc: 'Marketing codes', wb: 'Website', s1: 'Share 1', s2: 'Share 2', s3: 'Share 3' };
+
+  /* Dec 22 (Ezekiel): one short word per row for where the person is on the way to typing, and a 1 px video bar with a dot where each concern drops
+     (hollow = shown, filled = tapped). The video is 4:05; the demo clock runs 4x. Sample only: the real page signals come from Atlas. */
+  var SWD = { read: 'Watching', type: 'Typing', photo: 'Photo', name: 'Number', human: 'Asked you' }, VLEN = 245, VSPD = 4, CUES = [0.18, 0.42, 0.7];
+  function swd(t) { if (real() || !t) return ''; var g = stg(t); if (g === 'read' && t.src === 'wb') return 'Reading'; if (g === 'type' && !t.live) return ''; return SWD[g] || ''; }
+  function vbar(t) {
+    if (real() || !t) return ''; var g = stg(t); if (!g || g === 'sched') return '';
+    if (!t._vs) t._vs = Date.now(); var h = 0, k = String(t.id); for (var i = 0; i < k.length; i++) h += k.charCodeAt(i) * (i + 5);
+    var tot = VLEN / VSPD, el = (Date.now() - t._vs) / 1000, f = g === 'read' ? Math.min(1, el / tot) : 1, rem = Math.max(0, (1 - f) * tot), dots = '';
+    CUES.forEach(function (c, j) { var d = Math.max(0, (c - f) * tot), tp = ((h >> j) & 1) || j === 0; dots += '<i class="vd' + (tp ? ' t' : '') + '" style="left:' + (c * 100) + '%;' + (c <= f ? '' : 'opacity:0;animation:vdon .01s linear ' + d.toFixed(1) + 's forwards') + '"></i>'; });
+    return '<span class="vbr"><i class="vbf" style="--f:' + (f * 100).toFixed(1) + '%;width:' + (f * 100).toFixed(1) + '%;' + (rem ? 'animation:vbgo ' + rem.toFixed(1) + 's linear forwards' : '') + '"></i>' + dots + '</span>';
+  }
+  (function () { var c = document.createElement('style'); c.textContent = '.msi{position:relative}.vbr{position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.16);pointer-events:none}.vbf{display:block;height:1px;background:#fff}.vd{position:absolute;top:-2px;width:5px;height:5px;margin-left:-2px;border-radius:50%;border:1px solid #F5A524;background:#14161A;box-sizing:border-box}.vd.t{background:#F5A524}@keyframes vbgo{from{width:var(--f)}to{width:100%}}@keyframes vdon{to{opacity:1}}@media(prefers-reduced-motion:reduce){.vbf{animation:none!important}}'; document.head.appendChild(c); })();
   function rowH(t, ty) {
       if (!real()) { var sg = stg(t); ty = !!(sg === 'type' && t.live); }
-      return '<div class="msi' + (t._mvAt && Date.now() - t._mvAt < 3500 ? ' mvin' : '') + '" data-msopen="' + esc(t.id) + '"><span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + (t.live ? '<i class="mslive"></i>' : '') + '</span><div class="msb"><div><b>' + esc(t.name) + '</b>' + (t.nw ? '<em class="mlat n">New</em>' : (askIdx(t) >= 0 && !askDone) ? '<em class="mlat">Needs you</em>' : (pickIdx(t) >= 0 && !pickDone) ? '<em class="mlat w">Waiting</em>' : '') + (ty ? '<em class="mlat ty">Typing now</em>' : '<small>' + esc(t.at) + '</small>') + '</div><p>' + esc(t.last) + '</p>' + (!real() && stg(t) === 'photo' && t.live ? '<span class="msth">' + thumbsOf(t).map(function (u) { return '<img src="' + esc(u) + '" alt="Photo sent" loading="lazy">'; }).join('') + '</span>' : '') + '<small>' + (t._s && window.ctSample ? ctSample.tag.replace('class="ctsmp"', 'class="ctsmp" style="margin:0 4px 0 0"') : '') + srcTag(t) + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'Prospect') + '</small></div>' + (t.unread ? '<span class="msd ' + (t.kind === 'client' ? 'y' : 'r') + '"></span>' : '') + '</div>';
+      return '<div class="msi' + (t._mvAt && Date.now() - t._mvAt < 3500 ? ' mvin' : '') + '" data-msopen="' + esc(t.id) + '">' + vbar(t) + '<span class="msa' + (t.kind === 'client' ? ' c' : '') + '">' + esc(ini(t.name)) + (t.live ? '<i class="mslive"></i>' : '') + '</span><div class="msb"><div><b>' + esc(t.name) + '</b>' + (swd(t) ? '<em class="mlat' + ({ Typing: ' ty', 'Asked you': ' n', Photo: '' }[swd(t)] !== undefined ? { Typing: ' ty', 'Asked you': ' n', Photo: '' }[swd(t)] : ' w') + '">' + swd(t) + '</em>' : (askIdx(t) >= 0 && !askDone) ? '<em class="mlat">Needs you</em>' : (pickIdx(t) >= 0 && !pickDone) ? '<em class="mlat w">Waiting</em>' : '') + (ty ? '' : '<small>' + esc(t.at) + '</small>') + '</div><p>' + esc(t.last) + '</p>' + (!real() && stg(t) === 'photo' && t.live ? '<span class="msth">' + thumbsOf(t).map(function (u) { return '<img src="' + esc(u) + '" alt="Photo sent" loading="lazy">'; }).join('') + '</span>' : '') + '<small>' + (t._s && window.ctSample ? ctSample.tag.replace('class="ctsmp"', 'class="ctsmp" style="margin:0 4px 0 0"') : '') + srcTag(t) + esc(t.city) + ' · ' + (t.kind === 'client' ? 'Client' : 'Prospect') + '</small></div>' + (t.unread ? '<span class="msd ' + (t.kind === 'client' ? 'y' : 'r') + '"></span>' : '') + '</div>';
   }
   function srcTag(t) { return t.src && SRC[t.src] ? esc(SRC[t.src]) + ' · ' : ''; }
   var ENDR = [['Sounds good, thank you.'], ['Okay, talk soon.']];
@@ -746,7 +759,7 @@
     list.forEach(function (t) { var g = stg(t); if (!g) return; if (!t._b) t._b = now; if (g === 'sched' && t.kind !== 'client') return; C[g]++; by[g].push(t); if (t.kind === 'lead' && t.live) live.push(t); });
     function mv(t, to) { return t ? { id: t.id, to: to } : null; }
     /* never let Live now pile up */
-    if (live.length > (tgt = 26 + Math.floor(Math.random() * 7))) { var o = live[live.length - 1]; return mv(o, 'name'); }
+    if (live.length > (tgt = 3)) { var o = live[live.length - 1]; return mv(o, 'name'); }
     var m = null;
     function oldest(g) { var a = by[g].slice(0, 8); return a.length ? a[Math.floor(Math.random() * a.length)] : null; }
     if (!C.sched && by.human.length) m = mv(oldest('human'), 'sched');
