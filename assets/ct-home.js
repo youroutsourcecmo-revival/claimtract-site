@@ -1,14 +1,14 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
 (function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1220c';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* ClaimTract homeowner tools for adjuster pages.
-   Claim binder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
+   Claim folder (saved on the homeowner's phone; shared only when they tap Send), 3 a.m. mode,
    read it to me, save to home screen, Call + Message pairs, drawer questions, and homeowner events.
    Dec 11: the "Tools for your claim" section and rail list are gone (binder is issued when an appointment is set; search = browser find; no printed handout).
    Include: <script src="/assets/ct-home.js?v=1221d" data-slug="cedric-moore" data-first="Cedric" data-name="Cedric Moore" data-phone="4075550142" data-sample="1" defer></script> */
 (function(){
 var S=document.currentScript||document.querySelector('script[src*="ct-home.js"]');if(!S)return;
 var D=S.dataset,SLUG=D.slug||location.pathname.split('/')[1]||'',FIRST=D.first||'your adjuster',NAME=D.name||FIRST,PH=(D.phone||'').replace(/\D/g,'').slice(-10),SAMPLE=D.sample==='1';window.ctSample=SAMPLE;window.ctFirst=FIRST;
-/* Dec 9 (founder): the claim binder is Pro. Homeowners see its button only on a Pro adjuster's site (data-plan="pro", or Pro starters on); the sample keeps it. */
+/* Dec 9 (founder): the claim folder is Pro. Homeowners see its button only on a Pro adjuster's site (data-plan="pro", or Pro starters on); the sample keeps it. */
 var BINDER_ON=SAMPLE||(!!D.plan&&D.plan!=='free')||D.starters==='1';
 function $(s,r){return (r||document).querySelector(s)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
@@ -71,14 +71,14 @@ var CK=['Photos taken','Items kept','Policy found','Claim number','Letters saved
 
 function sheet(html,cls){var o=el('div','cth cth-ov'+(cls?' '+cls:'')),s=el('div','cth-sh',html);o.appendChild(s);o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.cth-x')){if(o._u)o._u();o.remove()}});document.body.appendChild(o);return s}
 
-/* One approved claim binder (Ezekiel Dec 9): the one attached to her chat (/binder/). Her own claim binder on this phone opens right away.
-   Otherwise her chat with the adjuster opens; it becomes her claim binder once the adjuster takes the claim. A sample page shows the SAMPLE claim binder. */
+/* One approved claim folder (Ezekiel Dec 9): the one attached to her chat (/binder/). Her own claim folder on this phone opens right away.
+   Otherwise her chat with the adjuster opens; it becomes her claim folder once the adjuster takes the claim. A sample page shows the SAMPLE claim folder. */
 function myBinder(){try{var l=JSON.parse(localStorage.getItem('ct_cbs')||'[]'),m=null;(Array.isArray(l)?l:[]).forEach(function(x){if(x&&x.c&&x.k&&x.adj===SLUG)m=x});if(m)return '/binder/?c='+encodeURIComponent(m.c)+'&k='+encodeURIComponent(m.k)}catch(e){}return ''}
-function binderFrame(u,cap,onl){var m=el('div','cth cth-pfr cth-pfm'+(onl?' cth-pbig':''),'<div class="cth-pfw"><div class="cth-pfn"></div><iframe src="'+esc(u)+'" title="Claim binder" allow="autoplay;clipboard-write;web-share"></iframe></div><p class="cth-pfc">'+(cap||'The claim binder the homeowner gets')+'</p>'+(onl?'<button type="button" class="cth-pfx cth-pbk">&#8249; Back to the article</button>':'')+'<button type="button" class="cth-pfx" aria-label="Back to the article">&times;</button>');if(onl){var fr=m.querySelector('iframe');fr.addEventListener('load',function(){try{fr.contentWindow.addEventListener('keydown',function(e){if(e.key==='Escape')cl()})}catch(e){}onl(fr)})}document.body.appendChild(m);document.documentElement.style.overflow='hidden';
+function binderFrame(u,cap,onl){var m=el('div','cth cth-pfr cth-pfm'+(onl?' cth-pbig':''),'<div class="cth-pfw"><div class="cth-pfn"></div><iframe src="'+esc(u)+'" title="Claim folder" allow="autoplay;clipboard-write;web-share"></iframe></div><p class="cth-pfc">'+(cap||'The claim folder the homeowner gets')+'</p>'+(onl?'<button type="button" class="cth-pfx cth-pbk">&#8249; Back to the article</button>':'')+'<button type="button" class="cth-pfx" aria-label="Back to the article">&times;</button>');if(onl){var fr=m.querySelector('iframe');fr.addEventListener('load',function(){try{fr.contentWindow.addEventListener('keydown',function(e){if(e.key==='Escape')cl()})}catch(e){}onl(fr)})}document.body.appendChild(m);document.documentElement.style.overflow='hidden';
  var cl=function(){m.remove();document.documentElement.style.overflow='';removeEventListener('keydown',ek)},ek=function(e){if(e.key==='Escape')cl()};addEventListener('keydown',ek);m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.cth-pfx'))cl()})}
 CSS+='.cth.cth-pfr.cth-pbig{padding:1vh 0;gap:8px}.cth.cth-pfr.cth-pbig .cth-pfw{height:min(92vh,calc(100vh - 56px));width:calc(min(92vh,calc(100vh - 56px)) * .47);max-width:96vw}.cth.cth-pfr.cth-pbig .cth-pfc{font-size:13px;margin:0}.cth-pfr .cth-pbk{display:none}'+
  '@media(max-width:600px),(pointer:coarse) and (max-width:900px){.cth.cth-pfr.cth-pbig{padding:0;gap:0;justify-content:flex-start;background:#000!important}.cth.cth-pfr.cth-pbig .cth-pfw{width:100vw;height:calc(100dvh - 48px);max-width:none;border:0;border-radius:0;box-shadow:none;order:2}.cth.cth-pfr.cth-pbig .cth-pfn,.cth.cth-pfr.cth-pbig .cth-pfc,.cth.cth-pfr.cth-pbig .cth-pfx:not(.cth-pbk){display:none}.cth.cth-pfr.cth-pbig .cth-pbk{display:flex;align-items:center;gap:6px;position:static;order:1;width:100%;height:48px;border-radius:0;background:#111;color:#fff;font:700 15px Inter,sans-serif;padding:0 14px;box-shadow:none;text-align:left}}';
-/* Dec 9 (founder): on the sample, the audience is the adjuster, so the tile opens the app's own sample claim binder sheet
+/* Dec 9 (founder): on the sample, the audience is the adjuster, so the tile opens the app's own sample claim folder sheet
    (the demo back office: Messages > the multi-claim client > binder sheet), driven open from here. Nothing is copied. */
 function sampBinder(f){var n=0,st=0,t=setInterval(function(){n++;if(n>150)return clearInterval(t);try{var w=f.contentWindow,d=w.document;if(!w.__ct||!w.__ct.go)return;
  if(st===0){w.__ctTapped=1;if(w.ctSplashEnd)w.ctSplashEnd();w.__ct.go('messages');st=1;return}
@@ -86,7 +86,7 @@ function sampBinder(f){var n=0,st=0,t=setInterval(function(){n++;if(n>150)return
  if(st===2){var b=d.querySelector('#mbp [data-mbtab="0"]')||d.querySelector('[data-mbtab="0"]');if(b){b.click();st=3;n=Math.max(n,70)}return}
  if(st===3){var p=d.getElementById('mbp');if(p){p.scrollTop=0;[].forEach.call(p.querySelectorAll('*'),function(x){if(x.scrollTop)x.scrollTop=0})}if(n>=74)clearInterval(t)}}catch(e){clearInterval(t)}},200)}
 /* Dec 9 (founder): on Running late, Thanks for meeting and Before the appointment the homeowner already has her chat with the adjuster
-   (the one approved claim binder is the one attached to that chat), so the card's main action is "Chat with <first>". Call goes through the
+   (the one approved claim folder is the one attached to that chat), so the card's main action is "Chat with <first>". Call goes through the
    binder's own browser call (ct-rtc.js) when this phone has her binder; otherwise it is the card's existing phone link, or not shown. Never dead.
    Sample pages open the SAMPLE homeowner binder (/binder/?c=sample), where Call answers with its sample note. */
 function hoRtc(){return !!myBinder()||isSamp()}
@@ -106,7 +106,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hoc]
  /* the card's own x, inside the app's "See it" preview: back to Your viral engine */
  if(e.target.closest('.cth-mx')&&window.parent!==window&&/[?&]pv=1/.test(location.search)){try{window.parent.postMessage('ct-card-close','*')}catch(x){}}},true);
 function openBinder(){try{ev('binder_open',{})}catch(e){}var u=myBinder();if(u){location.href=u;return}
- if(isSamp()){binderFrame('/free/app/?demo=1','Sample claim binder in your back office &middot; tap &times; to go back to the article',sampBinder);return}
+ if(isSamp()){binderFrame('/free/app/?demo=1','Sample claim folder in your back office &middot; tap &times; to go back to the article',sampBinder);return}
  if(window.ctOpenFloat){window.ctOpenFloat();return}
  location.href='/'+SLUG+'/card/'}
 
@@ -346,7 +346,7 @@ function openMsg(){if(phoneWrap())return;var q=new URLSearchParams(location.sear
 /* Thanks for meeting card, redesigned (Ezekiel, Dec 12 call). Sally's side: Cedric's photo, name, "Public adjuster", the verified badge;
    Esther's clip (the same one this card always used) loops muted with her words as captions over it, tap for sound;
    her message; one Share button that shows up when Esther reaches the share line and opens the phone's own share sheet
-   with a short link (/<slug>/thanks/?v=<her name>) that previews well in texts and social apps; one Reply button into the claim binder chat.
+   with a short link (/<slug>/thanks/?v=<her name>) that previews well in texts and social apps; one Reply button into the claim folder chat.
    Jane's side (fw=1, opened from Sally's share): the same card, Esther speaks to her, and she can reach the adjuster.
    Until Esther's own voice is rendered for each card (Atlas), "tap for sound" reads her words in the phone's built-in voice. */
 function tyChunks(t){var w=t.split(/\s+/).filter(Boolean),out=[],cur=[];w.forEach(function(x){cur.push(x);if(cur.length>=7||/[.!?]$/.test(x)&&cur.length>=3){out.push(cur.join(' '));cur=[]}});if(cur.length)out.push(cur.join(' '));return out}

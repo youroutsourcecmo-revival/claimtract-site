@@ -1,4 +1,4 @@
-/* Items 11 + 14 on the adjuster's Claim binders card: claim tabs (Master + one per loss), document cards,
+/* Items 11 + 14 on the adjuster's Claim folders card: claim tabs (Master + one per loss), document cards,
    a safe viewer (picture inline, text as text, everything else download), Share, Show in chat, Sophia's "where does this go?" asks. */
 (function(){
   'use strict';

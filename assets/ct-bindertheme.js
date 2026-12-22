@@ -1,6 +1,6 @@
-/* The claim binder always opens in the OPPOSITE theme of the app (owner, Dec 11: "to keep the distinction distinct").
+/* The claim folder always opens in the OPPOSITE theme of the app (owner, Dec 11: "to keep the distinction distinct").
    App light -> binder dark; app dark -> binder light. Follows a live theme switch (it reads the app's own .light class).
-   Covers: the Claim binders screen (data-v binders / t_binder, #cbscr), the binder card (#cbind) with its claim tabs and documents (.btb),
+   Covers: the Claim folders screen (data-v binders / t_binder, #cbscr), the binder card (#cbind) with its claim tabs and documents (.btb),
    the binder sheet pulled down from a chat (#mbp), and the document viewers (.mdv in a chat, .btv on the card). */
 (function () {
   'use strict';

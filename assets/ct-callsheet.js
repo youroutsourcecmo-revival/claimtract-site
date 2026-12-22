@@ -1,11 +1,11 @@
 /* captions on for every spoken video and Esther voice (Dec 11): assets/ct-captions.js */
 (function(){[window,window.parent].forEach(function(w){try{var d=w.document;if(w.__ctCap||d.getElementById('ctcap-js'))return;var s=d.createElement('script');s.id='ctcap-js';s.src='/assets/ct-captions.js?v=1220c';(d.head||d.documentElement).appendChild(s)}catch(e){}})})();
 /* Call and video from the top of Home (owner approved Dec 11). The phone and video icons on the black board's top row open one compact sheet:
-   his people, most recent first. Tap a name and it rings her inside her claim binder, the same way "Call her" / "Video" do in the binder
-   (CTOfficeCalls.dial, assets/ct-office-calls.js, on the ct-rtc.js call engine). Someone without a claim binder can't be rung yet: there is no
+   his people, most recent first. Tap a name and it rings her inside her claim folder, the same way "Call her" / "Video" do in the binder
+   (CTOfficeCalls.dial, assets/ct-office-calls.js, on the ct-rtc.js call engine). Someone without a claim folder can't be rung yet: there is no
    in-app call link for a person without a binder, so her row says so honestly instead of pretending.
-   Real: whos-looking.json (the people he has engaged, the same rule as My people) + claim-binders.json. A 403 on claim binders = not Pro:
-   the same Pro line the Claim binders card shows. Demo and samples: sample people; a sample call plays on the real call screen with no
+   Real: whos-looking.json (the people he has engaged, the same rule as My people) + claim-binders.json. A 403 on claim folders = not Pro:
+   the same Pro line the Claim folders card shows. Demo and samples: sample people; a sample call plays on the real call screen with no
    microphone or camera (CTRTC.dial with sample:true). Nothing here sends a text, an email or a phone call. */
 (function () {
   'use strict';
@@ -21,11 +21,11 @@
   function smpReal() { try { return !!(window.ctSample && window.ctSample.want(true)); } catch (e) { return false; } }
   var TAG = function () { return window.ctSample ? window.ctSample.tag : '<span class="ctsmp">SAMPLE</span>'; };
 
-  /* The same sample people the app already shows: Linda and Robert have the sample claim binders, Mary is a new lead with no binder yet */
+  /* The same sample people the app already shows: Linda and Robert have the sample claim folders, Mary is a new lead with no binder yet */
   function samples() {
     return [
       { key: 'smp-c1', name: 'Linda Perez', topic: 'Kitchen water', town: 'Winter Park', mins: 2, claim: 'smp-c1', sample: 1,
-        info: { sub: 'Kitchen water · Winter Park', rows: [['Claim', 'Kitchen water'], ['Insurance', 'Citizens'], ['Town', 'Winter Park'], ['Temp', 'Hot'], ['Visits', '2'], ['Stands', 'Estimate sent']], chat: ['Linda: Water came through the kitchen ceiling last night.', 'You: Your claim binder is ready.'] } },
+        info: { sub: 'Kitchen water · Winter Park', rows: [['Claim', 'Kitchen water'], ['Insurance', 'Citizens'], ['Town', 'Winter Park'], ['Temp', 'Hot'], ['Visits', '2'], ['Stands', 'Estimate sent']], chat: ['Linda: Water came through the kitchen ceiling last night.', 'You: Your claim folder is ready.'] } },
       { key: 'smp-m1', name: 'Mary Collins', topic: 'Water through the kitchen ceiling', town: 'Ponte Vedra', mins: 18, claim: null, sample: 1 },
       { key: 'smp-c2', name: 'Robert Hayes', topic: 'Roof after the storm', town: 'Orlando', mins: 95, claim: 'smp-c2', sample: 1,
         info: { sub: 'Roof after the storm · Orlando', rows: [['Claim', 'Roof after the storm'], ['Insurance', 'Citizens'], ['Town', 'Orlando'], ['Temp', 'Seen'], ['Visits', '3'], ['Stands', 'Inspection Thursday at 10']], chat: ['Robert: A few shingles came off after the storm.', 'You: I will be there Thursday at 10.'] } }
@@ -71,15 +71,15 @@
   var O = null, kind = 'voice', openNote = null;
   function rowsHtml() {
     if (L === null) return '<div class="cs-e">Loading your people&hellip;</div>';
-    if (!L.length) return '<div class="cs-e">No one to call yet. When a homeowner gets a claim binder from you, she shows up here and you can ring her from this button.</div>';
+    if (!L.length) return '<div class="cs-e">No one to call yet. When a homeowner gets a claim folder from you, she shows up here and you can ring her from this button.</div>';
     return L.map(function (p) {
       var nb = !p.claim, sub = [p.topic, p.town].filter(Boolean).join(' · ');
-      var h = '<button type="button" class="cs-r' + (nb ? ' cs-nb' : '') + '" data-csp="' + esc(p.key) + '" aria-label="' + esc((nb ? '' : (kind === 'video' ? 'Video call ' : 'Call ')) + p.name) + '"><span class="cs-a">' + esc(ini(p.name)) + '</span><span class="cs-x"><b>' + (p.sample ? TAG() : '') + esc(p.name) + '</b><small>' + esc(nb ? 'No claim binder yet' + (sub ? ' · ' + sub : '') : (sub || 'Her claim binder')) + '</small></span><span class="cs-t">' + ago(p.mins) + '</span><span class="cs-g">' + svg(kind === 'video' ? VD : PH, 18) + '</span></button>';
-      if (nb && openNote === p.key) h += '<div class="cs-n">Calls ring inside her claim binder, and ' + esc(first(p.name)) + ' doesn\'t have one yet. Open her in Who\'s looking and tap Set appointment. Her claim binder comes with the appointment, then ring her from here.</div>';
+      var h = '<button type="button" class="cs-r' + (nb ? ' cs-nb' : '') + '" data-csp="' + esc(p.key) + '" aria-label="' + esc((nb ? '' : (kind === 'video' ? 'Video call ' : 'Call ')) + p.name) + '"><span class="cs-a">' + esc(ini(p.name)) + '</span><span class="cs-x"><b>' + (p.sample ? TAG() : '') + esc(p.name) + '</b><small>' + esc(nb ? 'No claim folder yet' + (sub ? ' · ' + sub : '') : (sub || 'Her claim folder')) + '</small></span><span class="cs-t">' + ago(p.mins) + '</span><span class="cs-g">' + svg(kind === 'video' ? VD : PH, 18) + '</span></button>';
+      if (nb && openNote === p.key) h += '<div class="cs-n">Calls ring inside her claim folder, and ' + esc(first(p.name)) + ' doesn\'t have one yet. Open her in Who\'s looking and tap Set appointment. Her claim folder comes with the appointment, then ring her from here.</div>';
       return h;
     }).join('');
   }
-  function upHtml() { return '<div class="cs-up">Calls inside the claim binder are part of your system: you ring her, she answers on her phone, no phone number needed.<button type="button" data-go="plans" data-cspro="1">See my price</button></div>'; }
+  function upHtml() { return '<div class="cs-up">Calls inside the claim folder are part of your system: you ring her, she answers on her phone, no phone number needed.<button type="button" data-go="plans" data-cspro="1">See my price</button></div>'; }
   function paint() {
     if (!O) return; var b = O.querySelector('[data-csb]'); if (!b) return;
     var showUp = real() && !pro;
@@ -90,7 +90,7 @@
     if (O) close();
     kind = k === 'video' ? 'video' : 'voice'; openNote = null;
     var o = document.createElement('div'); o.className = 'ssh ctcs'; O = o;
-    o.innerHTML = '<div class="b" role="dialog" aria-label="' + (kind === 'video' ? 'Video call' : 'Call') + '"><i class="g"></i><button class="ssx" aria-label="Close">&times;</button><b class="t">' + svg(kind === 'video' ? VD : PH, 17) + (kind === 'video' ? 'Video call' : 'Call') + '</b><small class="cs-s">Tap a name. It rings her inside her claim binder.</small><button type="button" class="cs-sw" data-cssw="' + (kind === 'video' ? 'voice' : 'video') + '">' + (kind === 'video' ? 'Phone call instead' : 'Video call instead') + '</button><div data-csb></div></div>';
+    o.innerHTML = '<div class="b" role="dialog" aria-label="' + (kind === 'video' ? 'Video call' : 'Call') + '"><i class="g"></i><button class="ssx" aria-label="Close">&times;</button><b class="t">' + svg(kind === 'video' ? VD : PH, 17) + (kind === 'video' ? 'Video call' : 'Call') + '</b><small class="cs-s">Tap a name. It rings her inside her claim folder.</small><button type="button" class="cs-sw" data-cssw="' + (kind === 'video' ? 'voice' : 'video') + '">' + (kind === 'video' ? 'Phone call instead' : 'Video call instead') + '</button><div data-csb></div></div>';
     var app = document.getElementById('app'); (app || document.body).appendChild(o);
     /* the app frame can be nudged sideways by a wide splash video; a sheet always sits square in it */
     function sq() { if (app && app.scrollLeft) app.scrollLeft = 0; } sq();

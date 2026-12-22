@@ -1,4 +1,4 @@
-/* Items 12 + 20 on the adjuster's open claim binder:
+/* Items 12 + 20 on the adjuster's open claim folder:
    Activity (calls, Meets, documents; tap jumps to the chat line), attorney export (download package or 7-day link),
    and Carrier contacts (his list, Call dials from his own cell and logs a private note; shared directory). */
 (function(){

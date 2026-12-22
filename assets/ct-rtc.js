@@ -1,4 +1,4 @@
-/* ClaimTract calls (note 0350): voice and video between a homeowner's claim binder and her adjuster's back office, browser to browser (WebRTC).
+/* ClaimTract calls (note 0350): voice and video between a homeowner's claim folder and her adjuster's back office, browser to browser (WebRTC).
    No phone numbers, no carrier minutes. This file is the call engine and the call screen; each page gives it an adapter that talks to the server's signaling mailbox:
    adapter = { ice(): Promise<[iceServers]>, start(offer, video): Promise<{ok, call}>, answer(call, answer): Promise<{ok}>, sendIce(call, cand), end(call), poll(call, since): Promise<{ok, state, answer, ice, since}> }
    CTRTC.dial(adapter, {name, video, info})            she or he calls

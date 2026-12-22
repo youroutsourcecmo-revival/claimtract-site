@@ -68,10 +68,10 @@
     }
     return h;
   }
-  /* Dec 11 (founder rule): a claim binder is issued only when an appointment is set. One button, Set appointment: it opens the
-     New appointment card on Bookings, prefilled (ct-livetab.js window.ctLiveTab.appt); saving it issues her claim binder. */
+  /* Dec 11 (founder rule): a claim folder is issued only when an appointment is set. One button, Set appointment: it opens the
+     New appointment card on Bookings, prefilled (ct-livetab.js window.ctLiveTab.appt); saving it issues her claim folder. */
   function actions(p) {
-    var bind = p.claim ? '<button type="button" class="on" data-wlclaim-open="' + p.claim + '">Open her claim binder</button>' : '';
+    var bind = p.claim ? '<button type="button" class="on" data-wlclaim-open="' + p.claim + '">Open her claim folder</button>' : '';
     if (p.signed) return bind ? '<div class="wlb">' + bind + '</div>' : '';
     var h = '<div class="wlb">' + (bind || '<button type="button" class="' + (p.inspection ? 'on' : '') + '" data-wlappt="' + p.key + '"' + (p.sample ? ' data-smpok' : '') + '>' + (p.inspection ? 'Change appointment' : 'Set appointment') + '</button>') +
       '<button type="button" class="' + (p.alert ? 'on' : '') + '" data-wlalert="' + p.key + '" aria-pressed="' + p.alert + '">' + (p.alert ? 'Alert on for her' : 'Alert me about her') + '</button>';

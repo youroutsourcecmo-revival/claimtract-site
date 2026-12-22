@@ -1,5 +1,5 @@
-/* ClaimTract calls, back office side (note 0350, Pro). Polls for a homeowner calling from her claim binder, rings with sound and shows Answer / Decline,
-   and gives the Claim binders card a "Call her" button (voice or video). Needs /assets/ct-rtc.js. In-app only: nothing here dials a phone, sends a text or an email.
+/* ClaimTract calls, back office side (note 0350, Pro). Polls for a homeowner calling from her claim folder, rings with sound and shows Answer / Decline,
+   and gives the Claim folders card a "Call her" button (voice or video). Needs /assets/ct-rtc.js. In-app only: nothing here dials a phone, sends a text or an email.
    The call screen shows her claim around the call: her name and town, what it is about, her temperature and visit trail, her photos and recent chat lines,
    and a private notes box for the adjuster (saved to the claim; she never sees it). */
 (function () {
@@ -18,7 +18,7 @@
     };
   }
   function cap(s) { s = String(s || '').toLowerCase(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
-  function info(id) { // the claim facts around the call, from her claim in his Claim binders
+  function info(id) { // the claim facts around the call, from her claim in his Claim folders
     return function () {
       return api('GET', P + id + '.json').then(function (d) {
         if (!d || !d.ok) return {};

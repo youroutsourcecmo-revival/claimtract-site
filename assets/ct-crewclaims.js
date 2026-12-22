@@ -1,4 +1,4 @@
-/* 62b crew seats on the Claim binders card.
+/* 62b crew seats on the Claim folders card.
    Licensee: a crew chip on each claim, "Assign to" in the open claim, and "Join the video" when crew asks him into a signing.
    Crew seat: "Bring in the licensee" in the open claim (a video link on the licensee's calendar). Shows nothing to anyone without crew. */
 (function(){

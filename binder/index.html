@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- The one approved claim binder (Ezekiel Dec 9: "We only have one approved claim binder, and that is the one directly attached to the chat").
-     The homeowner's page: the chat with the adjuster is home, the claim binder pulls down over it. Opened from her chat (/<slug>/card/) once her adjuster takes the claim.
+<!-- The one approved claim folder (Ezekiel Dec 9: "We only have one approved claim folder, and that is the one directly attached to the chat").
+     The homeowner's page: the chat with the adjuster is home, the claim folder pulls down over it. Opened from her chat (/<slug>/card/) once her adjuster takes the claim.
      ?c=sample shows a SAMPLE of it (sales page, sample adjuster page): nothing is sent or saved. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -69,7 +69,7 @@ a.it{min-height:32px;align-items:center;color:#0F766E;font-weight:700;text-decor
 #push{flex:none;width:100%;height:24px;border-radius:0 0 14px 14px;background:#fff;touch-action:none}
 #push i{display:block;width:44px;height:4px;border-radius:2px;background:#8A9794;margin:0 auto}
 .err{padding:30px 20px;text-align:center;font-size:15px}
-/* His ruling, Dec 4: the chat background is black with glass bubbles; the claim binder that comes down stays light. */
+/* His ruling, Dec 4: the chat background is black with glass bubbles; the claim folder that comes down stays light. */
 body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 .hd,.bar,.b,#say{-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
 .hd,.bar{background:rgba(18,20,23,.72);border-color:rgba(255,255,255,.16)}
@@ -393,7 +393,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
     in-app call as the Call button; the flag comes off the address so a reload never calls again. Sample: the Call button's sample note. */
  (function(){var dq=Q.get('dial');if(!dq)return;try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]dial=[^&]*/,'').replace(/^&/,'?')+location.hash)}catch(e){}
   var n=0,t=setInterval(function(){if(++n>60)return clearInterval(t);if(!D||(!SAMPLE&&!window.CTRTC))return;clearInterval(t);dial(dq==='video')},250)})();
- /* Dec 11, sample only: lets the client hand-off viewer (/scratch/handoff/) swap in its own sample homeowner and open or close the binder. A real claim binder never has this. */
+ /* Dec 11, sample only: lets the client hand-off viewer (/scratch/handoff/) swap in its own sample homeowner and open or close the binder. A real claim folder never has this. */
  if(SAMPLE)window.ctBinderSample={data:function(){return {D:SD,S:SS,CL:SCL}},redraw:function(){SCUR=SCL[SCUR]?SCUR:Object.keys(SCL)[0];SD.claim=SCL[SCUR]||SD.claim;drawn='';paintTabs();return load()},open:function(on){show(!!on)}};
  load();setInterval(function(){if(!document.hidden&&!rec)load()},12000);
 })();

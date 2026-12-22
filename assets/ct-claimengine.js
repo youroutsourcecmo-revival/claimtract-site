@@ -50,8 +50,8 @@
   function loadClaim(id, keepTab) { return call('GET', '/api/app/claims/' + id).then(function (j) { if (j.ok) { S.claim = j.claim; S.view = 'claim'; if (!keepTab) S.tab = (j.claim.pages && j.claim.pages.length) ? 'pages' : 'add'; if (S.page != null && !j.claim.pages.some(function (p) { return p.n === S.page; })) S.page = null; } else say(j.error || 'Could not open that claim.', 1); draw(); }); }
 
   function head(title, back) {
-    /* Dec 9: opened from a claim binder, the header names the homeowner (first name) and the claim, and Back returns to the binder */
-    var B = S.binder, t = B ? '<b>' + esc(B.first || 'Claim') + (B.label ? ' &middot; ' + esc(B.label) : '') + '<small style="display:block;font-weight:600;color:var(--mu,#6B6F78)">' + (S.sample ? '<span class="ctsmp">SAMPLE</span>' : '') + 'Content from this claim binder</small></b>' : '<b>' + esc(title) + '</b>';
+    /* Dec 9: opened from a claim folder, the header names the homeowner (first name) and the claim, and Back returns to the binder */
+    var B = S.binder, t = B ? '<b>' + esc(B.first || 'Claim') + (B.label ? ' &middot; ' + esc(B.label) : '') + '<small style="display:block;font-weight:600;color:var(--mu,#6B6F78)">' + (S.sample ? '<span class="ctsmp">SAMPLE</span>' : '') + 'Content from this claim folder</small></b>' : '<b>' + esc(title) + '</b>';
     return '<div class="cxh">' + (back || B ? '<button class="cxx" data-cxback data-smpok aria-label="Back">&#8592;</button>' : '') + t + '<button class="cxx" data-cxclose data-smpok aria-label="Close">&times;</button></div>'; }
   function notes() { return (S.err ? '<div class="cxwarn">' + esc(S.err) + '</div>' : '') + (S.msg ? '<div class="cxok">' + esc(S.msg) + '</div>' : '') + (S.busy ? '<div class="cxc cxm">' + esc(S.busy) + '</div>' : ''); }
 
@@ -253,7 +253,7 @@
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root && root.classList.contains('on') && !S.rec) close(); });
 
-  /* Dec 9 ("No binder, no claim"): the separate card on Home is gone. Content is made from inside each claim binder:
+  /* Dec 9 ("No binder, no claim"): the separate card on Home is gone. Content is made from inside each claim folder:
      every binder carries a gold "Turn this claim into content" button ([data-ctcontent]) that opens this flow for that binder. */
   var SMPC = {
     water: { town: 'Winter Park', notes: ['Water came through the kitchen ceiling overnight from the bathroom above. A brown ring the size of a dinner plate.', 'The supply line under the upstairs vanity let go. The cabinet floor is swollen and the toe kick is soft.', 'The insurance company sent a reservation of rights letter. We asked for the reason in writing.'],
@@ -305,7 +305,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-ctcontent]') : null; if (!b) return; e.preventDefault(); e.stopPropagation();
     var d = b.dataset, B = { id: d.bid, first: d.bfirst, label: d.blabel, town: d.btown, sample: d.bsmp === '1' };
-    /* a real claim binder's own photos and voice notes, when the binder data has them (ct-claimbinders.js) */
+    /* a real claim folder's own photos and voice notes, when the binder data has them (ct-claimbinders.js) */
     try { var one = window.__ctBinderData && window.__ctBinderData(d.bid); if (one) { B.names = one.name || ''; B.photos = (one.photos || []).concat(one.letters || []).map(function (p) { return p.url; }).filter(Boolean); B.notes = (one.voice_notes || []).map(function (v) { return v.text || v.words || ''; }).filter(Boolean); } } catch (x) {}
     fromBinder(B);
   }, true);

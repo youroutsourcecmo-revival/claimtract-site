@@ -1,4 +1,4 @@
-/* "Became an article" on the adjuster's claim binder thread (free/app only; never loaded on the homeowner binder).
+/* "Became an article" on the adjuster's claim folder thread (free/app only; never loaded on the homeowner binder).
    A thread message that led to a child article carries any of: article_id, article_url, article_slug, or article:{id,url,slug,title}.
    The binder renderers (ct-claimbinders.js, ct-mine.js) call CTBecame.attr(m) to stamp data-art-* on the message;
    this file adds a small gold page icon + "Became an article". Tap opens it in the app's own reader (Your website pages),

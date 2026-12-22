@@ -1,4 +1,4 @@
-/* Item 6: office hours form for the adjuster (Pro). A small "Office hours" line under the Claim binders header opens the form.
+/* Item 6: office hours form for the adjuster (Pro). A small "Office hours" line under the Claim folders header opens the form.
    During the hours homeowner messages just notify him; after hours Sophia covers from the claim file. */
 (function(){
   'use strict';

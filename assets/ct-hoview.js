@@ -1,5 +1,5 @@
 /* "See what <name> sees" (Ezekiel, Dec 11: "I just created the binder. I need to see what the homeowner sees.")
-   The adjuster's claim binder sheet has one eye button near the top. It opens the homeowner's own claim binder page
+   The adjuster's claim folder sheet has one eye button near the top. It opens the homeowner's own claim folder page
    (/binder/?c=sample&pv=1) with this person's name, claim, appointment and chat, so the adjuster sees exactly what lands on
    the homeowner's phone. Always a SAMPLE copy: nothing is sent, saved or marked as seen on the homeowner's side.
    Phones: a full-screen sheet with x. Laptop (the app in its phone frame): a second phone frame beside the app, with x.
@@ -53,7 +53,7 @@
     try { localStorage.setItem('ct_hov', JSON.stringify({ first: first, claim: o.claim || '', appt: o.appt || '', adj: o.adj || 'Cedric', adjFull: o.adjFull || '', photo: o.photo || '', msgs: o.msgs || [], at: Date.now() })); } catch (e) {}
     el = document.createElement('div'); el.id = 'hovw'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'What ' + first + ' sees');
     el.innerHTML = '<div class="hovs" data-hovx></div><div class="hovp"><div class="hovh">' + EYE + '<div><b>What ' + esc(first) + ' sees</b><small>' + esc(first) + '’s phone · sample, nothing is sent</small></div><button type="button" class="hovx" data-hovx aria-label="Close">&times;</button></div>' +
-      '<div class="hovb"><iframe title="' + esc(first) + '’s claim binder, as ' + esc(first) + ' sees it" src="/binder/?c=sample&pv=1&t=' + Date.now() + '"></iframe></div></div>';
+      '<div class="hovb"><iframe title="' + esc(first) + '’s claim folder, as ' + esc(first) + ' sees it" src="/binder/?c=sample&pv=1&t=' + Date.now() + '"></iframe></div></div>';
     document.body.appendChild(el);
     el.addEventListener('click', function (e) { if (e.target.closest('[data-hovx]')) { e.preventDefault(); e.stopPropagation(); close(); } });
     addEventListener('resize', place); addEventListener('keydown', onKey);

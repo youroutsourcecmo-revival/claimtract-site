@@ -91,7 +91,7 @@
   var HINT = '<div class="lthint"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 17h-8v11H11V17H3z" fill="#E11D2E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>', HINTD = HINT.replace('lthint', 'lthint dn');
   var AAV = '<img class="ltav" src="/assets/esther-face.png" alt="">';
   function convHtml(c) {
-    var h = '<div class="ltc"><div class="lth"><button class="ltb" data-ltback aria-label="Back">&#8249;</button><span class="lta"' + (c.k ? ' style="background:' + c.k + '"' : '') + '>' + esc((c.name || '?').charAt(0)) + '<i></i></span><div><b>' + esc(c.name) + '</b><small>' + esc([c.town, c.topic].filter(Boolean).join(' · ') || 'On your website now') + (c.sample ? ' · Sample' : '') + '</small></div>' + (c.binder ? '<button class="ltbn" data-ltbinder aria-label="Open ' + esc(String(c.name).split(' ')[0]) + '\'s claim binder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Binder</button>' : '') + (PRO[c.id] && !PRO[c.id].cl ? '<button class="ltb" data-ltpm aria-label="More"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>' : '') + '</div><div class="ltm" id="ltm">';
+    var h = '<div class="ltc"><div class="lth"><button class="ltb" data-ltback aria-label="Back">&#8249;</button><span class="lta"' + (c.k ? ' style="background:' + c.k + '"' : '') + '>' + esc((c.name || '?').charAt(0)) + '<i></i></span><div><b>' + esc(c.name) + '</b><small>' + esc([c.town, c.topic].filter(Boolean).join(' · ') || 'On your website now') + (c.sample ? ' · Sample' : '') + '</small></div>' + (c.binder ? '<button class="ltbn" data-ltbinder aria-label="Open ' + esc(String(c.name).split(' ')[0]) + '\'s claim folder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Binder</button>' : '') + (PRO[c.id] && !PRO[c.id].cl ? '<button class="ltb" data-ltpm aria-label="More"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>' : '') + '</div><div class="ltm" id="ltm">';
     var hint = c.id === marcusId || c.id === ids.p ? (!c.joined ? 'join' : c.photoNew ? 'photo' : c.calHint ? 'cal' : '') : '', lastP = -1; c.msgs.forEach(function (m, mi) { if (m[0] === 'p') lastP = mi; });
     c.msgs.forEach(function (m, mi) {
       if (m[0] === 'n') h += m[2] === 'binder' ? '<button class="ltnote ltnb" data-ltbinder>' + esc(m[1]) + ' &#8250;</button>' : '<div class="ltnote' + (m[2] === 'appt' ? ' ltna' : '') + '">' + esc(m[1]) + '</div>';
@@ -122,7 +122,7 @@
   /* ---------- pick-three scheduling (Ezekiel Dec 19) ----------
      The calendar icon in the Live thread opens a small picker: a week strip, time chips, up to three picks, one Send times.
      The homeowner gets ONE message with those times as buttons; one tap confirms and the appointment is set the usual way
-     (ctApptMade: claim binder issued). Availability here is sample; Google Calendar sync is on the roadmap. */
+     (ctApptMade: claim folder issued). Availability here is sample; Google Calendar sync is on the roadmap. */
   /* ---------- appointment cadence (Ezekiel Dec 19) ----------
      Each adjuster sets their own days, window length and hours in Settings > My appointment windows. His own: Mon to Fri, five 2-hour arrival windows, 8 AM to 6 PM.
      The picker in the Live thread reads it, and the homeowner's wording follows it. Real accounts will save it server side. */
@@ -231,8 +231,8 @@
       if (!r || !r.ok) { toast('Not saved', 'Try again.'); return; }
       a.id = 'a' + Date.now(); APPTS.push(a); APPTS.sort(function (x, y) { return (x.date + x.time) < (y.date + y.time) ? -1 : 1; });
       c.appt = JSON.parse(JSON.stringify(a)); c.qVisit = 1; c.binder = r.id || c.binder; c.draft = '';
-      c.msgs.push(['n', 'Appointment set · ' + a.label, 'appt']); c.msgs.push(['n', 'Claim binder issued to ' + first, 'binder']);
-      toast('Appointment set', first + ' is a prospect now, with a claim binder.'); paint(); arriveLater(3500, 'm'); setTimeout(function () { try { window.ctLiveTab.insurerEmail(+c.id.slice(1)); } catch (e) {} }, 9000);
+      c.msgs.push(['n', 'Appointment set · ' + a.label, 'appt']); c.msgs.push(['n', 'Claim folder issued to ' + first, 'binder']);
+      toast('Appointment set', first + ' is a prospect now, with a claim folder.'); paint(); arriveLater(3500, 'm'); setTimeout(function () { try { window.ctLiveTab.insurerEmail(+c.id.slice(1)); } catch (e) {} }, 9000);
       var bl = slot.label.replace(' ', ', '); try { if (window.ctLiveBooked) window.ctLiveBooked(c.id, first, bl); } catch (e) {} drop(first + ' is booked: ' + bl, 'Tap to see', c.id, 0, 'booked');
     });
   }
@@ -549,13 +549,13 @@
   /* ---------- appointments (Ezekiel Dec 11) ----------
      Set appointment hot-jumps to Bookings, the app's one place for appointments, with a New appointment card prefilled for this person.
      Saving it comes back to this conversation with the "Appointment set" note.
-     THE RULE, everywhere: a claim binder is issued only when an appointment is created. window.ctApptMade(o) is that one path:
+     THE RULE, everywhere: a claim folder is issued only when an appointment is created. window.ctApptMade(o) is that one path:
      it issues the binder and moves the person to Clients. Callers: this chat, the New appointment card on Bookings, and
      Who's looking > Schedule a new business inspection (ct-whos.js).
      Sample: everything acts out locally (the appointment shows in Bookings > Coming up, the person shows in Messages > Clients
-     with a claim binder); nothing is sent to anyone.
+     with a claim folder); nothing is sent to anyone.
      Real: POST /api/app/whos-looking/<key>/inspection {at} (the existing inspection save, found by her live sid) and
-     POST /api/app/claim-binders/take {sid,title} (the existing Assign claim binder call). */
+     POST /api/app/claim-binders/take {sid,title} (the existing Assign claim folder call). */
   var DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function pd(d) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
   function dLbl(d) { var x = pd(d); return x ? DN[x.getDay()] + ', ' + MN[x.getMonth()] + ' ' + x.getDate() : ''; }
@@ -591,7 +591,7 @@
     if (c.sample) { if (window.__ctMsg && window.__ctMsg.openBinder) window.__ctMsg.openBinder(c.binder); return; }
     try { C.go('binders'); } catch (x) {} var id = c.binder; setTimeout(function () { window.dispatchEvent(new CustomEvent('ct-claim-open', { detail: { id: id } })); }, 300);
   }
-  /* the one path: an appointment was created -> claim binder issued, person moves to Clients */
+  /* the one path: an appointment was created -> claim folder issued, person moves to Clients */
   window.ctApptMade = function (o) {
     o = o || {}; var first = String(o.name || 'them').split(' ')[0];
     if (o.sample || !real()) {
@@ -629,14 +629,14 @@
       if (c) {
         c.appt = JSON.parse(JSON.stringify(a)); c.qVisit = 1;
         c.msgs.push(['n', (again ? 'Appointment changed · ' : 'Appointment set · ') + a.label, 'appt']);
-        if (!again) { c.binder = r.id || c.binder; c.msgs.push(['n', 'Claim binder issued to ' + first, 'binder']); }
+        if (!again) { c.binder = r.id || c.binder; c.msgs.push(['n', 'Claim folder issued to ' + first, 'binder']); }
         c.draft = 'You\'re all set: ' + dLbl(a.date) + (a.end && a.end > a.time ? ', between ' + tS(a.time) + ' and ' + tS(a.end) : ' at ' + tLbl(a.time)) + (a.kind === 'video' ? ', on a video call. I\'ll send you the link.' : '. I\'ll come to the house.');
-        toast(again ? 'Appointment changed' : 'Appointment set', again ? 'It\'s updated on your calendar.' : first + ' is in Clients now, with a claim binder.');
+        toast(again ? 'Appointment changed' : 'Appointment set', again ? 'It\'s updated on your calendar.' : first + ' is in Clients now, with a claim folder.');
         var back = fromConv; fromConv = null;
         return backTo(back || c.id);
       }
-      toast('Appointment set', again ? 'It\'s updated on your calendar.' : r.noBinder ? 'It\'s on your calendar.' : first + ' is in Clients now, with a claim binder.');
-      /* from a Messages conversation: back to it, the claim binder open; from Who's looking: back where he was */
+      toast('Appointment set', again ? 'It\'s updated on your calendar.' : r.noBinder ? 'It\'s on your calendar.' : first + ' is in Clients now, with a claim folder.');
+      /* from a Messages conversation: back to it, the claim folder open; from Who's looking: back where he was */
       if (a.msgId && window.__ctMsg && window.__ctMsg.openBinder && (a.sample || !real())) return window.__ctMsg.openBinder(a.msgId);
       if (a.msgId || a.whoKey) { try { C.back(); } catch (x) {} return; }
       if (C.cur && C.cur() === 'book') C.render('book');
@@ -655,11 +655,11 @@
       '<label class="w">Day<input type="date" data-lapf="date" value="' + esc(a.date) + '"></label><label>Arrive from<select data-lapf="time">' + tOpts(a.time) + '</select></label><label>To<select data-lapf="end">' + tOpts(a.end || '') + '</select></label></div>' +
       '<div class="lapk"><button type="button" data-lapk="in_person"' + (a.kind !== 'video' ? ' class="on"' : '') + '>In person</button><button type="button" data-lapk="video"' + (a.kind === 'video' ? ' class="on"' : '') + '>Video call</button></div>' +
       '<button class="lapgo" data-lapsave>' + (again ? 'Save changes' : 'Set appointment') + '</button>' +
-      (again ? '<a class="lapcal" href="' + esc(gcal(a)) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' : '<small class="lapn">Setting it issues ' + esc(f1) + '\'s claim binder and moves ' + esc(f1) + ' to Clients.</small>') + '</div>';
+      (again ? '<a class="lapcal" href="' + esc(gcal(a)) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' : '<small class="lapn">Setting it issues ' + esc(f1) + '\'s claim folder and moves ' + esc(f1) + ' to Clients.</small>') + '</div>';
   }
   function rowsHtml() {
     if (real()) return '';
-    return APPTS.map(function (a) { var x = pd(a.date) || new Date(); return '<div class="ap" data-lapedit="' + esc(a.id) + '"><div class="dt"><small>' + DN[x.getDay()].toUpperCase() + '</small><b>' + x.getDate() + '</b></div><div><b>' + esc(a.name) + '</b><small>' + wLbl(a) + ' · ' + (a.kind === 'video' ? 'Video call' : 'In person') + '</small>' + (a.address && a.kind !== 'video' ? '<small class="lapad">' + esc(a.address) + ' <a href="' + esc(dirU(a.address)) + '" target="_blank" rel="noopener" data-lapdir="1">Directions</a></small>' : '') + '<div class="mini ok">&#10003; Claim binder issued</div></div><span class="lapch">&#8250;</span></div>'; }).join('');
+    return APPTS.map(function (a) { var x = pd(a.date) || new Date(); return '<div class="ap" data-lapedit="' + esc(a.id) + '"><div class="dt"><small>' + DN[x.getDay()].toUpperCase() + '</small><b>' + x.getDate() + '</b></div><div><b>' + esc(a.name) + '</b><small>' + wLbl(a) + ' · ' + (a.kind === 'video' ? 'Video call' : 'In person') + '</small>' + (a.address && a.kind !== 'video' ? '<small class="lapad">' + esc(a.address) + ' <a href="' + esc(dirU(a.address)) + '" target="_blank" rel="noopener" data-lapdir="1">Directions</a></small>' : '') + '<div class="mini ok">&#10003; Claim folder issued</div></div><span class="lapch">&#8250;</span></div>'; }).join('');
   }
   function hookBook() {
     var vb = C.V && C.V.book; if (!vb || vb.__lap) return;

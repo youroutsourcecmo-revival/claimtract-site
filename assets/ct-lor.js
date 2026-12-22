@@ -1,4 +1,4 @@
-/* Items 16, 16b, 30b on the adjuster's open claim binder: letter of representation.
+/* Items 16, 16b, 30b on the adjuster's open claim folder: letter of representation.
    Upload his letter once, Sophia pre-fills from the declarations, finger signature face to face with the story checkbox,
    signed copy locked forever, carrier copy saved as a draft only (nothing is sent). */
 (function(){

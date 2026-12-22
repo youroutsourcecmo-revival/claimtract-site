@@ -1,4 +1,4 @@
-/* Item 56 on the adjuster's open claim binder: record a voice note (Share or Keep private, from the Keep private box),
+/* Item 56 on the adjuster's open claim folder: record a voice note (Share or Keep private, from the Keep private box),
    and play hers once. The play is spent only on a real tap; then only the words remain. */
 (function(){
   'use strict';

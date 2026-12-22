@@ -22,8 +22,8 @@ function genie(o,src,p){var x=o.x,W=o.c.width,H=o.c.height,Hv=H-navH()*o.k,t=tab
 function pour(o,src,rev,ms,done){var t0=null;function f(ts){if(!t0)t0=ts;var p=cl((ts-t0)/ms);genie(o,src,rev?1-p:p);if(p<1)requestAnimationFrame(f);else done()}requestAnimationFrame(f)}
 function pulse(){var t=tabEl();if(!t)return;t.classList.remove('gpul');void t.offsetWidth;t.classList.add('gpul');setTimeout(function(){t.classList.remove('gpul')},1000)}
 var busy=false;
-/* Dec 9 (founder): inside the sample claim binder (the sample page's Claim binder tile) the photoreal intro never plays; cartoon Esther speaks there instead (ct-messages.js) */
-function inBinder(){try{var f=window.frameElement;return !!(f&&f.title==='Claim binder')}catch(e){return false}}
+/* Dec 9 (founder): inside the sample claim folder (the sample page's Claim folder tile) the photoreal intro never plays; cartoon Esther speaks there instead (ct-messages.js) */
+function inBinder(){try{var f=window.frameElement;return !!(f&&f.title==='Claim folder')}catch(e){return false}}
 function intro(){if(busy||seen()||document.getElementById('sgx'))return;if(/[?&]stage=/.test(location.search))return;if(inBinder())return;busy=true;/* Dec 12: plays for every plan (the old free-plan gate never matched once plans changed) */try{sessionStorage.setItem('ct_sx_once','1')}catch(e){}
  /* Dec 11 (founder): Esther's "Welcome to your app" plays in the corner toast (ct-esthertoast.js) instead of Sophia's video.
     At her "Watch this" the benefits wall fills the app, and when she's done it folds away and the Sophia tab pulses. */

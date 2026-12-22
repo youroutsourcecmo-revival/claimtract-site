@@ -18,7 +18,7 @@
    are kept on this phone; for a real account, older ones from Sophia's history (GET /api/app/sofia/history) are added when it answers.
    "Things you flagged" (Sophia noted) sits at the top of that list when there are any.
    The pinned strip is gone from the room. Its features live elsewhere: Pages waiting for your OK and Became an article = Home > Your
-   website (the approval sheet); Your claims = the Claim Engine inside each claim binder. Sophia can still put a "Read and approve"
+   website (the approval sheet); Your claims = the Claim Engine inside each claim folder. Sophia can still put a "Read and approve"
    button in her bubble.
    Only one thing ever fills the room on open: a Seed of inspiration (window.ctSophiaOffice({seed})) opens it with the listening wave and
    Sophia's bubble "Tell me about your experience with this." + the seed. (A question Sophia sent the adjuster, ?office=q&qid=<id>, also
@@ -49,15 +49,15 @@ var PER={
   hello:'Hi, it’s Esther. I run your office. What do you need from me?',
   hello2:'Hi, it’s Esther. Ask me where anything is in your back office, or how to use it.',
   ex:{eyes:'Eyes is your camera. Show Esther a photo from the job.'},
-  rep:{keys:[{t:'On it. Which claim is this for? I’ll put it in that claim binder and remind you before it’s due.'},
-   {t:'Done. It’s in the Palm Ave claim binder, and I’ll keep reminding the desk adjuster until they upload what’s missing.'},
+  rep:{keys:[{t:'On it. Which claim is this for? I’ll put it in that claim folder and remind you before it’s due.'},
+   {t:'Done. It’s in the Palm Ave claim folder, and I’ll keep reminding the desk adjuster until they upload what’s missing.'},
    {t:'This is the sample office, so my answers here are scripted. Your own office answers every message for real.'}],
    speak:{t:'Got it. I’ll add that to today’s list and tell you when it’s done.'},
-   eyes:{t:'Got the photo. Which claim binder should it go in?'}},
+   eyes:{t:'Got the photo. Which claim folder should it go in?'}},
   me:{speak:'Remind me to call the Palm Ave homeowner tomorrow morning.',eyes:['Water stain, Palm Ave',AB+'/assets/claimphotos/ceiling.jpg']},
   th:function(){var now=Date.now();return [{id:'e1',at:now-5*3600e3,title:'Roofer’s photos for Palm Ave',msgs:[
    {r:'me',t:'Make sure the roofer sends the Palm Ave photos.'},
-   {r:'her',t:'Done. I set a reminder for the roofer for 9 tomorrow. It keeps going until the photos are in the claim binder.',sm:1}]}]}},
+   {r:'her',t:'Done. I set a reminder for the roofer for 9 tomorrow. It keeps going until the photos are in the claim folder.',sm:1}]}]}},
  sophia:{n:'Sophia',role:'Your writer',c:'#F5A524',face:AB+'/assets/sophia-face.jpg',bgv:AB+'/assets/sophia/office-bg.mp4',bgp:AB+'/assets/sophia/office-bg.jpg',ph:'Message Sophia',
   hello:'Hi, it’s Sophia. Tell me about a claim and I’ll write it up under your name.'},
  alex:{n:'Alex',role:'ClaimTract support · goes straight to Ezekiel',c:'#60A5FA',face:AB+'/assets/toon/alex-head.jpg',bgv:AB+'/assets/office/alex-bg.mp4?v=3',bgp:AB+'/assets/office/alex-bg.jpg?v=3',pos:'50% 28%',ph:'Message ClaimTract',
@@ -71,7 +71,7 @@ var PER={
    eyes:{t:'Thanks. Screenshots reach Ezekiel soon. For now, tell me what’s on the screen and I’ll send that.'}},
   me:{speak:'The running-late card still shows the sample name, not mine.',eyes:['Screenshot',AB+'/assets/office/alex-shot.jpg']},
   th:function(){var now=Date.now();return [{id:'a1',at:now-30*3600e3,title:'Idea: a dark mode for the binder',msgs:[
-   {r:'me',t:'Idea: a dark mode for the claim binder. I use it at night.'},
+   {r:'me',t:'Idea: a dark mode for the claim folder. I use it at night.'},
    {r:'her',t:'Love it. I sent it to Ezekiel.',sm:1},
    {r:'sys',t:'Sent to Ezekiel'}]}]}}
 };

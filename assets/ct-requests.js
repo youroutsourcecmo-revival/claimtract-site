@@ -1,4 +1,4 @@
-/* Ezeke Dec 13: document requests with due dates, inside the claim binder.
+/* Ezeke Dec 13: document requests with due dates, inside the claim folder.
    From a binder the adjuster asks anyone on that claim for something (the homeowner, the roofer who tarped,
    the restoration company) or sets a reminder for himself. The homeowner sees it in her thread. A contractor
    gets it by text with a link that files the upload in this binder. Reminders come closer together as the

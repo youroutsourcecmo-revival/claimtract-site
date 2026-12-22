@@ -1,6 +1,6 @@
-/* Your paperwork (founder decision Dec 10): everything that belongs to a claim lives in the claim binder, signed paperwork included.
+/* Your paperwork (founder decision Dec 10): everything that belongs to a claim lives in the claim folder, signed paperwork included.
    Settings > Your paperwork: the adjuster's own forms (letter of representation, contract, other), upload / replace / remove.
-   Claim binder > Master > PAPERWORK: each form "Not signed" with "Have Gloria sign", or "Signed Jan 14 ✓" (opens the signed copy).
+   Claim folder > Master > PAPERWORK: each form "Not signed" with "Have Gloria sign", or "Signed Jan 14 ✓" (opens the signed copy).
    Contracts and letters are signed FACE TO FACE only (founder, Dec 11): "Have Gloria sign" opens signing on this phone, nothing else.
    There is no "send it to her binder to sign" path; old "sent" states show as Not signed.
    Real: GET/POST /api/app/paperwork (multipart: name, file), POST /api/app/paperwork/sign.
@@ -46,7 +46,7 @@
   var CHIPS = ['Letter of representation', 'Public adjuster contract', 'Other'];
   function view() {
     var L = list(), h = '';
-    h += '<p class="ppwln">These are your own forms under your license. ClaimTract collects the signature and keeps the signed copy in the claim binder.</p>';
+    h += '<p class="ppwln">These are your own forms under your license. ClaimTract collects the signature and keeps the signed copy in the claim folder.</p>';
     if (closed) h += '<div class="ppwnote">Uploading opens tonight. Anything you add now stays on this phone until then.</div>';
     if (forms === null) h += '<p class="ppwe">Loading your forms...</p>';
     else if (!L.length) h += '<p class="ppwe">No forms yet. Upload your letter of representation first.</p>';
@@ -92,7 +92,7 @@
       busy = false;
       if (j._s === 404 || j._s === 503 || j._s === 405) { closed = true; localForm(file, name, replace); say('Uploading opens tonight', 'Saved on this phone until then.'); return paint(); }
       if (j.ok === false || j._s >= 400) { say('Not uploaded', j.error || 'Try again.'); return paint(); }
-      say(replace ? 'Form replaced' : 'Form saved', 'It shows in every claim binder now.'); load(true);
+      say(replace ? 'Form replaced' : 'Form saved', 'It shows in every claim folder now.'); load(true);
     }, function () { busy = false; localForm(file, name, replace); say('No connection', 'Saved on this phone. It uploads when you are back online.'); paint(); });
   }
   function remove(f) {
@@ -105,7 +105,7 @@
     }, function () { say('No connection', 'Try again when you are back online.'); });
   }
 
-  /* ===== claim binder: PAPERWORK section ===== */
+  /* ===== claim folder: PAPERWORK section ===== */
   function key(claimId) { return String(claimId); }
   function stateOf(claimId, f, presigned) {
     var s = ST[key(claimId)] && ST[key(claimId)][f.id]; if (s) return s;
@@ -169,7 +169,7 @@
     if (!s) { var pre = PRE[key(c)]; s = stateOf(c, f, pre) || {}; s.signer = s.signer || FULL[key(c)] || fn; }
     if (s.url && !s.png) { try { window.open(s.url, '_blank', 'noopener'); } catch (_) {} return; }
     overlay('ppwf', '<div class="ppwfh"><button type="button" class="ppwxb" data-ppwx="1" aria-label="Close">&times;</button><div><b>Signed copy</b><small>' + esc(f.name) + ' · ' + esc(s.at || '') + '</small></div></div>' +
-      '<div class="ppwfb"><div class="ppwpages">' + pagesHtml(f, s) + '</div><p class="ppwln">This copy is locked in the claim binder. ' + esc(fn) + ' has the same copy.</p></div>' +
+      '<div class="ppwfb"><div class="ppwpages">' + pagesHtml(f, s) + '</div><p class="ppwln">This copy is locked in the claim folder. ' + esc(fn) + ' has the same copy.</p></div>' +
       '<div class="ppwff"><button type="button" class="cta ppwgo" data-ppwx="1">Done</button></div>');
   }
   var PRE = {}, FULL = {};
@@ -187,14 +187,14 @@
     if (!nm) { say('Add the name', 'Type the homeowner\'s full name above the signature.'); return; }
     if (!d._ink) { say('Sign first', fn + ' signs in the box with a finger.'); return; }
     var png = d._png(), at = day(), s = { at: at, png: png, signer: nm, mode: 'in_person', fresh: 1 };
-    if (sample(c)) { setState(c, fid, s); close(); say('Signed', 'The signed copy is in ' + fn + '\'s claim binder.'); return paint(); }
+    if (sample(c)) { setState(c, fid, s); close(); say('Signed', 'The signed copy is in ' + fn + '\'s claim folder.'); return paint(); }
     btn.disabled = true; btn.textContent = 'Signing...';
     var body = { form_id: fid, claim_id: String(c).replace(/^r:/, ''), signer_name: nm, signature_png: png, mode: 'in_person' };
     var fail = function () { s.local = 1; setState(c, fid, s); stash(body); close(); say('Saved on this phone', 'It files to the binder when the office opens it tonight.'); paint(); };
     post('/api/app/paperwork/sign', body).then(function (j) {
       if (j._s >= 400 || j.ok === false) return fail();
       if (j.signed_url) s.url = j.signed_url; if (j.signed_at) s.at = day(j.signed_at);
-      setState(c, fid, s); close(); say('Signed and filed', 'The signed copy is in ' + fn + '\'s claim binder.'); paint();
+      setState(c, fid, s); close(); say('Signed and filed', 'The signed copy is in ' + fn + '\'s claim folder.'); paint();
     }, fail);
   }
   /* signatures kept on this phone file themselves once the office opens */
