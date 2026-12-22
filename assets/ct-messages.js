@@ -879,6 +879,7 @@
   function ccSeen(t, g) { if (!t || !CCFE[g]) return; ccTr(t, g); ccEvt(t, CCFE[g]); }
   function ccH(t) { var h = 0, k = String(t.id); for (var i = 0; i < k.length; i++) h += k.charCodeAt(i) * (i + 5); return h; }
   function ccTapped(t, f) { var h = ccH(t), o = []; CUES.forEach(function (c, j) { if (c <= f && (((h >> j) & 1) || j === 0)) o.push(CCCON[j]); }); return o; }
+  function ccIsOpen(t) { try { return C.cur() === 'thread' && open === t.id; } catch (e) { return false; } }
   function ccTalk() { return (list || []).filter(function (t) { return t._tk; }); }
   function ccAgo(at) { var s = Math.floor((Date.now() - at) / 1000); return s < 10 ? 'now' : s < 60 ? Math.floor(s / 10) * 10 + 's' : Math.floor(s / 60) + 'm'; }
   function ccPing(t, title, txt) {
@@ -923,7 +924,7 @@
     h += '<p class="ccl">Talking to you now</p>';
     if (!tk.length) h += '<p class="cce">' + (CCDUTY ? 'Nobody yet. The next visitor who starts typing opens here, and you are in the conversation.' : 'You are off duty. Esther handles every visitor. Turn on duty and a visitor who starts typing opens here, live with you.') + '</p>';
     else h += tk.map(function (t) {
-      var tp = ccTapped(t, 1), tr = (t._tr && t._tr.length ? t._tr : [CCTR.read]), chips = tp.slice(0, 3).map(function (c) { return '<i>' + esc(c) + '</i>'; }).join('') + (tp.length > 3 ? '<i>+' + (tp.length - 3) + '</i>' : '');
+      var tp = ccTapped(t, 1), tr = (t._tr && t._tr.length ? t._tr : [CCTR.read]), chips = tp.slice(0, 2).map(function (c) { return '<i>' + esc(c) + '</i>'; }).join('') + (tp.length > 2 ? '<i>+' + (tp.length - 2) + '</i>' : '');
       return '<div class="cck" data-cctake="' + esc(t.id) + '" role="button" tabindex="0" aria-label="Back to the conversation with ' + esc(t.name) + '"><span class="ccb">' + vbar(t, true) + '</span><span class="cca">' + esc(ini(t.name)) + '</span><div class="ccr"><span class="cct"><b>' + esc(t.name) + '</b><em>With you</em></span><span class="ccd">' + esc(t.city || '') + ' \u00B7 ' + esc(tr[tr.length - 1]) + '</span><span class="ccp">' + (chips || '<i>No concern yet</i>') + '</span></div><span class="cckb" aria-hidden="true">&rsaquo;</span></div>';
     }).join('');
     h += '<p class="ccl">Happening now</p>';
@@ -932,7 +933,7 @@
   }
   function ccPaint() { try { if (!ccOn()) return; var els = document.querySelectorAll('[data-cc]'); if (!els.length) return; var h = ccHtml(); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; els[i].__sig = h; els[i].innerHTML = h; } } catch (e) {} }
   function ccDuty(on) {
-    CCDUTY = !!on; if (!CCDUTY) { ccTalk().forEach(function (t) { if (t.id !== open) ccRelease(t); }); }
+    CCDUTY = !!on; if (!CCDUTY) { ccTalk().forEach(function (t) { if (!ccIsOpen(t)) ccRelease(t); }); }
     ccEvt({ name: 'You', id: '' }, CCDUTY ? 'are on duty' : 'are off duty'); CCEV[0].tx = CCDUTY ? 'You are on duty' : 'You are off duty';
     try { bPaint(); } catch (e) {} ccPaint(); refresh();
   }
@@ -957,7 +958,7 @@
     if (!ccTick.c || now > ccTick.c) { ccTick.c = now + 4000 + Math.random() * 5000; var w = list.filter(function (t) { var g = stg(t); return t._cr && !t._gone && (g === 'read' || g === 'pa') && t.id !== open; }), t = w.length ? crPick(w) : null;
       if (t && stg(t) === 'read') { var tp = ccTapped(t, prog(t)); if (tp.length) { var c = crPick(tp); ccEvt(t, 'tapped ' + c); ccPing(t, String(t.name).split(' ')[0] + ' tapped ' + c, 'Watching your video now.'); } } }
     if (!ccTick.k || now > ccTick.k) { ccTick.k = now + 30000 + Math.random() * 20000; var p = list.filter(function (t) { return !t._gone && (t._tk || isPros(t)) && t.kind === 'lead' && t.id !== open; }), q2 = p.length ? crPick(p) : null; if (q2) { ccEvt(q2, 'tapped Call'); ccPing(q2, String(q2.name).split(' ')[0] + ' tapped Call', 'They want to talk by phone.'); } }
-    if (!CCDUTY) ccTalk().forEach(function (t) { if (t.id !== open) ccRelease(t); });
+    if (!CCDUTY) ccTalk().forEach(function (t) { if (!ccIsOpen(t)) ccRelease(t); });
   }, 1000);
   function ccTick() {}
   setInterval(function () { if (!pdn) ccPaint(); }, 1500);
