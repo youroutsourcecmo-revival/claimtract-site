@@ -309,7 +309,7 @@ function openWatch(mode){if(!mode&&phoneWrap())return;var old=$('.cth-wp');if(ol
    estherStandIn: the running-late card's frame keeps her picture as the play button, and a stand-in with the video's events (play, pause,
    timeupdate, ended, error) lets the card's checklist, share icons and adjuster chain run exactly as they did with the cartoon video.
    Thank-you card: the same stand-in plays Esther's thank-you; her share closer is heard once, at the very end of the adjuster chain (one of everything). */
-function ldToast(){try{if(window.ctEstherToast||document.getElementById('cetst-js'))return;var s=document.createElement('script');s.id='cetst-js';s.src='/assets/ct-esthertoast.js?v=3';(document.head||document.documentElement).appendChild(s)}catch(e){}}
+function ldToast(){try{if(window.ctEstherToast||document.getElementById('cetst-js'))return;var s=document.createElement('script');s.id='cetst-js';s.src='/assets/ct-esthertoast.js?v=4';(document.head||document.documentElement).appendChild(s)}catch(e){}}
 function tsp(key,fb){var T=window.ctEstherToast;return (T&&T.lookup(key))||fb}
 function estherStandIn(av,key,fb){ldToast();var s=document.createElement('span'),pb=av.querySelector('.cth-avp'),te=null,au=null,last=0,dur=NaN,ended=false,
   fire=function(n){try{s.dispatchEvent(new Event(n))}catch(e){}},lbl=function(){if(!pb)return;var on=au&&!au.paused;pb.classList.toggle('on',!!au);pb.querySelector('span').innerHTML=on?'Esther is talking &middot; tap to pause':au?'&#9654; Tap to keep listening':'&#9654; Hear from Esther'};

@@ -279,10 +279,10 @@
     '.cetst:has(.mg){overflow:visible}' +
     '.w.mg{overflow:visible;align-items:stretch;gap:6px;padding:8px 2px 8px 12px;border-radius:18px;background:#14161A;border:1px solid rgba(255,255,255,.14)}' +
     '.mg .bd{display:flex;flex-direction:column;min-width:0;flex:1;padding-top:2px}' +
-    '.mg .tx{margin-top:3px;max-height:176px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.45) transparent;color-scheme:dark;font-weight:500;font-size:15px;line-height:1.42;color:#fff;overflow-wrap:break-word;padding-right:2px}' +
+    '.mg .tx{margin-top:3px;max-height:106px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.45) transparent;color-scheme:dark;font-weight:400;font-size:15px;line-height:1.42;color:#fff;overflow-wrap:break-word;padding-right:2px}' +
     '.mg .bt{justify-content:flex-start;gap:2px;padding-top:0}' +
     '.mg button{width:44px;height:44px;border-radius:0;background:none;color:#fff}.mg button:hover{background:none}.mg button svg{width:22px;height:22px}.mg button.x svg{width:24px;height:24px}' +
-    '.co{position:relative;flex:none;width:76px;align-self:flex-end;margin-bottom:-8px;margin-top:-30px;pointer-events:none}.co canvas{display:block;width:76px;height:108px;border-radius:0;background:transparent}.co video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}';
+    '.co{position:relative;flex:none;width:76px;align-self:flex-end;margin-bottom:-8px;margin-top:-30px;pointer-events:none}.co img.st{position:absolute;left:0;top:0;width:76px;height:108px;display:block}.co canvas{display:block;position:relative;width:76px;height:108px;border-radius:0;background:transparent}.co video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}';
 
   /* Esther in the corner: two silent green-screen clips (arms folded = idle, mouth moving = talk), keyed live on a small canvas.
      The clips drift sideways, so each frame is shifted back by a measured per-frame offset (CT_ID / CT_TK: her head's x every 1/8 s, in source px)
@@ -295,7 +295,7 @@
   var CW = 190, CH = 270, CX0 = 440, HEAD = 6;   /* the crop in the 864x480 source: 240 wide centred on x=440, top 330 rows (waist up), 8 px of head room */
   function Corner(host, o, RMo) {
     var cv = document.createElement('canvas'), W = 152, H = 216; cv.width = W; cv.height = H; cv.setAttribute('aria-hidden', 'true');
-    host.appendChild(cv);
+    var st = document.createElement('img'); st.className = 'st'; st.alt = ''; st.src = o.still || '/assets/toon/esther-corner/esther-still.png?v=1'; host.appendChild(st); host.appendChild(cv); var shown = false;
     var cx = cv.getContext('2d'), tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H;
     var tx = tmp.getContext('2d', { willReadFrequently: true }), key = document.createElement('canvas'); key.width = W; key.height = H;
     var kx = key.getContext('2d');
@@ -339,7 +339,7 @@
       if (ok) {
         cx.clearRect(0, 0, W, H); cx.globalAlpha = 1;
         var a = 1; if (inc && inc.readyState >= 2) { a = Math.min(1, (performance.now() - incAt) / fadeMs); }
-        if (frame(main, kind)) cx.drawImage(key, 0, 0);
+        if (frame(main, kind)) { cx.drawImage(key, 0, 0); if (!shown) { shown = true; try { st.remove(); } catch (e) {} } }
         if (inc && inc.readyState >= 2 && a > 0) { if (frame(inc, incKind)) { cx.globalAlpha = a; cx.drawImage(key, 0, 0); cx.globalAlpha = 1; } }
         if (inc && a >= 1) { try { main.pause(); } catch (e) {} main = inc; kind = incKind; inc = null; }
       }

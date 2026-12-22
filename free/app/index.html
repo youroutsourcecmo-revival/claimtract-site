@@ -726,7 +726,7 @@ function eeatPlay(k){var x=EEAT.filter(function(y){return y[0]===k})[0],f=EEAT_F
   var dur=0,t0=Date.now();if(k==='t'){var m=new Audio();m.preload='metadata';m.onloadedmetadata=function(){dur=m.duration||0};m.src=vo}
   function go(){var h=window.ctToonEsther({clips:clips,voice:vo,side:'right',label:x[2],onEnd:function(){if(window.__eeatH===h)window.__eeatH=null;
     if(k==='t'&&(!dur||(Date.now()-t0)/1000>=dur-1.5))eeatCard(x,'<p>Want to go deeper? It all comes from Ezekiel Guichard\'s book, written from seventeen years as a Florida public adjuster.</p>',eeatBookBtn())}});window.__eeatH=h}
-  if(window.ctToonEsther)go();else{var sc=document.createElement('script');sc.src='/assets/ct-toonesther.js?v=af421e55';sc.onload=go;document.head.appendChild(sc)}})}
+  if(window.ctToonEsther)go();else{var sc=document.createElement('script');sc.src='/assets/ct-toonesther.js?v=6b9df044';sc.onload=go;document.head.appendChild(sc)}})}
 function eeatOpen(k){var x=EEAT.filter(function(y){return y[0]===k})[0];if(!x)return;try{if(typeof track==='function')track('eeat_tap',{k:k})}catch(_){}
  if(tog.xp)return eeatPlay(k);
  var o=eeatCard(x,'<p>'+EEAT_W[k]+'</p>','<button class="go" data-eeap="1">&#9654; Play anyway</button>'+(k==='t'?eeatBookBtn('ghost'):''));o.__k=k}
@@ -1282,7 +1282,7 @@ document.addEventListener('click',function(e){var h=e.target.closest&&e.target.c
  function tyToast(txt,fn,title){return new Promise(function(done){var O=null;try{O=window.top.ctOther}catch(_){}
   if(O&&O.deliver&&O.deliver({text:txt,title:title||'A message from '+fn})){setTimeout(done,500);return}
   var show=function(){try{window.ctEstherToast.play({msg:txt,title:title||'A message from '+fn})}catch(_){}setTimeout(done,300)};
-  if(window.ctEstherToast)show();else{var sc=document.createElement('script');sc.src='/assets/ct-esthertoast.js';sc.onload=show;sc.onerror=function(){done()};document.head.appendChild(sc)}})}
+  if(window.ctEstherToast)show();else{var sc=document.createElement('script');sc.src='/assets/ct-esthertoast.js?v=2a7b67b0';sc.onload=show;sc.onerror=function(){done()};document.head.appendChild(sc)}})}
  function tapEsther(k,to,fn){var T={late:fn+' is running a few minutes late and is on the way. Thank you for your patience.',remind:fn+' will see you tomorrow for the inspection. Please have your policy, your insurer letters and your damage photos ready.',check:fn+' is checking in on your claim. Is there anything new from your insurance company? You can send letters and questions right here in your claim folder.',ref:fn+' was glad to help with your claim.'};
   return 'Hi '+(to||'there')+', this is Esther, '+fn+'\u2019s chief of staff. '+(T[k]||T.late)+' And please share this with every homeowner you know. '+fn+' may be able to help them find money owed to them that they don\u2019t even know about.'}
  var TAPT={late:'Running late',remind:'Inspection reminder',check:'Checking in',ref:'Thank you'};
@@ -2662,7 +2662,7 @@ boot();
  var tm=null;document.addEventListener('scroll',function(){b.classList.add('hid');clearTimeout(tm);tm=setTimeout(function(){b.classList.remove('hid')},700)},true);
  setInterval(paint,1500)})();</script>
 <style>.xpr{width:100%;display:flex;align-items:center;gap:10px;border:1px solid rgba(127,127,127,.25);border-radius:12px;background:transparent;color:inherit;font:600 13px Inter,system-ui,sans-serif;padding:11px 12px;margin:0 0 10px;cursor:pointer;text-align:left}.xpr i{flex:none;width:34px;height:20px;border-radius:99px;background:#555;position:relative;transition:background .2s}.xpr i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}.xpr.on i{background:#F5A524}.xpr.on i::after{transform:translateX(14px)}.xpr b{font-weight:800}</style><!-- CT-XP-FAB -->
-<script src="/assets/ct-esther-clip.js?v=140bf83b" defer></script><script src="/assets/ct-otherside.js?v=c6ff5bdd" defer></script>
+<script src="/assets/ct-esther-clip.js?v=c69d39f6" defer></script><script src="/assets/ct-otherside.js?v=c6ff5bdd" defer></script>
 <script src="/assets/ct-wall.js?v=dd319b13" defer></script><script src="/assets/ct-genie.js?v=2005144e" defer></script><!-- CT-GENIE -->
 <script src="/assets/ct-laptop-gate.js?v=2ae4f508" defer></script><!-- 2225 free app is phone-only -->
 <script src="/assets/ct-crew.js?v=3afbbf96" defer></script><!-- 2030 Pro team logins -->
