@@ -169,7 +169,7 @@
   /* Watch how it works: the sheet steps aside, the existing marketing code video opens (same opener as Marketing codes), and closing it lands on Home */
   document.addEventListener('click',function(e){var w=e.target.closest&&e.target.closest('.pdsh .pdwatch');if(!w)return;var o=w.closest('.pdsh');if(o&&o.__cl)o.__cl()},true);
   window.ctClaimsSheet=function(){ctCountSheet('What is a claim?','A claim is a homeowner who said yes and became your client. Each one adds to your websites and your doors.')};
-  window.ctSitesSheet=function(){ctCountSheet('What is a website?','A website is a page a homeowner can find you on. You start with a set of pages, and every claim you work adds more.')};
+  window.ctSitesSheet=function(){ctCountSheet('What is a website?','A website here is really a blog post dressed up like a website. Each one is designed to attract one specific search term, one that is being searched on Google right now and has been searched historically. Once Google indexes it and recognizes you have the answer, the next time someone in your area searches that term, your website is served in the list as an option, right next to the plumber, the roofer and the attorney. Wouldn\'t you want to be on that list?')};
   /* the strip and the per-code settings, under the Pieces out graph */
   function pdBox(el,show){var b=el.querySelector('[data-pd]');if(!show){if(b)b.remove();return}
     if(!b){b=document.createElement('div');b.className='pd';b.setAttribute('data-pd','1');var a=el.querySelector('.ctsl');if(!a)return;a.parentNode.insertBefore(b,a)}pdPaint(b)}
