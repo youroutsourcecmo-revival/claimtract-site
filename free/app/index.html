@@ -366,6 +366,7 @@ svg{display:block}
 .tkhome{position:relative;flex:none;margin:22px 16px 0;min-height:52px;padding:10px 18px;text-align:center;line-height:1.25;box-sizing:border-box;border-radius:14px;background:#F5A524;color:#111;font:700 14px Inter;display:flex;align-items:center;justify-content:center;text-decoration:none;z-index:4;animation:tkup .45s ease-out}
 .tkst{display:flex;gap:10px;padding:11px;border-bottom:1px solid var(--ln);align-items:flex-start}.tkst:last-child{border-bottom:0}
 .tkst i{width:24px;height:24px;border-radius:12px;background:#F5A524;color:#111;font:700 12px Inter;display:flex;align-items:center;justify-content:center;flex:none;font-style:normal}
+.tkprint{display:flex;align-items:center;gap:8px;min-height:44px;margin:2px 0 0;padding:0;border:0;background:none;color:#F5A524;font:700 14px Inter,system-ui;cursor:pointer}.tkprint svg{flex:none}.tkpm{display:block;font-size:13px!important}.tkpm:empty{display:none}
 .tkst b{display:block;font-size:12.5px}.tkst small{font-size:11px;color:#A9AEB7;line-height:1.45}
 #sfs{position:absolute;right:2px;bottom:8px;height:320px;z-index:81;opacity:0;transition:opacity .25s;pointer-events:none}#sfs.on{opacity:1}#sfs canvas{display:block;height:320px;width:auto}#sfs .sx{position:absolute;top:2px;right:2px;pointer-events:auto;display:none;gap:4px}#sfs.on .sx{display:flex}#sfs .sx button{border:0;border-radius:99px;background:rgba(17,17,17,.82);color:#fff;font:700 10px Inter,system-ui;padding:5px 8px;cursor:pointer}
 #ezs{position:absolute;right:4px;bottom:6px;height:300px;z-index:80;pointer-events:none;opacity:0;transition:opacity .25s}#ezs.on{opacity:1}#ezs canvas{display:block;height:300px;width:auto}
@@ -2491,14 +2492,50 @@ function ctQrCards(D){var q=null;try{q=qrcode(0,'M');q.addData(D.url);q.make()}c
   var pa=av.play();if(pa&&pa.catch)pa.catch(function(){av.muted=true;av.play().catch(function(){})})}
  window.ctDoorLesson=open;try{if(typeof hbResolve==='function')hbResolve(TK_HB)}catch(e){}
  var _q=V.qr;V.qr=function(){var h=_q.apply(this,arguments),btn='<button class="ghost" data-go="doors" style="margin-top:10px;background:#F5A524;color:#111;border:0;padding:13px;font-size:13px">'+I('house',14)+'Marketing codes: put this code on every door &rarr;</button>',i=h.lastIndexOf('</div>');if(h.indexOf('<!--TKSLOT-->')>=0)return h.replace('<!--TKSLOT-->',btn.replace('margin-top:10px','margin-top:6px'));return i<0?h+btn:h.slice(0,i)+btn+h.slice(i)};
- V.tkhow=function(){var done=function(){var h=document.querySelector('.tkh');if(h)h.classList.add('done')};
+
+ /* Print button (Dec 22): builds the print-ready 3 x 3 in sticky-note PDF in the browser (same note art, own name, own QR), then opens the share sheet (phones) or a mail draft (desktop). */
+ var TKPDF={};
+ function tkFirst(){return (typeof R!=='undefined'&&R&&ME&&typeof firstN==='function')?firstN():'Cedric'}
+ function tkPdf(){var url=tkUrl(),fn=tkFirst(),key=url+'|'+fn;if(TKPDF.k===key&&TKPDF.p)return TKPDF.p;
+  var p=new Promise(function(ok,no){try{var N=900,c=document.createElement('canvas');c.width=c.height=N;var x=c.getContext('2d'),b='#1d3fa8',HF='"Segoe Print","Bradley Hand","Comic Sans MS",cursive';
+   x.fillStyle='#FFE873';x.fillRect(0,0,N,N);x.textBaseline='alphabetic';
+   function T(t,X,Y,f){x.font=f;x.fillStyle=b;x.textAlign='left';x.fillText(t,X,Y)}
+   function W(t,Y,lh,f){x.font=f;var ws=t.split(' '),l='';ws.forEach(function(w){var t2=l?l+' '+w:w;if(x.measureText(t2).width>720&&l){T(l,90,Y,f);l=w;Y+=lh}else l=t2});T(l,90,Y,f);return Y}
+   var y=W('Sorry I missed you.',150,64,'700 66px '+HF);y=W('I came by about an imperative matter of financial importance to the owner of this home.',y+82,52,'500 40px '+HF);
+   y=W("I'll try again tomorrow or scan here for more information.",y+82,52,'500 40px '+HF);T('\u2014 '+fn,90,y+80,'700 44px '+HF);
+   var q=qrcode(0,'M');q.addData(url);q.make();var n=q.getModuleCount(),m=Math.floor(250/n),sz=m*n,X0=N-90-sz,Y0=N-90-sz;
+   x.fillStyle='#FFE873';x.fillRect(X0-m*4,Y0-m*4,sz+m*8,sz+m*8);x.fillStyle=b;for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(X0+k*m,Y0+r*m,m,m);
+   c.toBlob(function(bl){if(!bl)return no('blob');var fr=new FileReader();fr.onload=function(){var jpg=new Uint8Array(fr.result),en=new TextEncoder(),parts=[],off=0,xr=[];
+    function add(u){parts.push(u);off+=u.length}function S(t){add(en.encode(t))}
+    S('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    function obj(i,body,stream){xr[i]=off;S(i+' 0 obj\n'+body);if(stream){add(stream);S('\nendstream')}S('\nendobj\n')}
+    var cs='q 216 0 0 216 0 0 cm /Im0 Do Q';
+    obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+    obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 216 216]/TrimBox[0 0 216 216]/CropBox[0 0 216 216]/Resources<</XObject<</Im0 5 0 R>>>>/Contents 4 0 R>>');
+    obj(4,'<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream');
+    obj(5,'<</Type/XObject/Subtype/Image/Width '+N+'/Height '+N+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>\nstream\n',jpg);
+    obj(6,'<</Title(Sticky note 3 x 3 in)/Producer(ClaimTract)>>');
+    var xo=off;S('xref\n0 7\n0000000000 65535 f \n');for(var i=1;i<=6;i++)S(('0000000000'+xr[i]).slice(-10)+' 00000 n \n');
+    S('trailer\n<</Size 7/Root 1 0 R/Info 6 0 R>>\nstartxref\n'+xo+'\n%%EOF\n');
+    ok(new Blob(parts,{type:'application/pdf'}))};fr.readAsArrayBuffer(bl)},'image/jpeg',1)}catch(e){no(e)}});
+  TKPDF={k:key,p:p};p.catch(function(){TKPDF={}});return p}
+ function tkMail(){var u=tkUrl(),fn=tkFirst();return 'mailto:?subject='+encodeURIComponent('Print order: 3x3 sticky notes')+'&body='+encodeURIComponent('Hello,\n\nPlease print sticky notes from the attached print-ready PDF.\n\nSize: 3 x 3 inches (the file is already that size)\nStock: sticky-note (Post-it) stock\nPrint: one side, full colour. Please keep the QR code sharp and scannable.\n\nQuantity: ____\n\nSend the proof and the price to this email address, and tell me how to pay.\n\nIf the PDF is not attached, the card says:\nSorry I missed you.\nI came by about an imperative matter of financial importance to the owner of this home.\nI\'ll try again tomorrow or scan here for more information.\n- '+fn+'\nQR code opens: '+u+'\n\nThank you,\n'+fn)}
+ window.ctTicketMailUrl=tkMail;window.ctTicketPdf=tkPdf;
+ document.addEventListener('click',function(e){var b=e.target.closest('.tkprint');if(!b)return;e.preventDefault();e.stopPropagation();var msg=b.parentNode.querySelector('.tkpm');
+  function say(t){if(msg)msg.textContent=t}
+  var fname='sticky-note-3x3-print-ready.pdf';
+  tkPdf().then(function(bl){var f=null;try{f=new File([bl],fname,{type:'application/pdf'})}catch(x){}
+   if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){return navigator.share({files:[f],title:'Print order: 3x3 sticky notes',text:'Print-ready 3 x 3 in sticky notes. Quantity: ____'}).then(function(){say('Pick your email app, add the printer, send.')},function(er){if(er&&er.name==='AbortError')return;throw er})}
+   var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname;document.body.appendChild(a);a.click();a.remove();
+   say('The file is in your downloads. Attach it to the email that just opened.');setTimeout(function(){location.href=tkMail()},400)}).catch(function(){say('Could not make the file. Try again.');try{location.href=tkMail()}catch(x){}})},true);
+ V.tkhow=function(){setTimeout(function(){try{tkPdf()}catch(e){}},600);var done=function(){var h=document.querySelector('.tkh');if(h)h.classList.add('done')};
   /* Esther's marketing code story plays here, after the motion lesson (Ezekiel 11/29). The old HumanBot explainer and the auto slide-away are off. */
   setTimeout(function(){var v=document.querySelector('.tkh .tkev');if(!v)return;v.muted=false;var pp=v.play();if(pp&&pp.catch)pp.catch(function(){v.muted=true;v.play().catch(function(){});var t=document.querySelector('.tkh .tkeu');if(t)t.style.display='flex'})},350);
   var fn=(typeof R!=='undefined'&&R&&ME&&typeof firstN==='function')?firstN():'Cedric',qr=tkQr().replace('fill="#000"','fill="#1d3fa8"').replace('fill="#fff"','fill="#FFE873"');
   return '<div class="tkh"><button class="tkhx" data-back aria-label="Close">&#215;</button>'+
   '<div class="tkn"><b>Sorry I missed you.</b><span>I came by about an imperative matter of financial importance to the owner of this home.</span><span>I\'ll try again tomorrow or scan here for more information.</span><em>&mdash; '+hx(fn)+'</em><div class="tknq">'+qr+'</div></div>'+'<a class="tkhome" target="_blank" rel="noopener" href="'+hx(((typeof R!=='undefined'&&R&&ME&&pageUrl())||'https://claimtract.com/cedric-moore/')+'?watch=video&s=share')+'">See what they see when they scan &rarr;</a>'+
   '<div class="tksh"><i class="tkgrab"></i><h2>How to use this</h2><div class="tkew"><video class="tkev" src="/assets/toon/esther-doors-v6-sp.mp4" poster="/assets/toon/esther-doors.jpg?v=2" playsinline controls preload="auto"></video><button class="tkeu" onclick="var v=this.previousElementSibling;v.muted=false;v.currentTime=0;v.play();this.style.display=\'none\'">&#128266; Tap to hear Esther</button></div><div class="card">'+
-  [['Print','Take your QR code to a printer and get it printed on sticky-note stock.'],['Distribute','Pick a neighborhood. Stick one on each front door and walk away.'],['Wait for the phone',''],['Repeat','']].map(function(r,i){return '<div class="tkst"><i>'+(i+1)+'</i><div><b>'+r[0]+'</b>'+(r[1]?'<small>'+r[1]+'</small>':'')+'</div></div>'}).join('')+'</div></div></div>'};
+  [['Print','PRINTBTN'],['Distribute','Pick a neighborhood. Stick one on each front door and walk away.'],['Wait for the phone',''],['Repeat','']].map(function(r,i){return '<div class="tkst"><i>'+(i+1)+'</i><div><b>'+r[0]+'</b>'+(r[1]==='PRINTBTN'?'<small>Get it printed on sticky-note stock.</small><button class="tkprint">'+I('print',18)+'Print</button><small class="tkpm" aria-live="polite"></small>':r[1]?'<small>'+r[1]+'</small>':'')+'</div></div>'}).join('')+'</div></div></div>'};
  V.cards=function(){var base=(typeof R!=='undefined'&&R&&ME&&pageUrl())?pageUrl():'https://claimtract.com/cedric-moore/',q=base.indexOf('?')<0?'?':'&',b64=function(t){return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
   var C=[['clock','Running late','Your own words, your face, and a share rail.',q+'m=late&to=Mary&t='+b64('Running about 15 minutes behind. See you shortly.'),'late'],
    ['user','Thanks for meeting','Goes after the visit. Asks her to share you with people she cares about.',q+'m=thanks&to=Mary&t='+b64('Thanks for having me out today, Mary. I will be in touch as soon as I hear back.'),'thanks'],
