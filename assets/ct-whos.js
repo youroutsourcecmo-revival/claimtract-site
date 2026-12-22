@@ -41,7 +41,7 @@
       { key: 'smp2', sample: 1, name: '', town: 'Kissimmee', topic: 'Shingles off after the storm', tag: 'WARM', heat: 2, mins: 14, live: false, visits: 1, photos: 0, first_at: iso(0.3),
         trail: [{ s: 'Scanned your marketing code', visit: 1 }, { s: 'Watched the video', visit: 1 }, { s: 'Opened your front desk', visit: 1 }] },
       { key: 'smp3', sample: 1, name: 'Robert Hayes', town: 'Orlando', topic: 'Claim denied, wants a second look', tag: 'SEEN', heat: 1, mins: 95, live: false, visits: 3, came_back: true, photos: 0, phone: '(321) 555-0177', first_at: iso(70),
-        trail: [{ s: 'Read "My claim was denied. What now?"', visit: 2 }, { s: 'Saved your contact', visit: 3 }] }
+        trail: [{ s: 'Landed on: Denied claim, what to do next', visit: 1 }, { s: 'Read "My claim was denied. What now?"', visit: 2 }, { s: 'Saved your contact', visit: 3 }] }
     ];
   }
   function who(p) { return p.name || ('Someone' + (p.town ? ' in ' + p.town : '')); }
