@@ -134,6 +134,7 @@
     return L;
   }
   function moreRow(n) { return '<div class="msi" data-msmore="1" role="button" tabindex="0" style="min-height:44px;justify-content:center;align-items:center;font:700 14px Inter,system-ui">See more &middot; ' + n + ' more</div>'; }
+  function viewH() { var f0 = filt; if (filt === 'cc') filt = 'people'; try { return view(); } finally { filt = f0; } }
   function view() {
     load();
     var all = list || [], live = all.filter(function (t) { return t.live && !(t._s && real()); });
@@ -141,7 +142,8 @@
     var h = '<div class="msq"><input id="msq" type="search" placeholder="Search names and words" value="' + esc(q) + '" autocomplete="off"></div>';
     if (smx && filt === 'all' && !q) filt = 'people';
     if (smx) { nL = all.filter(isLiveNow).length; nP = all.filter(isPros).length; }
-    h += '<div class="seg msf">' + (smx ? [['people', 'Prospects' + (nP ? ' <em class="r' + (Date.now() - pbAt < 2300 ? ' pb' : '') + '">' + nP + '</em>' : '')], ['live', 'Live now' + (nL ? ' <em class="g">' + nL + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]] : [['all', 'All'], ['live', 'Live now' + (window.ctLiveTab && window.ctLiveTab.count() ? ' <em class="g">' + window.ctLiveTab.count() + '</em>' : '')], ['people', 'Prospects' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]]).map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
+    h += '<div class="seg msf">' + (smx ? [['cc', 'Command' + (ccNeed() ? ' <em class="r gl">' + ccNeed() + '</em>' : '')], ['people', 'Prospects' + (nP ? ' <em class="r' + (Date.now() - pbAt < 2300 ? ' pb' : '') + '">' + nP + '</em>' : '')], ['live', 'Live now' + (nL ? ' <em class="g">' + nL + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]] : [['all', 'All'], ['live', 'Live now' + (window.ctLiveTab && window.ctLiveTab.count() ? ' <em class="g">' + window.ctLiveTab.count() + '</em>' : '')], ['people', 'Prospects' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]]).map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
+    if (smx && filt === 'cc') return h.replace(/<div class="msq">.*?<\/div>/, '') + '<div data-cc="1">' + ccHtml() + '</div>';
     /* Dec 11: live conversations live here, in the Live now tab (ct-livetab.js). The old Live chat screen is gone. */
     /* Dec 22 (Ezekiel): in the sample, Live now lists the same people, with the same rows, as the Front Desk and Home. One list, one count. */
     if (filt === 'live' && smx && pro && !(window.ctLiveTab && window.ctLiveTab.openId && window.ctLiveTab.openId())) { var LR = liveSort(all.filter(isLiveNow)).filter(function (t) { return !q || (t.name + ' ' + t.city + ' ' + t.last).toLowerCase().indexOf(q.toLowerCase()) >= 0; }); if (tf) LR = LR.filter(hasTag); return h + filterRow() + (LR.length ? '<div class="card msr">' + LR.slice(0, lim).map(function (t) { return rowH(t, t.id === window.__ctTypId); }).join('') + (LR.length > lim ? moreRow(LR.length - lim) : '') + '</div>' : '<p class="mse">' + (q ? 'Nothing matches "' + esc(q) + '".' : 'Nobody on your site this minute. The next visitor shows here.') + '</p>') + '<p class="ltn">Sample. These visitors are on your page or talking with Esther right now. When one gives a name or number, they move to Prospects. Same people as on your Home card. Tap one to open the conversation.</p>'; }
@@ -410,7 +412,7 @@
   }
   /* Dec 11: tells a page that shows the app inside it (the client hand-off viewer, /scratch/handoff/) that this person just moved to Clients. Nothing else listens. */
   function movedHook(x) { var d = { id: x.id, name: x.name }; try { window.dispatchEvent(new CustomEvent('ct:moved-to-client', { detail: d })); } catch (e) {} try { if (window.parent !== window) window.parent.postMessage({ ct: 'moved-to-client', id: d.id, name: d.name }, location.origin); } catch (e) {} }
-  function paintHome() { try { ccPaint(); } catch (e) {} try { var els = document.querySelectorAll('[data-hmfd]'); if (!els.length || real()) return; var h = view().replace('id="msq"', 'id="hmq"'); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; var a = document.activeElement, keep = a && a.id === 'hmq' && els[i].contains(a), pos = keep ? a.selectionStart : 0; els[i].__sig = h; els[i].innerHTML = h; if (keep) { var n = els[i].querySelector('#hmq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } } var ns = document.querySelectorAll('[data-lcn]'), N = real() ? (list || []).length : (list || []).filter(function (t) { return t.kind === 'lead' && t.live && !t._cr; }).length; for (var k = 0; k < ns.length; k++) ns[k].textContent = N; } catch (e) {} }
+  function paintHome() { try { ccPaint(); } catch (e) {} try { var els = document.querySelectorAll('[data-hmfd]'); if (!els.length || real()) return; var h = viewH().replace('id="msq"', 'id="hmq"'); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; var a = document.activeElement, keep = a && a.id === 'hmq' && els[i].contains(a), pos = keep ? a.selectionStart : 0; els[i].__sig = h; els[i].innerHTML = h; if (keep) { var n = els[i].querySelector('#hmq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } } var ns = document.querySelectorAll('[data-lcn]'), N = real() ? (list || []).length : (list || []).filter(function (t) { return t.kind === 'lead' && t.live && !t._cr; }).length; for (var k = 0; k < ns.length; k++) ns[k].textContent = N; } catch (e) {} }
   function refresh() { paintHome(); var el = (C.cur && document.querySelector('.view[data-v="' + C.cur() + '"] #tnpv')) || document.getElementById('tnpv'); if (!el || !C.cur) return; if (C.cur() === 'messages') el.innerHTML = view(); else if (C.cur() === 'thread') { el.innerHTML = tviewS(); var c = el.querySelector('.mtc'); if (c) { c.scrollTop = c.scrollHeight; var pb = estB === 'chat' && c.querySelector('.ctbec.pul'); if (pb) estInView(pb.closest('.mtn') || pb); } estMount(el); } }
 
   /* Messages tab badge (Ezekiel Dec 9): a count of unread homeowner conversations on the Messages icon, on every screen. */
@@ -909,8 +911,9 @@
   function ccOpen(id, join) {
     var t = (list || []).filter(function (y) { return y.id === id; })[0]; if (!t) return; var f = ccFirst();
     if (join && t._tk && !t._tkn) { t._tkn = 1; t._tkAt = Date.now(); t.unread = 0; (t.msgs = t.msgs || []).push(['n', f + ' joined']); ccEvt(t, 'is talking with ' + f); }
-    binTab = 0; docOpen = null; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); ccPaint();
+    filt = 'cc'; binTab = 0; docOpen = null; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); ccPaint();
   }
+  function ccNeed() { if (!ccOn()) return 0; var n = 0; (list || []).forEach(function (t) { if (t.kind !== 'lead') return; var g = stg(t); if (t._tk && !ccIsOpen(t)) n++; else if (!t._tk && isPros(t) && (g === 'human' || g === 'photo') && t.unread) n++; }); return n; }
   function ccCounts() {
     var n = { w: 0, r: 0, ty: 0, tk: 0, wt: 0 };
     (list || []).forEach(function (t) { if (t.kind !== 'lead') return; var g = stg(t); if (t._tk) { n.tk++; return; } if (isLiveNow(t)) { if (g === 'read' || g === 'pa') n.w++; else n.r++; } else if (isPros(t)) { n.wt++; if (g === 'type' && t.live) n.ty++; } });
@@ -945,7 +948,7 @@
     if (k === 'people') { filt = 'people'; q = ''; C.go('messages'); return; }
     filt = 'live'; q = ''; C.go('messages');
   }, true);
-  (function () { var c = document.createElement('style'); c.textContent = '[data-cc]:empty{display:none}[data-cc]{color:#F4F4F5;margin:0 0 8px;padding:8px 2px 4px;border-bottom:1px solid rgba(245,165,36,.22);cursor:default}.cch{display:flex;align-items:center;gap:8px;min-height:44px}.cch>span{flex:1;min-width:0}.cch b{font:800 15px/1.2 Inter,system-ui;display:block}.cch small{font:500 13px/1.3 Inter,system-ui;color:#C4C8D0;display:block}' +
+  (function () { var c = document.createElement('style'); c.textContent = '.msf em.gl{animation:ccgl 1.6s ease-in-out infinite;box-shadow:0 0 0 0 rgba(245,165,36,.8)}@keyframes ccgl{0%,100%{box-shadow:0 0 0 0 rgba(245,165,36,.8)}50%{box-shadow:0 0 0 5px rgba(245,165,36,0)}}@media(prefers-reduced-motion:reduce){.msf em.gl{animation:none;box-shadow:0 0 0 2px #F5A524}}.msf span{padding-left:4px;padding-right:4px}[data-cc]:empty{display:none}[data-cc]{color:#F4F4F5;margin:0 0 8px;padding:8px 2px 4px;border-bottom:1px solid rgba(245,165,36,.22);cursor:default}.cch{display:flex;align-items:center;gap:8px;min-height:44px}.cch>span{flex:1;min-width:0}.cch b{font:800 15px/1.2 Inter,system-ui;display:block}.cch small{font:500 13px/1.3 Inter,system-ui;color:#C4C8D0;display:block}' +
     '.ccsw{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;min-width:112px;padding:0 12px 0 6px;border-radius:24px;border:2px solid #6B7280;background:#23262d;color:#F4F4F5;cursor:pointer;font:800 14px Inter,system-ui}.ccsw i{width:26px;height:26px;border-radius:50%;background:#8B93A0;flex:none;transition:transform .2s}.ccsw b{font:800 14px Inter,system-ui;display:inline}.ccsw.on{background:#F5A524;border-color:#F5A524;color:#15171C;flex-direction:row-reverse;padding:0 6px 0 12px}.ccsw.on i{background:#15171C}' +
     '.ccc{display:flex;flex-wrap:wrap;gap:0 4px;margin:2px 0 4px}.ccn{min-height:40px;padding:0 8px;border:0;background:none;color:#D5D8DE;font:500 13px Inter,system-ui;cursor:pointer;border-radius:10px}.ccn b{font:800 15px Inter,system-ui;color:#F5A524}.ccn:active{background:rgba(255,255,255,.1)}' +
     '.ccl{margin:6px 0 2px;font:800 13px Inter,system-ui;letter-spacing:.4px;text-transform:uppercase;color:#C4C8D0}.cce{margin:2px 0 6px;font:500 13px/1.4 Inter,system-ui;color:#C4C8D0}' +
@@ -971,7 +974,7 @@
     function end(ans) {
       if (done) return; done = true; clearTimeout(tm); o.remove();
       if (ans === 1) { t._tk = 1; t._tkAt = Date.now(); t._pq = 0; t.live = 1; t.unread = 0; if (!t._tkn) { t._tkn = 1; (t.msgs = t.msgs || []).push(['n', ccFirst() + ' answered ' + f + '\u2019s call']); } ccEvt(t, 'call answered'); ccOpen(t.id, false); }
-      else { ccEvt(t, ans === 2 ? 'call missed' : 'call declined'); try { C.go('home'); } catch (e) {} ccPaint(); }
+      else { ccEvt(t, ans === 2 ? 'call missed' : 'call declined'); filt = 'cc'; try { C.go('messages'); } catch (e) {} ccPaint(); }
     }
     o.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.stopPropagation(); end(b.getAttribute('data-a') ? 1 : 0); });
     tm = setTimeout(function () { end(2); }, 30000); host.appendChild(o);
@@ -989,7 +992,7 @@
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
     cur: function () { return open; },
     /* Dec 21: the sample arrival engine (ct-arrivals.js) adds a new sample person to the top of the sample pile; the newest arrivals (cap) stay, nothing is saved */
-    homeView: function () { return view().replace('id="msq"', 'id="hmq"'); },
+    homeView: function () { return viewH().replace('id="msq"', 'id="hmq"'); },
     paintHome: paintHome,
     homeRows: function (n, tyId) { load(); var L = (list || []).filter(function (t) { return !t._cr; }), h = L.slice(0, n).map(function (t) { return rowH(t, t.id === tyId).replace('class="msi"', 'class="msi" role="button" tabindex="0"'); }).join(''); return '<div class="msr ctlc-m">' + h + (L.length > n ? '<div class="msi ctlc-all" role="button" tabindex="0">See all ' + L.length + ' &rsaquo;</div>' : '') + '</div>'; },
     homeCount: function () { load(); return real() ? (list || []).length : (list || []).filter(function (t) { return t.kind === 'lead' && t.live && !t._cr; }).length; },
