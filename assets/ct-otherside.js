@@ -147,6 +147,7 @@
     e.innerHTML = '<div class="ctoh"><button type="button" data-a="mn" aria-label="Minimize">' + IC.mn + '</button><button type="button" data-a="mx" aria-label="Maximize or restore">' + IC.mx + '</button><button type="button" data-a="x" aria-label="Close">' + IC.x + '</button></div><iframe class="ctof" title="' + lab + '" allow="autoplay;clipboard-write;web-share"></iframe><div class="ctoe l" aria-label="Make thinner or wider"></div><div class="ctoe r" aria-label="Make thinner or wider"></div><div class="ctoz" aria-label="Resize"></div>';
     p.el = e; p.hd = e.querySelector('.ctoh'); p.fr = e.querySelector('iframe');
     p.fr.src = srcFor(k, o); sig = sigOf(o);
+    p.fr.addEventListener('load', function () { if (p.pend) { var m = p.pend; p.pend = null; setTimeout(function () { try { p.fr.contentWindow.postMessage({ ct: 'one-tap', text: m.text, title: m.title }, location.origin); } catch (x) {} }, 900); } });
     e.style.zIndex = ++zTop;
     e.addEventListener('pointerdown', function () { e.style.zIndex = ++zTop; }, true);
     p.hd.addEventListener('click', function (ev) {
@@ -277,5 +278,7 @@
   /* Dec 21: a message typed on the homeowner phone lands in the open conversation on the adjuster's side */
   addEventListener('message', function (e) { try { var d = e.data; if (e.origin !== location.origin || !d || d.ct !== 'ho-msg' || !d.t || !SEL) return; var ok = false; if (SEL.src === 'l' && window.ctLiveTab && window.ctLiveTab.homeSent) ok = window.ctLiveTab.homeSent(SEL.id, d.t); else if (SEL.src === 'm') { var tw = threads().filter(function (x) { return x.id === SEL.id; })[0], M = tw && tw.win && tw.win.__ctMsg && tw.win.__ctMsg.homeSent ? tw.win.__ctMsg : window.__ctMsg; if (M && M.homeSent) ok = M.homeSent(SEL.id, d.t); } } catch (x) {} });
   var tm = setInterval(function () { mkMenus(); tick(); }, 800);
-  window.ctOther = { toggle: toggle, count: function () { return P.length; }, refresh: reload, selected: function () { return SEL; } };
+  /* Dec 22: a one-tap message lands in the homeowner phone as an Esther toast over the claim folder (the phone reloads first so the thread already holds the note) */
+  function deliver(m) { try { poll(); var p = P.filter(function (q) { return q.k === 'hc'; })[0]; if (p) { p.pend = m; reload(); } else { p = add('hc', true); p.pend = m; } if (p.min) { p.min = false; layout(); } return true; } catch (e) { return false; } }
+  window.ctOther = { deliver: deliver, toggle: toggle, count: function () { return P.length; }, refresh: reload, selected: function () { return SEL; } };
 })();

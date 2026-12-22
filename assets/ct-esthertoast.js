@@ -268,10 +268,82 @@
     return el;
   }
 
+  /* ---------- one-tap message toast (Ezekiel Dec 22) ----------
+     Thanks, running late, inspection reminder, checking in, referral thanks: these go to people who already have a claim folder and
+     arrive as ONE extra Esther toast inside that folder. Esther stands in the corner (a still today; o.loop = a keyed green-screen
+     webm slots in the same corner when the clip exists). Her words are always on screen. Only the X closes it, no timer.
+     A bare play button stays pinned beside the text: it plays just this message, pauses, and replays.
+     Voice order: o.audio (the box voice file) -> o.voice(text) returning a promise of a file link -> window.ctBoxVoice.say(text)
+     -> the phone's own voice (the app's existing speechSynthesis read-aloud). Sound starts on a tap, unless o.speakerOn is true. */
+  var MSGCSS =
+    '.w.mg{align-items:stretch;gap:8px;padding:8px 4px 8px 6px;border-radius:18px;background:#14161A}' +
+    '.co{position:relative;flex:none;width:64px;align-self:flex-end;display:flex;align-items:flex-end}' +
+    '.co img,.co video{display:block;width:64px;height:84px;object-fit:cover;object-position:50% 12%;border-radius:12px;background:#2a2c31}' +
+    '.mg .bd{display:flex;flex-direction:column;min-width:0}' +
+    '.mg .tx{margin-top:2px;max-height:44vh;overflow-y:auto;overscroll-behavior:contain;font-weight:500;font-size:15px;line-height:1.45;color:#fff;overflow-wrap:break-word;padding-right:2px}' +
+    '.mg .bt{justify-content:flex-start;gap:4px;padding-top:2px}' +
+    '.mg button{width:40px;height:40px}.mg button svg{width:20px;height:20px}';
+  function playMsg(o) {
+    stopCur();
+    var text = String(o.msg || '').trim(); if (!text) return null;
+    var host = pickHost(o), doc = host.ownerDocument, win = doc.defaultView || window, inApp = host !== doc.body;
+    addCss(doc);
+    var el = doc.createElement('div'); el.className = 'cetst' + (inApp ? ' abs' : '');
+    el.setAttribute('role', 'status'); el.setAttribute('aria-label', 'Esther: ' + (o.title || 'message'));
+    var R = el.attachShadow ? el.attachShadow({ mode: 'open' }) : el;
+    var corner = o.loop ? '<video src="' + esc(o.loop) + '" autoplay loop muted playsinline aria-hidden="true"></video>' : '<img src="' + esc(o.corner || FACE) + '" alt="" width="64" height="84">';
+    R.innerHTML = '<style>' + IN + MSGCSS + '</style><div class="w mg"><div class="co">' + corner + '</div>' +
+      '<div class="bd"><div class="hd"><b>Esther</b>' + (o.title ? '<span>&middot; ' + esc(o.title) + '</span>' : '') + '</div><div class="tx" tabindex="0"></div></div>' +
+      '<div class="bt"><button type="button" class="pp" aria-label="Play this message">' + ICON.play + '</button><button type="button" class="x" aria-label="Close">' + ICON.x + '</button></div></div>';
+    R.querySelector('.tx').textContent = text;
+    var pp = R.querySelector('.pp'), live = true, au = null, speaking = false, tok = 0;
+    function setPP(on) { pp.innerHTML = on ? ICON.pause : ICON.play; pp.setAttribute('aria-label', on ? 'Pause' : 'Play this message'); }
+    function haltVoice() { tok++; speaking = false; try { au && au.pause(); } catch (e) {} try { win.speechSynthesis && win.speechSynthesis.cancel(); } catch (e) {} setPP(false); }
+    function say() {
+      var my = ++tok;
+      var done = function () { if (my === tok) { speaking = false; setPP(false); if (o.onPlayEnd) try { o.onPlayEnd(); } catch (e) {} } };
+      function viaFile(u) {
+        if (my !== tok) return; au = au || new Audio(); au._ctNoCap = true; au.onended = done; au.onerror = function () { if (my === tok) speech(); };
+        au.src = u; var p = au.play(); if (p && p.catch) p.catch(function () { if (my === tok) speech(); });
+      }
+      function speech() {
+        if (my !== tok) return;
+        try {
+          var S = win.speechSynthesis; if (!S || typeof win.SpeechSynthesisUtterance === 'undefined') { done(); return; }
+          S.cancel(); var u = new win.SpeechSynthesisUtterance(text), vs = S.getVoices() || [];
+          var v = vs.filter(function (x) { return /^en/i.test(x.lang) && /female|samantha|aria|jenny|natural|google us english/i.test(x.name); })[0] || vs.filter(function (x) { return /^en/i.test(x.lang); })[0];
+          if (v) u.voice = v; u.onend = done; u.onerror = done; S.speak(u);
+        } catch (e) { done(); }
+      }
+      speaking = true; setPP(true);
+      if (o.audio) { viaFile(o.audio); return; }
+      var src = o.voice || (win.ctBoxVoice && win.ctBoxVoice.say);
+      if (src) { Promise.resolve().then(function () { return src(text); }).then(function (u) { if (u) viaFile(u); else speech(); }, speech); return; }
+      speech();
+    }
+    function finish() {
+      if (!live) return; live = false; if (cur === finish) cur = null; haltVoice();
+      doc.documentElement.classList.remove('ct-esther-talk');
+      el.classList.remove('in'); setTimeout(function () { try { el.remove(); } catch (e) {} }, 320);
+      if (o.onClose) try { o.onClose(); } catch (e) {}
+    }
+    el.stop = finish; cur = finish;
+    pp.addEventListener('click', function (e) { e.stopPropagation(); if (speaking) haltVoice(); else say(); });
+    R.querySelector('.x').addEventListener('click', function (e) { e.stopPropagation(); finish(); });
+    el.addEventListener('click', function (e) { e.stopPropagation(); });
+    host.appendChild(el);
+    var lift = barLift(host);
+    el.style.bottom = inApp ? (lift + 10) + 'px' : 'calc(' + (win.innerWidth >= 700 ? 24 : 16) + 'px + env(safe-area-inset-bottom))';
+    requestAnimationFrame(function () { if (!inApp) el.style.bottom = (parseFloat(gcs(el).bottom) || 16) + 'px'; clear(el); el.classList.add('in'); });
+    var sp = o.speakerOn === true; try { sp = sp || localStorage.getItem('ct_ho_speaker') === '1'; } catch (e) {}
+    if (sp) say();
+    return el;
+  }
+
   function norm(u) { try { return new URL(u, location.href).pathname; } catch (e) { return String(u || '').split('?')[0]; } }
   function lookup(u) { if (!u) return null; var k = norm(u); return TOASTS[k] || null; }
 
-  window.ctEstherToast = { manual: true, play: play, stop: stopCur, lookup: lookup, list: TOASTS };
+  window.ctEstherToast = { manual: true, play: function (o) { return o && o.msg ? playMsg(o) : play(o); }, message: playMsg, stop: stopCur, lookup: lookup, list: TOASTS };
   try { window.dispatchEvent(new CustomEvent('ct-esthertoast-ready')); } catch (e) {}
 })();
 

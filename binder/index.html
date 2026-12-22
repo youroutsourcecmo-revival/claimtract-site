@@ -305,6 +305,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  function shNamePush(){var n=shFor();$('shmsg').placeholder=n?'What do you want to say to '+n+'?':'Add a caption (optional)';$('shmsg').className=n.length>6?'two':'';try{$('shfr').contentWindow.postMessage({ctNm:n},location.origin)}catch(e){}}
  $('shmsg').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('shform').requestSubmit?$('shform').requestSubmit():$('shgo').click()}};
  window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.ctFocusFor){try{$('shfor').focus()}catch(x){}}});
+ window.addEventListener('message',function(e){var d=e.data;if(e.origin!==location.origin||!d||d.ct!=='one-tap'||!d.text)return;var go=function(){try{window.ctEstherToast.play({msg:d.text,title:d.title||'A message from your adjuster'})}catch(x){}};if(window.ctEstherToast)go();else window.addEventListener('ct-esthertoast-ready',go,{once:true})});
  var shPf=0;$('shfor').oninput=function(){this.value=this.value.replace(/[^A-Za-z]/g,'').slice(0,20);shNamePush();clearTimeout(shPf);shPf=setTimeout(function(){var n=shFor();if(n&&D&&D.adjuster&&window.CTBinderShare&&CTBinderShare.shortFor)CTBinderShare.shortFor(location,D.adjuster.slug,n)},800)};
  $('shform').onsubmit=function(e){e.preventDefault();var m=$('shmsg').value.trim(),r=window.CTBinderShare&&window.CTBinderShare.share(navigator,location,D.adjuster.slug,m,shFor());
   if(!r){status('Not ready. Try again.');return}

@@ -1271,20 +1271,25 @@ document.addEventListener('click',function(e){var h=e.target.closest&&e.target.c
    if(!real){var lid=null;try{lid=landMsg(full(),nm())}catch(_){}
     if(lid){/* Dec 19: the note renders in the claim thread first; Esther pops up as a toast, reads it, and fades. Only then is it Sent. */
      if(rec)try{rec.stop()}catch(_){}m.style.display='none';try{window.__ctMsg.openThread(lid)}catch(_){}
-     await new Promise(function(r){setTimeout(r,700)});await tyToast(full(),fn);m.remove();try{toast('Sent','Your thank-you note went to '+(nm()||'them')+'.')}catch(_){}return}}
+     await new Promise(function(r){setTimeout(r,700)});await tyToast(full(),fn,'Thanks for meeting');m.remove();try{toast('Sent','Your thank-you note went to '+(nm()||'them')+'.')}catch(_){}return}}
    var body='Hi '+(nm()||'there')+', '+fn+' sent you a thank-you note: '+link();
    try{if(navigator.share&&real){await navigator.share({text:body,title:d.name});track();return}}catch(e){if(e&&e.name==='AbortError')return}
    if(real){location.href='sms:?&body='+encodeURIComponent(body);track();return}
    if(bye('Sent','Your thank-you note went to '+(nm()||'them')+'.'))return;say('Sent.','This is a sample, so here is what you see after it goes out.');track();}}
 
  /* Esther as a toast: shows what she is about to say, holds long enough to read, then fades away. */
- function tyToast(txt,fn){return new Promise(function(done){var t=document.createElement('div');t.setAttribute('role','status');
-  t.style.cssText='position:fixed;left:50%;top:72px;transform:translate(-50%,-12px);opacity:0;transition:opacity .3s,transform .3s;z-index:2147483500;width:calc(100% - 24px);max-width:420px;box-sizing:border-box;background:#fff;color:#15171C;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.35);padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font:500 14px/1.45 Inter,system-ui,sans-serif';
-  t.innerHTML='<img src="/assets/esther/share-v2.jpg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none"><div><b style="display:block;font-size:14px">Esther</b><span></span></div>';t.querySelector('span').textContent=txt;document.body.appendChild(t);
-  requestAnimationFrame(function(){t.style.opacity='1';t.style.transform='translate(-50%,0)'});
-  setTimeout(function(){t.style.opacity='0';t.style.transform='translate(-50%,-12px)';setTimeout(function(){t.remove();done()},350)},Math.min(14000,3500+txt.length*55))})}
+ /* Dec 22 (Ezekiel): a one-tap message is NOT a share card. It goes to someone who already has a claim folder and arrives as one extra Esther toast there: she stands in the corner, her words stay on screen, her voice reads them if the speaker is on, and only the X closes it (no timer). In the sample the toast appears on the homeowner phone beside this one. */
+ function tyToast(txt,fn,title){return new Promise(function(done){var O=null;try{O=window.top.ctOther}catch(_){}
+  if(O&&O.deliver&&O.deliver({text:txt,title:title||'A message from '+fn})){setTimeout(done,500);return}
+  var show=function(){try{window.ctEstherToast.play({msg:txt,title:title||'A message from '+fn})}catch(_){}setTimeout(done,300)};
+  if(window.ctEstherToast)show();else{var sc=document.createElement('script');sc.src='/assets/ct-esthertoast.js';sc.onload=show;sc.onerror=function(){done()};document.head.appendChild(sc)}})}
+ function tapEsther(k,to,fn){var T={late:fn+' is running a few minutes late and is on the way. Thank you for your patience.',remind:fn+' will see you tomorrow for the inspection. Please have your policy, your insurer letters and your damage photos ready.',check:fn+' is checking in on your claim. Is there anything new from your insurance company? You can send letters and questions right here in your claim folder.',ref:fn+' was glad to help with your claim.'};
+  return 'Hi '+(to||'there')+', this is Esther, '+fn+'\u2019s chief of staff. '+(T[k]||T.late)+' And please share this with every homeowner you know. '+fn+' may be able to help them find money owed to them that they don\u2019t even know about.'}
+ var TAPT={late:'Running late',remind:'Inspection reminder',check:'Checking in',ref:'Thank you'};
  function landMsg(txt,to){try{var M=window.__ctMsg;if(!M||!M.sample||!M.sample()||!M._apply)return false;var id=(M.find&&to?M.find(to)[0]:null)||M.cur()||((M.all()||[])[0]||{}).id;if(!id)return false;M._apply(id,[['c',txt]],txt);window.__ctLanded=(window.__ctLanded||0)+1;return id}catch(e){return false}}
- async function go(k,who){var d=info();if(k==='meet'){thanksSheet(d,who);return}var r=await preview(d,k,text(k,d));if(!r)return;if(!ctIntroOk()){await new Promise(function(res){ctIntroGate(res)});if(!ctIntroOk())return}var link=hosted(d,k,r.t,r.to),body=r.t+'\n\n'+link;
+ async function go(k,who){var d=info();if(k==='meet'){thanksSheet(d,who);return}
+  if(TAPT[k]&&!(typeof R!=='undefined'&&R)){if(!ctIntroOk()){await new Promise(function(res){ctIntroGate(res)});if(!ctIntroOk())return}var fn0=(typeof anonOn==='function'&&anonOn())?'your adjuster':d.name.split(' ')[0],tx=tapEsther(k,who,fn0);try{landMsg(tx,who)}catch(_){}await tyToast(tx,fn0,TAPT[k]);try{toast('Sent','Esther delivered it to '+(who||'them')+'.')}catch(_){}return}
+ var r=await preview(d,k,text(k,d));if(!r)return;if(!ctIntroOk()){await new Promise(function(res){ctIntroGate(res)});if(!ctIntroOk())return}var link=hosted(d,k,r.t,r.to),body=r.t+'\n\n'+link;
   if(!(typeof R!=='undefined'&&R&&typeof ME!=='undefined'&&ME)&&landMsg(r.t,r.to))return; /* Dec 19: Sent stays in the thread, no text/share hand-off */
   try{if(navigator.share){await navigator.share({text:body,title:d.name});return}}catch(e){if(e&&e.name==='AbortError')return}
   location.href='sms:?&body='+encodeURIComponent(body)}
@@ -2657,7 +2662,7 @@ boot();
  var tm=null;document.addEventListener('scroll',function(){b.classList.add('hid');clearTimeout(tm);tm=setTimeout(function(){b.classList.remove('hid')},700)},true);
  setInterval(paint,1500)})();</script>
 <style>.xpr{width:100%;display:flex;align-items:center;gap:10px;border:1px solid rgba(127,127,127,.25);border-radius:12px;background:transparent;color:inherit;font:600 13px Inter,system-ui,sans-serif;padding:11px 12px;margin:0 0 10px;cursor:pointer;text-align:left}.xpr i{flex:none;width:34px;height:20px;border-radius:99px;background:#555;position:relative;transition:background .2s}.xpr i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}.xpr.on i{background:#F5A524}.xpr.on i::after{transform:translateX(14px)}.xpr b{font-weight:800}</style><!-- CT-XP-FAB -->
-<script src="/assets/ct-esther-clip.js?v=140bf83b" defer></script><script src="/assets/ct-otherside.js?v=2e28e318" defer></script>
+<script src="/assets/ct-esther-clip.js?v=140bf83b" defer></script><script src="/assets/ct-otherside.js?v=c6ff5bdd" defer></script>
 <script src="/assets/ct-wall.js?v=dd319b13" defer></script><script src="/assets/ct-genie.js?v=2005144e" defer></script><!-- CT-GENIE -->
 <script src="/assets/ct-laptop-gate.js?v=2ae4f508" defer></script><!-- 2225 free app is phone-only -->
 <script src="/assets/ct-crew.js?v=3afbbf96" defer></script><!-- 2030 Pro team logins -->
