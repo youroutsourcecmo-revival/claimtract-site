@@ -1156,7 +1156,7 @@
     '.ctbec{min-height:40px;font-size:13px!important;border-radius:10px!important;padding:0 8px!important;margin-left:-8px}.ctbec.pul{animation:ctbecp 1.6s ease-in-out infinite}@keyframes ctbecp{0%,100%{box-shadow:0 0 0 0 rgba(245,165,36,0);background:transparent}50%{box-shadow:0 0 0 3px rgba(245,165,36,.45);background:rgba(245,165,36,.14)}}@media (prefers-reduced-motion:reduce){.ctbec.pul{animation:none;box-shadow:0 0 0 2px rgba(245,165,36,.5)}}' +
     '#mbp .mbtabs.pulse button{animation:mbtp 2.4s ease-in-out infinite}.mbp .mbtabs{position:sticky;top:-1px;z-index:6;background:var(--bg);box-shadow:0 1px 0 var(--ln)}#mbp .mbtabs.pulse button:nth-child(2){animation-delay:.15s}#mbp .mbtabs.pulse button:nth-child(3){animation-delay:.3s}#mbp .mbtabs.pulse button:nth-child(4){animation-delay:.45s}@keyframes mbtp{0%,100%{background:rgba(245,165,36,0)}50%{background:rgba(245,165,36,.16)}}@media (prefers-reduced-motion:reduce){#mbp .mbtabs.pulse button{animation:none;background:rgba(245,165,36,.12)}}' +
     '.app.thr .view[data-v=thread] .mti{padding-left:56px!important}' +
-    'html.ctfull .app.thr .view[data-v=thread] .mti{padding-left:8px!important}' +
+    'html.ctstage .app.thr .view[data-v=thread] .mti{padding-left:8px!important}' +
     '.app.thr #wr{left:8px!important;right:auto!important;top:auto!important;bottom:var(--ctwrb,max(7px,calc(env(safe-area-inset-bottom) - 16px)))!important;opacity:1}' +
     'body:has(.app.thr) .dlv-pop.mini{display:none!important}';
     document.head.appendChild(c);
