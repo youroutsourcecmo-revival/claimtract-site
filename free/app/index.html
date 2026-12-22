@@ -693,9 +693,9 @@ function dispSheet(keep){var o=document.querySelector('.ssh.dsph'),fresh=!o;if(!
  o.addEventListener('click',function(e){if(e.target===o){o.classList.remove('in');setTimeout(function(){o.remove()},250)}})}
 /* Dec 11: E E A T tiles in the chart's top-right corner. Each plays Esther's lesson for that letter (below) */
 /* Dec 22: the analytics tabs on the board graph. One row per analytic: [key in ssVals(), tab name, unit]. Add a row here (and its number in ssVals) and it is a new tab. Month 12 of each graph is that tile's number. */
-var ANALYTICS=[['views','Website views','a day'],['calls','Calls',''],['booked','Booked',''],['scans','Code scans',''],['pieces','Pieces out',''],['articles','Websites',''],['facebook','Facebook',''],['instagram','Instagram',''],['google','Google','']];
-window.ctSeriesX={pieces:400}; /* sample-only numbers for analytics that have no Home tile */
-window.ctSeries=function(){var v=ssVals();return ANALYTICS.map(function(a){var x=v[a[0]];if(x==null)x=(window.ctSeriesX&&smpOn()?window.ctSeriesX[a[0]]:0);return {id:a[0],label:a[1],unit:a[2],val:Math.max(0,Math.round(+x||0)),sub:(a[0]==='pieces'&&x?'about 20 a day':'')}})};
+var ANALYTICS=[['views','Website views','a day'],['calls','Calls',''],['booked','Booked',''],['scans','Code scans',''],['pieces','Pieces out','a day'],['articles','Websites',''],['facebook','Facebook',''],['instagram','Instagram',''],['google','Google','']];
+window.ctSeriesX={pieces:20}; /* sample-only numbers for analytics that have no Home tile. Dec 22 (founder): pieces out is per day, like views; a door ticket is scanned the day it is handed out or the next, so today's pieces are for today and tomorrow. */
+window.ctSeries=function(){var v=ssVals();return ANALYTICS.map(function(a){var x=v[a[0]];if(x==null)x=(window.ctSeriesX&&smpOn()?window.ctSeriesX[a[0]]:0);return {id:a[0],label:a[1],unit:a[2],val:Math.max(0,Math.round(+x||0)),sub:''}})};
 function serTabs(){var l=window.ctSeries(),c=Math.max(0,Math.min(window.__ctSerI||0,l.length-1));return '<div class="ctab" role="tablist" aria-label="Pick what the graph shows">'+l.map(function(x,i){return '<button type="button" role="tab" data-ctab="'+i+'" aria-selected="'+(i===c?'true':'false')+'" tabindex="'+(i===c?0:-1)+'" class="'+(i===c?'on':'')+'">'+x.label+'</button>'}).join('')+'</div>'}
 /* FOUND: Found, Often, Understood, Needed, Decided. A legend strip for now, no numbers. */
 var FOUND=[['F','Found','#4285F4'],['O','Often','#EA4335'],['U','Understood','#FBBC05'],['N','Needed','#34A853'],['D','Decided','#7A4FA0']];
