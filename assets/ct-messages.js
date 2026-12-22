@@ -924,7 +924,7 @@
     if (!tk.length) h += '<p class="cce">' + (CCDUTY ? 'Nobody yet. The next visitor who starts typing opens here, and you are in the conversation.' : 'You are off duty. Esther handles every visitor. Turn on duty and a visitor who starts typing opens here, live with you.') + '</p>';
     else h += tk.map(function (t) {
       var tp = ccTapped(t, 1), tr = (t._tr && t._tr.length ? t._tr : [CCTR.read]).slice(-4), g = stg(t), w = 'With you';
-      return '<div class="cck tk" data-cctake="' + esc(t.id) + '" role="button" tabindex="0" aria-label="Back to the conversation with ' + esc(t.name) + '"><span class="ccb">' + vbar(t, true) + '</span><div class="ccr"><span class="cct"><b>' + esc(t.name) + '</b><em>' + w + '</em><small>' + esc(t.city || '') + '</small></span>' +
+      return '<div class="cck" data-cctake="' + esc(t.id) + '" role="button" tabindex="0" aria-label="Back to the conversation with ' + esc(t.name) + '"><span class="ccb">' + vbar(t, true) + '</span><div class="ccr"><span class="cct"><b>' + esc(t.name) + '</b><em>' + w + '</em><small>' + esc(t.city || '') + '</small></span>' +
         '<span class="ccd">Tapped: ' + (tp.length ? esc(tp.join(', ')) : 'nothing yet') + '</span><span class="ccd">' + esc(tr.join(' \u203A ')) + '</span></div><span class="cckb" aria-hidden="true">&rsaquo;</span></div>';
     }).join('');
     h += '<p class="ccl">Happening now</p>';
