@@ -290,7 +290,7 @@ function s4(){var scr=phone('<div class="s4"><div class="s4-moon"></div><div cla
  function bub(c,t,at){T(function(){var b=el('<div class="bb '+c+'">'+t+'</div>');ch.appendChild(b);requestAnimationFrame(function(){b.classList.add('in')})},at)}
  function typing(at,len){T(function(){var y=el('<div class="typ"><i></i><i></i><i></i></div>');ch.appendChild(y);y.classList.add('in');T(function(){y.remove()},len)},at)}
  bub('h','Hi, my roof claim got denied. Is it too late to do anything?',600);
- typing(1500,1100);bub('a','Sorry you\'re dealing with that. Cedric can look at your letter and tell you where you stand. Want him to reach out this morning?',2650);
+ typing(1500,1100);bub('a','Sorry you\'re dealing with that. Cedric can look at your letter and tell you where you stand. Want Cedric to reach out this morning?',2650);
  bub('h','Yes please. I\'m Mary.',4100);bub('sv','✓ Mary saved Cedric\'s contact',4900);
  T(function(){ch.classList.add('gone');s.classList.add('day');clk.innerHTML='7:30<small>A.M. · GOOD MORNING</small>'},6000);
  T(function(){var ls=el('<div class="s4-ls"></div>');s.appendChild(ls);[['Mary read your page','3:02 a.m. · roof claim article'],['Mary asked about a denial','3:07 a.m. · live chat'],['Mary saved your contact','3:09 a.m. · call her this morning']].forEach(function(n,i){T(function(){var d=el('<div class="nt"><i></i><div><b>'+n[0]+'</b><span>'+n[1]+'</span></div></div>');ls.appendChild(d);requestAnimationFrame(function(){d.classList.add('in')})},i*450)})},7200);
