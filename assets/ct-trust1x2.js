@@ -86,7 +86,7 @@
        The subheadline is the first sentence of Ezekiel's approved line only, marked as article copy (mailbox 20261204-0012). */
     var head = add(el('div', { class: 'ct12-head' }), el('p', { class: 'ct12-eye' }, full + ', Licensed Public Adjuster'),
       el('h2', { 'data-article-text': '' }, spot ? 'Watch this, then send a picture' : 'Send ' + full + ' a picture'),
-      el('p', { 'data-article-text': '' }, 'No cost, no obligation, no visit.'));
+      el('p', { 'data-article-text': '' }, 'No obligation, no visit.'));
     add(sec, head, unit, add(el('div', { class: 'ct12-act' }), send));
     old.parentNode.removeChild(old); /* the card moved up; the page keeps one trust card */
     at.parentNode.insertBefore(sec, at.nextSibling);

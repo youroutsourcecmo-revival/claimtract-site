@@ -18,7 +18,7 @@
 
   var SLOTS = [
     { k: 'intro', t: 'Before the visit', where: 'Plays on your before-the-visit card and at the top of your website', len: '30 seconds',
-      s: function () { return 'Hi, I\'m ' + full() + ', a Florida licensed public adjuster. I work for you, not the insurance company. The inspection is free, there\'s no obligation, and nothing comes out of your pocket. I\'ll see you soon.'; } },
+      s: function () { return 'Hi, I\'m ' + full() + ', a Florida licensed public adjuster. I work for you, not the insurance company. There\'s no obligation, and nothing comes out of your pocket. I\'ll see you soon.'; } },
     { k: 'thanks', t: 'After the visit', where: 'Plays on your thank-you card after every appointment', len: '15 seconds',
       s: function () { return 'Thank you for having me today. Please share this with every homeowner you know.'; } },
     { k: 'testimonial', t: 'Ask for a testimonial', where: 'You send it to a client\'s binder when the claim goes well', len: '20 seconds',
