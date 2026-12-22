@@ -97,7 +97,7 @@
   function ctxHtml(t) {
     var c = ctxOf(t); if (!c.piece && !c.hot && !c.land) return '';
     var l1 = (t.src && SRC[t.src] ? SRC[t.src] : '') + (c.piece ? (t.src && SRC[t.src] ? ' \u00b7 ' : '') + c.piece : ''), l2 = (c.hot ? 'Tapped ' + c.hot : ''), l3 = (c.land ? 'Landed on: ' + c.land : '');
-    return '<small class="mtx" title="' + esc(l1 + ' | ' + l2 + ' | ' + l3 + ' | ' + t.city) + '">' + (l1 ? '<span>' + esc(l1) + '</span>' : '') + (l2 ? '<span>' + esc(l2) + '</span>' : '') + (l3 ? '<span>' + esc(l3) + '</span>' : '') + '</small>';
+    return '<small class="mtx" title="' + esc(l1 + ' | ' + l2 + ' | ' + l3 + ' | ' + t.city) + '">' + (l1 ? '<span>' + esc(l1) + '</span>' : '') + (l2 ? '<span>' + esc(l2) + '</span>' : '') + (l3 ? '<span style="white-space:normal">' + esc(l3) + '</span>' : '') + '</small>';
   }
   var ENDR = [['Sounds good, thank you.'], ['Okay, talk soon.']];
   /* the phone and each workspace tab are separate copies of the app: a scripted lead's messages go to all of them */
