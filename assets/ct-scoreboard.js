@@ -13,9 +13,9 @@
   function S(m){return (Math.exp(K*(m-1)/11)-1)/EK}
   function pages(m){return 16+574*S(m)}
   function views(m){return 3+97*S(m)}
-  var W=320,BASE=92;
+  var W=320,BASE=142,VH=150;
   function X(m){return 12+(m-1)*296/11}
-  function Y(m){return 76-64*S(m)}
+  function Y(m){return 126-104*S(m)}
   var NS='http://www.w3.org/2000/svg',uid=0;
 
   /* ---------- odometer ---------- */
@@ -33,10 +33,10 @@
     for(var mo=1;mo<=12;mo++){var avail=BASE-Y(mo)-6,n=Math.max(1,Math.min(7,Math.floor((avail-11)/4)+1));
       for(var k=0;k<n;k++){var sx=X(mo)-4.5+(k%2?0.9:-0.6)*(k?1:0),sy=BASE-1-11-k*4,rot=k?(k%2?-4:3):0,top=k===n-1;
         sheets+='<path class="ctg-pg" data-m="'+mo+'" style="transition-delay:'+(k*55)+'ms" transform="rotate('+rot+' '+(sx+4.5).toFixed(2)+' '+(sy+11).toFixed(2)+')" d="M'+sx.toFixed(2)+' '+sy.toFixed(2)+'h6l3 3v8h-9z" fill="'+(top?'rgba(245,165,36,.28)':'#141519')+'" stroke="'+(top?'#F5A524':'rgba(245,165,36,.40)')+'" stroke-width=".8" stroke-linejoin="round"/>'}}
-    host.innerHTML='<svg viewBox="0 0 '+W+' 96" aria-hidden="true"><defs><linearGradient id="'+id+'l" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#B8770F"/><stop offset=".6" stop-color="#F5A524"/><stop offset="1" stop-color="#FFE09A"/></linearGradient>'+
+    host.innerHTML='<svg viewBox="0 0 '+W+' '+VH+'" aria-hidden="true"><defs><linearGradient id="'+id+'l" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#B8770F"/><stop offset=".6" stop-color="#F5A524"/><stop offset="1" stop-color="#FFE09A"/></linearGradient>'+
       '<linearGradient id="'+id+'a" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F5A524" stop-opacity=".30"/><stop offset="1" stop-color="#F5A524" stop-opacity="0"/></linearGradient>'+
-      '<filter id="'+id+'g" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3"/></filter><clipPath id="'+id+'c"><rect x="0" y="0" width="0" height="96"/></clipPath></defs>'+
-      '<g stroke="rgba(255,255,255,.05)" stroke-width="1"><line x1="8" x2="312" y1="28" y2="28"/><line x1="8" x2="312" y1="60" y2="60"/></g><line x1="8" x2="312" y1="'+BASE+'" y2="'+BASE+'" stroke="#2a2e36" stroke-width="1"/>'+
+      '<filter id="'+id+'g" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3"/></filter><clipPath id="'+id+'c"><rect x="0" y="0" width="0" height="'+VH+'"/></clipPath></defs>'+
+      '<g stroke="rgba(255,255,255,.05)" stroke-width="1"><line x1="8" x2="312" y1="50" y2="50"/><line x1="8" x2="312" y1="88" y2="88"/></g><line x1="8" x2="312" y1="'+BASE+'" y2="'+BASE+'" stroke="#2a2e36" stroke-width="1"/>'+
       '<g stroke="#3a3f49" stroke-width="1"><line x1="'+X(1)+'" x2="'+X(1)+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/><line x1="'+X(6)+'" x2="'+X(6)+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/><line x1="'+X(12)+'" x2="'+X(12)+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/></g>'+
       '<path d="'+area+'" fill="url(#'+id+'a)" clip-path="url(#'+id+'c)"/><g>'+sheets+'</g>'+
       '<path class="ctg-gl" d="'+d+'" fill="none" stroke="#F5A524" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" filter="url(#'+id+'g)"/>'+
@@ -44,14 +44,31 @@
       '<g class="ctg-hd"><circle r="9" fill="#F5A524" opacity=".22"/><circle r="5" fill="#F5A524" opacity=".35" filter="url(#'+id+'g)"/><circle r="3.4" fill="#FFF3D6"/></g></svg>';
     var svg=host.firstChild;el.__g={tot:tot,len:len,ln:svg.querySelector('.ctg-ln'),gl:svg.querySelector('.ctg-gl'),hd:svg.querySelector('.ctg-hd'),cr:svg.querySelector('clipPath rect'),pg:[].slice.call(svg.querySelectorAll('.ctg-pg'))};
     [el.__g.ln,el.__g.gl].forEach(function(p){p.style.strokeDasharray=tot.toFixed(2);p.style.strokeDashoffset=tot.toFixed(2)});
-    var v=el.querySelector('[data-odo="v"]'),yr=el.querySelector('[data-odo="y"]');if(v&&!v.__odo)odoBuild(v,3);if(yr&&!yr.__odo)odoBuild(yr,5,3)}
+    var v=el.querySelector('[data-odo="v"]'),yr=el.querySelector('[data-odo="y"]');if(v&&!v.__odo)odoBuild(v,4);if(yr&&!yr.__odo)odoBuild(yr,5,3)}
+
+  /* Dec 22: tabs. One analytic at a time; the list comes from window.ctSeries() (index.html), so a new analytic added there is a new tab. Month 12 = the tile's number. */
+  function serList(){try{return window.ctSeries?window.ctSeries():[]}catch(e){return []}}
+  function serI(el){var l=serList(),i=el.__si;if(i==null)i=window.__ctSerI||0;return Math.max(0,Math.min(i,l.length-1))}
+  function serCur(el){var i=serI(el);if(!el.__cur||el.__curI!==i){var s=serList()[i]||{id:'views',label:'Website views',unit:'a day',val:100};el.__cur=s;el.__curI=i;labels(el,s,i)}return el.__cur}
+  function labels(el,s,i){var q=function(k){return el.querySelector('[data-sb="'+k+'"]')},a=q('lb'),u=q('u'),y=q('yr');if(a)a.textContent=s.label;if(u)u.textContent=s.unit||'';if(y)y.style.display=s.id==='views'?'':'none';
+    var tb=el.querySelectorAll('[data-ctab]');for(var k=0;k<tb.length;k++){var on=+tb[k].getAttribute('data-ctab')===i;tb[k].setAttribute('aria-selected',on?'true':'false');tb[k].tabIndex=on?0:-1;tb[k].classList.toggle('on',on)}
+    var g=el.querySelector('.ctg');if(g)g.setAttribute('aria-label','Sample growth over 12 months: '+s.label+', '+s.val+(s.unit?' '+s.unit:'')+' by month 12')}
+  function pick(el,i){var l=serList();if(!l.length)return;i=Math.max(0,Math.min(i,l.length-1));window.__ctSerI=i;el.__si=i;el.__cur=null;el.__sbDone=1;el.__rpGen=(el.__rpGen||0)+1;serCur(el);build(el);
+    if(RM){paint(el,12);return}
+    var g=el.__rpGen,t0=null,D=900;function f(ts){if(el.__rpGen!==g||!el.isConnected)return;if(t0===null)t0=ts;var t=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-t,3);paint(el,1+11*e);if(t<1)requestAnimationFrame(f)}paint(el,1);requestAnimationFrame(f)}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ctab]');if(!t)return;e.stopPropagation();e.preventDefault();var el=t.closest('.ctsb');if(el)pick(el,+t.getAttribute('data-ctab'))},true);
+  document.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-ctab]');if(!t||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;e.preventDefault();var el=t.closest('.ctsb'),n=serList().length,i=(+t.getAttribute('data-ctab')+(e.key==='ArrowRight'?1:n-1))%n;if(el){pick(el,i);var nb=el.querySelector('[data-ctab="'+i+'"]');if(nb)nb.focus()}},true);
+  /* FOUND strip: a legend for now (no numbers). Tap a letter to see its word; tap it again to go back to the whole line. */
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-found]');if(!t)return;e.stopPropagation();e.preventDefault();var w=t.closest('.ctfound'),c=w&&w.querySelector('.ctfound-c'),on=t.getAttribute('aria-pressed')!=='true';if(!w||!c)return;
+    [].forEach.call(w.querySelectorAll('[data-found]'),function(b){b.setAttribute('aria-pressed','false')});
+    if(on){t.setAttribute('aria-pressed','true');c.innerHTML='<b>'+t.getAttribute('data-l')+'</b> is for <b>'+t.getAttribute('data-w')+'</b>';c.classList.add('on')}else{c.innerHTML=c.getAttribute('data-all');c.classList.remove('on')}},true);
 
   function paint(el,m){build(el);var g=el.__g;if(!g)return;m=Math.max(1,Math.min(12,m));
     var f=(m-1)/0.1,i=Math.min(g.len.length-1,Math.floor(f)),l=i>=g.len.length-1?g.tot:g.len[i]+(g.len[i+1]-g.len[i])*(f-i),off=(g.tot-l).toFixed(2);
     g.ln.style.strokeDashoffset=off;g.gl.style.strokeDashoffset=off;g.cr.setAttribute('width',X(m).toFixed(2));
     g.hd.setAttribute('transform','translate('+X(m).toFixed(2)+' '+Y(m).toFixed(2)+')');
     for(var k=0;k<g.pg.length;k++){var p=g.pg[k];p.classList.toggle('on',m>=+p.getAttribute('data-m')-0.05)}
-    var vw=m>=12?100:views(m);odoSet(el.querySelector('[data-odo="v"]'),vw);odoSet(el.querySelector('[data-odo="y"]'),m>=12?36500:vw*365);
+    var sc=serCur(el),vw=m>=12?sc.val:Math.round(Math.max(sc.val?1:0,sc.val*(0.03+0.97*S(m))));odoSet(el.querySelector('[data-odo="v"]'),vw);odoSet(el.querySelector('[data-odo="y"]'),sc.id==='views'?(m>=12?sc.val*365:vw*365):0);
     var a=el.querySelector('[data-sb="a"]'),mo=el.querySelector('[data-sb="m"]'),mu=el.querySelector('[data-sb="mu"]'),mr=Math.max(1,Math.floor(m+1e-6));
     if(a)a.textContent=m>=12?'About 600':Math.round(pages(m));if(mo)mo.textContent=mr;if(mu)mu.textContent=mr===1?'month':'months'}
 
@@ -60,9 +77,9 @@
     for(var i=0;i<ys.length;i++){if(ys[i]<0||ys[i]>innerHeight)continue;var h=document.elementFromPoint(x,ys[i]);if(h&&el.contains(h))return true}return false}
   /* Starts once the card has been clearly seen for 0.6 s; if something covers it mid-draw, it resets and waits to be seen again */
   function run(el){if(el.__sbDone||el.__sbRun)return;if(RM){el.__sbDone=1;paint(el,12);return}
-    el.__sbRun=1;var t0=null,D=3000,live=true,last=0;paint(el,1);
+    el.__sbRun=1;var t0=null,D=3000,live=true,last=0,gen=el.__rpGen||0;paint(el,1);
     function stop(){live=false;el.__sbRun=0;paint(el,1);wait(el)}
-    function f(ts){if(!live)return;if(!el.isConnected){live=false;return}if(t0===null)t0=ts;
+    function f(ts){if(!live)return;if(!el.isConnected||el.__rpGen!==gen){live=false;return}if(t0===null)t0=ts;
       if(ts-last>300){last=ts;if(!seen(el))return stop()}
       var t=Math.min(1,(ts-t0)/D),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;paint(el,1+11*e);if(t<1)requestAnimationFrame(f);else{el.__sbDone=1;el.__sbRun=0;if(io)io.unobserve(el)}}
     requestAnimationFrame(f)}
