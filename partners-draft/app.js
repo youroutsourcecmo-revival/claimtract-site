@@ -157,7 +157,7 @@
 
   /* ten hard questions */
   var FQ = [
-    ['Can I offer a free version?', 'No. Partners sell the full product only. The freemium plan is ClaimTract\u2019s own, so every adjuster you sign is a paying one.'],
+    ['Can I give adjusters a version they don\u2019t pay for?', 'No. Partners sell the full product only. The $1 trial is ClaimTract\u2019s own, so every adjuster you sign is a paying one.'],
     ['I don’t want to become a help desk.', 'You don’t. ClaimTract runs the platform; adjusters have an in-app assistant for how-to questions; custom requests come to Ezekiel.'],
     ['AI costs could eat my margin.', 'Every adjuster has a fixed $3 allowance. Past it, he buys a $25 top-up from you. Your Gemini bill is in your own Google account.'],
     ['What if my Gemini key fails?', 'You and Ezekiel get an alert before it runs low or fails. If it does fail, assistants go quiet until it’s fixed, which is why the alert exists.'],
