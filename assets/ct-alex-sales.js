@@ -153,6 +153,8 @@ window.ctAlexHandoff=function(tr){
  var msg="[Hand-off, not typed by the visitor] The visitor is an adjuster who just played the ClaimTract demo: they acted as a homeowner chatting with Esther, the adjuster's chief of staff inside the product. You are Alex, the front desk, and you take over the conversation with this adjuster now. Esther is what they get inside the product; you are the person who talks with them here. Do not re-ask anything they already answered. Greet them in one or two short sentences, say you saw the demo, and ask what they want to know. What was said in the demo:\n"+lines;
  ask(msg,{handoff:"sample-chat-end"});
 };
+/* Dec 22: Esther in the sample back office hands a price or plan question to Alex. The question is carried over as if typed, so nobody re-asks. */
+window.ctAlexAsk=function(q){q=String(q||"").trim().slice(0,500);greeted=true;open();if(!q||busy)return;bubble("user",q);ask(q,null)};
 tab.addEventListener("click",function(){open()});
 bd.addEventListener("click",close);
 x.addEventListener("click",close);

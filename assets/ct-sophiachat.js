@@ -301,6 +301,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
   bb.appendChild(document.createTextNode(msg.ph&&!msg.img?'(Photo)'+(msg.t&&msg.t!=='Photo'?' '+msg.t:''):msg.t));
   if(msg.seed){var s=document.createElement('span');s.className='sd';s.textContent=msg.seed;bb.appendChild(s)}
   if(msg.to){var g2=document.createElement('button');g2.type='button';g2.className='ctsc-go';g2.setAttribute('data-ctscto',msg.to);g2.textContent='Take me there';bb.appendChild(document.createElement('br'));bb.appendChild(g2)}
+  if(msg.chip&&EACT[msg.chip]){var g3=document.createElement('button');g3.type='button';g3.className='ctsc-go';g3.setAttribute('data-ctscopen',msg.chip);g3.textContent='Open '+EACT[msg.chip][1];bb.appendChild(document.createElement('br'));bb.appendChild(g3)}
   if(msg.go){var g=document.createElement('button');g.type='button';g.className='ctsc-go';g.setAttribute('data-ctscpages','');g.textContent='Read it and approve';bb.appendChild(document.createElement('br'));bb.appendChild(g)}
   if(msg.sm){var k=document.createElement('span');k.className='sm';k.textContent='SAMPLE';bb.appendChild(k)}
   el.appendChild(bb);m.appendChild(el);scrollEnd();return el}
@@ -333,7 +334,8 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
  /* ask: the one way a message goes to Sophia (keyboard, speak, harvest). from: 'keys' puts a failed message back in the box. */
  function ask(text,o){o=o||{};if(busy||!text)return;busy=true;sendB.disabled=true;typing(true);
   var sd=o.seed||'',meEl=o.meEl||null;
-  if(smp){setTimeout(function(){busy=false;sendB.disabled=false;if(WHO==='esther'&&(o.kind||'keys')==='keys'&&/\b(how|what|why|who|explain|tell|works?|does)\b/i.test(text)&&!/^\s*(please\s+)?(open|show|take me|go to|jump|bring up|where|find)\b/i.test(text)){typing(true);var fin=false,tm=setTimeout(function(){if(fin)return;fin=true;typing(false);her('One moment. Please send that again.')},14000);try{fetch('/api/pages/live/esther',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({surface:'com_sample',messages:[{role:'user',text:String(text).slice(0,500)}],context:{page:'sample back office'}})}).then(function(r){return r.ok?r.json():null}).then(function(d){if(fin)return;fin=true;clearTimeout(tm);typing(false);her(d&&d.reply?String(d.reply):'One moment. Please send that again.')}).catch(function(){if(fin)return;fin=true;clearTimeout(tm);typing(false);her('One moment. Please send that again.')})}catch(e){if(!fin){fin=true;clearTimeout(tm);typing(false);her('One moment. Please send that again.')}}return}if(WHO==='esther'&&(o.kind||'keys')==='keys'){try{var T=window.top,Q=String(text).toLowerCase().replace(/\b(jump|take|show|open|go|get|me|to|where|i|can|the|a|my|please|find|want|need|do|how|and|of|for|is|it)\b/g,' ').replace(/\s+/g,' ').trim();var H=Q&&T.__ctFind?T.__ctFind(Q).filter(function(d){return d[2]&&!/^(hd|ms|th|ar):/.test(d[2])})[0]:null;if(H){her('Opening '+H[0]+'.');T.__ctRun(H[2],text);return}}catch(e){}}var r=sampleReply(o.kind||'keys');her(r.t,r.go?{go:1}:null);if(r.sys)sys(r.sys);if(sd){cur.seed='';}},900+Math.random()*700);return}
+  if(smp&&WHO==='esther'&&(o.kind||'keys')==='keys')return askEsther(text,o,meEl); /* esther-answers-first: every typed message goes to her live brain; no keyword matcher, no fixed line */
+  if(smp){setTimeout(function(){busy=false;sendB.disabled=false;var r=sampleReply(o.kind||'keys');her(r.t,r.go?{go:1}:null);if(r.sys)sys(r.sys);if(sd){cur.seed='';}},900+Math.random()*700);return}
   if(WHO!=='sophia')return askTo(WHO,text,o,meEl);
   var P=chunks(text,sd),i=0,done=false;
   var t=setTimeout(function(){fail('Sophia is taking longer than usual.',true)},60000);
@@ -349,6 +351,25 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
     fail(j&&j.__s===0?'No connection.':j&&j.__s===429?'Sophia has had a lot of messages today; try again later.':'Sophia could not answer just now.')
    }).catch(function(){fail('No connection.')})}
   next()}
+
+ /* esther-answers-first (22 Dec 2026): the sample back office Esther. The live brain answers in words; the server returns open (one real screen, only for a command) and suggest (a tap chip, for a question).
+    The page never opens a screen on its own for a question, and never invents a line when the brain is down: the person's message goes back in the box. */
+
+ /* Dec 22: price, plan and trial questions belong to Alex. Open her panel with the question already asked. */
+ function ctToAlex(q){var T=window.top,W=window;function go(){try{var F=(T.ctAlexAsk?T:(W.ctAlexAsk?W:null));if(F){F.ctAlexAsk(q);return true}}catch(e){}return false}
+  if(go())return;var sc;try{sc=W.document.createElement('script');sc.src='/assets/ct-alex-sales.js?v=1222b';sc.onload=function(){setTimeout(go,400)};W.document.head.appendChild(sc)}catch(e){}}
+ var EACT={setup:['go:setup','Set up'],photo:['su:photo','Your photo'],videos:['su:vids','Your videos'],logo:['go:logo','Your logo'],hours:['go:hours','Working hours'],profile:['go:edit','Name, license, service area'],assistant:['go:asst','Your assistant'],found:['go:found','Get found on Google'],front_desk:['go:messages','Front Desk'],prospects:['mf:people','Prospects'],clients:['mf:clients','Clients'],live_now:['mf:live','Live now'],activity:['tab:activity','Activity'],homepage:['hp:','Customize your homepage'],website:['go:mypage','My website'],share:['go:share','Share my website'],qr:['go:qr','QR code'],marketing_codes:['go:doors','Marketing codes'],articles:['go:articles','Articles'],bookings:['go:book','Bookings'],claim_folders:['go:binders','Claim folders'],homeowner_tools:['go:tools','Homeowner tools'],insights:['go:insights','What\u2019s working'],text_homeowner:['go:letters','Text a homeowner'],contact_card:['go:card','Contact card'],referrals:['go:earn','Referrals'],system:['go:plans','Your system']};
+ function askEsther(text,o,meEl){var done=false,t=0;
+  function end(){done=true;clearTimeout(t);busy=false;sendB.disabled=false;typing(false)}
+  function back(msg){if(meEl){meEl.remove();cur.msgs.pop();saveTh(smp,cur);openKeys(text);sys(msg+' Your message is back in the box; send it again in a moment.');return}pend={text:text,o:{kind:o.kind}};sys(msg,['Send again','data-ctscagain'])}
+  var hist=[];(cur.msgs||[]).forEach(function(x){if(x&&(x.r==='me'||x.r==='her')&&x.t&&!x.ph)hist.push({role:x.r==='me'?'user':'assistant',text:String(x.t).slice(0,900)})});
+  hist=hist.slice(-14);if(!hist.length||hist[hist.length-1].role!=='user'||hist[hist.length-1].text!==String(text).slice(0,900))hist.push({role:'user',text:String(text).slice(0,900)});
+  t=setTimeout(function(){if(done)return;end();back('Esther is taking longer than usual.')},14000);
+  try{fetch('/api/pages/live/esther',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({surface:'app_sample',messages:hist,context:{page:'sample back office',adjuster_name:'Sample'}})}).then(function(r){return r.json().catch(function(){return null})}).then(function(d){if(done)return;
+   if(d&&d.ok&&d.reply){end();var sg=d.suggest&&EACT[d.suggest]?d.suggest:null;her(String(d.reply),sg?{chip:sg}:null);
+    if(d.open&&EACT[d.open]){try{window.top.__ctRun(EACT[d.open][0],text)}catch(e){}}
+    if(d.handoff&&d.handoff.to==='alex'){var hq=String(d.handoff.question||text).slice(0,500);setTimeout(function(){ctToAlex(hq)},900)}return}
+   end();back('Esther could not answer just now.')}).catch(function(){if(!done){end();back('No connection.')}})}catch(e){if(!done){end();back('No connection.')}}}
 
  /* Esther and Alex, real accounts. Alex never says more than what happened: sent, saved for later, or not sent. */
  var ALN=0;
@@ -523,6 +544,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
  /* ---- one tap handler ---- */
  root.addEventListener('click',function(e){var t=e.target.closest('button,[data-ctschsx]');if(!t||!root.contains(t))return;
   if(t.hasAttribute('data-ctsw')){e.preventDefault();return setWho(t.getAttribute('data-ctsw'))}
+  if(t.hasAttribute('data-ctscopen')){e.preventDefault();var E2=EACT[t.getAttribute('data-ctscopen')];if(E2){stopAll();try{window.top.__ctRun(E2[0],'')}catch(x){}}return}
   if(t.hasAttribute('data-ctscto')){e.preventDefault();var to=t.getAttribute('data-ctscto');stopAll();try{if(to==='introgate'&&window.ctIntroGate)window.ctIntroGate(function(){});else if(to==='cardvideos'&&window.ctCardVideos)window.ctCardVideos();else C().go(to)}catch(x){}return}
   if(t.hasAttribute('data-ctscback')){e.preventDefault();if(hsOpen)return hsShow(false);if(cur!==fresh)return backToFresh();return leave(root)}
   if(t.hasAttribute('data-ctschsx')){e.preventDefault();return hsShow(false)}
