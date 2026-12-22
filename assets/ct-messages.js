@@ -407,7 +407,7 @@
     /* Dec 11 (founder rule): a claim folder is issued only when an appointment is set. Set appointment opens Bookings prefilled;
        saving it issues the binder and moves the person to Clients (ct-livetab.js window.ctApptMade). */
     if (note) h += '<p class="mse" style="padding:8px 4px;color:#C4473A">' + esc(note) + '</p>';
-    h += '<div class="mti">' + (t.kind === 'lead' ? '<button type="button" class="mtcal" data-msappt="' + esc(t.id) + '" aria-label="Set appointment" title="Set appointment"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>' : '') + '' + '<div class="mbx" data-nomic><textarea id="mti" rows="1" placeholder="Message ' + esc(t.name.split(' ')[0]) + '" autocomplete="off"></textarea><button class="cta mtsd mbb mbs" data-mssend="' + esc(t.id) + '" aria-label="Send"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></button></div></div>';
+    h += '<div class="mti">' + (t.kind === 'lead' ? '<button type="button" class="mtcal" data-msappt="' + esc(t.id) + '" aria-label="Set appointment" title="Set appointment"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>' : '') + '' + (t._tk ? '<button type="button" class="mtbk" data-ccbook="' + esc(t.id) + '" aria-label="Send times"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Send times</button>' : '') + '<div class="mbx" data-nomic><textarea id="mti" rows="1" placeholder="Message ' + esc(t.name.split(' ')[0]) + '" autocomplete="off"></textarea><button class="cta mtsd mbb mbs" data-mssend="' + esc(t.id) + '" aria-label="Send"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></button></div></div>';
     return h;
   }
   /* Dec 11: tells a page that shows the app inside it (the client hand-off viewer, /scratch/handoff/) that this person just moved to Clients. Nothing else listens. */
@@ -596,7 +596,7 @@
     document.head.appendChild(c); })();
   C.reg('messages', 'Front Desk', view);
   /* a sample thread in a real account: the demo's built-in lines (Gloria, Cedric) get the sample names too */
-  function tviewS() { var h = tview(), t = curT(); return t && t._s && real() && window.ctSample && ctSample.scrub ? ctSample.scrub(h) : h; }
+  function tviewS() { var h = tview(), t = curT(); try { h = ccBar(t) + h; } catch (e) {} return t && t._s && real() && window.ctSample && ctSample.scrub ? ctSample.scrub(h) : h; }
   C.reg('thread', 'Conversation', tviewS);
   document.addEventListener('click', function (e) {
     var ms = document.getElementById('mas'); if (ms && ms.classList.contains('on') && !ms.contains(e.target) && e.target.closest && e.target.closest('.view[data-v=thread]')) { e.stopPropagation(); e.preventDefault(); aOpen = 0; ms.classList.remove('on'); return; }
@@ -863,7 +863,7 @@
     /* prospects stay calm: nothing re-sorts; a chip changes in place now and then, and the oldest leaves to Clients when the line gets long */
     var pr = list.filter(isPros);
     if (now - lastProg > 28000) { var tp = pr.filter(function (t) { return t._cr && (stg(t) === 'type' || stg(t) === 'photo'); })[0]; if (tp) { lastProg = now; tp._stg = 'name'; tp.live = 0; tp.phone = '(904) 555-01' + crInt(10, 99); tp.last = String(tp.name).split(' ')[0] + ' gave a name and number.'; tp.msgs.push(['n', 'Number given.']); ch = true; } }
-    if (pr.length > 8 && now - lastCap > 40000) { var old = pr.slice().sort(function (a, b) { return pqOf(a) - pqOf(b); })[0]; if (old && old.id !== open) { lastCap = now; moveStage(old.id, 'sched'); } }
+    if (false && pr.length > 8 && now - lastCap > 40000) { var old = pr.slice().sort(function (a, b) { return pqOf(a) - pqOf(b); })[0]; if (old && old.id !== open) { lastCap = now; moveStage(old.id, 'sched'); } }
     if (ch || crDirty) crPaint();
   }
   document.addEventListener('pointerdown', function () { pdn = Date.now(); }, true); document.addEventListener('pointerup', function () { pdn = 0; }, true); document.addEventListener('pointercancel', function () { pdn = 0; }, true);
@@ -871,10 +871,11 @@
   /* Dec 22 (Ezekiel): COMMAND CENTER on Home. Too much visibility is the rule. An On duty switch, one calm line of live counts, "Talking to you now"
      (people who started typing while he is on duty; he takes the conversation), and a small feed of everything happening. Sample only.
      On duty: a Live now visitor who starts typing leaves Live now and shows here instead of Prospects. Off duty: Prospects, as before. */
-  var CCDUTY = false, CCEV = [], CCCAP = 4, CCPING = [], CCLASTP = 0, CCCON = ['Roof', 'Water leak', 'Ceiling stain', 'Wind damage', 'Hail', 'Plumbing', 'Denied claim', 'Low estimate', 'Slow carrier', 'Not sure'];
+  var CCDUTY = false, CCCALLS = false, CCEV = [], CCCAP = 4, CCPING = [], CCLASTP = 0, CCCON = ['Roof', 'Water leak', 'Ceiling stain', 'Wind damage', 'Hail', 'Plumbing', 'Denied claim', 'Low estimate', 'Slow carrier', 'Not sure'];
   var CCTR = { arr: 'Landed on your site', art: 'Read an article', about: 'About Me', lic: 'License check', pa: '\u201CWhat is a public adjuster?\u201D video', read: 'Your video' };
   var CCFE = { arr: 'landed on your site', art: 'is reading an article', about: 'opened About Me', lic: 'checked your license', pa: 'started \u201CWhat is a public adjuster?\u201D', read: 'started your video' };
   function ccFirst() { try { var f = window.ctSample && ctSample.first && ctSample.first(); if (f && f !== 'your adjuster') return f; } catch (e) {} return 'Cedric'; }
+  function ccPh() { try { localStorage.setItem('ct_phone', CCDUTY && CCCALLS ? '1' : '0'); } catch (e) {} }
   function ccOn() { return !real() && smpOK(); }
   function ccEvt(t, txt, id) { if (!t) return; CCEV.unshift({ at: Date.now(), tx: String(t.name).split(' ')[0] + ' ' + txt, id: t.id }); if (CCEV.length > 30) CCEV.length = 30; }
   function ccTr(t, k) { (t._tr = t._tr || []); if (t._tr[t._tr.length - 1] !== CCTR[k]) t._tr.push(CCTR[k]); }
@@ -904,13 +905,13 @@
     if (!hasA) { var ix = 0; for (var i = 0; i < m.length; i++) if (m[i][0] === 'n') ix = i + 1; m.splice(ix, 0, ['a', 'Hi ' + f + ', I\u2019m Esther, ' + ccFirst() + '\u2019s assistant. What happened at your home?']); }
     var tk = ccTalk(); while (tk.length > 6) { var o = tk.filter(function (y) { return !y._tkn && y.id !== t.id && y.id !== open; })[0]; if (!o) break; ccRelease(o); tk = ccTalk(); }
     var inT = false; try { inT = C.cur && C.cur() === 'thread' && open && open !== t.id; } catch (e) {}
-    t._tkn = 1; (t.msgs = t.msgs || []).push(['n', ccFirst() + ' joined']); ccEvt(t, 'is talking with ' + ccFirst());
+    ccEvt(t, 'is waiting for you');
     if (to === 'photo') ccPing(t, f + ' sent a photo', 'You are in the conversation with ' + f + '.'); else if (to === 'human') ccPing(t, f + ' asked for a human', 'You are in the conversation with ' + f + '.');
-    if (!inT) { try { ccOpen(t.id, false); } catch (e) {} }
+    if (!inT) { try { ccOpen(t.id, false); } catch (e) {} } else if (to === 'type') ccPing(t, f + ' is typing', 'Waiting in line. Swipe to bring ' + f + ' up.');
   }
   function ccOpen(id, join) {
     var t = (list || []).filter(function (y) { return y.id === id; })[0]; if (!t) return; var f = ccFirst();
-    if (join && t._tk && !t._tkn) { t._tkn = 1; t._tkAt = Date.now(); t.unread = 0; (t.msgs = t.msgs || []).push(['n', f + ' joined']); ccEvt(t, 'is talking with ' + f); }
+    if (t._tk && !t._tkn) { t._tkn = 1; t._tkAt = Date.now(); t.unread = 0; (t.msgs = t.msgs || []).push(['n', f + ' joined']); ccEvt(t, 'is talking with ' + f); }
     filt = 'cc'; binTab = 0; docOpen = null; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); ccPaint();
   }
   function ccNeed() { if (!ccOn()) return 0; var n = 0; (list || []).forEach(function (t) { if (t.kind !== 'lead') return; var g = stg(t); if (t._tk && !ccIsOpen(t)) n++; else if (!t._tk && isPros(t) && (g === 'human' || g === 'photo') && t.unread) n++; }); return n; }
@@ -922,13 +923,14 @@
   function ccBtn(k, v, w) { return '<button type="button" class="ccn" data-ccn="' + k + '"><b>' + v + '</b> ' + w + '</button>'; }
   function ccHtml() {
     if (!ccOn()) return ''; load(); var n = ccCounts(), tk = ccTalk(), F = ccFirst();
-    var h = '<div class="cch"><span><b>Command center</b><small>' + (CCDUTY ? 'You are the front desk. Typers open here' : 'Visitors who type go to Prospects') + '</small></span><button type="button" class="ccsw' + (CCDUTY ? ' on' : '') + '" role="switch" aria-checked="' + (CCDUTY ? 'true' : 'false') + '" data-ccduty="1"><i></i><b>' + (CCDUTY ? 'On duty' : 'Off duty') + '</b></button></div>';
+    var sw = function (k, on, a, b) { return '<button type="button" class="ccsw' + (on ? ' on' : '') + '" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" data-cc' + k + '="1"><i></i><b>' + (on ? a : b) + '</b></button>'; };
+    var h = '<div class="cch"><span><b>Command center</b><small>' + (CCDUTY ? 'You are the front desk. Typers open here' : 'Visitors who type go to Prospects') + '</small></span></div><div class="ccws">' + sw('duty', CCDUTY, 'On duty', 'Off duty') + sw('calls', CCCALLS, 'Taking calls', 'Calls off') + '</div>';
     h += '<div class="ccc">' + ccBtn('live', n.w, 'watching') + ccBtn('live', n.r, 'reading') + ccBtn('live', n.ty, 'typing') + '<button type="button" class="ccn" data-ccn="talk"><b>' + n.tk + '</b> talking to you</button>' + ccBtn('people', n.wt, 'waiting on you') + '</div>';
     h += '<p class="ccl">Talking to you now</p>';
     if (!tk.length) h += '<p class="cce">' + (CCDUTY ? 'Nobody yet. The next visitor who starts typing opens here, and you are in the conversation.' : 'You are off duty. Esther handles every visitor. Turn on duty and a visitor who starts typing opens here, live with you.') + '</p>';
     else h += tk.map(function (t) {
       var tp = ccTapped(t, 1), tr = (t._tr && t._tr.length ? t._tr : [CCTR.read]), chips = tp.slice(0, 2).map(function (c) { return '<i>' + esc(c) + '</i>'; }).join('') + (tp.length > 2 ? '<i>+' + (tp.length - 2) + '</i>' : '');
-      return '<div class="cck" data-cctake="' + esc(t.id) + '" role="button" tabindex="0" aria-label="Back to the conversation with ' + esc(t.name) + '"><span class="ccb">' + vbar(t, true) + '</span><span class="cca">' + esc(ini(t.name)) + '</span><div class="ccr"><span class="cct"><b>' + esc(t.name) + '</b><em>With you</em></span><span class="ccd">' + esc(t.city || '') + ' \u00B7 ' + esc(tr[tr.length - 1]) + '</span><span class="ccp">' + (chips || '<i>No concern yet</i>') + '</span></div><span class="cckb" aria-hidden="true">&rsaquo;</span></div>';
+      return '<div class="cck" data-cctake="' + esc(t.id) + '" role="button" tabindex="0" aria-label="Back to the conversation with ' + esc(t.name) + '"><span class="ccb">' + vbar(t, true) + '</span><span class="cca">' + esc(ini(t.name)) + '</span><div class="ccr"><span class="cct"><b>' + esc(t.name) + '</b><em>' + (t._tkn ? 'With you' : 'Waiting ' + ccAgo2(t._tkAt)) + '</em></span><span class="ccd">' + esc(t.city || '') + ' \u00B7 ' + esc(tr[tr.length - 1]) + '</span><span class="ccp">' + (chips || '<i>No concern yet</i>') + '</span></div><span class="cckb" aria-hidden="true">&rsaquo;</span></div>';
     }).join('');
     h += '<p class="ccl">Happening now</p>';
     h += CCEV.length ? '<div class="ccf" data-ccfeed="1" role="button" tabindex="0" aria-label="Open Live now">' + CCEV.slice(0, 6).map(function (e) { return '<span class="ccv"><b>' + esc(e.tx) + '</b><em>' + ccAgo(e.at) + '</em></span>'; }).join('') + '</div>' : '<p class="cce">Visitors show here as they arrive.</p>';
@@ -936,20 +938,21 @@
   }
   function ccPaint() { try { if (!ccOn()) return; var els = document.querySelectorAll('[data-cc]'); if (!els.length) return; var h = ccHtml(); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; els[i].__sig = h; els[i].innerHTML = h; } } catch (e) {} }
   function ccDuty(on) {
-    CCDUTY = !!on; try { localStorage.setItem('ct_duty', CCDUTY ? '1' : '0'); } catch (e) {} if (!CCDUTY) { ccTalk().forEach(function (t) { if (!ccIsOpen(t)) ccRelease(t); }); }
+    CCDUTY = !!on; ccPh(); if (!CCDUTY) { ccTalk().forEach(function (t) { if (!ccIsOpen(t)) ccRelease(t); }); }
     ccEvt({ name: 'You', id: '' }, CCDUTY ? 'are on duty' : 'are off duty'); CCEV[0].tx = CCDUTY ? 'You are on duty' : 'You are off duty';
     try { bPaint(); } catch (e) {} ccPaint(); refresh();
   }
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-cc] button,[data-cc] .ccf,[data-cc] .cck'); if (!el || !el.closest('[data-cc]')) return; e.stopPropagation(); e.preventDefault();
     if (el.hasAttribute('data-ccduty')) return ccDuty(!CCDUTY);
+    if (el.hasAttribute('data-cccalls')) { CCCALLS = !CCCALLS; ccPh(); ccEvt({ name: 'You', id: '' }, CCCALLS ? 'are taking calls' : 'stopped taking calls'); try { bPaint(); } catch (e) {} ccPaint(); refresh(); return; }
     if (el.hasAttribute('data-cctake')) return ccOpen(el.getAttribute('data-cctake'), false);
     var k = el.getAttribute('data-ccn'); if (k === 'talk') { var tk = ccTalk()[0]; if (tk) return ccOpen(tk.id, false); return; }
     if (k === 'people') { filt = 'people'; q = ''; C.go('messages'); return; }
     filt = 'live'; q = ''; C.go('messages');
   }, true);
   (function () { var c = document.createElement('style'); c.textContent = '.msf em.gl{animation:ccgl 1.6s ease-in-out infinite;box-shadow:0 0 0 0 rgba(245,165,36,.8)}@keyframes ccgl{0%,100%{box-shadow:0 0 0 0 rgba(245,165,36,.8)}50%{box-shadow:0 0 0 5px rgba(245,165,36,0)}}@media(prefers-reduced-motion:reduce){.msf em.gl{animation:none;box-shadow:0 0 0 2px #F5A524}}.msf span{padding-left:4px;padding-right:4px}[data-cc]:empty{display:none}[data-cc]{color:#F4F4F5;margin:0 0 8px;padding:8px 12px 6px;background:#131418;border:1px solid rgba(245,165,36,.28);border-radius:16px;cursor:default}.cch{display:flex;align-items:center;gap:8px;min-height:44px}.cch>span{flex:1;min-width:0}.cch b{font:800 15px/1.2 Inter,system-ui;display:block}.cch small{font:500 13px/1.3 Inter,system-ui;color:#C4C8D0;display:block}' +
-    '.ccsw{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;min-width:112px;padding:0 12px 0 6px;border-radius:24px;border:2px solid #6B7280;background:#23262d;color:#F4F4F5;cursor:pointer;font:800 14px Inter,system-ui}.ccsw i{width:26px;height:26px;border-radius:50%;background:#8B93A0;flex:none;transition:transform .2s}.ccsw b{font:800 14px Inter,system-ui;display:inline}.ccsw.on{background:#F5A524;border-color:#F5A524;color:#15171C;flex-direction:row-reverse;padding:0 6px 0 12px}.ccsw.on i{background:#15171C}' +
+    '.ccws{display:flex;gap:8px;margin:2px 0 4px}.ccws .ccsw{flex:1;min-width:0}.ccsw{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 6px;border-radius:24px;border:2px solid #6B7280;background:#23262d;color:#F4F4F5;cursor:pointer;font:800 14px Inter,system-ui}.ccsw i{width:26px;height:26px;border-radius:50%;background:#8B93A0;flex:none;transition:transform .2s}.ccsw b{font:800 14px Inter,system-ui;display:inline}.ccsw.on{background:#F5A524;border-color:#F5A524;color:#15171C;flex-direction:row-reverse;padding:0 6px 0 12px}.ccsw.on i{background:#15171C}' +
     '.ccc{display:flex;flex-wrap:wrap;gap:0 4px;margin:2px 0 4px}.ccn{min-height:40px;padding:0 8px;border:0;background:none;color:#D5D8DE;font:500 13px Inter,system-ui;cursor:pointer;border-radius:10px}.ccn b{font:800 15px Inter,system-ui;color:#F5A524}.ccn:active{background:rgba(255,255,255,.1)}' +
     '.ccl{margin:6px 0 2px;font:800 13px Inter,system-ui;letter-spacing:.4px;text-transform:uppercase;color:#C4C8D0}.cce{margin:2px 0 6px;font:500 13px/1.4 Inter,system-ui;color:#C4C8D0}' +
     '.cck{position:relative;display:flex;align-items:center;gap:10px;padding:9px 0;min-height:56px;border-top:1px solid rgba(255,255,255,.1);cursor:pointer}.ccb{position:absolute;left:0;right:0;top:0;height:2px;display:block}.ccb .vbr{position:absolute;left:0;right:0;top:0}.cca{flex:none;width:36px;height:36px;border-radius:50%;background:#2A2E36;color:#F5A524;display:grid;place-items:center;font:800 13px Inter,system-ui}.ccr{flex:1;min-width:0;display:block}.cct{display:flex;align-items:baseline;gap:8px;min-width:0}.cct b{font:700 14px/1.3 Inter,system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.cct em{flex:none;font:600 13px Inter,system-ui;font-style:normal;color:#F5A524}.ccd{display:block;font:500 13px/1.35 Inter,system-ui;color:#C4C8D0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ccp{display:flex;gap:4px;overflow:hidden;white-space:nowrap;margin-top:2px}.ccp i{flex:none;font:500 13px/1.3 Inter,system-ui;font-style:normal;color:#E8EAEE;border:1px solid rgba(255,255,255,.25);border-radius:9px;padding:0 7px}.cckb{flex:none;font:400 26px/1 Inter,system-ui;color:#8B93A0}' +
@@ -960,13 +963,13 @@
     if (!ccOn() || !list || list !== SAMPLE || document.hidden) return; var now = Date.now();
     if (!ccTick.c || now > ccTick.c) { ccTick.c = now + 4000 + Math.random() * 5000; var w = list.filter(function (t) { var g = stg(t); return t._cr && !t._gone && (g === 'read' || g === 'pa') && t.id !== open; }), t = w.length ? crPick(w) : null;
       if (t && stg(t) === 'read') { var tp = ccTapped(t, prog(t)); if (tp.length) { var c = crPick(tp); ccEvt(t, 'tapped ' + c); ccPing(t, String(t.name).split(' ')[0] + ' tapped ' + c, 'Watching your video now.'); } } }
-    if (!ccTick.k || now > ccTick.k) { ccTick.k = now + 30000 + Math.random() * 20000; var p = list.filter(function (t) { return !t._gone && (t._tk || isPros(t)) && t.kind === 'lead' && t.id !== open; }), q2 = p.length ? crPick(p) : null; if (q2 && CCDUTY) ccCall(q2); }
+    if (!ccTick.k || now > ccTick.k) { ccTick.k = now + 30000 + Math.random() * 20000; var p = list.filter(function (t) { return !t._gone && (t._tk || isPros(t)) && t.kind === 'lead' && t.id !== open; }), q2 = p.length ? crPick(p) : null; if (q2 && CCDUTY && CCCALLS) ccCall(q2); }
     if (!CCDUTY) ccTalk().forEach(function (t) { if (!ccIsOpen(t)) ccRelease(t); });
   }, 1000);
 
   /* a visitor taps Call while he is on duty: his phone rings (a clean incoming call screen). Answer opens the conversation; Decline or ignoring it just ends the call. No texting. */
   function ccCall(t) {
-    if (!CCDUTY || !ccOn() || document.getElementById('cccall')) return; var f = String(t.name).split(' ')[0], tp = ccTapped(t, 1), host = document.getElementById('app') || document.body;
+    if (!CCDUTY || !CCCALLS || !ccOn() || document.getElementById('cccall')) return; var f = String(t.name).split(' ')[0], tp = ccTapped(t, 1), host = document.getElementById('app') || document.body;
     ccEvt(t, 'tapped Call');
     var o = document.createElement('div'); o.id = 'cccall'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Incoming call from ' + t.name);
     o.innerHTML = '<p class="ccc1">Incoming call</p><b class="ccc2">' + esc(t.name) + '</b><p class="ccc3">' + esc(t.city || '') + '</p><p class="ccc4">Tapped Call on your website' + (tp.length ? '. Concerns: ' + esc(tp.slice(0, 3).join(', ')) : '') + '</p><div class="ccc5"><button type="button" class="ccx" data-d="1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" transform="rotate(135 12 12)"/></svg>Decline</button><button type="button" class="ccx a" data-a="1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Answer</button></div>';
@@ -979,12 +982,47 @@
     o.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.stopPropagation(); end(b.getAttribute('data-a') ? 1 : 0); });
     tm = setTimeout(function () { end(2); }, 30000); host.appendChild(o);
   }
-  window.addEventListener('storage', function (e) { if (e.key !== 'ct_call' || !CCDUTY || !ccOn() || !list) return; var p = list.filter(function (t) { return t.kind === 'lead' && !t._gone && t.id !== open; }); if (p.length) ccCall(crPick(p)); });
+  window.addEventListener('storage', function (e) { if (e.key !== 'ct_call' || !CCDUTY || !CCCALLS || !ccOn() || !list) return; var p = list.filter(function (t) { return t.kind === 'lead' && !t._gone && t.id !== open; }); if (p.length) ccCall(crPick(p)); });
   (function () { var c = document.createElement('style'); c.textContent = '#cccall{position:absolute;inset:0;z-index:80;background:#0B0C0F;color:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;font-family:Inter,system-ui}.ccc1{margin:0;font:600 14px Inter,system-ui;color:#C4C8D0}.ccc2{font:800 28px/1.2 Inter,system-ui}.ccc3{margin:0;font:500 16px Inter,system-ui;color:#D5D8DE}.ccc4{margin:6px 0 0;font:500 14px/1.4 Inter,system-ui;color:#C4C8D0;max-width:280px}.ccc5{display:flex;gap:48px;margin-top:40px}.ccx{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:72px;min-height:64px;border:0;background:none;color:#FF6B6B;font:700 14px Inter,system-ui;cursor:pointer}.ccx.a{color:#5BD48A}@media(prefers-reduced-motion:no-preference){.ccx.a svg{animation:ccring 1.2s ease-in-out infinite}}@keyframes ccring{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}'; document.head.appendChild(c); })();
-  try { localStorage.setItem('ct_duty', '0'); } catch (e) {}
+  try { localStorage.setItem('ct_phone', '0'); } catch (e) {}
+
+  function ccAgo2(at) { var s = Math.max(0, Math.floor((Date.now() - (at || Date.now())) / 1000)); return s < 60 ? s + 's' : Math.floor(s / 60) + 'm'; }
+  function ccOrder() { return ccTalk().slice().sort(function (a, b) { return (a._tkAt || 0) - (b._tkAt || 0); }); }
+  function ccBar(t) {
+    if (real() || !t || !t._tk) return ''; var o = ccOrder(), i = o.indexOf(t), nx = o[i + 1], dots = o.map(function (y, k) { return '<u class="' + (k === i ? 'on' : y._tkn ? 'dn' : '') + '"></u>'; }).join('');
+    return '<div class="ccpgr"><button type="button" data-ccpg="-1" aria-label="Previous conversation"' + (i < 1 ? ' disabled' : '') + '>&lsaquo;</button><div class="ccpm"><span class="ccp1"><b>' + esc(t.name) + '</b> \u00B7 ' + (i + 1) + ' of ' + o.length + '</span><span class="ccp2"><span class="ccdt">' + dots + '</span>' + (t._tkn ? 'With you' : 'Waited ' + ccAgo2(t._tkAt)) + (nx ? ' \u00B7 Next ' + esc(String(nx.name).split(' ')[0]) + ' ' + ccAgo2(nx._tkAt) : '') + '</span></div><button type="button" data-ccpg="1" aria-label="Next conversation"' + (i >= o.length - 1 ? ' disabled' : '') + '>&rsaquo;</button></div>';
+  }
+  function ccPage(d) {
+    var o = ccOrder(), t = o.filter(function (y) { return y.id === open; })[0], i = o.indexOf(t), n = o[i + d]; if (!t || !n) return;
+    if (!n._tkn) { n._tkn = 1; n.unread = 0; (n.msgs = n.msgs || []).push(['n', ccFirst() + ' joined']); ccEvt(n, 'is talking with ' + ccFirst()); }
+    open = n.id; binTab = 0; docOpen = null; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; refresh();
+  }
+  function ccBook(id) {
+    var t = (list || []).filter(function (y) { return y.id === id; })[0]; if (!t || t._bk) return; t._bk = 1; var f = String(t.name).split(' ')[0];
+    t.msgs.push(['n', 'Times sent to ' + f + ': Thu 10 AM, Thu 2 PM, Fri 9 AM']); ccEvt(t, 'got your times'); refresh();
+    setTimeout(function () {
+      t.msgs.push(['h', 'Thursday at 10 AM works.'], ['a', ccFirst() + ' will be out there Thursday at 10 AM.'], ['n', 'Claim folder issued']); ccEvt(t, 'booked Thursday 10 AM');
+      var viewing = C.cur && C.cur() === 'thread' && open === t.id, o = ccOrder(), nx = o.filter(function (y) { return y.id !== t.id; })[0];
+      t._tk = 0; t._tkn = 0; moveStage(t.id, 'sched');
+      if (viewing) { if (nx) { open = nx.id; if (!nx._tkn) { nx._tkn = 1; (nx.msgs = nx.msgs || []).push(['n', ccFirst() + ' joined']); } refresh(); } else { open = null; filt = 'cc'; try { C.go('messages'); } catch (e) {} } }
+      ccPaint(); try { refresh(); } catch (e) {}
+    }, 5000);
+  }
+  var swx = null;
+  document.addEventListener('pointerdown', function (e) { swx = { x: e.clientX, y: e.clientY, t: Date.now(), el: e.target }; }, true);
+  document.addEventListener('pointerup', function (e) {
+    var s0 = swx; swx = null; if (!s0 || real()) return; var dx = e.clientX - s0.x, dy = e.clientY - s0.y;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 50 || Date.now() - s0.t > 900) return; var el = s0.el; if (!el || !el.closest || el.closest('textarea,input,button,#cccall') || !el.closest('#tnpv,.view')) return;
+    try { if (C.cur() !== 'thread') return; } catch (x) { return; } var t = (list || []).filter(function (y) { return y.id === open; })[0]; if (!t || !t._tk) return; ccPage(dx < 0 ? 1 : -1);
+  }, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ccpg],[data-ccbook]'); if (!b) return; e.stopPropagation(); e.preventDefault();
+    if (b.hasAttribute('data-ccpg')) { if (!b.disabled) ccPage(+b.getAttribute('data-ccpg')); } else ccBook(b.getAttribute('data-ccbook'));
+  }, true);
+  (function () { var c = document.createElement('style'); c.textContent = '.ccpgr{flex:none;display:flex;align-items:center;gap:2px;min-height:48px;padding:2px 4px;background:#131418;color:#F4F4F5;border-bottom:1px solid rgba(245,165,36,.28)}.ccpgr>button{flex:none;width:44px;height:44px;border:0;background:none;color:#F5A524;font:400 30px/1 Inter,system-ui;cursor:pointer}.ccpgr>button:disabled{color:#555B66;cursor:default}.ccpm{flex:1;min-width:0}.ccp1,.ccp2{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ccp1{font:500 13px/1.3 Inter,system-ui}.ccp1 b{font-weight:800;font-size:14px}.ccp2{font:500 13px/1.3 Inter,system-ui;color:#C4C8D0}.ccdt{display:inline-flex;gap:4px;margin-right:6px;vertical-align:middle}.ccdt u{width:8px;height:8px;border-radius:50%;background:#555B66;display:block}.ccdt u.dn{background:#B8BEC9}.ccdt u.on{background:#F5A524}.mtbk{flex:none;display:flex;align-items:center;gap:4px;min-height:40px;padding:0 8px;border:0;background:none;color:#F5A524;font:700 13px Inter,system-ui;cursor:pointer}'; document.head.appendChild(c); })();
   function ccTick() {}
   setInterval(function () { if (!pdn) ccPaint(); }, 1500);
-  function pickMoveCalm() { var m = pickMove(); if (!m) return m; var t = (list || []).filter(function (y) { return y.id === m.id; })[0], g = t ? stg(t) : ''; if (PROSG[g] || g === 'sched') { if (Date.now() - lpm < 50000) return null; lpm = Date.now(); } return m; }
+  function pickMoveCalm() { var m = pickMove(); if (!m || m.to === 'sched') return null; var t = (list || []).filter(function (y) { return y.id === m.id; })[0], g = t ? stg(t) : ''; if (PROSG[g] || g === 'sched') { if (Date.now() - lpm < 50000) return null; lpm = Date.now(); } return m; }
 
   window.__ctMsg = { cc: { html: ccHtml, paint: ccPaint, duty: ccDuty, on: function () { return CCDUTY; } }, moveStage: moveStage, pickMove: pickMoveCalm, pickLeave: pickLeave, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'people'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
     /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */
