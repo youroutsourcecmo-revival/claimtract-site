@@ -933,7 +933,7 @@
   }
   function ccPaint() { try { if (!ccOn()) return; var els = document.querySelectorAll('[data-cc]'); if (!els.length) return; var h = ccHtml(); for (var i = 0; i < els.length; i++) { if (els[i].__sig === h) continue; els[i].__sig = h; els[i].innerHTML = h; } } catch (e) {} }
   function ccDuty(on) {
-    CCDUTY = !!on; if (!CCDUTY) { ccTalk().forEach(function (t) { if (!ccIsOpen(t)) ccRelease(t); }); }
+    CCDUTY = !!on; try { localStorage.setItem('ct_duty', CCDUTY ? '1' : '0'); } catch (e) {} if (!CCDUTY) { ccTalk().forEach(function (t) { if (!ccIsOpen(t)) ccRelease(t); }); }
     ccEvt({ name: 'You', id: '' }, CCDUTY ? 'are on duty' : 'are off duty'); CCEV[0].tx = CCDUTY ? 'You are on duty' : 'You are off duty';
     try { bPaint(); } catch (e) {} ccPaint(); refresh();
   }
@@ -957,9 +957,28 @@
     if (!ccOn() || !list || list !== SAMPLE || document.hidden) return; var now = Date.now();
     if (!ccTick.c || now > ccTick.c) { ccTick.c = now + 4000 + Math.random() * 5000; var w = list.filter(function (t) { var g = stg(t); return t._cr && !t._gone && (g === 'read' || g === 'pa') && t.id !== open; }), t = w.length ? crPick(w) : null;
       if (t && stg(t) === 'read') { var tp = ccTapped(t, prog(t)); if (tp.length) { var c = crPick(tp); ccEvt(t, 'tapped ' + c); ccPing(t, String(t.name).split(' ')[0] + ' tapped ' + c, 'Watching your video now.'); } } }
-    if (!ccTick.k || now > ccTick.k) { ccTick.k = now + 30000 + Math.random() * 20000; var p = list.filter(function (t) { return !t._gone && (t._tk || isPros(t)) && t.kind === 'lead' && t.id !== open; }), q2 = p.length ? crPick(p) : null; if (q2) { ccEvt(q2, 'tapped Call'); ccPing(q2, String(q2.name).split(' ')[0] + ' tapped Call', 'They want to talk by phone.'); } }
+    if (!ccTick.k || now > ccTick.k) { ccTick.k = now + 30000 + Math.random() * 20000; var p = list.filter(function (t) { return !t._gone && (t._tk || isPros(t)) && t.kind === 'lead' && t.id !== open; }), q2 = p.length ? crPick(p) : null; if (q2 && CCDUTY) ccCall(q2); }
     if (!CCDUTY) ccTalk().forEach(function (t) { if (!ccIsOpen(t)) ccRelease(t); });
   }, 1000);
+
+  /* a visitor taps Call while he is on duty: his phone rings (a clean incoming call screen). Answer opens the conversation; Decline or ignoring it just ends the call. No texting. */
+  function ccCall(t) {
+    if (!CCDUTY || !ccOn() || document.getElementById('cccall')) return; var f = String(t.name).split(' ')[0], tp = ccTapped(t, 1), host = document.getElementById('app') || document.body;
+    ccEvt(t, 'tapped Call');
+    var o = document.createElement('div'); o.id = 'cccall'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Incoming call from ' + t.name);
+    o.innerHTML = '<p class="ccc1">Incoming call</p><b class="ccc2">' + esc(t.name) + '</b><p class="ccc3">' + esc(t.city || '') + '</p><p class="ccc4">Tapped Call on your website' + (tp.length ? '. Concerns: ' + esc(tp.slice(0, 3).join(', ')) : '') + '</p><div class="ccc5"><button type="button" class="ccx" data-d="1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" transform="rotate(135 12 12)"/></svg>Decline</button><button type="button" class="ccx a" data-a="1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Answer</button></div>';
+    var done = false, tm;
+    function end(ans) {
+      if (done) return; done = true; clearTimeout(tm); o.remove();
+      if (ans === 1) { t._tk = 1; t._tkAt = Date.now(); t._pq = 0; t.live = 1; t.unread = 0; if (!t._tkn) { t._tkn = 1; (t.msgs = t.msgs || []).push(['n', ccFirst() + ' answered ' + f + '\u2019s call']); } ccEvt(t, 'call answered'); ccOpen(t.id, false); }
+      else { ccEvt(t, ans === 2 ? 'call missed' : 'call declined'); try { C.go('home'); } catch (e) {} ccPaint(); }
+    }
+    o.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.stopPropagation(); end(b.getAttribute('data-a') ? 1 : 0); });
+    tm = setTimeout(function () { end(2); }, 30000); host.appendChild(o);
+  }
+  window.addEventListener('storage', function (e) { if (e.key !== 'ct_call' || !CCDUTY || !ccOn() || !list) return; var p = list.filter(function (t) { return t.kind === 'lead' && !t._gone && t.id !== open; }); if (p.length) ccCall(crPick(p)); });
+  (function () { var c = document.createElement('style'); c.textContent = '#cccall{position:absolute;inset:0;z-index:80;background:#0B0C0F;color:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;font-family:Inter,system-ui}.ccc1{margin:0;font:600 14px Inter,system-ui;color:#C4C8D0}.ccc2{font:800 28px/1.2 Inter,system-ui}.ccc3{margin:0;font:500 16px Inter,system-ui;color:#D5D8DE}.ccc4{margin:6px 0 0;font:500 14px/1.4 Inter,system-ui;color:#C4C8D0;max-width:280px}.ccc5{display:flex;gap:48px;margin-top:40px}.ccx{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:72px;min-height:64px;border:0;background:none;color:#FF6B6B;font:700 14px Inter,system-ui;cursor:pointer}.ccx.a{color:#5BD48A}@media(prefers-reduced-motion:no-preference){.ccx.a svg{animation:ccring 1.2s ease-in-out infinite}}@keyframes ccring{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}'; document.head.appendChild(c); })();
+  try { localStorage.setItem('ct_duty', '0'); } catch (e) {}
   function ccTick() {}
   setInterval(function () { if (!pdn) ccPaint(); }, 1500);
   function pickMoveCalm() { var m = pickMove(); if (!m) return m; var t = (list || []).filter(function (y) { return y.id === m.id; })[0], g = t ? stg(t) : ''; if (PROSG[g] || g === 'sched') { if (Date.now() - lpm < 50000) return null; lpm = Date.now(); } return m; }
