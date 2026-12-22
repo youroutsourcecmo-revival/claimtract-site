@@ -187,6 +187,8 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
     x=x.replace(/^(\[[a-z]+\])+/,'');if(!x)return;tl.push({id:++k,who:w,kind:'msg',text:x,src:w==='assistant'?'esther-handoff':'',at:tt(L.length-i+3)})});
    if(PV.appt)tl.push({id:++k,who:'system',kind:'event',text:'Appointment set: '+PV.appt,at:tt(2)});
    tl.push({id:++k,who:'assistant',kind:'msg',src:'esther-handoff',text:"Hi "+hf+", I'm Esther, "+af+"'s assistant. I'm right here in this chat any time "+af+" is out on a roof or with an insurance company. Ask me anything about your claim.",at:tt(1)});
+   /* Dec 22: the booker was answered, so the claim folder is issued and Esther explains what is in it */
+   if(PV.bk&&PV.bk.state==='done')['Your claim folder is ready. Everything for your claim lives in this chat.','Inside: your appointment, your photos and papers, and our messages.','Add photos and papers any time with the camera and clip below. '+af+' sees what you add.','Letters from your insurance company go in there too.'].forEach(function(x){tl.push({id:++k,who:'assistant',kind:'msg',src:'esther-handoff',text:x,at:tt(1)})});
    SCL={'sample':{title:PV.claim||'Your claim',carrier:'',number:'',loss_date:'',stands:PV.appt?'Appointment set':'Claim started'}};
    SD={ok:true,id:'sample',name:hf,adjuster:{name:PV.adjFull||af,first:af,phone:'',slug:'cedric-moore',photo:PV.photo||'',license:'W123456',license_state:'FL'},claim:SCL.sample,timeline:tl,
     photos:tl.some(function(m){return m.kind==='photo'})?[{id:'p1',at:tt(5),who:'homeowner',url:PVph||(/roof|shingle|wind|hail/i.test(PV.claim||'')?'/assets/claimphotos/roof1.jpg':'/assets/claimphotos/ceiling.jpg')}]:[],letters:[],requests:[],request:null,calls:[],items:[],voice_notes:[],
@@ -407,5 +409,48 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 <style>.ctag{align-self:flex-end;font-size:13px;font-weight:700;opacity:.7;margin:4px 8px 0;text-align:right}</style>
 <style>/* ct-size-law */.hd button,#grab,#tabs button,#kinds button,#push,.rq button,#ctrc button,#ctrb button{height:40px;min-height:40px}#ctrc summary,#ctrb summary{min-height:40px;display:flex;align-items:center}#ctrc input,#ctrb input{height:40px;font-size:16px}a.it,.b a{min-height:40px}audio{height:40px}</style>
 <style>/* ct-scan-320 */#kinds{gap:2px;padding-left:2px;padding-right:2px}#kinds button{flex:1 1 auto;padding:0}</style>
+
+<style>/* Dec 22 the booker: the insured's open calendar, inside the phone */
+#bkbar{position:absolute;left:8px;right:8px;bottom:calc(var(--mbh,48px) + 8px);z-index:40;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:24px;background:#0F766E;color:#fff;font:800 16px Inter,system-ui;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;border:0;height:auto}
+#bkbar.done{background:#fff;color:#0F766E;border:1px solid #0F766E;box-shadow:none;cursor:default}
+#bks{color:#17212B;position:absolute;left:0;right:0;bottom:0;z-index:60;max-height:78%;display:flex;flex-direction:column;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.28);padding:10px 10px max(10px,env(safe-area-inset-bottom));overflow:hidden;min-width:0}
+#bks h2{flex:1;font:800 17px/1.25 Inter,system-ui;min-width:0}
+#bks .bkh{display:flex;align-items:center;gap:6px}
+#bks .bkx{flex:none;width:44px;height:44px;border-radius:0;background:transparent;color:#17212B;font-size:28px;line-height:1;padding:0}
+#bks p{font:500 15px/1.3 Inter,system-ui;color:#4A5561;margin:2px 2px 6px}
+#bks .bkl{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;border-top:1px solid #E3E8E6;padding:4px 0}
+#bks .bkd{padding:6px 2px}#bks .bkd b{display:block;font:800 15px Inter,system-ui;margin-bottom:4px}
+#bks .bkd span{display:flex;flex-wrap:wrap;gap:6px}
+#bks .bkt{min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;background:#E6F2F0;color:#0F766E;font:800 15px Inter,system-ui;height:auto}
+#bks .bkt.on{background:#0F766E;color:#fff}
+#bks .bkf{flex:none;display:flex;flex-direction:column;gap:6px;padding-top:8px}
+#bks .bkc{min-height:48px;border-radius:24px;background:#F5A524;color:#111;font:800 16px Inter,system-ui;height:auto}#bks .bkc:disabled{opacity:.4}
+#bks .bkn{min-height:44px;background:transparent;color:#0F766E;font:700 15px Inter,system-ui;height:auto}
+</style>
+<script>/* Dec 22 THE BOOKER (Ezekiel): the adjuster keeps his calendar honest; the insured sees his ENTIRE open calendar, taps a time, confirms; that issues the claim folder. Sample phone: nothing here is made up, the times are the ones the adjuster sent. */
+(function(){var Q=new URLSearchParams(location.search);if(Q.get('pv')!=='1')return;var PV=null;try{PV=JSON.parse(localStorage.getItem('ct_hov')||'null')}catch(e){}var B=PV&&PV.bk;if(!B||!B.slots||!B.slots.length)return;
+ var app=document.querySelector('.app');if(!app)return;var af=PV.adj||'your adjuster',sel=null,DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function post(o){o.ct='ho-time';try{window.parent.postMessage(o,location.origin)}catch(e){}}
+ function chip(z){var s=+String(z.time).slice(0,2),e=z.end?+String(z.end).slice(0,2):0,h=function(x){return (x+11)%12+1},ap=function(x){return x<12?'AM':'PM'};return e?h(s)+(ap(s)!==ap(e)?' '+ap(s):'')+'-'+h(e)+' '+ap(e):h(s)+' '+ap(s)}
+ function bar(txt,done,fn){var b=document.getElementById('bkbar');if(!b){b=document.createElement('button');b.id='bkbar';b.type='button';app.appendChild(b)}b.className=done?'done':'';b.textContent=txt;b.onclick=fn||null;if(done)b.onclick=null}
+ function toast(){var key='ct_bk_toast_'+(B.pick&&B.pick.date)+(B.pick&&B.pick.time);try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}
+  var msg='You are booked. Your claim folder is ready. Photos, papers and messages all go there.',n=0;(function go(){var T=window.ctEstherToast;if(T&&T.play){try{T.play({msg:msg,title:'Your claim folder'})}catch(e){}return}if(++n<20)setTimeout(go,250)})()}
+ if(B.state==='done'){setTimeout(toast,700);return}
+ if(B.state==='none')return;
+ function open(){var old=document.getElementById('bks');if(old)old.remove();var sh=document.createElement('div');sh.id='bks';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Pick a time');
+  var by={},ord=[];B.slots.forEach(function(z){if(!by[z.date]){by[z.date]=[];ord.push(z.date)}by[z.date].push(z)});
+  var h='<div class="bkh"><h2>Pick a time with '+esc(af)+'</h2><button type="button" class="bkx" aria-label="Close">&#215;</button></div><p>'+esc(af)+' is open at these times. Tap one.</p><div class="bkl">';
+  ord.forEach(function(d){var x=new Date(d+'T12:00:00');h+='<div class="bkd"><b>'+DN[x.getDay()]+', '+MN[x.getMonth()]+' '+x.getDate()+'</b><span>'+by[d].map(function(z){return '<button type="button" class="bkt'+(sel&&sel.date===z.date&&sel.time===z.time?' on':'')+'" data-k="'+esc(z.date+'|'+z.time)+'">'+esc(chip(z))+'</button>'}).join('')+'</span></div>'});
+  h+='</div><div class="bkf"><button type="button" class="bkc"'+(sel?'':' disabled')+'>'+(sel?'Confirm '+esc(sel.label):'Pick a time')+'</button><button type="button" class="bkn">None of these. Talk to Esther</button></div>';
+  sh.innerHTML=h;app.appendChild(sh);var bb=document.getElementById('bkbar');if(bb)bb.hidden=true;
+  var lst=sh.querySelector('.bkl'),top=0;
+  sh.onclick=function(e){var t=e.target.closest('button');if(!t)return;
+   if(t.classList.contains('bkx')){sh.remove();if(bb){bb.hidden=false}return}
+   if(t.classList.contains('bkt')){var k=t.getAttribute('data-k').split('|');sel=B.slots.filter(function(z){return z.date===k[0]&&z.time===k[1]})[0]||null;top=lst.scrollTop;open();var l2=document.querySelector('#bks .bkl');if(l2)l2.scrollTop=top;return}
+   if(t.classList.contains('bkc')&&sel){t.disabled=true;sh.remove();post({slot:sel});return}
+   if(t.classList.contains('bkn')){sh.remove();post({none:1});return}}};
+ bar('Pick a time with '+af,false,open);var tk=document.getElementById('talk');if(tk)tk.style.paddingBottom='64px';open();
+})();</script>
 </body>
 </html>

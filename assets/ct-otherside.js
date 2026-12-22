@@ -65,16 +65,16 @@
       }
       if (SEL.src === 'l' && window.ctLiveTab && window.ctLiveTab.hoSrc && window.__ctMsg && window.__ctMsg.adj) {
         var s = window.ctLiveTab.hoSrc(SEL.id), a = window.__ctMsg.adj();
-        if (s) return { first: String(s.name || '').split(' ')[0], full: s.name, claim: s.claim, appt: s.appt, adj: a.adj, adjFull: a.adjFull, photo: a.photo, msgs: s.msgs };
+        if (s) return { first: String(s.name || '').split(' ')[0], full: s.name, claim: s.claim, appt: s.appt, adj: a.adj, adjFull: a.adjFull, photo: a.photo, msgs: s.msgs, bk: s.bk || null };
       }
     } catch (e) {}
     return null;
   }
-  function sigOf(o) { return o ? o.full + '|' + (o.msgs || []).length + '|' + JSON.stringify((o.msgs || []).slice(-1)).slice(0, 80) + '|' + (o.appt || '') : 'none'; }
+  function sigOf(o) { return o ? o.full + '|' + (o.msgs || []).length + '|' + JSON.stringify((o.msgs || []).slice(-1)).slice(0, 80) + '|' + (o.appt || '') + '|' + (o.bk ? o.bk.state + (o.bk.slots || []).length : '') : 'none'; }
   function srcFor(k, o) {
     var t = Date.now();
     if (k === 'cc') return '/backoffice/sampleadjuster/contractor.html?lbl=' + encodeURIComponent('Contractor') + (o ? '&n=' + encodeURIComponent(o.first) + '&t=' + t : '');
-    if (o) { try { localStorage.setItem('ct_hov', JSON.stringify({ first: o.first, claim: o.claim || '', appt: o.appt || '', adj: o.adj || 'Cedric', adjFull: o.adjFull || '', photo: o.photo || '', msgs: o.msgs || [], at: t })); } catch (e) {} }
+    if (o) { try { localStorage.setItem('ct_hov', JSON.stringify({ first: o.first, claim: o.claim || '', appt: o.appt || '', adj: o.adj || 'Cedric', adjFull: o.adjFull || '', photo: o.photo || '', msgs: o.msgs || [], bk: o.bk || null, at: t })); } catch (e) {} }
     return '/binder/?c=sample&lbl=' + encodeURIComponent('Homeowner') + (o ? '&pv=1' : '') + '&t=' + t;
   }
   function reload() {
@@ -276,6 +276,10 @@
 
   addEventListener('resize', function () { if (P.length) layout(); });
   /* Dec 21: a message typed on the homeowner phone lands in the open conversation on the adjuster's side */
+  /* Dec 22: the insured answers the booker on the homeowner phone (a time, or None of these); the answer lands in the open thread */
+  addEventListener('message', function (e) { try { var d = e.data; if (e.origin !== location.origin || !d || d.ct !== 'ho-time' || !SEL) return; var M = window.__ctMsg;
+    if (SEL.src === 'l' && window.ctLiveTab) { if (d.none) window.ctLiveTab.bookerNone(SEL.id); else if (d.slot) window.ctLiveTab.bookerAnswer(SEL.id, d.slot); }
+    else if (SEL.src === 'm') { var tw = threads().filter(function (x) { return x.id === SEL.id; })[0], MM = tw && tw.win && tw.win.__ctMsg && tw.win.__ctMsg.bookerAnswer ? tw.win.__ctMsg : M; if (MM && MM.bookerAnswer) { if (d.none) MM.bookerNone(SEL.id); else if (d.slot) MM.bookerAnswer(SEL.id, d.slot); } } } catch (x) {} });
   addEventListener('message', function (e) { try { var d = e.data; if (e.origin !== location.origin || !d || d.ct !== 'ho-msg' || !d.t || !SEL) return; var ok = false; if (SEL.src === 'l' && window.ctLiveTab && window.ctLiveTab.homeSent) ok = window.ctLiveTab.homeSent(SEL.id, d.t); else if (SEL.src === 'm') { var tw = threads().filter(function (x) { return x.id === SEL.id; })[0], M = tw && tw.win && tw.win.__ctMsg && tw.win.__ctMsg.homeSent ? tw.win.__ctMsg : window.__ctMsg; if (M && M.homeSent) ok = M.homeSent(SEL.id, d.t); } } catch (x) {} });
   var tm = setInterval(function () { mkMenus(); tick(); }, 800);
   /* Dec 22: a one-tap message lands in the homeowner phone as an Esther toast over the claim folder (the phone reloads first so the thread already holds the note) */

@@ -425,6 +425,7 @@
       var av = who === 'a' ? '<img class="mtav" src="/assets/esther-face.png" alt="Your assistant" title="Your assistant">' : who === 'h' ? '<span class="mtav mti2" title="' + esc(t.name) + '">' + esc(ini(t.name)) + '</span>' : '';
       if (String(m[1]).indexOf('[req]') === 0) return window.ctReq ? window.ctReq.msg(t, m[1].slice(5), mi) : '';
       if (m[1] === '[pick]') return '<div class="mtr c" id="mm' + mi + '">' + (window.ctCourse ? window.ctCourse.btn(window.ctCourse.match('roofer tarp protect the home from further damage')) : '') + '<div class="mtm c mpk"><p>Gloria, I need a roofing contractor to come out and put a tarp on the roof. Here are three roofers to pick from. Pick one or all of them, and they\'ll contact you. Your policy requires you to protect the home from further damage, but you\'re not obligated to choose any of them. You can choose anyone you want, any roofer, or your husband can get up there and do it.</p>' + PICKS.map(function (x, i) { return '<button class="mpo' + (pickSel[i] ? ' on' : '') + '" data-mpick="' + i + '"' + (pickDone ? ' disabled' : '') + '><i>' + (pickSel[i] ? '&#10003;' : '') + '</i><span><b>' + esc(x[0]) + '</b><small>' + esc(x[1]) + '</small></span></button>'; }).join('') + (pickDone ? '<div class="mpd">Sent. Only the roofers Gloria picked get her number and address.</div>' : '<button class="mpgo" data-mpdone="1">Send my choice</button><div class="mpd">This is what Gloria sees. Tap as Gloria to try it.</div>') + '</div></div>';
+      if (m[1] === '[booker]') { var bk = t.bk || {}, fb = esc(t.name.split(' ')[0]); return '<div class="mtr c" id="mm' + mi + '"><div class="mtm c mbkc"><b>Booker ' + (bk.state === 'done' ? 'answered' : 'sent') + '</b><span>' + (bk.state === 'done' ? fb + ' chose ' + esc(bk.pick && (bk.pick.long || bk.pick.label) || '') : bk.state === 'none' ? fb + ' needs another time' : (bk.slots || []).length + ' open times sent. Waiting for ' + fb + '.') + '</span></div></div>'; }
       if (who === 'n') return '<div class="mtn" id="mm' + mi + '"><span>&#128274; ' + esc(m[1]) + '</span><small>Only you and Sophia see this</small>' + (m[2] && m[2].art != null && A[m[2].art] ? '<button type="button" class="ctbec' + (estB === 'chat' ? ' pul' : '') + '" data-masel="' + m[2].art + '" style="display:inline-flex;align-items:center;gap:5px;margin-top:5px;border:0;background:none;padding:2px 0;color:#F5A524;font:700 12px Inter,sans-serif;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>Became an article</button>' : '') + '</div>';
       var cm = (window.ctCourse && String(m[1]).charAt(0) !== '[') ? window.ctCourse.match(m[1]) : [];
       if (cm.length) av = '<span class="mtac">' + av + window.ctCourse.btn(cm) + '</span>';
@@ -751,8 +752,8 @@
     if (real() && !t._s && Array.isArray(rb)) { var k = t.name.toLowerCase(); m = rb.filter(function (x) { return String(x.name || '').toLowerCase() === k; })[0] || null; }
     var claim = m ? (m.title || '') : (b.tabs && b.tabs[0] ? b.tabs[0].k : (b.claim || ''));
     var ap = t.ap || (m && (m.appointment_label || (m.appointment && m.appointment.label))) || '';
-    var msgs = (t.msgs || []).filter(function (x) { return x[0] === 'h' || x[0] === 'a' || x[0] === 'c'; }).map(function (x) { if (x[1] === '[photo]' && x[2]) return [x[0], '[photo]', [].concat(x[2])]; var s1 = String(x[1] || ''); if (s1.indexOf('[req]') === 0) { var rr = null; try { rr = (window.ctReq && window.ctReq.all ? window.ctReq.all() : []).filter(function (q) { return q.id === s1.slice(5); })[0]; } catch (e) {} if (!rr) return null; return [x[0], 'Please send: ' + rr.items.map(function (q) { return q.n.toLowerCase(); }).join(', ') + ', by ' + window.ctReq.fd(rr.due) + '.' + (rr.note ? ' ' + rr.note : '')]; } return [x[0], s1]; }).filter(Boolean);
-    var OBJ = { first: t.name.split(' ')[0], full: t.name, claim: claim, appt: ap, adj: adj, adjFull: adjFull, photo: real() ? (me.photo_url || '') : (bp && bp.photo ? bp.photo : '/assets/cedric-headshot.jpg'), msgs: msgs };
+    var msgs = (t.msgs || []).filter(function (x) { return (x[0] === 'h' || x[0] === 'a' || x[0] === 'c') && x[1] !== '[booker]'; }).map(function (x) { if (x[1] === '[photo]' && x[2]) return [x[0], '[photo]', [].concat(x[2])]; var s1 = String(x[1] || ''); if (s1.indexOf('[req]') === 0) { var rr = null; try { rr = (window.ctReq && window.ctReq.all ? window.ctReq.all() : []).filter(function (q) { return q.id === s1.slice(5); })[0]; } catch (e) {} if (!rr) return null; return [x[0], 'Please send: ' + rr.items.map(function (q) { return q.n.toLowerCase(); }).join(', ') + ', by ' + window.ctReq.fd(rr.due) + '.' + (rr.note ? ' ' + rr.note : '')]; } return [x[0], s1]; }).filter(Boolean);
+    var OBJ = { first: t.name.split(' ')[0], full: t.name, claim: claim, appt: ap, adj: adj, adjFull: adjFull, photo: real() ? (me.photo_url || '') : (bp && bp.photo ? bp.photo : '/assets/cedric-headshot.jpg'), msgs: msgs, bk: t.bk ? { slots: t.bk.slots, state: t.bk.state, pick: t.bk.pick || null } : null };
     if (retOnly) return OBJ;
     var go = function () { window.ctHoView.open(OBJ); };
     if (window.ctHoView) return go();
@@ -771,6 +772,7 @@
   function thumbsOf(t) { var h = 0, k = String(t.id); for (var i = 0; i < k.length; i++) h += k.charCodeAt(i) * (i + 3); return [THUMBS[h % THUMBS.length], THUMBS[(h + 4) % THUMBS.length]].map(function (f) { return '/assets/claimphotos/' + f; }); }
   function moveStage(id, to) {
     if (real() || !list) return false; var t = list.filter(function (y) { return y.id === id; })[0]; if (!t) return false;
+    if (to === 'sched') return false; /* Dec 22: only an answered booker makes a client */
     if (to === 'gone') { /* Dec 22 (Ezekiel): visitors come and go; someone on the site leaves and the live number ticks down */
       var gl = document.querySelectorAll('[data-msopen="' + id + '"]'), gv = false; for (var gi = 0; gi < gl.length; gi++) { if (gl[gi].offsetWidth) { gl[gi].classList.add('mvout'); gv = true; } }
       var gdo = function () { var ix = list.indexOf(t); if (ix >= 0) list.splice(ix, 1); try { bPaint(); } catch (e) {} refresh(); };
@@ -818,15 +820,15 @@
     if (live.length > (tgt = 3)) { var o = live[live.length - 1]; return mv(o, 'name'); }
     var m = null;
     function oldest(g) { var a = by[g].slice(0, 8); return a.length ? a[Math.floor(Math.random() * a.length)] : null; }
-    if (!C.sched && by.human.length) m = mv(oldest('human'), 'sched');
-    else if (!C.human && by.name.length) m = mv(oldest('name'), 'human');
+    /* Dec 22 (Ezekiel, 5:26 PM): Prospect to Client moves ONLY when the booker is answered (bookerAnswer below), never on a timer */
+    if (!C.human && by.name.length) m = mv(oldest('name'), 'human');
     else if (!C.name && C.photo > 1) m = mv(oldest('photo'), 'name');
     else if (!C.photo && by.type.length) m = mv(oldest('type'), 'photo');
     else if (!C.type && by.read.length) m = mv(oldest('read'), 'type');
     if (m) return m;
     /* otherwise keep things turning: push one person a step, typists and photo senders first so the rows keep changing */
     var order = ['type', 'photo', 'read', 'human', 'name'], pick = order[Math.floor(Math.random() * order.length)], t2 = oldest(pick) || oldest('read') || oldest('name');
-    if (!t2) return null; var gg = stg(t2); return mv(t2, STORD[STORD.indexOf(gg) + 1]);
+    if (!t2) return null; var gg = stg(t2), nx = STORD[STORD.indexOf(gg) + 1]; if (nx === 'sched') return null; return mv(t2, nx);
   }
   function pickLeave() { if (real() || !list) return null; var a = list.filter(function (t) { var g = stg(t); return !t._cr && t.kind === 'lead' && t.live && (g === 'read' || g === 'type' || g === 'photo') && t.id !== open; }); return a.length ? a[Math.floor(Math.random() * a.length)].id : null; }
   /* Dec 22 (Ezekiel): Front Desk = three tabs, Prospects (calm, first in line stays first), Live now (chaotic, about twelve visitors at once), Clients.
@@ -1043,16 +1045,12 @@
     if (!n._tkn) { n._tkn = 1; n.unread = 0; (n.msgs = n.msgs || []).push(['n', ccFirst() + ' joined']); ccEvt(n, 'is talking with ' + ccFirst()); }
     open = n.id; binTab = 0; docOpen = null; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; refresh();
   }
+  /* Dec 22 (Ezekiel): the gold Send times button is the BOOKER. One tap sends the insured his entire open calendar; nothing answers by itself. The insured's pick (bookerAnswer) issues the claim folder and moves the person to Clients. */
   function ccBook(id) {
-    var t = (list || []).filter(function (y) { return y.id === id; })[0]; if (!t || t._bk) return; t._bk = 1; var f = String(t.name).split(' ')[0];
-    t.msgs.push(['n', 'Times sent to ' + f + ': Thu 10 AM, Thu 2 PM, Fri 9 AM']); ccEvt(t, 'got your times'); refresh();
-    setTimeout(function () {
-      t.msgs.push(['h', 'Thursday at 10 AM works.'], ['a', ccFirst() + ' will be out there Thursday at 10 AM.'], ['n', 'Claim folder issued']); ccEvt(t, 'booked Thursday 10 AM');
-      var viewing = C.cur && C.cur() === 'thread' && open === t.id, o = ccOrder(), nx = o.filter(function (y) { return y.id !== t.id; })[0];
-      t._tk = 0; t._tkn = 0; moveStage(t.id, 'sched');
-      if (viewing) { if (nx) { open = nx.id; if (!nx._tkn) { nx._tkn = 1; (nx.msgs = nx.msgs || []).push(['n', ccFirst() + ' joined']); } refresh(); } else { open = null; filt = 'cc'; try { C.go('messages'); } catch (e) {} } }
-      ccPaint(); try { refresh(); } catch (e) {}
-    }, 5000);
+    var t = (list || []).filter(function (y) { return y.id === id; })[0]; if (!t || (t.bk && t.bk.state === 'wait')) return;
+    var sl = []; try { sl = window.ctLiveTab && window.ctLiveTab.openSlots ? window.ctLiveTab.openSlots() : []; } catch (e) {}
+    if (!sl.length) { try { if (window.__ct && window.__ct.toast) window.__ct.toast('Nothing open', 'Open some times in My appointment windows.'); } catch (e) {} return; }
+    t._bk = 1; if (bookerSend(id, sl)) ccEvt(t, 'got your open calendar');
   }
   var swx = null;
   document.addEventListener('pointerdown', function (e) { swx = { x: e.clientX, y: e.clientY, t: Date.now(), el: e.target }; }, true);
@@ -1070,7 +1068,27 @@
   setInterval(function () { if (!pdn) ccPaint(); }, 1500);
   function pickMoveCalm() { var m = pickMove(); if (!m || m.to === 'sched') return null; var t = (list || []).filter(function (y) { return y.id === m.id; })[0], g = t ? stg(t) : ''; if (PROSG[g] || g === 'sched') { if (Date.now() - lpm < 50000) return null; lpm = Date.now(); } return m; }
 
-  window.__ctMsg = { nClients: function () { try { if (list === null) load(); } catch (e) {} return (list || []).filter(function (t) { return t.kind === 'client' && !(t._s && real()); }).length; }, cc: { html: ccHtml, paint: ccPaint, duty: ccDuty, on: function () { return CCDUTY; } }, moveStage: moveStage, pickMove: pickMoveCalm, pickLeave: pickLeave, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'people'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
+  /* the booker (Dec 22): Send times in a thread sends the insured the ENTIRE open calendar; the answer issues the claim folder and moves the person to Clients */
+  function bookerSend(id, slots) {
+    var t = (list || []).filter(function (x) { return x.id === id; })[0]; if (!t || !slots || !slots.length) return false; var f = String(t.name).split(' ')[0];
+    t.bk = { slots: slots, state: 'wait', pick: null }; (t.msgs = t.msgs || []).push(['c', '[booker]']); t.last = 'Booker sent'; t.at = 'Now';
+    try { if (window.__ct && window.__ct.toast) window.__ct.toast('Booker sent', f + ' sees your open calendar.'); } catch (e) {} refresh(); return true;
+  }
+  function bookerAnswer(id, sl) {
+    var t = (list || []).filter(function (x) { return x.id === id; })[0]; if (!t || !t.bk || t.bk.state !== 'wait' || !sl) return false; var f = String(t.name).split(' ')[0], lt = window.ctLiveTab;
+    var a = { name: t.name, address: t.city || '', topic: '', date: sl.date, time: sl.time, end: sl.end || '', kind: 'in_person', convId: id, sample: true }, lbl = sl.label || '';
+    try { if (lt && lt.bookAppt) lbl = lt.bookAppt(a) || lbl; } catch (e) {}
+    t.bk.state = 'done'; t.bk.pick = sl; t.msgs.push(['h', sl.label]); t.msgs.push(['n', f + ' chose ' + (sl.long || sl.label) + '. Claim folder issued. Moved to Clients.']);
+    t._stg = 'sched'; addClient({ id: t.id, name: t.name, city: t.city, appt: lbl, topic: '' }); t._mvAt = Date.now();
+    if (t._tk) { t._tk = 0; t._tkn = 0; try { ccEvt(t, 'booked ' + (sl.label || '')); ccPaint(); } catch (e) {} }
+    try { if (window.__ct && window.__ct.toast) window.__ct.toast(f + ' is booked', (sl.long || sl.label) + '. Now a client, with a claim folder.'); } catch (e) {}
+    refresh(); return true;
+  }
+  function bookerNone(id) {
+    var t = (list || []).filter(function (x) { return x.id === id; })[0]; if (!t || !t.bk || t.bk.state !== 'wait') return false; var f = String(t.name).split(' ')[0];
+    t.bk.state = 'none'; t.msgs.push(['h', 'None of these']); t.msgs.push(['a', 'No problem, ' + f + '. Which day or time works for you? I will tell your adjuster.']); t.last = f + ' needs another time'; refresh(); return true;
+  }
+  window.__ctMsg = { bookerSend: bookerSend, bookerAnswer: bookerAnswer, bookerNone: bookerNone, nClients: function () { try { if (list === null) load(); } catch (e) {} return (list || []).filter(function (t) { return t.kind === 'client' && !(t._s && real()); }).length; }, cc: { html: ccHtml, paint: ccPaint, duty: ccDuty, on: function () { return CCDUTY; } }, moveStage: moveStage, pickMove: pickMoveCalm, pickLeave: pickLeave, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'people'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
     /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */
     sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).filter(function (t) { return !t._cr; }).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },
