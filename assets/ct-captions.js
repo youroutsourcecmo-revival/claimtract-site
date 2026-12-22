@@ -101,16 +101,22 @@
     var list = d.querySelectorAll(ANCHORS);
     for (var i = list.length - 1; i >= 0; i--) { var ri = seen(list[i]); if (ri) return { el: list[i], r: ri }; }
     var w = d.defaultView || window;
+    /* Dec 22: a voice with no picture of its own (the door-ticket lesson) speaks inside the phone: its caption lives in the phone, small, never on the whole screen */
+    if (d.querySelector('.cetst')) return { el: null, none: 1, r: { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 } }; /* the Esther toast shows its own captions: no second set */
+    var ph = d.getElementById('tko') || d.getElementById('app'), rp = ph && seen(ph);
+    if (rp && rp.width <= 520) return { el: ph, r: rp, box: rp, phone: 1 };
     return { el: null, r: { left: 0, top: 0, width: w.innerWidth, height: w.innerHeight, right: w.innerWidth, bottom: w.innerHeight } };
   }
+  function navH(d, b) { var n = d.querySelector('#app .nav'), q = n && n.getBoundingClientRect(); return q && q.height > 10 && q.top > b.top + b.height / 2 && q.top < b.bottom ? b.bottom - q.top : 0; }
   function place(o, text) {
     var d = o.m.ownerDocument || document, w = d.defaultView || window;
     if (!o.box || !o.box.isConnected) { addCss(d); o.box = d.createElement('div'); o.box.className = 'ctcap'; o.box.setAttribute('aria-hidden', 'true'); o.box.innerHTML = '<span></span>'; (d.body || d.documentElement).appendChild(o.box); }
     var sp = o.box.firstChild, nt = sp._t !== text; if (nt) { sp._t = text; sp.textContent = text; }
-    var a = anchorOf(o), r = a.r, vw = w.innerWidth, vh = w.innerHeight, cls = a.el ? String(a.el.className || '') : '';
+    var a = anchorOf(o); if (a.none) { o.box.style.display = 'none'; return; }
+    var r = a.r, vw = w.innerWidth, vh = w.innerHeight, cls = a.el ? String(a.el.className || '') : '';
     var fs = vw < 360 ? 15 : r.width >= 900 ? 22 : r.width >= 640 ? 19 : 16;
     /* Dec 22: a small inline explainer video (the phone sheets) gets small captions that live inside the video box, at its bottom */
-    var inl = !!(a.el && a.el.tagName === 'VIDEO' && !a.el._ctCapAnchor && a.box && a.box.width <= 520);
+    var inl = !!(a.el && (a.phone || a.el.tagName === 'VIDEO') && !a.el._ctCapAnchor && a.box && a.box.width <= 520);
     if (inl) { /* covered by another sheet or overlay: say nothing */
       var pe = a.el.ownerDocument.elementFromPoint(Math.max(0, Math.min(vw - 1, a.box.left + a.box.width / 2)), Math.max(0, Math.min(vh - 1, a.box.top + a.box.height / 2)));
       if (pe && !(a.el.parentElement || a.el).contains(pe)) { o.box.style.display = 'none'; return; }
@@ -125,7 +131,7 @@
     var lift = small ? 0 : Math.max(10, r.height * 0.06) + (o.m.controls ? 44 : 0) + (/ctx-e/.test(cls) ? 40 : 0);
     var bottom = small ? r.top - 6 : r.bottom - lift;
     o.box.style.display = 'flex'; o.box.style.width = bw + 'px'; o.box.style.left = left + 'px';
-    if (inl) { bottom = a.box.bottom - 8; o.box.style.overflow = 'hidden'; o.box.style.maxHeight = Math.max(20, Math.min(a.box.height - 12, fs * 1.32 * 2 + 10)) + 'px'; }
+    if (inl) { bottom = a.box.bottom - 8 - (a.phone ? navH(d, a.box) : 0); o.box.style.overflow = 'hidden'; o.box.style.maxHeight = Math.max(20, Math.min(a.box.height - 12, fs * 1.32 * 2 + 10)) + 'px'; }
     else { o.box.style.overflow = ''; o.box.style.maxHeight = ''; }
     if (nt || sp._bw !== bw) { sp._bw = bw; sp.textContent = text; if (sp.offsetHeight > fs * 1.32 * 1.5 + 8) sp.textContent = halves(text); }
     var h = sp.offsetHeight || fs * 2.8, tw = sp.offsetWidth || bw;
