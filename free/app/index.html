@@ -657,8 +657,8 @@ var ANALYTICS=[['views','Website views','a day'],['calls','Calls',''],['booked',
 window.ctSeriesX={pieces:400}; /* sample-only numbers for analytics that have no Home tile */
 window.ctSeries=function(){var v=ssVals();return ANALYTICS.map(function(a){var x=v[a[0]];if(x==null)x=(window.ctSeriesX&&smpOn()?window.ctSeriesX[a[0]]:0);return {id:a[0],label:a[1],unit:a[2],val:Math.max(0,Math.round(+x||0)),sub:(a[0]==='pieces'&&x?'about 20 a day':'')}})};
 function serTabs(){var l=window.ctSeries(),c=Math.max(0,Math.min(window.__ctSerI||0,l.length-1));return '<div class="ctab" role="tablist" aria-label="Pick what the graph shows">'+l.map(function(x,i){return '<button type="button" role="tab" data-ctab="'+i+'" aria-selected="'+(i===c?'true':'false')+'" tabindex="'+(i===c?0:-1)+'" class="'+(i===c?'on':'')+'">'+x.label+'</button>'}).join('')+'</div>'}
-/* FOUND: Found, Often, Understood, Named, Depended On. A legend strip for now, no numbers. */
-var FOUND=[['F','Found','#4285F4'],['O','Often','#EA4335'],['U','Understood','#FBBC05'],['N','Named','#34A853'],['D','Depended On','#7A4FA0']];
+/* FOUND: Found, Often, Understood, Needed, Decided. A legend strip for now, no numbers. */
+var FOUND=[['F','Found','#4285F4'],['O','Often','#EA4335'],['U','Understood','#FBBC05'],['N','Needed','#34A853'],['D','Decided','#7A4FA0']];
 function foundStrip(){var all=FOUND.map(function(x){return x[1]}).join(' &middot; ');return '<div class="ctfound"><span class="ctfound-b">'+FOUND.map(function(x){return '<button type="button" data-found="1" data-l="'+x[0]+'" data-w="'+x[1]+'" aria-pressed="false" aria-label="'+x[0]+' is for '+x[1]+'" style="background:'+x[2]+'">'+x[0]+'</button>'}).join('')+'</span><span class="ctfound-c" data-all="'+all+'" aria-live="polite">'+all+'</span></div>'}
 var EEAT=[['e1','E','Experience','#4285F4'],['e2','E','Expertise','#EA4335'],['a','A','Authoritativeness','#FBBC05'],['t','T','Trust','#34A853']];
 function eeatTiles(){return '<span class="eeat">'+EEAT.map(function(x){return '<button type="button" data-eeat="'+x[0]+'" aria-label="'+x[2]+'" style="background:'+x[3]+'">'+x[1]+'</button>'}).join('')+'</span>'}
