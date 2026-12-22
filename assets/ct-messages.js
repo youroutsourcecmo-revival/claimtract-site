@@ -125,6 +125,10 @@
     var L = (list || []).filter(function (t) { return filt === 'all' || (filt === 'people' ? (t.kind === 'lead' && !(!real() && t.live)) : t.kind === 'client'); });
     if (tf) L = L.filter(hasTag);
     if (q) { var k = q.toLowerCase(); L = L.filter(function (t) { return (t.name + ' ' + t.city + ' ' + t.last + ' ' + (t.msgs || []).map(function (m) { return m[1]; }).join(' ')).toLowerCase().indexOf(k) >= 0; }); }
+    if (!real()) { /* Dec 22 (Ezekiel): highest value on top, clients sink to the bottom */
+      var RK = { human: 0, photo: 1, type: 2, name: 3, read: 4 };
+      L = L.map(function (t, i) { var g = stg(t), r = t.kind === 'client' ? 9 : (g in RK ? RK[g] : 6); return { t: t, r: r, i: i }; }).sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (x) { return x.t; });
+    }
     return L;
   }
   function moreRow(n) { return '<div class="msi" data-msmore="1" role="button" tabindex="0" style="min-height:44px;justify-content:center;align-items:center;font:700 14px Inter,system-ui">See more &middot; ' + n + ' more</div>'; }
