@@ -11,11 +11,21 @@
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var K=2.6,EK=Math.exp(K)-1;
   function S(m){return (Math.exp(K*(m-1)/11)-1)/EK}
-  function pages(m){return 16+574*S(m)}
-  function views(m){return 3+97*S(m)}
   var W=320,BASE=142,VH=150;
-  function X(m){return 12+(m-1)*296/11}
-  function Y(m){return 126-104*S(m)}
+  /* Dec 22: the slider. One chart model per card: T = Today's month, N = last month on the track (a year ahead of Today).
+     Sample = Cedric a year in (T 12, N 24). A real account starts at its sign-up month at zero; the future follows the year-ahead rule:
+     publishing rises, stopped flattens, stopped long falls (window.ctPubMode(): 'pub' | 'stopped' | 'long'). */
+  var GH={7:0.78,10:1.12}; /* sample only: months that were projected and have now passed, projected as a share of the actual */
+  function isReal(){try{return typeof smpHasPages==='function'&&smpHasPages()}catch(e){return false}}
+  function sinceMs(){try{var x=ME&&(ME.created_at||ME.created||ME.since||ME.joined_at||ME.signup_at||ME.start);var t=x?new Date(x).getTime():0;return t>0?t:0}catch(e){return 0}}
+  function model(){var real=isReal(),T=12,mode='pub';try{if(window.ctPubMode)mode=window.ctPubMode()||'pub'}catch(e){}
+    if(real){var t0=sinceMs()||Date.now(),d=new Date(t0),n=new Date();T=Math.max(1,(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth()+1)}
+    var M={sample:!real,T:T,N:T+12,mode:mode,f0:real?0:0.03};
+    var mx=1;for(var m=1;m<=M.N;m+=1)mx=Math.max(mx,Pm(m,M));M.pmax=mx;return M}
+  function Rf(m,M){var x=(m-M.T)/12;return M.mode==='stopped'?1:M.mode==='long'?Math.max(0.2,1-0.5*x):1+0.8*x}
+  function Pm(m,M){if(m>M.T+1e-6)return Rf(m,M);if(M.T<=1)return 1;var u=1+11*(Math.max(1,m)-1)/(M.T-1);return M.f0+(1-M.f0)*S(u)}
+  function X(m,M){return 12+(m-1)*296/(M.N-1)}
+  function Y(m,M){return 126-104*Pm(m,M)/M.pmax}
   var NS='http://www.w3.org/2000/svg',uid=0;
 
   /* ---------- odometer ---------- */
@@ -27,23 +37,28 @@
     if(el.__cm)el.__cm.classList.toggle('ctg-lz',v<Math.pow(10,+el.__cm.getAttribute('data-c')))}
 
   /* ---------- the chart ---------- */
-  function build(el){var host=el.querySelector('[data-ctg]');if(!host||host.__b)return;host.__b=1;var id='ctg'+(++uid);
-    var pts=[],len=[0],tot=0,d='';for(var m=1;m<=12.0001;m+=0.1){var x=X(m),y=Y(m);if(pts.length){var p=pts[pts.length-1];tot+=Math.hypot(x-p[0],y-p[1]);len.push(tot)}pts.push([x,y]);d+=(pts.length===1?'M':'L')+x.toFixed(2)+' '+y.toFixed(2)}
-    var area=d+'L'+X(12).toFixed(2)+' '+BASE+'L'+X(1).toFixed(2)+' '+BASE+'Z',sheets='';
-    for(var mo=1;mo<=12;mo++){var avail=BASE-Y(mo)-6,n=Math.max(1,Math.min(7,Math.floor((avail-11)/4)+1));
-      for(var k=0;k<n;k++){var sx=X(mo)-4.5+(k%2?0.9:-0.6)*(k?1:0),sy=BASE-1-11-k*4,rot=k?(k%2?-4:3):0,top=k===n-1;
+  function build(el){var host=el.querySelector('[data-ctg]');if(!host)return;var M=model(),sig=M.T+'|'+M.N+'|'+M.mode;if(host.__b&&host.__sig===sig)return;host.__b=1;host.__sig=sig;var id='ctg'+(++uid);
+    function path(a,z,st){var d='';for(var m=a,f=1;m<=z+1e-6;m+=st,f=0)d+=(f?'M':'L')+X(m,M).toFixed(2)+' '+Y(m,M).toFixed(2);return d}
+    var dA=M.T>1?path(1,M.T,0.1):'M'+X(1,M).toFixed(2)+' '+Y(1,M).toFixed(2),dP=path(M.T,M.N,0.25);
+    var area=path(1,M.N,0.25)+'L'+X(M.N,M).toFixed(2)+' '+BASE+'L'+X(1,M).toFixed(2)+' '+BASE+'Z',sheets='';
+    for(var mo=1;mo<=M.T;mo++){var avail=BASE-Y(mo,M)-6,n=Math.max(1,Math.min(7,Math.floor((avail-11)/4)+1));
+      for(var k=0;k<n;k++){var sx=X(mo,M)-4.5+(k%2?0.9:-0.6)*(k?1:0),sy=BASE-1-11-k*4,rot=k?(k%2?-4:3):0,top=k===n-1;
         sheets+='<path class="ctg-pg" data-m="'+mo+'" style="transition-delay:'+(k*55)+'ms" transform="rotate('+rot+' '+(sx+4.5).toFixed(2)+' '+(sy+11).toFixed(2)+')" d="M'+sx.toFixed(2)+' '+sy.toFixed(2)+'h6l3 3v8h-9z" fill="'+(top?'rgba(245,165,36,.28)':'#141519')+'" stroke="'+(top?'#F5A524':'rgba(245,165,36,.40)')+'" stroke-width=".8" stroke-linejoin="round"/>'}}
+    var gh='';if(M.sample)for(var g in GH){g=+g;var gx=X(g,M),ga=Y(g,M),gp=126-104*Pm(g,M)*GH[g]/M.pmax;gh+='<g class="ctg-gh" data-m="'+g+'"><line x1="'+gx.toFixed(2)+'" x2="'+gx.toFixed(2)+'" y1="'+ga.toFixed(2)+'" y2="'+gp.toFixed(2)+'" stroke="#FFE3A6" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 2"/><circle cx="'+gx.toFixed(2)+'" cy="'+gp.toFixed(2)+'" r="3.4" fill="#0b0c0f" stroke="#FFE3A6" stroke-width="1.4" stroke-dasharray="2 1.4"/></g>'}
+    var tx=X(M.T,M).toFixed(2);
     host.innerHTML='<svg viewBox="0 0 '+W+' '+VH+'" aria-hidden="true"><defs><linearGradient id="'+id+'l" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#B8770F"/><stop offset=".6" stop-color="#F5A524"/><stop offset="1" stop-color="#FFE09A"/></linearGradient>'+
       '<linearGradient id="'+id+'a" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F5A524" stop-opacity=".30"/><stop offset="1" stop-color="#F5A524" stop-opacity="0"/></linearGradient>'+
       '<filter id="'+id+'g" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3"/></filter><clipPath id="'+id+'c"><rect x="0" y="0" width="0" height="'+VH+'"/></clipPath></defs>'+
       '<g stroke="rgba(255,255,255,.05)" stroke-width="1"><line x1="8" x2="312" y1="50" y2="50"/><line x1="8" x2="312" y1="88" y2="88"/></g><line x1="8" x2="312" y1="'+BASE+'" y2="'+BASE+'" stroke="#2a2e36" stroke-width="1"/>'+
-      '<g stroke="#3a3f49" stroke-width="1"><line x1="'+X(1)+'" x2="'+X(1)+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/><line x1="'+X(6)+'" x2="'+X(6)+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/><line x1="'+X(12)+'" x2="'+X(12)+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/></g>'+
+      '<line x1="'+tx+'" x2="'+tx+'" y1="10" y2="'+BASE+'" stroke="#FFE3A6" stroke-opacity=".28" stroke-width="1" stroke-dasharray="3 3"/>'+
+      '<g stroke="#3a3f49" stroke-width="1"><line x1="'+X(1,M)+'" x2="'+X(1,M)+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/><line x1="'+tx+'" x2="'+tx+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/><line x1="'+X(M.N,M)+'" x2="'+X(M.N,M)+'" y1="'+BASE+'" y2="'+(BASE+3)+'"/></g>'+
       '<path d="'+area+'" fill="url(#'+id+'a)" clip-path="url(#'+id+'c)"/><g>'+sheets+'</g>'+
-      '<path class="ctg-gl" d="'+d+'" fill="none" stroke="#F5A524" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" filter="url(#'+id+'g)"/>'+
-      '<path class="ctg-ln" d="'+d+'" fill="none" stroke="url(#'+id+'l)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'+
-      '<g class="ctg-hd"><circle r="9" fill="#F5A524" opacity=".22"/><circle r="5" fill="#F5A524" opacity=".35" filter="url(#'+id+'g)"/><circle r="3.4" fill="#FFF3D6"/></g></svg>';
-    var svg=host.firstChild;el.__g={tot:tot,len:len,ln:svg.querySelector('.ctg-ln'),gl:svg.querySelector('.ctg-gl'),hd:svg.querySelector('.ctg-hd'),cr:svg.querySelector('clipPath rect'),pg:[].slice.call(svg.querySelectorAll('.ctg-pg'))};
-    [el.__g.ln,el.__g.gl].forEach(function(p){p.style.strokeDasharray=tot.toFixed(2);p.style.strokeDashoffset=tot.toFixed(2)});
+      '<g clip-path="url(#'+id+'c)"><path class="ctg-gl" d="'+dA+'" fill="none" stroke="#F5A524" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" filter="url(#'+id+'g)"/>'+
+      '<path class="ctg-ln" d="'+dA+'" fill="none" stroke="url(#'+id+'l)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<path class="ctg-pj" d="'+dP+'" fill="none" stroke="#FFE09A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 5"/>'+gh+'</g>'+
+      '<g class="ctg-hd"><circle r="9" fill="#F5A524" opacity=".22"/><circle r="5" fill="#F5A524" opacity=".35" filter="url(#'+id+'g)"/><circle class="ctg-hc" r="3.4" fill="#FFF3D6" stroke="#F5A524" stroke-width="0"/></g></svg>';
+    var svg=host.firstChild;el.__g={M:M,cr:svg.querySelector('clipPath rect'),hd:svg.querySelector('.ctg-hd'),hc:svg.querySelector('.ctg-hc'),gh:[].slice.call(svg.querySelectorAll('.ctg-gh')),pg:[].slice.call(svg.querySelectorAll('.ctg-pg'))};
+    var ax=el.querySelector('.ctg-x');if(ax){var pc=function(m){return (X(m,M)/W*100).toFixed(2)+'%'};ax.innerHTML='<span style="left:'+pc(1)+'">Month 1</span>'+(M.T>=4?'<span style="left:'+pc(M.T)+'">'+M.T+'</span>':'')+'<span style="left:'+pc(M.N)+'">'+M.N+'</span>'}
     var v=el.querySelector('[data-odo="v"]'),yr=el.querySelector('[data-odo="y"]');if(v&&!v.__odo)odoBuild(v,4);if(yr&&!yr.__odo)odoBuild(yr,5,3)}
 
   /* Dec 22: tabs. One analytic at a time; the list comes from window.ctSeries() (index.html), so a new analytic added there is a new tab. Month 12 = the tile's number. */
@@ -53,12 +68,12 @@
   function labels(el,s,i){var q=function(k){return el.querySelector('[data-sb="'+k+'"]')},a=q('lb'),u=q('u'),y=q('yr');if(a)a.textContent=s.label;if(u)u.textContent=s.unit||'';if(y)y.style.display=s.id==='views'?'':'none';var sb=q('sub');if(sb){sb.textContent=s.sub||'';sb.style.display=s.sub?'':'none'}
     var tb=el.querySelectorAll('[data-ctab]');for(var k=0;k<tb.length;k++){var on=+tb[k].getAttribute('data-ctab')===i;tb[k].setAttribute('aria-selected',on?'true':'false');tb[k].tabIndex=on?0:-1;tb[k].classList.toggle('on',on);if(on){var bar=tb[k].parentNode,left=tb[k].offsetLeft-(bar.clientWidth-tb[k].offsetWidth)/2;if(bar.scrollTo)bar.scrollTo({left:left,behavior:RM?'auto':'smooth'});else bar.scrollLeft=left}}
     var g=el.querySelector('.ctg');if(g)g.setAttribute('aria-label','Sample growth over 12 months: '+s.label+', '+s.val+(s.unit?' '+s.unit:'')+' by month 12')}
-  function pick(el,i){var l=serList();if(!l.length)return;i=Math.max(0,Math.min(i,l.length-1));window.__ctSerI=i;el.__si=i;el.__cur=null;el.__sbDone=1;el.__rpGen=(el.__rpGen||0)+1;serCur(el);build(el);
-    if(RM){paint(el,12);return}
-    var g=el.__rpGen,t0=null,D=900;function f(ts){if(el.__rpGen!==g||!el.isConnected)return;if(t0===null)t0=ts;var t=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-t,3);paint(el,1+11*e);if(t<1)requestAnimationFrame(f)}paint(el,1);requestAnimationFrame(f)}
+  function pick(el,i){var l=serList();if(!l.length)return;i=Math.max(0,Math.min(i,l.length-1));window.__ctSerI=i;el.__si=i;el.__cur=null;el.__sbDone=1;el.__rpGen=(el.__rpGen||0)+1;serCur(el);build(el);var T=el.__g?el.__g.M.T:12;window.__ctSlM=null;
+    if(RM){paint(el,T);return}
+    var g=el.__rpGen,t0=null,D=900;function f(ts){if(el.__rpGen!==g||!el.isConnected)return;if(t0===null)t0=ts;var t=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-t,3);paint(el,1+(T-1)*e);if(t<1)requestAnimationFrame(f)}paint(el,1);requestAnimationFrame(f)}
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ctab]');if(!t)return;e.stopPropagation();e.preventDefault();var el=t.closest('.ctsb');if(el)pick(el,+t.getAttribute('data-ctab'))},true);
   /* Dec 22: tap the middle of the card (anything but the tabs, EEAT, FOUND and the Your website row) to go to the next analytic, wrapping around */
-  function nextSer(e){var t=e.target;if(!t.closest)return;var c=t.closest('.ctbd-go');if(!c||t.closest('[data-ctab],[data-eeat],[data-found],.ctsb-h,a'))return;var el=c.closest('.ctsb'),n=serList().length;if(!el||!n)return;e.stopPropagation();e.preventDefault();pick(el,(serI(el)+1)%n)}
+  function nextSer(e){var t=e.target;if(!t.closest)return;var c=t.closest('.ctbd-go');if(!c||t.closest('[data-ctab],[data-eeat],[data-found],[data-sl],[data-cn],.ctcn,.ctsb-h,a'))return;var el=c.closest('.ctsb'),n=serList().length;if(!el||!n)return;e.stopPropagation();e.preventDefault();pick(el,(serI(el)+1)%n)}
   document.addEventListener('click',nextSer,true);
   document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ctbd-go'))nextSer(e)},true);
   document.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-ctab]');if(!t||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;e.preventDefault();var el=t.closest('.ctsb'),n=serList().length,i=(+t.getAttribute('data-ctab')+(e.key==='ArrowRight'?1:n-1))%n;if(el){pick(el,i);var nb=el.querySelector('[data-ctab="'+i+'"]');if(nb)nb.focus()}},true);
@@ -67,30 +82,69 @@
     [].forEach.call(w.querySelectorAll('[data-found]'),function(b){b.setAttribute('aria-pressed','false')});
     if(on){t.setAttribute('aria-pressed','true');c.innerHTML='<b>'+t.getAttribute('data-l')+'</b> is for <b>'+t.getAttribute('data-w')+'</b>';c.classList.add('on')}else{c.innerHTML=c.getAttribute('data-all');c.classList.remove('on')}},true);
 
-  function paint(el,m){build(el);var g=el.__g;if(!g)return;m=Math.max(1,Math.min(12,m));
-    var f=(m-1)/0.1,i=Math.min(g.len.length-1,Math.floor(f)),l=i>=g.len.length-1?g.tot:g.len[i]+(g.len[i+1]-g.len[i])*(f-i),off=(g.tot-l).toFixed(2);
-    g.ln.style.strokeDashoffset=off;g.gl.style.strokeDashoffset=off;g.cr.setAttribute('width',X(m).toFixed(2));
-    g.hd.setAttribute('transform','translate('+X(m).toFixed(2)+' '+Y(m).toFixed(2)+')');
+  function nf(n){return Math.round(n).toLocaleString('en-US')}
+  function clientsN(){var n=0;try{n=window.__ctMsg&&window.__ctMsg.nClients?window.__ctMsg.nClients():0}catch(e){}return n}
+  function serVal(id){var l=serList();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i].val;return 0}
+  /* the three counts at month m: Claims = the Clients you have, Websites = pages out, Doors = every way in (5 a website) */
+  function counts(M,m){var P=Pm(m,M),CT=M.sample?clientsN():clientsN(),WT=M.sample?590:serVal('articles'),w;
+    if(m>M.T+1e-6)w=WT*P;else w=M.sample?16+(WT-16)*S(1+11*(Math.max(1,m)-1)/Math.max(1,M.T-1)):WT*P;
+    var D=(window.CT_COUNTS&&CT_COUNTS.doorsPerSite)||5;return {claims:Math.round(CT*P),sites:Math.round(w),doors:Math.round(w)*D}}
+  function paint(el,m){build(el);var g=el.__g;if(!g)return;var M=g.M;m=Math.max(1,Math.min(M.N,m));
+    g.cr.setAttribute('width',X(m,M).toFixed(2));
+    var hx=X(m,M).toFixed(2),hy=Y(m,M).toFixed(2),prj=m>M.T+1e-6;g.hd.setAttribute('transform','translate('+hx+' '+hy+')');if(g.hc){g.hc.setAttribute('fill',prj?'#0b0c0f':'#FFF3D6');g.hc.setAttribute('stroke-width',prj?'1.6':'0')}
     for(var k=0;k<g.pg.length;k++){var p=g.pg[k];p.classList.toggle('on',m>=+p.getAttribute('data-m')-0.05)}
-    var sc=serCur(el),vw=m>=12?sc.val:Math.round(Math.max(sc.val?1:0,sc.val*(0.03+0.97*S(m))));odoSet(el.querySelector('[data-odo="v"]'),vw);odoSet(el.querySelector('[data-odo="y"]'),sc.id==='views'?(m>=12?sc.val*365:vw*365):0);
-    var a=el.querySelector('[data-sb="a"]'),mo=el.querySelector('[data-sb="m"]'),mu=el.querySelector('[data-sb="mu"]'),mr=Math.max(1,Math.floor(m+1e-6));
-    if(a)a.textContent=m>=12?'About 600':Math.round(pages(m));if(mo)mo.textContent=mr;if(mu)mu.textContent=mr===1?'month':'months'}
+    var sc=serCur(el),norm=Pm(m,M),vw=Math.round(sc.val*norm);if(m>=M.T-1e-6&&!prj)vw=sc.val;else if(M.sample&&sc.val&&vw<1)vw=1;
+    odoSet(el.querySelector('[data-odo="v"]'),vw);odoSet(el.querySelector('[data-odo="y"]'),sc.id==='views'?vw*365:0);
+    var lb=el.querySelector('[data-sb="lb"]');if(lb)lb.textContent=sc.label+(prj?' · Projected':'');
+    /* the counts */
+    var c=counts(M,m);for(var key in c){var ce=el.querySelector('[data-cnv="'+key+'"]');if(ce)ce.textContent=nf(c[key])}
+    var ag=el.querySelector('[data-cn-age]');if(ag)ag.textContent=M.T===1?'1 month':M.T+' months';
+    /* the slider */
+    var f=(m-1)/(M.N-1),ft=(M.T-1)/(M.N-1),cal=function(x){return 'calc(22px + (100% - 44px) * '+x.toFixed(4)+')'},q=function(k2){return el.querySelector('['+k2+']')},
+      kn=q('data-sl-k'),ra=q('data-sl-ra'),rp=q('data-sl-rp'),td=q('data-sl-td'),tb=q('data-sl-today'),gw=q('data-sl-gh');
+    if(kn){kn.style.left=cal(f);kn.classList.toggle('p',prj);kn.setAttribute('aria-valuemin','1');kn.setAttribute('aria-valuemax',M.N);var mr=Math.round(m);kn.setAttribute('aria-valuenow',mr);kn.setAttribute('aria-valuetext','Month '+mr+(mr>M.T?', projected':', actual'))}
+    if(ra){ra.style.left='22px';ra.style.width='calc((100% - 44px) * '+ft.toFixed(4)+')'}
+    if(rp){rp.style.left=cal(ft);rp.style.width='calc((100% - 44px) * '+(1-ft).toFixed(4)+')'}
+    if(td)td.style.left=cal(ft);if(tb)tb.style.left=cal(ft);
+    if(gw&&gw.__sig!==M.sample+'|'+M.N){gw.__sig=M.sample+'|'+M.N;var h='';if(M.sample)for(var gk in GH)h+='<i class="ctsl-g" style="left:'+cal((+gk-1)/(M.N-1))+'"></i>';gw.innerHTML=h}
+    var mi=Math.round(m),t=q('data-sl-t'),ch=q('data-sl-c');
+    if(t){var txt=!prj&&mi===M.T&&Math.abs(m-M.T)<.05?'Today · month '+M.T:'Month '+mi;
+      if(M.sample&&GH[mi]&&Math.abs(m-mi)<.05&&mi<M.T&&sc.val){txt+=' · Projected '+nf(vw*GH[mi])+' · Actual '+nf(vw)}t.textContent=txt}
+    if(ch){ch.textContent=prj?'Projected':'Actual';ch.className=prj?'p':'a'}
+    var all=el.querySelectorAll('.ctg-gh');for(var z=0;z<all.length;z++)all[z].style.opacity=m>=+all[z].getAttribute('data-m')-0.05?1:0}
+  function tOf(el){build(el);return el.__g?el.__g.M.T:12}
+  /* the slider: touch drag, mouse drag, a tap on the track, keys. It snaps to whole months and stops any intro animation. */
+  function slSet(el,m){var g=el.__g;if(!g)return;m=Math.max(1,Math.min(g.M.N,Math.round(m)));el.__sbDone=1;el.__rpGen=(el.__rpGen||0)+1;window.__ctSlM=m===g.M.T?null:m;paint(el,m)}
+  function slX(tr,e,el){var g=el.__g;if(!g)return 1;var r=tr.getBoundingClientRect(),w=r.width-44,f=w>0?(e.clientX-r.left-22)/w:0;return 1+Math.max(0,Math.min(1,f))*(g.M.N-1)}
+  var drag=null;
+  document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('[data-sl-track]');if(!t||e.target.closest('[data-sl-today]'))return;if(e.pointerType==='mouse'&&e.button!==0)return;var el=t.closest('.ctsb');if(!el)return;e.stopPropagation();e.preventDefault();drag={el:el,tr:t,id:e.pointerId};try{t.setPointerCapture(e.pointerId)}catch(x){}slSet(el,slX(t,e,el));},true);
+  document.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;e.stopPropagation();slSet(drag.el,slX(drag.tr,e,drag.el))},true);
+  function slEnd(e){if(drag&&e.pointerId===drag.id){e.stopPropagation();drag=null}}
+  document.addEventListener('pointerup',slEnd,true);document.addEventListener('pointercancel',slEnd,true);
+  ['touchstart','touchmove'].forEach(function(n){document.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('[data-sl-track]'))e.stopPropagation()},{capture:true,passive:true})});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-sl-track],[data-sl-today]');if(!t)return;e.stopPropagation();e.preventDefault();var b=e.target.closest('[data-sl-today]');if(b){var el=b.closest('.ctsb');if(el)slSet(el,tOf(el))}},true);
+  document.addEventListener('keydown',function(e){var k=e.target.closest&&e.target.closest('[data-sl-k]');if(!k)return;var el=k.closest('.ctsb'),g=el&&el.__g;if(!g)return;var cur=window.__ctSlM||g.M.T,n=null;
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown')n=cur-1;else if(e.key==='ArrowRight'||e.key==='ArrowUp')n=cur+1;else if(e.key==='Home')n=1;else if(e.key==='End')n=g.M.N;if(n===null)return;e.preventDefault();e.stopPropagation();slSet(el,n)},true);
+  /* Counts: tap one to see what it is, in one line under them (same as the FOUND strip). Tap it again, or another one, to change; nothing hides by itself. */
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cn]');if(!t)return;e.stopPropagation();e.preventDefault();var w=t.closest('.ctsb'),c=w&&w.querySelector('[data-cn-l]'),on=t.getAttribute('aria-pressed')!=='true';if(!w||!c)return;
+    [].forEach.call(w.querySelectorAll('[data-cn]'),function(b){b.setAttribute('aria-pressed','false')});
+    if(on){t.setAttribute('aria-pressed','true');c.textContent=t.getAttribute('data-w');c.classList.add('on')}else{c.textContent=c.getAttribute('data-all');c.classList.remove('on')}},true);
 
   /* Seen = on screen and not under the intro video (the genie layer lets taps through, so it is checked by name), a sheet or the splash */
   function seen(el){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||document.hidden||document.getElementById('sgx'))return false;var x=r.left+r.width/2,ys=[r.top+r.height*.35,r.top+r.height*.7];
     for(var i=0;i<ys.length;i++){if(ys[i]<0||ys[i]>innerHeight)continue;var h=document.elementFromPoint(x,ys[i]);if(h&&el.contains(h))return true}return false}
   /* Starts once the card has been clearly seen for 0.6 s; if something covers it mid-draw, it resets and waits to be seen again */
-  function run(el){if(el.__sbDone||el.__sbRun)return;if(RM){el.__sbDone=1;paint(el,12);return}
-    el.__sbRun=1;var t0=null,D=3000,live=true,last=0,gen=el.__rpGen||0;paint(el,1);
+  function run(el){if(el.__sbDone||el.__sbRun)return;if(RM){el.__sbDone=1;paint(el,window.__ctSlM||tOf(el));return}
+    el.__sbRun=1;el.__rpGen=el.__rpGen||0;var t0=null,D=3000,live=true,last=0,gen=el.__rpGen;paint(el,1);
     function stop(){live=false;el.__sbRun=0;paint(el,1);wait(el)}
     function f(ts){if(!live)return;if(!el.isConnected||el.__rpGen!==gen){live=false;return}if(t0===null)t0=ts;
       if(ts-last>300){last=ts;if(!seen(el))return stop()}
-      var t=Math.min(1,(ts-t0)/D),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;paint(el,1+11*e);if(t<1)requestAnimationFrame(f);else{el.__sbDone=1;el.__sbRun=0;if(io)io.unobserve(el)}}
+      var t=Math.min(1,(ts-t0)/D),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;paint(el,1+(tOf(el)-1)*e);if(t<1)requestAnimationFrame(f);else{el.__sbDone=1;el.__sbRun=0;if(io)io.unobserve(el)}}
     requestAnimationFrame(f)}
   function wait(el){if(el.__sbW||el.__sbDone)return;var ok=0;el.__sbW=setInterval(function(){if(!el.isConnected||el.__sbDone){clearInterval(el.__sbW);el.__sbW=0;return}
     if(el.__sbIn!==false&&seen(el))ok++;else ok=0;if(ok>=3){clearInterval(el.__sbW);el.__sbW=0;run(el)}},200)}
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.__sbIn=e.isIntersecting&&e.intersectionRatio>=.6;if(e.target.__sbIn)wait(e.target)})},{threshold:[0,.6,1]}):null;
-  function arm(root){var cs=(root||document).querySelectorAll('.ctsb:not([data-sba])');for(var i=0;i<cs.length;i++){var c=cs[i];c.setAttribute('data-sba','1');if(!c.querySelector('[data-ctg]'))continue;if(RM){paint(c,12);c.__sbDone=1;continue}paint(c,1);if(io)io.observe(c);else wait(c)}}
+  function arm(root){var cs=(root||document).querySelectorAll('.ctsb:not([data-sba])');for(var i=0;i<cs.length;i++){var c=cs[i];c.setAttribute('data-sba','1');if(!c.querySelector('[data-ctg]'))continue;if(window.__ctSlM){c.__sbDone=1;paint(c,window.__ctSlM);continue}if(RM){paint(c,tOf(c));c.__sbDone=1;continue}paint(c,1);if(io)io.observe(c);else wait(c)}}
   new MutationObserver(function(){arm()}).observe(document.documentElement,{childList:true,subtree:true});
   arm();
 
