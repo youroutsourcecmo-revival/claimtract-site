@@ -887,23 +887,31 @@
   function ccAgo(at) { var s = Math.floor((Date.now() - at) / 1000); return s < 10 ? 'now' : s < 60 ? Math.floor(s / 10) * 10 + 's' : Math.floor(s / 60) + 'm'; }
   /* Dec 22: pings ride in a lane just above the composer (thread) or the bottom bar, never over the top pager or the tabs. */
   function ccLane(box, host) {
-    try { var hr = host.getBoundingClientRect(), m = document.querySelector('.mti'), n = document.querySelector('#gnav'), top = null, mr = m && m.getBoundingClientRect(), nr = n && n.getBoundingClientRect();
-      if (mr && mr.height && mr.top > hr.top) top = mr.top; else if (nr && nr.height && nr.top > hr.top) top = nr.top;
-      if (top == null) return; var b = Math.round(hr.bottom - top + 6); box = box || document.getElementById('ccpings');
+    try { var hr = host.getBoundingClientRect(), sc = (host.offsetHeight ? hr.height / host.offsetHeight : 1) || 1, vis = function (e) { var r = e && e.getBoundingClientRect(); return r && r.height && r.top > hr.top ? r : null; },
+        bt = vis(document.querySelector('.mtbk')), mr = vis(document.querySelector('.mti')), nr = vis(document.querySelector('#gnav')), top = null;
+      if (bt) top = bt.top; else if (mr) top = mr.top; else if (nr) top = nr.top;
+      if (top == null) return; var b = Math.round((hr.bottom - top) / sc + 8); box = box || document.getElementById('ccpings');
       if (box) box.style.bottom = b + 'px';
       var tt = document.getElementById('toast'); if (tt) tt.style.setProperty('bottom', (b + (box && box.children.length ? box.offsetHeight + 4 : 0)) + 'px', 'important'); } catch (e) {}
   }
-  setInterval(function () { var h = document.getElementById('app'); if (h && !real()) ccLane(null, h); }, 300);
+  var CCQ = [];
+  function ccDrain() { if (!CCQ.length) return; var box = document.getElementById('ccpings'); if (box && box.children.length) return; var a = CCQ.shift(); ccAdd(a[0], a[1], a[2]); }
+  setInterval(function () { var h = document.getElementById('app'); if (h && !real()) { ccLane(null, h); ccDrain(); } }, 300);
   function ccPing(t, title, txt) {
     if (!CCDUTY || !ccOn()) return; var now = Date.now(); if (now - CCLASTP < 5000) return; CCLASTP = now;
-    var host = document.getElementById('app') || document.body, box = document.getElementById('ccpings');
+    var box = document.getElementById('ccpings');
+    /* in a conversation: one ping at a time, the rest wait their turn */
+    if (document.querySelector('.mti') && box && box.children.length) { CCQ.push([t, title, txt]); if (CCQ.length > 3) CCQ.shift(); return; }
+    ccAdd(t, title, txt);
+  }
+  function ccAdd(t, title, txt) {
+    var host = document.getElementById('app') || document.body, box = document.getElementById('ccpings'), inT = !!document.querySelector('.mti');
     if (!box) { box = document.createElement('div'); box.id = 'ccpings'; box.setAttribute('aria-live', 'polite'); host.appendChild(box); }
-    while (box.children.length >= 2) box.removeChild(box.firstChild);
-    ccLane(box, host);
+    while (box.children.length >= (inT ? 1 : 2)) box.removeChild(box.firstChild);
     var d = document.createElement('div'); d.className = 'ccpg'; d.innerHTML = '<div class="ccpt" role="button" tabindex="0"><b>' + esc(title) + '</b><span>' + esc(txt) + '</span></div><button type="button" class="ccpx" aria-label="Close this alert">&times;</button>';
     d.querySelector('.ccpx').addEventListener('click', function (e) { e.stopPropagation(); d.remove(); });
     d.querySelector('.ccpt').addEventListener('click', function () { d.remove(); if (t) ccOpen(t.id, false); });
-    box.appendChild(d);
+    box.appendChild(d); ccLane(box, host);
   }
   function ccRelease(t) { if (!t || !t._tk) return; t._tk = 0; t._tkn = 0; t.live = 0; if (stg(t) === 'type' || stg(t) === 'photo' || stg(t) === 'human') { /* back in line in Prospects */ } t._pq = ++PQ; t._mvAt = Date.now(); pbAt = Date.now(); }
   function ccRoute(t, to, fromLive) {
