@@ -4,6 +4,7 @@
    visitor is looking at: the video itself, or the floating Esther / Ezekiel it belongs to. Two short lines max, centered, never on top of a face
    where avoidable. Videos with captions burned into the picture (pa-v2, owed-v6, share, alex-*) are not listed, so they never get a second set.
    To add a video: put <name>.vtt next to <name>.mp4 (or .mp3) and add its path to HAS below. -packed and -wide copies share the plain name's file.
+   Dec 22: small inline videos (phone sheets) get 13-15px captions clipped inside the video box at its bottom.
    A player can point the caption at its own element with media._ctCapAnchor = el. */
 (function () {
   'use strict';
@@ -63,7 +64,7 @@
   var CSS = '.ctcap{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;display:none;justify-content:center;box-sizing:border-box}' +
     '.ctcap span{display:inline-block;max-width:100%;box-sizing:border-box;padding:3px 10px 4px;border-radius:8px;' +
     'background:none;color:#fff;font:600 16px/1.32 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;letter-spacing:.005em;' +
-    'white-space:pre-line;overflow-wrap:break-word;-webkit-box-decoration-break:clone;box-decoration-break:clone}';
+    'white-space:pre-line;overflow-wrap:anywhere;text-shadow:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}';
   function addCss(d) { if (d.getElementById('ctcap-css')) return; var s = d.createElement('style'); s.id = 'ctcap-css'; s.textContent = CSS; (d.head || d.documentElement).appendChild(s); }
 
   var LIVE = [], raf = 0;
@@ -108,22 +109,33 @@
     var sp = o.box.firstChild, nt = sp._t !== text; if (nt) { sp._t = text; sp.textContent = text; }
     var a = anchorOf(o), r = a.r, vw = w.innerWidth, vh = w.innerHeight, cls = a.el ? String(a.el.className || '') : '';
     var fs = vw < 360 ? 15 : r.width >= 900 ? 22 : r.width >= 640 ? 19 : 16;
+    /* Dec 22: a small inline explainer video (the phone sheets) gets small captions that live inside the video box, at its bottom */
+    var inl = !!(a.el && a.el.tagName === 'VIDEO' && !a.el._ctCapAnchor && a.box && a.box.width <= 520);
+    if (inl) { /* covered by another sheet or overlay: say nothing */
+      var pe = a.el.ownerDocument.elementFromPoint(Math.max(0, Math.min(vw - 1, a.box.left + a.box.width / 2)), Math.max(0, Math.min(vh - 1, a.box.top + a.box.height / 2)));
+      if (pe && !(a.el.parentElement || a.el).contains(pe)) { o.box.style.display = 'none'; return; }
+    }
+    if (inl) { var sc = a.el.offsetWidth ? a.box.width / a.el.offsetWidth : 1; fs = Math.round(Math.max(13, Math.min(15, 13 * sc))); }
     if (sp._fs !== fs) { sp._fs = fs; sp.style.fontSize = fs + 'px'; nt = true; }
     var float = a.el && (FLOAT.test(cls) || a.el.id === 'ez' || a.el.id === 'ctez'), small = r.height < 150;
     var bw = Math.min(vw - 16, float ? 560 : Math.max(r.width - 16, 300), 680);
-    var cx = float && vw < 700 ? vw / 2 : r.left + r.width / 2;
+    if (inl) bw = Math.max(80, Math.min(vw - 16, a.box.width - 16));
+    var cx = float && vw < 700 ? vw / 2 : (inl ? a.box.left + a.box.width / 2 : r.left + r.width / 2);
     var left = Math.max(8, Math.min(vw - 8 - bw, cx - bw / 2));
     var lift = small ? 0 : Math.max(10, r.height * 0.06) + (o.m.controls ? 44 : 0) + (/ctx-e/.test(cls) ? 40 : 0);
     var bottom = small ? r.top - 6 : r.bottom - lift;
     o.box.style.display = 'flex'; o.box.style.width = bw + 'px'; o.box.style.left = left + 'px';
+    if (inl) { bottom = a.box.bottom - 8; o.box.style.overflow = 'hidden'; o.box.style.maxHeight = Math.max(20, Math.min(a.box.height - 12, fs * 1.32 * 2 + 10)) + 'px'; }
+    else { o.box.style.overflow = ''; o.box.style.maxHeight = ''; }
     if (nt || sp._bw !== bw) { sp._bw = bw; sp.textContent = text; if (sp.offsetHeight > fs * 1.32 * 1.5 + 8) sp.textContent = halves(text); }
     var h = sp.offsetHeight || fs * 2.8, tw = sp.offsetWidth || bw;
     /* a letterboxed video: the bar under the picture holds the caption, so nothing in the picture is covered */
     if (a.box && a.box.bottom - r.bottom >= h + 16) bottom = r.bottom + 8 + h;
     bottom = Math.min(bottom, vh - 8);
-    var top = Math.max(8, bottom - h), x0 = left + (bw - tw) / 2, x1 = x0 + tw;
+    if (inl) h = Math.min(h, o.box.offsetHeight || h);
+    var top = Math.max(inl ? a.box.top + 4 : 8, bottom - h), x0 = left + (bw - tw) / 2, x1 = x0 + tw;
     var av = d.querySelectorAll(AVOID);
-    for (var n = 0; n < 3; n++) {
+    for (var n = 0; n < (inl ? 0 : 3); n++) {
       var moved = false;
       for (var i = 0; i < av.length; i++) {
         var q = av[i].getBoundingClientRect(); if (q.width < 2 || q.height < 2) continue;
@@ -132,7 +144,7 @@
       }
       if (!moved) break;
     }
-    o.box.style.top = Math.max(8, top) + 'px';
+    o.box.style.top = Math.max(inl ? a.box.top + 4 : 8, top) + 'px';
   }
   /* two even lines instead of a long line and a stub */
   function halves(t) {
