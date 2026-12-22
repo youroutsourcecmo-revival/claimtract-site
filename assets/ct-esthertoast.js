@@ -276,13 +276,85 @@
      Voice order: o.audio (the box voice file) -> o.voice(text) returning a promise of a file link -> window.ctBoxVoice.say(text)
      -> the phone's own voice (the app's existing speechSynthesis read-aloud). Sound starts on a tap, unless o.speakerOn is true. */
   var MSGCSS =
-    '.w.mg{align-items:stretch;gap:8px;padding:8px 4px 8px 6px;border-radius:18px;background:#14161A}' +
-    '.co{position:relative;flex:none;width:64px;align-self:flex-end;display:flex;align-items:flex-end}' +
-    '.co img,.co video{display:block;width:64px;height:84px;object-fit:cover;object-position:50% 12%;border-radius:12px;background:#2a2c31}' +
-    '.mg .bd{display:flex;flex-direction:column;min-width:0}' +
-    '.mg .tx{margin-top:2px;max-height:44vh;overflow-y:auto;overscroll-behavior:contain;font-weight:500;font-size:15px;line-height:1.45;color:#fff;overflow-wrap:break-word;padding-right:2px}' +
-    '.mg .bt{justify-content:flex-start;gap:4px;padding-top:2px}' +
-    '.mg button{width:40px;height:40px}.mg button svg{width:20px;height:20px}';
+    '.cetst:has(.mg){overflow:visible}' +
+    '.w.mg{overflow:visible;align-items:stretch;gap:6px;padding:8px 2px 8px 12px;border-radius:18px;background:#14161A;border:1px solid rgba(255,255,255,.14)}' +
+    '.mg .bd{display:flex;flex-direction:column;min-width:0;flex:1;padding-top:2px}' +
+    '.mg .tx{margin-top:3px;max-height:176px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.45) transparent;color-scheme:dark;font-weight:500;font-size:15px;line-height:1.42;color:#fff;overflow-wrap:break-word;padding-right:2px}' +
+    '.mg .bt{justify-content:flex-start;gap:2px;padding-top:0}' +
+    '.mg button{width:44px;height:44px;border-radius:0;background:none;color:#fff}.mg button:hover{background:none}.mg button svg{width:22px;height:22px}.mg button.x svg{width:24px;height:24px}' +
+    '.co{position:relative;flex:none;width:76px;align-self:flex-end;margin-bottom:-8px;margin-top:-30px;pointer-events:none}.co canvas{display:block;width:76px;height:108px;border-radius:0;background:transparent}.co video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}';
+
+  /* Esther in the corner: two silent green-screen clips (arms folded = idle, mouth moving = talk), keyed live on a small canvas.
+     The clips drift sideways, so each frame is shifted back by a measured per-frame offset (CT_ID / CT_TK: her head's x every 1/8 s, in source px)
+     which keeps her standing still, also across the idle <-> talk swap. Loops and swaps crossfade (0.5 s / 0.2 s) so nothing jumps. */
+  var CLIP = { idle: '/assets/toon/esther-corner/esther-idle.mp4?v=1', talk: '/assets/toon/esther-corner/esther-talk.mp4?v=1' };
+  var TRK = {
+    idle: [420,422,424,426,428,430,430,431,431,430,430,428,426,427,429,432,435,438,440,442,444,446,448,450,452,453,454,455,456,456,456,456,456,457,457,457,457,457,457,456,456,456,456,456,456,456,456,456,457,457,456,456,456,456,456,456],
+    talk: [420,423,425,425,424,425,426,427,427,428,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,426,426,426,427,428,429,429,429,429,430,430,430,429,429,430,431,431,431,431,431]
+  };
+  var CW = 190, CH = 270, CX0 = 440, HEAD = 6;   /* the crop in the 864x480 source: 240 wide centred on x=440, top 330 rows (waist up), 8 px of head room */
+  function Corner(host, o, RMo) {
+    var cv = document.createElement('canvas'), W = 152, H = 216; cv.width = W; cv.height = H; cv.setAttribute('aria-hidden', 'true');
+    host.appendChild(cv);
+    var cx = cv.getContext('2d'), tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H;
+    var tx = tmp.getContext('2d', { willReadFrequently: true }), key = document.createElement('canvas'); key.width = W; key.height = H;
+    var kx = key.getContext('2d');
+    var src = { idle: o.idle || CLIP.idle, talk: o.talk || CLIP.talk }, pool = { idle: [], talk: [] }, dead = false, alive = true;
+    function mk(kind) {
+      var v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.loop = false; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.src = src[kind]; v.onerror = function () { dead = true; }; host.appendChild(v); return v;
+    }
+    pool.idle = [mk('idle'), mk('idle')]; pool.talk = [mk('talk')]; pool.talk.push(mk('talk'));
+    var kind = 'idle', want = 'idle', main = pool.idle[0], inc = null, incKind = '', incAt = 0, fadeMs = 0, raf = 0;
+    function go(v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    function off(k, t) { var a = TRK[k], f = Math.max(0, t) * 8, i = Math.min(a.length - 1, Math.floor(f)), j = Math.min(a.length - 1, i + 1), w = f - i; return CX0 - (a[i] * (1 - w) + a[j] * w); }
+    /* draw one video frame, cropped and keyed, into the key canvas */
+    function frame(v, k) {
+      var dx = off(k, v.currentTime), sc = W / CW;
+      tx.clearRect(0, 0, W, H);
+      try { tx.drawImage(v, CX0 - CW / 2 - dx, -HEAD, CW, CH, 0, 0, W, H); } catch (e) { return false; }
+      var im = tx.getImageData(0, 0, W, H), d = im.data;
+      for (var i = 0; i < d.length; i += 4) {
+        var r = d[i], g = d[i + 1], b = d[i + 2], m = r > b ? r : b, df = g - m;
+        if (df > 30) {
+          var a = (100 - df) / 70; a = a < 0 ? 0 : a > 1 ? 1 : a;
+          d[i + 3] = d[i + 3] * a; d[i + 1] = m + 6;                    /* despill: pull the green fringe back to the edge colour */
+        }
+      }
+      /* soft top edge: the source head is clipped a little, so fade the first rows instead of showing a hard cut */
+      for (var y = 0; y < 12; y++) { var f2 = y / 12; for (var x = 0; x < W; x++) { var q = (y * W + x) * 4; d[q + 3] = d[q + 3] * f2; } }
+      kx.putImageData(im, 0, 0); return true;
+    }
+    function spare(k) { var l = pool[k]; for (var i = 0; i < l.length; i++) if (l[i] !== main && (!inc || l[i] !== inc)) return l[i]; return null; }
+    function begin(k, ms) { var v = spare(k); if (!v) return; try { v.currentTime = 0; } catch (e) {} go(v); inc = v; incKind = k; incAt = performance.now(); fadeMs = ms; }
+    function loop() {
+      raf = 0; if (!alive) return;
+      var dur = main.duration || 7.04, t = main.currentTime;
+      if (!inc) {
+        if (want !== kind) begin(want, 200);
+        else if (dur - t < 0.55 && main.readyState > 1) begin(kind, Math.max(150, (dur - t) * 1000 - 40));
+      }
+      var ok = main.readyState >= 2;
+      if (ok) {
+        cx.clearRect(0, 0, W, H); cx.globalAlpha = 1;
+        var a = 1; if (inc && inc.readyState >= 2) { a = Math.min(1, (performance.now() - incAt) / fadeMs); }
+        if (frame(main, kind)) cx.drawImage(key, 0, 0);
+        if (inc && inc.readyState >= 2 && a > 0) { if (frame(inc, incKind)) { cx.globalAlpha = a; cx.drawImage(key, 0, 0); cx.globalAlpha = 1; } }
+        if (inc && a >= 1) { try { main.pause(); } catch (e) {} main = inc; kind = incKind; inc = null; }
+      }
+      raf = requestAnimationFrame(loop);
+    }
+    function start() { if (!raf && alive) raf = requestAnimationFrame(loop); }
+    go(main); main.addEventListener('loadeddata', function () { if (RMo) { try { main.currentTime = 1; main.pause(); } catch (e) {} } });
+    if (RMo) { main.addEventListener('seeked', function () { if (frame(main, 'idle')) { cx.clearRect(0, 0, W, H); cx.drawImage(key, 0, 0); } }, { once: true }); }
+    else start();
+    return {
+      talk: function (on) { want = on ? 'talk' : 'idle'; },
+      stop: function () { alive = false; cancelAnimationFrame(raf); pool.idle.concat(pool.talk).forEach(function (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} }); },
+      failed: function () { return dead; }
+    };
+  }
   function playMsg(o) {
     stopCur();
     var text = String(o.msg || '').trim(); if (!text) return null;
@@ -291,19 +363,21 @@
     var el = doc.createElement('div'); el.className = 'cetst' + (inApp ? ' abs' : '');
     el.setAttribute('role', 'status'); el.setAttribute('aria-label', 'Esther: ' + (o.title || 'message'));
     var R = el.attachShadow ? el.attachShadow({ mode: 'open' }) : el;
-    var corner = o.loop ? '<video src="' + esc(o.loop) + '" autoplay loop muted playsinline aria-hidden="true"></video>' : '<img src="' + esc(o.corner || FACE) + '" alt="" width="64" height="84">';
-    R.innerHTML = '<style>' + IN + MSGCSS + '</style><div class="w mg"><div class="co">' + corner + '</div>' +
+    R.innerHTML = '<style>' + IN + MSGCSS + '</style><div class="w mg">' +
       '<div class="bd"><div class="hd"><b>Esther</b>' + (o.title ? '<span>&middot; ' + esc(o.title) + '</span>' : '') + '</div><div class="tx" tabindex="0"></div></div>' +
-      '<div class="bt"><button type="button" class="pp" aria-label="Play this message">' + ICON.play + '</button><button type="button" class="x" aria-label="Close">' + ICON.x + '</button></div></div>';
+      '<div class="bt"><button type="button" class="pp" aria-label="Play this message">' + ICON.play + '</button><button type="button" class="x" aria-label="Close">' + ICON.x + '</button></div><div class="co"></div></div>';
+    var corner = null, RMm = false; try { RMm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    try { corner = Corner(R.querySelector('.co'), o, RMm); } catch (e) { corner = null; }
+    if (!corner || corner.failed()) { try { var cc = R.querySelector('.co'); if (cc && !cc.querySelector('canvas')) cc.innerHTML = '<img src="' + esc(o.corner || FACE) + '" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:12px;display:block;pointer-events:none">'; } catch (e) {} }
     R.querySelector('.tx').textContent = text;
     var pp = R.querySelector('.pp'), live = true, au = null, speaking = false, tok = 0;
     function setPP(on) { pp.innerHTML = on ? ICON.pause : ICON.play; pp.setAttribute('aria-label', on ? 'Pause' : 'Play this message'); }
-    function haltVoice() { tok++; speaking = false; try { au && au.pause(); } catch (e) {} try { win.speechSynthesis && win.speechSynthesis.cancel(); } catch (e) {} setPP(false); }
+    function haltVoice() { tok++; speaking = false; if (corner) corner.talk(false); try { au && au.pause(); } catch (e) {} try { win.speechSynthesis && win.speechSynthesis.cancel(); } catch (e) {} setPP(false); }
     function say() {
       var my = ++tok;
-      var done = function () { if (my === tok) { speaking = false; setPP(false); if (o.onPlayEnd) try { o.onPlayEnd(); } catch (e) {} } };
+      var done = function () { if (my === tok) { speaking = false; if (corner) corner.talk(false); setPP(false); if (o.onPlayEnd) try { o.onPlayEnd(); } catch (e) {} } };
       function viaFile(u) {
-        if (my !== tok) return; au = au || new Audio(); au._ctNoCap = true; au.onended = done; au.onerror = function () { if (my === tok) speech(); };
+        if (my !== tok) return; au = au || new Audio(); au._ctNoCap = true; au.onended = done; au.onplaying = function () { if (my === tok && corner) corner.talk(true); }; au.onerror = function () { if (my === tok) speech(); };
         au.src = u; var p = au.play(); if (p && p.catch) p.catch(function () { if (my === tok) speech(); });
       }
       function speech() {
@@ -312,7 +386,7 @@
           var S = win.speechSynthesis; if (!S || typeof win.SpeechSynthesisUtterance === 'undefined') { done(); return; }
           S.cancel(); var u = new win.SpeechSynthesisUtterance(text), vs = S.getVoices() || [];
           var v = vs.filter(function (x) { return /^en/i.test(x.lang) && /female|samantha|aria|jenny|natural|google us english/i.test(x.name); })[0] || vs.filter(function (x) { return /^en/i.test(x.lang); })[0];
-          if (v) u.voice = v; u.onend = done; u.onerror = done; S.speak(u);
+          if (v) u.voice = v; u.onend = done; u.onerror = done; u.onstart = function () { if (my === tok && corner) corner.talk(true); }; S.speak(u); if (corner) corner.talk(true);
         } catch (e) { done(); }
       }
       speaking = true; setPP(true);
@@ -322,7 +396,7 @@
       speech();
     }
     function finish() {
-      if (!live) return; live = false; if (cur === finish) cur = null; haltVoice();
+      if (!live) return; live = false; if (cur === finish) cur = null; haltVoice(); if (corner) corner.stop();
       doc.documentElement.classList.remove('ct-esther-talk');
       el.classList.remove('in'); setTimeout(function () { try { el.remove(); } catch (e) {} }, 320);
       if (o.onClose) try { o.onClose(); } catch (e) {}
