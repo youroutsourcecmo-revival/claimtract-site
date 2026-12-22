@@ -123,7 +123,7 @@ var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','
 function apDefault(){var x=new Date();x.setDate(x.getDate()+1);if(x.getDay()===0)x.setDate(x.getDate()+1);return DN[x.getDay()]+', '+MN[x.getMonth()]+' '+x.getDate()+', 10:00 AM, in person'}
 var AP=apDefault();
 function apEv(){return {who:'system',kind:'event',text:'Appointment set: '+AP,at:at(0,9,40)}}
-var MOVED=[{who:'system',kind:'event',text:'Cedric took your claim. This chat is now your claim binder.',at:at(0,9,40)},apEv]; /* apEv is filled in when a step is shown */
+var MOVED=[{who:'system',kind:'event',text:'Your claim folder is ready. This chat is now your claim folder.',at:at(0,9,40)},apEv]; /* apEv is filled in when a step is shown */
 var HI={who:'assistant',src:E,text:"Hi, I'm Esther, Cedric's assistant. I'm right here in this chat any time Cedric is out on a roof or with an insurance company. Ask me anything about your claim.",at:at(0,9,41)};
 var SAVE={who:'assistant',src:E,text:"First, let's put Cedric one tap away. Save this chat to your home screen. I'll show you how.",at:at(0,9,42)};
 var OPENED={who:'assistant',src:E,text:"You did it, Mary. Now pull down the Claim binder bar at the top. That's everything your adjuster needs to keep track of, every turn and corner of your claim.",at:at(0,9,44)};

@@ -57,12 +57,14 @@
      then shows agency as the adjuster's chief of staff. Short, no promises. Once the adjuster joins, nothing more about waiting is posted. */
   var HSC = ['with another homeowner looking at a loss', 'in a meeting with an insurance company', 'on a phone call', 'at an appointment'];
   function holdLine(t) {
-    var f = ccFirst(), tr = (t._tr || []).join(' | '), s1 = '';
+    var f = ccFirst(), tr = (t._tr || []).join(' | '), s1 = '', k = 0, h = String(t.id || ''), i;
+    for (i = 0; i < h.length; i++) k += h.charCodeAt(i);
     if (!t._scene) t._scene = HSC[Math.floor(Math.random() * HSC.length)];
-    if (/license/i.test(tr)) s1 = 'I noticed you checked ' + f + '\u2019s license, so you should know ' + f + ' is licensed by the Florida Department of Financial Services, the department that licenses insurance adjusters. ';
-    else if (/public adjuster/i.test(tr)) s1 = 'I saw you watched \u201CWhat is a public adjuster?\u201D, and I\u2019m glad. ';
-    else if (/article/i.test(tr)) s1 = 'I saw you read one of our articles, and I\u2019m glad. ';
-    return s1 + 'I\u2019m ' + f + '\u2019s chief of staff and I handle the calendar, so I\u2019ve already messaged ' + f + ', who is ' + t._scene + ' right now. As soon as ' + f + ' is free, ' + f + ' will jump in here, and I\u2019ll send you a notification when that happens.';
+    if (/license/i.test(tr)) s1 = ['Since you looked up the license, here is the short version: ' + f + ' is licensed by the Florida Department of Financial Services. ', 'The license lookup tells you a lot. ' + f + ' is licensed by the Florida Department of Financial Services. '][k % 2];
+    else if (/public adjuster/i.test(tr)) s1 = ['Thanks for watching the public adjuster video. ' + f + ' is licensed by the Florida Department of Financial Services. ', 'That video is a good place to start. ' + f + ' is licensed by the Florida Department of Financial Services. '][k % 2];
+    else if (/article/i.test(tr)) s1 = ['Thanks for reading the article. ' + f + ' is licensed by the Florida Department of Financial Services. ', 'Glad the article was useful. ' + f + ' is licensed by the Florida Department of Financial Services. '][k % 2];
+    else s1 = f + ' is licensed by the Florida Department of Financial Services. ';
+    return s1 + 'I keep the calendar, so I have already messaged the adjuster, who is ' + t._scene + '. When they are free they will jump in, and I will send you a notification.';
   }
   (function () {
     var TR = { L1: ['License check'], L2: ['\u201CWhat is a public adjuster?\u201D video'], L3: ['Read an article'] };
