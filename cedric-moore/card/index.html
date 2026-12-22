@@ -30,7 +30,7 @@
     function vid() { try { return localStorage.getItem('ct_vid') || localStorage.getItem('ct_wv') || ''; } catch (e) { return ''; } }
     function bar(c) {
       if (document.getElementById('ct_cb_banner')) return;
-      var d = document.createElement('a'); d.id = 'ct_cb_banner'; d.href = c.url; d.textContent = 'Your adjuster took your claim. Open your claim folder';
+      var d = document.createElement('a'); d.id = 'ct_cb_banner'; d.href = c.url; d.textContent = 'Your claim folder is ready. Open it';
       d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:99999;background:#17212B;color:#fff;font:700 15px Inter,system-ui,sans-serif;text-align:center;padding:14px 12px;border-radius:14px;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.3)';
       document.body.appendChild(d);
     }

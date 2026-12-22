@@ -53,6 +53,22 @@
 
   ]);
   /* Dec 22 (Ezekiel): calm, about a dozen rows */ SAMPLE = SAMPLE.filter(function (x) { return ['L6', 'm3', 'm6', 'm7'].indexOf(x.id) < 0; });
+  /* Dec 22 (Ezekiel): Esther's holding message while the adjuster has not joined. Uses the visitor's trail (license check, the public adjuster video, an article) to show she is paying attention,
+     then shows agency as the adjuster's chief of staff. Short, no promises. Once the adjuster joins, nothing more about waiting is posted. */
+  var HSC = ['with another homeowner looking at a loss', 'in a meeting with an insurance company', 'on a phone call', 'at an appointment'];
+  function holdLine(t) {
+    var f = ccFirst(), tr = (t._tr || []).join(' | '), s1 = '';
+    if (!t._scene) t._scene = HSC[Math.floor(Math.random() * HSC.length)];
+    if (/license/i.test(tr)) s1 = 'I noticed you checked ' + f + '\u2019s license, so you should know ' + f + ' is licensed by the Florida Department of Financial Services, the department that licenses insurance adjusters. ';
+    else if (/public adjuster/i.test(tr)) s1 = 'I saw you watched \u201CWhat is a public adjuster?\u201D, and I\u2019m glad. ';
+    else if (/article/i.test(tr)) s1 = 'I saw you read one of our articles, and I\u2019m glad. ';
+    return s1 + 'I\u2019m ' + f + '\u2019s chief of staff and I handle the calendar, so I\u2019ve already messaged ' + f + ', who is ' + t._scene + ' right now. As soon as ' + f + ' is free, ' + f + ' will jump in here, and I\u2019ll send you a notification when that happens.';
+  }
+  (function () {
+    var TR = { L1: ['License check'], L2: ['\u201CWhat is a public adjuster?\u201D video'], L3: ['Read an article'] };
+    SAMPLE.forEach(function (t) { if (!TR[t.id] || !t.msgs) return; if (!t._tr) t._tr = TR[t.id].slice();
+      t.msgs.forEach(function (m) { if (m[0] === 'a' && /^Got it\. Here/.test(m[1])) m[1] = 'Got it. ' + holdLine(t); }); });
+  })();
   /* samples in a real account: names written for the demo (Gloria, Cedric) swapped for his own */
   var SRC = { door: 'Direct marketing', web: 'Your website', share: 'A share', mc: 'Marketing codes', wb: 'Website', s1: 'Share 1', s2: 'Share 2', s3: 'Share 3' };
 
@@ -913,7 +929,7 @@
     d.querySelector('.ccpt').addEventListener('click', function () { d.remove(); if (t) ccOpen(t.id, false); });
     box.appendChild(d); ccLane(box, host);
   }
-  function ccRelease(t) { if (!t || !t._tk) return; t._tk = 0; t._tkn = 0; t.live = 0; if (stg(t) === 'type' || stg(t) === 'photo' || stg(t) === 'human') { /* back in line in Prospects */ } t._pq = ++PQ; t._mvAt = Date.now(); pbAt = Date.now(); }
+  function ccRelease(t) { if (!t || !t._tk) return; t._tk = 0; t._tkn = 0; t._hold = 0; t.live = 0; if (stg(t) === 'type' || stg(t) === 'photo' || stg(t) === 'human') { /* back in line in Prospects */ } t._pq = ++PQ; t._mvAt = Date.now(); pbAt = Date.now(); }
   function ccRoute(t, to, fromLive) {
     if (!t || real()) return; var f = String(t.name).split(' ')[0];
     if (to === 'type') ccEvt(t, 'started typing to Esther'); else if (to === 'photo') ccEvt(t, 'sent a photo'); else if (to === 'human') ccEvt(t, 'asked for a human'); else if (to === 'name') ccEvt(t, 'gave a name and number');
@@ -923,6 +939,7 @@
     if (!hasA) { var ix = 0; for (var i = 0; i < m.length; i++) if (m[i][0] === 'n') ix = i + 1; m.splice(ix, 0, ['a', 'Hi ' + f + ', I\u2019m Esther, ' + ccFirst() + '\u2019s assistant. What happened at your home?']); }
     var tk = ccTalk(); while (tk.length > 6) { var o = tk.filter(function (y) { return !y._tkn && y.id !== t.id && y.id !== open; })[0]; if (!o) break; ccRelease(o); tk = ccTalk(); }
     var inT = false; try { inT = C.cur && C.cur() === 'thread' && open && open !== t.id; } catch (e) {}
+    if (!t._hold) { t._hold = 1; m.push(['a', holdLine(t)]); }
     ccEvt(t, 'is waiting for you');
     var pm = inT ? 'Waiting in line. Swipe to bring ' + f + ' up.' : 'You are in the conversation with ' + f + '.'; if (to === 'photo') ccPing(t, f + ' sent a photo', pm); else if (to === 'human') ccPing(t, f + ' asked for a human', pm);
     if (!inT) { try { ccOpen(t.id, false); } catch (e) {} } else if (to === 'type') ccPing(t, f + ' is typing', 'Waiting in line. Swipe to bring ' + f + ' up.');

@@ -185,7 +185,6 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
    L.forEach(function(m,i){var w=m[0]==='h'?'homeowner':m[0]==='a'?'assistant':m[0]==='c'?'adjuster':'',x=String(m[1]||'');if(!w)return;
     if(/^\[photo\]/.test(x)||(m[0]==='h'&&/^Sent \d+ photo/.test(x))){if(!PVph&&m[2]&&m[2].length)PVph=[].concat(m[2])[0];tl.push({id:++k,who:'homeowner',kind:'photo',ref:'p1',text:'Photo you sent',at:tt(L.length-i+3)});return}
     x=x.replace(/^(\[[a-z]+\])+/,'');if(!x)return;tl.push({id:++k,who:w,kind:'msg',text:x,src:w==='assistant'?'esther-handoff':'',at:tt(L.length-i+3)})});
-   tl.push({id:++k,who:'system',kind:'event',text:af+' took your claim. Everything for it stays in this chat.',at:tt(2)});
    if(PV.appt)tl.push({id:++k,who:'system',kind:'event',text:'Appointment set: '+PV.appt,at:tt(2)});
    tl.push({id:++k,who:'assistant',kind:'msg',src:'esther-handoff',text:"Hi "+hf+", I'm Esther, "+af+"'s assistant. I'm right here in this chat any time "+af+" is out on a roof or with an insurance company. Ask me anything about your claim.",at:tt(1)});
    SCL={'sample':{title:PV.claim||'Your claim',carrier:'',number:'',loss_date:'',stands:PV.appt?'Appointment set':'Claim started'}};
