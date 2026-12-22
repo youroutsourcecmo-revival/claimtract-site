@@ -88,7 +88,9 @@
   /* the three counts at month m: Claims = the Clients you have, Websites = pages out, Doors = every way in (5 a website) */
   function counts(M,m){var P=Pm(m,M),CT=M.sample?clientsN():clientsN(),WT=M.sample?590:serVal('articles'),w;
     if(m>M.T+1e-6)w=WT*P;else w=M.sample?16+(WT-16)*S(1+11*(Math.max(1,m)-1)/Math.max(1,M.T-1)):WT*P;
-    var D=(window.CT_COUNTS&&CT_COUNTS.doorsPerSite)||5;return {claims:Math.round(CT*P),sites:Math.round(w),doors:Math.round(w)*D}}
+    var D=(window.CT_COUNTS&&CT_COUNTS.doorsPerSite)||5,SP=(window.CT_COUNTS&&CT_COUNTS.sitesPerClaim)||14,ST=(window.CT_COUNTS&&CT_COUNTS.starterSites)||16;
+    /* Dec 22 (founder): one claim makes about 14 websites, on top of the 16 starter pages. In the sample the claims follow from the websites, so 590 websites = 41 claims, never 1 claim. */
+    var cl=M.sample?Math.max(0,Math.round((w-ST)/SP)):Math.round(CT*P);return {claims:cl,sites:Math.round(w),doors:Math.round(w)*D}}
   function paint(el,m){build(el);var g=el.__g;if(!g)return;var M=g.M;m=Math.max(1,Math.min(M.N,m));
     g.cr.setAttribute('width',X(m,M).toFixed(2));
     var hx=X(m,M).toFixed(2),hy=Y(m,M).toFixed(2),prj=m>M.T+1e-6;g.hd.setAttribute('transform','translate('+hx+' '+hy+')');if(g.hc){g.hc.setAttribute('fill',prj?'#0b0c0f':'#FFF3D6');g.hc.setAttribute('stroke-width',prj?'1.6':'0')}
