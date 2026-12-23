@@ -202,7 +202,7 @@
   for(var j=at+1;j<seq.length;j++){if(isVid(seq[j])){load(V[cur],seq[j]);break}}
   var t0=Date.now(),bar=st.querySelector('.sw-bar i');slateT=setInterval(function(){var f=Math.min(1,(Date.now()-t0)/SLATE_MS);if(bar)bar.style.width=(f*100)+'%';if(f>=1&&seq[at]===x)next()},100)}
 
- function shareLink(){var u=PAGE||'https://claimtract.com/cedric-moore/';var m=u.match(/^(https?:\/\/[^\/]+\/cedric-moore)\/?$/);return m?m[1]+'/s'+(1+Math.floor(Math.random()*4))+'/?watch=video&s=share':u} /* Dec 20: preview-card link, alone */
+ function shareLink(){var u=PAGE||'https://claimtract.app/cedric-moore/';var m=u.match(/^(https?:\/\/[^\/]+\/cedric-moore)\/?$/);return m?m[1]+'/s'+(1+Math.floor(Math.random()*4))+'/?watch=video&s=share':u} /* Dec 20: preview-card link, alone */
  function end(){var st=stage(),u=shareLink(),t=u;
   st.insertAdjacentHTML('beforeend','<div class="sw-end">'+faceHtml()+'<h3>'+esc(who())+'</h3><p>'+esc(SHARE_ASK)+'</p>'+
    '<div class="sw-rail"><a href="sms:?&amp;body='+encodeURIComponent(t)+'"><i>&#128172;</i>Text</a><a href="https://wa.me/?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener"><i>&#128241;</i>WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u)+'" target="_blank" rel="noopener"><i>f</i>Facebook</a><button type="button" data-sw="copy"><i>&#128279;</i>Copy</button></div>'+
