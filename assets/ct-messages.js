@@ -136,7 +136,8 @@
     }
     out = { live: live, mix: mix }; return (BIG = out);
   }
-  function smpList() { var B = bigSeed(), c = JSON.parse(JSON.stringify(B.live.concat(SAMPLE, B.mix))); if (window.ctSample && ctSample.scrub) c = ctSample.scrub(c); return c.map(function (x) { x._s = 1; return x; }); }
+  /* Dec 24 (Ezekiel 04:33): the Front Desk is calm, about a dozen people, never hundreds. Same list the demo shows (the Dec 22 "busy list" is retired). */
+  function smpList() { var c = JSON.parse(JSON.stringify(SAMPLE)); if (window.ctSample && ctSample.scrub) c = ctSample.scrub(c); return c.map(function (x) { x._s = 1; return x; }); }
   function raw(m, u, b) { var h = { 'X-CT-App': '1' }; if (b) h['Content-Type'] = 'application/json'; return fetch(u, { method: m, credentials: 'include', headers: h, body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j = j || {}; j._s = r.status; return j; }); }); }
   /* Dec 11: the wrench's Sample data switch (index.html smpOn); Off = no sample conversations, also in the demo */
   function smpOK() { try { return !window.ctSmpOn || !!window.ctSmpOn(); } catch (e) { return true; } }
