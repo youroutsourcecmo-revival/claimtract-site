@@ -9,14 +9,14 @@ O:['Often','O is for Often. Every claim you work creates a case file article, ab
 U:['Understood','U is for Understood. Everybody knows a roofer, a plumber, an attorney. Nobody knows what a public adjuster is. When a homeowner finally understands what you do, that you\u2019re licensed by the Florida Department of Financial Services and your job is to get her the repair money, the introduction gets a lot shorter. She already believes the insurance company pays as little as it can. Now she knows someone is on her side. Every page you publish teaches her that before she ever picks up the phone. Wouldn\u2019t you rather she already understood?'],
 N:['Needed','N is for Needed. Once she understands what you do, something shifts. She stops asking whether she needs a public adjuster and realizes she does. The denial letter, the lowball number, the stain on the ceiling nobody mentioned. She sees her own situation in what you\u2019ve published, and your name is standing next to the answer. Isn\u2019t that better than trying to convince her?'],
 D:['Decided','D is for Decided. She found you. She understands you. She needs you. Now she decides. And she decides on you, not the roofer, not the attorney, because you were there first with the answers. She raises her hand, and the contact is created automatically. No chasing. Doesn\u2019t it feel different when she picks you?']};
-var FACE='/assets/ezekiel-sample-head.jpg',V='?v=2',cur=null;
+var FACE='/assets/ezekiel-sample-head.jpg',V='?v=3',cur=null;
 function css(){if(document.getElementById('ctfzcss'))return;var s=document.createElement('style');s.id='ctfzcss';s.textContent=
 '.ctfz{position:absolute;left:8px;right:8px;z-index:2147483000;display:flex;align-items:flex-end;gap:8px;opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s;font:500 15px/1.4 Inter,system-ui,sans-serif;color:#F4F5F7}'+
 '.ctfz.in{opacity:1;transform:none}.ctfz.fx{position:fixed}'+
-'.ctfz-b{flex:1;min-width:0;background:#141A26;border:1px solid #2B3550;border-radius:16px 16px 4px 16px;padding:10px 12px;box-shadow:0 6px 22px rgba(0,0,0,.45)}'+
+'.ctfz-b{flex:1;min-width:0;display:flex;flex-direction:column;max-height:inherit;background:#141A26;border:1px solid #2B3550;border-radius:16px 16px 4px 16px;padding:10px 12px;box-shadow:0 6px 22px rgba(0,0,0,.45)}'+
 '.ctfz-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:#E9D6AE}.ctfz-h span{flex:1;min-width:0}'+
 '.ctfz-h button{flex:none;min-width:44px;height:44px;margin:-8px -8px -8px 0;border:0;background:none;color:#fff;font:700 20px/1 Inter,system-ui;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
-'.ctfz-t{margin:2px 0 6px;max-height:34vh;overflow:auto;-webkit-overflow-scrolling:touch}'+
+'.ctfz-t{margin:2px 0 6px;flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}'+
 '.ctfz-p{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#F5A524;color:#111;font:800 14px/1 Inter,system-ui;cursor:pointer}'+
 '.ctfz-p[hidden]{display:none}'+
 '.ctfz-f{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid #F5A524;box-shadow:0 2px 8px rgba(0,0,0,.5);background:#0E1726}';
@@ -29,7 +29,7 @@ function open(L){var d=T[L];if(!d)return;css();close();
  var el=document.createElement('div');el.className='ctfz'+(host===document.body?' fx':'');el.setAttribute('role','status');
  el.innerHTML='<div class="ctfz-b"><div class="ctfz-h"><span></span><button type="button" aria-label="Close">\u2715</button></div><div class="ctfz-t"></div><button type="button" class="ctfz-p" hidden>\u25B6 Hear it</button></div><img class="ctfz-f" alt="Ezekiel" src="'+FACE+'">';
  el.querySelector('.ctfz-h span').textContent='Ezekiel \u00B7 '+d[0];el.querySelector('.ctfz-t').textContent=d[1];
- el.style.bottom=lift(host)+'px';host.appendChild(el);requestAnimationFrame(function(){el.classList.add('in')});
+ var lf=lift(host);el.style.bottom=lf+'px';host.appendChild(el);try{var hh=host===document.body?window.innerHeight:host.getBoundingClientRect().height;el.style.maxHeight=Math.max(220,hh-lf-24)+'px'}catch(_){};requestAnimationFrame(function(){el.classList.add('in')});
  var au=new Audio(),pb=el.querySelector('.ctfz-p'),x=el.querySelector('.ctfz-h button'),ok=true;au.preload='auto';au.src='/assets/found/found-'+L.toLowerCase()+'.mp3'+V;
  cur={el:el,au:au};
  au.onerror=function(){ok=false;pb.hidden=true};au.onplaying=function(){pb.hidden=true};au.onended=function(){pb.textContent='\u25B6 Hear it again';if(ok)pb.hidden=false};
