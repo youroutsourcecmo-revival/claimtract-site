@@ -2788,5 +2788,6 @@ document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')
 (function(){try{var d=document.getElementById('deskx'),v=d&&d.querySelector('video');if(!v)return;var done=false,last=0;
 v.addEventListener('timeupdate',function(){if(done)return;if(last>3&&v.currentTime<last-1){done=true;d.classList.add('dim')}last=v.currentTime});
 v.addEventListener('ended',function(){if(!done){done=true;d.classList.add('dim')}})}catch(e){}})()</script><script>/* Help in the desktop banner brings Alex (Ezekiel, Dec 19) */
-(function(){document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#dkHelp');if(!h)return;if(window.ctOfficeOk&&window.ctOfficeOk()&&window.ctSophiaOffice){e.preventDefault();window.ctSophiaOffice({who:'alex'})}},true)})()</script></body></html>
+(function(){document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#dkHelp');if(!h)return;if(window.ctOfficeOk&&window.ctOfficeOk()&&window.ctSophiaOffice){e.preventDefault();window.ctSophiaOffice({who:'alex'})}},true)})()</script><script>/* Dec 24: on claimtract.app the address bar stays plain claimtract.app (Ezekiel 03:02) */window.addEventListener('load',function(){try{if(/(^|\.)claimtract\.app$/.test(location.hostname)&&location.pathname==='/free/app/'&&!location.search&&!location.hash)history.replaceState(null,'','/')}catch(e){}});</script>
+</body></html>
 <!-- pillar-first -->
