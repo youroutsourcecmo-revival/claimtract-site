@@ -31,7 +31,7 @@
       var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); e.done = true; res(''); }, 4000);
       f('/api/pages/share-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: slug, name: name }), signal: ctl ? ctl.signal : undefined })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { clearTimeout(t); if (j && j.ok === true && typeof j.url === 'string' && j.url.indexOf('https://claimtract.com/c/') === 0) e.url = j.url; e.done = true; res(e.url); },
+        .then(function (j) { clearTimeout(t); if (j && j.ok === true && typeof j.url === 'string' && /^https:\/\/claimtract\.(app|com)\/c\//.test(j.url)) e.url = j.url; e.done = true; res(e.url); },
               function () { clearTimeout(t); e.done = true; res(''); });
     });
     return e;
