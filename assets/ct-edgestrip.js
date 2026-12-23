@@ -21,10 +21,12 @@ var st=document.createElement('div');st.id='ctqs';st.setAttribute('role','dialog
 var fs=document.createElement('div');fs.id='ctqf';fs.innerHTML='<button class="x" type="button" aria-label="Close">&times;</button><div class="t" id="ctqfq"></div><b id="ctqfn"></b><small>Point your camera at the code</small>';app.appendChild(fs);
 var ICON=function(p){return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
 var SCAN='<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/>';
+var MEET='<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><path d="M17 5v6M14 8h6"/>';
 var SWAP='<path d="M7 7h13l-3-3M17 17H4l3 3"/>';
 function build(){var Q=window.ctQT||[];
  st.className=(st.classList.contains('on')?'on ':'')+SIDE;tab.className=(tab.classList.contains('on')?'on ':'')+SIDE;
  st.innerHTML='<div class="col">'+'<button type="button" data-qs="scan" aria-label="Show my scan code" title="Scan code">'+ICON(SCAN)+'</button>'+
+  '<button type="button" data-qs="meet" aria-label="Nice to meet you" title="Nice to meet you">'+ICON(MEET)+'</button>'+
   Q.map(function(q){return '<button type="button" data-shr="'+q[0]+'" data-ch="text" aria-label="'+q[2]+'" title="'+q[2]+'">'+ICON(q[3])+'</button>'}).join('')+
   '<button type="button" class="sw" data-qs="side" aria-label="Move this strip to the other side" title="Other side">'+ICON(SWAP)+'</button></div>'}
 function open(){if(!on())return;build();st.classList.add('on');flag()}
@@ -38,7 +40,7 @@ function showCode(){close();
  var n='';try{var nb=document.querySelector('#qm .qmc>b');n=nb?nb.textContent:''}catch(e){}
  document.getElementById('ctqfn').textContent=n;fs.classList.add('on');flag()}
 st.addEventListener('click',function(e){var b=e.target.closest('[data-qs]');
- if(b){e.stopPropagation();if(b.dataset.qs==='scan')showCode();else{SIDE=SIDE==='r'?'l':'r';try{localStorage.setItem('ct_qs_side',SIDE)}catch(x){}tab.className=(tab.className.indexOf('on')>-1?'on ':'')+SIDE;build()}return}
+ if(b){e.stopPropagation();if(b.dataset.qs==='scan')showCode();else if(b.dataset.qs==='meet'){close();if(window.ctMeet)window.ctMeet.open()}else{SIDE=SIDE==='r'?'l':'r';try{localStorage.setItem('ct_qs_side',SIDE)}catch(x){}tab.className=(tab.className.indexOf('on')>-1?'on ':'')+SIDE;build()}return}
  if(e.target.closest('[data-shr]')){close();return}/* the app's own tap handler sends it on */
  if(e.target===st)close()});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#ctqs [data-shr]'))close()},true);/* the app's own tap handler stops the click, so close first */
