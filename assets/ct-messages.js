@@ -1209,7 +1209,7 @@
 (function(){var st=document.createElement('style');st.textContent='.mti .mtcal,.mti .mtsd,.cbb .cbsd{flex:none;display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0!important;margin:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--go,#F5A524)!important;cursor:pointer}.mti{align-items:flex-end}';document.head.appendChild(st)})();
 
 /* one shared message block (mic/send in one slot, grows upward) */
-(function(){if(!window.CTMsgBar){var sc=document.createElement('script');sc.src='/assets/ct-msgbar.js?v=2';document.head.appendChild(sc)}})();
+(function(){if(!window.CTMsgBar){var sc=document.createElement('script');sc.src='/assets/ct-msgbar.js?v=3';document.head.appendChild(sc)}})();
 
 /* Dec 21: the adjuster's own message box stays dark with light typing (the white box hid what was typed) */
 (function(){var st=document.createElement('style');st.textContent='.mti .mbx{background:#1C1F24!important;border-color:#2A2E35!important;color:#fff!important}.mti .mbx textarea{color:#fff!important;-webkit-text-fill-color:#fff!important;caret-color:#F5A524}.mti .mbx textarea::placeholder{color:#9AA4AD!important;-webkit-text-fill-color:#9AA4AD}';document.head.appendChild(st)})();
