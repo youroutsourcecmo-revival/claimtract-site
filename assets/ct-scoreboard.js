@@ -81,7 +81,7 @@
   /* FOUND strip: a legend for now (no numbers). Tap a letter to see its word; tap it again to go back to the whole line. */
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-found]');if(!t)return;e.stopPropagation();e.preventDefault();var w=t.closest('.ctfound'),c=w&&w.querySelector('.ctfound-c'),on=t.getAttribute('aria-pressed')!=='true';if(!w||!c)return;
     [].forEach.call(w.querySelectorAll('[data-found]'),function(b){b.setAttribute('aria-pressed','false')});
-    if(on){t.setAttribute('aria-pressed','true');c.innerHTML='<b>'+t.getAttribute('data-l')+'</b> is for <b>'+t.getAttribute('data-w')+'</b>';c.classList.add('on')}else{c.innerHTML=c.getAttribute('data-all');c.classList.remove('on')}},true);
+    if(on){t.setAttribute('aria-pressed','true');c.innerHTML='<b>'+t.getAttribute('data-l')+'</b> is for <b>'+t.getAttribute('data-w')+'</b>';c.classList.add('on');try{window.ctFoundToast&&window.ctFoundToast.open(t.getAttribute('data-l'))}catch(_){}}else{c.innerHTML=c.getAttribute('data-all');c.classList.remove('on')}},true);
 
   function nf(n){return Math.round(n).toLocaleString('en-US')}
   function clientsN(){var n=0;try{n=window.__ctMsg&&window.__ctMsg.nClients?window.__ctMsg.nClients():0}catch(e){}return n}
