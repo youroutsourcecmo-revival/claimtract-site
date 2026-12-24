@@ -445,3 +445,4 @@
 function chk(){q=0;var on=document.documentElement.classList.contains('ct-esther-talk')||!!document.querySelector(SEL);if(on===last)return;last=on;try{if(window.parent!==window)window.parent.postMessage({ct:'esther-talk',on:on},'*')}catch(e){}}
 function sch(){if(!q){q=1;requestAnimationFrame(chk)}}
 try{new MutationObserver(sch).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']})}catch(e){}})();
+;(function(){try{if(!window.__ctTS&&!document.getElementById('cttsjs')){var j=document.createElement('script');j.id='cttsjs';j.src='/assets/ct-toastscroll.js?v=1';document.head.appendChild(j)}}catch(e){}})();

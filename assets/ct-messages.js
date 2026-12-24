@@ -795,6 +795,8 @@
       else if (to === 'name') { t.live = 0; t.at = 'Just now'; t.last = f + ' gave a name and number.'; (t.msgs = t.msgs || []).push(['n', f + ' gave a name and number. Moved to Prospects.']); }
       else if (to === 'human') { t.live = 0; t.at = 'Just now'; t.last = f + ' asked for a human.'; (t.msgs = t.msgs || []).push(['n', f + ' asked to talk with you.']); }
       else if (to === 'sched') { t.live = 0; addClient({ id: t.id, name: t.name, city: t.city, appt: 'Thursday · 10 AM', topic: '' }); t._stg = 'sched'; t._mvAt = Date.now(); }
+      /* Dec 24 (Ezekiel): the sample Prospects list stays calm, never past about a dozen; the one who has waited longest drops off as a new one arrives */
+      if (PROSG[to]) { try { var pcap = list.filter(isPros).length, pold = list.filter(function (x) { return x !== t && isPros(x) && !x._cr && x !== open && x.id !== open; }).sort(function (a, b) { return (a._pq || 0) - (b._pq || 0); }); while (pcap > 12 && pold.length) { var od = pold.shift(), oi = list.indexOf(od), si = SAMPLE.indexOf(od); if (oi >= 0) list.splice(oi, 1); if (si >= 0) SAMPLE.splice(si, 1); pcap--; } } catch (e) {} }
       ccRoute(t, to, from === 'read' || !!LIVEG[from]); try { bPaint(); } catch (e) {} refresh();
     }
     if (vis && leaving) setTimeout(apply, 650); else apply(); return true;
