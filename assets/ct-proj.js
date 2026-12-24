@@ -17,8 +17,8 @@
   '.ctpj-sl{position:relative;height:44px;margin:2px 0}.ctpj-sl input{position:absolute;inset:0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer;z-index:2}'+
   '.ctpj-tr{position:absolute;left:12px;right:12px;top:20px;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}.ctpj-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#F5A524}'+
   '.ctpj-kn{position:absolute;top:10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#FFF3D6;border:3px solid #F5A524}'+
-  '.ctpj-ro{display:flex;gap:8px;margin-top:2px}.ctpj-ro>div{flex:1;min-width:0;background:rgba(255,255,255,.05);border-radius:12px;padding:6px 8px}'+
-  '.ctpj-ro small{display:block;font-size:13px;color:#A9AEB7;line-height:1.2}.ctpj-ro b{font-size:20px;font-weight:800}'+
+  '.ctpj-wn{margin:8px 0 4px;font-size:14px;color:#E8EAEE;font-weight:700}.ctpj-ro{display:flex;gap:8px;margin-top:2px}.ctpj-ro>div{flex:1;min-width:0;background:rgba(255,255,255,.05);border-radius:12px;padding:6px 8px}'+
+  '.ctpj-ro small{display:block;font-size:13px;color:#A9AEB7;line-height:1.2}.ctpj-ro b{display:block;font-size:26px;line-height:1.15;font-weight:800}'+
   '.ctpj-src{margin:6px 0 0;font-size:14px;line-height:1.35;color:#E8EAEE}.ctpj-cap{margin:6px 0 0;font-size:14px;line-height:1.35;color:#FFE09A;min-height:19px}.ctpj-n{margin:6px 0 0;font-size:13px;color:#A9AEB7}';
   document.head.appendChild(css);
   function lerp(rows,key,m){m=Math.max(0,Math.min(12,m));var i=Math.floor(m),f=m-i,a=rows[i][key],b=rows[Math.min(12,i+1)][key];return a+(b-a)*f}
@@ -34,9 +34,9 @@
     '<div><small>DM/day</small><div class="ctpj-st"><button type="button" data-pj="d-" aria-label="Fewer pieces a day">&minus;</button><b data-pj="dv">50</b><button type="button" data-pj="d+" aria-label="More pieces a day">+</button></div></div></div>'+
         '<div class="ctpj-pr" role="group" aria-label="How it goes"><button type="button" data-pj="p:careful" aria-pressed="false">Careful</button><button type="button" data-pj="p:likely" aria-pressed="true">Likely</button><button type="button" data-pj="p:strong" aria-pressed="false">Strong</button></div>'+
     '<svg viewBox="0 0 320 130" data-pj="svg" aria-hidden="true"></svg>'+
-    '<div class="ctpj-lg"><span><i style="background:#F5A524"></i>Scans/week</span><span><i style="background:#5BD48A"></i>Contacts/week</span></div>'+
+    '<div class="ctpj-lg"><span><i style="background:#F5A524"></i>Scans</span><span><i style="background:#5BD48A"></i>Contacts</span></div>'+
     '<div class="ctpj-wk"><button type="button" data-pj="w-" aria-label="One week earlier">&minus;</button><div class="ctpj-sl"><div class="ctpj-tr"><i data-pj="fill"></i></div><span class="ctpj-kn" data-pj="kn"></span><input type="range" min="0" max="'+WK+'" step="1" value="'+TODAY+'" data-pj="rng" aria-label="Week, 0 to 52"></div><button type="button" data-pj="w+" aria-label="One week later">+</button></div>'+
-    '<div class="ctpj-ro"><div><small data-pj="wl">Week 8</small><b data-pj="sc">0</b><small>scans/week</small></div><div><small>&nbsp;</small><b data-pj="ct">0</b><small>contacts/week</small></div><div><small>&nbsp;</small><b data-pj="cl">0</b><small>inspections/week</small></div></div>'+
+    '<p class="ctpj-wn"><span data-pj="wl">Week 1</span> · per week</p><div class="ctpj-ro"><div><small>Scans</small><b data-pj="sc">0</b></div><div><small>Contacts</small><b data-pj="ct">0</b></div><div><small>Inspections</small><b data-pj="cl">0</b></div></div>'+
     '<p class="ctpj-src" data-pj="src"></p><p class="ctpj-cap" data-pj="cap"></p><p class="ctpj-n">Sample · an estimate, not a promise</p></div>'}
   function init(root){
     if(root.getAttribute('data-pi'))return;root.setAttribute('data-pi','1');
@@ -64,7 +64,7 @@
       $('bd').textContent=past?'Actual':'Estimate';$('bd').className='ctpj-bd'+(past?' a':'');
       $('wl').textContent=w===0?'Start':w===TODAY?'Week '+w:'Week '+w;
       $('sc').textContent=n1(sv[w]);$('ct').textContent=n1(cv[w]);
-      var xw=W(st,w);$('cl').textContent=n1(xw.insp);$('src').textContent=w<1?'':'Contacts from: your pieces '+n1(xw.dc)+' · website '+n1(xw.wc)+' · shares '+n1(xw.shc);
+      var xw=W(st,w);$('cl').textContent=n1(xw.insp);$('src').textContent=w<1?'':'From your pieces '+n1(xw.dc)+' · website '+n1(xw.wc)+' · shares '+n1(xw.shc);
       var f=w/WK,k=$('kn'),fl=$('fill');k.style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';fl.style.width=(f*100).toFixed(1)+'%';
       var capMsg='';
       $('cap').textContent=capMsg||(past?'These are your own weeks so far.':'');
