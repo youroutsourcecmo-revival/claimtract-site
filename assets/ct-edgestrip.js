@@ -38,13 +38,13 @@ function showCode(){close();
  var el=document.getElementById('ctqfq');
  try{var q=qrcode(0,'M');q.addData(u);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){el.innerHTML='<div style="color:#333;font:700 14px Inter;padding:30% 8%">The code could not be drawn. Reload and try again.</div>'}
  var n='';try{var nb=document.querySelector('#qm .qmc>b');n=nb?nb.textContent:''}catch(e){}
- document.getElementById('ctqfn').textContent=n;fs.classList.add('on');flag()}
+ document.getElementById('ctqfn').textContent=n;fs.classList.add('on');flag();setTimeout(function(){try{if(fs.classList.contains('on')&&window.ctFoundToast)window.ctFoundToast.open('QR')}catch(e){}},500)}
 st.addEventListener('click',function(e){var b=e.target.closest('[data-qs]');
  if(b){e.stopPropagation();if(b.dataset.qs==='scan')showCode();else if(b.dataset.qs==='meet'){close();if(window.ctMeet)window.ctMeet.open()}else{SIDE=SIDE==='r'?'l':'r';try{localStorage.setItem('ct_qs_side',SIDE)}catch(x){}tab.className=(tab.className.indexOf('on')>-1?'on ':'')+SIDE;build()}return}
  if(e.target.closest('[data-shr]')){close();return}/* the app's own tap handler sends it on */
  if(e.target===st)close()});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#ctqs [data-shr]'))close()},true);/* the app's own tap handler stops the click, so close first */
-fs.addEventListener('click',function(){fs.classList.remove('on');flag()});
+fs.addEventListener('click',function(){fs.classList.remove('on');flag();try{window.ctFoundToast&&window.ctFoundToast.close()}catch(e){}});
 tab.addEventListener('click',open);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();fs.classList.remove('on');flag()}});
 /* thumb swipe from the chosen edge, any screen */

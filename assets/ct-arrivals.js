@@ -107,7 +107,7 @@
       var ar = window.ctArr; if (!ar) return;
       var v = document.querySelector('button[data-ss="views"] b'), sc = document.querySelector('button[data-ss="scans"] b');
       if (v) countUp(v, 100 + (ar.total() % 9) - 4); if (sc) countUp(sc, 140 + ar.count('mc'));
-      [['dm', 'mc'], ['wl', 'wb'], ['s1', 's1'], ['s2', 's2'], ['s3', 's3']].forEach(function (x) { var el = document.querySelector('[data-arrt="' + x[0] + '"]'); if (el) countUp(el, B7[x[1]] + ar.count(x[1])); });
+      [['dm', 'mc'], ['wl', 'wb'], ['s0', 's0'], ['s1', 's1'], ['s2', 's2'], ['s3', 's3']].forEach(function (x) { var el = document.querySelector('[data-arrt="' + x[0] + '"]'); if (el) countUp(el, B7[x[1]] + ar.count(x[1])); });
       var mx = Math.max(cnt('mc'), cnt('wb'), cnt('s1'), cnt('s2'), cnt('s3'), 1);
       SRCKEY.forEach(function (k) { var b = document.querySelector('[data-arrk="' + k + '"]'), e = document.querySelector('[data-arrw="' + k + '"]'); if (b) countUp(b, cnt(k)); if (e) e.style.width = Math.round(cnt(k) / mx * 100) + '%'; });
     } catch (e) {}
@@ -120,14 +120,14 @@
     if (p.src === 's2') st.last.s2 = p.name;
     if (p.src === 'mc' || p.src === 'wb') { st.last.s1sharer = p.name; }
   }
-  var B7 = { mc: 140, wb: 210, s1: 70, s2: 30, s3: 10 };
+  var B7 = { mc: 140, wb: 210, s0: 20, s1: 70, s2: 30, s3: 10 };
   function cnt(k) { return (B7[k] || 0) + (st[k] || 0); }
   /* the Home card's count: the three already on the site, plus everyone who has arrived since */
   window.ctLcN = function () { try { if (window.__ctMsg && window.__ctMsg.homeCount && window.__ctMsg.sample && window.__ctMsg.sample()) return window.__ctMsg.homeCount(); } catch (e) {}  var T = 0; try { T = (window.top.ctArr || window.ctArr).total(); } catch (e) { T = window.ctArr ? window.ctArr.total() : 0; } return 27 + Math.min(30, T); };
   window.ctArr = {
     deliver: function (p) { deliver(p, true); bump(p); },
     move: function (id, to) { try { return window.__ctMsg && window.__ctMsg.moveStage(id, to); } catch (e) { return false; } },
-    count: function (k) { return st[k] || 0; },
+    count: function (k) { return k === 's0' ? Math.round((st.s1 || 0) / 3) : (st[k] || 0); },
     total: function () { return st.mc + st.wb + st.s1 + st.s2 + st.s3; },
     state: st,
     card: function () {
