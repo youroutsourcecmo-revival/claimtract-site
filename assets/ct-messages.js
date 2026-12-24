@@ -126,10 +126,10 @@
     }
     var live = [], mix = [], i, t;
     var LS = ['photo', 'read', 'photo', 'type', 'read', 'photo', 'read', 'type', 'photo', 'read', 'photo', 'read', 'type', 'photo', 'read', 'photo', 'read', 'read', 'type', 'photo', 'read', 'photo', 'read', 'photo', 'read', 'type', 'read'];
-    for (i = 0; i < LS.length; i++) { t = mk('lead', LS[i]); t.at = i < 6 ? 'Now' : (i + 1) + 'm'; t.last = LS[i] === 'read' ? t.name.split(' ')[0] + ' is reading an article on your site.' : LS[i] === 'photo' ? 'Sent 2 photos.' : t.last; if (LS[i] === 'photo') t.msgs.push(['h', '[photo]', thumbsOf(t)]); live.push(t); }
+    for (i = 0; i < 3; i++) { t = mk('lead', LS[i]); t.at = i < 6 ? 'Now' : (i + 1) + 'm'; t.last = LS[i] === 'read' ? t.name.split(' ')[0] + ' is reading an article on your site.' : LS[i] === 'photo' ? 'Sent 2 photos.' : t.last; if (LS[i] === 'photo') t.msgs.push(['h', '[photo]', thumbsOf(t)]); live.push(t); }
     var days = ['9:12 AM', '8:40 AM', '7:55 AM', 'Yesterday', 'Yesterday', 'Mon', 'Mon', 'Sun', 'Sat', 'Fri', 'Fri', 'Thu', 'Wed', 'Wed', 'Tue', 'Dec 14', 'Dec 13', 'Dec 12', 'Dec 10', 'Dec 9', 'Dec 8', 'Dec 6', 'Dec 5', 'Dec 3'];
-    for (i = 0; i < 74; i++) {
-      var cl = i % 2 === 1, d = days[Math.min(days.length - 1, Math.floor(i / 3.1))];
+    for (i = 0; i < 6; i++) {
+      var cl = i % 3 === 2, d = days[Math.min(days.length - 1, Math.floor(i / 3.1))];
       if (cl) { t = mk('client'); t.last = pk(CL); t.at = d; t._stg = 'sched'; t.ap = 'Thursday, 10 AM'; t.msgs.push(['n', 'Appointment set · Thursday · 10 AM'], ['c', t.last]); t.bin = { claim: pk(['Water, kitchen', 'Roof, wind', 'Hail', 'Water, ceiling', 'Wind and water']), carrier: pk(['Citizens', 'Universal', 'Heritage', 'State Farm', 'Progressive']), no: 'CL-' + (1000 + Math.floor(r() * 8999)), steps: [['Appointment set', 1], ['Letter of representation signed', 1], ['Claim opened with the carrier', 1]], calls: [], docs: [] }; }
       else { var sg = r() < .5 ? 'name' : 'human'; t = mk('lead', sg); t.at = d; t.last = t.name.split(' ')[0] + (sg === 'name' ? ' gave a name and number.' : ' asked for a human.'); }
       mix.push(t);
