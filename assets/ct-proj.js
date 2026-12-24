@@ -22,14 +22,16 @@
   '.ctpj-cap{margin:6px 0 0;font-size:14px;line-height:1.35;color:#FFE09A;min-height:19px}.ctpj-n{margin:6px 0 0;font-size:13px;color:#A9AEB7}';
   document.head.appendChild(css);
   function lerp(rows,key,m){m=Math.max(0,Math.min(12,m));var i=Math.floor(m),f=m-i,a=rows[i][key],b=rows[Math.min(12,i+1)][key];return a+(b-a)*f}
-  function calc(st){return window.ctCalc.run(st.c,st.d,st.p,{cap:1e9})}
-  function wk(rows,key,w){return lerp(rows,key,w/WM)/WM}
-  function nf(n){return Math.round(n).toLocaleString('en-US')}
+  var PR={careful:{s:.02,c:.20,b:.35,sh:.10,sc:.20},likely:{s:.04,c:.32,b:.50,sh:.25,sc:.30},strong:{s:.10,c:.35,b:.65,sh:.40,sc:.35}};
+  function W(st,w,pn){var p=PR[pn||st.p],z={pieces:0,scans:0,dc:0,pub:0,views:0,wc:0,shares:0,shc:0,tot:0,insp:0,post:0};if(w<=0)return z;
+    var pcs=st.d*5,scans=pcs*p.s,dc=scans*p.c,tp=st.c*12,pub=Math.min(tp,tp*(.25+.75*(w-1)/51)),idx=w<=4?0:Math.min(tp,tp*(.25+.75*(w-5)/51)),views=idx*2,wc=views*.02,sh=dc*p.sh,shc=sh*p.sc,tot=dc+wc+shc;
+    return {pieces:pcs,scans:scans,dc:dc,pub:pub,views:views,wc:wc,shares:sh,shc:shc,tot:tot,insp:tot*p.b,post:st.c/4.33}}
+  function nf(n){return Math.round(n).toLocaleString('en-US')}function n1(n){return n<10?String(Math.round(n*10)/10):nf(n)}
   function html(extra){
     return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks. An estimate.">'+
     '<div class="ctpj-h"><b>Your next 52 weeks</b><span class="ctpj-bd" data-pj="bd">Estimate</span></div>'+(extra||'')+
     '<div class="ctpj-q"><div><small>Claims/month</small><div class="ctpj-st"><button type="button" data-pj="c-" aria-label="Fewer claims a month">&minus;</button><b data-pj="cv">6</b><button type="button" data-pj="c+" aria-label="More claims a month">+</button></div></div>'+
-    '<div><small>DM/day</small><div class="ctpj-st"><button type="button" data-pj="d-" aria-label="Fewer pieces a day">&minus;</button><b data-pj="dv">20</b><button type="button" data-pj="d+" aria-label="More pieces a day">+</button></div></div></div>'+
+    '<div><small>DM/day</small><div class="ctpj-st"><button type="button" data-pj="d-" aria-label="Fewer pieces a day">&minus;</button><b data-pj="dv">50</b><button type="button" data-pj="d+" aria-label="More pieces a day">+</button></div></div></div>'+
         '<div class="ctpj-pr" role="group" aria-label="How it goes"><button type="button" data-pj="p:careful" aria-pressed="false">Careful</button><button type="button" data-pj="p:likely" aria-pressed="true">Likely</button><button type="button" data-pj="p:strong" aria-pressed="false">Strong</button></div>'+
     '<svg viewBox="0 0 320 130" data-pj="svg" aria-hidden="true"></svg>'+
     '<div class="ctpj-lg"><span><i style="background:#F5A524"></i>Scans/week</span><span><i style="background:#5BD48A"></i>Contacts/week</span></div>'+
@@ -38,18 +40,17 @@
     '<p class="ctpj-cap" data-pj="cap"></p><p class="ctpj-n">Sample · an estimate, not a promise</p></div>'}
   function init(root){
     if(root.getAttribute('data-pi'))return;root.setAttribute('data-pi','1');
-    var st=window.__ctProjSt||(window.__ctProjSt={c:6,d:20,p:'likely',w:TODAY}),$=function(k){return root.querySelector('[data-pj="'+k+'"]')};
+    var st=window.__ctProjSt||(window.__ctProjSt={c:6,d:50,p:'likely',w:1}),$=function(k){return root.querySelector('[data-pj="'+k+'"]')};
 
-    function tiles(rows,m){
-      var g=function(k){return lerp(rows,k,m)},ramp=Math.min(1,0.6+0.2*Math.max(0,m-0)),dm=st.d*21.67*(m<=0?0:Math.min(1,m<1?0.6:m<2?0.8:1)),
-      V={views:Math.round(g('views')),calls:Math.round(g('contacts')*0.35),booked:Math.round(g('booked')),scans:Math.round(g('scans')),articles:Math.round(g('articles')),facebook:Math.round(g('articles')*0.2),instagram:Math.round(g('articles')*0.15),google:Math.round(g('articles')*0.1)};
+    function tiles(w){
+      var x=W(st,w),V={views:Math.round(x.views),calls:Math.round(x.tot),booked:Math.round(x.insp),scans:Math.round(x.scans),articles:Math.round(x.pub),facebook:Math.round(x.post),instagram:Math.round(x.post),google:Math.round(x.post)};
       window.ctProjVals=V;
       var set=function(q,v){var e=document.querySelector(q);if(e)e.textContent=nf(v)};
       ['views','calls','booked','scans','articles','facebook','instagram','google'].forEach(function(k){set('button[data-ss="'+k+'"] b',V[k])});
-      set('[data-arrt="dm"]',dm);set('[data-arrt="wl"]',g('cA'));set('[data-arrt="s0"]',g('s0'));set('[data-arrt="s1"]',g('s1'));set('[data-arrt="s2"]',g('s2'));set('[data-arrt="s3"]',g('s3'))}
+      set('[data-arrt="dm"]',x.pieces);set('[data-arrt="wl"]',x.wc);set('[data-arrt="s0"]',x.shares)}
     function paint(){
-      var R=calc(st),rows=R.rows,base=window.ctCalc.run(st.c,st.d,'likely',{cap:1e9}).rows,w=st.w,sv=[],cv=[],ghost=[],mx=1;
-      for(var i=0;i<=WK;i++){var s=wk(rows,'scans',i),c=wk(rows,'contacts',i);if(i<=TODAY&&i>0){var v=0.9+0.1*Math.sin(i*1.7);s*=v;c*=v}sv.push(s);cv.push(c);ghost.push(wk(rows,'contacts',i));mx=Math.max(mx,s,c,ghost[i])}
+      var w=st.w,sv=[],cv=[],ghost=[],mx=1;
+      for(var i=0;i<=WK;i++){var q=W(st,i),g=W(st,i,'likely');sv.push(q.scans);cv.push(q.tot);ghost.push(g.tot);mx=Math.max(mx,q.scans,q.tot,g.tot)}
       var X=function(i){return 8+i*304/WK},Y=function(v){return 118-100*v/mx};
       var P=function(a,from,to){var d='';for(var i=from;i<=to;i++)d+=(i===from?'M':'L')+X(i).toFixed(1)+' '+Y(a[i]).toFixed(1);return d};
       var svg=$('svg'),tx=X(TODAY).toFixed(1);
@@ -62,14 +63,14 @@
       var past=w<=TODAY;
       $('bd').textContent=past?'Actual':'Estimate';$('bd').className='ctpj-bd'+(past?' a':'');
       $('wl').textContent=w===0?'Start':w===TODAY?'Today · week '+w:'Week '+w;
-      $('sc').textContent=nf(sv[w]);$('ct').textContent=nf(cv[w]);
-      var m=w/WM;$('cl').textContent=nf(wk(rows,'inspections',w));
+      $('sc').textContent=n1(sv[w]);$('ct').textContent=n1(cv[w]);
+      $('cl').textContent=n1(W(st,w).insp);
       var f=w/WK,k=$('kn'),fl=$('fill');k.style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';fl.style.width=(f*100).toFixed(1)+'%';
       var capMsg='';
       $('cap').textContent=capMsg||(past?'These are your own weeks so far.':'');
       $('cv').textContent=st.c;$('dv').textContent=st.d;
       ['careful','likely','strong'].forEach(function(n){var b=root.querySelector('[data-pj="p:'+n+'"]');b.setAttribute('aria-pressed',st.p===n?'true':'false')});
-      tiles(rows,m);$('rng').value=w}
+      tiles(w);$('rng').value=w}
     var H=function(e){if(!document.contains(root)){window.removeEventListener('click',H,true);return}var b=e.target.closest&&e.target.closest('[data-pj]');if(!b||!root.contains(b))return;var k=b.getAttribute('data-pj');if(k==='rng'){e.stopImmediatePropagation();return}e.stopImmediatePropagation();e.preventDefault();
       if(k==='c-')st.c=Math.max(1,st.c-1);else if(k==='c+')st.c=Math.min(60,st.c+1);else if(k==='w-')st.w=Math.max(0,st.w-1);else if(k==='w+')st.w=Math.min(WK,st.w+1);else if(k==='d-')st.d=Math.max(0,st.d-5);else if(k==='d+')st.d=Math.min(200,st.d+5);else if(k.indexOf('p:')===0)st.p=k.slice(2);else return;paint()};window.addEventListener('click',H,true);
     $('rng').addEventListener('input',function(e){e.stopPropagation();st.w=+this.value;paint()});
