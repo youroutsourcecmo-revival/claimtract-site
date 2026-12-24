@@ -189,7 +189,7 @@
     var el = doc.createElement('div'); el.className = 'cetst' + (inApp ? ' abs' : '');
     el.setAttribute('role', 'status'); el.setAttribute('aria-label', 'Esther' + (o.title ? ': ' + o.title : ''));
     var R = el.attachShadow ? el.attachShadow({ mode: 'open' }) : el;
-    var LS = '', xb = o.storyBtn || (/door-pitch/.test(o.audio || '') ? 'How it started' : '');
+    var LS = '', xb = o.storyBtn || (/door-pitch/.test(o.audio || '') ? 'See what to expect' : '');
     if (manual) o.lines.forEach(function (l, i) { LS += '<div class="ln" data-i="' + i + '"><span class="li">' + (l.icon || '') + '</span><span class="lt">' + esc(l.text) + '</span><button type="button" class="sp" style="display:none" aria-label="Hear this">' + ICON.spk + '</button></div>'; });
     R.innerHTML = '<style>' + IN + '</style><div class="w ' + (dk(host) ? 'l' : 'd') + (manual ? ' m' : '') + '"><button type="button" class="gp" aria-label="Drag up to make this bigger, down to make it smaller"><i></i></button><div class="tp"><div class="hd"><b>Esther</b>' + (o.title ? '<span>&middot; ' + esc(o.title) + '</span>' : '') + '</div><div class="fc"><canvas width="132" height="132" aria-hidden="true"></canvas><i class="rg"></i></div>' +
       '<div class="bt"><button type="button" class="pp" aria-label="Pause">' + ICON.pause + '</button><button type="button" class="x" aria-label="Close">' + ICON.x + '</button></div></div>' +
