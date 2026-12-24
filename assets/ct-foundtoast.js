@@ -74,4 +74,19 @@ function open(L){var d=T[L];if(!d)return;css();close();
  x.addEventListener('click',function(e){e.stopPropagation();close()});
  go();
  pb.hidden=pb.hidden}
-window.ctFoundToast={open:open,close:close}})();
+/* Compose toast (Ezekiel, Dec 24): Esther asks, you type right on the toast, Send. o={title,prompt,face,speaker,who,placeholder,send:function(text,name)->Promise} */
+function compose(o){T._C=[o.title||'Message',o.prompt||'',null,0,[],o.face||'/assets/esther-face.png',o.speaker||'Esther'];open('_C');if(!cur)return;
+ var el=cur.el,b=el.querySelector('.ctfz-b'),sent=false;try{cur.au.pause()}catch(e){}var pb=el.querySelector('.ctfz-p');if(pb)pb.hidden=true;
+ var f=document.createElement('div');f.style.cssText='flex:none;margin-top:8px;display:flex;flex-direction:column;gap:8px';
+ var inp='box-sizing:border-box;width:100%;border:1px solid var(--zl);border-radius:10px;background:transparent;color:var(--zt);font:500 16px/1.4 Inter,system-ui,sans-serif;padding:10px 12px;outline:none';
+ var nm=null;if(!o.who){nm=document.createElement('input');nm.placeholder='Their first name';nm.setAttribute('aria-label','Their first name');nm.style.cssText=inp;f.appendChild(nm)}
+ var ta=document.createElement('textarea');ta.rows=3;ta.placeholder=o.placeholder||'Type here';ta.setAttribute('aria-label','Your words');ta.style.cssText=inp+';resize:none';f.appendChild(ta);
+ var sb=document.createElement('button');sb.type='button';sb.textContent='Send';sb.style.cssText='height:44px;border-radius:12px;border:0;background:#F5A524;color:#111;font:800 15px Inter,system-ui,sans-serif;cursor:pointer';f.appendChild(sb);
+ b.appendChild(f);
+ try{var hh=el.classList.contains('fx')?window.innerHeight:el.parentNode.getBoundingClientRect().height;el.style.maxHeight=Math.round(hh*.6)+'px'}catch(e){}
+ ['keydown','keyup','keypress'].forEach(function(k){f.addEventListener(k,function(e){e.stopPropagation()})});
+ setTimeout(function(){try{(nm||ta).focus()}catch(e){}},350);
+ sb.addEventListener('click',function(e){e.stopPropagation();if(sent)return;if(nm&&!nm.value.trim()){nm.focus();return}
+  sent=true;sb.disabled=true;ta.readOnly=true;if(nm)nm.readOnly=true;sb.textContent='Recording\u2026';var nt=document.createElement('p');nt.style.cssText='margin:0;font-size:14px;line-height:1.4;color:var(--zh);font-weight:700';nt.textContent='Esther is recording it now. You\u2019ll get a notification the moment it goes out, so you can close this and carry on.';f.appendChild(nt);try{nt.scrollIntoView({block:'nearest'})}catch(e){}
+  Promise.resolve().then(function(){return o.send(ta.value.trim(),nm?nm.value.trim():(o.who||''))}).then(function(){sb.textContent='Sent';nt.textContent='Sent. Esther delivered it.'},function(){sb.textContent='Sent'}).then(function(){setTimeout(close,1800)})})}
+window.ctFoundToast={open:open,close:close,compose:compose}})();
