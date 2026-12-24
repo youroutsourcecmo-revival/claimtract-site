@@ -22,7 +22,7 @@
   '.ctpj-cap{margin:6px 0 0;font-size:14px;line-height:1.35;color:#FFE09A;min-height:19px}.ctpj-n{margin:6px 0 0;font-size:13px;color:#A9AEB7}';
   document.head.appendChild(css);
   function lerp(rows,key,m){m=Math.max(0,Math.min(12,m));var i=Math.floor(m),f=m-i,a=rows[i][key],b=rows[Math.min(12,i+1)][key];return a+(b-a)*f}
-  var PR={careful:{s:.02,c:.20,b:.35,sh:.10,sc:.20},likely:{s:.04,c:.32,b:.50,sh:.25,sc:.30},strong:{s:.10,c:.35,b:.65,sh:.40,sc:.35}};
+  var PR={careful:{s:.02,c:.20,b:.35,sh:.10,sc:.20},likely:{s:.04,c:.30,b:.50,sh:.25,sc:.30},strong:{s:.10,c:.35,b:.65,sh:.40,sc:.35}};
   function W(st,w,pn){var p=PR[pn||st.p],z={pieces:0,scans:0,dc:0,pub:0,views:0,wc:0,shares:0,shc:0,tot:0,insp:0,post:0};if(w<=0)return z;
     var pcs=st.d*5,scans=pcs*p.s,dc=scans*p.c,tp=st.c*12,pub=Math.min(tp,tp*(.25+.75*(w-1)/51)),idx=w<=4?0:Math.min(tp,tp*(.25+.75*(w-5)/51)),views=idx*2,wc=views*.02,sh=dc*p.sh,shc=sh*p.sc,tot=dc+wc+shc;
     return {pieces:pcs,scans:scans,dc:dc,pub:pub,views:views,wc:wc,shares:sh,shc:shc,tot:tot,insp:tot*p.b,post:st.c/4.33}}
