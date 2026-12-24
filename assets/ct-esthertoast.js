@@ -70,6 +70,7 @@
     '.w:not(.mg) button{width:40px;height:40px;color:var(--zt)}.w:not(.mg) button.pp{color:var(--zh)}.w:not(.mg) button.pp svg{width:14px;height:14px}' +
     '.w:not(.mg) .cp{color:var(--zt);font-size:16px;line-height:1.5;-webkit-line-clamp:6;min-height:0}.w:not(.mg) .cp.dim{color:var(--zt);opacity:.7}' +
     '.w:not(.mg) .ln,.w:not(.mg) .lt{color:var(--zt)}' +
+    '.w:not(.mg) button.sh{width:auto;height:40px;margin:6px 0 0;padding:0 14px 0 10px;gap:6px;border-radius:10px;border:1px solid var(--zl);align-self:flex-start;font:700 14px Inter,system-ui,sans-serif;color:var(--zh)}.w:not(.mg) button.sh svg{width:20px;height:20px}' +
     '.w:not(.mg) button.gp{display:block;width:100%;height:22px;margin:-8px 0 -6px;border-radius:0;background:none;cursor:ns-resize;touch-action:none}.w:not(.mg) button.gp:hover{background:none}.gp i{display:block;width:44px;height:5px;border-radius:3px;margin:9px auto 0;background:var(--zl);filter:brightness(.8)}' +
     '.w:not(.mg) .tx{margin:0;color:var(--zt);font-weight:500;font-size:16px;line-height:1.5;overflow-wrap:break-word}.w:not(.mg) .fc img{display:block;width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 3px 10px rgba(0,0,0,.35);border:2px solid #F5A524;box-sizing:border-box;background:#0E1726}' +
     '@media (max-width:359px){.cp{font-size:14px}.w{gap:8px}}';
@@ -79,6 +80,7 @@
     pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
     spk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z" transform="translate(1.2 0)"/></svg>'
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -387,9 +389,10 @@
     R.innerHTML = '<style>' + IN + '</style><div class="w ' + (dk(host) ? 'l' : 'd') + '"><button type="button" class="gp" aria-label="Drag up to make this bigger, down to make it smaller"><i></i></button>' +
       '<div class="tp"><div class="hd"><b>Esther</b>' + (o.title ? '<span>&middot; ' + esc(o.title) + '</span>' : '') + '</div><div class="fc"><img src="' + esc(o.face || FACE) + '" alt="Esther"></div>' +
       '<div class="bt"><button type="button" class="pp" aria-label="Play this message">' + ICON.play + '</button><button type="button" class="x" aria-label="Close">' + ICON.x + '</button></div></div>' +
-      '<div class="bd"><div class="tx" tabindex="0"></div></div></div>';
+      '<div class="bd"><div class="tx" tabindex="0"></div></div>' + (o.onShare ? '<button type="button" class="sh" aria-label="Share this with a homeowner you know">' + ICON.share + '<span>Share</span></button>' : '') + '</div>';
     var corner = null;
     R.querySelector('.tx').textContent = text; wireDrag(R, host, win);
+    var shb = R.querySelector('.sh'); if (shb) shb.addEventListener('click', function (e) { e.stopPropagation(); try { o.onShare(); } catch (x) {} });
     var pp = R.querySelector('.pp'), live = true, au = null, speaking = false, tok = 0;
     /* the homeowner chat's speaker setting (the speaker icon in its header saves it as ct_ho_speaker: 1 on, 0 off); never touched = on, as the chat itself starts; the sample phone is on unless that icon was turned off */
     function spkOn() { if (o.speakerOn === true) return true; if (o.speakerOn === false) return false; var v = null; try { v = localStorage.getItem('ct_ho_speaker'); } catch (x) {} return v !== '0'; }
