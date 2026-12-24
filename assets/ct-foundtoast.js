@@ -39,7 +39,7 @@ function css(){if(document.getElementById('ctfzcss'))return;var s=document.creat
 '.ctfz-b{position:relative;box-sizing:border-box;width:100%;display:flex;flex-direction:column;max-height:inherit;background:var(--zb);border-top:1px solid var(--zl);border-radius:18px 18px 0 0;padding:14px 16px 14px;box-shadow:0 -8px 26px var(--zs)}'+
 '.ctfz-h{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px;letter-spacing:.2px;color:var(--zh)}.ctfz-h span{flex:1;min-width:0}'+
 '.ctfz-f{position:absolute;top:-26px;right:104px;width:52px;height:52px;border-radius:50%;box-shadow:0 3px 10px rgba(0,0,0,.35);object-fit:cover;object-position:center top;border:2px solid #F5A524;background:#0E1726}'+
-'.ctfz-h button{flex:none;min-width:44px;height:44px;margin:0;border:0;background:none;color:var(--zx);font:700 20px/1 Inter,system-ui;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+'.ctfz-h button{flex:none;min-width:40px;height:40px;margin:0;border:0;background:none;color:var(--zx);font:700 20px/1 Inter,system-ui;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
 '.ctfz-h .ctfz-p{font-size:13px;color:var(--zh);min-width:44px}'+'.ctfz-g{flex:none;display:block;width:100%;height:22px;margin:-10px 0 0;padding:0;border:0;background:none;cursor:ns-resize;touch-action:none;-webkit-tap-highlight-color:transparent}.ctfz-g i{display:block;width:44px;height:5px;border-radius:3px;margin:9px auto 0;background:var(--zl);filter:brightness(.8)}'+
 '.ctfz-h .ctfz-p[hidden]{display:none}'+
 'html.ctfz-open .pdsh .dn,html.ctfz-open .ssh .dn{visibility:hidden!important}'+
@@ -81,13 +81,13 @@ function compose(o){T._C=[o.title||'Message',o.prompt||'',null,0,[],o.face||'/as
  var f=document.createElement('div');f.style.cssText='flex:none;margin-top:8px;display:flex;flex-direction:column;gap:8px';
  var inp='box-sizing:border-box;width:100%;border:1px solid var(--zl);border-radius:10px;background:transparent;color:var(--zt);font:500 16px/1.4 Inter,system-ui,sans-serif;padding:10px 12px;outline:none';
  var nm=null;if(!o.who){nm=document.createElement('input');nm.placeholder='Their first name';nm.setAttribute('aria-label','Their first name');nm.style.cssText=inp;f.appendChild(nm)}
- var ta=document.createElement('textarea');ta.rows=3;ta.placeholder=o.placeholder||'Type here';ta.setAttribute('aria-label','Your words');ta.style.cssText=inp+';resize:none';f.appendChild(ta);
- var sb=document.createElement('button');sb.type='button';sb.textContent='Send';sb.style.cssText='height:44px;border-radius:12px;border:0;background:#F5A524;color:#111;font:800 15px Inter,system-ui,sans-serif;cursor:pointer';f.appendChild(sb);
+ var ta=document.createElement('textarea');ta.rows=2;ta.placeholder=o.placeholder||'Type here';ta.setAttribute('aria-label','Your words');ta.style.cssText=inp+';resize:none';f.appendChild(ta);
+ var sb=document.createElement('button');sb.type='button';sb.textContent='Send';sb.style.cssText='height:40px;border-radius:12px;border:0;background:#F5A524;color:#111;font:800 15px Inter,system-ui,sans-serif;cursor:pointer';f.appendChild(sb);
  b.appendChild(f);
  try{var hh=el.classList.contains('fx')?window.innerHeight:el.parentNode.getBoundingClientRect().height;el.style.maxHeight=Math.round(hh*.6)+'px'}catch(e){}
  ['keydown','keyup','keypress'].forEach(function(k){f.addEventListener(k,function(e){e.stopPropagation()})});
  setTimeout(function(){try{(nm||ta).focus()}catch(e){}},350);
  sb.addEventListener('click',function(e){e.stopPropagation();if(sent)return;if(nm&&!nm.value.trim()){nm.focus();return}
-  sent=true;sb.disabled=true;ta.readOnly=true;if(nm)nm.readOnly=true;sb.textContent='Recording\u2026';var nt=document.createElement('p');nt.style.cssText='margin:0;font-size:14px;line-height:1.4;color:var(--zh);font-weight:700';nt.textContent='Esther is recording it now. You\u2019ll get a notification the moment it goes out, so you can close this and carry on.';f.appendChild(nt);try{nt.scrollIntoView({block:'nearest'})}catch(e){}
-  Promise.resolve().then(function(){return o.send(ta.value.trim(),nm?nm.value.trim():(o.who||''))}).then(function(){sb.textContent='Sent';nt.textContent='Sent. Esther delivered it.'},function(){sb.textContent='Sent'}).then(function(){setTimeout(close,1800)})})}
+  sent=true;sb.disabled=true;ta.readOnly=true;if(nm)nm.readOnly=true;sb.textContent='Recording\u2026';var nt=f.querySelector('p')||document.createElement('p');nt.style.cssText='margin:0;font-size:14px;line-height:1.4;color:var(--zh);font-weight:700';nt.textContent='Esther is recording it now. You\u2019ll get a notification the moment it goes out, so you can close this and carry on.';f.appendChild(nt);try{nt.scrollIntoView({block:'nearest'})}catch(e){}
+  Promise.resolve().then(function(){return o.send(ta.value.trim(),nm?nm.value.trim():(o.who||''))}).then(function(){sb.textContent='Sent';nt.textContent='Sent. Esther delivered it.';setTimeout(close,1800)},function(x){/* 1558-B: not sent stays on screen and can be tried again */sent=false;sb.disabled=false;ta.readOnly=false;if(nm)nm.readOnly=false;sb.textContent='Send';nt.textContent=(x&&x.message)||'Not sent. Try again.'})})}
 window.ctFoundToast={open:open,close:close,compose:compose}})();

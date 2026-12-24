@@ -102,6 +102,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
 #bx{position:absolute;top:0;right:0;z-index:4;width:44px;height:40px;display:grid;place-items:center;padding:0;background:none;border:0;border-radius:0;color:#0F766E}#binder #tabs{padding-right:44px}#binder .fx{margin-right:40px}
 </style>
 <link rel="stylesheet" href="/assets/ct-hdr.css?v=1">
+<style>/* 1558-B: Esther message play button and the phone alerts chip */.tplay{display:block;height:32px;min-height:32px;margin:4px 0 2px;padding:0 14px;border-radius:16px;border:0;background:#0F766E;color:#fff;font:700 14px Inter,system-ui,sans-serif}#pushon{flex:none;align-self:center;height:32px;min-height:32px;margin:4px 8px;padding:0 14px;border-radius:16px;border:1px solid #0F766E;background:#fff;color:#0F766E;font:700 14px Inter,system-ui,sans-serif}#pushon[hidden]{display:none}</style>
 <script src="/assets/ct-msgbar.js?v=3" defer></script>
 <script src="/assets/ct-captions.js?v=1220c" id="ctcap-js"></script>
 <style>/* Dec 22: icons on the name row, same size as the adjuster phone (wasted glass) */.hd{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important}.hd .r1{flex:1 1 auto;min-width:0}.hd .r2{flex:none;display:flex;flex-wrap:nowrap;gap:0;margin:0 0 0 auto}.hd .r1 .who{min-width:0;overflow:hidden}.hd .r2 .ib{min-width:30px!important;width:30px}.hd .r2 .ib{min-width:34px!important;width:34px;height:40px;padding:0}.hd .r2 .ib svg{width:18px!important;height:18px!important}</style>
@@ -123,6 +124,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   <div id="appt" role="note" hidden></div>
   <main id="talk" aria-live="polite"></main>
   <div class="st" id="say" role="status" hidden></div>
+  <button type="button" id="pushon" hidden>Alert me</button>
   <footer class="bar">
    <button type="button" class="mbc" id="bcam" aria-label="Photo or video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
    <div class="mbx"><textarea id="msg" rows="1" placeholder="Message" maxlength="1000" autocomplete="off" aria-label="Message"></textarea><button type="button" class="mbb mbm" id="voice" aria-label="Voice message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button><button type="button" class="mbb mbs" id="send" aria-label="Send" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
@@ -250,7 +252,18 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   $('perm').hidden=true
   size()}
 
+ /* 1558-B: a toast line is Esther speaking: her face, her words, her voice. It stays in the thread. */
+ function toastBubble(m,t){var v=(D.voice||{})[m.id],src=v?(v.mode==='voice'&&v.audio_url?v.audio_url:''):SAMPLE?'':'/api/binder/claim/toast/voice?'+QS+'&id='+Number(m.id);
+  var face=(D.handoff&&D.handoff.esther&&D.handoff.esther.face_url)||'/assets/esther-face.png';
+  return '<div class="b tst" data-toast="'+Number(m.id)+'"><img src="'+esc(face)+'" alt="" width="22" height="22" style="width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:6px"><b style="font-size:13px">Esther</b><br><span data-user>'+esc(m.text)+'</span>'+t+(src?'<button type="button" class="tplay" data-tplay="'+esc(src)+'" aria-label="Play Esther\u2019s voice">Play</button>':'')+'</div>'}
+ var TA=null,TB=null;
+ function tStop(){if(TA){TA.pause();TA=null}if(TB){var u=TB;TB=null;[].forEach.call(document.querySelectorAll('[data-tplay]'),function(b){if(b.getAttribute('data-tplay')===u)b.textContent='Play'})}}
+ function tMark(u,s){[].forEach.call(document.querySelectorAll('[data-tplay]'),function(b){if(b.getAttribute('data-tplay')===u)b.textContent=s})}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tplay]');if(!b)return;var u=b.getAttribute('data-tplay'),same=TB===u;tStop();if(same)return;
+  var a=TA=new Audio(u);TB=u;tMark(u,'Loading');a.onplaying=function(){tMark(u,'Stop')};a.onended=function(){if(TA===a)tStop()};
+  var p=a.play();if(p&&p.catch)p.catch(function(){if(TA!==a)return;TA=null;TB=null;tMark(u,'Try again')})});
  function bubble(m,reqs){var me=m.who==='homeowner',cls='b'+(m.kind==='event'?' sy':me?' me':m.who==='assistant'?' es':''),t='<small>'+esc(clock(m.at))+'</small>';
+  if(m.kind==='toast')return toastBubble(m,t); /* 1558-B */
   if(m.kind==='voice')return '<div class="'+cls+'"><audio controls preload="none" src="/api/binder/story/voice/'+Number(m.ref)+'?'+QS+'"></audio>'+t+'</div>';
   if(m.kind==='photo'){var p=D.photos.concat(D.letters).filter(function(x){return x.id===m.ref})[0];if(p){if(D.photos.indexOf(p)>=0)return '<div class="'+cls+'"><a href="'+esc(p.url)+'" target="_blank" rel="noopener" aria-label="'+esc(m.text)+'" style="display:block;min-height:0;margin:3px 0 2px"><img src="'+esc(p.url)+'" alt="" loading="lazy" style="display:block;width:180px;max-width:100%;height:135px;object-fit:cover;border-radius:10px"></a>'+esc(m.text)+t+'</div>';return '<div class="'+cls+'"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(m.text)+'</a>'+t+'</div>'}}
   if(m.kind==='request'){var r=reqs[m.ref]||{},open=D.request&&D.request.id===m.ref;return '<div class="b rq" data-r="'+Number(m.ref)+'"><span data-user>'+esc(m.text)+'</span>'+(open?'<button type="button" data-act="snap">Photo</button><button type="button" data-act="later">Not now</button>':'<small>'+(r.status==='sent'?'Sent':'Later')+'</small>')+'</div>'}
@@ -397,6 +410,13 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   var n=0,t=setInterval(function(){if(++n>60)return clearInterval(t);if(!D||(!SAMPLE&&!window.CTRTC))return;clearInterval(t);dial(dq==='video')},250)})();
  /* Dec 11, sample only: lets the client hand-off viewer (/scratch/handoff/) swap in its own sample homeowner and open or close the binder. A real claim folder never has this. */
  if(SAMPLE)window.ctBinderSample={data:function(){return {D:SD,S:SS,CL:SCL}},redraw:function(){SCUR=SCL[SCUR]?SCUR:Object.keys(SCL)[0];SD.claim=SCL[SCUR]||SD.claim;drawn='';paintTabs();return load()},open:function(on){show(!!on)}};
+ /* 1558-B: her phone asks to be buzzed, so a message reaches her with the page closed. Asks only when she taps. */
+ (function(){if(SAMPLE||!C||!K||!('serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window))return;
+  var btn=$('pushon');
+  function key(s){s=s.replace(/-/g,'+').replace(/_/g,'/');var b=atob(s+'==='.slice((s.length+3)%4)),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+  function save(){return navigator.serviceWorker.register('/sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(r){return r.pushManager.getSubscription().then(function(s){return s||fetch('/api/pages/vapid-public-key').then(function(x){return x.json()}).then(function(k){return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key(k.key)})})})}).then(function(s){var j=s.toJSON();return post('/api/binder/claim/toast/push',{endpoint:j.endpoint,keys:j.keys})}).then(function(j){if(!j.ok)throw new Error('not saved')})}
+  btn.onclick=function(){btn.disabled=true;Notification.requestPermission().then(function(p){if(p!=='granted'){btn.hidden=true;return}return save().then(function(){btn.hidden=true;tell('say','Alerts are on.');setTimeout(function(){tell('say','')},4000)})}).catch(function(){btn.disabled=false;tell('say','Alerts not turned on. Try again.')})};
+  if(Notification.permission==='granted')save().catch(function(){btn.hidden=false});else if(Notification.permission==='default')btn.hidden=false})();
  load();setInterval(function(){if(!document.hidden&&!rec)load()},12000);
 })();
 </script>

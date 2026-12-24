@@ -280,7 +280,7 @@
     if (!S.met) return h + '<div class="lst"><div class="em">Loading...</div></div>';
     if (!S.met.length) return h + '<div class="lst"><div class="em">Nobody yet. Add the first number above.</div></div>';
     return h + '<div class="lst">' + S.met.map(function (p, i) {
-      return '<button type="button" class="rw" data-dx="p:' + i + '" aria-label="' + esc((p.name || p.display) + '. ' + actWords(p.activity)) + '"><span class="mn"><span class="l1"><b>' + esc(p.name || p.display || p.phone) + '</b><small>' + esc(shortDay(p.created_at)) + '</small></span><div class="pv">' + esc(actWords(p.activity) || 'No activity yet') + '</div></span></button>';
+      return '<button type="button" class="rw" data-dx="p:' + i + '" aria-label="' + esc((p.name || p.display) + '. ' + actWords(p.activity)) + '"><span class="mn"><span class="l1"><b>' + esc(p.name || p.display || p.phone) + '</b><small>' + esc(shortDay(p.created_at)) + '</small></span><div class="sj">' + esc([p.where, actWords(p.activity) || (p.where ? '' : 'No activity yet')].filter(Boolean).join(' · ')) + '</div></span></button>';
     }).join('') + '</div>';
   }
   function loadMet() {
@@ -307,7 +307,7 @@
   function personSheet(p, qt) {
     sheet(p.name || p.display || 'Person', function (bd, close) {
       var phone = isPhone();
-      bd.innerHTML = '<div class="meta">' + esc(p.display || p.phone) + '<br>Met in person' + (p.created_at ? ' &middot; ' + esc(shortDay(p.created_at)) : '') + '</div><div class="btns" id="dxb"></div><div class="msg" id="dxm" role="status"></div><h4>Activity</h4><div id="dxa"><div class="meta">Loading...</div></div>';
+      bd.innerHTML = '<div class="meta">' + esc(p.display || p.phone) + '<br>Met in person' + (p.created_at ? ' &middot; ' + esc(shortDay(p.created_at)) : '') + (p.where ? '<br>Where: ' + esc(p.where) : '') + (p.note ? '<br>Note: ' + esc(p.note) : '') + '</div><div class="btns" id="dxb"></div><div class="msg" id="dxm" role="status"></div><h4>Activity</h4><div id="dxa"><div class="meta">Loading...</div></div>';
       var b = bd.querySelector('#dxb'), m = bd.querySelector('#dxm');
       function btn(t, fn) { var x = document.createElement('button'); x.type = 'button'; x.className = 'tb'; x.textContent = t; x.addEventListener('click', fn); b.appendChild(x); return x; }
       function link(cb) { if (qt && qt.link) return cb(qt); api('POST', PB + '/quick-text', { phone: p.phone }).then(function (o) { if (o.s === 200 && o.j.ok && o.j.link) { qt = o.j; cb(qt); } else { m.className = 'msg bad'; m.textContent = o.j && o.j.already ? 'This person is already in your Messages.' : why(o, 'The link could not be made.'); } }); }

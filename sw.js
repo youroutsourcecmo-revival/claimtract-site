@@ -4,3 +4,9 @@ self.addEventListener('install',function(){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('ct-pages-')===0&&k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET'||r.headers.has('range'))return;var u=new URL(r.url);if(u.origin!==location.origin||/^\/(api|_ct|webhooks)\//.test(u.pathname))return;
  e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp)})}return res}).catch(function(){return caches.match(r,{ignoreSearch:true}).then(function(m){return m||caches.match(u.pathname.replace(/[^/]*$/,''),{ignoreSearch:true})})}))});
+
+/* 1558-B: show the alert when a message lands and open her claim page on tap */
+self.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{}}catch(x){}
+ e.waitUntil(self.registration.showNotification(d.title||'ClaimTract',{body:d.body||'',icon:'/assets/brand/icon-192.png',badge:'/assets/brand/icon-192.png',tag:d.tag||undefined,renotify:!!d.tag,data:{url:d.url||'/'}}))});
+self.addEventListener('notificationclick',function(e){e.notification.close();var u=new URL((e.notification.data&&e.notification.data.url)||'/',self.location.origin);if(u.origin!==self.location.origin)return;
+ e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cs){for(var i=0;i<cs.length;i++){if(cs[i].url===u.href&&'focus' in cs[i])return cs[i].focus()}return self.clients.openWindow(u.href)}))});
