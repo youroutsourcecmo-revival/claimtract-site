@@ -6,6 +6,7 @@
  var css=document.createElement('style');css.textContent=
  '.mbx{position:relative;flex:1;min-width:0;display:flex;align-items:flex-end;border:1px solid var(--mbl,rgba(255,255,255,.32));border-radius:22px;background:var(--mbg,rgba(255,255,255,.1));color:inherit}'+
  '.mbx textarea{flex:1;min-width:0;height:40px;max-height:108px;box-sizing:border-box;border:0!important;background:none!important;box-shadow:none!important;color:inherit;font:inherit;font-size:16px;line-height:22px;padding:8px 2px 8px 14px;margin:0;resize:none;outline:0;overflow-y:auto;border-radius:0!important}'+
+ '.mbx textarea:placeholder-shown{height:40px!important}'+
  '.mbx textarea::placeholder{color:var(--mbp,#B8C2CC);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
  '.mbx .mbb,.mbc{flex:none;width:44px;height:40px;min-width:44px;padding:0!important;margin:0;display:flex;align-items:center;justify-content:center;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--mbc,#7FF0DC)!important;cursor:pointer}'+
  '.mbx .mbb.on{color:#FCA5A5!important}.mbx [hidden]{display:none!important}.mbx svg,.mbc svg{width:24px;height:24px}'+
