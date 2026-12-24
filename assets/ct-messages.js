@@ -890,7 +890,7 @@
     var due = lv.filter(function (t) { return t._nx <= now && !t._eng; }).slice(0, 3);
     due.forEach(function (t) {
       var g = stg(t), nx;
-      if (g === 'read') { nx = crPick(['type', 'type', 'type', 'type', 'photo', 'photo', 'name', 'name', 'human', 'human', 'gone']); if (nx === 'gone') crGone(t); else crEngage(t, nx); ch = true; return; }
+      if (g === 'read') { nx = crPick(['type', 'photo', 'name', 'gone', 'gone', 'gone', 'gone', 'gone', 'gone', 'gone', 'gone', 'gone']); if (nx !== 'gone' && list.filter(isPros).length >= 9) nx = 'gone'; if (nx === 'gone') crGone(t); else crEngage(t, nx); ch = true; return; }
       nx = crPick(g === 'arr' ? ['art', 'about'] : g === 'art' ? ['about', 'lic', 'pa'] : g === 'about' ? ['lic', 'pa', 'art'] : g === 'lic' ? ['pa', 'read'] : ['read', 'read', 'gone']);
       if (nx === 'gone') crGone(t); else crSet(t, nx); ch = true;
     });
