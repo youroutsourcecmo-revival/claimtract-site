@@ -4,7 +4,7 @@
 (function(){
   var WK=52,TODAY=0,WM=4.345,css=document.createElement('style');
   css.textContent='.ctpj{display:block;margin:2px 0 0;color:#F4F4F5}.ctpj *{box-sizing:border-box}'+
-  '.ctpj-q{display:flex;gap:8px;margin:8px 0 6px}.ctpj-q>div{flex:1;min-width:0;background:rgba(255,255,255,.05);border-radius:12px;padding:6px 8px}'+
+  '.ctpj-q{display:flex;gap:8px;margin:8px 0 6px}.ctpj-q>div{flex:1;min-width:0;background:rgba(255,255,255,.05);border-radius:12px;padding:6px 8px;overflow-wrap:anywhere}'+
   '.ctpj-q small{display:block;font-size:13px;line-height:1.2;color:#A9AEB7;margin-bottom:2px}'+
   '.ctpj-st{display:flex;align-items:center;justify-content:space-between;gap:4px}.ctpj-st button{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#F5A524;font-size:22px;font-weight:700;line-height:1;cursor:pointer;padding:0}'+
   '.ctpj-st b{font-size:20px;font-weight:800;min-width:34px;text-align:center}'+
@@ -36,7 +36,7 @@
     '<svg viewBox="0 0 320 130" data-pj="svg" aria-hidden="true"></svg>'+
     '<div class="ctpj-lg"><span><i style="background:#F5A524"></i>Scans/week</span><span><i style="background:#5BD48A"></i>Contacts/week</span></div>'+
     '<div class="ctpj-wk"><button type="button" data-pj="w-" aria-label="One week earlier">&minus;</button><div class="ctpj-sl"><div class="ctpj-tr"><i data-pj="fill"></i></div><span class="ctpj-kn" data-pj="kn"></span><input type="range" min="0" max="'+WK+'" step="1" value="'+TODAY+'" data-pj="rng" aria-label="Week, 0 to 52"></div><button type="button" data-pj="w+" aria-label="One week later">+</button></div>'+
-    '<div class="ctpj-ro"><div><small data-pj="wl">Week 8</small><b data-pj="sc">0</b><small>scans/week</small></div><div><small>&nbsp;</small><b data-pj="ct">0</b><small>contacts/week, all sources</small></div><div><small>&nbsp;</small><b data-pj="cl">0</b><small>inspections/week</small></div></div>'+
+    '<div class="ctpj-ro"><div><small data-pj="wl">Week 8</small><b data-pj="sc">0</b><small>scans/week</small></div><div><small>&nbsp;</small><b data-pj="ct">0</b><small>contacts/week</small></div><div><small>&nbsp;</small><b data-pj="cl">0</b><small>inspections/week</small></div></div>'+
     '<p class="ctpj-src" data-pj="src"></p><p class="ctpj-cap" data-pj="cap"></p><p class="ctpj-n">Sample · an estimate, not a promise</p></div>'}
   function init(root){
     if(root.getAttribute('data-pi'))return;root.setAttribute('data-pi','1');
@@ -59,10 +59,10 @@
        '<path d="'+P(sv,0,TODAY)+'" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round"/><path d="'+P(sv,TODAY,WK)+'" fill="none" stroke="#F5A524" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>'+
        '<path d="'+P(cv,0,TODAY)+'" fill="none" stroke="#5BD48A" stroke-width="2.6" stroke-linecap="round"/><path d="'+P(cv,TODAY,WK)+'" fill="none" stroke="#5BD48A" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>'+
        '<circle cx="'+X(w).toFixed(1)+'" cy="'+Y(sv[w]).toFixed(1)+'" r="4" fill="#FFF3D6" stroke="#F5A524" stroke-width="2"/><circle cx="'+X(w).toFixed(1)+'" cy="'+Y(cv[w]).toFixed(1)+'" r="4" fill="#FFF3D6" stroke="#5BD48A" stroke-width="2"/>'+
-       '<text x="'+tx+'" y="128" font-size="10" fill="#FFE3A6" text-anchor="middle">Today</text><text x="312" y="128" font-size="10" fill="#A9AEB7" text-anchor="end">Week 52</text>';
+       '<text x="'+(+tx<24?24:tx)+'" y="128" font-size="10" fill="#FFE3A6" text-anchor="middle">Today</text><text x="312" y="128" font-size="10" fill="#A9AEB7" text-anchor="end">Week 52</text>';
       var past=w<=TODAY;
       $('bd').textContent=past?'Actual':'Estimate';$('bd').className='ctpj-bd'+(past?' a':'');
-      $('wl').textContent=w===0?'Start':w===TODAY?'Today · week '+w:'Week '+w;
+      $('wl').textContent=w===0?'Start':w===TODAY?'Week '+w:'Week '+w;
       $('sc').textContent=n1(sv[w]);$('ct').textContent=n1(cv[w]);
       var xw=W(st,w);$('cl').textContent=n1(xw.insp);$('src').textContent=w<1?'':'Contacts from: your pieces '+n1(xw.dc)+' · website '+n1(xw.wc)+' · shares '+n1(xw.shc);
       var f=w/WK,k=$('kn'),fl=$('fill');k.style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';fl.style.width=(f*100).toFixed(1)+'%';
