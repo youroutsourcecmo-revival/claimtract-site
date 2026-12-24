@@ -14,7 +14,7 @@ function persist(){try{return !(window.smpOn&&window.smpOn())}catch(_){return fa
 function wasSeen(k){if(seen[k])return true;if(persist()){try{return (localStorage.getItem('ct_tipseen')||'').split(',').indexOf(k)>=0}catch(_){}}return false}
 function mark(k){seen[k]=1;if(persist()){try{var a=(localStorage.getItem('ct_tipseen')||'').split(',').filter(Boolean);if(a.indexOf(k)<0){a.push(k);localStorage.setItem('ct_tipseen',a.join(','))}}catch(_){}}}
 function show(k,el,d){var F=window.ctFoundToast;if(!F||!F.add)return false;var id='TIP_'+slug(k)+'_'+Math.random().toString(36).slice(2,6);
- F.add(id,[d[0],d[1],'/assets/tips/'+slug(k)+'.mp3',0,[['Go ahead','tipgo']],'/assets/esther-face.png','Esther']);pend=el;F.open(id);return true}
+ F.add(id,[d[0],d[1],'/assets/tips/'+(/-$/.test(k)?slug(k.slice(0,-1))+'-minus':slug(k))+'.mp3',0,[['Go ahead','tipgo']],'/assets/esther-face.png','Esther']);pend=el;F.open(id);return true}
 function onClick(e){if(bypass||!on())return;var t=e.target;if(!t||!t.closest)return;if(t.closest('.ctfz'))return;
  var tg=t.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;var r=keyOf(t);if(!r)return;var k=alias(r.k);if(SKIP[k])return;
  var d=TIPS[alias(k)];if(!d){gaps[k]=(gaps[k]||0)+1;return}
