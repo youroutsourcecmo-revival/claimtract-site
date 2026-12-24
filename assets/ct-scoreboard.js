@@ -261,34 +261,3 @@
 
 /* Dec 11 (founder, top priority): someone typing right now must look different at a glance. Green glow that breathes, green ring on the face, a TYPING NOW tag. Same look on Home and in Messages > Live now. */
 (function(){var c=document.createElement('style');c.textContent='.ctlc-b.ctlc-typ{border:2px solid #30A46C!important;background:linear-gradient(90deg,rgba(48,164,108,.30),rgba(48,164,108,.08)),var(--cd2)!important;animation:ctTyGlow 1.6s ease-in-out infinite}.ctlc-b.ctlc-typ .ctlc-a{box-shadow:0 0 0 2px #30A46C,0 0 10px 2px rgba(48,164,108,.7)}.ctlc-b.ctlc-typ b{font-weight:800}.ctlc-pill{flex:none;opacity:1!important;font:800 9.5px/1 Inter,system-ui;letter-spacing:.06em;color:#fff!important;background:#30A46C;border-radius:99px;padding:4px 7px}.lti.lti-typ{border:2px solid #30A46C;border-radius:12px;margin:4px 6px;background:linear-gradient(90deg,rgba(48,164,108,.28),rgba(48,164,108,.06));animation:ctTyGlow 1.6s ease-in-out infinite}.lti.lti-typ .lta{box-shadow:0 0 0 2px #30A46C,0 0 10px 2px rgba(48,164,108,.7)}@keyframes ctTyGlow{0%,100%{box-shadow:0 0 0 0 rgba(48,164,108,.0)}50%{box-shadow:0 0 14px 2px rgba(48,164,108,.55)}}@media (prefers-reduced-motion:reduce){.ctlc-b.ctlc-typ,.lti.lti-typ{animation:none;box-shadow:0 0 10px 1px rgba(48,164,108,.5)}}';document.head.appendChild(c)})();
-
-/* Dec 22: the three Home explanations (What is a claim / website / door) open on their own, one per landing on Home, until the adjuster taps Got it
-   on each (or three showings in all). Order: Claims, Websites, Doors. Real accounts remember it in browser storage; the sample page forgets it on each fresh load.
-   Never over a sheet, toast, Esther, intro or tour video, splash, or the Sophia walk. */
-(function(){
-  var KEYS=['claims','sites','doors'],FN={claims:'ctClaimsSheet',sites:'ctSitesSheet',doors:'ctDoorsSheet'},TT={'What is a claim?':'claims','What is a website?':'sites','What is a door?':'doors'};
-  var mem={s:0,g:{}},last=null,landed=0,clearAt=0,pending=false,shown=false;
-  try{if(/[?&]stage=/.test(location.search)||(window.frameElement&&window.frameElement.title==='Claim folder'))return}catch(e){}
-  function real(){try{return typeof R!=='undefined'&&R&&typeof ME!=='undefined'&&ME}catch(e){return false}}
-  function sk(){var id='anon';try{var m=ME;id=(m&&(m.id||m.email||(m.adjuster&&m.adjuster.email)||(m.profile&&(m.profile.slug||m.profile.email))))||'anon'}catch(e){}return 'ct_homehelp_'+id}
-  function load(){if(!real())return mem;try{var v=JSON.parse(localStorage.getItem(sk())||'null');if(v&&typeof v==='object')return{s:+v.s||0,g:v.g||{}}}catch(e){}return{s:0,g:{}}}
-  function save(st){if(!real()){mem=st;return}try{localStorage.setItem(sk(),JSON.stringify(st))}catch(e){mem=st}}
-  var BL='.ssh,.avsh,#sgx,#wlk,#tko,#sx.on,.toast.on,.cetst,.spl:not(.off),[role="dialog"]';
-  function blocked(){try{if(document.hidden||document.documentElement.classList.contains('ct-esther-talk'))return true;var n=document.querySelectorAll(BL);for(var i=0;i<n.length;i++){var r=n[i].getBoundingClientRect();if(r.width>0&&r.height>0)return true}}catch(e){return true}return false}
-  function homeEl(){var v=document.querySelector('#app .view[data-v="home"]');return v&&v.isConnected?v:null}
-  function next(st){if(st.s>=3)return null;for(var i=0;i<KEYS.length;i++)if(!st.g[KEYS[i]])return KEYS[i];return null}
-  /* Got it on any of the three (auto-opened or tapped) means it is understood */
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pdsh [data-pddone].dn');if(!b)return;var t=b.closest('.pdsh').querySelector('.t'),k=t&&TT[(t.textContent||'').trim()];if(!k)return;var st=load();st.g[k]=1;save(st)},true);
-  setInterval(function(){
-    var h=homeEl(),now=Date.now();
-    if(!h){last=null;pending=false;shown=false;return}
-    if(h!==last){if(last===null){pending=true;shown=false;landed=now;clearAt=0}last=h}/* a re-draw of Home while still on Home is the same landing */
-    if(!pending||shown)return;
-    if(blocked()){clearAt=0;return}
-    if(!clearAt){clearAt=now;return}
-    if(now-Math.max(clearAt,landed)<1200)return;
-    var st=load(),k=next(st);pending=false;if(!k)return;
-    if(typeof window[FN[k]]!=='function')return;
-    shown=true;st.s++;save(st);try{window[FN[k]]()}catch(e){}
-  },400);
-})();

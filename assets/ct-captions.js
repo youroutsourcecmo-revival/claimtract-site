@@ -12,7 +12,6 @@
   var V = 3;
   var HAS = [
     '/assets/esther/binder-chat', '/assets/esther/binder-master', '/assets/esther/binder-tools', '/assets/esther/calls-voice', '/assets/esther/posts-voice',
-    '/assets/esther/eeat-voice', '/assets/esther/eeat-authority-voice', '/assets/esther/eeat-experience-voice', '/assets/esther/eeat-expertise-voice', '/assets/esther/eeat-trust-voice',
     '/assets/esther/card-before', '/assets/esther/word',
     '/assets/toon/esther-welcome-gs', '/assets/toon/ezekiel-founders', '/assets/toon/esther-late', '/assets/toon/esther-doors', '/assets/toon/esther-doors-v2', '/assets/toon/card-placeholder',
     '/assets/pieces/instr-who', '/assets/pieces/instr-what', '/assets/pieces/instr-side', '/assets/pieces/instr-jog', '/assets/pieces/instr-next',
@@ -29,7 +28,6 @@
     '/assets/video/vsl2-v2', '/assets/ezekiel-vsl1-v2', '/assets/ezekiel-versions-v3-sp', '/assets/door-avatar-v2', '/assets/sophia-found-v2', '/assets/sophia-full-v2', '/assets/sophia-tools-v8-sp',
     '/assets/toon/ezekiel-founders-v3-sp', '/assets/toon/esther-late-v2', '/assets/esther/card-before-v2',
     '/assets/esther/binder-chat-v2', '/assets/esther/binder-master-v4', '/assets/esther/binder-tools-v3-sp', '/assets/esther/calls-voice-v5-sp', '/assets/esther/posts-voice-v2',
-    '/assets/esther/eeat-voice-v2', '/assets/esther/eeat-authority-voice-v2', '/assets/esther/eeat-experience-voice-v2', '/assets/esther/eeat-expertise-voice-v2', '/assets/esther/eeat-trust-voice-v2',
     '/assets/sw/sw-s01-v2', '/assets/sw/sw-s03-v2', '/assets/sw/sw-s04-v2', '/assets/sw/sw-s05-v2', '/assets/sw/sw-s06-v2', '/assets/sw/sw-s07a-v2', '/assets/sw/sw-s07b-v3',
     '/assets/sw/sw-s08-v2', '/assets/sw/sw-s09-v2', '/assets/sw/sw-s10-v2',
     '/assets/sw/ez-demo-1-wind-wave-v2', '/assets/sw/ez-demo-2-disposal-wave-v2', '/assets/sw/ez-demo-3-dryout-wave-v2'
