@@ -103,6 +103,7 @@
     el.classList.add('ctcu'); (function f(ts) { if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / D); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) el.__cu = requestAnimationFrame(f); else { el.__cu = 0; setTimeout(function () { el.classList.remove('ctcu'); }, 600); } })(0.01);
   }
   function paintCounts() {
+    if (window.ctProjVals) return;
     try {
       var ar = window.ctArr; if (!ar) return;
       var v = document.querySelector('button[data-ss="views"] b'), sc = document.querySelector('button[data-ss="scans"] b');
