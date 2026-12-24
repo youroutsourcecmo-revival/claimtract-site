@@ -1274,7 +1274,7 @@ document.addEventListener('click',function(e){var h=e.target.closest&&e.target.c
  function tyToast(txt,fn,title){return new Promise(function(done){var O=null;try{O=window.top.ctOther}catch(_){}
   if(O&&O.deliver&&O.deliver({text:txt,title:title||'A message from '+fn})){setTimeout(done,500);return}
   var show=function(){try{window.ctEstherToast.play({msg:txt,title:title||'A message from '+fn})}catch(_){}setTimeout(done,300)};
-  if(window.ctEstherToast)show();else{var sc=document.createElement('script');sc.src='/assets/ct-esthertoast.js?v=a36b86e8';sc.onload=show;sc.onerror=function(){done()};document.head.appendChild(sc)}})}
+  if(window.ctEstherToast)show();else{var sc=document.createElement('script');sc.src='/assets/ct-esthertoast.js?v=add8ea42';sc.onload=show;sc.onerror=function(){done()};document.head.appendChild(sc)}})}
  function tapEsther(k,to,fn){var T={late:fn+' is running a few minutes late and is on the way. Thank you for your patience.',remind:fn+' will see you tomorrow for the inspection. Please have your policy, your insurer letters and your damage photos ready.',check:fn+' is checking in on your claim. Is there anything new from your insurance company? You can send letters and questions right here in your claim folder.',ref:fn+' was glad to help with your claim.'};
   return 'Hi '+(to||'there')+', this is Esther, '+fn+'\u2019s chief of staff. '+(T[k]||T.late)+' And please share this with every homeowner you know. '+fn+' may be able to help them find money owed to them that they don\u2019t even know about.'}
  var TAPT={late:'Running late',remind:'Inspection reminder',check:'Checking in',ref:'Thank you'};

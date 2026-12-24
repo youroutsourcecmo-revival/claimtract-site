@@ -66,10 +66,12 @@
     '.w:not(.mg){flex-direction:column;align-items:stretch;gap:2px;padding:8px 14px 12px;border-radius:18px 18px 0 0;background:var(--zb);color:var(--zt);box-shadow:0 -8px 26px var(--zs),0 0 0 1px var(--zl)}' +
     '.w.l{--zb:#FBF8F1;--zt:#1B2233;--zh:#8A5A00;--zl:#E3DCCB;--zs:rgba(0,0,0,.18)}.w.d{--zb:#141A26;--zt:#F4F5F7;--zh:#E9D6AE;--zl:#2B3550;--zs:rgba(0,0,0,.45)}' +
     '.w:not(.mg) .tp{display:flex;align-items:center;gap:6px}.w:not(.mg) .hd{flex:1;min-width:0;font-size:13px;color:var(--zh)}.w:not(.mg) .hd b{color:var(--zh);font-size:15px}' +
-    '.w:not(.mg) .fc{position:absolute;top:-26px;right:104px;width:52px;height:52px}.w:not(.mg) canvas{width:52px;height:52px;box-shadow:0 3px 10px rgba(0,0,0,.35)}.w:not(.mg){overflow:visible;padding-top:12px;max-height:25vh}.w:not(.mg) .bd{overflow-y:auto;max-height:calc(25vh - 70px)}.w:not(.mg) .bt{flex-direction:row;align-items:center}' +
+    '.w:not(.mg) .fc{position:absolute;top:-26px;right:104px;width:52px;height:52px}.w:not(.mg) canvas{width:52px;height:52px;box-shadow:0 3px 10px rgba(0,0,0,.35)}.w:not(.mg){overflow:visible;padding-top:12px;max-height:var(--mh,25vh)}.w:not(.mg) .bd{overflow-y:auto;overscroll-behavior:contain;max-height:calc(var(--mh,25vh) - 70px)}.w:not(.mg) .bt{flex-direction:row;align-items:center}' +
     '.w:not(.mg) button{width:40px;height:40px;color:var(--zt)}.w:not(.mg) button.pp{color:var(--zh)}.w:not(.mg) button.pp svg{width:14px;height:14px}' +
     '.w:not(.mg) .cp{color:var(--zt);font-size:16px;line-height:1.5;-webkit-line-clamp:6;min-height:0}.w:not(.mg) .cp.dim{color:var(--zt);opacity:.7}' +
     '.w:not(.mg) .ln,.w:not(.mg) .lt{color:var(--zt)}' +
+    '.w:not(.mg) button.gp{display:block;width:100%;height:22px;margin:-8px 0 -6px;border-radius:0;background:none;cursor:ns-resize;touch-action:none}.w:not(.mg) button.gp:hover{background:none}.gp i{display:block;width:44px;height:5px;border-radius:3px;margin:9px auto 0;background:var(--zl);filter:brightness(.8)}' +
+    '.w:not(.mg) .tx{margin:0;color:var(--zt);font-weight:500;font-size:16px;line-height:1.5;overflow-wrap:break-word}.w:not(.mg) .fc img{display:block;width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 3px 10px rgba(0,0,0,.35);border:2px solid #F5A524;box-sizing:border-box;background:#0E1726}' +
     '@media (max-width:359px){.cp{font-size:14px}.w{gap:8px}}';
   function addCss(d) { if (d.getElementById('cetst-css')) return; var s = d.createElement('style'); s.id = 'cetst-css'; s.textContent = CSS; (d.head || d.documentElement).appendChild(s); }
 
@@ -163,6 +165,16 @@
   /* opposite of the app: dark app gets a light card, light app a dark card */
   function dk(host) { try { var d = host.ownerDocument, r = host.getBoundingClientRect(), L = d.elementsFromPoint(r.left + r.width / 2, r.top + r.height * 0.45) || []; for (var i = 0; i < L.length; i++) { var e = L[i]; if (e.closest && e.closest('.ctfz,.cetst,#toast')) continue; var m = (gcs(e).backgroundColor || '').match(/[\d.]+/g) || []; if (m.length >= 3 && (m.length < 4 || +m[3] > 0.5)) return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) < 140; } return true; } catch (e) { return true; } }
   var cur = null;
+  /* the standard toast handle: drag up to grow (to most of the screen), down to shrink, tap to jump between small and big */
+  function wireDrag(R, host, win) {
+    var g = R.querySelector('.gp'), w = R.querySelector('.w'); if (!g || !w) return; var dr = null;
+    function H() { var r = host.getBoundingClientRect(); return host === host.ownerDocument.body ? win.innerHeight : r.height; }
+    function setH(px) { var h = H(); px = Math.max(h * .25, Math.min(h * .85, px)); w.style.setProperty('--mh', Math.round(px) + 'px'); }
+    g.addEventListener('pointerdown', function (e) { e.stopPropagation(); e.preventDefault(); dr = { y: e.clientY, h: w.getBoundingClientRect().height, m: 0 }; try { g.setPointerCapture(e.pointerId); } catch (x) {} });
+    g.addEventListener('pointermove', function (e) { if (!dr) return; var dy = dr.y - e.clientY; dr.m = Math.max(dr.m, Math.abs(dy)); setH(dr.h + dy); });
+    g.addEventListener('pointerup', function () { if (!dr) return; var mv = dr.m > 6; dr = null; if (!mv) { var h = H(); setH(w.getBoundingClientRect().height > h * .4 ? h * .25 : h * .55); } });
+    g.addEventListener('pointercancel', function () { dr = null; }); g.addEventListener('click', function (e) { e.stopPropagation(); });
+  }
   function stopCur() { if (cur) { var c = cur; cur = null; c(); } }
 
   function play(o) {
@@ -177,18 +189,18 @@
     var R = el.attachShadow ? el.attachShadow({ mode: 'open' }) : el;
     var LS = '';
     if (manual) o.lines.forEach(function (l, i) { LS += '<div class="ln" data-i="' + i + '"><span class="li">' + (l.icon || '') + '</span><span class="lt">' + esc(l.text) + '</span><button type="button" class="sp" style="display:none" aria-label="Hear this">' + ICON.spk + '</button></div>'; });
-    R.innerHTML = '<style>' + IN + '</style><div class="w ' + (dk(host) ? 'l' : 'd') + (manual ? ' m' : '') + '"><div class="tp"><div class="hd"><b>Esther</b>' + (o.title ? '<span>&middot; ' + esc(o.title) + '</span>' : '') + '</div><div class="fc"><canvas width="132" height="132" aria-hidden="true"></canvas><i class="rg"></i></div>' +
+    R.innerHTML = '<style>' + IN + '</style><div class="w ' + (dk(host) ? 'l' : 'd') + (manual ? ' m' : '') + '"><button type="button" class="gp" aria-label="Drag up to make this bigger, down to make it smaller"><i></i></button><div class="tp"><div class="hd"><b>Esther</b>' + (o.title ? '<span>&middot; ' + esc(o.title) + '</span>' : '') + '</div><div class="fc"><canvas width="132" height="132" aria-hidden="true"></canvas><i class="rg"></i></div>' +
       '<div class="bt"><button type="button" class="pp" aria-label="Pause">' + ICON.pause + '</button><button type="button" class="x" aria-label="Close">' + ICON.x + '</button></div></div>' +
       '<div class="bd">' + (manual ? '<div class="ls">' + LS + '</div>' : '<div class="cp dim" aria-live="polite">' + esc(o.title ? 'Talking about ' + o.title.toLowerCase() : 'Talking...') + '</div>') + '</div><i class="pg"></i></div>';
-    var Q = function (q) { return R.querySelector(q); };
+    var Q = function (q) { return R.querySelector(q); }; wireDrag(R, host, win);
     var cv = Q('canvas'), ring = Q('.rg'), fc = Q('.fc'), cp = Q('.cp'), pp = Q('.pp'), pg = Q('.pg');
     var img = new Image(); img.src = o.face || FACE; var draw = Face(cv, img); img.onload = function () { draw(0); };
 
     var au = new Audio(); au._ctNoCap = true; if (!manual) { au.preload = 'auto'; au.src = o.audio; } else au.preload = 'none';
-    var live = true, raf = 0, cues = [], lastLine = null, lvl = 0, an = null, buf = null, ac = null;
-    if (!manual) loadVtt(o.vtt).then(function (c) { cues = c; });
+    var live = true, full = false, raf = 0, cues = [], lastLine = null, lvl = 0, an = null, buf = null, ac = null;
+    if (!manual) loadVtt(o.vtt).then(function (c) { cues = c; if (c.length && cp) { cp.textContent = c.map(function (q) { return q[2]; }).join(' '); cp.classList.remove('dim'); full = true; } });
 
-    function setLine(t) { if (manual || t === lastLine) return; lastLine = t; if (t) { cp.textContent = t; cp.classList.remove('dim'); } }
+    function setLine(t) { if (manual || full || t === lastLine) return; lastLine = t; if (t) { cp.textContent = t; cp.classList.remove('dim'); } }
     function level() {
       if (an) { an.getByteTimeDomainData(buf); var s = 0; for (var i = 0; i < buf.length; i++) { var d = (buf[i] - 128) / 128; s += d * d; } return Math.min(1, Math.sqrt(s / buf.length) * 5.5); }
       /* no Web Audio: a gentle made-up talking rhythm while it plays */
@@ -372,13 +384,12 @@
     var el = doc.createElement('div'); el.className = 'cetst' + (inApp ? ' abs' : '');
     el.setAttribute('role', 'status'); el.setAttribute('aria-label', 'Esther: ' + (o.title || 'message'));
     var R = el.attachShadow ? el.attachShadow({ mode: 'open' }) : el;
-    R.innerHTML = '<style>' + IN + MSGCSS + '</style><div class="w mg">' +
-      '<div class="bd"><div class="hd"><b>Esther</b>' + (o.title ? '<span>&middot; ' + esc(o.title) + '</span>' : '') + '</div><div class="tx" tabindex="0"></div></div>' +
-      '<div class="bt"><button type="button" class="pp" aria-label="Play this message">' + ICON.play + '</button><button type="button" class="x" aria-label="Close">' + ICON.x + '</button></div><div class="co"></div></div>';
-    var corner = null, RMm = false; try { RMm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    try { corner = Corner(R.querySelector('.co'), o, RMm); } catch (e) { corner = null; }
-    if (!corner || corner.failed()) { try { var cc = R.querySelector('.co'); if (cc && !cc.querySelector('canvas')) cc.innerHTML = '<img src="' + esc(o.corner || FACE) + '" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:12px;display:block;pointer-events:none">'; } catch (e) {} }
-    R.querySelector('.tx').textContent = text;
+    R.innerHTML = '<style>' + IN + '</style><div class="w ' + (dk(host) ? 'l' : 'd') + '"><button type="button" class="gp" aria-label="Drag up to make this bigger, down to make it smaller"><i></i></button>' +
+      '<div class="tp"><div class="hd"><b>Esther</b>' + (o.title ? '<span>&middot; ' + esc(o.title) + '</span>' : '') + '</div><div class="fc"><img src="' + esc(o.face || FACE) + '" alt="Esther"></div>' +
+      '<div class="bt"><button type="button" class="pp" aria-label="Play this message">' + ICON.play + '</button><button type="button" class="x" aria-label="Close">' + ICON.x + '</button></div></div>' +
+      '<div class="bd"><div class="tx" tabindex="0"></div></div></div>';
+    var corner = null;
+    R.querySelector('.tx').textContent = text; wireDrag(R, host, win);
     var pp = R.querySelector('.pp'), live = true, au = null, speaking = false, tok = 0;
     /* the homeowner chat's speaker setting (the speaker icon in its header saves it as ct_ho_speaker: 1 on, 0 off); never touched = on, as the chat itself starts; the sample phone is on unless that icon was turned off */
     function spkOn() { if (o.speakerOn === true) return true; if (o.speakerOn === false) return false; var v = null; try { v = localStorage.getItem('ct_ho_speaker'); } catch (x) {} return v !== '0'; }
