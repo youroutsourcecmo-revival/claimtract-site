@@ -96,4 +96,4 @@ function nums(){open('NUMS');if(!cur)return;var st=window.__ctProjSt||{i:10,r:.3
   r[2].forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=r[3](v);b.style.cssText='min-width:52px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--zl);background:transparent;color:var(--zh);font:700 16px Inter,system-ui,sans-serif;cursor:pointer';
    function mark(){var on=Math.abs((window.__ctProjSt||st)[r[1]]-v)<.001;b.style.background=on?'#F5A524':'transparent';b.style.color=on?'#111':'';b.style.borderColor=on?'#F5A524':''}
    b.addEventListener('click',function(e){e.stopPropagation();var o={};o[r[1]]=v;try{window.ctProjSet(o)}catch(_){}[].forEach.call(w.children,function(c){c.dispatchEvent(new Event('mk'))})});b.addEventListener('mk',mark);mark();w.appendChild(b)})})}
-window.ctFoundToast={open:open,close:close,compose:compose,nums:nums}})();
+window.ctFoundToast={open:open,close:close,compose:compose,nums:nums,add:function(k,d){T[k]=d},has:function(k){return !!T[k]}}})();
