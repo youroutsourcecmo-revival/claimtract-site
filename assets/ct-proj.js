@@ -60,7 +60,7 @@
        '<circle cx="'+X(w).toFixed(1)+'" cy="'+Y(sv[w]).toFixed(1)+'" r="4" fill="#FFF3D6" stroke="#F5A524" stroke-width="2"/><circle cx="'+X(w).toFixed(1)+'" cy="'+Y(cv[w]).toFixed(1)+'" r="4" fill="#FFF3D6" stroke="#5BD48A" stroke-width="2"/>'+
        '<text x="'+tx+'" y="128" font-size="10" fill="#FFE3A6" text-anchor="middle">Today</text><text x="312" y="128" font-size="10" fill="#A9AEB7" text-anchor="end">Week 52</text>';
       var cq=0;for(var q2=1;q2<=12;q2++){if(rows[q2].capped){cq=q2-1+0.0;break}}
-      if(cq>0||rows[1].capped){var cw=Math.min(WK,Math.round((cq||0.5)*WM)),cx=X(cw).toFixed(1);svg.insertAdjacentHTML('beforeend','<line x1="'+cx+'" x2="'+cx+'" y1="8" y2="118" stroke="#F5A524" stroke-opacity=".6"/><text x="'+(cw>WK*0.6?+cx-4:+cx+4)+'" y="16" font-size="10" font-weight="700" fill="#F5A524" text-anchor="'+(cw>WK*0.6?'end':'start')+'">'+rows[12].claims.toFixed(0)+' a month. You could stop here.</text>')}
+      if(cq>0||rows[1].capped){var cw=Math.min(WK,Math.round((cq||0.5)*WM)),cx=X(cw).toFixed(1);svg.insertAdjacentHTML('beforeend','<line x1="'+cx+'" x2="'+cx+'" y1="8" y2="118" stroke="#F5A524" stroke-opacity=".6"/><text x="'+(cw>WK*0.6?+cx-4:+cx+4)+'" y="16" font-size="10" font-weight="700" fill="#F5A524" text-anchor="'+(cw>WK*0.6?'end':'start')+'">'+Math.max(st.k,st.c)+' a month. Your limit.'+'</text>')}
       var past=w<=TODAY;
       $('bd').textContent=past?'Actual':'Estimate';$('bd').className='ctpj-bd'+(past?' a':'');
       $('wl').textContent=w===0?'Start':w===TODAY?'Today · week '+w:'Week '+w;
