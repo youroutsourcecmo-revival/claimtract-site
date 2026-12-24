@@ -19,7 +19,7 @@
   '.ctpj-kn{position:absolute;top:10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#FFF3D6;border:3px solid #F5A524}'+
   '.ctpj-ro{display:flex;gap:8px;margin-top:2px}.ctpj-ro>div{flex:1;min-width:0;background:rgba(255,255,255,.05);border-radius:12px;padding:6px 8px}'+
   '.ctpj-ro small{display:block;font-size:13px;color:#A9AEB7;line-height:1.2}.ctpj-ro b{font-size:20px;font-weight:800}'+
-  '.ctpj-cap{margin:6px 0 0;font-size:14px;line-height:1.35;color:#FFE09A;min-height:19px}.ctpj-n{margin:6px 0 0;font-size:13px;color:#A9AEB7}';
+  '.ctpj-src{margin:6px 0 0;font-size:14px;line-height:1.35;color:#E8EAEE}.ctpj-cap{margin:6px 0 0;font-size:14px;line-height:1.35;color:#FFE09A;min-height:19px}.ctpj-n{margin:6px 0 0;font-size:13px;color:#A9AEB7}';
   document.head.appendChild(css);
   function lerp(rows,key,m){m=Math.max(0,Math.min(12,m));var i=Math.floor(m),f=m-i,a=rows[i][key],b=rows[Math.min(12,i+1)][key];return a+(b-a)*f}
   var PR={careful:{s:.02,c:.20,b:.35,sh:.10,sc:.20},likely:{s:.04,c:.30,b:.50,sh:.25,sc:.30},strong:{s:.10,c:.35,b:.65,sh:.40,sc:.35}};
@@ -36,8 +36,8 @@
     '<svg viewBox="0 0 320 130" data-pj="svg" aria-hidden="true"></svg>'+
     '<div class="ctpj-lg"><span><i style="background:#F5A524"></i>Scans/week</span><span><i style="background:#5BD48A"></i>Contacts/week</span></div>'+
     '<div class="ctpj-wk"><button type="button" data-pj="w-" aria-label="One week earlier">&minus;</button><div class="ctpj-sl"><div class="ctpj-tr"><i data-pj="fill"></i></div><span class="ctpj-kn" data-pj="kn"></span><input type="range" min="0" max="'+WK+'" step="1" value="'+TODAY+'" data-pj="rng" aria-label="Week, 0 to 52"></div><button type="button" data-pj="w+" aria-label="One week later">+</button></div>'+
-    '<div class="ctpj-ro"><div><small data-pj="wl">Week 8</small><b data-pj="sc">0</b><small>scans/week</small></div><div><small>&nbsp;</small><b data-pj="ct">0</b><small>contacts/week</small></div><div><small>&nbsp;</small><b data-pj="cl">0</b><small>inspections/week</small></div></div>'+
-    '<p class="ctpj-cap" data-pj="cap"></p><p class="ctpj-n">Sample · an estimate, not a promise</p></div>'}
+    '<div class="ctpj-ro"><div><small data-pj="wl">Week 8</small><b data-pj="sc">0</b><small>scans/week</small></div><div><small>&nbsp;</small><b data-pj="ct">0</b><small>contacts/week, all sources</small></div><div><small>&nbsp;</small><b data-pj="cl">0</b><small>inspections/week</small></div></div>'+
+    '<p class="ctpj-src" data-pj="src"></p><p class="ctpj-cap" data-pj="cap"></p><p class="ctpj-n">Sample · an estimate, not a promise</p></div>'}
   function init(root){
     if(root.getAttribute('data-pi'))return;root.setAttribute('data-pi','1');
     var st=window.__ctProjSt||(window.__ctProjSt={c:6,d:50,p:'likely',w:1}),$=function(k){return root.querySelector('[data-pj="'+k+'"]')};
@@ -64,7 +64,7 @@
       $('bd').textContent=past?'Actual':'Estimate';$('bd').className='ctpj-bd'+(past?' a':'');
       $('wl').textContent=w===0?'Start':w===TODAY?'Today · week '+w:'Week '+w;
       $('sc').textContent=n1(sv[w]);$('ct').textContent=n1(cv[w]);
-      $('cl').textContent=n1(W(st,w).insp);
+      var xw=W(st,w);$('cl').textContent=n1(xw.insp);$('src').textContent=w<1?'':'Contacts from: your pieces '+n1(xw.dc)+' · website '+n1(xw.wc)+' · shares '+n1(xw.shc);
       var f=w/WK,k=$('kn'),fl=$('fill');k.style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';fl.style.width=(f*100).toFixed(1)+'%';
       var capMsg='';
       $('cap').textContent=capMsg||(past?'These are your own weeks so far.':'');
