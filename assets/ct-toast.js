@@ -9,12 +9,6 @@
   var NAVY = 'background:#14213D!important;color:#FFFFFF!important;border:1px solid #2B3B5E!important;box-shadow:0 10px 26px rgba(10,20,40,.35)!important';
   var css = document.createElement('style'); css.id = 'cttoast';
   css.textContent =
-    /* fully off-screen when hidden: past its height + shadow + the top offset (notch included), then invisible */
-    '#app .toast:not(.on),.app .toast:not(.on){transform:translateY(calc(-100% - 60px - max(34px,calc(env(safe-area-inset-top,0px) + 6px))))!important;visibility:hidden!important;box-shadow:none!important;transition:transform .45s ' + EASE + ',visibility 0s linear .45s,box-shadow 0s linear .45s!important}' +
-    '#app .toast.on,.app .toast.on{transform:none!important;visibility:visible!important;transition:transform .45s ' + EASE + ',visibility 0s!important}' +
-    /* contrast */
-    'html[data-ctapp=dark] .toast{' + LIGHT + '}html[data-ctapp=dark] .toast small{color:#4B515B!important}html[data-ctapp=dark] .toast time{color:#6B7079!important}html[data-ctapp=dark] .toast img{content:url(/assets/brand/ct-mark.png)}' +
-    'html[data-ctapp=light] .toast{' + NAVY + '}html[data-ctapp=light] .toast small{color:#C9D3E6!important}html[data-ctapp=light] .toast time{color:#AFC0DD!important}html[data-ctapp=light] .toast img{content:url(/assets/brand/ct-mark-dark.png)}' +
     'html[data-ctapp=dark] .mppop{' + LIGHT + '}html[data-ctapp=light] .mppop{' + NAVY + '}' +
     /* a message from My people keeps its gold edge so it still stands apart */
     'html[data-ctapp] .mppop.dk{border:2px solid #F5A524!important}';
