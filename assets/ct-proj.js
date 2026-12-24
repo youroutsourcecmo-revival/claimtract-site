@@ -2,7 +2,7 @@
    Two answers drive it: claims a month now, and direct marketing pieces out per working day. Growth is never typed in: it comes out of ct-calc.js.
    Two lines: scans a week and qualified contacts a week. A faint line shows the day-one projection; weeks that have passed show the adjuster's own numbers (sample: labeled Sample). */
 (function(){
-  var WK=52,TODAY=8,WM=4.345,css=document.createElement('style');
+  var WK=52,TODAY=0,WM=4.345,css=document.createElement('style');
   css.textContent='.ctpj{display:block;margin:2px 0 0;color:#F4F4F5}.ctpj *{box-sizing:border-box}'+
   '.ctpj-q{display:flex;gap:8px;margin:8px 0 6px}.ctpj-q>div{flex:1;min-width:0;background:rgba(255,255,255,.05);border-radius:12px;padding:6px 8px}'+
   '.ctpj-q small{display:block;font-size:13px;line-height:1.2;color:#A9AEB7;margin-bottom:2px}'+
@@ -43,9 +43,9 @@
     var st=window.__ctProjSt||(window.__ctProjSt={c:6,d:50,p:'likely',w:1}),$=function(k){return root.querySelector('[data-pj="'+k+'"]')};
 
     function tiles(w){
-      var x=W(st,w),V={views:Math.round(x.views),calls:Math.round(x.tot),booked:Math.round(x.insp),scans:Math.round(x.scans),articles:Math.round(x.pub),facebook:Math.round(x.post),instagram:Math.round(x.post),google:Math.round(x.post)};
+      var x=W(st,w),V={views:x.views,calls:x.tot,booked:x.insp,scans:x.scans,articles:x.pub,facebook:x.post,instagram:x.post,google:x.post};
       window.ctProjVals=V;
-      var set=function(q,v){var e=document.querySelector(q);if(e)e.textContent=nf(v)};
+      var set=function(q,v){var e=document.querySelector(q);if(e)e.textContent=n1(v)};
       ['views','calls','booked','scans','articles','facebook','instagram','google'].forEach(function(k){set('button[data-ss="'+k+'"] b',V[k])});
       set('[data-arrt="dm"]',x.pieces);set('[data-arrt="wl"]',x.wc);set('[data-arrt="s0"]',x.shares)}
     function paint(){
