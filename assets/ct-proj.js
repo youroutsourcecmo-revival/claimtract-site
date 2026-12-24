@@ -13,6 +13,7 @@
   '.ctpj-h{display:flex;align-items:center;gap:8px;min-height:22px}.ctpj-h b{font-size:15px;font-weight:800}.ctpj-bd{margin-left:auto;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;border:1px solid #FFE09A;color:#FFE09A}.ctpj-bd.a{border-color:#5BD48A;color:#5BD48A}'+
   '.ctpj svg{display:block;width:100%;height:auto;margin-top:4px}'+
   '.ctpj-lg{display:flex;gap:14px;font-size:13px;color:#A9AEB7;margin:2px 0 0}.ctpj-lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}'+
+  '.ctpj-wk{display:flex;align-items:center;gap:6px}.ctpj-wk>.ctpj-sl{flex:1}.ctpj-wk>button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#F5A524;font-size:24px;font-weight:700}'+
   '.ctpj-sl{position:relative;height:44px;margin:2px 0}.ctpj-sl input{position:absolute;inset:0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer;z-index:2}'+
   '.ctpj-tr{position:absolute;left:12px;right:12px;top:20px;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}.ctpj-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#F5A524}'+
   '.ctpj-kn{position:absolute;top:10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#FFF3D6;border:3px solid #F5A524}'+
@@ -27,13 +28,13 @@
   function html(extra){
     return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks. An estimate.">'+
     '<div class="ctpj-h"><b>Your next 52 weeks</b><span class="ctpj-bd" data-pj="bd">Estimate</span></div>'+(extra||'')+
-    '<div class="ctpj-q"><div><small>Claims a month now</small><div class="ctpj-st"><button type="button" data-pj="c-" aria-label="Fewer claims a month">&minus;</button><b data-pj="cv">6</b><button type="button" data-pj="c+" aria-label="More claims a month">+</button></div></div>'+
-    '<div><small>Pieces a day</small><div class="ctpj-st"><button type="button" data-pj="d-" aria-label="Fewer pieces a day">&minus;</button><b data-pj="dv">20</b><button type="button" data-pj="d+" aria-label="More pieces a day">+</button></div></div></div>'+
+    '<div class="ctpj-q"><div><small>Claims/month</small><div class="ctpj-st"><button type="button" data-pj="c-" aria-label="Fewer claims a month">&minus;</button><b data-pj="cv">6</b><button type="button" data-pj="c+" aria-label="More claims a month">+</button></div></div>'+
+    '<div><small>DM/day</small><div class="ctpj-st"><button type="button" data-pj="d-" aria-label="Fewer pieces a day">&minus;</button><b data-pj="dv">20</b><button type="button" data-pj="d+" aria-label="More pieces a day">+</button></div></div></div>'+
         '<div class="ctpj-pr" role="group" aria-label="How it goes"><button type="button" data-pj="p:careful" aria-pressed="false">Careful</button><button type="button" data-pj="p:likely" aria-pressed="true">Likely</button><button type="button" data-pj="p:strong" aria-pressed="false">Strong</button></div>'+
     '<svg viewBox="0 0 320 130" data-pj="svg" aria-hidden="true"></svg>'+
-    '<div class="ctpj-lg"><span><i style="background:#F5A524"></i>Scans a week</span><span><i style="background:#5BD48A"></i>Qualified contacts a week</span></div>'+
-    '<div class="ctpj-sl"><div class="ctpj-tr"><i data-pj="fill"></i></div><span class="ctpj-kn" data-pj="kn"></span><input type="range" min="0" max="'+WK+'" step="1" value="'+TODAY+'" data-pj="rng" aria-label="Week, 0 to 52"></div>'+
-    '<div class="ctpj-ro"><div><small data-pj="wl">Week 8</small><b data-pj="sc">0</b><small>scans</small></div><div><small>&nbsp;</small><b data-pj="ct">0</b><small>qualified contacts</small></div><div><small>&nbsp;</small><b data-pj="cl">0</b><small>claims a month</small></div></div>'+
+    '<div class="ctpj-lg"><span><i style="background:#F5A524"></i>Scans/week</span><span><i style="background:#5BD48A"></i>Contacts/week</span></div>'+
+    '<div class="ctpj-wk"><button type="button" data-pj="w-" aria-label="One week earlier">&minus;</button><div class="ctpj-sl"><div class="ctpj-tr"><i data-pj="fill"></i></div><span class="ctpj-kn" data-pj="kn"></span><input type="range" min="0" max="'+WK+'" step="1" value="'+TODAY+'" data-pj="rng" aria-label="Week, 0 to 52"></div><button type="button" data-pj="w+" aria-label="One week later">+</button></div>'+
+    '<div class="ctpj-ro"><div><small data-pj="wl">Week 8</small><b data-pj="sc">0</b><small>scans/week</small></div><div><small>&nbsp;</small><b data-pj="ct">0</b><small>contacts/week</small></div><div><small>&nbsp;</small><b data-pj="cl">0</b><small>inspections/week</small></div></div>'+
     '<p class="ctpj-cap" data-pj="cap"></p><p class="ctpj-n">Sample · an estimate, not a promise</p></div>'}
   function init(root){
     if(root.getAttribute('data-pi'))return;root.setAttribute('data-pi','1');
@@ -62,7 +63,7 @@
       $('bd').textContent=past?'Actual':'Estimate';$('bd').className='ctpj-bd'+(past?' a':'');
       $('wl').textContent=w===0?'Start':w===TODAY?'Today · week '+w:'Week '+w;
       $('sc').textContent=nf(sv[w]);$('ct').textContent=nf(cv[w]);
-      var m=w/WM,claims=lerp(rows,'claims',m);$('cl').textContent=nf(claims);
+      var m=w/WM;$('cl').textContent=nf(wk(rows,'inspections',w));
       var f=w/WK,k=$('kn'),fl=$('fill');k.style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';fl.style.width=(f*100).toFixed(1)+'%';
       var capMsg='';
       $('cap').textContent=capMsg||(past?'These are your own weeks so far.':'');
@@ -70,7 +71,7 @@
       ['careful','likely','strong'].forEach(function(n){var b=root.querySelector('[data-pj="p:'+n+'"]');b.setAttribute('aria-pressed',st.p===n?'true':'false')});
       tiles(rows,m);$('rng').value=w}
     var H=function(e){if(!document.contains(root)){window.removeEventListener('click',H,true);return}var b=e.target.closest&&e.target.closest('[data-pj]');if(!b||!root.contains(b))return;var k=b.getAttribute('data-pj');if(k==='rng'){e.stopImmediatePropagation();return}e.stopImmediatePropagation();e.preventDefault();
-      if(k==='c-')st.c=Math.max(1,st.c-1);else if(k==='c+')st.c=Math.min(60,st.c+1);else if(k==='d-')st.d=Math.max(0,st.d-5);else if(k==='d+')st.d=Math.min(200,st.d+5);else if(k.indexOf('p:')===0)st.p=k.slice(2);else return;paint()};window.addEventListener('click',H,true);
+      if(k==='c-')st.c=Math.max(1,st.c-1);else if(k==='c+')st.c=Math.min(60,st.c+1);else if(k==='w-')st.w=Math.max(0,st.w-1);else if(k==='w+')st.w=Math.min(WK,st.w+1);else if(k==='d-')st.d=Math.max(0,st.d-5);else if(k==='d+')st.d=Math.min(200,st.d+5);else if(k.indexOf('p:')===0)st.p=k.slice(2);else return;paint()};window.addEventListener('click',H,true);
     $('rng').addEventListener('input',function(e){e.stopPropagation();st.w=+this.value;paint()});
     ['pointerdown','touchstart','click'].forEach(function(n){$('rng').addEventListener(n,function(e){e.stopPropagation()},{passive:true})});
     paint()}
