@@ -21,7 +21,7 @@
   '.ctpj-cap{margin:6px 0 0;font-size:14px;line-height:1.35;color:#FFE09A;min-height:19px}.ctpj-n{margin:6px 0 0;font-size:13px;color:#A9AEB7}';
   document.head.appendChild(css);
   function lerp(rows,key,m){m=Math.max(0,Math.min(12,m));var i=Math.floor(m),f=m-i,a=rows[i][key],b=rows[Math.min(12,i+1)][key];return a+(b-a)*f}
-  function calc(st){return window.ctCalc.run(st.c,st.d,st.p)}
+  function calc(st){return window.ctCalc.run(st.c,st.d,st.p,{cap:Math.max(st.k,st.c)})}
   function wk(rows,key,w){return lerp(rows,key,w/WM)/WM}
   function nf(n){return Math.round(n).toLocaleString('en-US')}
   function html(extra){
@@ -29,6 +29,7 @@
     '<div class="ctpj-h"><b>Your next 52 weeks</b><span class="ctpj-bd" data-pj="bd">Estimate</span></div>'+(extra||'')+
     '<div class="ctpj-q"><div><small>Claims a month now</small><div class="ctpj-st"><button type="button" data-pj="c-" aria-label="Fewer claims a month">&minus;</button><b data-pj="cv">6</b><button type="button" data-pj="c+" aria-label="More claims a month">+</button></div></div>'+
     '<div><small>Pieces a day</small><div class="ctpj-st"><button type="button" data-pj="d-" aria-label="Fewer pieces a day">&minus;</button><b data-pj="dv">20</b><button type="button" data-pj="d+" aria-label="More pieces a day">+</button></div></div></div>'+
+    '<div class="ctpj-q"><div><small>The most claims I can handle a month</small><div class="ctpj-st"><button type="button" data-pj="k-" aria-label="Lower my limit">&minus;</button><b data-pj="kv">30</b><button type="button" data-pj="k+" aria-label="Raise my limit">+</button></div></div></div>'+
     '<div class="ctpj-pr" role="group" aria-label="How it goes"><button type="button" data-pj="p:careful" aria-pressed="false">Careful</button><button type="button" data-pj="p:likely" aria-pressed="true">Likely</button><button type="button" data-pj="p:strong" aria-pressed="false">Strong</button></div>'+
     '<svg viewBox="0 0 320 130" data-pj="svg" aria-hidden="true"></svg>'+
     '<div class="ctpj-lg"><span><i style="background:#F5A524"></i>Scans a week</span><span><i style="background:#5BD48A"></i>Qualified contacts a week</span></div>'+
@@ -37,7 +38,7 @@
     '<p class="ctpj-cap" data-pj="cap"></p><p class="ctpj-n">Sample · an estimate, not a promise</p></div>'}
   function init(root){
     if(root.getAttribute('data-pi'))return;root.setAttribute('data-pi','1');
-    var st=window.__ctProjSt||(window.__ctProjSt={c:6,d:20,p:'likely',w:TODAY}),$=function(k){return root.querySelector('[data-pj="'+k+'"]')};
+    var st=window.__ctProjSt||(window.__ctProjSt={c:6,d:20,p:'likely',w:TODAY,k:30}),$=function(k){return root.querySelector('[data-pj="'+k+'"]')};
 
     function tiles(rows,m){
       var g=function(k){return lerp(rows,k,m)},ramp=Math.min(1,0.6+0.2*Math.max(0,m-0)),dm=st.d*21.67*(m<=0?0:Math.min(1,m<1?0.6:m<2?0.8:1)),
@@ -47,7 +48,7 @@
       ['views','calls','booked','scans','articles','facebook','instagram','google'].forEach(function(k){set('button[data-ss="'+k+'"] b',V[k])});
       set('[data-arrt="dm"]',dm);set('[data-arrt="wl"]',g('cA'));set('[data-arrt="s0"]',g('s0'));set('[data-arrt="s1"]',g('s1'));set('[data-arrt="s2"]',g('s2'));set('[data-arrt="s3"]',g('s3'))}
     function paint(){
-      var R=calc(st),rows=R.rows,base=window.ctCalc.run(st.c,st.d,'likely').rows,w=st.w,sv=[],cv=[],ghost=[],mx=1;
+      var R=calc(st),rows=R.rows,base=window.ctCalc.run(st.c,st.d,'likely',{cap:Math.max(st.k,st.c)}).rows,w=st.w,sv=[],cv=[],ghost=[],mx=1;
       for(var i=0;i<=WK;i++){var s=wk(rows,'scans',i),c=wk(rows,'contacts',i);if(i<=TODAY&&i>0){var v=0.9+0.1*Math.sin(i*1.7);s*=v;c*=v}sv.push(s);cv.push(c);ghost.push(wk(rows,'contacts',i));mx=Math.max(mx,s,c,ghost[i])}
       var X=function(i){return 8+i*304/WK},Y=function(v){return 118-100*v/mx};
       var P=function(a,from,to){var d='';for(var i=from;i<=to;i++)d+=(i===from?'M':'L')+X(i).toFixed(1)+' '+Y(a[i]).toFixed(1);return d};
@@ -67,13 +68,13 @@
       var m=w/WM,claims=lerp(rows,'claims',m);$('cl').textContent=nf(claims);
       var f=w/WK,k=$('kn'),fl=$('fill');k.style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';fl.style.width=(f*100).toFixed(1)+'%';
       var capMsg='',last=rows[12];
-      for(var q=1;q<=12;q++){if(rows[q].capped){if(m>=q-1){capMsg='Capacity reached. You could stop printing pieces and keep what you have.'}break}}
+      for(var q=1;q<=12;q++){if(rows[q].capped){if(m>=q-1){capMsg='This is your limit. Bring in help, like an office admin, raise your limit and keep growing.'}break}}
       $('cap').textContent=capMsg||(past?'These are your own weeks so far.':'');
-      $('cv').textContent=st.c;$('dv').textContent=st.d;
+      $('cv').textContent=st.c;$('kv').textContent=st.k;$('dv').textContent=st.d;
       ['careful','likely','strong'].forEach(function(n){var b=root.querySelector('[data-pj="p:'+n+'"]');b.setAttribute('aria-pressed',st.p===n?'true':'false')});
       tiles(rows,m);$('rng').value=w}
     var H=function(e){if(!document.contains(root)){window.removeEventListener('click',H,true);return}var b=e.target.closest&&e.target.closest('[data-pj]');if(!b||!root.contains(b))return;var k=b.getAttribute('data-pj');if(k==='rng'){e.stopImmediatePropagation();return}e.stopImmediatePropagation();e.preventDefault();
-      if(k==='c-')st.c=Math.max(1,st.c-1);else if(k==='c+')st.c=Math.min(60,st.c+1);else if(k==='d-')st.d=Math.max(0,st.d-5);else if(k==='d+')st.d=Math.min(200,st.d+5);else if(k.indexOf('p:')===0)st.p=k.slice(2);else return;paint()};window.addEventListener('click',H,true);
+      if(k==='c-')st.c=Math.max(1,st.c-1);else if(k==='c+')st.c=Math.min(60,st.c+1);else if(k==='d-')st.d=Math.max(0,st.d-5);else if(k==='d+')st.d=Math.min(200,st.d+5);else if(k==='k-')st.k=Math.max(5,st.k-5);else if(k==='k+')st.k=Math.min(200,st.k+5);else if(k.indexOf('p:')===0)st.p=k.slice(2);else return;paint()};window.addEventListener('click',H,true);
     $('rng').addEventListener('input',function(e){e.stopPropagation();st.w=+this.value;paint()});
     ['pointerdown','touchstart','click'].forEach(function(n){$('rng').addEventListener(n,function(e){e.stopPropagation()},{passive:true})});
     paint()}
