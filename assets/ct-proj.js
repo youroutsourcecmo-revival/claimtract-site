@@ -1,82 +1,153 @@
-/* Dec 24 (Ezekiel): the Home projection card. 0 to 52 weeks, one slider, every figure an ESTIMATE until the week has passed.
-   Two answers drive it: claims a month now, and direct marketing pieces out per working day. Growth is never typed in: it comes out of ct-calc.js.
-   Two lines: scans a week and qualified contacts a week. A faint line shows the day-one projection; weeks that have passed show the adjuster's own numbers (sample: labeled Sample). */
+/* Dec 25 (Ezekiel): the Home projection card, rebuilt to the approved scoreboard design (the phone mock he approved at 19:07).
+   Same entry points as before: ctProjHTML(), data-proj mount, ctProjSet(), ctProjVals, __ctProjSt. Ten bare icons, a What if panel with a slider and a typed box
+   on every lever, a toast on every touch (the app's own toast, never auto-dismissed), three switches (Pieces, Shares, On duty), reset icon, back arrow.
+   Baselines until real weeks arrive (his words, 19:07): scans 10%, views who watch 25%, conversations that book 20%. About 6 pages per claim (the writer's call, no dial).
+   One model: new claims a week b = inspections x close x claims a house / 4.345. Pages found = 6 x b x (week - 5) + towns, from week 6. Views = 1.2 x pages found.
+   Video = 25% of views + 80% of scans. Box = half of video. Conversations = 4 in 10 of box. Booked = rate x conversations. Visits = 80% of booked. Claims = close x claims a house x visits. */
 (function(){
-  var WK=52,TODAY=0,WM=4.345,css=document.createElement('style');
+  var WK=52,WM=4.345,IC={"file-check":"M14 3v4a1 1 0 0 0 1 1h4 M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2 M9 15l2 2l4 -4","eye":"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0 M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6","qrcode":"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M7 17l0 .01 M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M7 7l0 .01 M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M17 7l0 .01 M14 14l3 0 M20 14l0 .01 M14 14l0 3 M14 20l3 0 M17 17l3 0 M20 17l0 3","movie":"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12 M8 4l0 16 M16 4l0 16 M4 8l4 0 M4 16l4 0 M4 12l16 0 M16 8l4 0 M16 16l4 0","checkbox":"M9 11l3 3l8 -8 M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9","messages":"M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10 M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2","calendar-check":"M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6 M16 3v4 M8 3v4 M4 11h16 M15 19l2 2l4 -4","files":"M15 3v4a1 1 0 0 0 1 1h4 M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2 M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2","search":"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M21 21l-6 -6","share":"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M8.7 10.7l6.6 -3.4 M8.7 13.3l6.6 3.4","rotate-2":"M15 4.55a8 8 0 0 0 -6 14.9m0 -4.45v5h-5 M18.37 7.16l0 .01 M13 19.94l0 .01 M16.84 18.37l0 .01 M19.37 15.1l0 .01 M19.94 11l0 .01","arrow-left":"M5 12l14 0 M5 12l6 6 M5 12l6 -6","headset":"M4 14v-3a8 8 0 1 1 16 0v3 M18 19c0 1.657 -2.686 3 -6 3 M4 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3 M15 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3"};
+  var D={w:8,i:10,close:50,k:1,towns:3,d:100,dw:5,sc:10,vv:25,bk:20,sr:5,vps:3,lu:50,lv:20,pieces:0,shares:0,duty:0};
+  var css=document.createElement('style');
   css.textContent='.ctpj{display:block;margin:2px 0 0;color:#F4F4F5}.ctpj *{box-sizing:border-box}'+
-  '.ctpj-q{display:flex;gap:8px;margin:8px 0 6px}.ctpj-q>div{flex:1;min-width:0;background:rgba(255,255,255,.05);border-radius:12px;padding:6px 8px;overflow-wrap:anywhere}'+
-  '.ctpj-q small{display:block;font-size:13px;line-height:1.2;color:#A9AEB7;margin-bottom:2px}'+
-  '.ctpj-st{display:flex;align-items:center;justify-content:space-between;gap:4px}.ctpj-st button{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#F5A524;font-size:22px;font-weight:700;line-height:1;cursor:pointer;padding:0}'+
-  '.ctpj-nb{flex:1;min-width:0;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(245,165,36,.45);border-radius:12px;padding:6px 8px;color:#F4F4F5;cursor:pointer;min-height:56px}.ctpj-nb small{display:block;font-size:13px;line-height:1.2;color:#A9AEB7}.ctpj-nb b{display:block;font-size:22px;font-weight:800;line-height:1.2}.ctpj-sg{display:block;font-size:20px;font-weight:800;line-height:40px}.ctpj-st b{font-size:20px;font-weight:800;min-width:34px;text-align:center}'+
-  '.ctpj-pr{display:flex;gap:6px;margin:0 0 6px}.ctpj-pr button{flex:1;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#A9AEB7;font-size:14px;font-weight:700;cursor:pointer}'+
-  '.ctpj-pr button[aria-pressed=true]{background:#F5A524;border-color:#F5A524;color:#1b1303}'+
-  '.ctpj-h{display:flex;align-items:center;gap:8px;min-height:22px}.ctpj-h b{font-size:15px;font-weight:800}.ctpj-bd{margin-left:auto;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;border:1px solid #FFE09A;color:#FFE09A}.ctpj-bd.a{border-color:#5BD48A;color:#5BD48A}'+
-  '.ctpj svg{display:block;width:100%;height:auto;margin-top:4px}'+
-  '.ctpj-lg{display:flex;gap:14px;font-size:13px;color:#A9AEB7;margin:2px 0 0}.ctpj-lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}'+
-  '.ctpj-wk{display:flex;align-items:center;gap:6px}.ctpj-wk>.ctpj-sl{flex:1}.ctpj-wk>button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#F5A524;font-size:24px;font-weight:700}'+
-  '.ctpj-sl{position:relative;height:44px;margin:2px 0}.ctpj-sl input{position:absolute;inset:0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer;z-index:2}'+
-  '.ctpj-tr{position:absolute;left:12px;right:12px;top:20px;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}.ctpj-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#F5A524}'+
-  '.ctpj-kn{position:absolute;top:10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#FFF3D6;border:3px solid #F5A524}'+
-  '.ctpj-wn{margin:8px 0 4px;font-size:14px;color:#E8EAEE;font-weight:700}.ctpj-ro{display:flex;gap:8px;margin-top:2px}.ctpj-ro>div{flex:1;min-width:0;background:rgba(255,255,255,.05);border-radius:12px;padding:6px 8px}'+
-  '.ctpj-ro small{display:block;font-size:13px;color:#A9AEB7;line-height:1.2}.ctpj-ro b{display:block;font-size:26px;line-height:1.15;font-weight:800}'+
-  '.ctpj-src{margin:6px 0 0;font-size:14px;line-height:1.35;color:#E8EAEE}.ctpj-cap{margin:6px 0 0;font-size:14px;line-height:1.35;color:#FFE09A;min-height:19px}.ctpj-n{margin:6px 0 0;font-size:13px;color:#A9AEB7}';
-  css.textContent+='.ctpj-tt{display:flex;align-items:baseline;justify-content:space-between;margin:8px 0 0;font-size:14px;color:#E8EAEE}.ctpj-tt b{font-size:26px;font-weight:800}.ctpj-row{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.1);color:#F4F4F5;text-align:left;padding:0 4px;font-size:15px;cursor:pointer}.ctpj-row.on{background:rgba(255,255,255,.06)}.ctpj-row .n{width:20px;font-size:13px;color:#A9AEB7}.ctpj-row .t{flex:1;min-width:0}.ctpj-row b{font-size:18px;font-weight:800}.ctpj-row .x{width:18px;text-align:center;color:#A9AEB7;font-size:18px}.ctpj-gr{background:rgba(255,255,255,.05);border-radius:12px;padding:8px 10px;margin:2px 0 8px}.ctpj-gt{font-size:14px;font-weight:700;color:#E8EAEE}';document.head.appendChild(css);
-  function lerp(rows,key,m){m=Math.max(0,Math.min(12,m));var i=Math.floor(m),f=m-i,a=rows[i][key],b=rows[Math.min(12,i+1)][key];return a+(b-a)*f}
-  var PR={careful:{s:.02,c:.20,b:.35,sh:.10,sc:.20},likely:{s:.04,c:.30,b:.50,sh:.25,sc:.30},strong:{s:.10,c:.35,b:.65,sh:.40,sc:.35}};
-  var RT={video:2.2,chose:1.7,typed:1.3,saved:.9,photos:.8,time:.75,booked:.7},WV=1.2;
-  function rd(x){return Math.floor(x+.5)}
-  function W(st,w,pn){var p=PR[pn||st.p],z={base:st.i/WM,sg:st.i*st.r,pieces:0,scans:0,dc:0,pub:0,views:0,wc:0,shares:0,shc:0,tot:0,insp:0,post:0,it:[0,0,0,0,0,0,0,0,0,0,0]};if(w<=0)return z;
-    var pcs=st.d*5,scansR=pcs*p.s,cm=st.i*st.r*st.k,tp=cm*12,pub=Math.min(tp,tp*(.25+.75*(w-1)/51)),idx=w<=4?0:Math.min(tp,tp*(.25+.75*(w-5)/51)),viewsR=idx*WV,dcR=scansR*p.c,wcR=viewsR*.02,tot=rd(dcR+wcR),sc=rd(scansR),vw=rd(viewsR);
-    var it=[vw,rd(RT.video*tot),sc,rd(RT.chose*tot),rd(RT.typed*tot),tot,rd(RT.saved*tot),rd(RT.photos*tot),rd(RT.time*tot),rd(RT.booked*tot),rd(p.b*tot)];
-    return {base:st.i/WM,sg:st.i*st.r,pieces:pcs,scans:sc,dc:rd(dcR),pub:rd(pub),views:vw,wc:rd(wcR),shares:0,shc:0,tot:tot,insp:it[10],post:cm/4.33,it:it}}
-  function nf(n){return Math.round(n).toLocaleString('en-US')}function n1(n){return n<10?String(Math.round(n*10)/10):nf(n)}
+  '.ctpj svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}'+
+  '.ctpj-hd{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:15px;font-weight:800}.ctpj-hl,.ctpj-hr{display:flex;align-items:center;gap:2px}'+
+  '.ctpj-ib{width:44px;height:44px;background:none;border:0;font-size:24px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:#6b778f}.ctpj-ib.on{color:#F2A600}.ctpj-back{display:none;color:#F2A600;margin-left:-12px}'+
+  '.ctpj-bd{font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;border:1px solid #F2A600;color:#F2A600}'+
+  '.ctpj-bn{font-size:34px;font-weight:800;line-height:1.1}.ctpj-sb{font-size:13px;color:#B9C4D6}'+
+  '.ctpj-ch{display:block;width:100%;height:auto;margin-top:4px}'+
+  '.ctpj-wk{display:flex;align-items:center;gap:8px;margin:6px 0 2px}.ctpj-wk button{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.08);border:0;color:#F2A600;font-size:22px;cursor:pointer;padding:0}'+
+  '.ctpj-sl{position:relative;flex:1;height:44px}.ctpj-sl input{position:absolute;inset:0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer;z-index:2}'+
+  '.ctpj-tr{position:absolute;left:12px;right:12px;top:20px;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}.ctpj-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#F2A600}'+
+  '.ctpj-kn{position:absolute;top:10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#FFF3D6;border:3px solid #F2A600}'+
+  '.ctpj-sw{display:flex;gap:6px;margin:8px 0 6px}.ctpj-sw button{flex:1;min-height:52px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#B9C4D6;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:2px 4px;font-family:inherit}'+
+  '.ctpj-sw button .i{font-size:19px}.ctpj-sw button[aria-pressed=true]{background:#F2A600;border-color:#F2A600;color:#1a1200}'+
+  '.ctpj-ic{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.ctpj-ic button{background:transparent;border:0;color:#B9C4D6;min-height:52px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:2px;border-radius:0}'+
+  '.ctpj-ic button .i{font-size:28px}.ctpj-ic button[aria-pressed=true]{color:#F2A600}.ctpj-ic button.off{opacity:.4}'+
+  '.ctpj-hy{position:relative;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;margin:6px 0;display:none}'+
+  '.ctpj-hy .t{font-size:13px;font-weight:800}.ctpj-hy .m{font-size:13px;color:#B9C4D6;padding-right:40px}.ctpj-hy .r{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0;color:#B9C4D6}.ctpj-hy .r label{width:96px}'+
+  '.ctpj-hy input[type=range]{flex:1;min-width:0;accent-color:#F2A600}.ctpj-hy .nb{width:62px;height:40px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18);border-radius:8px;color:#fff;font-size:15px;font-weight:800;text-align:center;padding:0 2px}'+
+  '.ctpj-hy .u{width:14px;color:#B9C4D6}.ctpj-hy .cx{position:absolute;right:0;top:0;width:44px;height:44px;background:none;border:0;color:#B9C4D6;font-size:24px;cursor:pointer;padding:0}'+
+  '.ctpj-lk{font-size:13px;color:#F2A600;background:none;border:0;padding:6px 0;min-height:40px;cursor:pointer;text-decoration:underline;text-align:left;margin-right:10px;font-family:inherit}';
+  document.head.appendChild(css);
+  function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[n]+'"/></svg>'}
+  /* the one model. p = settings. Returns running totals by week (index 0..52) and the weekly rates. */
+  function model(p){var b=p.i*(p.close/100)*p.k/WM,R=[.1,.35,.65],bke=p.duty?((100-p.lu)*p.bk+p.lu*p.lv)/100:p.bk,T={views:0,sv:0,scans:0,video:0,box:0,convo:0,booked:0,claims:0},pc=0,o={wv:[0],wsc:[0],wcv:[0],wvi:[0],wsv:[0],wvw:[0],b:b};
+    ['views','scans','video','box','convo','booked','claims','pages','found','shares'].forEach(function(k){o[k]=[0]});
+    for(var w=1;w<=WK;w++){var f=w>5?6*b*(w-5)+p.towns:0,v=1.2*f,sv=p.shares?(p.sr/100)*p.vps*pc:0,pcs=p.pieces?p.d*p.dw*(w<=3?R[w-1]:1):0,sc=pcs*p.sc/100,vid=p.vv/100*(v+sv)+.8*sc,bx=.5*vid,cv=.4*bx,bk=bke/100*cv,vi=.8*bk,cl=(p.close/100)*p.k*vi;
+      T.views+=v+sv;T.sv+=sv;T.scans+=sc;T.video+=vid;T.box+=bx;T.convo+=cv;T.booked+=bk;T.claims+=cl;pc=cv;
+      o.wv.push(v+sv);o.wsc.push(sc);o.wcv.push(cv);o.wvi.push(vi);o.wsv.push(sv);o.wvw.push(p.vv/100*v*.5*.4);
+      o.views.push(Math.round(T.views));o.scans.push(Math.round(T.scans));o.video.push(Math.round(T.video));o.box.push(Math.round(T.box));o.convo.push(Math.round(T.convo));o.booked.push(Math.round(T.booked));o.claims.push(Math.round(T.claims));o.pages.push(Math.round(6*b*w+p.towns));o.found.push(Math.round(f));o.shares.push(Math.round(T.sv))}
+    return o}
+  var A="Right now it's a working hypothesis based on other data, but actual results may vary. The app measures this part automatically, and as your own data comes in, it becomes your real number.";
+  var INSP=['i','Inspections a month',2,60,1,'',100];
+  /* key: [icon, name, toast, levers, how it works / where this came from] */
+  var I={
+  claims:['file-check','Claims taken','One signed letter of representation is one claim. Your close rate and claims per house set this.',[INSP,['close','You close',10,90,5,'%',100],['k','Claims a house',1,3,1,'',5]],'Inspections a month, times how many you close, times claims per house. Every signed letter is one claim taken. Type your own number or slide it.'],
+  views:['eye','Views',"These views are estimates. Search engines don't hand out exact visitor counts, and a lot of web traffic is bots, so we aim to count people only. About 1.2 people a page a week, starting about 5 weeks after a page is built. Your real count replaces this estimate as it comes in.",[['towns','Towns you serve',0,6,1,'',10]],'Every claim you take becomes about 6 pages on your site. Google finds them about 5 weeks later, and people start to arrive. Until your pages have real visitors, every view here is an estimate.'],
+  scans:['qrcode','Scans','This is how many homeowners scan your direct marketing piece. We start at 10 in every 100, a reality-based hypothesis. Slide it up or down and watch your line move. The app counts real scans automatically, and those always count.',[['sc','Scan rate',1,20,1,'%',100],['d','Pieces a day',0,300,10,'',1000]],'You place a piece at a door. The homeowner scans the code and lands on your video. Pieces a day, times 5 days, times the scan rate.'],
+  video:['movie','Videos watched','Homeowners who watched your video after a view or a scan. We start at 25 in every 100 views. '+A,[['vv','Views who watch',10,40,1,'%',100]],'A visitor lands on your page and a short video plays. This counts the ones who watch it.'],
+  box:['checkbox','Box chosen','Homeowners who picked the box that fits their situation. Fixed at half of those who watched, until your real weeks measure it.',null,'After the video, the homeowner picks the box that fits their situation. That choice starts the conversation.'],
+  convo:['messages','Conversations','Everyone who typed to the assistant. Each one is a conversation waiting for you. Fixed at 4 in every 10 who chose a box, until your real weeks measure it.',null,'The moment a homeowner types, you have a conversation. It shows up in your Front Desk like a message thread.'],
+  booked:['calendar-check','Booked','This is how many conversations turn into an appointment. We start at 20 in every 100, 2 out of 5. '+A+' Slide it to see what a different rate would do to your claims.',[['bk','Conversations that book',5,40,1,'%',100]],'Photos sent, a time picked, an appointment booked. One step. The app counts every one.'],
+  pages:['files','Pages online','Articles built from your claims, about 6 a claim plus a local article for each town you serve.',[INSP],'Every claim becomes a set of articles on your site. More claims, more pages.'],
+  found:['search','Pages found','Pages Google has found. They show about 5 weeks after they are built, so this moves before views do. The delay is an estimate, because Google sets its own pace.',null,'Google needs time to find a new page. About 5 weeks. This number moves first, before the views do.'],
+  shares:['share','Shares','Views that came through a link a homeowner shared. Real link views always count. The share numbers here are a reality-based hypothesis until real ones arrive.',[['sr','Homeowners who share',0,20,1,'%',100],['vps','Views a share',0,10,1,'',50]],'A homeowner shares their card. Anyone who opens that link counts as a view.']};
+  var KEYS=Object.keys(I),RESET=['i','close','k','towns','d','sc','vv','bk','sr','vps','lu','lv'];
   function html(extra){
     return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks. An estimate.">'+
-    '<div class="ctpj-h"><b>Your next 52 weeks</b><span class="ctpj-bd" data-pj="bd">Estimate</span></div>'+(extra||'')+
-    '<div class="ctpj-q ctpj-q3"><button type="button" class="ctpj-nb" data-pj="nums"><small>Inspections a month</small><b data-pj="iv">10</b></button><button type="button" class="ctpj-nb" data-pj="nums"><small>You close</small><b data-pj="rv">30%</b></button><button type="button" class="ctpj-nb" data-pj="nums"><small>Claims a house</small><b data-pj="kv">2</b></button></div>'+
-    '<div class="ctpj-q"><div><small>Pieces a day</small><div class="ctpj-st"><button type="button" data-pj="d-" aria-label="Fewer pieces a day">&minus;</button><b data-pj="dv">50</b><button type="button" data-pj="d+" aria-label="More pieces a day">+</button></div></div><div><small>Signed houses/month</small><b class="ctpj-sg" data-pj="sg">0</b></div></div>'+
-        '<div class="ctpj-pr" role="group" aria-label="How it goes"><button type="button" data-pj="p:careful" aria-pressed="false">Careful</button><button type="button" data-pj="p:likely" aria-pressed="true">Likely</button><button type="button" data-pj="p:strong" aria-pressed="false">Strong</button></div>'+
-    '<div class="ctpj-tt"><span data-pj="tl">People who have reached you</span><b data-pj="tv">0</b></div>'+
-    '<svg viewBox="0 0 320 130" data-pj="svg" aria-hidden="true"></svg>'+
-    '<div class="ctpj-wk"><button type="button" data-pj="w-" aria-label="One week earlier">&minus;</button><div class="ctpj-sl"><div class="ctpj-tr"><i data-pj="fill"></i></div><span class="ctpj-kn" data-pj="kn"></span><input type="range" min="0" max="'+WK+'" step="1" value="13" data-pj="rng" aria-label="Week, 0 to 52"></div><button type="button" data-pj="w+" aria-label="One week later">+</button></div>'+
-    '<p class="ctpj-wn"><span data-pj="wl">Week 13</span> \u00b7 running total</p><div data-pj="rows"></div>'+
-    '<p class="ctpj-cap" data-pj="cap"></p>'+
-    '<p class="ctpj-n">Sample · an estimate, not a promise</p></div>'}
-  var PAINTS=[];window.ctProjSet=function(o){var st=window.__ctProjSt;if(!st)return;for(var k in o)st[k]=o[k];PAINTS.forEach(function(f){try{f()}catch(e){}})};
+    '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span>Your next 52 weeks</span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button><span class="ctpj-bd" data-pz="bd">Estimate</span></span></div>'+
+    '<div style="margin-top:2px"><span class="ctpj-bn" data-pz="bn"></span> <span class="ctpj-sb" data-pz="bl"></span></div><div class="ctpj-sb" data-pz="bs"></div>'+
+    '<svg class="ctpj-ch" data-pz="svg" viewBox="0 0 320 190" role="img" aria-label="Line chart"></svg>'+
+    '<div class="ctpj-hy" data-pz="hy" aria-live="polite"></div>'+
+    '<div class="ctpj-wk"><button type="button" data-pz="w-" aria-label="One week earlier">&minus;</button><div class="ctpj-sl"><div class="ctpj-tr"><i data-pz="fill"></i></div><span class="ctpj-kn" data-pz="kn"></span><input type="range" min="1" max="'+WK+'" step="1" value="8" data-pz="rng" aria-label="Week, 1 to 52"></div><button type="button" data-pz="w+" aria-label="One week later">+</button></div>'+
+    '<div class="ctpj-sb" data-pz="wl" style="text-align:center"></div>'+
+    '<div class="ctpj-sw"><button type="button" data-pz="t:pieces" aria-pressed="false">'+ic('qrcode')+'<span>Pieces <b data-pz="tv:pieces">Off</b></span></button><button type="button" data-pz="t:shares" aria-pressed="false">'+ic('share')+'<span>Shares <b data-pz="tv:shares">Off</b></span></button><button type="button" data-pz="t:duty" aria-pressed="false">'+ic('headset')+'<span>On duty <b data-pz="tv:duty">Off</b></span></button></div>'+
+    '<div class="ctpj-ic" data-pz="icons"></div></div>'}
+  var PAINTS=[];
+  window.ctProjSet=function(o){var st=window.__ctProjSt;if(!st)return;for(var k in o){st[k]=o[k];if(k==='r')st.close=Math.round(o[k]*100)}PAINTS.forEach(function(f){try{f()}catch(e){}})};
+  function nf(n){return Math.round(n).toLocaleString('en-US')}function n1(n){return n<10?String(Math.round(n*10)/10):nf(n)}
+  function soundOn(){try{return typeof window.ctAppSound==='function'&&!!window.ctAppSound()}catch(_){return false}}
+  var seq=0;
+  function ensureAct(){var p=window.ctToastAct;if(!p||p.__pz)return;var w=function(a){if(String(a).indexOf('pz:')===0){try{ACT(String(a).slice(3))}catch(e){}return}return p.apply(this,arguments)};w.__pz=1;window.ctToastAct=w}
+  setInterval(ensureAct,1500);
+  var ACT=function(){};
+  function toast(title,text,btns){var F=window.ctFoundToast;if(!F||!F.add)return;ensureAct();var id='PZ_'+(++seq);F.add(id,[title,text,null,0,btns||[],'/assets/esther-face.png','Esther']);F.open(id)}
   function init(root){
     if(root.getAttribute('data-pi'))return;root.setAttribute('data-pi','1');
-    var st=window.__ctProjSt||(window.__ctProjSt={i:10,r:.3,k:2,d:200,p:'likely',w:13,o:-1}),$=function(k){return root.querySelector('[data-pj="'+k+'"]')};
-
-    function tiles(w){
-      var x=W(st,w),V={views:x.views,calls:x.tot,booked:x.insp,scans:x.scans,articles:x.pub,facebook:x.post,instagram:x.post,google:x.post};
-      window.ctProjVals=V;
+    var st=window.__ctProjSt;if(!st){st=window.__ctProjSt=Object.assign({r:D.close/100,p:'likely',cur:'claims',openC:true},D)}
+    if(st.close==null)st.close=Math.round((st.r||D.close/100)*100);
+    var $=function(k){return root.querySelector('[data-pz="'+k+'"]')},keep=false;
+    function P(){var p=Object.assign({},st);p.close=st.close;return p}
+    function base(){return Object.assign({},D,{pieces:st.pieces,shares:st.shares,duty:st.duty,w:st.w})}
+    function isOff(k){return(k==='scans'&&!st.pieces)||(k==='shares'&&!st.shares)}
+    function changed(){var live=['i','close','k','towns','bk','vv'];if(st.pieces)live.push('d','sc');if(st.shares)live.push('sr','vps');if(st.duty)live.push('lu','lv');return live.some(function(k){return st[k]!==D[k]})}
+    function niceMax(v){if(v<=4)return 4;var e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e,n=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10;return n*e}
+    function chart(a,g,w){var X0=34,X1=312,Y0=160,Y1=24,mx=niceMax(Math.max(a[WK],g?g[WK]:0,1)),X=function(i){return X0+i*(X1-X0)/WK},Y=function(v){return Y0-(Y0-Y1)*v/mx},s='';
+      for(var t=0;t<=4;t++){var v=mx*t/4;s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="rgba(255,255,255,.12)"/><text x="'+(X0-4)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="#9AA6BA" text-anchor="end">'+(mx>=1000?nf(v):(Math.round(v*10)/10))+'</text>'}
+      [0,13,26,39,52].forEach(function(i){s+='<text x="'+X(i).toFixed(1)+'" y="178" font-size="11" fill="#9AA6BA" text-anchor="middle">'+i+'</text>'});
+      function path(arr,col,wd,dash){var d='';for(var i=0;i<=WK;i++)d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(arr[i]).toFixed(1);return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+wd+'" stroke-linejoin="round" stroke-linecap="round"'+(dash?' stroke-dasharray="3 3"':'')+'/>'}
+      if(g&&g[WK]!==a[WK])s+=path(g,'#7A869B',1.4,1);
+      s+=path(a,'#27C93F',2.4);
+      var px=X(w),py=Y(a[w]),anch=px>X1-40?'end':px<X0+20?'start':'middle';
+      s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="5" fill="#27C93F"/><text x="'+px.toFixed(1)+'" y="'+(py-9).toFixed(1)+'" font-size="13" font-weight="700" fill="#fff" text-anchor="'+anch+'">'+nf(a[w])+'</text>';
+      if(w<46)s+='<circle cx="'+X(WK)+'" cy="'+Y(a[WK]).toFixed(1)+'" r="3.5" fill="#27C93F"/><text x="'+X(WK)+'" y="'+(Y(a[WK])-9).toFixed(1)+'" font-size="13" font-weight="700" fill="#27C93F" text-anchor="end">'+nf(a[WK])+'</text>';
+      if(g&&g[WK]!==a[WK])s+='<text x="'+X(WK)+'" y="'+(Y(g[WK])+16).toFixed(1)+'" font-size="13" fill="#9AA6BA" text-anchor="end">'+nf(g[WK])+'</text>';
+      return s}
+    function tiles(m,w){
+      var V={views:m.wv[w],calls:m.wcv[w],booked:m.wvi[w],scans:m.wsc[w],articles:m.pages[w],facebook:m.b,instagram:m.b,google:m.b};window.ctProjVals=V;
       var set=function(q,v){var e=document.querySelector(q);if(e)e.textContent=n1(v)};
       ['views','calls','booked','scans','articles','facebook','instagram','google'].forEach(function(k){set('button[data-ss="'+k+'"] b',V[k])});
-      set('[data-arrt="dm"]',x.pieces);set('[data-arrt="wl"]',x.wc);set('[data-arrt="s0"]',x.shares)}
-    var NM=['Website views','Video watched','Code scans','Chose a box','Typed to the assistant','Left a name or number','Saved the claim folder','Sent photos','Picked a time','Booked','Visited'];
-    function cums(){var c=[],j;for(j=0;j<11;j++)c.push([0]);var t=[0];for(var i=1;i<=WK;i++){var q=W(st,i);t.push(t[i-1]+q.tot);for(j=0;j<11;j++)c[j].push(c[j][i-1]+q.it[j])}return {c:c,t:t}}
-    function line(a,w,col){var mx=Math.max(1,a[WK]),X=function(i){return 8+i*304/WK},Y=function(v){return 112-100*v/mx},d='';for(var i=0;i<=WK;i++)d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(a[i]).toFixed(1);
-      return '<line x1="8" x2="312" y1="112" y2="112" stroke="#2a2e36"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.6" stroke-linecap="round"/><circle cx="'+X(w).toFixed(1)+'" cy="'+Y(a[w]).toFixed(1)+'" r="4" fill="#FFF3D6" stroke="'+col+'" stroke-width="2"/><text x="8" y="126" font-size="10" fill="#A9AEB7">Now</text><text x="312" y="126" font-size="10" fill="#A9AEB7" text-anchor="end">Week 52: '+nf(a[WK])+'</text>'}
+      set('[data-arrt="dm"]',st.d*st.dw);set('[data-arrt="wl"]',m.wvw[w]);set('[data-arrt="s0"]',m.wsv[w])}
     function paint(){
-      var w=st.w,C=cums();
-      $('svg').innerHTML=line(C.t,w,'#5BD48A');
-      $('tv').textContent=nf(C.t[w]);
-      $('bd').textContent='Estimate';$('bd').className='ctpj-bd';
-      $('wl').textContent=w===0?'Start':'Week '+w;
-      var f=w/WK,k=$('kn'),fl=$('fill');k.style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';fl.style.width=(f*100).toFixed(1)+'%';
-      var h='';for(var j=0;j<11;j++){var on=st.o===j;h+='<button type="button" class="ctpj-row'+(on?' on':'')+'" data-pj="row:'+j+'" aria-expanded="'+(on?'true':'false')+'"><span class="n">'+(j+1)+'</span><span class="t">'+NM[j]+'</span><b>'+nf(C.c[j][w])+'</b><span class="x">'+(on?'\u2212':'+')+'</span></button>';
-        if(on)h+='<div class="ctpj-gr"><div class="ctpj-gt">'+NM[j]+', running total over 52 weeks</div><svg viewBox="0 0 320 130" aria-hidden="true">'+line(C.c[j],w,'#F5A524')+'</svg></div>'}
-      $('rows').innerHTML=h;
-      var xq=W(st,w);$('cap').textContent=w<1?'':'Signed houses a month: '+nf(xq.sg)+' now, '+nf(xq.sg+xq.insp*st.r*WM)+' with ClaimTract';
-      $('iv').textContent=st.i;$('rv').textContent=Math.round(st.r*100)+'%';$('kv').textContent=st.k;$('sg').textContent=nf(st.i*st.r);$('dv').textContent=st.d;
-      ['careful','likely','strong'].forEach(function(n){var b=root.querySelector('[data-pj="p:'+n+'"]');b.setAttribute('aria-pressed',st.p===n?'true':'false')});
-      tiles(w);$('rng').value=w}
-    var H=function(e){if(!document.contains(root)){window.removeEventListener('click',H,true);return}var b=e.target.closest&&e.target.closest('[data-pj]');if(!b||!root.contains(b))return;var k=b.getAttribute('data-pj');if(k==='rng'){e.stopImmediatePropagation();return}e.stopImmediatePropagation();e.preventDefault();
-      if(k==='nums'){try{window.ctFoundToast.nums()}catch(_){}return}else if(k==='w-')st.w=Math.max(0,st.w-1);else if(k==='w+')st.w=Math.min(WK,st.w+1);else if(k==='d-')st.d=Math.max(0,st.d-10);else if(k==='d+')st.d=Math.min(400,st.d+10);else if(k.indexOf('p:')===0)st.p=k.slice(2);else if(k.indexOf('row:')===0){var n=+k.slice(4);st.o=st.o===n?-1:n}else return;paint()};window.addEventListener('click',H,true);
-    $('rng').addEventListener('input',function(e){e.stopPropagation();st.w=+this.value;paint()});
-    ['pointerdown','touchstart','click'].forEach(function(n){$('rng').addEventListener(n,function(e){e.stopPropagation()},{passive:true})});
+      st.r=st.close/100;var w=st.w,m=model(P()),bs=model(base()),k=st.cur,L=I[k][3],h='';
+      var ic$=$('icons');if(!ic$.firstChild){KEYS.forEach(function(x){var b=document.createElement('button');b.type='button';b.setAttribute('data-pz','ic:'+x);b.setAttribute('aria-label',I[x][1]);b.setAttribute('aria-pressed','false');b.innerHTML=ic(I[x][0]);ic$.appendChild(b)})}
+      KEYS.forEach(function(x){var b=root.querySelector('[data-pz="ic:'+x+'"]');b.setAttribute('aria-pressed',x===k?'true':'false');b.className=isOff(x)?'off':''});
+      ['pieces','shares','duty'].forEach(function(x){root.querySelector('[data-pz="t:'+x+'"]').setAttribute('aria-pressed',st[x]?'true':'false');$('tv:'+x).textContent=st[x]?'On':'Off'});
+      root.querySelector('.ctpj-back').style.display=k==='claims'?'none':'flex';
+      root.querySelector('[data-pz="reset"]').className='ctpj-ib'+(changed()?' on':'');
+      $('bn').textContent=nf(m[k][w]);$('bl').textContent=(k==='views'?'estimated views':I[k][1].toLowerCase())+' by week '+w;
+      $('bs').textContent=k==='claims'?'About '+nf(m.claims[w]/st.k)+' houses signed, your clients':(isOff(k)?'Off. Not counted until you turn it on.':(k==='views'?'Running total, estimated':'Running total'));
+      $('wl').textContent='Week '+w+(m[k][WK]!==bs[k][WK]?' \u00b7 dashed grey is your starting hypothesis':'');
+      var f=(w-1)/(WK-1);$('kn').style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';$('fill').style.width=(f*100).toFixed(1)+'%';$('rng').value=w;
+      $('svg').innerHTML=chart(m[k],bs[k],w);$('svg').setAttribute('aria-label',I[k][1]+' by week: '+nf(m[k][w])+' at week '+w+', '+nf(m[k][WK])+' at week 52');
+      var hy=$('hy');
+      if(!keep){
+        if(k==='booked'&&st.duty)L=L.concat([['lu','Conversations I take live',0,100,10,'%',100],['lv','Those I take book',5,40,1,'%',100]]);
+        if(isOff(k)){var sw=k==='scans'?'pieces':'shares';h='<div class="m">'+(k==='scans'?'Direct marketing pieces are off, so scans add nothing here.':'Shares are off, so only real link views count.')+'</div><button type="button" class="ctpj-lk" data-pz="on1:'+sw+'">Turn on '+sw+'</button>';hy.style.display='block'}
+        else if(k==='claims'&&!st.openC){hy.style.display='none'}
+        else if(L){h='<div class="t">What if\u2026</div>';L.forEach(function(s){var v=st[s[0]],sv=Math.min(Math.max(v,s[2]),s[3]);h+='<div class="r"><label for="pzh_'+s[0]+'">'+s[1]+'</label><input type="range" id="pzh_'+s[0]+'" data-pz="rg:'+s[0]+'" min="'+s[2]+'" max="'+s[3]+'" step="'+s[4]+'" value="'+sv+'"><input class="nb" type="number" inputmode="numeric" id="pzn_'+s[0]+'" data-pz="nb:'+s[0]+'" min="'+s[2]+'" max="'+s[6]+'" value="'+v+'" aria-label="'+s[1]+', type a number"><span class="u">'+s[5]+'</span></div>'});h+='<button type="button" class="ctpj-lk" data-pz="wf">Where this came from</button>';hy.style.display='block'}
+        else{h='<div class="m">Fixed until your real weeks measure it. Nothing to hypothesize here.</div>';hy.style.display='block'}
+        if(hy.style.display==='block')h+='<button type="button" class="cx" data-pz="cx" aria-label="Close and go back to all your data">\u00d7</button>';
+        hy.innerHTML=h}
+      tiles(m,w)}
+    function lever(k,v){v=parseFloat(v);if(isNaN(v))return;var sp=null;KEYS.forEach(function(x){(I[x][3]||[]).concat([['lu','',0,100,10,'%',100],['lv','',5,40,1,'%',100]]).forEach(function(s){if(s[0]===k)sp=s})});if(!sp)return;st[k]=Math.min(Math.max(v,sp[2]),sp[6])}
+    ACT=function(a){var p=a.split(':'),op=p[0],k=p[1];
+      if(op==='how'){var L=I[k][3];toast(I[k][1]+', how it works',I[k][4],L?[['Take me there','pz:go:'+k]]:[])}
+      else if(op==='go'){st.cur=k;st.openC=true;paint()}};
+    var TG={pieces:['Direct marketing pieces are on. Scans now count in your scoreboard and your projection.','Direct marketing pieces are off. They are not in your scoreboard or your projection. You can turn them on any time. Real scans always count.','scans'],
+      shares:['Shares are on. This adds what a reality-based hypothesis of shares would bring. Real link views always count.','Shares are off. Only real link views count. You can turn them on any time.','shares'],
+      duty:["When you're on duty, anyone who messages you or tries to get information through your domain comes to you. You are the backstop. You become the closer, instead of your assistant fronting. Slide it up to see what your own closing would add.",'Off duty, your assistant handles every conversation.','booked']};
+    var NM={pieces:'Pieces',shares:'Shares',duty:'On duty'};
+    var H=function(e){if(!document.contains(root)){window.removeEventListener('click',H,true);return}var b=e.target.closest&&e.target.closest('[data-pz]');if(!b||!root.contains(b))return;var key=b.getAttribute('data-pz');
+      if(key==='rng'||key.indexOf('rg:')===0||key.indexOf('nb:')===0){e.stopPropagation();return}
+      e.stopImmediatePropagation();e.preventDefault();
+      if(key==='back'||key==='cx'){st.cur='claims';st.openC=false;paint();return}
+      if(key==='reset'){if(!changed()){toast('Starting hypothesis','You are already at your starting hypothesis.');return}RESET.forEach(function(x){st[x]=D[x]});paint();toast('Starting hypothesis','Back to my starting hypothesis.');return}
+      if(key==='w-'){st.w=Math.max(1,st.w-1);keep=true;paint();keep=false;return}
+      if(key==='w+'){st.w=Math.min(WK,st.w+1);keep=true;paint();keep=false;return}
+      if(key==='wf'){toast('Where this came from',I[st.cur][4],[]);return}
+      if(key.indexOf('on1:')===0){st[key.slice(4)]=1;paint();toast('Turned on','Turned on. It now counts.');return}
+      if(key.indexOf('t:')===0){var t=key.slice(2);st[t]=st[t]?0:1;if(st[t]){st.cur=TG[t][2];st.openC=true}paint();if(soundOn()){toast(NM[t]+(st[t]?' on':' off'),st[t]?TG[t][0]:TG[t][1],st[t]?[['Take me there','pz:go:'+TG[t][2]]]:[])}return}
+      if(key.indexOf('ic:')===0){var x=key.slice(3);if(st.cur===x){st.cur='claims';st.openC=false}else{st.cur=x;st.openC=false}paint();if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
+    };
+    window.addEventListener('click',H,true);
+    root.addEventListener('input',function(e){var t=e.target,key=t.getAttribute&&t.getAttribute('data-pz');if(!key)return;e.stopPropagation();
+      if(key==='rng'){st.w=+t.value;keep=true;paint();keep=false;return}
+      if(key.indexOf('rg:')===0){var k=key.slice(3);lever(k,t.value);var nb=$('hy').querySelector('[data-pz="nb:'+k+'"]');if(nb)nb.value=t.value;keep=true;paint();keep=false}});
+    root.addEventListener('change',function(e){var t=e.target,key=t.getAttribute&&t.getAttribute('data-pz');if(!key||key.indexOf('nb:')!==0)return;e.stopPropagation();lever(key.slice(3),t.value);paint()});
+    ['pointerdown','touchstart'].forEach(function(n){root.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('[data-pz="rng"],[data-pz^="rg:"]'))e.stopPropagation()},{passive:true})});
     PAINTS.push(paint);paint()}
   function scan(){var l=document.querySelectorAll('[data-proj]:not([data-pi])');for(var i=0;i<l.length;i++){try{init(l[i])}catch(e){}}}
   new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',scan);scan();
-  window.ctProjHTML=html;
+  window.ctProjHTML=html;window.ctProjModel=model;
 })();
