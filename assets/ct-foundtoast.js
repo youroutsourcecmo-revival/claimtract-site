@@ -1,6 +1,6 @@
 /* FOUND letter toast (Ezekiel, Dec 24). Tap F, O, U, N or D on Home: a toast opens above the bottom bar with Ezekiel's round photo on the right and his words in the bubble.
    App sound ON (the speaker, top-left of the icon row): his voice plays on its own. App sound OFF: the words show with a tap-to-play button (plays once; does not turn app sound on).
-   Words always shown. Only the X closes it. ctFoundToast.open('F') */
+   Words always shown. The X closes it, and (Dec 26, Ezekiel) it hides itself 15 seconds after its voice ends unless the reader touches it. ctFoundToast.open('F') */
 (function(){'use strict';
 if(window.ctFoundToast)return;
 var T={
@@ -62,7 +62,8 @@ function open(L){var d=T[L];if(!d)return;css();close();
  cur={el:el,au:au};
  au.onerror=function(){ok=false;pb.hidden=true};
  function show(pl){pb.textContent=pl?'\u275A\u275A':'\u25B6';pb.setAttribute('aria-label',pl?'Pause':'Play');if(ok)pb.hidden=false}
- au.onplaying=function(){show(true)};au.onpause=function(){show(false)};au.onended=function(){show(false)};
+ au.onplaying=function(){show(true)};au.onpause=function(){show(false)};var hideT=null,touched=false;function arm(){clearTimeout(hideT);if(touched||L==='_C')return;hideT=setTimeout(function(){if(cur&&cur.au===au)close()},15000)}['pointerdown','focusin','scroll'].forEach(function(n){el.addEventListener(n,function(){touched=true;clearTimeout(hideT)},true)});
+ au.onended=function(){show(false);arm()};
  function go(){var p;try{p=au.play()}catch(e){}if(p&&p.catch)p.catch(function(){show(false)})}
  pb.addEventListener('click',function(e){e.stopPropagation();if(!au.paused&&!au.ended){au.pause()}else{if(au.ended)au.currentTime=0;go()}});
  (function(){var g=el.querySelector('.ctfz-g'),dr=null,hh0=function(){return host===document.body?window.innerHeight:host.getBoundingClientRect().height};
