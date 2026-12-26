@@ -6,10 +6,10 @@
   if (window.__ctScrub) return; window.__ctScrub = 1;
   var tracked = [], raf = 0, drag = null, mt = 0;
   var css = document.createElement('style');
-  css.textContent = '.ctsb{position:fixed;z-index:2147482000;height:40px;touch-action:none;cursor:pointer;display:none;-webkit-tap-highlight-color:transparent}' +
-    '.ctsb i{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(0,0,0,.28);transition:height .12s}' +
-    '.ctsb b{position:absolute;left:0;bottom:0;height:3px;width:0;background:#fff;transition:height .12s}' +
-    '.ctsb.on i,.ctsb.on b{height:7px}';
+  css.textContent = '.ctscrubx{position:fixed;z-index:2147482000;height:40px;touch-action:none;cursor:pointer;display:none;-webkit-tap-highlight-color:transparent}' +
+    '.ctscrubx i{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(0,0,0,.28);transition:height .12s}' +
+    '.ctscrubx b{position:absolute;left:0;bottom:0;height:3px;width:0;background:#fff;transition:height .12s}' +
+    '.ctscrubx.on i,.ctscrubx.on b{height:7px}';
   document.head.appendChild(css);
 
   function real(v) {
@@ -26,7 +26,7 @@
   function entry(v) { for (var i = 0; i < tracked.length; i++) if (tracked[i].v === v) return tracked[i]; return null; }
   function reg(v) {
     if (!v || v.tagName !== 'VIDEO' || entry(v)) return;
-    var bar = document.createElement('div'); bar.className = 'ctsb'; bar.setAttribute('role', 'slider'); bar.setAttribute('aria-label', 'Video position');
+    var bar = document.createElement('div'); bar.className = 'ctscrubx'; bar.setAttribute('role', 'slider'); bar.setAttribute('aria-label', 'Video position');
     bar.innerHTML = '<i></i><b></b>';
     document.body.appendChild(bar);
     var e = { v: v, bar: bar, fill: bar.lastChild };
@@ -50,7 +50,7 @@
     if (y < 0 || y > innerHeight || x < 0 || x > innerWidth) return true;
     var t = document.elementFromPoint(x, y);
     if (!t) return true;
-    if (t === v || v.contains(t) || (t.classList && t.classList.contains('ctsb'))) return false;
+    if (t === v || v.contains(t) || (t.classList && t.classList.contains('ctscrubx'))) return false;
     /* something over the video: fine if it sits inside the video's own player box (captions, native controls overlay) */
     var box = v.parentNode;
     return !(box && box.contains(t));
