@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Walk-on clips</title>
-<style>body{margin:0;font:18px/1.45 system-ui,sans-serif;background:#faf7f2;color:#222;padding:0 0 40px}header{padding:16px;border-bottom:1px solid #ddd}h1{font-size:21px;margin:0 0 6px}h2{font-size:20px;margin:26px 16px 8px}.c{margin:10px 12px;padding:12px;background:#fff;border:1px solid #e3ddd2;border-radius:10px}.c b{display:block;margin-bottom:6px}.c p{margin:8px 0 0;color:#444}video{width:100%;max-height:60vh;background:#0c0;border-radius:8px}</style></head><body>
-<header><h1>Walk-on clips: all 18</h1><div>Tap any clip to play it. The lips do not move with the words yet. Tell me which ones to redo.</div></header>
+<style>body{margin:0;font:18px/1.45 system-ui,sans-serif;background:#faf7f2;color:#222;padding:0 0 40px}header{padding:16px;border-bottom:1px solid #ddd}h1{font-size:21px;margin:0 0 6px}h2{font-size:20px;margin:26px 16px 8px}.c{margin:10px 12px;padding:12px;background:#fff;border:1px solid #e3ddd2;border-radius:10px}.c b{display:block;margin-bottom:6px}.c p{margin:8px 0 0;color:#444}video{width:100%;max-height:60vh;background:#0c0;border-radius:8px}.stg{position:relative;width:100%;max-width:400px;aspect-ratio:16/9;border-radius:8px;background:#e9e3d6 repeating-conic-gradient(#f4efe5 0 25%,#e9e3d6 0 50%) 0 0/20px 20px;overflow:hidden}.stg canvas{display:block;width:100%;height:100%}.stg video{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}.stg.fb video{width:100%;height:100%;opacity:1;max-height:none;background:#0c0}.pb{display:block;width:100%;max-width:400px;min-height:44px;margin-top:8px;border:0;border-radius:10px;background:#17212B;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}</style></head><body>
+<header><h1>Walk-on clips: all 18</h1><div>Tap Play on any clip. The green is removed, so each character stands cut out (the checkered square is only so you can see through it). Tap Play to hear it. The lips do not move with the words yet. Tell me which ones to redo.</div></header>
 <h2>Maria</h2>
 <div class="c"><b>1. Her line</b><video controls playsinline preload="none" src="/assets/walkon/maria-line.mp4"></video><p>I'm Maria. If any of these have ever happened to you, make your selection and see what happened. Looking is all you're doing.</p></div>
 <div class="c"><b>2. The question</b><video controls playsinline preload="none" src="/assets/walkon/maria-question.mp4"></video><p>Want to keep watching?</p></div>
@@ -24,4 +24,14 @@
 <h2>The cartoon adjuster</h2>
 <div class="c"><b>17. When the visitor starts to leave</b><video controls playsinline preload="none" src="/assets/walkon/adjuster-exit.mp4"></video><p>Before you go. My duty is to the homeowner, always. Nothing I do comes out of your personal budget. Make a choice, then hit the button.</p></div>
 <div class="c"><b>18. When the visitor is slow to tap</b><video controls playsinline preload="none" src="/assets/walkon/adjuster-slowtap.mp4"></video><p>Take your time. My duty is to look out for you, and nothing I do comes out of your personal budget. Make a choice, then hit the button.</p></div>
+<script src="/assets/ct-walkon-key.js?v=5eeae88f"></script>
+<script>/* the same keyer the walk-on uses: each clip is drawn keyed on a canvas; the clip's own sound plays from the hidden video */
+(function(){var K=window.ctWalkonKey;[].forEach.call(document.querySelectorAll('.c video'),function(v){
+ v.removeAttribute('controls');v.preload='metadata';var st=document.createElement('div');st.className='stg';v.parentNode.insertBefore(st,v);st.appendChild(v);
+ var k=K?K.attach(v,{w:400,h:225,crop:[0,1]}):{ok:false};function fb(){st.classList.add('fb');v.setAttribute('controls','')}
+ if(k.ok){st.insertBefore(k.canvas,v);k.onfail=fb}else fb();
+ var b=document.createElement('button');b.type='button';b.className='pb';b.textContent='Play';st.insertAdjacentElement('afterend',b);
+ b.onclick=function(){if(v.paused){[].forEach.call(document.querySelectorAll('.c video'),function(o){if(o!==v)o.pause()});v.play()}else v.pause()};
+ v.addEventListener('play',function(){b.textContent='Pause'});v.addEventListener('pause',function(){b.textContent='Play'});v.addEventListener('ended',function(){b.textContent='Play again'});
+})})();</script>
 </body></html>
