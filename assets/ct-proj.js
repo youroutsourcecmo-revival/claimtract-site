@@ -55,8 +55,8 @@
   shares:['share','Shares','Views that came through a link a homeowner shared. Real link views always count. The share numbers here are a reality-based hypothesis until real ones arrive.',[['sr','Homeowners who share',0,20,1,'%',100],['vps','Views a share',0,10,1,'',50]],'A homeowner shares their card. Anyone who opens that link counts as a view.']};
   var KEYS=Object.keys(I),RESET=['i','close','k','towns','d','sc','vv','bk','sr','vps','lu','lv'];
   function html(extra){
-    return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks. An estimate.">'+
-    '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span>Your next 52 weeks</span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button><span class="ctpj-bd" data-pz="bd">Estimate</span></span></div>'+
+    return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks. A baseline.">'+
+    '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span>Your next 52 weeks</span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button><span class="ctpj-bd" data-pz="bd">Baseline</span></span></div>'+
     '<div style="margin-top:2px"><span class="ctpj-bn" data-pz="bn"></span> <span class="ctpj-sb" data-pz="bl"></span></div><div class="ctpj-sb" data-pz="bs"></div>'+
     '<svg class="ctpj-ch" data-pz="svg" viewBox="0 0 320 190" role="img" aria-label="Line chart"></svg>'+
     '<div class="ctpj-hy" data-pz="hy" aria-live="polite"></div>'+
