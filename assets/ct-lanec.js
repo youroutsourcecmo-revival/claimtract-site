@@ -21,7 +21,7 @@
       paint(true);
     });
   }
-  function sub() { return total == null ? 'Her words, her photos, her number' : total === 0 ? 'No chats yet. They land here the moment she writes.' : total + (total === 1 ? ' chat' : ' chats') + (recent ? ', ' + recent + ' today' : '') + ': her words, photos and number'; }
+  function sub() { return total == null ? '' : total === 0 ? 'No chats yet' : total + (total === 1 ? ' chat' : ' chats') + (recent ? ', ' + recent + ' today' : ''); }
   function paint(force) {
     var gr = document.querySelector('.view .gr'), t = gr && gr.querySelector('.lcc');
     if (gr && (!t || force)) {
@@ -32,7 +32,7 @@
     var scr = act && act.closest('.view') && act.closest('.view').querySelector('.scr'), r = scr && scr.querySelector('.lcr');
     if (scr && (!r || force)) {
       if (!r) { r = document.createElement('a'); r.className = 'lcr'; r.href = CHATS; r.target = '_top'; r.setAttribute('data-lanec', 'chats'); scr.insertBefore(r, scr.firstChild); }
-      r.innerHTML = '<span class="lci">' + MSG + '</span><div><b>Homeowner chats</b><small>' + sub() + '</small></div>' + (recent ? '<span class="lcn">' + recent + ' new</span>' : '');
+      r.innerHTML = '<span class="lci">' + MSG + '</span><div><b>Homeowner chats</b>' + (sub() ? '<small>' + sub() + '</small>' : '') + '</div>' + (window.ctInfo ? ctInfo('Homeowner chats', 'Her words, her photos, her number. They land here the moment she writes.') : '') + (recent ? '<span class="lcn">' + recent + ' new</span>' : '');
     }
   }
   function tick() { if (!real()) return; paint(false); load(); }

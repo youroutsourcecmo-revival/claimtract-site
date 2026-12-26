@@ -39,7 +39,7 @@
   function view() {
     init();
     var total = items.length, okA = items.filter(function (x) { return x.ok.a; }).length;
-    var h = '<div class="card pqh"><span class="so"><span>S</span></span><div><b>' + total + ' pages ready</b><small>1 main article, ' + (total - 1) + ' answers · ' + okA + ' approved</small><small class="pqr">One article, one Facebook, one Instagram and one Google post go out a day. The rest wait their turn.</small></div></div>';
+    var h = '<div class="card pqh"><span class="so"><span>S</span></span><div><b>' + total + ' pages ready</b><small>1 main article, ' + (total - 1) + ' answers · ' + okA + ' approved</small>' + (window.ctInfo ? ctInfo('Pages from this claim', 'One article, one Facebook, one Instagram and one Google post go out a day. The rest wait their turn.') : '') + '</div></div>';
     var S = smp(); if (S) h += ctSample.what();
     h += '<div class="card pql">' + items.map(function (x, n) {
       var dates = ['a', 'f', 'g', 'i'].filter(function (c) { return x.ok[c]; }).map(function (c) { return CH[c][0] + ' ' + dayLabel(x.at[c]); });

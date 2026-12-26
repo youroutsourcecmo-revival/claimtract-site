@@ -52,7 +52,7 @@
   V.ibset=function(){load();return top('Saved replies and follow-up')+'<div class="scr"><div class="ibx">'+setBody()+'</div></div>'};
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.ibx [data-ibth]');if(!t)return;e.stopPropagation();try{window.__ctMsg.openThread(t.dataset.ibth)}catch(x){}},true);
   function wrapAct(){var o=V.activity;if(!o||o.__ib)return;V.activity=function(){var h=o.apply(this,arguments);var n=newCount();
-      var row='<div class="card" data-go="inbox" role="button" style="display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:10px;cursor:pointer"><b style="flex:1;font-size:14px">Inbox</b>'+(n?'<span style="font:800 11px Inter;padding:2px 8px;border-radius:99px;background:#EF4444;color:#fff">'+n+' new</span>':'<small style="color:var(--mu)">Every homeowner message</small>')+'<span style="color:var(--mu)">›</span></div>';
+      var row='<div class="card" data-go="inbox" role="button" style="display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:10px;cursor:pointer"><b style="flex:1;font-size:14px">Inbox</b>'+(n?'<span style="font:800 11px Inter;padding:2px 8px;border-radius:99px;background:#EF4444;color:#fff">'+n+' new</span>':''+(window.ctInfo?ctInfo('Inbox','Every homeowner message'):'')+'')+'<span style="color:var(--mu)">›</span></div>';
       return h.replace('<div class="scr">','<div class="scr">'+row)};V.activity.__ib=1}
   wrapAct();setTimeout(wrapAct,1500);setTimeout(function(){load()},2500);
 

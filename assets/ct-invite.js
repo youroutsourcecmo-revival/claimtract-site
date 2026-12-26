@@ -88,7 +88,7 @@ window.ctInviteAdjuster=openSheet;
 /* the row, on the Share screen only */
 function svg(d,s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
 function rowHtml(){var icn='<span class="ic">'+svg('<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/>',15)+'</span>',ch=svg('<path d="M9 6l6 6-6 6"/>',14);
- return '<div class="card row ctiv-row" data-ctinv="1" data-built="share-claimtract-with-an-adjuster" role="button" tabindex="0" style="margin-top:10px;border-radius:16px">'+icn+'<div><b>Share ClaimTract with another adjuster</b><small>The whole system with sample data, and a note from you</small></div>'+ch+'</div>'}
+ return '<div class="card row ctiv-row" data-ctinv="1" data-built="share-claimtract-with-an-adjuster" role="button" tabindex="0" style="margin-top:10px;border-radius:16px">'+icn+'<div><b>Share ClaimTract with another adjuster</b>'+(window.ctInfo?ctInfo('Share ClaimTract','The whole system with sample data, and a note from you'):'')+'</div>'+ch+'</div>'}
 function wrap(){var C=window.__ct;if(!C||!C.V||!C.V.share)return false;if(C.V.share.__iv)return true;var o=C.V.share;
  C.V.share=function(){var h=o.apply(this,arguments),i=h.lastIndexOf('<div class="note');if(i<0){var j=h.indexOf('<div class="scr">');if(j<0)return h;i=j+17}return h.slice(0,i)+rowHtml()+h.slice(i)};C.V.share.__iv=1;
  try{if(C.cur&&C.cur()==='share')C.render('share')}catch(e){}return true}
