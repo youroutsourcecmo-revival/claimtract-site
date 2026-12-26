@@ -11,7 +11,7 @@ p{margin:8px 0 10px}
 .pl,.go{background:#c8921a;color:#fff;border:0}
 .cr.on{background:#c0392b;color:#fff;border-color:#c0392b}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ccc;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:5}
-.bar span{flex:1;min-width:140px;font-size:15px}
+.bar span{flex:1 1 100%;font-size:15px}
 </style></head><body>
 <header><h1>Esther clips (296 of them)</h1><div>Tap Play all, then cook. Tap Redo on any that make you cringe, then Copy my list and paste it to me.</div></header>
 <h2>Founding letters and numbers <small>28</small></h2>
@@ -554,7 +554,7 @@ p{margin:8px 0 10px}
 <div class="c" data-i="294" data-f="tog-xp" data-k="tog-xp"><div class="t"><b>295.</b> <span class="k">tog-xp</span><button class="b cr" aria-label="Mark to redo">Redo</button></div><p>This turns Esther&#x27;s explainers on or off. When on, a tip appears before each button does its job. Turn it off once you know your way around. You get help while learning and speed once you know it, with no need to sit through the same talk twice. Do you still want a guide beside you?</p><button class="b pl">Play</button></div>
 <h2>VER-1 <small>1</small></h2>
 <div class="c" data-i="295" data-f="ver-1" data-k="ver-1"><div class="t"><b>296.</b> <span class="k">ver-1</span><button class="b cr" aria-label="Mark to redo">Redo</button></div><p>This opens a sheet about the edition you are using. It lists your tools and what Esther knows. Seeing everything in one place shows how much the system is doing for you. A tool you forgot is value left on the table, and each tool may help bring in clients. Which one are you most curious about?</p><button class="b pl">Play</button></div>
-<div class="bar"><button class="b go" id="all">Play all</button><button class="b" id="prev">Back</button><button class="b" id="next">Next</button><button class="b" id="copy">Copy my list</button><span id="st">Not playing</span></div>
+<div class="bar"><button class="b go" id="all">Play all</button><button class="b" id="pz">Pause</button><button class="b" id="stp">Stop</button><button class="b" id="prev">Back</button><button class="b" id="next">Next</button><button class="b" id="copy">Copy my list</button><span id="st">Not playing</span></div>
 <audio id="a" preload="none"></audio>
 <script>
 var cs=[].slice.call(document.querySelectorAll('.c')),a=document.getElementById('a'),cur=-1,auto=false,st=document.getElementById('st');
@@ -566,6 +566,10 @@ cs.forEach(function(c,i){c.querySelector('.pl').onclick=function(){auto=false;pl
 a.onended=function(){if(auto)play(cur+1)};
 a.onerror=function(){st.textContent='Clip '+(cur+1)+' did not load';if(auto)setTimeout(function(){play(cur+1)},800)};
 document.getElementById('all').onclick=function(){auto=true;play(cur<0?0:cur)};
+var pz=document.getElementById('pz');
+pz.onclick=function(){if(!a.src)return;if(a.paused){a.play().catch(function(){});pz.textContent='Pause';st.textContent='Playing '+(cur+1)+' of '+cs.length}else{a.pause();pz.textContent='Resume';st.textContent='Paused at '+(cur+1)+' of '+cs.length}};
+document.getElementById('stp').onclick=function(){auto=false;a.pause();a.removeAttribute('src');a.load();cs.forEach(function(c){c.classList.remove('on')});pz.textContent='Pause';st.textContent='Stopped'};
+a.onplay=function(){pz.textContent='Pause'};
 document.getElementById('next').onclick=function(){play(cur+1)};document.getElementById('prev').onclick=function(){play(cur-1)};
 document.getElementById('copy').onclick=function(){var l=Object.keys(redo).join(', ')||'none';var t=navigator.clipboard&&navigator.clipboard.writeText(l);if(t)t.then(function(){st.textContent='Copied: '+l},function(){st.textContent=l});else st.textContent=l};
 </script></body></html>
