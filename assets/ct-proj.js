@@ -55,7 +55,7 @@
   pages:['files','Pages online','Articles built from your claims, about 6 a claim plus a local article for each town you serve.',[INSP],'Every claim becomes a set of articles on your site. More claims, more pages.'],
   found:['search','Pages found','Pages Google has found. They show about 5 weeks after they are built, so this moves before views do. The delay is an estimate, because Google sets its own pace.',null,'Google needs time to find a new page. About 5 weeks. This number moves first, before the views do.'],
   shares:['share','Shares','Views that came through a link a homeowner shared. Real link views always count. The share numbers here are a reality-based hypothesis until real ones arrive.',[['sr','Homeowners who share',0,20,1,'%',100],['vps','Views a share',0,10,1,'',50]],'A homeowner shares their card. Anyone who opens that link counts as a view.']};
-  var KEYS=Object.keys(I),RESET=['i','close','k','towns','d','sc','vv','bk','sr','vps','lu','lv','pieces','shares','duty','w','tg'];
+  var KEYS=Object.keys(I),RESET=['i','close','k','towns','d','sc','vv','bk','sr','vps','lu','lv','pieces','shares','duty','w','tg','dw'];
   function html(extra){
     return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks.">'+
     '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span>Your next 52 weeks</span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="mode" aria-label="Show each week" aria-pressed="false">'+ic('bars')+'</button><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button></span></div>'+
@@ -75,7 +75,7 @@
   function ensureAct(){var p=window.ctToastAct;if(!p||p.__pz)return;var w=function(a){if(String(a).indexOf('pz:')===0){try{ACT(String(a).slice(3))}catch(e){}return}return p.apply(this,arguments)};w.__pz=1;window.ctToastAct=w}
   setInterval(ensureAct,1500);
   var ACT=function(){};
-  function toast(title,text,btns){var F=window.ctFoundToast;if(!F||!F.add)return;ensureAct();var id='PZ_'+(++seq);F.add(id,[title,text,null,0,btns||[],'/assets/esther-face.png','Esther']);F.open(id)}
+  function toast(title,text,btns,fields){var F=window.ctFoundToast;if(!F||!F.add)return;ensureAct();var id='PZ_'+(++seq);F.add(id,[title,text,null,0,btns||[],'/assets/esther-face.png','Esther',fields||null]);F.open(id)}
   function init(root){
     if(root.getAttribute('data-pi'))return;root.setAttribute('data-pi','1');
     var st=window.__ctProjSt;if(!st){st=window.__ctProjSt=Object.assign({r:D.close/100,p:'likely',cur:'convo',openC:true},D)}
@@ -104,7 +104,7 @@
       [1,13,26,39,52].forEach(function(j){s+='<text x="'+(X0+(j-.5)*bw).toFixed(1)+'" y="178" font-size="11" fill="#9AA6BA" text-anchor="middle">'+j+'</text>'});
       for(i=1;i<=WK;i++){var h=Math.max(0,(Y0-Y(a[i]))),x=X0+(i-1)*bw+bw*.15;s+='<rect x="'+x.toFixed(1)+'" y="'+(Y0-h).toFixed(1)+'" width="'+(bw*.7).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="1" fill="'+(i===w?'#27C93F':'rgba(39,201,63,.35)')+'"/>'}
       var px=X0+(w-.5)*bw,anch=px>X1-30?'end':px<X0+20?'start':'middle';s+='<text x="'+px.toFixed(1)+'" y="'+(Y(a[w])-6).toFixed(1)+'" font-size="13" font-weight="700" fill="#fff" text-anchor="'+anch+'">'+n1(a[w])+'</text>';return s}
-    function plan(){var per=st.sc/100*.8*.5*.4,g=st.tg||5,P=Math.ceil(g/per),dd=D.dw,sc=P*st.sc/100;return{g:g,P:P,dd:dd,pd:Math.ceil(P/dd),sc:Math.round(sc),vid:Math.round(sc*.8),bx:Math.round(sc*.4)}}
+    function plan(){var per=st.sc/100*.8*.5*.4,g=st.tg||5,P=Math.ceil(g/per),dd=st.dw||D.dw,sc=P*st.sc/100;return{g:g,P:P,dd:dd,pd:Math.ceil(P/dd),sc:Math.round(sc),vid:Math.round(sc*.8),bx:Math.round(sc*.4)}}
     function planToast(){var q=plan();toast('This week','To get '+q.g+' new conversation'+(q.g===1?'':'s')+' this week, put out about '+nf(q.P)+' pieces, '+nf(q.pd)+' a day for '+q.dd+' days. That uses a scan rate of '+st.sc+' in every 100, a reality-based hypothesis until your own scans measure it, so slide it to what you see on the street. Your website adds more on its own, but pages take about five weeks to be found, so this week is about what you hand out.',[['How it works','pz:how:scans']])}
     function weekToast(m,w){var cv=wkArr(m,'convo'),now=cv[w],nxt=m.U.convo[Math.min(w+4,WK)]-m.U.convo[w],p0=P();
       var on=wkArr(model(Object.assign({},p0,{pieces:1})),'convo')[w],t='Week '+w+': about '+wn(now)+' new conversation'+(Math.round(now)===1?'':'s')+'. The next four weeks: about '+wn(nxt)+'. The website brings these on its own. Pages you publish today take about five weeks to be found, so they are for next month. What moves this week is what you hand out and how fast you answer.';
@@ -147,6 +147,7 @@
     ACT=function(a){var p=a.split(':'),op=p[0],k=p[1];
       if(op==='how'){var L=I[k][3];toast(I[k][1]+', how it works',I[k][4],L?[['Take me there','pz:go:'+k]]:[])}
       else if(op==='go'){st.cur=k;st.openC=true;paint()}
+      else if(op==='ask'){if(k==='1')toast('This week','In a perfect world, how many new conversations would you like this week? Say one a day for five days: that is 5. Type it or tap plus and minus, and the screen behind me follows.',[['Next','pz:ask:2']],[{label:'Conversations this week',min:1,max:30,val:st.tg||5,unit:'conversations',on:function(v){st.tg=v;keep=true;paint();keep=false}}]);else if(k==='2')toast('This week','How many days this week will you put cards out? I divide the pieces over those days, so you know what to do each day.',[['Show me','pz:ask:3']],[{label:'Days putting cards out',min:1,max:7,val:st.dw||5,unit:'days',on:function(v){st.dw=v;keep=true;paint();keep=false}}])}
       else if(op==='tog'){st[k]=st[k]?0:1;if(st[k]){st.cur=TG[k][2];st.openC=true}paint()}
       else if(op==='pshow'){st.pseen=1;try{localStorage.setItem('ct_pcs_seen','1')}catch(e){}var x=document.createElement('i');x.setAttribute('data-go','doors');x.hidden=true;(document.querySelector('.app')||document.body).appendChild(x);x.click();x.remove();setTimeout(function(){var l=document.querySelector('[data-tk="lesson"]');if(l)l.click()},500)}};
     var TG={pieces:['Direct marketing pieces are on. Your projection now includes what your cards would bring, a reality-based hypothesis until your own scans arrive. Real scans always count.','Direct marketing pieces are off. Your projection leaves out what your cards would bring, and the number is your claims and your pages alone. Real scans always count.','scans'],
@@ -169,7 +170,7 @@
       if(key.indexOf('t:')===0){swToast(key.slice(2));return}
       if(key==='g-'||key==='g+'){st.tg=Math.min(30,Math.max(1,(st.tg||5)+(key==='g+'?1:-1)));keep=true;paint();keep=false;return}
       if(key.indexOf('fc:')===0){var q=plan(),c=key.slice(3),T={pieces:nf(q.P)+' pieces this week, about '+nf(q.pd)+' a day for '+q.dd+' days. That is how many it takes to reach your goal at today\'s rates.',scans:'About '+nf(q.sc)+' people scan. That is '+st.sc+' in every 100, a reality-based hypothesis until your own scans measure it. Slide the scan rate to what you see.',video:'About '+nf(q.vid)+' watch your video: 8 in every 10 who scan.',box:'About '+nf(q.bx)+' choose the box that fits: half of those who watch.',convo:q.g+' start a conversation with you: 4 in every 10 who chose a box. Each one is an introduction waiting for you.'};if(soundOn())toast(c==='convo'?'Conversations':c.charAt(0).toUpperCase()+c.slice(1),T[c]);return}
-      if(key==='mode'){st.mode=st.mode?0:1;paint();if(soundOn())toast(st.mode?'This week':'Your year',st.mode?'This is one week. Choose how many conversations you want and I show how many pieces to put out, and how many scans, videos and boxes that takes. Tap the bars icon again to go back to the year.':'Back to your next 52 weeks.');return}
+      if(key==='mode'){st.mode=st.mode?0:1;paint();if(st.mode){ACT('ask:1');return}if(soundOn())toast(st.mode?'This week':'Your year',st.mode?'This is one week. Choose how many conversations you want and I show how many pieces to put out, and how many scans, videos and boxes that takes. Tap the bars icon again to go back to the year.':'Back to your next 52 weeks.');return}
       if(key==='hd'){if(st.mode){if(soundOn())planToast();return}if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
       if(key.indexOf('ic:')===0){var x=key.slice(3);if(st.cur===x){st.cur='convo';st.openC=false}else{st.cur=x;st.openC=false}paint();if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
     };
