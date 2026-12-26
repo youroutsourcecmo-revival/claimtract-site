@@ -710,9 +710,9 @@
   function hookBook() {
     var vb = C.V && C.V.book; if (!vb || vb.__lap) return;
     var w = function () {
-      var h = vb.apply(this, arguments), re = /(<p class="lb"[^>]*>Coming up<\/p>)(<div class="card">)/;
+      var h = vb.apply(this, arguments), re = /(<!--cu-->)(<div class="card">)/;
       if (!re.test(h)) return h;
-      var top = form ? formHtml() : (real() ? '' : '<button class="ghost lapnew" data-lapnew>+ New appointment</button>');
+      var top = form ? formHtml() : (real() ? '' : '<button type="button" class="lapnew" data-lapnew aria-label="New appointment" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:0 0 4px;border:0;background:none;color:#F2A600;cursor:pointer"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>');
       return h.replace(re, function (m, p1, p2) { return top + p1 + p2 + rowsHtml(); });
     };
     w.__lap = 1; C.V.book = w;

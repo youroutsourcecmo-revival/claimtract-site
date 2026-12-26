@@ -135,7 +135,7 @@
       var mx = Math.max(cnt('mc'), cnt('wb'), cnt('s1'), cnt('s2'), cnt('s3'), 1);
       var rows = SRCKEY.map(function (k) { return '<div class="dtb"><span>' + LABEL[k] + '</span><i><em data-arrw="' + k + '" style="width:' + Math.round(cnt(k) / mx * 100) + '%"></em></i><b data-arrk="' + k + '">' + cnt(k) + '</b></div>'; }).join('');
       var bt = Object.keys(st.batch).map(function (b) { return b + ' ' + st.batch[b]; }).join(' · ');
-      return '<p class="lb">Last 30 days</p><div class="card" data-mcx="30" role="button" tabindex="0" aria-label="Last 30 days. Tap to see what this shows" style="padding:12px;cursor:pointer">' + rows + (bt ? '<small class="dtm">New today by piece: ' + bt + '</small>' : '') + '<small class="dtm">Every Share 1 shows who passed it on, so you see who earned the conversation.</small></div>';
+      return '<div class="card" data-mcx="30" role="button" tabindex="0" aria-label="Last 30 days. Tap to see what this shows" style="padding:12px;cursor:pointer;margin-top:8px">' + rows + (bt ? '<small class="dtm">New today by piece: ' + bt + '</small>' : '') + '</div>';
     }
   };
 
