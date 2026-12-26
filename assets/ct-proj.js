@@ -35,7 +35,7 @@
   /* the one model. p = settings. Returns running totals by week (index 0..52) and the weekly rates. */
   function model(p){var b=p.i*(p.close/100)*p.k/WM,R=[.1,.35,.65],bke=p.duty?((100-p.lu)*p.bk+p.lu*p.lv)/100:p.bk,T={views:0,sv:0,scans:0,video:0,box:0,convo:0,booked:0,claims:0},pc=0,o={U:{views:[0],scans:[0],video:[0],box:[0],convo:[0],booked:[0],claims:[0]},wv:[0],wsc:[0],wcv:[0],wvi:[0],wsv:[0],wvw:[0],b:b};
     ['views','scans','video','box','convo','booked','claims','pages','found','shares'].forEach(function(k){o[k]=[0]});
-    for(var w=1;w<=WK;w++){var f=w>5?6*b*(w-5)+p.towns:0,v=1.2*f,sv=p.shares?(p.sr/100)*p.vps*pc:0,pcs=p.pieces?(p.act&&p.act[w]!=null?p.act[w]:p.d*p.dw*(w<=3?R[w-1]:1)):0,sc=pcs*p.sc/100,vid=p.vv/100*(v+sv)+.8*sc,bx=.5*vid,cv=.4*bx,bk=bke/100*cv,vi=.8*bk,cl=(p.close/100)*p.k*vi;
+    for(var w=1;w<=WK;w++){var f=w>5?6*b*(w-5)+p.towns:0,v=1.2*f*(p.cal&&w>(p.lastR||0)?p.cal:1),sv=p.shares?(p.sr/100)*p.vps*pc:0,pcs=p.pieces?(p.act&&p.act[w]!=null?p.act[w]:p.d*p.dw*(w<=3?R[w-1]:1)):0,sc=pcs*p.sc/100,vid=p.vv/100*(v+sv)+.8*sc,bx=.5*vid,cv=(p.rl&&p.rl[w]!=null?p.rl[w]:.4*bx),bk=bke/100*cv,vi=.8*bk,cl=(p.close/100)*p.k*vi;
       T.views+=v+sv;T.sv+=sv;T.scans+=sc;T.video+=vid;T.box+=bx;T.convo+=cv;T.booked+=bk;T.claims+=cl;pc=cv;
       for(var uk in o.U)o.U[uk].push(T[uk]);
       o.wv.push(v+sv);o.wsc.push(sc);o.wcv.push(cv);o.wvi.push(vi);o.wsv.push(sv);o.wvw.push(p.vv/100*v*.5*.4);
@@ -81,7 +81,11 @@
     var st=window.__ctProjSt;if(!st){st=window.__ctProjSt=Object.assign({r:D.close/100,p:'likely',cur:'convo',openC:true},D)}
     if(st.close==null)st.close=Math.round((st.r||D.close/100)*100);
     var $=function(k){return root.querySelector('[data-pz="'+k+'"]')},keep=false;
-    function P(){var p=Object.assign({},st);p.close=st.close;p.act=histAct().act;return p}
+    function P(){var p=Object.assign({},st),h=histAct(),w,sp=0,sr=0,m0;p.close=st.close;p.act=h.act;CAL={cal:1,n:h.nreal,proj:null,real:h.real};
+      if(h.real&&h.nreal>=4){m0=wkArr(model(p),'convo');CAL.proj=m0;for(w=1;w<h.real.length;w++)if(h.real[w]!=null){sr+=h.real[w];sp+=m0[w]}
+        if(sp>0){CAL.cal=Math.max(.5,Math.min(2,sr/sp));p.rl=h.real;p.cal=CAL.cal;p.lastR=h.lastR}}
+      return p}
+    var CAL;
     function base(){return Object.assign({},D,{pieces:st.pieces,shares:st.shares,duty:st.duty,w:st.w})}
     function isOff(k){return(k==='scans'&&!st.pieces)||(k==='shares'&&!st.shares)}
     function changed(){var live=['i','close','k','towns','bk','vv'];if(st.pieces)live.push('d','sc');if(st.shares)live.push('sr','vps');if(st.duty)live.push('lu','lv');return live.some(function(k){return st[k]!==D[k]})||st.pieces!==D.pieces||st.shares!==D.shares||st.duty!==D.duty||st.cur!=='convo'||!!st.mode}
@@ -121,8 +125,12 @@
       return s}
     function plan(){var per=st.sc/100*.8*.5*.4,g=st.tg||5,P0=Math.ceil(g/per),cap=st.cap||100,onN=Math.max(1,(st.days||D.days).reduce(function(a,b){return a+(b?1:0)},0)),dd=onN,over=Math.ceil(P0/onN)>cap,pd=over?cap:Math.ceil(P0/onN),P=over?pd*dd:P0,conv=over?Math.floor(P*per*10)/10:g,sc=P*st.sc/100;return{g:g,P0:P0,P:P,dd:dd,pd:pd,cap:cap,over:over,conv:conv,sc:Math.round(sc),vid:Math.round(sc*.8),bx:Math.round(sc*.4)}}
     function planToast(){var q=plan();toast('This week',(q.over?'At '+nf(q.cap)+' cards a day, your '+q.dd+' days brings about '+n1(q.conv)+' new conversations, short of your '+q.g+'. ':'To get '+q.g+' new conversation'+(q.g===1?'':'s')+' this week, put out '+nf(q.P)+' cards, '+nf(q.pd)+' a day for '+q.dd+' days. ')+'That uses a scan rate of '+st.sc+' in every 100, a reality-based hypothesis that your own scans will replace as they come in. Tap a day under the chart to turn it on or off. Saturday and Sunday start off. Your website adds more on its own, but pages take about five weeks to be found, so this week is about what you hand out.',[])}
+    function vidOpen(){var d=document,o=d.createElement('div');o.setAttribute('style','position:fixed;inset:0;z-index:99999;background:rgba(8,9,12,.88);display:flex;align-items:center;justify-content:center;padding:14px');
+      o.innerHTML='<div style="width:min(420px,100%);background:#111318;border-radius:18px;padding:12px;position:relative"><button type="button" aria-label="Close video" style="position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(35,38,45,.92);color:#fff;font-size:22px;cursor:pointer;z-index:2">\u00d7</button><video src="/assets/toon/owed-live.mp4" poster="/assets/toon/owed-live-poster.jpg" controls playsinline autoplay style="width:100%;border-radius:12px;display:block"></video><div style="color:#F4F4F5;font-size:15px;line-height:1.4;margin:10px 4px 2px">This is what a homeowner sees after scanning your card.</div></div>';
+      function x(){var v=o.querySelector('video');try{v.pause()}catch(e){}o.remove()}
+      o.querySelector('button').onclick=x;o.addEventListener('click',function(e){if(e.target===o)x()});d.body.appendChild(o)}
     function weekToast(m,w){var cv=wkArr(m,'convo'),now=cv[w],nxt=m.U.convo[Math.min(w+4,WK)]-m.U.convo[w],p0=P();
-      var on=wkArr(model(Object.assign({},p0,{pieces:1})),'convo')[w],t='Week '+w+': about '+wn(now)+' new conversation'+(Math.round(now)===1?'':'s')+'. The next four weeks: about '+wn(nxt)+'. The website brings these on its own. Pages you publish today take about five weeks to be found, so they are for next month. What moves this week is what you hand out and how fast you answer.';var ha=histAct();if(ha.act&&ha.act[w]!=null){t+=ha.com[w]>0?' You committed to '+nf(ha.com[w])+' cards. Counted: '+nf(ha.act[w])+'.':(ha.act[w]>0?' Counted: '+nf(ha.act[w])+' cards.':' No cards went out this week.')}
+      var on=wkArr(model(Object.assign({},p0,{pieces:1})),'convo')[w],t='Week '+w+': about '+wn(now)+' new conversation'+(Math.round(now)===1?'':'s')+'. The next four weeks: about '+wn(nxt)+'. The website brings these on its own. Pages you publish today take about five weeks to be found, so they are for next month. What moves this week is what you hand out and how fast you answer.';if(CAL&&CAL.n>=4&&Math.abs(CAL.cal-1)>=.05)t+=' Your real conversations so far, divided by what we projected for the same weeks, is '+n1(CAL.cal)+'. Every week ahead moves by that much. It starts after four weeks of real data and stays between half and double.';var ha=histAct();if(ha.act&&ha.act[w]!=null){t+=ha.com[w]>0?' You committed to '+nf(ha.com[w])+' cards. Counted: '+nf(ha.act[w])+'.':(ha.act[w]>0?' Counted: '+nf(ha.act[w])+' cards.':' No cards went out this week.')}
       if(!st.pieces){var y=on-now;if(y>=.5)t+=' Direct marketing pieces would add about '+wn(y)+' this week. Tap the cards icon to see it on the chart.'}
       else{var more=wkArr(model(Object.assign({},p0,{pieces:1,d:p0.d+50})),'convo')[w]-now;t+=' Your pieces are adding part of this week. Fifty more a day would add about '+wn(more)+' more.'}
       if(!st.shares){var z=wkArr(model(Object.assign({},p0,{shares:1})),'convo')[w]-now;if(z>=.5)t+=' Shares would add about '+wn(z)+' once people pass your cards on.'}
@@ -141,7 +149,7 @@
       var mb=root.querySelector('[data-pz="mode"]');mb.className='ctpj-ib'+(st.mode?' on':'');mb.setAttribute('aria-pressed',st.mode?'true':'false');
       root.querySelector('[data-pz="reset"]').className='ctpj-ib'+(changed()?' on':'');
       var WKM=!!st.mode,pl=plan();$('bn').textContent=WKM?nf(pl.P):nf(m[k][w]);$('bl').textContent=WKM?'cards to put out this week':(k==='convo'?(m[k][w]===1?'new conversation':'new conversations'):k==='views'?'estimated views':I[k][1].toLowerCase())+' by week '+w;
-      $('bs').textContent=WKM?(function(){var A=actual(pl);if(!A.days)return nf(pl.pd)+' a day, '+pl.dd+' day'+(pl.dd===1?'':'s');var rest=Math.max(0,A.n-A.days),proj=(A.tot+rest*A.pd)*A.per;return (A.today&&A.today.cards!=null?'Today: '+nf(A.today.cards)+' cards out, '+nf(A.today.conv||0)+' conversation'+((A.today.conv||0)===1?'':'s')+' so far. ':'')+nf(A.tot)+' of '+nf(A.P)+' cards logged, '+nf(A.rtot||0)+' conversations came in. On pace for '+n1(proj)+'.'})():(isOff(k)?'Off. Not counted until you turn it on.':(k==='convo'&&w>0?'Week '+w+' on its own: '+(wkArr(m,'convo')[w]<.5?'under 1 new conversation.':'about '+wn(wkArr(m,'convo')[w])+' new conversation'+(Math.round(wkArr(m,'convo')[w])===1?'':'s')+'.'):''));
+      $('bs').textContent=WKM?(function(){var A=actual(pl);if(!A.days)return nf(pl.pd)+' a day, '+pl.dd+' day'+(pl.dd===1?'':'s');var rest=Math.max(0,A.n-A.days),proj=(A.tot+rest*A.pd)*A.per;return (A.today&&A.today.cards!=null?'Today: '+nf(A.today.cards)+' cards out, '+nf(A.today.conv||0)+' conversation'+((A.today.conv||0)===1?'':'s')+' so far. ':'')+nf(A.tot)+' of '+nf(A.P)+' cards logged, '+nf(A.rtot||0)+' conversations came in. On pace for '+n1(proj)+'.'})():(isOff(k)?'Off. Not counted until you turn it on.':(k==='convo'&&w>0?(function(){var rr=CAL&&CAL.real?CAL.real[w]:null,pj=CAL&&CAL.proj&&rr!=null?CAL.proj[w]:wkArr(m,'convo')[w],t0=rr!=null?'Week '+w+': projected '+(pj<.5?'under 1':wn(pj))+', actual '+rr+'.':'Week '+w+' on its own: '+(pj<.5?'under 1 new conversation.':'about '+wn(pj)+' new conversation'+(Math.round(pj)===1?'':'s')+'.');if(CAL&&CAL.n>=4)t0+=Math.abs(CAL.cal-1)<.05?' Running about as projected.':' Running at '+n1(CAL.cal)+' times your projection. The weeks ahead move with it.';return t0})():''));
       $('wl').textContent=WKM?'':'Week '+w+(m[k][WK]!==bs[k][WK]?' \u00b7 dashed grey is your starting hypothesis':'');
       var f=(w-1)/(WK-1);$('kn').style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';$('fill').style.width=(f*100).toFixed(1)+'%';$('rng').value=w;
       $('svg').innerHTML=WKM?chartPlan(pl):chart(m[k],bs[k],w);$('svg').style.display='';$('pl').style.display=WKM?'':'none';$('wks').style.display=WKM?'none':'';$('wl').style.display=WKM?'none':'';
@@ -162,11 +170,13 @@
     var PK='ct_wkplan';function pget(){try{return JSON.parse(localStorage.getItem(PK)||'null')}catch(e){return null}}function pput(o){try{localStorage.setItem(PK,JSON.stringify(o))}catch(e){}}
     function sun(d){return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay()))}
     function hget(){try{return JSON.parse(localStorage.getItem('ct_wkhist')||'{}')}catch(e){return{}}}function hput(o){try{localStorage.setItem('ct_wkhist',JSON.stringify(o))}catch(e){}}
-    function histAct(){var H=hget(),p=pget(),ks,i,out={act:null,com:[null],did:[null]};
+    function histAct(){var H=hget(),p=pget(),ks,i,out={act:null,com:[null],did:[null],real:[null],nreal:0,lastR:0};
       if(p&&p.days&&p.days.length)H[sun(new Date(p.days[0]+'T12:00:00'))]=p;
       ks=Object.keys(H).sort();if(!ks.length)return out;
-      var f=new Date(ks[0]+'T12:00:00'),now=new Date(),ti=iso(now),n=Math.round((new Date(sun(now)+'T12:00:00')-f)/6048e5),act=[null];
-      for(i=0;i<=n&&i<WK;i++){var d=new Date(f.getFullYear(),f.getMonth(),f.getDate()+7*i),e=H[iso(d)],v=0;
+      var f=new Date(ks[0]+'T12:00:00'),now=new Date(),ti=iso(now),n=Math.round((new Date(sun(now)+'T12:00:00')-f)/6048e5),act=[null],per=st.sc/100*.8*.5*.4;
+      for(i=0;i<=n&&i<WK;i++){var d=new Date(f.getFullYear(),f.getMonth(),f.getDate()+7*i),e=H[iso(d)],v=0,rw=null,j;
+        for(j=0;j<7;j++){var dd=iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+j));if(dd>ti)continue;var cr=realDay(dd,e&&e.log?e.log[dd]:null,per);if(cr!=null)rw=(rw||0)+cr}
+        out.real.push(rw);if(rw!=null){out.nreal++;out.lastR=i+1}
         if(!e||!e.days){act.push(i===n?null:0);out.com.push(0);out.did.push(0);continue}
         e.days.forEach(function(dy){var l=e.log&&e.log[dy];if(l!=null)v+=l;else if(dy>=ti)v+=e.pd});
         act.push(v);out.com.push(e.P);out.did.push(v)}
@@ -180,7 +190,7 @@
         if(h>=p.wake&&h<p.eve&&!fl('m'+t)){fs('m'+t);toast('Good morning','Today you put out '+nf(p.pd)+' cards. You committed to this, and this week\'s '+p.g+' referrals come from days like this one. Go.',[['How it works','pz:how:scans']])}}}
     if(!window.__pzNudged){window.__pzNudged=1;setTimeout(nudge,1500)}
     ACT=function(a){var p=a.split(':'),op=p[0],k=p[1];
-      if(op==='how'){var L=I[k][3];toast(I[k][1]+', how it works',I[k][4],L&&!st.mode?[['Take me there','pz:go:'+k]]:[])}
+      if(op==='how'){if(k==='scans'||k==='video'){vidOpen();return}var L=I[k][3];toast(I[k][1]+', how it works',I[k][4],L&&!st.mode?[['Take me there','pz:go:'+k]]:[])}
       else if(op==='go'){st.cur=k;st.openC=true;paint()}
       else if(op==='ask'){if(k==='1')toast('This week','In a perfect world, how many new referrals would you like this week? Each one is a conversation with someone you could not have reached on your own, and a chance at an inspection, the same way a roofer hands you a lead. Say one a day for five days: that is 5. Type it or tap plus and minus, and the chart behind me follows.',[['Next','pz:ask:2']],[{label:'Referrals this week',min:1,max:30,val:st.tg||5,unit:'a week',on:function(v){st.tg=v;keep=true;paint();keep=false}}]);
         else if(k==='2')toast('This week','Now the harder question. What is the most cards you will really put out in one day? A pad is 50. Be honest. You build your own week: tap the days under the chart to turn them on or off, and I spread the cards over the days you choose. If a day would pass your number, I tell you. Every night I ask for the true count.',[['Next','pz:ask:3']],[{label:'Most cards in a day',min:10,max:1000,step:10,val:st.cap||100,unit:'a day',on:function(v){st.cap=v;keep=true;paint();keep=false}}]);
