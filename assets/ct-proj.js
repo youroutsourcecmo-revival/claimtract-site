@@ -35,7 +35,7 @@
   /* the one model. p = settings. Returns running totals by week (index 0..52) and the weekly rates. */
   function model(p){var b=p.i*(p.close/100)*p.k/WM,R=[.1,.35,.65],bke=p.duty?((100-p.lu)*p.bk+p.lu*p.lv)/100:p.bk,T={views:0,sv:0,scans:0,video:0,box:0,convo:0,booked:0,claims:0},pc=0,o={U:{views:[0],scans:[0],video:[0],box:[0],convo:[0],booked:[0],claims:[0]},wv:[0],wsc:[0],wcv:[0],wvi:[0],wsv:[0],wvw:[0],b:b};
     ['views','scans','video','box','convo','booked','claims','pages','found','shares'].forEach(function(k){o[k]=[0]});
-    for(var w=1;w<=WK;w++){var f=w>5?6*b*(w-5)+p.towns:0,v=1.2*f,sv=p.shares?(p.sr/100)*p.vps*pc:0,pcs=p.pieces?p.d*p.dw*(w<=3?R[w-1]:1):0,sc=pcs*p.sc/100,vid=p.vv/100*(v+sv)+.8*sc,bx=.5*vid,cv=.4*bx,bk=bke/100*cv,vi=.8*bk,cl=(p.close/100)*p.k*vi;
+    for(var w=1;w<=WK;w++){var f=w>5?6*b*(w-5)+p.towns:0,v=1.2*f,sv=p.shares?(p.sr/100)*p.vps*pc:0,pcs=p.pieces?(p.act&&p.act[w]!=null?p.act[w]:p.d*p.dw*(w<=3?R[w-1]:1)):0,sc=pcs*p.sc/100,vid=p.vv/100*(v+sv)+.8*sc,bx=.5*vid,cv=.4*bx,bk=bke/100*cv,vi=.8*bk,cl=(p.close/100)*p.k*vi;
       T.views+=v+sv;T.sv+=sv;T.scans+=sc;T.video+=vid;T.box+=bx;T.convo+=cv;T.booked+=bk;T.claims+=cl;pc=cv;
       for(var uk in o.U)o.U[uk].push(T[uk]);
       o.wv.push(v+sv);o.wsc.push(sc);o.wcv.push(cv);o.wvi.push(vi);o.wsv.push(sv);o.wvw.push(p.vv/100*v*.5*.4);
@@ -81,7 +81,7 @@
     var st=window.__ctProjSt;if(!st){st=window.__ctProjSt=Object.assign({r:D.close/100,p:'likely',cur:'convo',openC:true},D)}
     if(st.close==null)st.close=Math.round((st.r||D.close/100)*100);
     var $=function(k){return root.querySelector('[data-pz="'+k+'"]')},keep=false;
-    function P(){var p=Object.assign({},st);p.close=st.close;return p}
+    function P(){var p=Object.assign({},st);p.close=st.close;p.act=histAct().act;return p}
     function base(){return Object.assign({},D,{pieces:st.pieces,shares:st.shares,duty:st.duty,w:st.w})}
     function isOff(k){return(k==='scans'&&!st.pieces)||(k==='shares'&&!st.shares)}
     function changed(){var live=['i','close','k','towns','bk','vv'];if(st.pieces)live.push('d','sc');if(st.shares)live.push('sr','vps');if(st.duty)live.push('lu','lv');return live.some(function(k){return st[k]!==D[k]})||st.pieces!==D.pieces||st.shares!==D.shares||st.duty!==D.duty||st.cur!=='convo'||!!st.mode}
@@ -122,7 +122,7 @@
     function plan(){var per=st.sc/100*.8*.5*.4,g=st.tg||5,P0=Math.ceil(g/per),cap=st.cap||100,onN=Math.max(1,(st.days||D.days).reduce(function(a,b){return a+(b?1:0)},0)),dd=onN,over=Math.ceil(P0/onN)>cap,pd=over?cap:Math.ceil(P0/onN),P=over?pd*dd:P0,conv=over?Math.floor(P*per*10)/10:g,sc=P*st.sc/100;return{g:g,P0:P0,P:P,dd:dd,pd:pd,cap:cap,over:over,conv:conv,sc:Math.round(sc),vid:Math.round(sc*.8),bx:Math.round(sc*.4)}}
     function planToast(){var q=plan();toast('This week',(q.over?'At '+nf(q.cap)+' cards a day, your '+q.dd+' days brings about '+n1(q.conv)+' new conversations, short of your '+q.g+'. ':'To get '+q.g+' new conversation'+(q.g===1?'':'s')+' this week, put out '+nf(q.P)+' cards, '+nf(q.pd)+' a day for '+q.dd+' days. ')+'That uses a scan rate of '+st.sc+' in every 100, a reality-based hypothesis that your own scans will replace as they come in. Tap a day under the chart to turn it on or off. Saturday and Sunday start off. Your website adds more on its own, but pages take about five weeks to be found, so this week is about what you hand out.',[])}
     function weekToast(m,w){var cv=wkArr(m,'convo'),now=cv[w],nxt=m.U.convo[Math.min(w+4,WK)]-m.U.convo[w],p0=P();
-      var on=wkArr(model(Object.assign({},p0,{pieces:1})),'convo')[w],t='Week '+w+': about '+wn(now)+' new conversation'+(Math.round(now)===1?'':'s')+'. The next four weeks: about '+wn(nxt)+'. The website brings these on its own. Pages you publish today take about five weeks to be found, so they are for next month. What moves this week is what you hand out and how fast you answer.';
+      var on=wkArr(model(Object.assign({},p0,{pieces:1})),'convo')[w],t='Week '+w+': about '+wn(now)+' new conversation'+(Math.round(now)===1?'':'s')+'. The next four weeks: about '+wn(nxt)+'. The website brings these on its own. Pages you publish today take about five weeks to be found, so they are for next month. What moves this week is what you hand out and how fast you answer.';var ha=histAct();if(ha.act&&ha.act[w]!=null){t+=ha.com[w]>0?' You committed to '+nf(ha.com[w])+' cards. Counted: '+nf(ha.act[w])+'.':(ha.act[w]>0?' Counted: '+nf(ha.act[w])+' cards.':' No cards went out this week.')}
       if(!st.pieces){var y=on-now;if(y>=.5)t+=' Direct marketing pieces would add about '+wn(y)+' this week. Tap the cards icon to see it on the chart.'}
       else{var more=wkArr(model(Object.assign({},p0,{pieces:1,d:p0.d+50})),'convo')[w]-now;t+=' Your pieces are adding part of this week. Fifty more a day would add about '+wn(more)+' more.'}
       if(!st.shares){var z=wkArr(model(Object.assign({},p0,{shares:1})),'convo')[w]-now;if(z>=.5)t+=' Shares would add about '+wn(z)+' once people pass your cards on.'}
@@ -160,6 +160,17 @@
       tiles(m,w)}
     function lever(k,v){v=parseFloat(v);if(isNaN(v))return;var sp=null;KEYS.forEach(function(x){(I[x][3]||[]).concat([['lu','',0,100,10,'%',100],['lv','',5,40,1,'%',100]]).forEach(function(s){if(s[0]===k)sp=s})});if(!sp)return;st[k]=Math.min(Math.max(v,sp[2]),sp[6])}
     var PK='ct_wkplan';function pget(){try{return JSON.parse(localStorage.getItem(PK)||'null')}catch(e){return null}}function pput(o){try{localStorage.setItem(PK,JSON.stringify(o))}catch(e){}}
+    function sun(d){return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay()))}
+    function hget(){try{return JSON.parse(localStorage.getItem('ct_wkhist')||'{}')}catch(e){return{}}}function hput(o){try{localStorage.setItem('ct_wkhist',JSON.stringify(o))}catch(e){}}
+    function histAct(){var H=hget(),p=pget(),ks,i,out={act:null,com:[null],did:[null]};
+      if(p&&p.days&&p.days.length)H[sun(new Date(p.days[0]+'T12:00:00'))]=p;
+      ks=Object.keys(H).sort();if(!ks.length)return out;
+      var f=new Date(ks[0]+'T12:00:00'),now=new Date(),ti=iso(now),n=Math.round((new Date(sun(now)+'T12:00:00')-f)/6048e5),act=[null];
+      for(i=0;i<=n&&i<WK;i++){var d=new Date(f.getFullYear(),f.getMonth(),f.getDate()+7*i),e=H[iso(d)],v=0;
+        if(!e||!e.days){act.push(i===n?null:0);out.com.push(0);out.did.push(0);continue}
+        e.days.forEach(function(dy){var l=e.log&&e.log[dy];if(l!=null)v+=l;else if(dy>=ti)v+=e.pd});
+        act.push(v);out.com.push(e.P);out.did.push(v)}
+      out.act=act;return out}
     function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
     function fl(k){try{return localStorage.getItem('ct_wkf_'+k)==='1'}catch(e){return false}}function fs(k){try{localStorage.setItem('ct_wkf_'+k,'1')}catch(e){}}
     function askLog(date,label){var p=pget();if(!p)return;toast('Keeping it honest',label+': how many cards did you really put out? You committed to '+nf(p.pd)+'. Tell me the true number, even when it is low. It is what makes your plan and your scan rate real.',[['Done','pz:logdone:'+date]],[{label:'Cards put out',min:0,max:3000,val:p.log[date]!=null?p.log[date]:0,unit:'cards',on:function(v){var q=pget();if(q){q.log[date]=v;pput(q)}}}])}
@@ -175,6 +186,7 @@
         else if(k==='2')toast('This week','Now the harder question. What is the most cards you will really put out in one day? A pad is 50. Be honest. You build your own week: tap the days under the chart to turn them on or off, and I spread the cards over the days you choose. If a day would pass your number, I tell you. Every night I ask for the true count.',[['Next','pz:ask:3']],[{label:'Most cards in a day',min:10,max:1000,step:10,val:st.cap||100,unit:'a day',on:function(v){st.cap=v;keep=true;paint();keep=false}}]);
         else if(k==='3'){var q=plan();toast('This week',(q.over?'To reach '+q.g+' new referrals takes '+nf(q.P0)+' cards, more than your '+q.dd+' days at '+nf(q.cap)+' a day. That pace brings about '+n1(q.conv)+'. Raise your pace, or lower your goal, and I will rebuild the plan. ':'To reach '+q.g+' new referrals you put out '+nf(q.P)+' cards this week, '+nf(q.pd)+' a day for '+q.dd+' days. Every one is a conversation you made yourself, with no roofer or plumber handing it to you. ')+'This uses a scan rate of '+st.sc+' in every 100, a reality-based hypothesis your own scans will replace. Would you rather wait for someone else\'s phone to ring, or put your own cards out '+nf(q.pd)+' a day? Are you willing to commit to this schedule, or is there anything you would like to change?',[["I\'m in",'pz:pcommit'],['Change it','pz:ask:1']],[{label:'Wake me at',show:1,min:4,max:11,val:st.wake||7,unit:'a.m.',on:function(v){st.wake=v}},{label:'Check in with me at',show:1,min:3,max:11,val:(st.eve||18)-12,unit:'p.m.',on:function(v){st.eve=v+12}}])}}
       else if(op==='pcommit'){var q=plan(),now=new Date(),wk=st.wake||7,ev=st.eve||18,d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(now.getHours()>=ev?1:0)),days=[],g=0;while(days.length<q.dd&&g++<30){var dw=d.getDay();if((st.days||D.days)[dw])days.push(iso(d));d.setDate(d.getDate()+1)}
+        var old=pget();if(old&&old.days&&old.days.length){var HH=hget();HH[sun(new Date(old.days[0]+'T12:00:00'))]=old;hput(HH)}
         pput({P:q.P,pd:q.pd,g:q.g,days:days,wake:wk,eve:ev,log:{}});toast('You are in','Committed: '+nf(q.pd)+' cards a day on '+days.length+' days. I will send you a notification at '+wk+' a.m. each morning, and another at '+(ev-12)+' p.m. to hear how many you really put out. Tell me the true number, even when it is low.',[['How it works','pz:how:scans']])}
       else if(op==='logdone'){var pl2=pget();if(!pl2)return;if(pl2.log[k]==null){pl2.log[k]=0;pput(pl2)}var tot=0,dk;for(dk in pl2.log)tot+=pl2.log[dk];var v2=pl2.log[k];try{keep=true;paint();keep=false}catch(e){}toast('Logged',v2>=pl2.pd?'Logged '+nf(v2)+'. That is the plan. '+nf(tot)+' of '+nf(pl2.P)+' for the week.':'Logged '+nf(v2)+' of '+nf(pl2.pd)+'. '+nf(tot)+' of '+nf(pl2.P)+' for the week so far. Tomorrow is a new day.',[['How it works','pz:how:scans']])}
       else if(op==='tog'){st[k]=st[k]?0:1;if(st[k]){st.cur=TG[k][2];st.openC=true}paint()}
