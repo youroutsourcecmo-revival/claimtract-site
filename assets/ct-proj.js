@@ -14,7 +14,7 @@
   '.ctpj-hd{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:15px;font-weight:800}.ctpj-hl,.ctpj-hr{display:flex;align-items:center;gap:2px}'+
   '.ctpj-ib{width:44px;height:44px;background:none;border:0;font-size:24px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:#6b778f}.ctpj-ib.on{color:#F2A600}.ctpj-back{display:none;color:#F2A600;margin-left:-12px}'+
   '.ctpj-bd{font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;border:1px solid #F2A600;color:#F2A600}'+
-  '.ctpj-bn{font-size:34px;font-weight:800;line-height:1.1}.ctpj-sb{font-size:13px;color:#B9C4D6}'+
+  '.ctpj-bn{font-size:34px;font-weight:800;line-height:1.1;color:#7CE04A}.ctpj-hd2{cursor:pointer;display:block;width:100%;background:none;border:0;padding:4px 0;text-align:left;color:#7CE04A;font:inherit;min-height:44px}.ctpj-bl{font-size:20px;font-weight:800;color:#7CE04A}.ctpj-sb{font-size:13px;color:#B9C4D6}'+
   '.ctpj-ch{display:block;width:100%;height:auto;margin-top:4px}'+
   '.ctpj-wk{display:flex;align-items:center;gap:8px;margin:6px 0 2px}.ctpj-wk button{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.08);border:0;color:#F2A600;font-size:22px;cursor:pointer;padding:0}'+
   '.ctpj-sl{position:relative;flex:1;height:44px}.ctpj-sl input{position:absolute;inset:0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer;z-index:2}'+
@@ -48,7 +48,7 @@
   scans:['qrcode','Scans','This is how many homeowners scan your direct marketing piece. We start at 10 in every 100, a reality-based hypothesis. Slide it up or down and watch your line move. The app counts real scans automatically, and those always count.',[['sc','Scan rate',1,20,1,'%',100],['d','Pieces a day',0,300,10,'',1000]],'You place a piece at a door. The homeowner scans the code and lands on your video. Pieces a day, times 5 days, times the scan rate.'],
   video:['movie','Videos watched','Homeowners who watched your video after a view or a scan. We start at 25 in every 100 views. '+A,[['vv','Views who watch',10,40,1,'%',100]],'A visitor lands on your page and a short video plays. This counts the ones who watch it.'],
   box:['checkbox','Box chosen','Homeowners who picked the box that fits their situation. Fixed at half of those who watched, until your real weeks measure it.',null,'After the video, the homeowner picks the box that fits their situation. That choice starts the conversation.'],
-  convo:['messages','Conversations','A conversation is a moment ClaimTract created, where you can put your value in front of someone you could not have reached without it. Each one is a person who typed to your assistant, waiting for you. Fixed at 4 in every 10 who chose a box, until your real weeks measure it.',null,'A conversation is an introduction, like the ones a roofer hands an adjuster. Nothing is signed. A homeowner watched your video, chose the box that fits, and typed to your assistant, someone you could not have reached without ClaimTract. It shows up in your Front Desk like a message thread. What happens next is your own work.'],
+  convo:['messages','Conversations','This is a running total: each week adds to the last. People only ClaimTract could put in front of you. A conversation is a moment ClaimTract created, where you can put your value in front of someone you could not have reached without it. Each one is a person who typed to your assistant, waiting for you. Fixed at 4 in every 10 who chose a box, until your real weeks measure it.',null,'A conversation is an introduction, like the ones a roofer hands an adjuster. Nothing is signed. A homeowner watched your video, chose the box that fits, and typed to your assistant, someone you could not have reached without ClaimTract. It shows up in your Front Desk like a message thread. What happens next is your own work.'],
   booked:['calendar-check','Booked','This is how many conversations turn into an appointment. That part is your own work, so it sits after the count ClaimTract is responsible for. We start at 20 in every 100, 2 out of 5. '+A+' Slide it to see what a different rate would do to your claims.',[['bk','Conversations that book',5,40,1,'%',100]],'Photos sent, a time picked, an appointment booked. One step. The app counts every one.'],
   pages:['files','Pages online','Articles built from your claims, about 6 a claim plus a local article for each town you serve.',[INSP],'Every claim becomes a set of articles on your site. More claims, more pages.'],
   found:['search','Pages found','Pages Google has found. They show about 5 weeks after they are built, so this moves before views do. The delay is an estimate, because Google sets its own pace.',null,'Google needs time to find a new page. About 5 weeks. This number moves first, before the views do.'],
@@ -57,7 +57,7 @@
   function html(extra){
     return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks. A baseline.">'+
     '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span>Your next 52 weeks</span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button><span class="ctpj-bd" data-pz="bd">Baseline</span></span></div>'+
-    '<div style="margin-top:2px"><span class="ctpj-bn" data-pz="bn"></span> <span class="ctpj-sb" data-pz="bl"></span></div><div class="ctpj-sb" data-pz="bs"></div>'+
+    '<button type="button" class="ctpj-hd2" data-pz="hd" aria-label="What this number is. Tap to hear Esther."><span class="ctpj-bn" data-pz="bn"></span> <span class="ctpj-bl" data-pz="bl"></span></button><div class="ctpj-sb" data-pz="bs"></div>'+
     '<svg class="ctpj-ch" data-pz="svg" viewBox="0 0 320 190" role="img" aria-label="Line chart"></svg>'+
     '<div class="ctpj-hy" data-pz="hy" aria-live="polite"></div>'+
     '<div class="ctpj-wk"><button type="button" data-pz="w-" aria-label="One week earlier">&minus;</button><div class="ctpj-sl"><div class="ctpj-tr"><i data-pz="fill"></i></div><span class="ctpj-kn" data-pz="kn"></span><input type="range" min="1" max="'+WK+'" step="1" value="8" data-pz="rng" aria-label="Week, 1 to 52"></div><button type="button" data-pz="w+" aria-label="One week later">+</button></div>'+
@@ -106,8 +106,8 @@
       ['pieces','shares','duty'].forEach(function(x){var b=root.querySelector('[data-pz="t:'+x+'"]');b.setAttribute('aria-pressed',st[x]?'true':'false');b.setAttribute('aria-label',NM[x]+', '+(st[x]?'on':'off')+'. Tap to learn more.')});
       root.querySelector('.ctpj-back').style.display=k==='convo'?'none':'flex';
       root.querySelector('[data-pz="reset"]').className='ctpj-ib'+(changed()?' on':'');
-      $('bn').textContent=nf(m[k][w]);$('bl').textContent=(k==='views'?'estimated views':I[k][1].toLowerCase())+' by week '+w;
-      $('bs').textContent=k==='convo'?'People only ClaimTract could put in front of you. Running total':k==='claims'?'About '+nf(m.claims[w]/st.k)+' houses signed. This part is your own work.':(isOff(k)?'Off. Not counted until you turn it on.':(k==='views'?'Running total, estimated':'Running total'));
+      $('bn').textContent=nf(m[k][w]);$('bl').textContent=(k==='convo'?(m[k][w]===1?'new conversation':'new conversations'):k==='views'?'estimated views':I[k][1].toLowerCase())+' by week '+w;
+      $('bs').textContent=isOff(k)?'Off. Not counted until you turn it on.':'';
       $('wl').textContent='Week '+w+(m[k][WK]!==bs[k][WK]?' \u00b7 dashed grey is your starting hypothesis':'');
       var f=(w-1)/(WK-1);$('kn').style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';$('fill').style.width=(f*100).toFixed(1)+'%';$('rng').value=w;
       $('svg').innerHTML=chart(m[k],bs[k],w);$('svg').setAttribute('aria-label',I[k][1]+' by week: '+nf(m[k][w])+' at week '+w+', '+nf(m[k][WK])+' at week 52');
@@ -145,6 +145,7 @@
       if(key==='wf'){toast('Where this came from',I[st.cur][4],[]);return}
       if(key.indexOf('on1:')===0){st[key.slice(4)]=1;paint();toast('Turned on','Turned on. It now counts.');return}
       if(key.indexOf('t:')===0){swToast(key.slice(2));return}
+      if(key==='hd'){if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
       if(key.indexOf('ic:')===0){var x=key.slice(3);if(st.cur===x){st.cur='convo';st.openC=false}else{st.cur=x;st.openC=false}paint();if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
     };
     window.addEventListener('click',H,true);
