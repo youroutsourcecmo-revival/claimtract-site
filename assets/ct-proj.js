@@ -87,11 +87,11 @@
       for(var t=0;t<=4;t++){var v=mx*t/4;s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="rgba(255,255,255,.12)"/><text x="'+(X0-4)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="#9AA6BA" text-anchor="end">'+(mx>=1000?nf(v):(Math.round(v*10)/10))+'</text>'}
       [0,13,26,39,52].forEach(function(i){s+='<text x="'+X(i).toFixed(1)+'" y="178" font-size="11" fill="#9AA6BA" text-anchor="middle">'+i+'</text>'});
       function path(arr,col,wd,dash){var d='';for(var i=0;i<=WK;i++)d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(arr[i]).toFixed(1);return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+wd+'" stroke-linejoin="round" stroke-linecap="round"'+(dash?' stroke-dasharray="3 3"':'')+'/>'}
-      if(g&&g[WK]!==a[WK])s+=path(g,'#7A869B',1.4,1);
+      if(g&&g[WK]!==a[WK]){var up=a[WK]>g[WK],pd='';for(var q=0;q<=WK;q++)pd+=(q?'L':'M')+X(q).toFixed(1)+' '+Y(a[q]).toFixed(1);for(q=WK;q>=0;q--)pd+='L'+X(q).toFixed(1)+' '+Y(g[q]).toFixed(1);s+='<path d="'+pd+'Z" fill="'+(up?'rgba(39,201,63,.22)':'rgba(255,120,90,.2)')+'" stroke="none"/>';s+=path(g,'#7A869B',1.4,1)}
       s+=path(a,'#27C93F',2.4);
       var px=X(w),py=Y(a[w]),anch=px>X1-40?'end':px<X0+20?'start':'middle';
       s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="5" fill="#27C93F"/><text x="'+px.toFixed(1)+'" y="'+(py-9).toFixed(1)+'" font-size="13" font-weight="700" fill="#fff" text-anchor="'+anch+'">'+nf(a[w])+'</text>';
-      if(w<46)s+='<circle cx="'+X(WK)+'" cy="'+Y(a[WK]).toFixed(1)+'" r="3.5" fill="#27C93F"/><text x="'+X(WK)+'" y="'+(Y(a[WK])-9).toFixed(1)+'" font-size="13" font-weight="700" fill="#27C93F" text-anchor="end">'+nf(a[WK])+'</text>';
+      if(w<46)s+='<circle cx="'+X(WK)+'" cy="'+Y(a[WK]).toFixed(1)+'" r="3.5" fill="#27C93F"/><text x="'+X(WK)+'" y="'+(Y(a[WK])-9).toFixed(1)+'" font-size="13" font-weight="700" fill="#27C93F" text-anchor="end">'+nf(a[WK])+(g&&g[WK]!==a[WK]?'<tspan fill="#7CE04A" dx="8">'+(a[WK]>g[WK]?'+':'\u2212')+nf(Math.abs(a[WK]-g[WK]))+'</tspan>':'')+'</text>';
       if(g&&g[WK]!==a[WK])s+='<text x="'+X(WK)+'" y="'+(Y(g[WK])+16).toFixed(1)+'" font-size="13" fill="#9AA6BA" text-anchor="end">'+nf(g[WK])+'</text>';
       return s}
     function tiles(m,w){
