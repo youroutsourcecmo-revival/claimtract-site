@@ -1,6 +1,6 @@
 /* ClaimTract walk-on: a short pop-up video of a presenter who walks on to the visitor, plus a cartoon adjuster closer when the visitor starts to leave.
    Dec 26: the green is keyed out in the browser (assets/ct-walkon-key.js), so the character stands cut out with no rectangle. On the homeowner card (the watch-video card an adjuster shares) the same character
-   speaks one short line in the lower corner BEFORE the card video plays; the moment the card video plays, the character closes. Home page: walk-on + closer, as before.
+   stands ON the card video (upper right corner, clear of the play button, headline, scrub line and bars) and speaks one short line BEFORE the card video plays; the moment the card video plays, the character closes. No captions and no speech bubbles anywhere: only the cut-out character, a sound button and an X. Home page: walk-on + closer, as before.
    THE ONE SWITCH: set to true to turn it on for everyone. Off, the script does nothing at all.
    Preview without turning it on: add ?walkon=1 to the page address (the preview records nothing; ?walkon=1&cast=emma picks the presenter). */
 var CT_WALKON_ON = false;
@@ -9,31 +9,23 @@ var CT_WALKON_ON = false;
   if (!CT_WALKON_ON && !preview) return;
   var HOME = /^\/(index\.html)?$/.test(location.pathname);
   var BASE = '/assets/walkon/', CAST = ['maria', 'emma', 'andrea', 'esther'];
-  var CAP = {
-    maria: ["I'm Maria. If any of these have ever happened to you, make your selection and see what happened. Looking is all you're doing.", 'Want to keep watching?', 'Thank you. Here we go.', "No problem. These will be right here whenever you're ready."],
-    emma: ["Hi, I'm Emma. You don't have to know what any of this means. Make your selection and see what happened.", 'Can we keep watching?', 'Great. Here we go.', "That's okay. The choices stay right here."],
-    andrea: ["I'm Andrea. Some of these may sound like your house. Make your selection, see what happened, and see how a licensed adjuster could help.", 'Shall we keep going?', "Good. Let's continue.", "That's all right. Come back to these whenever you like."],
-    esther: ["I'm Esther, your adjuster's chief of staff, and I'll be right here with you. If any of these have happened to you, make your selection, or keep watching.", 'Shall we keep watching?', 'Good. Here we go.', "That's fine. I'll be right here."]
-  };
-  var CLOSER = { exit: "Before you go. My duty is to the homeowner, always. Nothing I do comes out of your personal budget. Make a choice, then hit the button.", slow: "Take your time. My duty is to look out for you, and nothing I do comes out of your personal budget. Make a choice, then hit the button." };
   var SEEN = 'ctwo_seen', CLOSED = 'ctwo_closer', CASTK = 'ctwo_cast', CARDSEEN = 'ctwo_card';
   function get(k) { if (preview) return null; try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { if (preview) return; try { sessionStorage.setItem(k, v); } catch (e) {} }
   var cast = (q.match(/[?&]cast=(\w+)/) || [])[1];
   if (CAST.indexOf(cast) < 0) cast = get(CASTK);
   if (CAST.indexOf(cast) < 0) { cast = CAST[Math.floor(Math.random() * CAST.length)]; set(CASTK, cast); }
-  var muted = true, box = null, vid = null, capEl = null, key = null, shown = false, closerDone = false, walkOpen = false, mode = 'home', chunkTimer = null, cardVid = null, guard = null;
+  var muted = true, box = null, vid = null, key = null, shown = false, closerDone = false, walkOpen = false, mode = 'home', chunkTimer = null, cardVid = null, guard = null;
   var touch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
 
   var css = document.createElement('style');
   css.textContent = '.ctwo{position:fixed;z-index:2147483000;display:flex;flex-direction:column;align-items:flex-end;width:min(300px,calc(100vw - 24px));font:16px/1.3 Inter,system-ui,sans-serif;color:#222;box-sizing:border-box;pointer-events:none}' +
     '.ctwo *{box-sizing:border-box}.ctwo>*{pointer-events:auto}' +
-    /* speech bubble: solid dark panel, plain white 13px words (white on the light page would not be readable without it) */
-    '.ctwo .bub{display:flex;align-items:center;width:100%;min-height:44px;background:#17212B;border-radius:14px 14px 4px 14px;box-shadow:0 4px 16px rgba(0,0,0,.25)}' +
-    '.ctwo .cap{flex:1 1 auto;min-width:0;padding:6px 2px 6px 4px;color:#fff;font:600 13px/1.3 Inter,system-ui,sans-serif;text-align:left}' +
+    /* no captions, no bubble: just two round 44px buttons (sound, close) in the same dark round style as the card's own X */
+    '.ctwo .ctl{display:flex;gap:4px;justify-content:flex-end}.ctwo.card{flex-direction:row;align-items:flex-start;width:auto}.ctwo.card .ctl{flex-direction:column;gap:0}' +
     '.ctwo button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-    '.ctwo .x,.ctwo .snd{flex:none;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}' +
-    '.ctwo svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}' +
+    '.ctwo .x,.ctwo .snd{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(17,24,32,.78);padding:0;display:flex;align-items:center;justify-content:center}' +
+    '.ctwo svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}' +
     '.ctwo .st{position:relative;flex:none;margin-top:2px;pointer-events:none}.ctwo .st canvas{display:block;width:100%;height:100%}' +
     '.ctwo .st video{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}' +
     '.ctwo .st.fb{border-radius:50%;overflow:hidden;background:#E7E0D2}.ctwo .st.fb video{width:100%;height:100%;opacity:1;object-fit:cover;transform:scale(1.9);transform-origin:50% 20%}' +
@@ -47,10 +39,10 @@ var CT_WALKON_ON = false;
 
   function build(label, sz) {
     kill();
-    box = document.createElement('div'); box.className = 'ctwo'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', label);
-    box.innerHTML = '<div class="bub"><button type="button" class="snd" aria-label="Sound"></button><div class="cap"></div><button type="button" class="x" aria-label="Close">' + XI + '</button></div>' +
+    box = document.createElement('div'); box.className = 'ctwo' + (mode === 'card' ? ' card' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', label);
+    box.innerHTML = '<div class="ctl"><button type="button" class="snd" aria-label="Sound"></button><button type="button" class="x" aria-label="Close">' + XI + '</button></div>' +
       '<div class="st" style="width:' + sz + 'px;height:' + sz + 'px"><video muted playsinline preload="auto"></video></div><div class="row" hidden></div>';
-    vid = box.querySelector('video'); vid._ctNoCap = true; capEl = box.querySelector('.cap');
+    vid = box.querySelector('video'); vid._ctNoCap = true;
     var snd = box.querySelector('.snd');
     function paint() { snd.innerHTML = SI(muted); snd.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off'); }
     paint();
@@ -75,6 +67,13 @@ var CT_WALKON_ON = false;
   function inter(a, b) { var w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); return w > 0 && h > 0 ? w * h : 0; }
   function fit() {
     if (!box) return;
+    if (mode === 'card' && cardVid && cardVid.isConnected) {
+      /* ON the card video: upper right corner (the cartoon's emptiest corner: no play button, headline, scrub line or bars there), stepping a little over the right edge */
+      var vr = cardVid.getBoundingClientRect(), bw2 = box.offsetWidth, over = 10;
+      var L = Math.min(innerWidth - bw2 - 2, vr.right - bw2 + over);
+      box.style.left = Math.max(2, L) + 'px'; box.style.top = Math.max(2, vr.top + 2) + 'px'; box.style.right = 'auto'; box.style.bottom = 'auto'; box.__score = 0;
+      return;
+    }
     var vw = innerWidth, vh = innerHeight, bw = box.offsetWidth, bh = box.offsetHeight, edge = mode === 'home' && vw >= 700 ? 20 : 12, bars = 0, clear = [];
     [].forEach.call(document.querySelectorAll(CLEAR), function (e) { if (box.contains(e)) return; var r = e.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && r.top < vh && r.bottom > 0) clear.push(r); });
     if (mode === 'card') {
@@ -97,20 +96,8 @@ var CT_WALKON_ON = false;
   }
   addEventListener('resize', function () { fit(); });
 
-  /* captions: one sentence at a time (two short lines), timed across the clip by length */
-  function chunks(t) { return (t.match(/[^.?!]+[.?!]+(\s|$)|[^.?!]+$/g) || [t]).map(function (x) { return x.trim(); }).filter(Boolean); }
-  function captions(text) {
-    var ch = chunks(text || ''), tot = ch.join('').length || 1, v = vid;
-    function upd() {
-      if (!box || v !== vid) return;
-      var d = v.duration || 0, pos = d ? Math.min(0.999, v.currentTime / d) : 0, acc = 0, i;
-      for (i = 0; i < ch.length; i++) { acc += ch[i].length / tot; if (pos < acc) break; }
-      var txt = ch[Math.min(i, ch.length - 1)]; if (capEl.textContent !== txt) { capEl.textContent = txt; fit(); }
-    }
-    capEl.textContent = ch[0] || ''; v.ontimeupdate = upd; fit();
-  }
-  function play(name, caption, onend) {
-    vid.muted = muted; vid.onended = onend || null; vid.src = BASE + name + '.mp4'; captions(caption);
+  function play(name, onend) {
+    vid.muted = muted; vid.onended = onend || null; vid.src = BASE + name + '.mp4';
     var p = vid.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: leave it paused, the visitor can still use X or the buttons */ if (onend) onend(); });
   }
   function row(btns) {
@@ -123,18 +110,17 @@ var CT_WALKON_ON = false;
   function walkOn() {
     if (shown || get(SEEN)) return; shown = true; set(SEEN, '1');
     mode = 'home'; build('A short welcome', 200); walkOpen = true;
-    var c = CAP[cast];
     function ask() {
-      play(cast + '-question', c[1]);
-      row([['Yes, keep watching', function () { box.querySelector('.row').hidden = true; play(cast + '-resume', c[2], kill); }, true],
-           ['Not now', function () { box.querySelector('.row').hidden = true; play(cast + '-notnow', c[3], kill); }]]);
+      play(cast + '-question');
+      row([['Yes, keep watching', function () { box.querySelector('.row').hidden = true; play(cast + '-resume', kill); }, true],
+           ['Not now', function () { box.querySelector('.row').hidden = true; play(cast + '-notnow', kill); }]]);
     }
-    play(cast + '-line', c[0], ask);
+    play(cast + '-line', ask);
   }
   function closer(kind) {
     if (closerDone || get(CLOSED)) return; closerDone = true; set(CLOSED, '1');
     mode = 'home'; build('Before you go', 200);
-    play(kind === 'exit' ? 'adjuster-exit' : 'adjuster-slowtap', CLOSER[kind], function () {});
+    play(kind === 'exit' ? 'adjuster-exit' : 'adjuster-slowtap', function () {});
     row([['Back to the page', kill, true]]);
   }
 
@@ -142,11 +128,12 @@ var CT_WALKON_ON = false;
   /* Rule: the character speaks only while the card video is paused at the start. The moment the card video plays, the character closes (the card's own sound always wins). Once per visit. */
   function cardShow(cv) {
     if (get(CARDSEEN) || !cv.isConnected || !cv.paused || cv.currentTime > 0.3 || box) return;
-    set(CARDSEEN, '1'); mode = 'card'; cardVid = cv; build('A short welcome', 128); walkOpen = true;
-    var c = CAP[cast], done = false;
+    set(CARDSEEN, '1'); mode = 'card'; cardVid = cv; build('A short welcome', 100); walkOpen = true;
+    var done = false;
     function end() { if (done) return; done = true; setTimeout(kill, 1400); }
-    play(cast + '-line', c[0], end);
-    guard = setInterval(function () { if (!cardVid || !cardVid.isConnected || !cardVid.paused) kill(); }, 300);
+    play(cast + '-line', end);
+    guard = setInterval(function () { if (!cardVid || !cardVid.isConnected || !cardVid.paused) kill(); else fit(); }, 200);
+    addEventListener('scroll', fit, true);
   }
   function cardWatch() {
     var n = 0, t = setInterval(function () {
