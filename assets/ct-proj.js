@@ -6,7 +6,7 @@
    One model: new claims a week b = inspections x close x claims a house / 4.345. Pages found = 6 x b x (week - 5) + towns, from week 6. Views = 1.2 x pages found.
    Video = 25% of views + 80% of scans. Box = half of video. Conversations = 4 in 10 of box. Booked = rate x conversations. Visits = 80% of booked. Claims = close x claims a house x visits. */
 (function(){
-  var WK=52,WM=4.345,IC={"file-check":"M14 3v4a1 1 0 0 0 1 1h4 M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2 M9 15l2 2l4 -4","eye":"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0 M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6","qrcode":"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M7 17l0 .01 M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M7 7l0 .01 M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M17 7l0 .01 M14 14l3 0 M20 14l0 .01 M14 14l0 3 M14 20l3 0 M17 17l3 0 M20 17l0 3","movie":"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12 M8 4l0 16 M16 4l0 16 M4 8l4 0 M4 16l4 0 M4 12l16 0 M16 8l4 0 M16 16l4 0","checkbox":"M9 11l3 3l8 -8 M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9","messages":"M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10 M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2","calendar-check":"M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6 M16 3v4 M8 3v4 M4 11h16 M15 19l2 2l4 -4","files":"M15 3v4a1 1 0 0 0 1 1h4 M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2 M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2","search":"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M21 21l-6 -6","share":"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M8.7 10.7l6.6 -3.4 M8.7 13.3l6.6 3.4","rotate-2":"M15 4.55a8 8 0 0 0 -6 14.9m0 -4.45v5h-5 M18.37 7.16l0 .01 M13 19.94l0 .01 M16.84 18.37l0 .01 M19.37 15.1l0 .01 M19.94 11l0 .01","arrow-left":"M5 12l14 0 M5 12l6 6 M5 12l6 -6","headset":"M4 14v-3a8 8 0 1 1 16 0v3 M18 19c0 1.657 -2.686 3 -6 3 M4 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3 M15 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3"};
+  var WK=52,WM=4.345,IC={"bars":"M6 20v-6 M12 20v-14 M18 20v-9","file-check":"M14 3v4a1 1 0 0 0 1 1h4 M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2 M9 15l2 2l4 -4","eye":"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0 M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6","qrcode":"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M7 17l0 .01 M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M7 7l0 .01 M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M17 7l0 .01 M14 14l3 0 M20 14l0 .01 M14 14l0 3 M14 20l3 0 M17 17l3 0 M20 17l0 3","movie":"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12 M8 4l0 16 M16 4l0 16 M4 8l4 0 M4 16l4 0 M4 12l16 0 M16 8l4 0 M16 16l4 0","checkbox":"M9 11l3 3l8 -8 M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9","messages":"M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10 M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2","calendar-check":"M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6 M16 3v4 M8 3v4 M4 11h16 M15 19l2 2l4 -4","files":"M15 3v4a1 1 0 0 0 1 1h4 M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2 M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2","search":"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M21 21l-6 -6","share":"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M8.7 10.7l6.6 -3.4 M8.7 13.3l6.6 3.4","rotate-2":"M15 4.55a8 8 0 0 0 -6 14.9m0 -4.45v5h-5 M18.37 7.16l0 .01 M13 19.94l0 .01 M16.84 18.37l0 .01 M19.37 15.1l0 .01 M19.94 11l0 .01","arrow-left":"M5 12l14 0 M5 12l6 6 M5 12l6 -6","headset":"M4 14v-3a8 8 0 1 1 16 0v3 M18 19c0 1.657 -2.686 3 -6 3 M4 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3 M15 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3"};
   var D={w:8,i:10,close:50,k:1,towns:3,d:100,dw:5,sc:10,vv:25,bk:20,sr:5,vps:3,lu:50,lv:20,pieces:0,shares:0,duty:0};
   var css=document.createElement('style');
   css.textContent='.ctpj{display:block;margin:2px 0 0;color:#F4F4F5}.ctpj *{box-sizing:border-box}'+
@@ -32,10 +32,11 @@
   document.head.appendChild(css);
   function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[n]+'"/></svg>'}
   /* the one model. p = settings. Returns running totals by week (index 0..52) and the weekly rates. */
-  function model(p){var b=p.i*(p.close/100)*p.k/WM,R=[.1,.35,.65],bke=p.duty?((100-p.lu)*p.bk+p.lu*p.lv)/100:p.bk,T={views:0,sv:0,scans:0,video:0,box:0,convo:0,booked:0,claims:0},pc=0,o={wv:[0],wsc:[0],wcv:[0],wvi:[0],wsv:[0],wvw:[0],b:b};
+  function model(p){var b=p.i*(p.close/100)*p.k/WM,R=[.1,.35,.65],bke=p.duty?((100-p.lu)*p.bk+p.lu*p.lv)/100:p.bk,T={views:0,sv:0,scans:0,video:0,box:0,convo:0,booked:0,claims:0},pc=0,o={U:{views:[0],scans:[0],video:[0],box:[0],convo:[0],booked:[0],claims:[0]},wv:[0],wsc:[0],wcv:[0],wvi:[0],wsv:[0],wvw:[0],b:b};
     ['views','scans','video','box','convo','booked','claims','pages','found','shares'].forEach(function(k){o[k]=[0]});
     for(var w=1;w<=WK;w++){var f=w>5?6*b*(w-5)+p.towns:0,v=1.2*f,sv=p.shares?(p.sr/100)*p.vps*pc:0,pcs=p.pieces?p.d*p.dw*(w<=3?R[w-1]:1):0,sc=pcs*p.sc/100,vid=p.vv/100*(v+sv)+.8*sc,bx=.5*vid,cv=.4*bx,bk=bke/100*cv,vi=.8*bk,cl=(p.close/100)*p.k*vi;
       T.views+=v+sv;T.sv+=sv;T.scans+=sc;T.video+=vid;T.box+=bx;T.convo+=cv;T.booked+=bk;T.claims+=cl;pc=cv;
+      for(var uk in o.U)o.U[uk].push(T[uk]);
       o.wv.push(v+sv);o.wsc.push(sc);o.wcv.push(cv);o.wvi.push(vi);o.wsv.push(sv);o.wvw.push(p.vv/100*v*.5*.4);
       o.views.push(Math.round(T.views));o.scans.push(Math.round(T.scans));o.video.push(Math.round(T.video));o.box.push(Math.round(T.box));o.convo.push(Math.round(T.convo));o.booked.push(Math.round(T.booked));o.claims.push(Math.round(T.claims));o.pages.push(Math.round(6*b*w+p.towns));o.found.push(Math.round(f));o.shares.push(Math.round(T.sv))}
     return o}
@@ -56,7 +57,7 @@
   var KEYS=Object.keys(I),RESET=['i','close','k','towns','d','sc','vv','bk','sr','vps','lu','lv','pieces','shares','duty','w'];
   function html(extra){
     return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks.">'+
-    '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span>Your next 52 weeks</span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button></span></div>'+
+    '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span>Your next 52 weeks</span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="mode" aria-label="Show each week" aria-pressed="false">'+ic('bars')+'</button><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button></span></div>'+
     '<button type="button" class="ctpj-hd2" data-pz="hd" aria-label="What this number is. Tap to hear Esther."><span class="ctpj-bn" data-pz="bn"></span> <span class="ctpj-bl" data-pz="bl"></span></button><div class="ctpj-sb" data-pz="bs"></div>'+
     '<svg class="ctpj-ch" data-pz="svg" viewBox="0 0 320 190" role="img" aria-label="Line chart"></svg>'+
     '<div class="ctpj-hy" data-pz="hy" aria-live="polite"></div>'+
@@ -81,7 +82,7 @@
     function P(){var p=Object.assign({},st);p.close=st.close;return p}
     function base(){return Object.assign({},D,{pieces:st.pieces,shares:st.shares,duty:st.duty,w:st.w})}
     function isOff(k){return(k==='scans'&&!st.pieces)||(k==='shares'&&!st.shares)}
-    function changed(){var live=['i','close','k','towns','bk','vv'];if(st.pieces)live.push('d','sc');if(st.shares)live.push('sr','vps');if(st.duty)live.push('lu','lv');return live.some(function(k){return st[k]!==D[k]})||st.pieces!==D.pieces||st.shares!==D.shares||st.duty!==D.duty||st.cur!=='convo'}
+    function changed(){var live=['i','close','k','towns','bk','vv'];if(st.pieces)live.push('d','sc');if(st.shares)live.push('sr','vps');if(st.duty)live.push('lu','lv');return live.some(function(k){return st[k]!==D[k]})||st.pieces!==D.pieces||st.shares!==D.shares||st.duty!==D.duty||st.cur!=='convo'||!!st.mode}
     function niceMax(v){if(v<=4)return 4;var e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e,n=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10;return n*e}
     function chart(a,g,w){var X0=34,X1=312,Y0=160,Y1=24,mx=niceMax(Math.max(a[WK],g?g[WK]:0,1)),X=function(i){return X0+i*(X1-X0)/WK},Y=function(v){return Y0-(Y0-Y1)*v/mx},s='';
       for(var t=0;t<=4;t++){var v=mx*t/4;s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="rgba(255,255,255,.12)"/><text x="'+(X0-4)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="#9AA6BA" text-anchor="end">'+(mx>=1000?nf(v):(Math.round(v*10)/10))+'</text>'}
@@ -94,6 +95,19 @@
       if(w<46)s+='<circle cx="'+X(WK)+'" cy="'+Y(a[WK]).toFixed(1)+'" r="3.5" fill="#27C93F"/><text x="'+X(WK)+'" y="'+(Y(a[WK])-9).toFixed(1)+'" font-size="13" font-weight="700" fill="#27C93F" text-anchor="end">'+nf(a[WK])+(g&&g[WK]!==a[WK]?'<tspan fill="#7CE04A" dx="8">'+(a[WK]>g[WK]?'+':'\u2212')+nf(Math.abs(a[WK]-g[WK]))+'</tspan>':'')+'</text>';
       if(g&&g[WK]!==a[WK])s+='<text x="'+X(WK)+'" y="'+(Y(g[WK])+16).toFixed(1)+'" font-size="13" fill="#9AA6BA" text-anchor="end">'+nf(g[WK])+'</text>';
       return s}
+    function wkArr(m,k){var a=[0],i;for(i=1;i<=WK;i++)a.push(m.U[k]?m.U[k][i]-m.U[k][i-1]:m[k][i]-m[k][i-1]);return a}
+    function wn(v){return v<0.5?'under 1':String(Math.round(v))}
+    function chartWk(a,w){var X0=34,X1=312,Y0=160,Y1=24,mv=1e-9,i;for(i=1;i<=WK;i++)mv=Math.max(mv,a[i]);var mx=niceMax(mv),Y=function(v){return Y0-(Y0-Y1)*v/mx},bw=(X1-X0)/WK,s='';
+      for(var t=0;t<=4;t++){var v=mx*t/4;s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="rgba(255,255,255,.12)"/><text x="'+(X0-4)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="#9AA6BA" text-anchor="end">'+(mx>=1000?nf(v):(Math.round(v*10)/10))+'</text>'}
+      [1,13,26,39,52].forEach(function(j){s+='<text x="'+(X0+(j-.5)*bw).toFixed(1)+'" y="178" font-size="11" fill="#9AA6BA" text-anchor="middle">'+j+'</text>'});
+      for(i=1;i<=WK;i++){var h=Math.max(0,(Y0-Y(a[i]))),x=X0+(i-1)*bw+bw*.15;s+='<rect x="'+x.toFixed(1)+'" y="'+(Y0-h).toFixed(1)+'" width="'+(bw*.7).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="1" fill="'+(i===w?'#27C93F':'rgba(39,201,63,.35)')+'"/>'}
+      var px=X0+(w-.5)*bw,anch=px>X1-30?'end':px<X0+20?'start':'middle';s+='<text x="'+px.toFixed(1)+'" y="'+(Y(a[w])-6).toFixed(1)+'" font-size="13" font-weight="700" fill="#fff" text-anchor="'+anch+'">'+n1(a[w])+'</text>';return s}
+    function weekToast(m,w){var cv=wkArr(m,'convo'),now=cv[w],nxt=m.U.convo[Math.min(w+4,WK)]-m.U.convo[w],p0=P();
+      var on=wkArr(model(Object.assign({},p0,{pieces:1})),'convo')[w],t='Week '+w+': about '+wn(now)+' new conversation'+(Math.round(now)===1?'':'s')+'. The next four weeks: about '+wn(nxt)+'. The website brings these on its own. Pages you publish today take about five weeks to be found, so they are for next month. What moves this week is what you hand out and how fast you answer.';
+      if(!st.pieces){var y=on-now;if(y>=.5)t+=' Direct marketing pieces would add about '+wn(y)+' this week. Tap the cards icon to see it on the chart.'}
+      else{var more=wkArr(model(Object.assign({},p0,{pieces:1,d:p0.d+50})),'convo')[w]-now;t+=' Your pieces are adding part of this week. Fifty more a day would add about '+wn(more)+' more.'}
+      if(!st.shares){var z=wkArr(model(Object.assign({},p0,{shares:1})),'convo')[w]-now;if(z>=.5)t+=' Shares would add about '+wn(z)+' once people pass your cards on.'}
+      toast('This week',t,[['How it works','pz:how:convo']])}
     function tiles(m,w){
       var V={views:m.wv[w],calls:m.wcv[w],booked:m.wvi[w],scans:m.wsc[w],articles:m.pages[w],facebook:m.b,instagram:m.b,google:m.b};window.ctProjVals=V;
       var set=function(q,v){var e=document.querySelector(q);if(e)e.textContent=n1(v)};
@@ -105,12 +119,13 @@
       KEYS.forEach(function(x){var b=root.querySelector('[data-pz="ic:'+x+'"]');b.setAttribute('aria-pressed',x===k?'true':'false');b.className=isOff(x)?'off':''});
       ['pieces','shares','duty'].forEach(function(x){var b=root.querySelector('[data-pz="t:'+x+'"]');b.setAttribute('aria-pressed',st[x]?'true':'false');b.setAttribute('aria-label',NM[x]+', '+(st[x]?'on':'off')+'. Tap to learn more.')});
       root.querySelector('.ctpj-back').style.display=k==='convo'?'none':'flex';
+      var mb=root.querySelector('[data-pz="mode"]');mb.className='ctpj-ib'+(st.mode?' on':'');mb.setAttribute('aria-pressed',st.mode?'true':'false');
       root.querySelector('[data-pz="reset"]').className='ctpj-ib'+(changed()?' on':'');
-      $('bn').textContent=nf(m[k][w]);$('bl').textContent=(k==='convo'?(m[k][w]===1?'new conversation':'new conversations'):k==='views'?'estimated views':I[k][1].toLowerCase())+' by week '+w;
+      var WKM=!!st.mode,wa=WKM?wkArr(m,k):null;$('bn').textContent=WKM?n1(wa[w]):nf(m[k][w]);$('bl').textContent=WKM?(k==='convo'?(Math.round(wa[w])===1?'new conversation':'new conversations'):(k==='views'?'estimated views':I[k][1].toLowerCase()))+' in week '+w:(k==='convo'?(m[k][w]===1?'new conversation':'new conversations'):k==='views'?'estimated views':I[k][1].toLowerCase())+' by week '+w;
       $('bs').textContent=isOff(k)?'Off. Not counted until you turn it on.':'';
-      $('wl').textContent='Week '+w+(m[k][WK]!==bs[k][WK]?' \u00b7 dashed grey is your starting hypothesis':'');
+      $('wl').textContent='Week '+w+(!WKM&&m[k][WK]!==bs[k][WK]?' \u00b7 dashed grey is your starting hypothesis':'');
       var f=(w-1)/(WK-1);$('kn').style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';$('fill').style.width=(f*100).toFixed(1)+'%';$('rng').value=w;
-      $('svg').innerHTML=chart(m[k],bs[k],w);$('svg').setAttribute('aria-label',I[k][1]+' by week: '+nf(m[k][w])+' at week '+w+', '+nf(m[k][WK])+' at week 52');
+      $('svg').innerHTML=WKM?chartWk(wa,w):chart(m[k],bs[k],w);$('svg').setAttribute('aria-label',I[k][1]+' by week: '+nf(m[k][w])+' at week '+w+', '+nf(m[k][WK])+' at week 52');
       var hy=$('hy');
       if(!keep){
         if(k==='booked'&&st.duty)L=L.concat([['lu','Conversations I take live',0,100,10,'%',100],['lv','Those I take book',5,40,1,'%',100]]);
@@ -139,13 +154,14 @@
       if(key==='rng'||key.indexOf('rg:')===0||key.indexOf('nb:')===0){e.stopPropagation();return}
       e.stopImmediatePropagation();e.preventDefault();
       if(key==='back'||key==='cx'){st.cur='convo';st.openC=false;paint();return}
-      if(key==='reset'){if(!changed()){toast('Starting hypothesis','You are already at your starting hypothesis.');return}RESET.forEach(function(x){st[x]=D[x]});st.r=D.close/100;st.cur='convo';st.openC=true;paint();toast('Starting hypothesis','Back to the baseline: direct marketing pieces, shares and on duty are all off, and the card is back on conversations.');return}
+      if(key==='reset'){if(!changed()){toast('Starting hypothesis','You are already at your starting hypothesis.');return}RESET.forEach(function(x){st[x]=D[x]});st.r=D.close/100;st.cur='convo';st.mode=0;st.openC=true;paint();toast('Starting hypothesis','Back to the baseline: direct marketing pieces, shares and on duty are all off, and the card is back on conversations.');return}
       if(key==='w-'){st.w=Math.max(1,st.w-1);keep=true;paint();keep=false;return}
       if(key==='w+'){st.w=Math.min(WK,st.w+1);keep=true;paint();keep=false;return}
       if(key==='wf'){toast('Where this came from',I[st.cur][4],[]);return}
       if(key.indexOf('on1:')===0){st[key.slice(4)]=1;paint();toast('Turned on','Turned on. It now counts.');return}
       if(key.indexOf('t:')===0){swToast(key.slice(2));return}
-      if(key==='hd'){if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
+      if(key==='mode'){st.mode=st.mode?0:1;paint();if(soundOn())toast(st.mode?'Each week':'Running total',st.mode?'Each bar is one week: how many new people ClaimTract brings you in that week, not the total so far. Slide to a week and I will tell you what moves it. Tap the bars icon again to go back to the running total.':'Back to the running total: each week adds to the last.');return}
+      if(key==='hd'){if(st.mode){if(soundOn())weekToast(model(P()),st.w);return}if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
       if(key.indexOf('ic:')===0){var x=key.slice(3);if(st.cur===x){st.cur='convo';st.openC=false}else{st.cur=x;st.openC=false}paint();if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
     };
     window.addEventListener('click',H,true);
