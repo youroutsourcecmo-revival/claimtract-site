@@ -99,7 +99,7 @@
     if (M() && !smp) list = mineTab() ? M().mine() : list.filter(function (p) { return !M().engaged(p); });
     h += list.length ? list.slice(0, mineTab() ? 100 : D.pro ? 12 : 5).map(row).join('') : mineTab() ? '<div class="wle">Nobody here yet.</div>' : '<div class="wle">No one yet. When a homeowner walks up to your front desk she shows up here, with how warm she is.</div>';
     if (mineTab()) { host.innerHTML = h + (msg ? '<div class="wlm">' + esc(msg) + '</div>' : '') + '</div>'; return; }
-    if (smp && window.ctSample) h += '<div class="wln">' + window.ctSample.tag + 'Sample people so you can see how it works. Yours replace them. ' + window.ctSample.what() + '</div>';
+    if (smp && window.ctSample) h += '<div class="wln">' + window.ctSample.tag + window.ctSample.what() + '</div>';
     if (D.pro && D.hot_buttons) h += hotHtml();
     else h += '<div class="wlp"><div class="wln">You see who it is, their trail, return visits and who sent them, as soon as your people start coming in.</div></div>';
     h += '<div class="wln">Views are silent. You hear only the people you turn an alert on for, anyone who goes HOT, a Hot button, and anyone asking for you' + (D.pro && D.quiet ? '. Quiet hours (' + esc(D.quiet.label) + ') hold everything but a Hot button.' : '.') + '</div>';

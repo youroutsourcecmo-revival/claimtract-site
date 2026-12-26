@@ -88,7 +88,7 @@
     /* the switch every screen uses: a signed-in account (not the demo) whose own list is empty */
     on: function (empty) { return realAcct() && want(empty === undefined ? true : empty); },
     tag: '<span class="ctsmp">SAMPLE</span>',
-    what: function () { return '<button type="button" class="ctsmq" data-ctsmq="1">What\'s SAMPLE?</button>'; }
+    what: function () { return '<button type="button" class="ctsmq ctinfo" data-ctsmq="1" aria-label="What is sample data" style="min-width:44px;min-height:44px;color:#F2A600;text-decoration:none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.5v7M12 6h.01" stroke-width="3"/></svg></button>'; }
   };
   document.addEventListener('click', function (e) { var q = e.target.closest && e.target.closest('[data-ctsmq]'); if (!q) return; e.preventDefault(); e.stopPropagation(); intro(true); }, true);
   /* Inside a sample row ([data-smprow]) every button and link is a sample: it never reaches the server or sends anything.

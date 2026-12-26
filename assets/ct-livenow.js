@@ -71,7 +71,7 @@
     if (leads.length) h += leads.slice(0, 3).map(function (l) { return '<div class="lnl"' + (l.sample ? ' data-smprow' : '') + '><b>' + (l.sample ? sg : '') + esc(l.who || 'New lead') + '</b><span style="color:var(--mu)">' + esc(l.phone) + ' · ' + ago(l.mins) + '</span><a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, '')) + '">Call</a></div>' + (l.came_from ? '<div class="lncf" title="came from: ' + esc(l.came_from) + '">came from: ' + esc(cf(l.came_from)) + '</div>' : ''); }).join('');
     var cb = LN.callbacks || [];
     if (cb.length) h += cb.map(function (c) { return '<div class="lncb"><div class="lntx"><b>Call back' + (c.who ? ': ' + esc(c.who) : '') + '</b><small>' + esc(c.phone || 'She asked for you; her number comes when she leaves it') + ' · asked ' + ago(c.mins) + (c.reminded ? ' · reminded at 8 a.m.' : '') + '</small></div>' + (c.phone ? '<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, '')) + '">Call</a>' : '') + '<button data-lncb="' + esc(c.sid) + '">Called back</button></div>'; }).join('');
-    if (smp && window.ctSample) h += '<div class="lne">' + sg + 'A sample homeowner so you can see how it works. ' + window.ctSample.what() + '</div>';
+    if (smp && window.ctSample) h += '<div class="lne">' + sg + window.ctSample.what() + '</div>';
     
     el.innerHTML = h + '</div>';
   }

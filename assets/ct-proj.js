@@ -230,7 +230,7 @@
     var SWL={pieces:[['d','Pieces a day',0,300,10,'',1000],['sc','Scan rate',1,20,1,'%',100]],shares:[['sr','Homeowners who share',0,20,1,'%',100],['vps','Views a share',0,10,1,'',50]],duty:[['lu','Conversations I take live',0,100,10,'%',100],['lv','Those I take book',5,40,1,'%',100]]};
     function swToast(t){var on=st[t],b;if(t==='pieces'&&!on&&!seenP()){toast(NM[t],'These are the cards you leave at a door. Each one has a code. A homeowner scans it, learns what you do, and some decide to get in touch. The more cards you put out, the more often you are found. Before you turn them on, let me show you the card and where you print it. Ready to see it?',[['Show me','pz:pshow']]);return}
       if(on)b=[['Turn off','pz:tog:'+t]];else{b=[['Turn on','pz:tog:'+t]];if(t==='pieces')b.push(['Show me again','pz:pshow'])}
-      toast(NM[t]+(on?', on':', off'),on?TG[t][0].replace(/^[^.]*\. /,function(m){return m}):TG[t][1],b,on?fld(SWL[t]):null)}
+      toast(NM[t]+(on?', on':', off'),on?TG[t][0].replace(/^[^.]*\. /,function(m){return m}):TG[t][1],b,fld(SWL[t]))}
     var H=function(e){if(!document.contains(root)){window.removeEventListener('click',H,true);return}var b=e.target.closest&&e.target.closest('[data-pz]');if(!b||!root.contains(b))return;var key=b.getAttribute('data-pz');
       if(key==='rng'||key==='tg'||key.indexOf('rg:')===0||key.indexOf('nb:')===0){e.stopPropagation();return}
       e.stopImmediatePropagation();e.preventDefault();

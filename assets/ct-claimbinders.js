@@ -168,7 +168,7 @@
     var smp = L.length && L[0].sample, sg = window.ctSample ? window.ctSample.tag : '';
     var h = '<div class="cbh"><b>Claim folders</b><small>' + (L.length ? L.length + (L.length === 1 ? ' claim' : ' claims') + (n ? ', ' + n + ' new' : '') : 'none yet') + '</small></div>';
     if (!L.length) h += '<div class="cbe">When you set an appointment, her front desk chat becomes her claim folder: your messages, the timeline, her letters and a photo request she answers from under the sink. Open someone in Messages or Who\'s looking and tap Set appointment.</div>';
-    if (smp && window.ctSample) h += '<div class="cbe">' + sg + 'Sample claim folders so you can see how it works. Yours replace them. ' + window.ctSample.what() + '</div>';
+    if (smp && window.ctSample) h += '<div class="cbe">' + sg + window.ctSample.what() + '</div>';
     h += tagFilterHtml();
     var shown = tagShown();
     L.forEach(function (c) {
