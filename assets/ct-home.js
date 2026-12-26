@@ -598,3 +598,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 '.ctl-lip:hover{box-shadow:0 -8px 26px rgba(0,0,0,.32),0 0 0 2px rgba(245,165,36,.7);filter:brightness(1.12)}.ctl-lip2:hover{translate:none;box-shadow:inset 0 0 0 2px rgba(245,165,36,.55);filter:brightness(1.15)}'+
 'a[href]:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #F5A524;outline-offset:2px}'+
 '}@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){a[href]:hover,button:hover,[role="button"]:hover,[role="tab"]:hover,summary:hover,label[for]:hover,.ctl-lip:hover{translate:none!important;transition:none!important}}';document.head.appendChild(z)})();
+/* homeowner saved-icon check: cards and icon openings only */
+;(function(){try{if(!/[?&](m|hv)=|[?&]src=app/.test(location.search)||document.querySelector('script[data-sample="1"]'))return;var s=document.createElement('script');s.src='/assets/ct-binderhome.js?v=1';document.head.appendChild(s)}catch(e){}})();
