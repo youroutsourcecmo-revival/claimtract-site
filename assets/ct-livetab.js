@@ -113,7 +113,7 @@
     else h += (hint === 'join' ? HINTD : '') + '<button class="ltgo" data-ltjoin>Join the chat</button>';
     return h + '</div></div>';
   }
-  function html() { var c = cur(); clearTimeout(poll); if (c && !c.sample && openId) poll = setTimeout(function () { if (openId === c.id) { c.t = 0; rconv(c.sid); } }, 4500); return c ? convHtml(c) : listHtml(); }
+  function html() { var c = cur(); clearTimeout(poll); if (c && !c.sample && openId) poll = setTimeout(function () { if (openId === c.id) { c.t = 0; rconv(c.sid); } }, 4500); return c ? (c.mine && c.joined ? convHtml(c).replace('<div class="ltc">', '<div class="ltc"><div class="ltown">You have this conversation</div>') : convHtml(c)) : listHtml(); }
   function paint() { try { if (window.__ctMsg) window.__ctMsg.refresh(); } catch (e) {} setTimeout(function () { var m = document.getElementById('ltm'); if (m) m.scrollTop = m.scrollHeight; }, 30); }
 
   /* open Messages on the Live now tab, optionally with one conversation open */
@@ -424,6 +424,40 @@
     m: { n: 'Marcus', t: 'roof leak', k: '#2F6FE0', m: [['h', 'Hi. Our roof is leaking in the back bedroom since the storm.'], ['a', 'I\'m sorry, Marcus. You\'re in the right place. When did you first notice it?'], ['h', 'Yesterday morning.'], ['a', 'That helps. Could you send a photo or two? Your adjuster reads every word of this.']], photo: PH },
     p: { n: 'Priya', t: 'ceiling stain', k: '#8B5CF6', m: [['h', 'Hello. There is a brown stain spreading on our kitchen ceiling.'], ['a', 'I\'m sorry, Priya. You\'re in the right place. When did you first notice it?'], ['h', 'This morning.'], ['a', 'That helps. Could you send a photo or two? Your adjuster reads every word of this.']], photo: ['/assets/claimphotos/house.jpg'] }
   };
+  /* Dec 26 (Ezekiel): TAKEOVER STRIP. On duty, a visitor moving toward the adjuster, nobody answering for about 30 s: Esther says please hold and a bright green strip with Take it runs across the top. One tap opens that conversation. Sample waits 12 s. */
+  var TAKE_MS = 12000, TW = {};
+  function dutyOn() { try { return !!(window.__ctDuty && window.__ctDuty()); } catch (e) { return false; } }
+  function takeOff() { var o = document.getElementById('lttake'); if (o) o.remove(); }
+  function takeGone(c) { return !c || c.joined || c.left || c.answered; }
+  function takeShow(id, first) {
+    if (document.getElementById('lttake')) return;
+    var c = sconv(+id.slice(1)); c.tkShown = 1;
+    if (!c.holdSaid) { c.holdSaid = 1; c.msgs.push(['a', 'Please hold. Your adjuster will be right with you.']); if (openId === id) paint(); }
+    var d = document.createElement('div'); d.id = 'lttake'; d.className = 'lttake'; d.setAttribute('role', 'alert'); d.setAttribute('data-k', id);
+    d.innerHTML = '<span class="lttk-t">' + esc(first) + ' is waiting</span><button type="button" class="lttk-go" data-lttake>Take it</button><button type="button" class="lttk-x" data-lttakex aria-label="Dismiss"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    document.body.appendChild(d);
+  }
+  function takeIt(id) {
+    var c = sconv(+id.slice(1)); takeOff(); if (!c) return;
+    if (!c.joined) { c.joined = true; c.mine = 1; c.msgs.push(['n', 'You took this conversation. Your assistant stepped back.']); arriveLater(14000, 'm'); }
+    c.mine = 1; openLive(id);
+  }
+  function watchTake(id, first) {
+    if (TW[id]) return; var t0 = Date.now();
+    TW[id] = setInterval(function () {
+      var c = sconv(+id.slice(1)), on = !!document.getElementById('lttake');
+      if (takeGone(c)) { clearInterval(TW[id]); takeOff(); return; }
+      if (!dutyOn()) { if (on) takeOff(); return; }
+      if (c.tkX || openId === id) { if (on) takeOff(); return; }
+      if (!on && Date.now() - t0 >= TAKE_MS) takeShow(id, first);
+    }, 1000);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-lttake],[data-lttakex]'); if (!t) return; e.stopPropagation(); e.preventDefault();
+    var o = document.getElementById('lttake'), id = o && o.getAttribute('data-k');
+    if (t.hasAttribute('data-lttakex')) { if (id) sconv(+id.slice(1)).tkX = 1; return takeOff(); }
+    if (id) takeIt(id);
+  }, true);
   function arrive(who) {
     var L = LEADS[who]; if (!L || got[who] || !window.__lcPool) return; got[who] = 1; var P = window.__lcPool, first = L.n;
     P.push({ n: L.n, c: 'Jacksonville', t: L.t, s: 'Sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), k: L.k, asst: 'Your assistant', m: L.m.slice() });
@@ -431,6 +465,7 @@
     try { if (window.__lcS && window.__lcS.rows) window.__lcS.rows.unshift({ i: i, a: 0 }); else window.__lcS = { rows: [{ i: i, a: 0 }, { i: 0, a: 1 }, { i: 1, a: 2 }, { i: 2, a: 3 }] }; } catch (e) {}
     drop(who === 'm' ? 'Someone is watching' : 'Someone is watching', 'Your Attention video is playing.', id, true, 'arrive', first);
     setTimeout(function () { window.ctLiveTab.typing(i); }, 1800);
+    watchTake(id, first);
     setTimeout(function () { drop('Name: ' + first, 'Tap to open', id, 0, 'name', first); }, 3800);
     setTimeout(function () { binderSaved(id); }, 4800);
     setTimeout(function () { var c = sconv(i); c.typingUntil = 0; c.msgs.push(['p', 'Sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), L.photo]); c.photoNew = 1; drop(first + ' sent ' + L.photo.length + ' photo' + (L.photo.length > 1 ? 's' : ''), 'Tap to look', id, 0, 'photos', first); paint(); }, 5800);
@@ -747,6 +782,7 @@
     '.ltth{display:block;font-size:13px;margin-bottom:4px}.ltpl{display:flex;flex-wrap:wrap;gap:4px}.ltpl i{font-style:normal;font:700 13px Inter,system-ui;border:1px solid rgba(17,17,17,.45);border-radius:99px;padding:3px 9px}.ltpl i.on{background:#111;color:#fff;border-color:#111}' +
     '.lthint{display:flex;justify-content:center;height:34px;margin:2px 0}.lthint svg{width:30px;height:30px;animation:ltbob 1s ease-in-out infinite}.lthint.dn{justify-content:flex-start;padding-left:6px}.lthint.dn svg{transform:rotate(180deg);animation:ltbobd 1s ease-in-out infinite}@keyframes ltbobd{50%{transform:rotate(180deg) translateY(7px)}}.ltchip{display:inline-block;margin-top:3px;padding:1px 9px;border-radius:99px;font:700 13px Inter,system-ui;border:1px solid var(--ln)}.ltchip.b{background:#16A34A;color:#fff;border-color:#16A34A}.ltchip.w{background:var(--go);color:#111;border-color:var(--go)}.ltchip.t{color:var(--go);border-color:var(--go)}.lttl{font-size:13px;opacity:.75}.ltpkw{margin:2px 2px 4px;font-size:13px;line-height:1.35;opacity:.8}.ltpkt.w{grid-template-columns:repeat(2,1fr)}.ltpkh b{padding-left:2px}' +
     '.lts .ltcal,.lts .ltsd{background:transparent!important;border:0!important;border-radius:0!important;width:40px;min-width:40px;padding:0;color:var(--go)!important;display:flex;align-items:center;justify-content:center}.lts .ltsd{min-height:42px}' +
+    '.lttake{position:fixed;top:0;left:0;right:0;z-index:2147483001;display:flex;align-items:center;gap:8px;height:56px;box-sizing:border-box;padding:0 4px 0 14px;background:#15803D;color:#fff;font-family:Inter,system-ui;box-shadow:0 6px 22px rgba(0,0,0,.4)}.lttk-t{flex:1;min-width:0;font:800 16px Inter,system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lttk-go{flex:none;min-height:44px;min-width:84px;padding:0 16px;border:0;border-radius:22px;background:#fff;color:#14532D;font:800 16px Inter,system-ui;cursor:pointer;animation:lttkp 1.4s ease-in-out infinite}.lttk-x{flex:none;width:40px;height:44px;border:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}@keyframes lttkp{50%{transform:scale(1.07)}}.ltown{flex:none;background:#15803D;color:#fff;font:800 14px Inter,system-ui;text-align:center;padding:8px 10px}' +
     '.ltdrop{position:fixed;top:8px;left:8px;right:8px;z-index:2147483000;display:flex;gap:10px;align-items:center;text-align:left;min-height:56px;padding:10px 12px;border:0;border-radius:16px;background:#14161A;color:#fff;box-shadow:0 12px 36px rgba(0,0,0,.45);font-family:Inter,system-ui;cursor:pointer;transform:translateY(-130%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}.ltdrop.on{transform:none}.ltdrop img{flex:none;width:34px;height:34px;border-radius:8px}.ltdrop span{flex:1;min-width:0}.ltdrop b{display:block;font-size:14px}.ltdrop em{display:block;font-style:normal;font-size:13px;opacity:.8}.ltarr{position:absolute;left:50%;bottom:-38px;width:32px;height:32px;margin-left:-16px;animation:ltbob 1s ease-in-out infinite;pointer-events:none}@keyframes ltbob{50%{transform:translateY(7px)}}' +
     '.ltcad{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}.ltcb{width:100%;max-width:520px;max-height:92%;overflow:auto;background:var(--cd);color:inherit;border-radius:18px 18px 0 0;padding:12px 14px 16px;font-family:Inter,system-ui}.ltcb p{font-size:13px;line-height:1.4;margin:6px 0;opacity:.85}.ltcbh{display:flex;align-items:center}.ltcbh b{flex:1;font-size:16px}.ltcbh button{width:40px;height:40px;border:0;background:transparent;color:inherit;font-size:26px;cursor:pointer}' +
     '.ltcdays,.ltcseg{display:flex;gap:5px;margin:8px 0}.ltcdays button,.ltcseg button{flex:1;min-width:0;min-height:44px;border:1px solid var(--ln);border-radius:10px;background:transparent;color:inherit;font:700 13px Inter,system-ui;cursor:pointer;padding:0 2px}.ltcdays button.on,.ltcseg button.on{background:var(--go);border-color:var(--go);color:#111}' +
