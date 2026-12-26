@@ -1,4 +1,5 @@
-/* Dec 25 (Ezekiel): the Home projection card, rebuilt to the approved scoreboard design (the phone mock he approved at 19:07).
+/* Dec 26 12:09 (Ezekiel): the headline is CONVERSATIONS, the card opens on it, and claims and booked sit after it as the adjuster's own work. Design unchanged.
+   Dec 25 (Ezekiel): the Home projection card, rebuilt to the approved scoreboard design (the phone mock he approved at 19:07).
    Same entry points as before: ctProjHTML(), data-proj mount, ctProjSet(), ctProjVals, __ctProjSt. Ten bare icons, a What if panel with a slider and a typed box
    on every lever, a toast on every touch (the app's own toast, never auto-dismissed), three switches (Pieces, Shares, On duty), reset icon, back arrow.
    Baselines until real weeks arrive (his words, 19:07): scans 10%, views who watch 25%, conversations that book 20%. About 6 pages per claim (the writer's call, no dial).
@@ -42,13 +43,13 @@
   var INSP=['i','Inspections a month',2,60,1,'',100];
   /* key: [icon, name, toast, levers, how it works / where this came from] */
   var I={
-  claims:['file-check','Claims taken','One signed letter of representation is one claim. Your close rate and claims per house set this.',[INSP,['close','You close',10,90,5,'%',100],['k','Claims a house',1,3,1,'',5]],'Inspections a month, times how many you close, times claims per house. Every signed letter is one claim taken. Type your own number or slide it.'],
+  claims:['file-check','Claims taken','One signed letter of representation is one claim. ClaimTract counts conversations. Signing them is your own work, so your close rate and claims per house set this number.',[INSP,['close','You close',10,90,5,'%',100],['k','Claims a house',1,3,1,'',5]],'Inspections a month, times how many you close, times claims per house. Every signed letter is one claim taken. Type your own number or slide it.'],
   views:['eye','Views',"These views are estimates. Search engines don't hand out exact visitor counts, and a lot of web traffic is bots, so we aim to count people only. About 1.2 people a page a week, starting about 5 weeks after a page is built. Your real count replaces this estimate as it comes in.",[['towns','Towns you serve',0,6,1,'',10]],'Every claim you take becomes about 6 pages on your site. Google finds them about 5 weeks later, and people start to arrive. Until your pages have real visitors, every view here is an estimate.'],
   scans:['qrcode','Scans','This is how many homeowners scan your direct marketing piece. We start at 10 in every 100, a reality-based hypothesis. Slide it up or down and watch your line move. The app counts real scans automatically, and those always count.',[['sc','Scan rate',1,20,1,'%',100],['d','Pieces a day',0,300,10,'',1000]],'You place a piece at a door. The homeowner scans the code and lands on your video. Pieces a day, times 5 days, times the scan rate.'],
   video:['movie','Videos watched','Homeowners who watched your video after a view or a scan. We start at 25 in every 100 views. '+A,[['vv','Views who watch',10,40,1,'%',100]],'A visitor lands on your page and a short video plays. This counts the ones who watch it.'],
   box:['checkbox','Box chosen','Homeowners who picked the box that fits their situation. Fixed at half of those who watched, until your real weeks measure it.',null,'After the video, the homeowner picks the box that fits their situation. That choice starts the conversation.'],
-  convo:['messages','Conversations','Everyone who typed to the assistant. Each one is a conversation waiting for you. Fixed at 4 in every 10 who chose a box, until your real weeks measure it.',null,'The moment a homeowner types, you have a conversation. It shows up in your Front Desk like a message thread.'],
-  booked:['calendar-check','Booked','This is how many conversations turn into an appointment. We start at 20 in every 100, 2 out of 5. '+A+' Slide it to see what a different rate would do to your claims.',[['bk','Conversations that book',5,40,1,'%',100]],'Photos sent, a time picked, an appointment booked. One step. The app counts every one.'],
+  convo:['messages','Conversations','A conversation is a moment ClaimTract created, where you can put your value in front of someone you could not have reached without it. Each one is a person who typed to your assistant, waiting for you. Fixed at 4 in every 10 who chose a box, until your real weeks measure it.',null,'The moment a homeowner types, you have a conversation. It shows up in your Front Desk like a message thread.'],
+  booked:['calendar-check','Booked','This is how many conversations turn into an appointment. That part is your own work, so it sits after the count ClaimTract is responsible for. We start at 20 in every 100, 2 out of 5. '+A+' Slide it to see what a different rate would do to your claims.',[['bk','Conversations that book',5,40,1,'%',100]],'Photos sent, a time picked, an appointment booked. One step. The app counts every one.'],
   pages:['files','Pages online','Articles built from your claims, about 6 a claim plus a local article for each town you serve.',[INSP],'Every claim becomes a set of articles on your site. More claims, more pages.'],
   found:['search','Pages found','Pages Google has found. They show about 5 weeks after they are built, so this moves before views do. The delay is an estimate, because Google sets its own pace.',null,'Google needs time to find a new page. About 5 weeks. This number moves first, before the views do.'],
   shares:['share','Shares','Views that came through a link a homeowner shared. Real link views always count. The share numbers here are a reality-based hypothesis until real ones arrive.',[['sr','Homeowners who share',0,20,1,'%',100],['vps','Views a share',0,10,1,'',50]],'A homeowner shares their card. Anyone who opens that link counts as a view.']};
@@ -74,7 +75,7 @@
   function toast(title,text,btns){var F=window.ctFoundToast;if(!F||!F.add)return;ensureAct();var id='PZ_'+(++seq);F.add(id,[title,text,null,0,btns||[],'/assets/esther-face.png','Esther']);F.open(id)}
   function init(root){
     if(root.getAttribute('data-pi'))return;root.setAttribute('data-pi','1');
-    var st=window.__ctProjSt;if(!st){st=window.__ctProjSt=Object.assign({r:D.close/100,p:'likely',cur:'claims',openC:true},D)}
+    var st=window.__ctProjSt;if(!st){st=window.__ctProjSt=Object.assign({r:D.close/100,p:'likely',cur:'convo',openC:true},D)}
     if(st.close==null)st.close=Math.round((st.r||D.close/100)*100);
     var $=function(k){return root.querySelector('[data-pz="'+k+'"]')},keep=false;
     function P(){var p=Object.assign({},st);p.close=st.close;return p}
@@ -103,10 +104,10 @@
       var ic$=$('icons');if(!ic$.firstChild){KEYS.forEach(function(x){var b=document.createElement('button');b.type='button';b.setAttribute('data-pz','ic:'+x);b.setAttribute('aria-label',I[x][1]+', tap for details');b.setAttribute('aria-pressed','false');b.innerHTML=ic(I[x][0]);ic$.appendChild(b)})}
       KEYS.forEach(function(x){var b=root.querySelector('[data-pz="ic:'+x+'"]');b.setAttribute('aria-pressed',x===k?'true':'false');b.className=isOff(x)?'off':''});
       ['pieces','shares','duty'].forEach(function(x){root.querySelector('[data-pz="t:'+x+'"]').setAttribute('aria-pressed',st[x]?'true':'false');$('tv:'+x).textContent=st[x]?'On':'Off'});
-      root.querySelector('.ctpj-back').style.display=k==='claims'?'none':'flex';
+      root.querySelector('.ctpj-back').style.display=k==='convo'?'none':'flex';
       root.querySelector('[data-pz="reset"]').className='ctpj-ib'+(changed()?' on':'');
       $('bn').textContent=nf(m[k][w]);$('bl').textContent=(k==='views'?'estimated views':I[k][1].toLowerCase())+' by week '+w;
-      $('bs').textContent=k==='claims'?'About '+nf(m.claims[w]/st.k)+' houses signed, your clients':(isOff(k)?'Off. Not counted until you turn it on.':(k==='views'?'Running total, estimated':'Running total'));
+      $('bs').textContent=k==='convo'?'People only ClaimTract could put in front of you. Running total':k==='claims'?'About '+nf(m.claims[w]/st.k)+' houses signed. This part is your own work.':(isOff(k)?'Off. Not counted until you turn it on.':(k==='views'?'Running total, estimated':'Running total'));
       $('wl').textContent='Week '+w+(m[k][WK]!==bs[k][WK]?' \u00b7 dashed grey is your starting hypothesis':'');
       var f=(w-1)/(WK-1);$('kn').style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';$('fill').style.width=(f*100).toFixed(1)+'%';$('rng').value=w;
       $('svg').innerHTML=chart(m[k],bs[k],w);$('svg').setAttribute('aria-label',I[k][1]+' by week: '+nf(m[k][w])+' at week '+w+', '+nf(m[k][WK])+' at week 52');
@@ -114,7 +115,7 @@
       if(!keep){
         if(k==='booked'&&st.duty)L=L.concat([['lu','Conversations I take live',0,100,10,'%',100],['lv','Those I take book',5,40,1,'%',100]]);
         if(isOff(k)){var sw=k==='scans'?'pieces':'shares';h='<div class="m">'+(k==='scans'?'Direct marketing pieces are off, so scans add nothing here.':'Shares are off, so only real link views count.')+'</div><button type="button" class="ctpj-lk" data-pz="on1:'+sw+'">Turn on '+sw+'</button>';hy.style.display='block'}
-        else if(k==='claims'&&!st.openC){hy.style.display='none'}
+        else if(k==='convo'&&!st.openC){hy.style.display='none'}
         else if(L){h='<div class="t">What if\u2026</div>';L.forEach(function(s){var v=st[s[0]],sv=Math.min(Math.max(v,s[2]),s[3]);h+='<div class="r"><label for="pzh_'+s[0]+'">'+s[1]+'</label><input type="range" id="pzh_'+s[0]+'" data-pz="rg:'+s[0]+'" min="'+s[2]+'" max="'+s[3]+'" step="'+s[4]+'" value="'+sv+'"><input class="nb" type="number" inputmode="numeric" id="pzn_'+s[0]+'" data-pz="nb:'+s[0]+'" min="'+s[2]+'" max="'+s[6]+'" value="'+v+'" aria-label="'+s[1]+', type a number"><span class="u">'+s[5]+'</span></div>'});h+='<button type="button" class="ctpj-lk" data-pz="wf">Where this came from</button>';hy.style.display='block'}
         else{h='<div class="m">Fixed until your real weeks measure it. Nothing to hypothesize here.</div>';hy.style.display='block'}
         if(hy.style.display==='block')h+='<button type="button" class="cx" data-pz="cx" aria-label="Close and go back to all your data">\u00d7</button>';
@@ -131,14 +132,14 @@
     var H=function(e){if(!document.contains(root)){window.removeEventListener('click',H,true);return}var b=e.target.closest&&e.target.closest('[data-pz]');if(!b||!root.contains(b))return;var key=b.getAttribute('data-pz');
       if(key==='rng'||key.indexOf('rg:')===0||key.indexOf('nb:')===0){e.stopPropagation();return}
       e.stopImmediatePropagation();e.preventDefault();
-      if(key==='back'||key==='cx'){st.cur='claims';st.openC=false;paint();return}
+      if(key==='back'||key==='cx'){st.cur='convo';st.openC=false;paint();return}
       if(key==='reset'){if(!changed()){toast('Starting hypothesis','You are already at your starting hypothesis.');return}RESET.forEach(function(x){st[x]=D[x]});paint();toast('Starting hypothesis','Back to my starting hypothesis.');return}
       if(key==='w-'){st.w=Math.max(1,st.w-1);keep=true;paint();keep=false;return}
       if(key==='w+'){st.w=Math.min(WK,st.w+1);keep=true;paint();keep=false;return}
       if(key==='wf'){toast('Where this came from',I[st.cur][4],[]);return}
       if(key.indexOf('on1:')===0){st[key.slice(4)]=1;paint();toast('Turned on','Turned on. It now counts.');return}
       if(key.indexOf('t:')===0){var t=key.slice(2);st[t]=st[t]?0:1;if(st[t]){st.cur=TG[t][2];st.openC=true}paint();if(soundOn()){toast(NM[t]+(st[t]?' on':' off'),st[t]?TG[t][0]:TG[t][1],st[t]?[['Take me there','pz:go:'+TG[t][2]]]:[])}return}
-      if(key.indexOf('ic:')===0){var x=key.slice(3);if(st.cur===x){st.cur='claims';st.openC=false}else{st.cur=x;st.openC=false}paint();if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
+      if(key.indexOf('ic:')===0){var x=key.slice(3);if(st.cur===x){st.cur='convo';st.openC=false}else{st.cur=x;st.openC=false}paint();if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
     };
     window.addEventListener('click',H,true);
     root.addEventListener('input',function(e){var t=e.target,key=t.getAttribute&&t.getAttribute('data-pz');if(!key)return;e.stopPropagation();
