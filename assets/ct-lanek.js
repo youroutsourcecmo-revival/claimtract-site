@@ -72,8 +72,8 @@
   /* old links to the standalone screen land in the claim folders instead */
   V.policyreq=function(){setTimeout(function(){try{C_.go('binders')}catch(x){}},0);return top('Certified policy request')+'<div class="scr"><div class="lk"><p class="s">Certified policy requests live inside each claim of the claim folder.</p><button type="button" class="bt go" data-go="binders">Open the claim folders</button></div></div>'};
 
-  function wrapTools(){var o=V.tools;if(!o||o.__lk)return;V.tools=function(){var h=o.apply(this,arguments);
-      var card=function(go,t,s){return '<div class="card" data-go="'+go+'" role="button" style="display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:10px;cursor:pointer"><b style="flex:1;font-size:14px">'+t+'</b><small style="color:var(--mu)">'+s+'</small><span style="color:var(--mu)">›</span></div>'};
+  var wtDone=0;function wrapTools(){var o=V.tools;if(!o||wtDone)return;wtDone=1;V.tools=function(){var h=o.apply(this,arguments);
+      var card=function(go,t,s){return '<div class="card" data-go="'+go+'" role="button" style="display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:10px;cursor:pointer"><b style="flex:1;font-size:14px">'+t+'</b>'+(window.ctInfo?ctInfo(t,s):'')+'<span style="color:var(--mu)">›</span></div>'};
       return h.replace('<div class="scr">','<div class="scr">'+card('social','Social accounts','Facebook, Instagram, Google'))};V.tools.__lk=1}
   wrapTools();setTimeout(wrapTools,1900);
 

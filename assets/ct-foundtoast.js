@@ -98,4 +98,7 @@ function nums(){open('NUMS');if(!cur)return;var st=window.__ctProjSt||{i:10,r:.3
   r[2].forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=r[3](v);b.style.cssText='min-width:52px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--zl);background:transparent;color:var(--zh);font:700 16px Inter,system-ui,sans-serif;cursor:pointer';
    function mark(){var on=Math.abs((window.__ctProjSt||st)[r[1]]-v)<.001;b.style.background=on?'#F5A524':'transparent';b.style.color=on?'#111':'';b.style.borderColor=on?'#F5A524':''}
    b.addEventListener('click',function(e){e.stopPropagation();var o={};o[r[1]]=v;try{window.ctProjSet(o)}catch(_){}[].forEach.call(w.children,function(c){c.dispatchEvent(new Event('mk'))})});b.addEventListener('mk',mark);mark();w.appendChild(b)})})}
-window.ctFoundToast={open:open,close:close,compose:compose,nums:nums,add:function(k,d){T[k]=d},has:function(k){return !!T[k]}}})();
+/* Esther says it (Ezekiel, Dec 26: no extra words on pages). Any element with data-say="the words" (and data-sayt="title") opens this pop up on tap. Same toast, same X, no recorded voice. */
+function say(t,b){T._S=[t||'Esther',b||'',null,0,[],'/assets/esther-face.png','Esther'];open('_S')}
+document.addEventListener('click',function(e){var s=e.target&&e.target.closest&&e.target.closest('[data-say]');if(!s)return;e.preventDefault();e.stopPropagation();say(s.getAttribute('data-sayt'),s.getAttribute('data-say'))},true);
+window.ctFoundToast={open:open,close:close,compose:compose,nums:nums,say:say,add:function(k,d){T[k]=d},has:function(k){return !!T[k]}}})();

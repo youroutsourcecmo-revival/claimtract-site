@@ -44,7 +44,7 @@
   V.svcourse=function(){if(S.own===null){S.own=false;api('GET',B+'owner/review').then(function(j){if(j&&j.__s===200){S.own=j;paint()}})}if(!S.status)api('GET',B+'status').then(function(j){S.status=j&&j.__s===200?j:null;paint()});
     api('GET','/api/app/claim-binders.json').then(function(j){if(j&&j.ok){S.claims=j.claims||[];paint()}});
     return top('Course and carriers')+'<div class="scr"><div class="crs">'+body()+'</div></div>'};
-  function wrapTools(){var o=V.tools;if(!o||o.__svc)return;V.tools=function(){var h=o.apply(this,arguments);return h.replace('<div class="scr">','<div class="scr"><div class="card" data-go="svcourse" role="button" style="display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:10px;cursor:pointer"><b style="flex:1;font-size:14px">Course and carrier records</b><small style="color:var(--mu)">What got paid, with receipts</small><span style="color:var(--mu)">›</span></div>')};V.tools.__svc=1}
+  var wtDone=0;function wrapTools(){var o=V.tools;if(!o||wtDone)return;wtDone=1;V.tools=function(){var h=o.apply(this,arguments);return h.replace('<div class="scr">','<div class="scr"><div class="card" data-go="svcourse" role="button" style="display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:10px;cursor:pointer"><b style="flex:1;font-size:14px">Course and carrier records</b>'+(window.ctInfo?ctInfo('Course and carrier records','What got paid, with receipts'):'')+'<span style="color:var(--mu)">›</span></div>')};V.tools.__svc=1}
   wrapTools();setTimeout(wrapTools,1700);
 
   function search(){var q=(document.querySelector('.crs [data-csq]')||{}).value||'';S.q=q.trim();if(!S.q)return;api('GET',B+'course/search?q='+encodeURIComponent(S.q)).then(function(j){S.res=j;paint()})}

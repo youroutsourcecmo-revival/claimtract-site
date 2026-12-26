@@ -55,7 +55,7 @@
     return h}
 
   V.contractors=function(){load();return top('Contractors')+'<div class="scr"><div class="ctc">'+body()+'</div></div>'};
-  function wrapTools(){var o=V.tools;if(!o||o.__ct)return;V.tools=function(){var h=o.apply(this,arguments);return h.replace('<div class="scr">','<div class="scr"><div class="card" data-go="contractors" role="button" style="display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:10px;cursor:pointer"><b style="flex:1;font-size:14px">Contractors</b><small style="color:var(--mu)">She picks, they send you photos</small><span style="color:var(--mu)">›</span></div>')};V.tools.__ct=1}
+  var wtDone=0;function wrapTools(){var o=V.tools;if(!o||wtDone)return;wtDone=1;V.tools=function(){var h=o.apply(this,arguments);return h.replace('<div class="scr">','<div class="scr"><div class="card" data-go="contractors" role="button" style="display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:10px;cursor:pointer"><b style="flex:1;font-size:14px">Contractors</b>'+(window.ctInfo?ctInfo('Contractors','She picks, they send you photos'):'')+'<span style="color:var(--mu)">›</span></div>')};V.tools.__ct=1}
   wrapTools();setTimeout(wrapTools,1500);
 
   document.addEventListener('change',function(e){var t=e.target;if(!t.closest||!t.closest('.ctc'))return;
