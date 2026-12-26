@@ -22,7 +22,7 @@
     ['ceiling stain', 'A brown stain showed up on the living room ceiling and it keeps getting bigger.', 'ceiling3.jpg'],
     ['water heater', 'The water heater leaked into the garage overnight and soaked the boxes.', 'wet-floor.jpg']];
   var COLORS = ['#B7791F', '#2F7D6D', '#7A4FA0', '#2D6CA8', '#A8445B', '#5B7A2E', '#9A5B2A', '#4E5D9C', '#0F766E', '#8A5A00'];
-  var BATCHES = ['Ponte Vedra street run', 'Orange Park', 'Fleming Island', 'Mandarin', 'Door ticket', 'Business card'];
+  function batches() { var n = (window.ctTkNames && window.ctTkNames()) || ['Batch A', 'Batch B', 'Batch C', 'Batch D']; return n.concat(['Business card']); }
   var SRCKEY = ['mc', 'wb', 's1', 's2', 's3'];
   var LABEL = { mc: 'Marketing codes', wb: 'Website', s1: 'Share 1', s2: 'Share 2', s3: 'Share 3' };
   var SC = [[['Thanks for getting back to me. I am home all day tomorrow.'], ['Anytime after 3 works for me.'], ['Great, see you then.']],
@@ -53,7 +53,7 @@
     var num = ri(100, 9800), addr = num + ' ' + rnd(STREET) + ', ' + c[0] + ', FL ' + c[1];
     var phone = '(' + c[2] + ') 555-01' + ri(10, 99);
     var note, greet, batch = '';
-    if (src === 'mc') { batch = BATCHES[st.bi++ % BATCHES.length]; note = (batch === 'Business card' ? 'Business card piece' : 'Marketing codes piece, ' + batch + ' batch') + ' scanned in ' + c[0] + '. ' + f + ' opened your card.'; greet = 'I\'m sorry you\'re dealing with this. I\'m Cedric\'s assistant. Who am I talking to?'; }
+    if (src === 'mc') { var BL = batches(); batch = BL[st.bi++ % BL.length]; note = (batch === 'Business card' ? 'Business card piece' : 'Door ticket, ' + batch + (/^Batch [A-D]$/.test(batch) ? '' : ' batch')) + ' scanned in ' + c[0] + '. ' + f + ' opened your card.'; greet = 'I\'m sorry you\'re dealing with this. I\'m Cedric\'s assistant. Who am I talking to?'; }
     else if (src === 'wb') { note = 'Started on your website. ' + f + ' tapped Talk to us on your page.'; greet = 'Hi, I\'m Cedric\'s assistant. Who am I talking to?'; }
     else {
       var by = (sharer(src) || (src === 's1' ? 'Rita Vance' : src === 's2' ? 'Angela Brooks' : 'Robert Hayes')), byf = by.split(' ')[0];

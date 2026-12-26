@@ -92,8 +92,9 @@
   }
   function srcTag(t) { return t.src && SRC[t.src] ? esc(SRC[t.src]) + ' · ' : ''; }
   /* Dec 22: how this person got here - which source, which piece, which hot button. Real accounts read real fields (t.piece, t.headline = the landing page headline, t.hot) and show nothing if absent; the sample fills them from SCTX. */
-  var SCTX = { L1: { piece: 'Door ticket, Arlington batch', hot: 'Water damage' }, L2: { piece: 'Storm damage article', land: 'Roof leak and what to do first', hot: 'Roof damage' }, L3: { piece: 'Card from Rita Vance', hot: 'Water damage' }, L4: { piece: 'Door ticket, Aventura batch', hot: 'Ceiling leak' }, L5: { piece: 'Door ticket, Orange Park batch', hot: 'Ceiling stain' }, L6: { piece: 'Door ticket, Mandarin batch', hot: 'Roof damage' }, m1: { piece: 'Ceiling stain article', land: 'Ceiling stain after a storm', hot: 'Water damage' }, m2: { piece: 'Referral from Gloria', hot: 'Water heater leak' } };
-  function ctxOf(t) { var c = real() ? t : (SCTX[t.id] || t); return { piece: c.piece || '', hot: c.hot || '', land: c.land || c.headline || '' }; }
+  var SCTX = { L1: { pb: 0, hot: 'Water damage' }, L2: { piece: 'Storm damage article', land: 'Roof leak and what to do first', hot: 'Roof damage' }, L3: { piece: 'Card from Rita Vance', hot: 'Water damage' }, L4: { pb: 1, hot: 'Ceiling leak' }, L5: { pb: 2, hot: 'Ceiling stain' }, L6: { pb: 3, hot: 'Roof damage' }, m1: { piece: 'Ceiling stain article', land: 'Ceiling stain after a storm', hot: 'Water damage' }, m2: { piece: 'Referral from Gloria', hot: 'Water heater leak' } };
+  function tkBn(i) { var n = (window.ctTkNames && window.ctTkNames()[i]) || ('Batch ' + 'ABCD'.charAt(i)); return 'Door ticket, ' + n + (/^Batch [A-D]$/.test(n) ? '' : ' batch'); }
+  function ctxOf(t) { var c = real() ? t : (SCTX[t.id] || t); if (c.pb != null && !c.piece) c = { piece: tkBn(c.pb), hot: c.hot }; return { piece: c.piece || '', hot: c.hot || '', land: c.land || c.headline || '' }; }
   function ctxHtml(t) {
     var c = ctxOf(t); if (!c.piece && !c.hot && !c.land) return '';
     var l1 = (t.src && SRC[t.src] ? SRC[t.src] : '') + (c.piece ? (t.src && SRC[t.src] ? ' \u00b7 ' : '') + c.piece : ''), l2 = (c.hot ? 'Tapped ' + c.hot : ''), l3 = (c.land ? 'Landed on: ' + c.land : '');

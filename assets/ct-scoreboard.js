@@ -134,8 +134,8 @@
     if(on){t.setAttribute('aria-pressed','true');c.textContent=t.getAttribute('data-w');c.classList.add('on')}else{c.textContent=c.getAttribute('data-all');c.classList.remove('on')}},true);
 
   /* Dec 22: DOORS sheet + PIECES A DAY per code (sample only). A door ticket is useful the day it is handed out or the next, so pieces are per day.
-     Up to five named codes, each with a daily number (step 5). Any day can be planned on its own from the two-week strip. State lives in memory only; sample names, no real data. */
-  var PD=window.__ctPd=window.__ctPd||{codes:[['Maple Heights',5],['Riverside',5],['Associate Dana',5],['Pine Ridge',5],['Associate Sam',0]],ov:{}};
+     Up to four named codes, each with a daily number (step 5). Any day can be planned on its own from the two-week strip. State lives in memory only; sample names, no real data. */
+  var PD=window.__ctPd=window.__ctPd||{codes:[['Batch A',5],['Batch B',5],['Batch C',5],['Batch D',5]],ov:{}};
   function pdKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
   function pdDay(o){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+o);return d}
   function pdVal(o,i){var k=pdKey(pdDay(o)),v=PD.ov[k];if(v&&v[i]!=null)return v[i];var b=PD.codes[i][1];if(o<0)return Math.max(0,b+5*(((-o)*2+i*7)%3-1));return b}
@@ -175,8 +175,8 @@
     if(!b){b=document.createElement('div');b.className='pd';b.setAttribute('data-pd','1');var a=el.querySelector('.ctsl');if(!a)return;a.parentNode.insertBefore(b,a)}pdPaint(b)}
   function pdPaint(b){var h='<p class="pd-h">Next two weeks</p><p class="pd-n">Tap a day to plan pieces by code. Gold outline: today and tomorrow, when scans arrive. Earlier days are actual.</p><div class="pd-g">';
     for(var o=-6;o<=7;o++){var d=pdDay(o),lv=o===0||o===1,ps=o<0;h+='<button type="button" data-pdd="'+o+'" class="'+(ps?'past ':'')+(lv?'pdlive':'')+'" aria-label="'+WD[d.getDay()]+' '+MO[d.getMonth()]+' '+d.getDate()+': '+pdTot(o)+' pieces'+(ps?', actual':lv?', live scan window':'')+'"><small>'+WD[d.getDay()]+' '+d.getDate()+'</small><b>'+pdTot(o)+'</b>'+(lv?'<em>'+(o?'Tmrw':'Today')+'</em>':'')+'</button>'}
-    h+='</div><p class="pd-h">Pieces a day, by code</p><p class="pd-n">Up to five codes, named for a territory or an associate. Sample names.</p>'+pdRows(null)+'<div class="pd-t"><span>Total a day</span><span>'+pdTot(0)+'</span></div>';b.innerHTML=h}
-  function pdRows(o){var h='',ro=o!==null&&o<0;for(var i=0;i<PD.codes.length;i++){var v=o===null?PD.codes[i][1]:pdVal(o,i);h+='<div class="pd-r"><span>'+PD.codes[i][0]+'</span>'+(ro?'':'<button type="button" data-pdm="'+i+'" aria-label="Fewer pieces, '+PD.codes[i][0]+'"'+(v<=0?' disabled':'')+'>&minus;</button>')+'<b>'+v+'</b>'+(ro?'':'<button type="button" data-pdp="'+i+'" aria-label="More pieces, '+PD.codes[i][0]+'">+</button>')+'</div>'}return h}
+    h+='</div><p class="pd-h">Pieces a day, by code</p><p class="pd-n">Up to four codes, one per batch, named for a street, a neighborhood or a teammate.</p>'+pdRows(null)+'<div class="pd-t"><span>Total a day</span><span>'+pdTot(0)+'</span></div>';b.innerHTML=h}
+  function pdRows(o){var h='',ro=o!==null&&o<0;for(var i=0;i<PD.codes.length;i++){var v=o===null?PD.codes[i][1]:pdVal(o,i);h+='<div class="pd-r"><span>'+(window.ctTkNames?window.ctTkNames()[i]:PD.codes[i][0])+'</span>'+(ro?'':'<button type="button" data-pdm="'+i+'" aria-label="Fewer pieces, '+(window.ctTkNames?window.ctTkNames()[i]:PD.codes[i][0])+'"'+(v<=0?' disabled':'')+'>&minus;</button>')+'<b>'+v+'</b>'+(ro?'':'<button type="button" data-pdp="'+i+'" aria-label="More pieces, '+(window.ctTkNames?window.ctTkNames()[i]:PD.codes[i][0])+'">+</button>')+'</div>'}return h}
   function pdRefresh(){document.querySelectorAll('.ctsb').forEach(function(el){try{el.__cur=null;paint(el,window.__ctSlM||tOf(el))}catch(e){}})}
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-pd]');if(!t)return;e.stopPropagation();e.preventDefault();var b;
     var dd=e.target.closest('[data-pdd]');if(dd){var o=+dd.getAttribute('data-pdd'),d=pdDay(o),ps=o<0;
