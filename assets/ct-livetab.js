@@ -82,7 +82,7 @@
       named().forEach(function (r) { var o = pool()[r.i]; h += '<div class="lti' + (r.ty ? ' lti-typ' : '') + '" data-ltopen="s' + r.i + '"><span class="lta" style="background:' + o.k + '">' + esc(o.n.charAt(0)) + '<i></i></span><div><b>' + esc(o.n) + ' <span>· ' + esc(o.c) + ' ·</span> <em>' + esc(o.t) + '</em></b><small>' + (r.ty || typedNow(D['s' + r.i]) ? '<span class="ltty"><i></i><i></i><i></i></span> is typing' : esc(o.s)) + '</small>' + (function () { var z = stat(r.i); return '<span class="ltchip ' + z[1] + '">' + z[0] + '</span>'; })() + '</div><time>' + ago(r.a) + '</time></div>'; });
     }
     h += '</div>';
-    if (!real()) h += '<p class="ltn">Sample. These are the people on the Home card. Tap one to see the conversation and join it.</p>';
+    if (!real()) h += '<div style="display:flex;justify-content:flex-end">'+(window.ctInfo?ctInfo('Sample','Sample. These are the people on the Home card. Tap one to see the conversation and join it.'):'')+'</div>';
     return h;
   }
   function typing(c) { if (!c.sample) return false; if (typedNow(c)) return true; var r = srows().filter(function (x) { return 's' + x.i === c.id; })[0]; return !!(r && r.ty) && !c.joined; }

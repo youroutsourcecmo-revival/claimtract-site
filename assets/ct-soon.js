@@ -18,7 +18,7 @@
   var root = null;
   var css = document.createElement('style');
   css.id = 'ctsoon-css';
-  css.textContent = 'body.ctsoon-on>*:not(#ctsoon):not(script):not(style):not(link){display:none!important}' +
+  css.textContent = 'body.ctsoon-on>*:not(#ctsoon):not(.ctfz):not(script):not(style):not(link){display:none!important}' +
     '#ctsoon{min-height:100vh;background:var(--bg,#0F1115);color:var(--tx,#E8EAED);font:14px/1.4 Inter,system-ui,-apple-system,sans-serif}' +
     '#ctsoon *{box-sizing:border-box}#ctsoon .sw{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 40px calc(12px + env(safe-area-inset-left,0px))}' +
     '#ctsoon .sh{display:flex;align-items:center;gap:8px;margin:0 0 8px}#ctsoon h1{font:800 18px/1.2 Inter,system-ui,sans-serif;margin:0;flex:1}' +
@@ -99,10 +99,10 @@
   /* a sample tab: tag line on top; opening, closing and switching tabs stay live, every other button is a sample */
   function smpWrap(body) {
     var ok = body.replace(/(data-sx-(?:tab|q|days|week|f)=)/g, 'data-smpok $1').replace(/data-sx="(back|up|retry|qrx|pg-open|pg-edit|pg-sendmode|fu-open|c-back|c-open[^"]*)"/g, 'data-smpok $&');
-    return '<p class="mu">' + window.ctSample.tag + 'Sample numbers so you can see how it works. Yours replace them. ' + window.ctSample.what() + '</p><div data-smprow>' + ok + '</div>';
+    return (window.ctInfo ? '<div style="display:flex;justify-content:flex-end">' + window.ctInfo('Sample numbers', 'Sample numbers so you can see how it works. Yours replace them. ' + String(window.ctSample.what()).replace(/<[^>]*>/g, '')) + '</div>' : '<p class="mu">' + window.ctSample.tag + 'Sample numbers so you can see how it works. Yours replace them. ' + window.ctSample.what() + '</p>') + '<div data-smprow>' + ok + '</div>';
   }
   // helpers every tab uses
-  function head(title, helpKey, helpText) { return '<div class="hd"><h2>' + esc(title) + '</h2>' + (helpText ? '<button class="q" data-sx-q="' + helpKey + '" aria-label="Help: ' + esc(title) + '">?</button>' : '') + '</div>' + (helpText && S.q === helpKey ? '<p class="mu">' + esc(helpText) + '</p>' : ''); }
+  function head(title, helpKey, helpText) { return '<div class="hd"><h2>' + esc(title) + '</h2>' + (helpText ? (window.ctInfo ? window.ctInfo(title, helpText) : '<button class="q" data-sx-q="' + helpKey + '" aria-label="Help: ' + esc(title) + '">?</button>') : '') + '</div>' + (helpText && !window.ctInfo && S.q === helpKey ? '<p class="mu">' + esc(helpText) + '</p>' : ''); }
   function lockCard(txt) { return '<div class="card lock">' + head('Switching on', 'lock', txt) + '<div class="row2"><button class="go" data-sx="up">See my price</button></div></div>'; }
   function tile(n, l) { return '<div class="card"><b data-user>' + esc(n) + '</b><span>' + esc(l) + '</span></div>'; }
   function noData(j) { return '<div class="card"><p class="warn" data-user>' + esc((j && j.error) || 'Could not load') + '</p><div class="row2"><button data-sx="retry">Retry</button></div></div>'; }
@@ -163,7 +163,7 @@
     if (!j || !j.ok) return noData(j);
     if (!j.pro) return lockCard(j.locked);
     var r = j.report, h = '<div class="row2" style="margin:0 0 8px"><button data-sx-week="" class="' + (!S.week ? 'go' : '') + '">This week</button>' + (j.weeks || []).slice(0, 4).map(function (w) { return '<button data-sx-week="' + w.week + '" class="' + (S.week === w.week ? 'go' : '') + '" data-user>' + esc(w.label.split(' to ')[0]) + '</button>'; }).join('') + '</div>';
-    h += '<div class="card"><div class="hd"><h2 data-user>' + esc(r.label.replace(/ \(.*$/, '')) + '</h2><button class="q" data-sx-q="mail" aria-label="Help: email">?</button></div>' + (S.q === 'mail' ? '<p class="mu">' + esc(r.email.note) + '</p>' : '') + r.lines.map(function (l) { return '<p data-user>' + esc(l) + '</p>'; }).join('') + '</div>';
+    h += '<div class="card"><div class="hd"><h2 data-user>' + esc(r.label.replace(/ \(.*$/, '')) + '</h2>' + (window.ctInfo ? window.ctInfo('Email', r.email.note) : '<button class="q" data-sx-q="mail" aria-label="Help: email">?</button>') + '</div>' + (!window.ctInfo && S.q === 'mail' ? '<p class="mu">' + esc(r.email.note) + '</p>' : '') + r.lines.map(function (l) { return '<p data-user>' + esc(l) + '</p>'; }).join('') + '</div>';
     h += '<div class="g">' + tile(r.totals.views, 'views') + tile(r.totals.calls + r.totals.texts, 'contacts') + tile(r.totals.bookings, 'bookings') + tile(r.came_back, 'came back') + '</div>';
     if (r.pages.length) h += '<div class="card">' + head('Most read', 'most', 'The pages read most in this report.') + r.pages.map(function (p) { return row(p.label, '', '<em data-user>' + p.views + '</em>'); }).join('') + '</div>';
     return h;

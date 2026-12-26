@@ -42,8 +42,7 @@ function row(t,n,i){return '<button type="button" class="sr" data-sdi="'+i+'"><s
 var CH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 function open(){if(!ok())return;var host=document.getElementById('app')||document.body,old=host.querySelector('.ctsd');if(old)old.remove();
  var o=document.createElement('div');o.className='ctsd';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Seeds of inspiration');
- o.innerHTML='<div class="b"><div class="hd"><i class="g"></i><div class="r1"><b>Seeds of inspiration</b><button type="button" class="x" data-sdx aria-label="Close">&times;</button></div>'+
-  '<p class="sub">Questions homeowners are searching right now. Tap one and tell Sophia what you know.</p></div><div class="ls"><p class="em">Loading…</p></div></div>';
+ o.innerHTML='<div class="b"><div class="hd"><i class="g"></i><div class="r1"><b>Seeds of inspiration</b>'+(window.ctInfo?ctInfo('Seeds of inspiration','Questions homeowners are searching right now. Tap one and tell Sophia what you know.'):'<span></span>')+'<button type="button" class="x" data-sdx aria-label="Close">&times;</button></div></div><div class="ls"><p class="em">Loading…</p></div></div>';
  host.appendChild(o);requestAnimationFrame(function(){o.classList.add('in')});
  var b=o.querySelector('.b'),ls=o.querySelector('.ls'),c=city(),gone=false;
  function cl(then){if(gone)return;gone=true;document.removeEventListener('keydown',kd);o.classList.remove('in');b.style.transform='';setTimeout(function(){o.remove();if(then)then()},260)}
