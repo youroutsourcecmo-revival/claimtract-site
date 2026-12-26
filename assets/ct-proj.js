@@ -58,10 +58,10 @@
   var KEYS=Object.keys(I),RESET=['i','close','k','towns','d','sc','vv','bk','sr','vps','lu','lv','pieces','shares','duty','w','tg','dw','cap','days'];
   function html(extra){
     return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks.">'+
-    '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span>Your next 52 weeks</span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="mode" aria-label="Show each week" aria-pressed="false">'+ic('bars')+'</button><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button></span></div>'+
+    '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span>52 weeks</span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="padre" style="display:none"></button><button type="button" class="ctpj-ib" data-pz="mode" aria-label="Show each week" aria-pressed="false">'+ic('bars')+'</button><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button></span></div>'+
     '<button type="button" class="ctpj-hd2" data-pz="hd" aria-label="What this number is. Tap to hear Esther."><span class="ctpj-bn" data-pz="bn"></span> <span class="ctpj-bl" data-pz="bl"></span></button><div class="ctpj-sb" data-pz="bs"></div><button type="button" class="ctpj-qt" data-pz="qt" aria-label="The quiet count. Tap to see how it is worked out."></button>'+
     '<svg class="ctpj-ch" data-pz="svg" viewBox="0 0 320 190" role="img" aria-label="Line chart"></svg>'+
-    '<div class="ctpj-pl" data-pz="pl" style="display:none"><div class="ctpj-sb" data-pz="gl" style="text-align:center"></div><div class="ctpj-fn" data-pz="fn"></div><button type="button" class="ctpj-lk" data-pz="padre"></button></div>'+
+    '<div class="ctpj-pl" data-pz="pl" style="display:none"><div class="ctpj-sb" data-pz="gl" style="text-align:center"></div><div class="ctpj-fn" data-pz="fn"></div></div>'+
     '<div class="ctpj-hy" data-pz="hy" aria-live="polite"></div>'+
     '<div class="ctpj-wk" data-pz="wks"><button type="button" data-pz="w-" aria-label="One week earlier">&minus;</button><div class="ctpj-sl"><div class="ctpj-tr"><i data-pz="fill"></i></div><span class="ctpj-kn" data-pz="kn"></span><input type="range" min="1" max="'+WK+'" step="1" value="8" data-pz="rng" aria-label="Week, 1 to 52"></div><button type="button" data-pz="w+" aria-label="One week later">+</button></div>'+
     '<div class="ctpj-sb" data-pz="wl" style="text-align:center"></div>'+
@@ -167,7 +167,7 @@
         hy.innerHTML=h}
       var qt=$('qt'),sc0=m.scans[w],cv0=m.convo[w],qn=Math.max(0,sc0-cv0);QT={sc:sc0,cv:cv0,q:qn,w:w};
       if(!WKM&&k==='convo'){qt.style.display='block';qt.innerHTML='Looked, haven\'t started a conversation: <b>'+nf(qn)+'</b>'}else qt.style.display='none';
-      var pr=$('padre'),pg=padGet();if(pr){pr.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';pr.setAttribute('aria-label',pg?'Your pad of 50':'Time my pad of 50')}
+      var pr=$('padre'),pg=padGet();if(pr){pr.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';pr.setAttribute('aria-label',pg?'Your pad of 50':'Time my pad of 50');pr.style.display=WKM?'':'none'}
       tiles(m,w)}
     function lever(k,v){v=parseFloat(v);if(isNaN(v))return;var sp=null;KEYS.forEach(function(x){(I[x][3]||[]).concat([['lu','',0,100,10,'%',100],['lv','',5,40,1,'%',100]]).forEach(function(s){if(s[0]===k)sp=s})});if(!sp)return;st[k]=Math.min(Math.max(v,sp[2]),sp[6])}
     var QT={sc:0,cv:0,q:0,w:1},NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten'],PADK='ct_pad';
