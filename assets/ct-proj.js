@@ -151,6 +151,7 @@
       var WKM=!!st.mode,pl=plan();$('bn').textContent=WKM?nf(pl.P):nf(m[k][w]);$('bl').textContent=WKM?'target':(k==='convo'?(m[k][w]===1?'new conversation':'new conversations'):k==='views'?'estimated views':I[k][1].toLowerCase())+' by week '+w;
       $('bs').textContent=WKM?(function(){var A=actual(pl);if(!A.days)return nf(pl.pd)+' \u00d7 '+pl.dd;return nf(A.tot)+' of '+nf(A.P)})():(isOff(k)?'Off. Not counted until you turn it on.':(k==='convo'&&w>0?(function(){var rr=CAL&&CAL.real?CAL.real[w]:null,pj=CAL&&CAL.proj&&rr!=null?CAL.proj[w]:wkArr(m,'convo')[w],t0=rr!=null?'Week '+w+': projected '+(pj<.5?'under 1':wn(pj))+', actual '+rr+'.':'Week '+w+' on its own: '+(pj<.5?'under 1 new conversation.':'about '+wn(pj)+' new conversation'+(Math.round(pj)===1?'':'s')+'.');if(CAL&&CAL.n>=4)t0+=Math.abs(CAL.cal-1)<.05?' Running about as projected.':' Running at '+n1(CAL.cal)+' times your projection. The weeks ahead move with it.';return t0})():''));
       $('wl').textContent=WKM?'':'Week '+w+(m[k][WK]!==bs[k][WK]?' \u00b7 dashed grey is your starting hypothesis':'');
+      if(!WKM){st.full=$('bn').textContent+' '+$('bl').textContent+'. '+$('bs').textContent+' '+(m[k][WK]!==bs[k][WK]?'The dashed grey line is your starting hypothesis.':'');var off0=isOff(k);$('bl').textContent='week '+w;$('bs').textContent=off0?'Off':'';$('wl').textContent=''}
       var f=(w-1)/(WK-1);$('kn').style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';$('fill').style.width=(f*100).toFixed(1)+'%';$('rng').value=w;
       $('svg').innerHTML=WKM?chartPlan(pl):chart(m[k],bs[k],w);$('svg').style.display='';$('pl').style.display=WKM?'':'none';$('wks').style.display=WKM?'none':'';$('wl').style.display=WKM?'none':'';
       if(WKM){$('gl').textContent=(pl.over?n1(pl.conv):pl.g)+' conversation'+((pl.over?pl.conv:pl.g)===1?'':'s')+' this week';
@@ -166,7 +167,7 @@
         if(hy.style.display==='block')h+='<button type="button" class="cx" data-pz="cx" aria-label="Close and go back to all your data">\u00d7</button>';
         hy.innerHTML=h}
       var qt=$('qt'),sc0=m.scans[w],cv0=m.convo[w],qn=Math.max(0,sc0-cv0);QT={sc:sc0,cv:cv0,q:qn,w:w};
-      if(!WKM&&k==='convo'){qt.style.display='block';qt.innerHTML='Looked, haven\'t started a conversation: <b>'+nf(qn)+'</b>'}else qt.style.display='none';
+      if(!WKM&&k==='convo'){qt.style.display='block';qt.innerHTML='<b>'+nf(qn)+'</b> quiet'}else qt.style.display='none';
       var pr=$('padre'),pg=padGet();if(pr){pr.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';pr.setAttribute('aria-label',pg?'Your pad of 50':'Time my pad of 50');pr.style.display=WKM?'':'none'}
       tiles(m,w)}
     function lever(k,v){v=parseFloat(v);if(isNaN(v))return;var sp=null;KEYS.forEach(function(x){(I[x][3]||[]).concat([['lu','',0,100,10,'%',100],['lv','',5,40,1,'%',100]]).forEach(function(s){if(s[0]===k)sp=s})});if(!sp)return;st[k]=Math.min(Math.max(v,sp[2]),sp[6])}
@@ -246,7 +247,7 @@
       if(key==='qt'){var Q=QT,t1='Scans '+nf(Q.sc)+', minus conversations '+nf(Q.cv)+', equals the quiet: '+nf(Q.q)+' homeowner'+(Q.q===1?'':'s')+' who looked and have not started a conversation, by week '+Q.w+'. ';if(Q.cv>Q.sc&&Q.sc>0)t1+='More conversations than scans means some came from website views, so the quiet shows 0. ';if(!st.pieces)t1+='Direct marketing pieces are off, so scans count as 0. Turn them on to see who scans. ';toast('The quiet',t1+'These homeowners are the ones you stay remembered by. It is a reality-based hypothesis until real scans arrive.',[['How it works','pz:how:convo']]);return}
       if(key==='padre'){var pg1=padGet();if(!pg1){st.padre=1;ACT('pad:1');return}toast('Your pad of 50','Your pad of 50 takes '+pg1.min+' minutes. That is '+nf(pg1.day)+' cards a day at '+pg1.hrs+' hour'+(pg1.hrs===1?'':'s')+' a day. Has your pace changed?',[['Retime it','pz:padre'],['Keep it','pz:noop']]);return}
       if(key==='mode'){st.mode=st.mode?0:1;paint();if(st.mode){ACT('ask:1');return}if(soundOn())toast(st.mode?'This week':'Your year',st.mode?'This is one week. Choose how many conversations you want and I show how many pieces to put out, and how many scans, videos and boxes that takes. Tap the bars icon again to go back to the year.':'Back to your next 52 weeks.');return}
-      if(key==='hd'){if(st.mode){if(soundOn())planToast();return}if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
+      if(key==='hd'){if(st.mode){if(soundOn())planToast();return}toast(I[st.cur][1],(st.full?st.full+' ':'')+I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
       if(key.indexOf('ic:')===0){var x=key.slice(3);if(st.cur===x){st.cur='convo';st.openC=false}else{st.cur=x;st.openC=false}paint();if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
     };
     window.addEventListener('click',H,true);
