@@ -20,8 +20,8 @@
   '.ctpj-sl{position:relative;flex:1;height:44px}.ctpj-sl input{position:absolute;inset:0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer;z-index:2}'+
   '.ctpj-tr{position:absolute;left:12px;right:12px;top:20px;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}.ctpj-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#F2A600}'+
   '.ctpj-kn{position:absolute;top:10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#FFF3D6;border:3px solid #F2A600}'+
-  '.ctpj-sw{display:flex;gap:6px;margin:8px 0 6px}.ctpj-sw button{flex:1;min-height:52px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#B9C4D6;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:2px 4px;font-family:inherit}'+
-  '.ctpj-sw button .i{font-size:19px}.ctpj-sw button[aria-pressed=true]{background:#F2A600;border-color:#F2A600;color:#1a1200}'+
+  '.ctpj-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:8px 0 2px}.ctpj-sw button{background:transparent;border:0;color:#6b778f;min-height:52px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:2px;border-radius:0}'+
+  '.ctpj-sw button .i{font-size:28px}.ctpj-sw button[aria-pressed=true]{color:#F2A600}'+
   '.ctpj-ic{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.ctpj-ic button{background:transparent;border:0;color:#B9C4D6;min-height:52px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:2px;border-radius:0}'+
   '.ctpj-ic button .i{font-size:28px}.ctpj-ic button[aria-pressed=true]{color:#F2A600}.ctpj-ic button.off{opacity:.4}'+
   '.ctpj-hy{position:relative;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;margin:6px 0;display:none}'+
@@ -62,7 +62,7 @@
     '<div class="ctpj-hy" data-pz="hy" aria-live="polite"></div>'+
     '<div class="ctpj-wk"><button type="button" data-pz="w-" aria-label="One week earlier">&minus;</button><div class="ctpj-sl"><div class="ctpj-tr"><i data-pz="fill"></i></div><span class="ctpj-kn" data-pz="kn"></span><input type="range" min="1" max="'+WK+'" step="1" value="8" data-pz="rng" aria-label="Week, 1 to 52"></div><button type="button" data-pz="w+" aria-label="One week later">+</button></div>'+
     '<div class="ctpj-sb" data-pz="wl" style="text-align:center"></div>'+
-    '<div class="ctpj-sw"><button type="button" data-pz="t:pieces" aria-pressed="false">'+ic('qrcode')+'<span>Pieces <b data-pz="tv:pieces">Off</b></span></button><button type="button" data-pz="t:shares" aria-pressed="false">'+ic('share')+'<span>Shares <b data-pz="tv:shares">Off</b></span></button><button type="button" data-pz="t:duty" aria-pressed="false">'+ic('headset')+'<span>On duty <b data-pz="tv:duty">Off</b></span></button></div>'+
+    '<div class="ctpj-sw"><button type="button" data-pz="t:pieces" aria-pressed="false" aria-label="Direct marketing pieces">'+ic('qrcode')+'</button><button type="button" data-pz="t:shares" aria-pressed="false" aria-label="Shares">'+ic('share')+'</button><button type="button" data-pz="t:duty" aria-pressed="false" aria-label="On duty">'+ic('headset')+'</button></div>'+
     '<div class="ctpj-ic" data-pz="icons"></div></div>'}
   var PAINTS=[];
   window.ctProjSet=function(o){var st=window.__ctProjSt;if(!st)return;for(var k in o){st[k]=o[k];if(k==='r')st.close=Math.round(o[k]*100)}PAINTS.forEach(function(f){try{f()}catch(e){}})};
@@ -103,7 +103,7 @@
       st.r=st.close/100;var w=st.w,m=model(P()),bs=model(base()),k=st.cur,L=I[k][3],h='';
       var ic$=$('icons');if(!ic$.firstChild){KEYS.forEach(function(x){var b=document.createElement('button');b.type='button';b.setAttribute('data-pz','ic:'+x);b.setAttribute('aria-label',I[x][1]+', tap for details');b.setAttribute('aria-pressed','false');b.innerHTML=ic(I[x][0]);ic$.appendChild(b)})}
       KEYS.forEach(function(x){var b=root.querySelector('[data-pz="ic:'+x+'"]');b.setAttribute('aria-pressed',x===k?'true':'false');b.className=isOff(x)?'off':''});
-      ['pieces','shares','duty'].forEach(function(x){root.querySelector('[data-pz="t:'+x+'"]').setAttribute('aria-pressed',st[x]?'true':'false');$('tv:'+x).textContent=st[x]?'On':'Off'});
+      ['pieces','shares','duty'].forEach(function(x){var b=root.querySelector('[data-pz="t:'+x+'"]');b.setAttribute('aria-pressed',st[x]?'true':'false');b.setAttribute('aria-label',NM[x]+', '+(st[x]?'on':'off')+'. Tap to learn more.')});
       root.querySelector('.ctpj-back').style.display=k==='convo'?'none':'flex';
       root.querySelector('[data-pz="reset"]').className='ctpj-ib'+(changed()?' on':'');
       $('bn').textContent=nf(m[k][w]);$('bl').textContent=(k==='views'?'estimated views':I[k][1].toLowerCase())+' by week '+w;
@@ -124,11 +124,17 @@
     function lever(k,v){v=parseFloat(v);if(isNaN(v))return;var sp=null;KEYS.forEach(function(x){(I[x][3]||[]).concat([['lu','',0,100,10,'%',100],['lv','',5,40,1,'%',100]]).forEach(function(s){if(s[0]===k)sp=s})});if(!sp)return;st[k]=Math.min(Math.max(v,sp[2]),sp[6])}
     ACT=function(a){var p=a.split(':'),op=p[0],k=p[1];
       if(op==='how'){var L=I[k][3];toast(I[k][1]+', how it works',I[k][4],L?[['Take me there','pz:go:'+k]]:[])}
-      else if(op==='go'){st.cur=k;st.openC=true;paint()}};
-    var TG={pieces:['Direct marketing pieces are on. Scans now count in your scoreboard and your projection.','Direct marketing pieces are off. They are not in your scoreboard or your projection. You can turn them on any time. Real scans always count.','scans'],
-      shares:['Shares are on. This adds what a reality-based hypothesis of shares would bring. Real link views always count.','Shares are off. Only real link views count. You can turn them on any time.','shares'],
-      duty:["When you're on duty, anyone who messages you or tries to get information through your domain comes to you. You are the backstop. You become the closer, instead of your assistant fronting. Slide it up to see what your own closing would add.",'Off duty, your assistant handles every conversation.','booked']};
-    var NM={pieces:'Pieces',shares:'Shares',duty:'On duty'};
+      else if(op==='go'){st.cur=k;st.openC=true;paint()}
+      else if(op==='tog'){st[k]=st[k]?0:1;if(st[k]){st.cur=TG[k][2];st.openC=true}paint()}
+      else if(op==='pshow'){st.pseen=1;try{localStorage.setItem('ct_pcs_seen','1')}catch(e){}var x=document.createElement('i');x.setAttribute('data-go','doors');x.hidden=true;(document.querySelector('.app')||document.body).appendChild(x);x.click();x.remove();setTimeout(function(){var l=document.querySelector('[data-tk="lesson"]');if(l)l.click()},500)}};
+    var TG={pieces:['Direct marketing pieces are on. Your projection now includes what your cards would bring, a reality-based hypothesis until your own scans arrive. Real scans always count.','Direct marketing pieces are off. Your projection leaves out what your cards would bring, and the number is your claims and your pages alone. Real scans always count.','scans'],
+      shares:['Shares are on. Your projection now includes what shared cards would bring, a reality-based hypothesis until real shares arrive. Real link views always count.','Shares are off. Only real link views count.','shares'],
+      duty:["On duty means you are the closer. Anyone who messages you or tries to get information through your domain comes to you first, and your assistant steps back. Slide how many you take live to see what your own closing would add.",'Off duty, your assistant handles every conversation.','booked']};
+    var NM={pieces:'Direct marketing pieces',shares:'Shares',duty:'On duty'};
+    function seenP(){if(st.pseen)return true;try{return localStorage.getItem('ct_pcs_seen')==='1'}catch(e){return false}}
+    function swToast(t){var on=st[t],b;if(t==='pieces'&&!on&&!seenP()){toast(NM[t],'These are the cards you leave at a door. Each one has a code. A homeowner scans it, watches a short video, and can start a conversation with you. Before you turn them on, let me show you the card and where you print it.',[['Show me','pz:pshow']]);return}
+      if(on)b=[['Turn off','pz:tog:'+t]];else{b=[['Turn on','pz:tog:'+t]];if(t==='pieces')b.push(['Show me again','pz:pshow'])}
+      toast(NM[t]+(on?', on':', off'),on?TG[t][0].replace(/^[^.]*\. /,function(m){return m}):TG[t][1],b)}
     var H=function(e){if(!document.contains(root)){window.removeEventListener('click',H,true);return}var b=e.target.closest&&e.target.closest('[data-pz]');if(!b||!root.contains(b))return;var key=b.getAttribute('data-pz');
       if(key==='rng'||key.indexOf('rg:')===0||key.indexOf('nb:')===0){e.stopPropagation();return}
       e.stopImmediatePropagation();e.preventDefault();
@@ -138,7 +144,7 @@
       if(key==='w+'){st.w=Math.min(WK,st.w+1);keep=true;paint();keep=false;return}
       if(key==='wf'){toast('Where this came from',I[st.cur][4],[]);return}
       if(key.indexOf('on1:')===0){st[key.slice(4)]=1;paint();toast('Turned on','Turned on. It now counts.');return}
-      if(key.indexOf('t:')===0){var t=key.slice(2);st[t]=st[t]?0:1;if(st[t]){st.cur=TG[t][2];st.openC=true}paint();if(soundOn()){toast(NM[t]+(st[t]?' on':' off'),st[t]?TG[t][0]:TG[t][1],st[t]?[['Take me there','pz:go:'+TG[t][2]]]:[])}return}
+      if(key.indexOf('t:')===0){swToast(key.slice(2));return}
       if(key.indexOf('ic:')===0){var x=key.slice(3);if(st.cur===x){st.cur='convo';st.openC=false}else{st.cur=x;st.openC=false}paint();if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
     };
     window.addEventListener('click',H,true);
