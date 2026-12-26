@@ -53,7 +53,7 @@
   pages:['files','Pages online','Articles built from your claims, about 6 a claim plus a local article for each town you serve.',[INSP],'Every claim becomes a set of articles on your site. More claims, more pages.'],
   found:['search','Pages found','Pages Google has found. They show about 5 weeks after they are built, so this moves before views do. The delay is an estimate, because Google sets its own pace.',null,'Google needs time to find a new page. About 5 weeks. This number moves first, before the views do.'],
   shares:['share','Shares','Views that came through a link a homeowner shared. Real link views always count. The share numbers here are a reality-based hypothesis until real ones arrive.',[['sr','Homeowners who share',0,20,1,'%',100],['vps','Views a share',0,10,1,'',50]],'A homeowner shares their card. Anyone who opens that link counts as a view.']};
-  var KEYS=Object.keys(I),RESET=['i','close','k','towns','d','sc','vv','bk','sr','vps','lu','lv'];
+  var KEYS=Object.keys(I),RESET=['i','close','k','towns','d','sc','vv','bk','sr','vps','lu','lv','pieces','shares','duty','w'];
   function html(extra){
     return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks. A baseline.">'+
     '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span>Your next 52 weeks</span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button><span class="ctpj-bd" data-pz="bd">Baseline</span></span></div>'+
@@ -81,7 +81,7 @@
     function P(){var p=Object.assign({},st);p.close=st.close;return p}
     function base(){return Object.assign({},D,{pieces:st.pieces,shares:st.shares,duty:st.duty,w:st.w})}
     function isOff(k){return(k==='scans'&&!st.pieces)||(k==='shares'&&!st.shares)}
-    function changed(){var live=['i','close','k','towns','bk','vv'];if(st.pieces)live.push('d','sc');if(st.shares)live.push('sr','vps');if(st.duty)live.push('lu','lv');return live.some(function(k){return st[k]!==D[k]})}
+    function changed(){var live=['i','close','k','towns','bk','vv'];if(st.pieces)live.push('d','sc');if(st.shares)live.push('sr','vps');if(st.duty)live.push('lu','lv');return live.some(function(k){return st[k]!==D[k]})||st.pieces!==D.pieces||st.shares!==D.shares||st.duty!==D.duty||st.cur!=='convo'}
     function niceMax(v){if(v<=4)return 4;var e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e,n=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10;return n*e}
     function chart(a,g,w){var X0=34,X1=312,Y0=160,Y1=24,mx=niceMax(Math.max(a[WK],g?g[WK]:0,1)),X=function(i){return X0+i*(X1-X0)/WK},Y=function(v){return Y0-(Y0-Y1)*v/mx},s='';
       for(var t=0;t<=4;t++){var v=mx*t/4;s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="rgba(255,255,255,.12)"/><text x="'+(X0-4)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="#9AA6BA" text-anchor="end">'+(mx>=1000?nf(v):(Math.round(v*10)/10))+'</text>'}
@@ -139,7 +139,7 @@
       if(key==='rng'||key.indexOf('rg:')===0||key.indexOf('nb:')===0){e.stopPropagation();return}
       e.stopImmediatePropagation();e.preventDefault();
       if(key==='back'||key==='cx'){st.cur='convo';st.openC=false;paint();return}
-      if(key==='reset'){if(!changed()){toast('Starting hypothesis','You are already at your starting hypothesis.');return}RESET.forEach(function(x){st[x]=D[x]});paint();toast('Starting hypothesis','Back to my starting hypothesis.');return}
+      if(key==='reset'){if(!changed()){toast('Starting hypothesis','You are already at your starting hypothesis.');return}RESET.forEach(function(x){st[x]=D[x]});st.r=D.close/100;st.cur='convo';st.openC=true;paint();toast('Starting hypothesis','Back to the baseline: direct marketing pieces, shares and on duty are all off, and the card is back on conversations.');return}
       if(key==='w-'){st.w=Math.max(1,st.w-1);keep=true;paint();keep=false;return}
       if(key==='w+'){st.w=Math.min(WK,st.w+1);keep=true;paint();keep=false;return}
       if(key==='wf'){toast('Where this came from',I[st.cur][4],[]);return}
