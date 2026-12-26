@@ -1,6 +1,6 @@
 /* ClaimTract walk-on: a short pop-up video of a presenter who walks on to the visitor, plus a cartoon adjuster closer when the visitor starts to leave.
    Dec 26: the green is keyed out in the browser (assets/ct-walkon-key.js), so the character stands cut out with no rectangle. On the homeowner card (the watch-video card an adjuster shares) the same character
-   stands ON the card video (upper right corner, clear of the play button, headline, scrub line and bars) and speaks one short line BEFORE the card video plays; the moment the card video plays, the character closes. No captions and no speech bubbles anywhere: only the cut-out character, a sound button and an X. Home page: walk-on + closer, as before.
+   stands ON the card video (lower right, her lower edge on the video's bottom edge, under the scrub line, never taking a tap) and speaks one short line BEFORE the card video plays; the moment the card video plays, the character closes. No captions and no speech bubbles anywhere: only the cut-out character, a sound button and an X. Home page: walk-on + closer, as before.
    THE ONE SWITCH: set to true to turn it on for everyone. Off, the script does nothing at all.
    Preview without turning it on: add ?walkon=1 to the page address (the preview records nothing; ?walkon=1&cast=emma picks the presenter). */
 var CT_WALKON_ON = false;
@@ -22,7 +22,7 @@ var CT_WALKON_ON = false;
   css.textContent = '.ctwo{position:fixed;z-index:2147483000;display:flex;flex-direction:column;align-items:flex-end;width:min(300px,calc(100vw - 24px));font:16px/1.3 Inter,system-ui,sans-serif;color:#222;box-sizing:border-box;pointer-events:none}' +
     '.ctwo *{box-sizing:border-box}.ctwo>*{pointer-events:auto}' +
     /* no captions, no bubble: just two round 44px buttons (sound, close) in the same dark round style as the card's own X */
-    '.ctwo .ctl{display:flex;gap:4px;justify-content:flex-end}.ctwo.card{flex-direction:row;align-items:flex-start;width:auto}.ctwo.card .ctl{flex-direction:column;gap:0}' +
+    '.ctwo .ctl{display:flex;gap:4px;justify-content:flex-end}.ctwo.card{flex-direction:row;align-items:flex-start;width:auto}.ctwo.card .ctl{flex-direction:row;gap:0;margin-right:-6px}.ctwo.card{z-index:2147482001}.ctwo.card .st{margin-top:0;clip-path:inset(0 0 8px 0)}' +
     '.ctwo button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.ctwo .x,.ctwo .snd{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(17,24,32,.78);padding:0;display:flex;align-items:center;justify-content:center}' +
     '.ctwo svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}' +
@@ -68,10 +68,10 @@ var CT_WALKON_ON = false;
   function fit() {
     if (!box) return;
     if (mode === 'card' && cardVid && cardVid.isConnected) {
-      /* ON the card video: upper right corner (the cartoon's emptiest corner: no play button, headline, scrub line or bars there), stepping a little over the right edge */
-      var vr = cardVid.getBoundingClientRect(), bw2 = box.offsetWidth, over = 10;
+      /* Dec 27: stands on the bottom edge of the card video, lower right, waist-up as if behind the frame's bottom edge. Her bottom 8px is clipped so the scrub line stays fully visible (pointer-events none, so the whole video stays tappable); sound and X sit in a row just left of her head, above the scrub line's 40px touch strip. */
+      var vr = cardVid.getBoundingClientRect(), bw2 = box.offsetWidth, bh2 = box.offsetHeight, over = 4;
       var L = Math.min(innerWidth - bw2 - 2, vr.right - bw2 + over);
-      box.style.left = Math.max(2, L) + 'px'; box.style.top = Math.max(2, vr.top + 2) + 'px'; box.style.right = 'auto'; box.style.bottom = 'auto'; box.__score = 0;
+      box.style.left = Math.max(2, L) + 'px'; box.style.top = Math.max(2, vr.bottom - bh2) + 'px'; box.style.right = 'auto'; box.style.bottom = 'auto'; box.__score = 0;
       return;
     }
     var vw = innerWidth, vh = innerHeight, bw = box.offsetWidth, bh = box.offsetHeight, edge = mode === 'home' && vw >= 700 ? 20 : 12, bars = 0, clear = [];
