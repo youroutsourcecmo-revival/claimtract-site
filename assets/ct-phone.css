@@ -1,0 +1,17 @@
+/* Phone floor (Dec 26): on phones nothing under 13px, no tap target under 40px. Look unchanged otherwise. */
+@media (max-width:600px){
+/* text */
+.dlb,.pgby,.ctym span,.ctyh span,.ctyn small,.sgg span b,.sgg span small,.sgab,.sgab span,.sglk li,.yrc div span,.yrm i,.apwho,.clp .cls,.fdo b small,.pstrip b small,.prc .terms,.ctg,header.top b small,.pab-ts-lbl,.pab-ts-lbl b,.ctl-rh small,.rc .rl,.sc-interp,.lpv-h div span,.sc-host section span,.sc-host section>span{font-size:13px !important}
+.sc-host span{font-size:max(13px,1em)}
+/* taps */
+select.vsel,.ctf-btns button,button.cth-ctfb,.cta button.cth-ctfb,details>summary,.ob-scr>button,#vcfBtn,#qrBtn,#shBtn,#hshMms{min-height:40px !important;box-sizing:border-box}
+.cth-mx,.vm-x{min-width:40px !important;min-height:40px !important}
+#vcfBtn,#qrBtn,#shBtn,#hshMms{padding-top:10px;padding-bottom:10px}
+a.logo.ctlogo,.ctHdRow a,footer a{display:inline-flex !important;align-items:center;min-height:40px;min-width:40px;justify-content:center}
+#ctxt{min-width:40px !important}
+p>a:nth-of-type(3){min-width:40px}
+/* extra pages */
+.cty-h small,.cty-m em,.cty-snd,.note span,p.lb,#items .empty,.esb p,.esb em,#esx,.pg .s,.pg h2,.pg td{font-size:13px !important}
+.cty-snd,#esx{min-height:40px !important;box-sizing:border-box}
+#hfld,#hshr,#hspk,#hphn,#hvid{min-width:40px !important}
+}
