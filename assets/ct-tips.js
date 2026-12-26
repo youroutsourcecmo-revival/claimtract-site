@@ -18,6 +18,7 @@ function show(k,el,d){var F=window.ctFoundToast;if(!F||!F.add)return false;var i
 function onClick(e){if(bypass||!on())return;var t=e.target;if(!t||!t.closest)return;if(t.closest('.ctfz'))return;
  var tg=t.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;var r=keyOf(t);if(!r)return;var k=alias(r.k);if(SKIP[k])return;
  var d=TIPS[alias(k)];if(!d){gaps[k]=(gaps[k]||0)+1;return}
+ if(/^ccduty:/.test(k)&&r.el){var _b=(r.el.textContent||'').trim();if(/^(on|off) duty$/i.test(_b))d=[_b,d[1],d[2]]}/* title is the switch's own state, not 'On duty, off duty' */
  if(wasSeen(k))return;mark(k);
  if(show(k,r.el,d)){e.stopImmediatePropagation();e.preventDefault()}}
 window.addEventListener('click',onClick,true);
