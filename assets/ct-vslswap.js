@@ -32,12 +32,17 @@ document.head.appendChild(st);
 /* wrapper so the strip sits flush under the video */
 var wrap=document.createElement('div');wrap.id='svwrap';w.parentNode.insertBefore(wrap,w);wrap.appendChild(w);
 var strip=document.createElement('button');strip.type='button';strip.className='ah-strip';strip.hidden=true;wrap.appendChild(strip);
+/* desktop: captions sit in their own line under the picture, never over it (phone stays as it is) */
+var st2=document.createElement('style');st2.textContent='@media (min-width:900px){#story #svwrap>.vc-cap{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;display:flex!important;visibility:hidden;min-height:68px;padding:18px 8px 0;box-sizing:border-box;align-items:center;justify-content:center;color:#fff}#story #svwrap>.vc-cap.vc-on{visibility:visible}#story.ended #svwrap>.vc-cap{display:none!important}#story.ah-on #svwrap>.vc-cap:not(.ah-cap){display:none!important}#story:not(.ah-on) #svwrap>.ah-cap{display:none!important}}';document.head.appendChild(st2);
 var ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',ICON_BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 /* the second video, same frame */
 var v2=document.createElement('video');v2.id='storyV2';v2.setAttribute('playsinline','');v2.setAttribute('aria-label','What your homeowners see');v2.preload='none';v2.poster=POSTER;v2.src=SRC;v2.controls=true;
 var sve=w.querySelector('.sve');w.insertBefore(v2,sve||null);
 var cap=document.createElement('div');cap.className='vc-cap ah-cap';cap.setAttribute('aria-hidden','true');w.insertBefore(cap,sve||null);
 var ul2=document.createElement('ul');ul2.className='vc-list ah-list';ul2.setAttribute('aria-label','Your questions about this video. Tap one and Alex answers it.');ul.insertAdjacentElement('afterend',ul2);
+var mqD=window.matchMedia?window.matchMedia('(min-width:900px)'):null,mainCap=w.querySelector('.vc-cap:not(.ah-cap)');
+function placeCaps(){var d=!!(mqD&&mqD.matches);[mainCap,cap].forEach(function(c){if(!c)return;var host=d?wrap:w;if(c.parentNode!==host)host.appendChild(c)})}
+placeCaps();if(mqD){if(mqD.addEventListener)mqD.addEventListener('change',placeCaps);else if(mqD.addListener)mqD.addListener(placeCaps)}
 var on=false,resumeT=0,reached=false,rows={},curCap=-2,lastSwap=0,askT=0,raf=0;
 function fmtLabel(){strip.innerHTML=on?ICON_BACK+'<span>Back to my first video</span>':ICON_PLAY+'<span>See what your homeowners see</span>';strip.setAttribute('aria-label',on?'Back to my first video':'See what your homeowners see')}
 function stripShow(){var show=on||reached||v.ended||(v.currentTime||0)>=STRIP_AT-0.01;if(show)reached=true;strip.hidden=!show;wrap.classList.toggle('ah-has',show)}
