@@ -82,7 +82,7 @@
 
     // ---------- SAMPLE data for a new real account (Ezekiel Dec 9): used only when the real answer is empty; see ct-soon.js
     var SMP = window.__ctSoonSmp = window.__ctSoonSmp || {}, iso = window.__ctSoonIso || function (h) { return new Date(Date.now() - h * 36e5).toISOString(); }, proOf = window.__ctSoonPro || function (j) { return !!j.pro; };
-    var PG_TXT = 'A storm, a leak or a fire turns your week upside down. Your insurance company has an adjuster working for them.\n\nA public adjuster works for you. We document the damage, read your policy and handle the claim from the first call to the last check.\n\nCall or text, and we can come take a look this week.';
+    var PG_TXT = 'A storm, a leak or a fire turns your week upside down. Your insurance company has an adjuster working for them.\n\nA public adjuster works for you. We document the damage, read your policy and handle the claim from the first conversation to the last check.\n\nSend a message, and we can come take a look this week.';
     SMP.pages = function (j) {
       if (j.live || j.waiting || (j.cities || []).length || (j.partners || []).length) return null;
       var dmg = (j.damage || []).length ? j.damage.slice() : [{ key: 'roof', label: 'Roof and wind', status: 'new' }];

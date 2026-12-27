@@ -23,7 +23,7 @@ function open(){
  '<div class="lk"><i></i><div><small>claimtract.app &middot; video</small><b>Homeowner, watch this before you sign anything</b></div></div>'+
  '<div class="c"><span>&#128077; 12</span><span>3 comments</span></div>'+
  '<div class="bar"><button type="button" data-l>&#128077; Like</button><button type="button" data-l>&#128172; Comment</button><button type="button" data-l>&#8599; Share</button></div></div>'+
- '<div class="p" style="border-top:0"><div class="cm"><span></span><div><b>A neighbor</b>Needed this. Who do I call?</div></div></div></div>';
+ '<div class="p" style="border-top:0"><div class="cm"><span></span><div><b>A neighbor</b>Needed this. Who do I talk to?</div></div></div></div>';
  host.appendChild(o);
  o.addEventListener('click',function(e){if(e.target.closest('.x')){o.remove();return}var l=e.target.closest('[data-l]');if(l)l.classList.toggle('on')});
 }

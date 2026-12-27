@@ -8,7 +8,7 @@
  ['L3','Report it early',1,'report the claim|reported|late notice|notice of loss|deadline|prompt notice|how long do i have|time limit',"Why the claim should go in early and what the clock does."],
  ['L4','Proof of loss',0,'proof of loss|sworn|pol deadline',"The sworn proof of loss and its deadline."],
  ['L5','Documenting damage',1,'photo|photos|photograph|picture|document the|inventory|moisture reading|moisture meter|video of',"What to photograph and record before anything changes."],
- ['L6','When to call a water mitigation specialist, and why',1,'mitigation|mitigate|dry out|dry-out|burst pipe|water damage|leak|leaked|flood|tarp|board up|protect the home|further damage|emergency',"When to bring in a mitigation pro, and why the policy asks you to protect the home."],
+ ['L6','When to bring in a water mitigation specialist, and why',1,'mitigation|mitigate|dry out|dry-out|burst pipe|water damage|leak|leaked|flood|tarp|board up|protect the home|further damage|emergency',"When to bring in a mitigation pro, and why the policy asks you to protect the home."],
  ['L7','Mold begins with moisture',1,'mold|mildew|dark spot|musty|smell|discolor|bubbled|moisture',"How moisture turns into mold and what to look for."],
  ['L8','What mold does to the body, and why it matters',1,'allerg|spores|breathing|cough|sick from|health effect',"What mold exposure can do to people, and why it matters on a claim."],
  ['L9','Asbestos: when to stop, when to test, and what it does',1,'asbestos|popcorn ceiling|old tile|1970|1980|textured ceiling',"When to stop work, when testing is needed, and who may sample."],

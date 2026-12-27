@@ -24,7 +24,7 @@
     /* Ezeke Dec 13: Esther notices what's missing and asks the adjuster first; only on his Yes does she ask the homeowner */
     { id: 'e1', tid: 'm4', tab: 'Wind', to: 'Gloria', role: 'esther', ask: 1, items: it(['Photo of the bedroom ceiling']), due: iso(add(3)), made: iso(TODAY), note: '', log: [],
       reply: 'Sure, here it is. The stain is right over the bed.', photo: '/assets/claimphotos/ceiling2.jpg' },
-    { id: 'g2', tid: 'm4', tab: 'Wind', to: 'Me', role: 'me', items: it(['Call Mark Ellis to confirm Friday at 1']), due: iso(add(Math.max(1, (4 - TODAY.getDay() + 7) % 7 || 7))), made: iso(TODAY), note: '', log: [] },
+    { id: 'g2', tid: 'm4', tab: 'Wind', to: 'Me', role: 'me', items: it(['Check in with Mark Ellis to confirm Friday at 1']), due: iso(add(Math.max(1, (4 - TODAY.getDay() + 7) % 7 || 7))), made: iso(TODAY), note: '', log: [] },
     { id: 's1', tid: 'm8', tab: 'Wind', to: 'Tidewater Roof & Tarp', who: 'Dale Hutchins', role: 'ctr', items: it(['Tarp photos', 'Invoice']), due: iso(add(3)), made: iso(add(-1)),
       note: 'For the insurance company: photos of the roof before and after the tarp, and your invoice.', log: ['Asked by text, with an upload link'] },
     { id: 's2', tid: 'm8', tab: 'Water', to: 'ELR Restoration', who: 'Marcus Bell', role: 'ctr', items: [{ n: 'Photos', got: 1 }, { n: 'Estimate', got: 0 }, { n: 'Invoice', got: 0 }, { n: 'Drying logs', got: 0 }], due: iso(friday()), made: iso(add(-1)),
@@ -70,7 +70,7 @@
     return '<div class="rqd rqf"><p class="rqh">' + (role === 'me' ? 'Set a reminder' : 'Request something') + (tab ? ' · ' + esc(tab) : '') + '</p>' +
       '<label>To<select data-rqf="to">' + ps.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === p[0] ? ' selected' : '') + '>' + esc(x[2]) + '</option>'; }).join('') + '</select></label>' +
       (CHIPS[role].length ? '<div class="rqc">' + CHIPS[role].map(function (c) { return '<button type="button" data-rq="k|' + esc(c) + '"' + ((',' + f.what + ',').indexOf(', ' + c + ',') >= 0 || f.what.split(', ').indexOf(c) >= 0 ? ' class="on"' : '') + '>' + esc(c) + '</button>'; }).join('') + '</div>' : '') +
-      '<label>' + (role === 'me' ? 'Remind me to' : 'What you need') + '<input data-rqf="what" value="' + esc(f.what) + '" placeholder="' + (role === 'me' ? 'Call the desk adjuster' : 'Receipt, photos, invoice') + '"></label>' +
+      '<label>' + (role === 'me' ? 'Remind me to' : 'What you need') + '<input data-rqf="what" value="' + esc(f.what) + '" placeholder="' + (role === 'me' ? 'Check in with the desk adjuster' : 'Receipt, photos, invoice') + '"></label>' +
       (role === 'me' ? '' : '<label>Note<textarea data-rqf="note" rows="2" placeholder="Where to find it, what it is for">' + esc(f.note) + '</textarea></label>') +
       '<label>Due<input type="date" data-rqf="due" value="' + esc(f.due) + '" min="' + iso(TODAY) + '"></label>' +
       '<div class="rqb"><button data-rq="s|" class="g"' + (f.what.trim() ? '' : ' disabled') + '>' + (role === 'me' ? 'Set reminder' : 'Send request') + '</button><button data-rq="f|">Cancel</button></div></div>';

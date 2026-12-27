@@ -160,7 +160,7 @@
 },
 {
 "id": 675020,
-"t": "Water damage on ceiling in {city} who do I call first",
+"t": "Water damage on ceiling in {city} who do I talk to first",
 "cities": 51,
 "seen": 66
 },
@@ -262,7 +262,7 @@
 },
 {
 "id": 675026,
-"t": "What to do after property damage before calling insurance in {city}",
+"t": "What to do after property damage before you contact insurance in {city}",
 "cities": 31,
 "seen": 55
 },

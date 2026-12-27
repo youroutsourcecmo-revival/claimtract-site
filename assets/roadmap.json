@@ -4,7 +4,7 @@
  "items": [
   {
    "title": "Public Adjusters Training Course",
-   "desc": "Seventeen years of field playbook, from first call to paid. Included in every founder seat.",
+   "desc": "Seventeen years of field playbook, from first conversation to paid. Included in every founder seat.",
    "status": "coming",
    "id": "public-adjusters-training-course"
   },
@@ -40,7 +40,7 @@
   },
   {
    "title": "Visitor dashboard",
-   "desc": "Views, calls and bookings, page by page.",
+   "desc": "Views, conversations and bookings, page by page.",
    "status": "coming",
    "id": "visitor-dashboard"
   },

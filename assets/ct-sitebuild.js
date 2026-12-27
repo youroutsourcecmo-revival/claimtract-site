@@ -65,7 +65,7 @@
       inp('ph', 'Mobile number', v.ph, 'tel', 'autocomplete="tel" placeholder="(555) 555-5555"') + inp('em', 'Email', v.em, 'email', 'autocomplete="email"') +
       inp('ci', 'City or county you serve', v.ci) + inp('st', 'State', v.st, 'text', 'maxlength="2" style="text-transform:uppercase"') +
       '<div class="sbf"><label for="sb_lt">License type</label><select id="sb_lt">' + ['Public adjuster', 'Public adjuster apprentice', 'Other'].map(function (x) { return '<option' + (x === v.lt ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>' + inp('lic', 'License number', v.lic) + '</div>' +
-      '<div class="sbph"><span class="sbav"' + (ph ? ' style="background-image:url(\'' + esc(ph) + '\')"' : '') + '>' + (ph ? '' : esc(ini)) + '</span><div><b>Your photo</b><small>' + (ph ? 'This photo goes on your site and every card you send.' : 'Homeowners call the face they trust. Required.') + '</small></div><button type="button" class="sbsm" data-sbph>' + (ph ? 'Change' : 'Add my photo') + '</button></div>' +
+      '<div class="sbph"><span class="sbav"' + (ph ? ' style="background-image:url(\'' + esc(ph) + '\')"' : '') + '>' + (ph ? '' : esc(ini)) + '</span><div><b>Your photo</b><small>' + (ph ? 'This photo goes on your site and every card you send.' : 'Homeowners reach out to the face they trust. Required.') + '</small></div><button type="button" class="sbsm" data-sbph>' + (ph ? 'Change' : 'Add my photo') + '</button></div>' +
       '<label class="sbck"><input type="checkbox" id="sb_c1"><span>Optional: text me my sign-up code and alerts about my ClaimTract account at this number. Msg &amp; data rates may apply. Message frequency varies. Reply STOP to opt out, HELP for help. Consent is not required to use or buy ClaimTract. <a href="/text-messaging/" target="_blank" rel="noopener">Text policy</a></span></label>' +
       '<label class="sbck"><input type="checkbox" id="sb_c2"><span>I agree to the <a href="/terms/" target="_blank" rel="noopener">terms of use</a>, <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>, <a href="/data-processing/" target="_blank" rel="noopener">data processing addendum</a> and <a href="/content-distribution/" target="_blank" rel="noopener">content distribution authorization</a>.</span></label>' +
       '<div class="sber" aria-live="polite"></div><button type="button" class="sbgo" data-sbgo>Build my site</button></div>' +
@@ -106,7 +106,7 @@
       for (var i = 0; i < need.length; i++) { if (!val(need[i][0])) { bad(need[i][0], need[i][1]); return false; } }
       if (val('ph').replace(/\D/g, '').length < 10) { bad('ph', 'Your mobile number needs 10 digits.'); return false; }
       if (!/^\S+@\S+\.\S+$/.test(val('em'))) { bad('em', 'That email doesn\'t look right.'); return false; }
-      if (!S.head && !photoNow()) { bad('photo', 'Add your photo. Homeowners call the face they trust.'); return false; }
+      if (!S.head && !photoNow()) { bad('photo', 'Add your photo. Homeowners reach out to the face they trust.'); return false; }
       if (!$('#sb_c2').checked) { bad('c2', 'Tick the agreement to build your site.'); return false; }
       return true;
     }

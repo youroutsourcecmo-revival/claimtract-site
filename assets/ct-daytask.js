@@ -93,7 +93,7 @@
      if(!r.ok&&(r._s===404||r._s===405)){var fr=new FileReader();fr.onload=function(){window.__suPhoto=fr.result;try{localStorage.setItem('ct_daytask_photo',fr.result)}catch(e){}done(r)};fr.readAsDataURL(b);return}done(r)})})}}
 
   else if(key==='about'){var cnt=function(){var n=(v('ab').match(/\S+/g)||[]).length;$('.ct').textContent=n+' words'};
-   F.innerHTML='<label for="dt_ab">About you (about 250 words)</label><textarea id="dt_ab" maxlength="2600" placeholder="How long you\'ve done this. What kind of claims you take. Why you do it. What a homeowner can expect when they call you.">'+esc(pv('ab')||pv('about')||pv('story'))+'</textarea><div class="ct">0 words</div>';
+   F.innerHTML='<label for="dt_ab">About you (about 250 words)</label><textarea id="dt_ab" maxlength="2600" placeholder="How long you\'ve done this. What kind of claims you take. Why you do it. What a homeowner can expect when they reach out.">'+esc(pv('ab')||pv('about')||pv('story'))+'</textarea><div class="ct">0 words</div>';
    $('#dt_ab').oninput=cnt;cnt();save=function(){saveProfile({ab:v('ab'),story:v('ab')})}}
 
   else if(key==='areas'){S.spec=arr(pv('specs')).slice();

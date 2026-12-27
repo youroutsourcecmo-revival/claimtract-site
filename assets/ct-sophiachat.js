@@ -54,7 +54,7 @@ var PER={
    {t:'This is the sample office, so my answers here are scripted. Your own office answers every message for real.'}],
    speak:{t:'Got it. I’ll add that to today’s list and tell you when it’s done.'},
    eyes:{t:'Got the photo. Which claim folder should it go in?'}},
-  me:{speak:'Remind me to call the Palm Ave homeowner tomorrow morning.',eyes:['Water stain, Palm Ave',AB+'/assets/claimphotos/ceiling.jpg']},
+  me:{speak:'Remind me to check in with the Palm Ave homeowner tomorrow morning.',eyes:['Water stain, Palm Ave',AB+'/assets/claimphotos/ceiling.jpg']},
   th:function(){var now=Date.now();return [{id:'e1',at:now-5*3600e3,title:'Roofer’s photos for Palm Ave',msgs:[
    {r:'me',t:'Make sure the roofer sends the Palm Ave photos.'},
    {r:'her',t:'Done. I set a reminder for the roofer for 9 tomorrow. It keeps going until the photos are in the claim folder.',sm:1}]}]}},
