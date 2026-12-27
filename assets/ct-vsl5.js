@@ -75,3 +75,10 @@ function up(){var s=v.closest('#story');if(s)s.classList.toggle('cc-up',v.paused
 requestAnimationFrame(loop);
 window.ctVsl5={captions:CAPS,lines:LINES,questions:QS,checks:CHK};
 })();
+/* end-of-video headline: three wordings rotate between visitors, each visitor keeps theirs */
+(function(){var sve=document.querySelector('#story .sve');if(!sve||sve.querySelector('.svh'))return;
+var H=['One website. 100+ pages. All yours.','Your website, growing with every claim.','100+ homeowner questions. Answered on your website.'],i=-1;
+try{var k=localStorage.getItem('ct_svh');if(k!==null&&H[+k])i=+k}catch(e){}
+if(i<0){i=Math.floor(Math.random()*H.length);try{localStorage.setItem('ct_svh',String(i))}catch(e){}}
+var st=document.createElement('style');st.textContent='#story .sve .svh{margin:0 16px;max-width:520px;text-align:center;color:#fff;font-weight:800;font-size:20px;line-height:1.25}@media (max-width:899px){#story .sve .svh{font-size:17px}}';document.head.appendChild(st);
+var p=document.createElement('p');p.className='svh';p.textContent=H[i];var x=sve.querySelector('.svx');sve.insertBefore(p,x?x.nextSibling:sve.firstChild)})();
