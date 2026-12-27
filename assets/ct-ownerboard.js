@@ -80,6 +80,8 @@
       b.addEventListener('click', function () { pick(STATE.sel < 0 ? n - 1 : STATE.sel + a[2]); }); nav.appendChild(b);
     });
     w.appendChild(nav);
+    var fb = el('button', 'width:100%;min-height:44px;margin-top:8px;border-radius:10px;border:1px solid #5aa2ff;background:#1c2735;color:#e8edf3;font:600 16px system-ui', 'Full email picture'); fb.type = 'button';
+    fb.addEventListener('click', function () { if (typeof window.ctOpenEmailBoard === 'function') window.ctOpenEmailBoard(); }); w.appendChild(fb);
     if (unk > 0) w.appendChild(el('div', 'font-size:13px;color:#9fb0c3;margin-top:8px', unk + ' earlier days have no trustworthy count, so they show as unknown and are left out of the totals.'));
     pick(n - 1);
     return w;
