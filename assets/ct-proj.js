@@ -66,7 +66,7 @@
   function html(extra){
     return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks.">'+
     '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span></span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="padre" style="display:none"></button><button type="button" class="ctpj-ib" data-pz="mode" aria-label="Show each week" aria-pressed="false">'+ic('bars')+'</button><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button></span></div>'+
-    '<button type="button" class="ctpj-hd2" data-pz="hd" aria-label="What this number is. Tap to hear Esther."><span class="ctpj-bn" data-pz="bn"></span> <span class="ctpj-bl" data-pz="bl"></span></button><div class="ctpj-sb" data-pz="bs"></div><button type="button" class="ctpj-qt" data-pz="qt" aria-label="The quiet count. Tap to see how it is worked out."></button>'+
+    '<button type="button" class="ctpj-hd2" data-pz="hd" aria-label="What this number is. Tap to hear Esther."><span class="ctpj-bn" data-pz="bn"></span> <span class="ctpj-bl" data-pz="bl"></span></button><div class="ctpj-sb" data-pz="bs"></div><div class="ctpj-pb" data-pz="pb" style="display:none"><i></i></div><div data-ladder style="display:none"></div><button type="button" class="ctpj-qt" data-pz="qt" aria-label="The quiet count. Tap to see how it is worked out."></button>'+
     '<div class="ctpj-st" data-pz="st" style="display:none"></div>'+
     '<svg class="ctpj-ch" data-pz="svg" viewBox="0 0 320 190" role="img" aria-label="Line chart"></svg>'+
     '<div class="ctpj-bars" data-pz="bars" style="display:none"></div>'+
@@ -215,10 +215,11 @@
       $('bs').textContent=WKM?(function(){var A=actual(pl);if(!A.days)return nf(pl.pd)+' \u00d7 '+pl.dd;return nf(A.tot)+' of '+nf(A.P)})():(isOff(k)?'Off. Not counted until you turn it on.':(k==='convo'&&w>0?(function(){var rr=CAL&&CAL.real?CAL.real[w]:null,pj=CAL&&CAL.proj&&rr!=null?CAL.proj[w]:wkArr(m,'convo')[w],t0=rr!=null?'Week '+w+': projected '+(pj<.5?'under 1':wn(pj))+', actual '+rr+'.':'Week '+w+' on its own: '+(pj<.5?'under 1 new conversation.':'about '+wn(pj)+' new conversation'+(Math.round(pj)===1?'':'s')+'.');if(CAL&&CAL.n>=4)t0+=Math.abs(CAL.cal-1)<.05?' Running about as projected.':' Running at '+n1(CAL.cal)+' times your projection. The weeks ahead move with it.';return t0})():''));
       $('wl').textContent=WKM?'':'Week '+w+(m[k][WK]!==bs[k][WK]?' \u00b7 dashed grey is your starting hypothesis':'');
       if(!WKM){st.full=(st.fixed?'This one is fixed until your real weeks measure it, so there is nothing to change here. ':'')+$('bn').textContent+' '+$('bl').textContent+'. '+$('bs').textContent+' '+(m[k][WK]!==bs[k][WK]?'The dashed grey line is your starting hypothesis.':'');st.fixed=0;var off0=isOff(k);$('bl').textContent='week '+w;$('bs').textContent=off0?'Off':'';$('wl').textContent=''}
+      var LD=window.ctLadder,pbE=$('pb'),lmE=root.querySelector('[data-ladder]');if(lmE)lmE.style.display=WKM?'':'none';if(pbE)pbE.style.display=WKM&&LD?'':'none';if(WKM&&LD){var hb=LD.headline();$('bn').textContent=hb.n;$('bl').textContent=hb.l;$('bs').textContent=hb.s;if(pbE)pbE.firstChild.style.width=hb.pct+'%'}
       var f=(w-1)/(WK-1);$('kn').style.left='calc(12px + (100% - 24px) * '+f.toFixed(4)+')';$('fill').style.width=(f*100).toFixed(1)+'%';$('rng').value=w;
       $('svg').innerHTML=WKM?chartDays(pl):chart(m[k],bs[k],w);$('svg').style.display='';$('svg').style.cursor=WKM?'pointer':'';$('svg').setAttribute('viewBox',WKM?'0 0 320 250':'0 0 320 190');$('bars').style.display=WKM?'':'none';if(WKM)$('bars').innerHTML=daysHtml(pl);$('pl').style.display=WKM?'':'none';$('st').style.display=WKM?'':'none';if(WKM)ccPaint(pl);$('wks').style.display='none';$('wl').style.display=WKM?'none':'';
-      if(WKM){var bsum0=wkScans(),WW=weekRows(pl),A0=actual(pl);$('gl').textContent=nf(WW.sample?weekOut(WW):A0.tot)+' of '+nf(A0.days?A0.P:pl.P)+' cards out so far, '+nf(bsum0)+' of '+nf(pl.sc)+' scans'+(WW.sample?' (sample)':'');
-        var fv=[['qrcode','cards',nf(pl.P)],[I.scans[0],'scans',nf(pl.sc)],[I.video[0],'video',nf(pl.vid)],[I.box[0],'box',nf(pl.bx)],[I.convo[0],'convo',n1(pl.conv)]];$('fn').innerHTML=fv.map(function(c){return '<button type="button" data-pz="fc:'+c[1]+'" aria-label="'+c[1]+' '+c[2]+', tap for details">'+ic(c[0])+'<b>'+c[2]+'</b></button>'}).join('')}$('svg').setAttribute('aria-label',WKM?'Plan and cards out, day by day. Tap to hear what the two lines mean.':I[k][1]+' by week: '+nf(m[k][w])+' at week '+w+', '+nf(m[k][WK])+' at week 52');
+      if(WKM){var bsum0=wkScans(),WW=weekRows(pl),A0=actual(pl);$('gl').textContent=nf(WW.sample?weekOut(WW):A0.tot)+' cards out so far, '+nf(bsum0)+' scans'+(WW.sample?' (sample)':'');
+        var fv=[['qrcode','cards',nf(pl.P)],[I.scans[0],'scans',nf(pl.sc)],[I.video[0],'video',nf(pl.vid)],[I.box[0],'box',nf(pl.bx)],[I.convo[0],'convo',n1(pl.conv)]];$('fn').innerHTML=window.ctLadder?'':fv.map(function(c){return '<button type="button" data-pz="fc:'+c[1]+'" aria-label="'+c[1]+' '+c[2]+', tap for details">'+ic(c[0])+'<b>'+c[2]+'</b></button>'}).join('')}$('svg').setAttribute('aria-label',WKM?'Plan and cards out, day by day. Tap to hear what the two lines mean.':I[k][1]+' by week: '+nf(m[k][w])+' at week '+w+', '+nf(m[k][WK])+' at week 52');
       var hy=$('hy');
       if(!keep){
         if(k==='booked'&&st.duty)L=L.concat([['lu','Conversations I take live',0,100,10,'%',100],['lv','Those I take book',5,40,1,'%',100]]);
@@ -378,7 +379,7 @@
       if(key==='qt'){var Q=QT,t1='Scans '+nf(Q.sc)+', minus conversations '+nf(Q.cv)+', equals the quiet: '+nf(Q.q)+' homeowner'+(Q.q===1?'':'s')+' who looked and have not started a conversation, by week '+Q.w+'. ';if(Q.cv>Q.sc&&Q.sc>0)t1+='More conversations than scans means some came from website views, so the quiet shows 0. ';if(!st.pieces)t1+='Direct marketing cards are off, so scans count as 0. Turn them on to see who scans. ';toast('The quiet',t1+'These homeowners are the ones you stay remembered by. It is a reality-based hypothesis until real scans arrive.',[['How it works','pz:how:convo']]);return}
       if(key==='padre'){var pg1=padGet();if(!pg1){st.padre=1;ACT('pad:1');return}toast('Your pad of 50','Your pad of 50 takes '+pg1.min+' minutes. That is '+nf(pg1.day)+' cards a day at '+pg1.hrs+' hour'+(pg1.hrs===1?'':'s')+' a day. Has your pace changed?',[['Retime it','pz:padre'],['Keep it','pz:noop']]);return}
       if(key==='mode'){st.mode=st.mode?0:1;paint();if(st.mode){ACT('ask:1');return}if(soundOn())toast(st.mode?'This week':'Your year',st.mode?'This is one week. Choose how many conversations you want and I show how many cards to put out, and how many scans, videos and boxes that takes. Tap the bars icon again to go back to the year.':'Back to your next 52 weeks.');return}
-      if(key==='hd'){if(st.mode){if(soundOn())planToast();return}var Lh=I[st.cur][3];if(st.cur==='booked'&&st.duty)Lh=Lh.concat(SWL.duty);toast(I[st.cur][1],(st.full?st.full+' ':'')+I[st.cur][2],[['How it works','pz:how:'+st.cur]],(isOff(st.cur)?[]:fld(Lh)).concat([{show:true,slider:true,label:'Week',min:1,max:WK,step:1,val:st.w,unit:'',on:function(v){st.w=v;keep=true;paint();keep=false}}]));return}
+      if(key==='hd'){if(st.mode){if(window.ctLadder)window.ctLadder.headToast();else if(soundOn())planToast();return}var Lh=I[st.cur][3];if(st.cur==='booked'&&st.duty)Lh=Lh.concat(SWL.duty);toast(I[st.cur][1],(st.full?st.full+' ':'')+I[st.cur][2],[['How it works','pz:how:'+st.cur]],(isOff(st.cur)?[]:fld(Lh)).concat([{show:true,slider:true,label:'Week',min:1,max:WK,step:1,val:st.w,unit:'',on:function(v){st.w=v;keep=true;paint();keep=false}}]));return}
       if(key.indexOf('ic:')===0){var x=key.slice(3);if(st.cur===x){st.cur='convo';st.openC=false}else{st.cur=x;st.openC=false}paint();if(soundOn())toast(I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
     };
     window.addEventListener('click',H,true);
@@ -388,8 +389,21 @@
       if(key.indexOf('rg:')===0){var k=key.slice(3);lever(k,t.value);var nb=$('hy').querySelector('[data-pz="nb:'+k+'"]');if(nb)nb.value=t.value;keep=true;paint();keep=false}});
     root.addEventListener('change',function(e){var t=e.target,key=t.getAttribute&&t.getAttribute('data-pz');if(!key||key.indexOf('nb:')!==0)return;e.stopPropagation();lever(key.slice(3),t.value);paint()});
     ['pointerdown','touchstart'].forEach(function(n){root.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('[data-pz="rng"],[data-pz="tg"],[data-pz^="rg:"]'))e.stopPropagation()},{passive:true})});
-    PAINTS.push(paint);paint()}
+    PAINTS.push(paint);
+    /* Dec 27: the ladder writes its cards into THIS plan (one plan, never a second). Spread over the plan days that are on, less the one rest day. */
+    var LUK='ct_ladder_undo';
+    window.ctLadderPlan={
+      info:function(P){var c=pget(),n;if(c&&c.days&&c.days.length)n=c.days.length-(c.rest&&c.days.indexOf(c.rest)>=0?1:0);else n=plan().dd;n=Math.max(1,n);return{n:n,pd:Math.ceil(P/n),committed:!!(c&&c.days&&c.days.length)}},
+      apply:function(P,g){var prev=null,i=this.info(P),c=pget();try{prev=localStorage.getItem(PK);localStorage.setItem(LUK,JSON.stringify({prev:prev}))}catch(e){}
+        if(c&&c.days&&c.days.length){c.P=P;c.pd=i.pd;pput(c)}
+        else{var now=new Date(),wk=st.wake||7,ev=st.eve||18,d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(now.getHours()>=ev?1:0)),days=[],z=0;while(days.length<i.n&&z++<30){if((st.days||D.days)[d.getDay()])days.push(iso(d));d.setDate(d.getDate()+1)}
+          pput({v:2,P:P,pd:i.pd,g:g||st.tg||5,days:days,wake:wk,eve:ev,log:{},ok:{},un:{}});i=this.info(P)}
+        try{keep=true;paint();keep=false}catch(e){}return i},
+      canUndo:function(){try{return !!localStorage.getItem(LUK)}catch(e){return false}},
+      undo:function(){var u=null;try{u=JSON.parse(localStorage.getItem(LUK)||'null')}catch(e){}if(!u)return;try{if(u.prev==null)localStorage.removeItem(PK);else localStorage.setItem(PK,u.prev);localStorage.removeItem(LUK)}catch(e){}try{keep=true;paint();keep=false}catch(e){}}
+    };
+    paint()}
   function scan(){var l=document.querySelectorAll('[data-proj]:not([data-pi])');for(var i=0;i<l.length;i++){try{init(l[i])}catch(e){}}}
   new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',scan);scan();
-  window.ctProjHTML=html;window.ctProjModel=model;
+  window.ctProjToast=toast;window.ctProjHTML=html;window.ctProjModel=model;
 })();
