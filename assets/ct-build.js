@@ -10,7 +10,7 @@
   function theirs(t) { var o = [], re = /<script[^>]+src="([^"]*\?v=[^"]*)"/g, m; while ((m = re.exec(t))) o.push(m[1]); return o.sort().join('|'); }
   function check() {
     if (busy || document.hidden) return; busy = true;
-    fetch(location.pathname + location.search, { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    fetch(location.pathname + location.search, { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return (r.ok && !r.redirected && r.url.split('#')[0].split('?')[0] === location.href.split('#')[0].split('?')[0]) ? r.text() : ''; }).then(function (t) {
       busy = false; if (!t) return;
       var n = theirs(t); if (!n || n === first) return;
       if (openThing()) return;
