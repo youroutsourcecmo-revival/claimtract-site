@@ -17,10 +17,10 @@
   function sw(s) { if (!s) return s; for (var i = 0; i < map.length; i++) if (s.indexOf(map[i][0]) > -1) s = s.split(map[i][0]).join(map[i][1]); return s; }
   var ATTR = ['href', 'content', 'alt', 'aria-label', 'title', 'value', 'placeholder', 'data-phone', 'data-first', 'data-name', 'data-live', 'src'];
   function head(el) {
-    if (el.tagName === 'IMG' && /cedric-headshot/.test(el.getAttribute('src') || '')) { el.setAttribute('src', hd || INI); return; }
+    if (el.tagName === 'IMG' && /cedric-headshot|ezekiel-sample-head/.test(el.getAttribute('src') || '')) { el.setAttribute('src', hd || INI); return; }
     var st = el.getAttribute && el.getAttribute('style');
-    if (st && /cedric-headshot/.test(st) && hd) { el.style.backgroundImage = 'url("' + hd + '")'; return; }
-    if (st && /cedric-headshot/.test(st)) {
+    if (st && /cedric-headshot|ezekiel-sample-head/.test(st) && hd) { el.style.backgroundImage = 'url("' + hd + '")'; return; }
+    if (st && /cedric-headshot|ezekiel-sample-head/.test(st)) {
       var hc = el.classList && el.classList.contains('hsc'); /* the hero headshot circle: gold with dark initials */
       el.style.backgroundImage = 'none'; el.style.background = hc ? '#E9A53F' : '#1f2937';
       if (!el.querySelector('.ctp-ini')) { var s = document.createElement('span'); s.className = 'ctp-ini'; s.textContent = ini; s.style.cssText = 'display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:800 28px Inter,sans-serif;color:' + (hc ? '#1A1205' : '#F5C66B'); el.appendChild(s); }
