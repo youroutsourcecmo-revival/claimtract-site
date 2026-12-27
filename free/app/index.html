@@ -2835,7 +2835,8 @@ window.ctTrialDaysLeft=function(){try{if(typeof CT_TRIAL_DAYS_LEFT==='number')re
 /* "See my price": the payment drawer from Sophia's walkthrough page, alone (?at=price), sliding up over the app. Closing it removes it. */
 window.ctPriceDrawer=function(from){if(document.getElementById('wlk'))return;var host=document.getElementById('app')||document.body,f=document.createElement('iframe');f.id='wlk';
  var pr=document.createElement('i');pr.style.cssText='position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top)';host.appendChild(pr);var sat=parseInt(getComputedStyle(pr).paddingTop)||0;pr.remove();
- f.src='/free/walk/?app=1&at=price&sat='+sat+(typeof ME!=='undefined'&&ME&&ME.adjuster&&ME.adjuster.id?'&uid='+encodeURIComponent(ME.adjuster.id):'')+'&from='+encodeURIComponent(from||'plans')+'&t='+Date.now();
+ var me=window.__ct&&window.__ct.state().ME,aid=me&&me.adjuster&&me.adjuster.id;
+ f.src='/free/walk/?app=1&at=price&sat='+sat+(aid?'&uid='+encodeURIComponent(aid):'')+'&from='+encodeURIComponent(from||'plans')+'&t='+Date.now();
  f.title='Your price';f.setAttribute('allowtransparency','true');f.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;border:0;z-index:10000;background:transparent;color-scheme:normal');host.appendChild(f);try{track('price_open',{from:from||''})}catch(_){}};
 window.addEventListener('message',function(e){if(e&&e.data&&e.data.ct==='walk_close'){var f=document.getElementById('wlk');if(f&&/at=price/.test(f.src))f.remove()}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-price]');if(!b)return;e.preventDefault();e.stopPropagation();window.ctPriceDrawer('plans')},true);
