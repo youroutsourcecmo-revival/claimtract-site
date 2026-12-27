@@ -210,7 +210,7 @@
     }
     function done(j, sample, skipped) {
       var url = j.page_url || (j.would && j.would.page_url) || ('https://claimtract.app/' + (j.slug || '') + '/'), msg;
-      if (sample) msg = 'This is the sample, so nothing was saved. On your account, this builds your site and its 13 starter pages in about a minute.';
+      if (sample) msg = 'This is the sample, so nothing was saved. On your account, this builds your site and its first pages in about a minute.';
       else if (j.test) msg = 'TEST MODE: nothing was published. The server says this site would be "' + ((j.would && j.would.status) || 'live') + '" at ' + url + '.';
       else if (j.status === 'held') msg = 'Your website is built. One more look on our side before it goes live, because that license already has a page. We\'ll notify you as soon as it\'s up.';
       else msg = 'Only people you send the link to can see it for now. It stays off Google until you make it yours here in the app, and then it goes public.';
