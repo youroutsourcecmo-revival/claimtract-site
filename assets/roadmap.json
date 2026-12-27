@@ -1,132 +1,138 @@
 {
-  "updated": "2026-12-21",
-  "still_ahead": 21,
-  "items": [
-    {
-      "title": "Public Adjusters Training Course",
-      "desc": "Seventeen years of field playbook, from first call to paid. Included in every founder seat.",
-      "status": "coming",
-      "id": "public-adjusters-training-course"
-    },
-    {
-      "title": "Public Adjuster’s Marketing Course",
-      "desc": "How to get found and keep your phone ringing, without buying leads.",
-      "status": "coming",
-      "id": "public-adjusters-marketing-course"
-    },
-    {
-      "title": "Know who’s reading",
-      "desc": "Share your page with Mary and see when she opens it.",
-      "status": "coming",
-      "id": "know-whos-reading"
-    },
-    {
-      "title": "Return visitors",
-      "desc": "Know when a homeowner comes back to your page.",
-      "status": "coming",
-      "id": "return-visitors"
-    },
-    {
-      "title": "Where they’re from",
-      "desc": "Visits to your pages by city.",
-      "status": "coming",
-      "id": "where-theyre-from"
-    },
-    {
-      "title": "Tracked links",
-      "desc": "Links for your cards, door hangers and partners, so you see what works.",
-      "status": "coming",
-      "id": "tracked-links"
-    },
-    {
-      "title": "Visitor dashboard",
-      "desc": "Views, calls and bookings, page by page.",
-      "status": "coming",
-      "id": "visitor-dashboard"
-    },
-    {
-      "title": "Weekly report",
-      "desc": "What homeowners use most on your pages, every week.",
-      "status": "coming",
-      "id": "weekly-report"
-    },
-    {
-      "title": "Your dashboard in one view",
-      "desc": "Your numbers at a glance the moment you log in.",
-      "status": "coming",
-      "id": "your-dashboard-in-one-view"
-    },
-    {
-      "title": "City pages",
-      "desc": "A page for every town you serve.",
-      "status": "coming",
-      "id": "city-pages"
-    },
-    {
-      "title": "Damage-type pages",
-      "desc": "Pages for water, wind, hail, fire and roof claims.",
-      "status": "coming",
-      "id": "damage-type-pages"
-    },
-    {
-      "title": "Partner pages",
-      "desc": "Pages for the roofers and plumbers who send you work.",
-      "status": "coming",
-      "id": "partner-pages"
-    },
-    {
-      "title": "Your YouTube channel on your site",
-      "desc": "New videos from your channel show up on your site by themselves.",
-      "status": "coming",
-      "id": "your-youtube-channel-on-your-site"
-    },
-    {
-      "title": "Past-client check-ins",
-      "desc": "A friendly check-in to past clients after a storm hits their area.",
-      "status": "coming",
-      "id": "past-client-check-ins"
-    },
-    {
-      "title": "Homeowner reminders",
-      "desc": "Reminders homeowners opt into, sent through your Back office.",
-      "status": "coming",
-      "id": "homeowner-reminders"
-    },
-    {
-      "title": "Follow-up that keeps you booked",
-      "desc": "When a homeowner acts on one of your pages, follow-up starts by itself.",
-      "status": "coming",
-      "id": "follow-up-that-keeps-you-booked"
-    },
-    {
-      "title": "Get paid to share",
-      "desc": "Planned: a one-time $25 for each paying signup from your link.",
-      "status": "coming",
-      "id": "get-paid-to-share"
-    },
-    {
-      "title": "Bookings that run themselves",
-      "desc": "On Pro, Add to my calendar books straight into the Claim Engine, and reminders and follow-ups go out for you.",
-      "status": "coming",
-      "id": "bookings-that-run-themselves"
-    },
-    {
-      "title": "Your seat covered at 4 paying referrals",
-      "desc": "4 adjusters you invited on a paid plan cover your founder seat. Every one past 4 earns you money.",
-      "status": "coming",
-      "id": "your-seat-covered-at-4-paying-referrals"
-    },
-    {
-      "title": "Say it once, it's sent",
-      "desc": "Mention who it's for while you're dictating, and it becomes a ready-to-approve email to your adjuster or the insurance company, or a text straight to your roofer or restoration crew.",
-      "status": "coming",
-      "id": "say-it-once-its-sent"
-    },
-    {
-      "title": "Testimonials on your pages",
-      "desc": "Esther spots the kind words a client already left you in the thread, and one tap puts them on your page. No forms to fill out.",
-      "status": "in_progress",
-      "id": "testimonials-on-your-pages"
-    }
-  ]
+ "updated": "2026-12-21",
+ "still_ahead": 21,
+ "items": [
+  {
+   "title": "Public Adjusters Training Course",
+   "desc": "Seventeen years of field playbook, from first call to paid. Included in every founder seat.",
+   "status": "coming",
+   "id": "public-adjusters-training-course"
+  },
+  {
+   "title": "Public Adjuster’s Marketing Course",
+   "desc": "How to get found and keep your phone ringing, without buying leads.",
+   "status": "coming",
+   "id": "public-adjusters-marketing-course"
+  },
+  {
+   "title": "Know who’s reading",
+   "desc": "Share your page with Mary and see when she opens it.",
+   "status": "coming",
+   "id": "know-whos-reading"
+  },
+  {
+   "title": "Return visitors",
+   "desc": "Know when a homeowner comes back to your page.",
+   "status": "coming",
+   "id": "return-visitors"
+  },
+  {
+   "title": "Where they’re from",
+   "desc": "Visits to your pages by city.",
+   "status": "coming",
+   "id": "where-theyre-from"
+  },
+  {
+   "title": "Tracked links",
+   "desc": "Links for your cards, door hangers and partners, so you see what works.",
+   "status": "coming",
+   "id": "tracked-links"
+  },
+  {
+   "title": "Visitor dashboard",
+   "desc": "Views, calls and bookings, page by page.",
+   "status": "coming",
+   "id": "visitor-dashboard"
+  },
+  {
+   "title": "Weekly report",
+   "desc": "What homeowners use most on your pages, every week.",
+   "status": "coming",
+   "id": "weekly-report"
+  },
+  {
+   "title": "Your dashboard in one view",
+   "desc": "Your numbers at a glance the moment you log in.",
+   "status": "coming",
+   "id": "your-dashboard-in-one-view"
+  },
+  {
+   "title": "City pages",
+   "desc": "A page for every town you serve.",
+   "status": "coming",
+   "id": "city-pages"
+  },
+  {
+   "title": "Damage-type pages",
+   "desc": "Pages for water, wind, hail, fire and roof claims.",
+   "status": "coming",
+   "id": "damage-type-pages"
+  },
+  {
+   "title": "Partner pages",
+   "desc": "Pages for the roofers and plumbers who send you work.",
+   "status": "coming",
+   "id": "partner-pages"
+  },
+  {
+   "title": "Your YouTube channel on your site",
+   "desc": "New videos from your channel show up on your site by themselves.",
+   "status": "coming",
+   "id": "your-youtube-channel-on-your-site"
+  },
+  {
+   "title": "Past-client check-ins",
+   "desc": "A friendly check-in to past clients after a storm hits their area.",
+   "status": "coming",
+   "id": "past-client-check-ins"
+  },
+  {
+   "title": "Homeowner reminders",
+   "desc": "Reminders homeowners opt into, sent through your Back office.",
+   "status": "coming",
+   "id": "homeowner-reminders"
+  },
+  {
+   "title": "Follow-up that keeps you booked",
+   "desc": "When a homeowner acts on one of your pages, follow-up starts by itself.",
+   "status": "coming",
+   "id": "follow-up-that-keeps-you-booked"
+  },
+  {
+   "title": "Get paid to share",
+   "desc": "Planned: a one-time $25 for each paying signup from your link.",
+   "status": "coming",
+   "id": "get-paid-to-share"
+  },
+  {
+   "title": "Bookings that run themselves",
+   "desc": "On Pro, Add to my calendar books straight into the Claim Engine, and reminders and follow-ups go out for you.",
+   "status": "coming",
+   "id": "bookings-that-run-themselves"
+  },
+  {
+   "title": "Your seat covered at 4 paying referrals",
+   "desc": "4 adjusters you invited on a paid plan cover your founder seat. Every one past 4 earns you money.",
+   "status": "coming",
+   "id": "your-seat-covered-at-4-paying-referrals"
+  },
+  {
+   "title": "Say it once, it's sent",
+   "desc": "Mention who it's for while you're dictating, and it becomes a ready-to-approve email to your adjuster or the insurance company, or a text straight to your roofer or restoration crew.",
+   "status": "coming",
+   "id": "say-it-once-its-sent"
+  },
+  {
+   "title": "Testimonials on your pages",
+   "desc": "Esther spots the kind words a client already left you in the thread, and one tap puts them on your page. No forms to fill out.",
+   "status": "in_progress",
+   "id": "testimonials-on-your-pages"
+  },
+  {
+   "title": "Roofer batches",
+   "desc": "Hand a batch of your door tickets to a roofing contractor you trust. When a homeowner scans it, you both get the lead: the roofer handles the roof inspection, you handle the insurance side. A roofing-only video does the explaining.",
+   "status": "coming",
+   "id": "roofer-batches"
+  }
+ ]
 }
