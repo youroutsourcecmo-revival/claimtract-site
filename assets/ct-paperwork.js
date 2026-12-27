@@ -113,7 +113,7 @@
     if (p) return typeof p === 'string' ? { at: p, pre: 1 } : { at: p.signed_at ? day(p.signed_at) : '', url: p.signed_url || p.url, pre: 1 };
     return null;
   }
-  function setState(claimId, fid, s) { (ST[key(claimId)] = ST[key(claimId)] || {})[fid] = s; }
+  function setState(claimId, fid, s) { (ST[key(claimId)] = ST[key(claimId)] || {})[fid] = s; /* Dec 27: a signed letter of representation tells the Front Desk, which marks that person Signed (ct-messages.js, ct-funnel.js) */ try { var f = byId(fid); if (f && /representation/i.test(f.name) && s && s.at) window.dispatchEvent(new CustomEvent('ct-lor-signed', { detail: { claimId: key(claimId) } })); } catch (e) {} }
   /* o: { claimId, first, presigned: {formId|name: 'Jan 14' | {signed_at, signed_url}}, sample } */
   function section(o) {
     var L = list(), fn = esc(o.first || 'them');
@@ -257,6 +257,7 @@
   window.ctPaperwork = {
     section: function (o) { if (o.presigned) PRE[key(o.claimId)] = o.presigned; if (o.full) FULL[key(o.claimId)] = o.full; return section(o); },
     view: view,
+    isLor: function (fid) { var f = byId(fid); return !!(f && /representation/i.test(f.name)); },
     signed: function (claimId, name) { var f = list().filter(function (x) { return x.name === name; })[0]; return !!(f && ST[key(claimId)] && ST[key(claimId)][f.id] && ST[key(claimId)][f.id].at); }
   };
   load();
