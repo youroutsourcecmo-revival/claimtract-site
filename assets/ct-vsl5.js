@@ -11,7 +11,7 @@ var CAPS=[[1.0,4.94,"She's had enough! Water is dripping on her head at the kitc
 var QS=[[49.1,"How do I get in front of her before the roofer does?"],[72.4,"How hard is this going to be for me?"],[123.6,"Could putting my claims online expose my clients, or my license?"],[157.4,"What's in that video that actually makes her reach out to me?"],[168.7,"Do I have to change the way I already run my claims?"],[184.9,"Is an AI going to say something wrong to my homeowner?"],[262.6,"How do I get started right now?"],[276.7,"How long does this take to work?"],[292,"How much does this actually cost?"]];
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var st=document.createElement('style');st.id='ct-vsl5-css';
-st.textContent='#story .vc-cap{position:absolute;left:0;right:0;bottom:56px;display:none;justify-content:center;padding:0 14px;pointer-events:none;z-index:2;color:#fff;font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:center;background:none;text-shadow:none}'+
+st.textContent='#story .vc-cap{position:absolute;left:0;right:0;bottom:10px;display:none;justify-content:center;padding:0 14px;pointer-events:none;z-index:2;color:#fff;font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:center;background:none;text-shadow:none}'+
 '#story .vc-cap.vc-on{display:flex}#story.ended .vc-cap{display:none}'+
 '#story .vc-tg{position:absolute;left:2px;top:2px;width:40px;height:40px;padding:0;border:0;background:none;color:#fff;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}'+
 '#story .vc-tg.vc-show{display:flex}#story.ended .vc-tg{display:none}#story .vc-tg svg{width:26px;height:26px}#story .vc-tg .vc-sl{display:none}#story .vc-tg[aria-pressed=false] .vc-sl{display:block}#story .vc-tg[aria-pressed=false]{opacity:.8}'+
@@ -22,7 +22,7 @@ st.textContent='#story .vc-cap{position:absolute;left:0;right:0;bottom:56px;disp
 '#story .vc-list input{width:22px;height:22px;accent-color:#F5A524;flex:none;margin:0}#story .vc-list input:checked+span{color:#FFC857}'+
 '#story .vc-list:not(.vc-touched) label{animation:vcSweep 6s ease-in-out infinite}@keyframes vcSweep{0%{background:rgba(255,200,87,0)}7%{background:rgba(255,200,87,.2)}16%,100%{background:rgba(255,200,87,0)}}'+
 '#story .vc-list:not(.vc-touched) li:nth-child(2) label{animation-delay:.25s}#story .vc-list:not(.vc-touched) li:nth-child(3) label{animation-delay:.5s}#story .vc-list:not(.vc-touched) li:nth-child(4) label{animation-delay:.75s}#story .vc-list:not(.vc-touched) li:nth-child(5) label{animation-delay:1s}#story .vc-list:not(.vc-touched) li:nth-child(6) label{animation-delay:1.25s}#story .vc-list:not(.vc-touched) li:nth-child(7) label{animation-delay:1.5s}#story .vc-list:not(.vc-touched) li:nth-child(8) label{animation-delay:1.75s}#story .vc-list:not(.vc-touched) li:nth-child(9) label{animation-delay:2s}'+
-'@media (min-width:900px){#story .vc-cap{font-size:21px;bottom:64px;padding:0 6%}#story .vc-list label{font-size:17px}}'+
+'@media (min-width:900px){#story .vc-cap{font-size:21px;bottom:12px;padding:0 3%}#story .vc-list label{font-size:17px}}'+
 '@media (prefers-reduced-motion:reduce){#story .vc-list li{transition:none}#story .vc-list:not(.vc-touched) label{animation:none}}';
 document.head.appendChild(st);
 var cap=document.createElement('div');cap.className='vc-cap';cap.setAttribute('aria-hidden','true');
@@ -42,8 +42,9 @@ function mkRow(i,anim){var li=document.createElement('li');if(anim)li.className=
 function addRow(i,anim){if(rows[i])return;var li=rows[i]=mkRow(i,anim),ref=null;[].some.call(ul.children,function(c){if(+c.dataset.i<i){ref=c;return true}});ul.insertBefore(li,ref);
  if(anim){void li.offsetHeight;requestAnimationFrame(function(){li.classList.remove('vc-new')})}}
 function find(t){var lo=0,hi=CAPS.length-1;while(lo<=hi){var m=(lo+hi)>>1;if(t<CAPS[m][0])hi=m-1;else if(t>=CAPS[m][1])lo=m+1;else return m}return -1}
+function fit(){var fs=parseFloat(getComputedStyle(cap).fontSize)||15,mn=window.innerWidth>=900?15:13;while(fs>mn&&cap.getBoundingClientRect().height>fs*1.3*1.5){fs--;cap.style.fontSize=fs+'px'}}
 function paint(force){var t=v.currentTime||0;
- var k=on?find(t):-1;if(k!==curKey||force){curKey=k;if(k<0){cap.classList.remove('vc-on');cap.textContent=''}else{cap.textContent=CAPS[k][2];cap.classList.add('vc-on')}}
+ var k=on?find(t):-1;if(k!==curKey||force){curKey=k;if(k<0){cap.classList.remove('vc-on');cap.textContent=''}else{cap.textContent=CAPS[k][2];cap.style.fontSize='';cap.classList.add('vc-on');fit()}}
  var jump=t>last+1.5||t<last-0.3,playing=!v.paused&&!jump&&!RM;
  for(var i=0;i<QS.length;i++){if(t>=QS[i][0]&&!rows[i])addRow(i,playing&&t-QS[i][0]<1.2)}
  last=t;
