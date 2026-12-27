@@ -29,6 +29,15 @@
     { id: 'L5', nw: 0, phone: '(904) 555-0171', src: 'door', name: 'Mary Hughes', city: 'Orange Park', addr: '2210 Kingsley Ave, Orange Park, FL 32073', at: '7:02 AM', kind: 'lead', unread: 1, live: 1, last: 'Watching your video now.',
       msgs: [['n', 'Direct marketing piece scanned in Orange Park.'], ['n', 'Mary is watching your video.'], ['h', 'Watching your video now.'], ['a', 'Thanks, Mary. Anything you want Cedric to see?'], ['h', 'My ceiling stain is bigger.']],
       sc: [['It showed up after the last storm.'], ['Tomorrow morning is good.'], ['Thank you, see you then.']] },
+    { id: 'D1', nw: 0, phone: '(904) 555-0152', src: 'door', name: 'Maria Gomez', city: 'Jacksonville', addr: '4418 Collins Rd, Jacksonville, FL 32244', at: '6:42 AM', kind: 'lead', unread: 1, live: 0, last: 'The ceiling in the hall went brown after the June storm.',
+      msgs: [['n', 'Direct marketing piece scanned in Jacksonville.'], ['h', 'The ceiling in the hall went brown after the June storm. We painted over it but it smells.']],
+      sc: [['Thank you for answering.'], ['Tomorrow morning is good.'], ['See you then.']] },
+    { id: 'D2', nw: 0, phone: '(904) 555-0166', src: 'door', name: 'Tom Reyes', city: 'Mandarin', addr: '2905 Hartley Rd, Jacksonville, FL 32257', at: '7:15 AM', kind: 'lead', unread: 1, live: 0, last: 'Lost some shingles in September.',
+      msgs: [['n', 'Direct marketing piece scanned in Mandarin.'], ['h', 'Lost some shingles in September, roofer patched it. Now there\'s a spot on the bedroom ceiling.']],
+      sc: [['It is about a foot across.'], ['Friday afternoon works.'], ['Thanks.']] },
+    { id: 'D3', nw: 0, phone: '(904) 555-0177', src: 'door', name: 'Denise Kramer', city: 'Orange Park', addr: '1630 Plainfield Ave, Orange Park, FL 32073', at: '8:03 AM', kind: 'lead', unread: 1, live: 0, last: 'Washer hose broke last spring.',
+      msgs: [['n', 'Direct marketing piece scanned in Orange Park.'], ['h', 'Washer hose broke last spring. Floor feels soft by the laundry room.']],
+      sc: [['It is by the back wall.'], ['Anytime after 3.'], ['Great, thank you.']] },
     { id: 'L6', nw: 0, phone: '(904) 555-0138', src: 'door', name: 'Anthony Rossi', city: 'Mandarin', addr: '3380 Loretto Rd, Jacksonville, FL 32223', at: '6:40 AM', kind: 'lead', unread: 1, live: 0, last: 'Anthony sent a photo.',
       msgs: [['n', 'Direct marketing piece scanned in Mandarin.'], ['a', 'Hi Anthony, I\'m Cedric\'s assistant. Can you send a photo of the damage?'], ['h', '[photo]', '/assets/claimphotos/roof2.jpg'], ['h', 'Shingles blew off Tuesday.']],
       sc: [['A roofer tarped it already.'], ['Friday afternoon works.'], ['Perfect, thank you.']] }
@@ -92,7 +101,7 @@
   }
   function srcTag(t) { return t.src && SRC[t.src] ? esc(SRC[t.src]) + ' · ' : ''; }
   /* Dec 22: how this person got here - which source, which piece, which hot button. Real accounts read real fields (t.piece, t.headline = the landing page headline, t.hot) and show nothing if absent; the sample fills them from SCTX. */
-  var SCTX = { L1: { pb: 0, hot: 'Water damage' }, L2: { piece: 'Storm damage article', land: 'Roof leak and what to do first', hot: 'Roof damage' }, L3: { piece: 'Card from Rita Vance', hot: 'Water damage' }, L4: { pb: 1, hot: 'Ceiling leak' }, L5: { pb: 2, hot: 'Ceiling stain' }, L6: { pb: 3, hot: 'Roof damage' }, m1: { piece: 'Ceiling stain article', land: 'Ceiling stain after a storm', hot: 'Water damage' }, m2: { piece: 'Referral from Gloria', hot: 'Water heater leak' } };
+  var SCTX = { D1: { pb: 0, hot: 'Water damage' }, D2: { pb: 1, hot: 'Roof damage' }, D3: { pb: 2, hot: 'Water damage' }, L1: { pb: 0, hot: 'Water damage' }, L2: { piece: 'Storm damage article', land: 'Roof leak and what to do first', hot: 'Roof damage' }, L3: { piece: 'Card from Rita Vance', hot: 'Water damage' }, L4: { pb: 1, hot: 'Ceiling leak' }, L5: { pb: 2, hot: 'Ceiling stain' }, L6: { pb: 3, hot: 'Roof damage' }, m1: { piece: 'Ceiling stain article', land: 'Ceiling stain after a storm', hot: 'Water damage' }, m2: { piece: 'Referral from Gloria', hot: 'Water heater leak' } };
   function tkBn(i) { var n = (window.ctTkNames && window.ctTkNames()[i]) || ('Batch ' + 'ABCD'.charAt(i)); return 'Door ticket, ' + n + (/^Batch [A-D]$/.test(n) ? '' : ' batch'); }
   function ctxOf(t) { var c = real() ? t : (SCTX[t.id] || t); if (c.pb != null && !c.piece) c = { piece: tkBn(c.pb), hot: c.hot }; return { piece: c.piece || '', hot: c.hot || '', land: c.land || c.headline || '' }; }
   function ctxHtml(t) {
