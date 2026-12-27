@@ -130,7 +130,7 @@
   },
   {
    "title": "Roofer batches",
-   "desc": "Hand a batch of your door tickets to a roofing contractor you trust. When a homeowner scans it, you both get the lead: the roofer handles the roof inspection, you handle the insurance side. A roofing-only video does the explaining.",
+   "desc": "Hand a batch of your door tickets to a roofing contractor you trust. A homeowner who scans it sees a roof-only version of the video, with a roofing character, and the lead goes to both of you: the roofer handles the roof inspection, you handle the insurance side.",
    "status": "coming",
    "id": "roofer-batches"
   }
