@@ -1193,7 +1193,21 @@
     t.bk.state = 'none'; t.msgs.push(['h', 'None of these']); t.msgs.push(['a', 'No problem, ' + f + '. Which day or time works for you? I will tell your adjuster.']); t.last = f + ' needs another time'; refresh(); return true;
   }
   window.__ctDuty = function () { return CCDUTY; };
-  window.__ctMsg = { peek: function () { return list; }, isReal: real, funnelPeople: fnPeople, bookerSend: bookerSend, bookerAnswer: bookerAnswer, bookerNone: bookerNone, nClients: function () { try { if (list === null) load(); } catch (e) {} return (list || []).filter(function (t) { return t.kind === 'client' && !(t._s && real()); }).length; }, cc: { html: ccHtml, paint: ccPaint, duty: ccDuty, on: function () { return CCDUTY; } }, moveStage: moveStage, pickMove: pickMoveCalm, pickLeave: pickLeave, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'people'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
+  /* Dec 27: booked appointments for the week plan. One entry per client with an appointment: { id, name, d: weekday 0-6 (Sunday 0), dt: 'YYYY-MM-DD' when the appointment carries a date, else '' }.
+     The sample clients carry a weekday and a time ("Thursday, 10 AM"); a real one may carry an appointment_date. Read only. */
+  function apptDays() {
+    try { if (list === null) load(); } catch (e) {}
+    var WN = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], out = [];
+    (list || []).forEach(function (t) {
+      if (t.kind !== 'client' || (t._s && real())) return;
+      var dt = /^\d{4}-\d\d-\d\d$/.test(t.appt_date || '') ? t.appt_date : '', lab = String(t.ap || t.appointment_label || ''), d = -1;
+      if (dt) d = new Date(dt + 'T12:00:00').getDay();
+      else { var m = /\b(sun|mon|tue|wed|thu|fri|sat)/i.exec(lab); if (m) d = WN.indexOf(m[1].toLowerCase()); }
+      if (d >= 0) out.push({ id: t.id, name: t.name, d: d, dt: dt });
+    });
+    return out;
+  }
+  window.__ctMsg = { peek: function () { return list; }, apptDays: apptDays, isReal: real, funnelPeople: fnPeople, bookerSend: bookerSend, bookerAnswer: bookerAnswer, bookerNone: bookerNone, nClients: function () { try { if (list === null) load(); } catch (e) {} return (list || []).filter(function (t) { return t.kind === 'client' && !(t._s && real()); }).length; }, cc: { html: ccHtml, paint: ccPaint, duty: ccDuty, on: function () { return CCDUTY; } }, moveStage: moveStage, pickMove: pickMoveCalm, pickLeave: pickLeave, client: addClient, reload: function () { if (real()) { list = null; load(); } }, openBinder: function (id) { open = id; binTab = 0; docOpen = null; bOpen = true; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); }, refresh: function () { refresh(); }, search: function (s) { q = s || ''; filt = 'all'; C.go('messages'); }, clear: function () { q = ''; filt = 'people'; }, filter: function (f) { filt = f; q = ''; C.go('messages'); },
     /* Ezeke Dec 13: the back office workspace tabs open the same conversation as the phone, and take a dropped photo */
     sample: function () { return !real(); }, all: function () { return (list || SAMPLE || []).filter(function (t) { return !t._cr; }).map(function (t) { return { id: t.id, name: t.name, city: t.city, at: t.at, last: t.last, unread: t.unread, kind: t.kind }; }); },
     find: function (x) { x = String(x || '').trim().toLowerCase(); if (x.length < 2) return []; return (list || []).filter(function (t) { return (t.name || '').toLowerCase().split(/[^a-z]+/).some(function (w) { return w && w.indexOf(x) === 0; }) || (t.name || '').toLowerCase() === x; }).map(function (t) { return t.id; }); },

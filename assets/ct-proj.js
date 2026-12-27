@@ -147,13 +147,24 @@
       return o.sort(function(a,b){return a.named!==b.named?(a.named?-1:1):(a.named&&b.sc!==a.sc?b.sc-a.sc:a.i-b.i)})}
     /* Dec 27: week chart. Plan = flat line of the committed daily number (zero on days switched off). Out = what the adjuster logged each evening; until then sample numbers. Same numbers as the tiles. */
     var SAMF={1:.88,2:1.14,3:.94,4:1.08,5:.82,6:.9,0:1.05};
-    function weekRows(pl){var c=pget(),n=c&&c.days?c.days.length:pl.dd,SL=slots(n),pd=c&&c.days&&c.days.length?c.pd:pl.pd,ord=[1,2,3,4,5],td=new Date().getDay(),rows=[],sample=!(c&&c.days&&c.days.length),i,d;
-      if(SL[6]>=0)ord.push(6);if(SL[0]>=0)ord.push(0);
-      var reach=td===0||td===6?7:Math.max(3,td);
-      for(i=0;i<ord.length;i++){d=ord[i];var on=SL[d]>=0,v=null;
-        if(!sample){if(on&&c.log){var dt=c.days[SL[d]];if(c.log[dt]!=null)v=+c.log[dt]}}
-        else if(on&&(d===0?7:d)<=reach)v=Math.round(pd*SAMF[d]);
-        rows.push({d:d,plan:on?pd:0,out:v,dt:(!sample&&on&&c.days)?c.days[SL[d]]:null})}
+    /* Dec 27: appointments and the plan. Booked appointments come from the Front Desk clients (window.__ctMsg.apptDays), by weekday or date, for this week only.
+       A day holds DAYH hours; an appointment takes APPT_H of them with the drive. The week's ticket quota is shared over the card days by the hours each still has, so it
+       quietly moves off a day with an appointment. No hour of the day is ever chosen for the adjuster. */
+    var DAYH=10,APPT_H=3;
+    function apptWeek(){var A=[],now=new Date(),sd=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()),f=iso(sd),l=iso(new Date(sd.getFullYear(),sd.getMonth(),sd.getDate()+6)),by={};
+      try{A=(window.__ctMsg&&window.__ctMsg.apptDays&&window.__ctMsg.apptDays())||[]}catch(e){}
+      A.forEach(function(a){var dt=a.dt||iso(new Date(sd.getFullYear(),sd.getMonth(),sd.getDate()+a.d));if(dt<f||dt>l)return;var o=by[a.d]=by[a.d]||{n:0,dt:dt,names:[]};o.n++;o.names.push(a.name)});return by}
+    function offOf(c,dt){return !!(c&&c.off&&dt&&c.off[dt])}
+    function weekRows(pl){var c=pget(),com=!!(c&&c.days&&c.days.length),n=com?c.days.length:pl.dd,SL=slots(n),AP=apptWeek(),pd=com?c.pd:pl.pd,ord=[1,2,3,4,5],td=new Date().getDay(),rows=[],sample=!com,i,d;
+      var dtOf=function(d){return com&&SL[d]>=0?c.days[SL[d]]:null},isOn=function(d){return SL[d]>=0&&!offOf(c,dtOf(d))};
+      if(SL[6]>=0||AP[6])ord.push(6);if(SL[0]>=0||AP[0])ord.push(0);
+      var reach=td===0||td===6?7:Math.max(3,td),nOn=0,wt=ord.map(function(d){if(!isOn(d))return 0;nOn++;return Math.max(0,DAYH-APPT_H*(AP[d]?AP[d].n:0))});
+      if(nOn&&!wt.some(function(x){return x>0}))wt=ord.map(function(d){return isOn(d)?1:0});
+      var pq=alloc(pd*nOn,wt);
+      for(i=0;i<ord.length;i++){d=ord[i];var on=isOn(d),v=null,dt=dtOf(d);
+        if(!sample){if(SL[d]>=0&&c.log&&c.log[dt]!=null)v=+c.log[dt]}
+        else if(on&&(d===0?7:d)<=reach)v=Math.round(pq[i]*SAMF[d]);
+        rows.push({d:d,plan:pq[i],on:on,off:SL[d]>=0&&!on,out:v,dt:dt,ap:AP[d]?AP[d].n:0,ad:AP[d]?AP[d].dt:'',an:AP[d]?AP[d].names:[]})}
       return {rows:rows,sample:sample,pd:pd}}
     function wkSt(i){var S=null;try{S=window.ctTkStats()}catch(e){}var t=0;if(S)S.forEach(function(r){t+=r[i]||0});return t}
     function wkScans(){return wkSt(2)}function wkTold(){return wkSt(3)}
@@ -194,11 +205,12 @@
       $('st').innerHTML=[['out','Out',sm],['scans','Scans',sc],['calendar-check','Booked',nb]].map(function(c,j){var ico=j===0?'out':j===1?'qrcode':'calendar-check';return '<button type="button" data-pz="sx:'+['out','scans','booked'][j]+'" aria-label="'+c[1]+' '+nf(c[2])+'. Tap to see how it is worked out"><b>'+nf(c[2])+'</b><span>'+ic(ico)+c[1]+'</span></button>'}).join('');
       var pt=0,ot=0,any=0;R.forEach(function(r){if(r.out!=null){pt+=r.plan;ot+=r.out;any=1}});var g=pt-ot;
       $('gp').textContent=!any?'Gap shows after your first logged day':g>0?nf(g)+' tickets under Plan so far':g<0?nf(-g)+' tickets over Plan':'On Plan so far';
-      var kept=0,com=0,rest=0,td=iso(new Date()),dm='';
-      R.forEach(function(r){if(r.plan>0){var isR=p&&p.rest&&r.dt===p.rest&&!(r.out>0);if(isR)rest++;else{com++;if(r.out>0)kept++}}});
-      R.forEach(function(r){var on=r.plan>0,isR=on&&p&&p.rest&&r.dt===p.rest&&!(r.out>0),k=!on?'off':r.out>0?'kept':isR?'rest':(r.dt&&r.dt<td)||(r.out===0)?'gone':'open',col={off:'#4A5568',kept:'#27C93F',rest:'#8FB3FF',gone:'#6B778C',open:'#B9C4D6'}[k],icn={off:'dot',kept:'check',rest:'moon',gone:'dash',open:'dot'}[k],nm={off:'not a plan day',kept:'kept',rest:'rest day',gone:'no tickets logged',open:'open'}[k];
+      var kept=0,com=0,td=iso(new Date()),dm='';
+      R.forEach(function(r){var ap=r.ap>0,cd=r.on&&r.plan>0,hold=ap&&r.ad<=td,k=ap?(hold||r.out>0?'kept':'appt'):cd?(r.out>0?'kept':(r.dt&&r.dt<td)||r.out===0?'gone':'open'):'off',
+          col={off:'#4A5568',kept:'#27C93F',appt:'#8FB3FF',gone:'#6B778C',open:'#B9C4D6'}[k],icn=ap?'calendar-check':cd?'check':'dot',nm=ap?(k==='kept'?'appointment day, kept':'appointment day'):cd?(k==='kept'?'card day, kept':'card day'):'off';
+        if(ap||cd){com++;if(k==='kept')kept++}
         dm+='<button type="button" data-pz="dk:'+(r.dt||('s'+r.d))+'" style="color:'+col+'" aria-label="'+WD[r.d]+', '+nm+'">'+ic(icn)+'<span>'+['S','M','T','W','T','F','S'][r.d]+'</span></button>'});
-      $('dk').innerHTML='<div class="dh"><b>Days kept</b><span class="dn"><b style="display:inline">'+kept+' of '+com+'</b>'+(rest?', 1 rest day':'')+'</span></div><div class="dm">'+dm+'</div>';
+      $('dk').innerHTML='<div class="dh"><b>Days kept</b><span class="dn"><b style="display:inline">'+kept+' of '+com+'</b></span></div><div class="dm">'+dm+'</div>';
       var bh='<div class="ctpj-bh"><span>Batches</span><button type="button" data-pz="bp" aria-label="Pull a batch from the trunk">Pull a batch</button></div>';
       for(i=0;i<4;i++){var b=tk(i),o=bOut(i),pr=bPrinted(i),pc=Math.min(100,Math.round(o/pr*100));
         bh+='<div class="ctpj-bw"><button type="button" class="ctpj-bm" data-pz="bl:'+i+'" aria-label="'+bl(i)+', '+o+' of '+pr+' out. '+ratioTxt(i)+'. Tap to log tickets">'+tile(i)+'<span class="bq"><b>'+hx2(bl(i))+'</b><em>'+nf(o)+' of '+nf(pr)+' out</em><span class="bt"><i style="width:'+pc+'%;background:'+b.color+'"></i></span><em>'+ratioTxt(i)+'</em></span></button>'+
@@ -251,7 +263,7 @@
       if(o.batch&&o.batch.i!=null&&o.batch.i>=0&&o.batch.i<4)for(d in bl){B[o.batch.i]=B[o.batch.i]||{};if(B[o.batch.i][d]==null)B[o.batch.i][d]=Math.max(0,+bl[d]||0)}
       for(d in o.log){if(o.log[d]==null)continue;o.ok[d]=1;o.un[d]=Math.max(0,(+o.log[d]||0)-(bl[d]!=null?+bl[d]||0:0))}
       if(o.batch)delete o.batch.log;o.v=2;bput(B);return o}
-    function pget(){var o=null;try{o=JSON.parse(localStorage.getItem(PK)||'null')}catch(e){return null}if(o&&o.v!==2){o=mig(o);pput(o)}return o?syncLog(o):o}
+    function pget(){var o=null;try{o=JSON.parse(localStorage.getItem(PK)||'null')}catch(e){return null}if(o&&o.v!==2){o=mig(o);pput(o)}if(o&&o.rest){o.off=o.off||{};o.off[o.rest]=1;delete o.rest;pput(o)}return o?syncLog(o):o}
     function bseed(i){try{return Math.max(0,+window.ctTkStats()[i][1]||0)}catch(e){return 0}}
     function bentry(i,dt){var B=bget(),v=B[i]&&B[i][dt];return v==null?0:+v}
     function blogged(i){var B=bget(),o=B[i]||{},t=0,d;for(d in o)t+=+o[d]||0;return t}
@@ -260,7 +272,7 @@
     function brem(i){return Math.max(0,bPrinted(i)-bOut(i))}
     function dayOut(p,dt){var B=bget(),t=0,any=0,i;for(i=0;i<4;i++){var v=B[i]&&B[i][dt];if(v!=null){t+=+v||0;any=1}}var u=p&&p.un&&p.un[dt];if(u!=null){t+=+u||0;any=1}return any?t:null}
     function syncLog(p){if(!p)return p;p.log=p.log||{};(p.days||[]).forEach(function(dt){var v=dayOut(p,dt);if(v!=null)p.log[dt]=v});return p}
-    function setEntry(i,dt,v){v=Math.max(0,Math.round(+v)||0);var cur=bentry(i,dt);v=Math.min(v,cur+brem(i));var B=bget();B[i]=B[i]||{};B[i][dt]=v;bput(B);var p=pget();if(p){if(p.rest===dt&&v>0)delete p.rest;syncLog(p);pput(p)}return v}
+    function setEntry(i,dt,v){v=Math.max(0,Math.round(+v)||0);var cur=bentry(i,dt);v=Math.min(v,cur+brem(i));var B=bget();B[i]=B[i]||{};B[i][dt]=v;bput(B);var p=pget();if(p){if(p.off&&p.off[dt]&&v>0)delete p.off[dt];syncLog(p);pput(p)}return v}
     function scansOf(i){try{return Math.max(0,+window.ctTkStats()[i][2]||0)}catch(e){return 0}}
     function savedOf(i){try{return Math.max(0,+window.ctTkStats()[i][5]||0)}catch(e){return 0}}
     function ratio(i){var o=bOut(i),sc=scansOf(i);if(o<25)return{k:'base',o:o,s:sc};if(!sc)return{k:'none',o:o,s:0};return{k:'n',o:o,s:sc,n:Math.max(1,Math.round(o/sc))}}
@@ -332,11 +344,17 @@
         else if(k==='scans'){var tx='',ts=0;for(i3=0;i3<4;i3++){tx+=(tx?' + ':'')+'Batch '+tk(i3).letter+' '+scansOf(i3);ts+=scansOf(i3)}vtoast('home-total-scans','Scans',nf(ts)+' homeowners scanned a ticket. '+tx+' = '+nf(ts)+'. This is the same sample as your Marketing codes screen until your own scans arrive.',[['Open Marketing codes','pz:doors']])}
         else{var nb=clientN();vtoast('home-total-booked','Booked',nf(nb)+' booked. It is the number of people on your Front Desk Clients list, each with an appointment and a claim folder. Booked stands on its own: it is never added to scans or folded into a score.',[['How it works','pz:how:convo']])}}
       else if(op==='gap'){var Wg=weekBars(weekRows(plan()),plan()),pt=0,ot=0;Wg.rows.forEach(function(r){if(r.out!=null){pt+=r.plan;ot+=r.out}});vtoast('home-gap','Plan and Out',ot||pt?'Plan so far '+nf(pt)+', Out so far '+nf(ot)+'. The gap is '+nf(Math.abs(pt-ot))+' ('+nf(pt)+(pt>=ot?' minus ':' and ')+nf(ot)+'). It is only a measure of the week so far. Tomorrow is a new day.':'Plan is the tickets you committed to each day. Out is what your batches say went out. The gap shows after your first logged day.',[['How it works','pz:how:batch']])}
-      else if(op==='dk'){var pk=pget(),dt=k+(p[2]?':'+p[2]:'');dt=p.slice(1).join(':');if(!pk||!pk.days||pk.days.indexOf(dt)<0){toast('Days kept','Commit your week first. Then a day with at least one ticket out is a day kept, and you can plan one rest day a week.',[['This week','pz:ask:1']]);return}
-        var lv=dayOut(pk,dt);if(lv>0){toast('Days kept','That day is kept: '+nf(lv)+' out.',[]);return}
-        if(pk.rest===dt){delete pk.rest;pput(pk);try{keep=true;paint();keep=false}catch(e){}toast('Rest day removed','That day is a plan day again.',[]);return}
-        if(dt<iso(new Date())){toast('Days kept','That day has passed. A rest day is planned ahead.',[]);return}
-        pk.rest=dt;pput(pk);try{keep=true;paint();keep=false}catch(e){}toast('Rest day set','One rest day a week never counts against your days kept. Tap it again to undo.',[])}
+      else if(op==='dk'){var pk=pget(),dt=p.slice(1).join(':'),AP=apptWeek(),wd=dt.charAt(0)==='s'?+dt.slice(1):(dt?new Date(dt+'T12:00:00').getDay():-1),ap=AP[wd],td0=iso(new Date()),lv=pk&&pk.days&&dt?dayOut(pk,dt):null;
+        if(ap&&ap.dt<=td0){toast('Days kept','That day is kept, because tickets went out or an appointment was held.'+(lv>0?' '+nf(lv)+' tickets out.':'')+' '+ap.n+(ap.n===1?' appointment':' appointments')+' held.',[]);return}
+        if(ap){toast('Appointment day',ap.names.join(' and ')+' booked this day. Your plan already works around it, and you choose when the tickets go out.',[]);return}
+        if(!pk||!pk.days||pk.days.indexOf(dt)<0){toast('Days kept','Commit your week first. After that, any day with tickets out or an appointment held is a day kept.',[['This week','pz:ask:1']]);return}
+        if(lv>0){toast('Days kept','That day is kept, because tickets went out. '+nf(lv)+' out.',[]);return}
+        var nOn=pk.days.filter(function(x){return !offOf(pk,x)}).length;
+        if(offOf(pk,dt)){delete pk.off[dt];pk.pd=Math.ceil(pk.P/(nOn+1));pput(pk);try{keep=true;paint();keep=false}catch(e){}toast('Day back on','That day is a card day again, and the cards spread back across the week.',[]);return}
+        if(dt<td0){toast('Days kept','That day has passed. A day ahead can still be turned off.',[]);return}
+        if(nOn<=1){toast('One day at least','Keep one day for cards at least. Turn another day on first.',[]);return}
+        pk.off=pk.off||{};pk.off[dt]=1;pk.pd=Math.ceil(pk.P/(nOn-1));pput(pk);try{keep=true;paint();keep=false}catch(e){}toast('Day off','That day is off, and the cards move to your other days. Tap it again to bring it back.',[])}
+      else if(op==='smallgoal'){if(window.ctLadder&&window.ctLadder.smaller)window.ctLadder.smaller()}
       else if(op==='batch'){var pq=pget(),L0=bnames()||[],b0=pq&&pq.batch,i0=b0?b0.i:0;if(k!==undefined&&k!==''&&+k>=0&&+k<4)i0=+k;else if(!b0)for(var z=0;z<4;z++)if(isDef(L0[z])){i0=z;break}
         var nm0=function(i){var n=L0[i];return n&&!isDef(n)?n:''};st.bt={i:i0,area:nm0(i0)};var rc=[];try{rc=window.ctTkRecent?window.ctTkRecent():[]}catch(e){}
         vtoast('home-pull-batch','Pull a batch','Which batch are you taking out, and where is it going?',[['Save','pz:batchsave'],['How it works','pz:how:batch'],['Not now','pz:noop']],[{pick:1,label:'Which batch?',chips:['A','B','C','D'],colors:tkCols(),sel:i0,place:'A street or a neighborhood',val:st.bt.area,recent:rc,recentLabel:'Used before',onsel:function(i){st.bt.i=i;st.bt.area=nm0(i);return st.bt.area},on:function(t,i){st.bt.area=t;if(i!=null)st.bt.i=i}}])}
@@ -371,12 +389,12 @@
       if(key==='reset'){if(!changed()){vtoast('home-starting-same','Starting hypothesis','You are already at your starting hypothesis.');return}RESET.forEach(function(x){st[x]=D[x]});st.r=D.close/100;st.cur='convo';st.mode=0;st.openC=true;paint();vtoast('home-starting-reset','Starting hypothesis','Back to the baseline: direct marketing pieces, shares and on duty are all off, and the card is back on conversations.');return}
       if(key==='w-'){st.w=Math.max(1,st.w-1);keep=true;paint();keep=false;return}
       if(key==='w+'){st.w=Math.min(WK,st.w+1);keep=true;paint();keep=false;return}
-      if(key==='svg'){if(st.mode){vtoast('home-exposure','Exposure and Response','Exposure is the top part. Grey is your Plan: the cards you committed to put out each day. It stays level, and drops to zero on a day you switch off. Green is Out: the true number you tell me each evening, so it dips or climbs and stops at today. Response is the bars. Converted is scans where the homeowner left a number or told you what happened. Not yet is scans that did not. They may still come back, so give them a page worth saving.'+RespLine()+' Which day pulled in the most?',[['How it works','pz:how:batch']])}return}
+      if(key==='svg'){if(st.mode){vtoast('home-exposure','Exposure and Response','Exposure is the top part. Grey is your Plan: the cards you committed to put out each day. It stays level, drops to zero on a day you switch off, and gives way on a day with an appointment, so the total for the week stays the same. Green is Out: the true number you tell me each evening, so it dips or climbs and stops at today. Response is the bars. Converted is scans where the homeowner left a number or told you what happened. Not yet is scans that did not. They may still come back, so give them a page worth saving.'+RespLine()+' Which day pulled in the most?',[['How it works','pz:how:batch']])}return}
       if(key==='wf'){vtoast('home-where-from','Where this came from',I[st.cur][4],[]);return}
       if(key.indexOf('on1:')===0){st[key.slice(4)]=1;paint();vtoast('home-turned-on','Turned on','Turned on. It now counts.');return}
       if(key.indexOf('t:')===0){swToast(key.slice(2));return}
       if(key.indexOf('bt:')===0){ACT('batch:'+key.slice(3));return}
-      if(key.indexOf('wd:')===0){var di=+key.slice(3),cur=(st.days||D.days).slice();cur[di]=cur[di]?0:1;if(!cur.some(function(x){return x})){toast('One day at least','The plan needs at least one day. Turn another day on first.',[]);return}st.days=cur;keep=true;paint();keep=false;return}
+      if(key.indexOf('wd:')===0){var di=+key.slice(3),cur=(st.days||D.days).slice();cur[di]=cur[di]?0:1;if(!cur.some(function(x){return x})){toast('One day at least','Keep one day for cards at least. Turn another day on first.',[]);return}st.days=cur;keep=true;paint();keep=false;return}
       if(key==='g-'||key==='g+'){st.tg=Math.min(30,Math.max(1,(st.tg||5)+(key==='g+'?1:-1)));keep=true;paint();keep=false;return}
       if(key.indexOf('fc:')===0){var q=plan(),c=key.slice(3),T={cards:nf(q.P)+' cards this week, '+nf(q.pd)+' a day for '+q.dd+' days. That is how many it takes to reach your goal at today\'s rates, so the work becomes a number you can hold yourself to. The more cards you put out, the more often you are found. How many can you put in hands tomorrow?',scans:'About '+nf(q.sc)+' people scan. That is '+st.sc+' in every 100, a reality-based hypothesis until your own scans measure it. Each scan is a homeowner learning, maybe for the first time, what a public adjuster is. Some remember a problem they had been putting off, and some of those reach out. They found you because of the ticket, and the more tickets you put out, the more often you are found. Slide the scan rate to what you see and the plan follows your real number. How many homeowners on your last street never knew you existed?',video:'About '+nf(q.vid)+' watch your video: 8 in every 10 who scan, a reality-based hypothesis until your weeks measure it. In that minute a homeowner hears what you do and sees who you are, and that is where trust starts. Slide the scan rate to see how it moves. What do you want a homeowner to remember from it?',box:'About '+nf(q.bx)+' choose the box that fits: half of those who watch, a reality-based hypothesis until your weeks measure it. Choosing a box is a homeowner saying which problem is theirs, some for the first time. It tells you what they need before you speak. Which problem do you think they pick most?',convo:n1(q.conv)+' start a conversation with you: 4 in every 10 who chose a box, a reality-based hypothesis until your weeks measure it. Some got your ticket, learned what you do, remembered a problem and decided to get in touch. They found you. Each one is an introduction waiting in your Front Desk. Who will you answer first?'};if(soundOn())vtoast('home-forecast-'+(c==='pieces'?'cards':c),c==='convo'?'Conversations':c.charAt(0).toUpperCase()+c.slice(1),T[c==='pieces'?'cards':c]);return}
       if(key==='qt'){var Q=QT,t1='Scans '+nf(Q.sc)+', minus conversations '+nf(Q.cv)+', equals the quiet: '+nf(Q.q)+' homeowner'+(Q.q===1?'':'s')+' who looked and have not started a conversation, by week '+Q.w+'. ';if(Q.cv>Q.sc&&Q.sc>0)t1+='More conversations than scans means some came from website views, so the quiet shows 0. ';if(!st.pieces)t1+='Direct marketing cards are off, so scans count as 0. Turn them on to see who scans. ';vtoast('home-quiet','The quiet',t1+'These homeowners are the ones you stay remembered by. It is a reality-based hypothesis until real scans arrive.',[['How it works','pz:how:convo']]);return}
@@ -393,10 +411,15 @@
     root.addEventListener('change',function(e){var t=e.target,key=t.getAttribute&&t.getAttribute('data-pz');if(!key||key.indexOf('nb:')!==0)return;e.stopPropagation();lever(key.slice(3),t.value);paint()});
     ['pointerdown','touchstart'].forEach(function(n){root.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('[data-pz="rng"],[data-pz="tg"],[data-pz^="rg:"]'))e.stopPropagation()},{passive:true})});
     PAINTS.push(paint);
-    /* Dec 27: the ladder writes its cards into THIS plan (one plan, never a second). Spread over the plan days that are on, less the one rest day. */
+    /* Dec 27: the ladder writes its cards into THIS plan (one plan, never a second). Spread over the plan days that are on, less any day switched off. */
     var LUK='ct_ladder_undo';
+    /* Dec 27: can the week service the appointments the goal would book? days = card days plus appointment days; each day holds DAYH hours; tickets take cards / cards an hour; each appointment takes APPT_H hours. */
+    window.ctCap=function(cards,nw){var AP=apptWeek(),A=0,wd={},d,c=pget(),pl=plan(),SL=slots(c&&c.days?c.days.length:pl.dd),i,pd=padGet();
+      for(d in AP){A+=AP[d].n;wd[d]=1}for(i=0;i<7;i++)if(SL[i]>=0&&!offOf(c,c&&c.days?c.days[SL[i]]:null))wd[i]=1;
+      var days=Object.keys(wd).length,cph=pd&&pd.hrs>0?Math.round(pd.day/pd.hrs):67,th=Math.ceil((cards||0)/cph),room=Math.max(0,Math.floor((days*DAYH-th)/APPT_H));
+      return{days:days,dayh:DAYH,apph:APPT_H,cph:cph,th:th,room:room,have:A,nw:nw||0,need:A+(nw||0),over:A+(nw||0)>room}};
     window.ctLadderPlan={
-      info:function(P){var c=pget(),n;if(c&&c.days&&c.days.length)n=c.days.length-(c.rest&&c.days.indexOf(c.rest)>=0?1:0);else n=plan().dd;n=Math.max(1,n);return{n:n,pd:Math.ceil(P/n),committed:!!(c&&c.days&&c.days.length)}},
+      info:function(P){var c=pget(),n;if(c&&c.days&&c.days.length)n=c.days.filter(function(x){return !offOf(c,x)}).length;else n=plan().dd;n=Math.max(1,n);return{n:n,pd:Math.ceil(P/n),committed:!!(c&&c.days&&c.days.length)}},
       apply:function(P,g){var prev=null,i=this.info(P),c=pget();try{prev=localStorage.getItem(PK);localStorage.setItem(LUK,JSON.stringify({prev:prev}))}catch(e){}
         if(c&&c.days&&c.days.length){c.P=P;c.pd=i.pd;pput(c)}
         else{var now=new Date(),wk=st.wake||7,ev=st.eve||18,d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(now.getHours()>=ev?1:0)),days=[],z=0;while(days.length<i.n&&z++<30){if((st.days||D.days)[d.getDay()])days.push(iso(d));d.setDate(d.getDate()+1)}

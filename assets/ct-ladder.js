@@ -45,8 +45,20 @@
     g = Math.max(1, Math.min(60, Math.round(+g) || 10));
     try { localStorage.setItem(GK, String(g)); } catch (e) {}
     try { if (window.ctProjSet) window.ctProjSet({ tg: Math.min(30, g) }); } catch (e) {}
-    drawAll();
+    drawAll(); capCheck();
   }
+  /* Dec 27: one plain warning, once a week, if the goal would book more appointments than the week can service (window.ctCap in ct-proj.js: days x hours, less ticket hours, over hours an appointment takes). Never nags; suggests a smaller goal. */
+  var CK = 'ct_cap_warned';
+  function capOf(g) { var o = calc(g); if (o.booked == null || !window.ctCap) return null; var r = window.ctCap(o.cards || 0, o.booked); r.g = g; return r; }
+  function fitGoal(g) { var f = g - 1, r; while (f > 1 && (r = capOf(f)) && r.over) f--; return Math.max(1, f); }
+  function weekKey() { var n = new Date(), d = new Date(n.getFullYear(), n.getMonth(), n.getDate() - n.getDay()); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function capCheck() {
+    var g = goal(), r = capOf(g); if (!r || !r.over) return;
+    var wk = weekKey(); try { if (localStorage.getItem(CK) === wk) return; localStorage.setItem(CK, wk); } catch (e) {}
+    var f = fitGoal(g);
+    try { if (window.ctProjToast) window.ctProjToast('This week is full', 'A goal of ' + g + ' would book about ' + r.nw + ' new appointment' + (r.nw === 1 ? '' : 's') + '. With the ' + r.have + ' already booked, that is ' + r.need + ', and this week has room for about ' + r.room + '. Room is ' + r.days + ' days of ' + r.dayh + ' hours, less about ' + r.th + ' hours of tickets, at ' + r.apph + ' hours for each appointment with the drive. A goal of ' + f + ' fits better.', [['Use ' + f, 'pz:smallgoal'], ['Keep ' + g, 'pz:noop']]); } catch (e) {}
+  }
+  function smaller() { var f = fitGoal(goal()); setGoal(f); }
   function lag() { var g = +localStorage.getItem(LK); return g >= 1 && g <= 8 ? Math.round(g) : 3; }
   function setLag(g) { g = Math.max(1, Math.min(8, g)); try { localStorage.setItem(LK, String(g)); } catch (e) {} drawAll(); }
   function typed() { var o = jget(RK, {}); return o && typeof o === 'object' ? o : {}; }
@@ -210,7 +222,7 @@
     if (a === 'close') { close(); return; }
     if (a === 'small') { var g = goal() - 1, L = limit(); while (g > 1 && (calc(g).cards == null || calc(g).cards > L.max)) g--; fwd = false; setGoal(Math.max(1, g)); return; }
     if (a === 'fwd') { fwd = !fwd; draw(); return; }
-    if (a === 'use') { var o = calc(goal()); if (o.cards == null || !window.ctLadderPlan) return; var r = window.ctLadderPlan.apply(o.cards, goal()); undone = 'Your Plan is now about ' + nf(r.pd) + ' cards a day on ' + r.n + ' day' + (r.n === 1 ? '' : 's') + '.'; draw(); repaint(); return; }
+    if (a === 'use') { var o = calc(goal()); if (o.cards == null || !window.ctLadderPlan) return; var r = window.ctLadderPlan.apply(o.cards, goal()); undone = 'Your Plan is now about ' + nf(r.pd) + ' cards a day on ' + r.n + ' day' + (r.n === 1 ? '' : 's') + '.'; draw(); repaint(); capCheck(); return; }
     if (a === 'undo') { if (window.ctLadderPlan) window.ctLadderPlan.undo(); undone = 'Plan put back the way it was.'; draw(); repaint(); return; }
     if (a.indexOf('r:') === 0) { rateToast(a.slice(2)); return; }
     if (a.indexOf('f:') === 0) { var f = formula(a.slice(2)); if (f) toast('ladder-' + ({cards:'cards',fwd:'forward'}[a.slice(2)] || a.slice(2)), f[0], f[1]); }
@@ -248,5 +260,5 @@
   window.addEventListener('ct-funnel', function () { drawAll(); });
   new MutationObserver(mount).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', mount); mount();
-  window.ctLadder = { headline: headline, headToast: headToast, sync: sync, calc: calc, goal: goal, limit: limit, open: open, close: close };
+  window.ctLadder = { headline: headline, headToast: headToast, sync: sync, calc: calc, goal: goal, smaller: smaller, limit: limit, open: open, close: close };
 })();
