@@ -36,9 +36,11 @@ var ul=document.createElement('ul');ul.className='vc-list';ul.setAttribute('aria
 ['pointerdown','keydown','change'].forEach(function(ev){ul.addEventListener(ev,function(){ul.classList.add('vc-touched')})});
 w.insertAdjacentElement('afterend',ul);
 window.ctVslPicked=[];
-var rows={},curKey=-2,last=0;
+var rows={},ticks={},curKey=-2,last=0;
+function picks(){window.ctVslPicked=QS.map(function(q,i){return ticks[i]?q[1]:null}).filter(Boolean)}
 function mkRow(i,anim){var li=document.createElement('li');if(anim)li.className='vc-new';li.dataset.i=i;li.innerHTML='<div><label><input type="checkbox"><span></span></label></div>';li.querySelector('span').textContent=QS[i][1];
- li.querySelector('input').addEventListener('change',function(){window.ctVslPicked=[].slice.call(ul.querySelectorAll('li')).sort(function(a,b){return a.dataset.i-b.dataset.i}).filter(function(x){return x.querySelector('input').checked}).map(function(x){return x.querySelector('span').textContent})});return li}
+ var inp=li.querySelector('input');inp.checked=!!ticks[i];
+ inp.addEventListener('change',function(){ticks[i]=inp.checked;picks()});return li}
 function addRow(i,anim){if(rows[i])return;var li=rows[i]=mkRow(i,anim),ref=null;[].some.call(ul.children,function(c){if(+c.dataset.i<i){ref=c;return true}});ul.insertBefore(li,ref);
  if(anim){void li.offsetHeight;requestAnimationFrame(function(){li.classList.remove('vc-new')})}}
 function find(t){var lo=0,hi=CAPS.length-1;while(lo<=hi){var m=(lo+hi)>>1;if(t<CAPS[m][0])hi=m-1;else if(t>=CAPS[m][1])lo=m+1;else return m}return -1}
@@ -46,6 +48,9 @@ function fit(){var fs=parseFloat(getComputedStyle(cap).fontSize)||15,mn=window.i
 function paint(force){var t=v.currentTime||0;
  var k=on?find(t):-1;if(k!==curKey||force){curKey=k;if(k<0){cap.classList.remove('vc-on');cap.textContent=''}else{cap.textContent=CAPS[k][2];cap.style.fontSize='';cap.classList.add('vc-on');fit()}}
  var jump=t>last+1.5||t<last-0.3,playing=!v.paused&&!jump&&!RM;
+ if(t<last-0.3){/* rewound or restarted: drop the questions that are not due yet; a restart clears the list and the ticks */
+  var fresh=t<1&&last>3;if(fresh){ticks={};picks()}
+  for(var j=0;j<QS.length;j++){if(rows[j]&&(fresh||QS[j][0]>t)){if(rows[j].parentNode)rows[j].parentNode.removeChild(rows[j]);rows[j]=null}}}
  for(var i=0;i<QS.length;i++){if(t>=QS[i][0]&&!rows[i])addRow(i,playing&&t-QS[i][0]<1.2)}
  last=t;
  var live=t>0.2||!v.paused;tg.classList.toggle('vc-show',live)}
