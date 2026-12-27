@@ -124,18 +124,40 @@
   function fnSigned(t) {
     if (!t || t.kind !== 'client') return null;
     var mk = window.ctFunnel && ctFunnel.mark(t.id); if (mk) return { at: mk.at, how: mk.how };
-    var a = fnAuto(t); return a ? { at: a.at, how: 'auto' } : null;
+    var a = fnAuto(t); if (a && !real() && SDAY[t.id] && SDAY[t.id].s != null) a.at = fnSpec(SDAY[t.id].s); return a ? { at: a.at, how: 'auto' } : null;
   }
   function fnTalked(t) {
     if (t.kind === 'client') return true;
     if (!real()) return isPros(t);
     return !!(t.phone || t.email || (t.msgs || []).some(function (m) { return m[0] === 'h'; }));
   }
+  /* Dec 27: the sample people carry believable dates over the past six weeks, so "this week" is true. Each is { t: talked, b: booked, s: signed }.
+     A plain number is days before this week's Sunday (1 = last Saturday); { w: n } is this week, n days after Sunday (never later than today). Sample only: a real person is dated only when the server gives a started date (t.started, YYYY-MM-DD). */
+  var SDAY = { L1: { t: { w: 0 } }, L2: { t: { w: 0 } }, L3: { t: { w: 1 } }, L4: { t: { w: 2 } }, L5: { t: { w: 0 } },
+    D1: { t: 3 }, D2: { t: 6 }, D3: { t: 9 }, m1: { t: 12 }, m2: { t: 16 },
+    m9: { t: 20, b: 17 }, m10: { t: 22, b: 19 }, m8: { t: 27, b: 24, s: 12 }, m5: { t: 33, b: 30, s: 25 }, m4: { t: 40, b: 38, s: 34 } };
+  function fnPad(n) { return ('0' + n).slice(-2); }
+  function fnSpec(v) {
+    if (v == null) return '';
+    var n = new Date(), sun = new Date(n.getFullYear(), n.getMonth(), n.getDate() - n.getDay()), d;
+    if (typeof v === 'object') d = new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() + Math.min(v.w, n.getDay()));
+    else d = new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() - v);
+    return d.getFullYear() + '-' + fnPad(d.getMonth() + 1) + '-' + fnPad(d.getDate());
+  }
+  function fnStart(t) {
+    if (!real()) return SDAY[t.id] ? fnSpec(SDAY[t.id].t) : fnSpec({ w: 7 }); /* a sample visitor who arrives while the app is open arrived today */
+    return /^\d{4}-\d\d-\d\d$/.test(t.started || '') ? t.started : '';
+  }
+  function fnBookedAt(t) {
+    if (t.kind !== 'client') return '';
+    if (!real()) return SDAY[t.id] ? (SDAY[t.id].b != null ? fnSpec(SDAY[t.id].b) : '') : fnSpec({ w: 7 });
+    return /^\d{4}-\d\d-\d\d$/.test(t.booked_at || '') ? t.booked_at : fnStart(t);
+  }
   function fnPeople() {
     try { if (list === null) load(); } catch (e) {}
     if (!list) return null;
     if (real() && rb === null) { rb = 'loading'; raw('GET', '/api/app/claim-binders.json').then(function (j) { rb = (j && j.claims) || []; refresh(); }, function () { rb = []; refresh(); }); }
-    return list.filter(function (t) { return !(t._s && real()); }).map(function (t) { var g = fnSigned(t); return { id: t.id, name: t.name, kind: t.kind, talked: fnTalked(t), booked: t.kind === 'client', signed: !!g, signedAt: g ? g.at : '' }; });
+    return list.filter(function (t) { return !(t._s && real()); }).map(function (t) { var g = fnSigned(t); return { id: t.id, name: t.name, kind: t.kind, talked: fnTalked(t), talkedAt: fnStart(t), booked: t.kind === 'client', bookedAt: fnBookedAt(t), signed: !!g, signedAt: g ? g.at : '' }; });
   }
   function sgBar(t) {
     if (!t || t.kind !== 'client') return '';

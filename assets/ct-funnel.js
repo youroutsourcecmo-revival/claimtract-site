@@ -7,14 +7,16 @@
                     batch numbers the Marketing codes screen shows (window.ctTkStats(), column 1), and src.cardsOut says 'sample'.
      scans          the Marketing codes "What is working" card: window.ctTkStats(), column 2, summed over the batches. Not dated.
      conversations  Front Desk people who talked or left a number: every Client, plus every Prospect (sample), or a lead with a phone, email or a message from the
-                    homeowner (real). Never people who are only watching a video or reading. Not dated.
-     booked         Front Desk people with an appointment set, that is every Client (an appointment issues the claim folder). Not dated.
+                    homeowner (real). Never people who are only watching a video or reading. Dated by the day the conversation started (sample: dated over the past
+                    six weeks; real: only when the server gives a started date).
+     booked         Front Desk people with an appointment set, that is every Client (an appointment issues the claim folder). Dated by the booking day when known.
      signed         booked people whose letter of representation is signed: marked here with the Signed button, marked here when ctPaperwork records the signature
                     (event ct-lor-signed), or already signed in the claim folder. Dated (YYYY-MM-DD) when the date is known.
 
    RANGE: counts() = all time; counts('week') = this week, Sunday to today; counts({from:'YYYY-MM-DD', to:'YYYY-MM-DD'}).
-   Only cardsOut and signed honor a range (the app keeps dates for those). scans, conversations and booked are running totals, so for step rates that
-   match each other use rates(), which always works on all time.
+   cardsOut, conversations, booked and signed honor a range by their real dates. counts().dated says whether every person behind a number has a date:
+   dated.conversations false means a range count would be too low, so the screen must call it a running total instead of "this week". scans stay undated
+   (dated.scans is false). For step rates that match each other use rates(), which always works on all time.
 
    RATES (always all time): scansPerCard = scans / cardsOut, conversationsPerScan = conversations / scans, bookedPerConversation = booked / conversations,
    signedPerBooked = signed / booked. Each is { num, den, rate, enough }. enough is true only when den >= 10; until then rate is null.
@@ -68,10 +70,11 @@
   function counts(r) {
     var R = range(r), P = people(), L = logged(), c = 0, d;
     if (L) { for (d in L) if (inR(d, R)) c += L[d]; } else c = col(1);
-    var o = { range: R || 'all', ready: !!P, cardsOut: c, scans: col(2), conversations: 0, booked: 0, signed: 0, src: { cardsOut: L ? 'logged' : 'sample', scans: 'codes' } };
+    var o = { range: R || 'all', ready: !!P, cardsOut: c, scans: col(2), conversations: 0, booked: 0, signed: 0, dated: null, src: { cardsOut: L ? 'logged' : 'sample', scans: 'codes' } };
+    o.dated = { conversations: true, booked: true, scans: false };
     (P || []).forEach(function (t) {
-      if (t.talked) o.conversations++;
-      if (t.booked) o.booked++;
+      if (t.talked) { if (!t.talkedAt) o.dated.conversations = false; if (inR(t.talkedAt, R)) o.conversations++; }
+      if (t.booked) { if (!t.bookedAt) o.dated.booked = false; if (inR(t.bookedAt, R)) o.booked++; }
       if (t.booked && t.signed && inR(t.signedAt, R)) o.signed++;
     });
     return o;

@@ -31,7 +31,16 @@
   function repaint() { try { if (window.ctProjSet) window.ctProjSet({}); } catch (e) {} }
 
   /* ---- settings ---- */
+  /* Dec 27: one place for the weekly goal. The old Esther question "how many referrals this week" is gone; if a week plan was committed with its own number and no goal was
+     set here yet, that number becomes the goal once (flag ct_goal_mig), so nothing the adjuster set is lost. */
+  (function () { try {
+    if (localStorage.getItem('ct_goal_mig')) return; localStorage.setItem('ct_goal_mig', '1');
+    if (localStorage.getItem(GK) != null) return;
+    var p = JSON.parse(localStorage.getItem('ct_wkplan') || 'null'), g = p && +p.g;
+    if (g >= 1 && g <= 60) localStorage.setItem(GK, String(Math.round(g)));
+  } catch (e) {} })();
   function goal() { var g = +localStorage.getItem(GK); return g >= 1 && g <= 60 ? Math.round(g) : 10; }
+  function sync() { try { if (window.ctProjSet && window.__ctProjSt && window.__ctProjSt.tg !== Math.min(30, goal())) window.ctProjSet({ tg: Math.min(30, goal()) }); } catch (e) {} }
   function setGoal(g) {
     g = Math.max(1, Math.min(60, Math.round(+g) || 10));
     try { localStorage.setItem(GK, String(g)); } catch (e) {}
@@ -68,14 +77,20 @@
   function sample() { try { var c = F().counts('all'); return !!(c && c.src && c.src.cardsOut === 'sample'); } catch (e) { return false; } }
 
   /* ---- headline for the week view ---- */
-  function weekHands() { try { return Math.max(0, F().counts('week').conversations | 0); } catch (e) { return 0; } }
+  /* dated: every conversation behind the count has a date, so "this week" is true. When not (a real account whose conversations carry no start date yet), say running total. */
+  function weekInfo() {
+    try { var w = F().counts('week'), d = !(w.dated && w.dated.conversations === false); return { n: d ? Math.max(0, w.conversations | 0) : Math.max(0, F().counts('all').conversations | 0), dated: d }; } catch (e) { return { n: 0, dated: true }; }
+  }
+  function weekHands() { return weekInfo().n; }
   function headline() {
-    var g = goal(), n = weekHands();
+    var g = goal(), W = weekInfo(), n = W.n;
+    if (!W.dated) return { n: String(n), l: 'hands raised', s: 'running total, not dated by week yet', pct: null };
     return { n: n + ' of ' + g, l: 'hands raised', s: n >= g ? 'this week, goal reached' : 'this week, so far', pct: Math.max(0, Math.min(100, Math.round(n / g * 100))) };
   }
   function headToast() {
-    var g = goal(), n = weekHands();
-    toast('Hands raised', n + ' of ' + g + ' hands raised this week. A hand raised is a homeowner who scanned your card and asked to talk. ' + n + ' is how many have since Sunday, from your Front Desk. ' + g + ' is the goal you set with plus and minus. About ' + Math.max(0, g - n) + ' to go.');
+    var g = goal(), W = weekInfo(), n = W.n;
+    if (!W.dated) { toast('Hands raised', n + ' hands raised in all so far. A hand raised is a homeowner who scanned your card and asked to talk. Your conversations do not carry the day they started yet, so this is a running total and not this week\'s count. Your goal of ' + g + ' a week still sets the plan.'); return; }
+    toast('Hands raised', n + ' of ' + g + ' hands raised this week. A hand raised is a homeowner who scanned your card and asked to talk. ' + n + ' is how many started a conversation since Sunday, counted by the day each one began on your Front Desk. ' + g + ' is the goal you set with plus and minus. About ' + Math.max(0, g - n) + ' to go.');
   }
 
   /* ---- the face: goal stepper and one quiet link ---- */
@@ -91,12 +106,16 @@
     if (r.src === 'measured') return r.num + ' ' + NOUN[r.k][0] + ' out of ' + r.den + ' ' + NOUN[r.k][1] + ' = ' + (Math.round(r.raw * 1000) / 1000) + ', used as ' + r.rate;
     return '1 in ' + r.n + ' is ' + r.rate;
   }
+  var QUES = { scansPerCard: ['How many cards does it take to get one scan?', 'cards, 1 gets scanned.'], conversationsPerScan: ['How many scans does it take to raise one hand?', 'scans, 1 raises a hand.'],
+    bookedPerConversation: ['How many hands raised does it take to get one booked appointment?', 'hands raised, 1 books.'], signedPerBooked: ['How many booked appointments does it take to get one signed client?', 'booked, 1 signs.'] };
+  var EST = { bookedPerConversation: ' It is an estimate of what usually follows, not a promise.', signedPerBooked: ' It is an estimate of what usually follows, not a promise.' };
   function rateLine(r) {
     var tag = r.src === 'measured' ? '<i class="ldr-tg m">measured</i>' : r.src === 'yours' ? '<i class="ldr-tg y">your number</i>' : '<i class="ldr-tg">Building baseline</i>';
-    var h = '<div class="ldr-r2">';
-    if (r.src) h += '<button type="button" class="ldr-rt" data-ld="r:' + r.k + '">' + (oneIn(r) === 1 ? ONE[r.k] : '1 in ' + oneIn(r) + ' ' + PHRASE[r.k]) + ' ' + tag + '</button>';
+    var h = '<div class="ldr-r2">', q = QUES[r.k];
+    if (r.src) h += '<button type="button" class="ldr-rt" data-ld="r:' + r.k + '">' + (oneIn(r) === 1 ? ONE[r.k] : 'About 1 in ' + oneIn(r) + ' ' + PHRASE[r.k]) + ' ' + tag + '</button>';
     else h += '<button type="button" class="ldr-rt" data-ld="r:' + r.k + '">' + tag + '</button>';
-    if (r.src !== 'measured') h += '<label class="ldr-ty">Your number: 1 in <input type="number" inputmode="numeric" min="1" max="1000" data-ld-in="' + r.k + '" value="' + (r.n || '') + '" placeholder="?" aria-label="Type 1 in how many ' + PHRASE[r.k] + '"></label>';
+    if (r.src === 'measured') h += '<div class="ldr-hl">Measured from your own work, so there is nothing to type.' + (EST[r.k] ? ' It is what usually followed so far, not a promise.' : '') + '</div>';
+    else h += '<div class="ldr-q"><div class="ldr-qq">' + q[0] + '</div><label class="ldr-ty"><span>Out of every</span><input type="number" inputmode="numeric" min="1" max="1000" data-ld-in="' + r.k + '" value="' + (r.n || '') + '" placeholder="?" aria-label="' + q[0] + '"><span>' + q[1] + '</span></label><div class="ldr-hl">' + (r.src === 'yours' ? 'Your number. ' : '') + 'Until your own work is measured, your best estimate is fine.' + (EST[r.k] || '') + '</div></div>';
     return h + '</div>';
   }
   function rung(icn, name, key, num, r) {
@@ -113,12 +132,12 @@
     h += '<div class="ldr-rg goal"><div class="ldr-r1">' + ic('hands') + '<span class="ldr-nm">Hands raised</span><button type="button" class="ldr-num" data-ld="f:goal" aria-label="Hands raised wanted, how it is worked out">' + g + '</button></div></div>';
     if (o.cards == null) {
       if (!o.cps.rate) miss.push(SOON.conversationsPerScan); if (!o.spc.rate) miss.push(SOON.scansPerCard);
-      h += '<div class="ldr-nt">I need ' + miss.join(' and ') + ' before I can work backwards. You can type your own numbers above.</div>';
+      h += '<div class="ldr-nt">I need ' + miss.join(' and ') + ' before I can work backwards. You can type your own numbers in the boxes.</div>';
     }
     h += '<div class="ldr-ex">After the hands are raised</div>';
     h += rung('booked', 'Booked', 'booked', o.booked, o.bpc);
     h += rung('signed', 'Signed', 'signed', o.booked != null && o.spb.rate ? o.signed : null, o.spb);
-    if (o.booked != null && o.signed != null) h += '<div class="ldr-nt">About ' + o.booked + ' of these should book, about ' + (o.signed < 1 ? 'none' : o.signed) + ' sign over the next few weeks.</div>';
+    if (o.booked != null && o.signed != null) h += '<div class="ldr-nt">About ' + o.booked + ' of these usually book, and about ' + (o.signed < 1 ? 'none' : o.signed) + ' usually sign over the next few weeks. An estimate of what usually follows, not a promise.</div>';
     h += '<div class="ldr-lg"><span>Cards you put out this week sign over about</span><div class="ldr-st sm"><button type="button" data-ld="l-" aria-label="One week fewer">&minus;</button><button type="button" class="ldr-gn" data-ld="f:lag"><b>' + lag() + '</b> weeks</button><button type="button" data-ld="l+" aria-label="One week more">+</button></div><span class="ldr-sm">An assumption you can change, not a measured number.</span></div>';
     if (o.cards != null) {
       if (o.cards > L.max) {
@@ -201,6 +220,7 @@
   function mount() {
     var l = document.querySelectorAll('[data-ladder]:not([data-li])'), i;
     for (i = 0; i < l.length; i++) { l[i].setAttribute('data-li', '1'); l[i].innerHTML = face(); }
+    if (l.length) sync();
   }
   var css = document.createElement('style');
   css.textContent = '.ctpj-pb{height:6px;border-radius:3px;background:rgba(255,255,255,.14);margin:2px 0 6px;overflow:hidden}.ctpj-pb i{display:block;height:100%;border-radius:3px;background:#7CE04A;transition:width .3s}' +
@@ -218,7 +238,7 @@
     '.ldr-r1{display:flex;align-items:center;gap:10px;min-height:44px}.ldr-nm{flex:1;min-width:0;font-size:15px;font-weight:800}.ldr-num{flex:none;min-height:44px;min-width:44px;background:none;border:0;color:#7CE04A;font:inherit;font-size:22px;font-weight:800;cursor:pointer;padding:0 2px;}.ldr-na{font-size:13px;color:#9AA6BA}' +
     '.ldr-r2{padding-left:32px}.ldr-rt{display:block;min-height:40px;background:none;border:0;padding:4px 0;color:#B9C4D6;font:inherit;font-size:13px;text-align:left;cursor:pointer}' +
     '.ldr-tg{font-style:normal;font-size:13px;color:#9AA6BA;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}.ldr-tg.m{color:#7CE04A;border-color:rgba(124,224,74,.5)}.ldr-tg.y{color:#F2A600;border-color:rgba(242,166,0,.5)}' +
-    '.ldr-ty{display:flex;align-items:center;gap:6px;font-size:13px;color:#B9C4D6;min-height:44px}.ldr-ty input{width:72px;height:40px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18);border-radius:8px;color:#fff;font-size:16px;font-weight:800;text-align:center;padding:0 2px}' +
+    '.ldr-q{padding:2px 0 6px}.ldr-qq{font-size:14px;font-weight:700;color:#F4F4F5;line-height:1.35;margin:2px 0}.ldr-hl{font-size:13px;color:#9AA6BA;line-height:1.4;margin:2px 0 4px}.ldr-ty{display:block;font-size:14px;line-height:1.5;color:#B9C4D6;padding:2px 0}.ldr-ty>span{vertical-align:middle}.ldr-ty input{vertical-align:middle;margin:0 6px;width:72px;height:40px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18);border-radius:8px;color:#fff;font-size:16px;font-weight:800;text-align:center;padding:0 2px}' +
     '.ldr-nt{font-size:13px;color:#9AA6BA;margin:8px 0;line-height:1.4}.ldr-nt .ldr-num{font-size:15px;min-height:40px}' +
     '.ldr-ex{font-size:13px;font-weight:800;color:#9AA6BA;margin:14px 0 2px}.ldr-lg{margin:12px 0;font-size:13px;color:#B9C4D6;border-top:1px solid rgba(255,255,255,.08);padding-top:8px}' +
     '.ldr-bt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.ldr-bt button,.ldr-bk,.ldr-ub{min-height:44px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.1);border:0;color:#F4F4F5;font:inherit;font-size:14px;font-weight:700;cursor:pointer}' +
@@ -228,5 +248,5 @@
   window.addEventListener('ct-funnel', function () { drawAll(); });
   new MutationObserver(mount).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', mount); mount();
-  window.ctLadder = { headline: headline, headToast: headToast, calc: calc, goal: goal, limit: limit, open: open, close: close };
+  window.ctLadder = { headline: headline, headToast: headToast, sync: sync, calc: calc, goal: goal, limit: limit, open: open, close: close };
 })();
