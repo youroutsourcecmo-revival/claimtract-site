@@ -16,7 +16,7 @@ function sid(){
 function known(){
  var Q=new URLSearchParams(location.search);
  function g(k){return (Q.get(k)||"").trim()}
- var lead={};try{lead=JSON.parse(localStorage.getItem("ct_lead")||"{}")||{}}catch(e){}
+ var lead={};try{if(Q.get("c")||Q.get("fn")||Q.get("ln"))lead=JSON.parse(localStorage.getItem("ct_lead")||"{}")||{}}catch(e){}
  var o={
   firstName:g("fn")||lead.fn||"",
   lastName:g("ln")||lead.ln||"",

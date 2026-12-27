@@ -1691,7 +1691,7 @@ $$(".js-math").forEach(function(b){b.addEventListener("click",function(){var m=d
 
 /* ================= THE APP: the real ClaimTract app, preview only ================= */
 var APP=document.getElementById("app"),aph=document.getElementById("apph"),aif=document.getElementById("apIf"),who=$(".apwho",APP),acap=$(".apcap",APP),anm=$(".apnm",aph),abk=$(".apbk span",aph),form=$(".lku",APP),res=$(".lkres",APP),inp=$("#lkq");
-var Q=new URLSearchParams(location.search),lead={};try{lead=JSON.parse(localStorage.getItem("ct_lead")||"{}")||{}}catch(x){}
+var Q=new URLSearchParams(location.search),lead={};try{if(Q.get("c")||Q.get("fn")||Q.get("ln"))lead=JSON.parse(localStorage.getItem("ct_lead")||"{}")||{}}catch(x){}/* Dec 27 (Ezekiel): a bare claimtract.com shows no one's name; a remembered lead only fills in on a link that carries a code or name */
 function cl(v){return String(v||"").replace(/[<>&"]/g,"").trim().slice(0,60)}
 var REC=null;(function(){var fn=cl(Q.get("fn")||lead.fn),ln=cl(Q.get("ln")||lead.ln),lic=cl(Q.get("lic")||lead.lic),city=cl(Q.get("city")||lead.city),stt=cl(Q.get("st")||lead.st||"FL").toUpperCase().slice(0,2);if(fn&&ln)REC={fn:fn,ln:ln,full:fn+" "+ln,lic:lic,city:city,st:stt,code:""}})();
 var C=Q.get("c");if(C&&/^[A-Za-z0-9_-]{6,40}$/.test(C)){fetch("/api/pages/lead/"+encodeURIComponent(C)).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok)return;REC={fn:cl(d.first),ln:cl(d.last),full:cl(d.full_name||(d.first+" "+d.last)),lic:cl(d.license),city:cl(d.city),st:cl(d.state||"FL"),code:d.code||C};markPA();label();if(inp&&!inp.value)inp.value=REC.ln;try{window.dispatchEvent(new CustomEvent("ctme",{detail:{fn:REC.fn,ln:REC.ln,full:REC.full,lic:REC.lic,city:REC.city,st:REC.st}}))}catch(x){}}).catch(function(){})}
@@ -2735,7 +2735,7 @@ html.ct-full #rail .fdx{display:block}
 <script src="/assets/ct-tap.js?v=3" defer></script><!-- CT-TAP-LOG -->
 <script>/* CT-PRESENCE-BEAT (20261216 round 6): a NAMED visit (the address carries ?lid=) sends a small "still here" beat every 30 s while the tab is showing, at most 40 beats (20 minutes), so the dashboard can say "on the site right now". An anonymous visit sends nothing extra. It rides on ct-tap.js (window.ctLog), so a browser opened once with ?ctowner=1 stays silent. */
 (function(){var q=new URLSearchParams(location.search),lid=String(q.get("lid")||"").replace(/[^0-9A-Za-z_-]/g,"").slice(0,40),n=0;if(!lid)return;setInterval(function(){if(document.hidden||n>=40||!window.ctLog)return;n++;window.ctLog("beat",{lid:lid})},30000)})();</script>
-<script src="/assets/ct-alex-sales.js?v=1222b" defer></script>
+<script src="/assets/ct-alex-sales.js?v=dcf7327c" defer></script>
 <script src="/assets/ct-flow.js?v=1222b" defer></script>
 <script src="/assets/ct-vsl5.js?v=81634dc5"></script><script src="/assets/ct-scrub.js?v=2"></script><script src="/assets/ct-walkon.js?v=c6567d7e"></script></body>
 </html>
