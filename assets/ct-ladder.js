@@ -27,7 +27,7 @@
   function jget(n, d) { try { var v = JSON.parse(localStorage.getItem(n) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
   function nf(n) { return Math.round(n).toLocaleString('en-US'); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function toast(t, x) { try { if (window.ctProjToast) window.ctProjToast(t, x, [['How it works', 'pz:how:batch']]); } catch (e) {} }
+  function toast(v, t, x) { try { if (window.ctProjToast) window.ctProjToast(t, x, [['How it works', 'pz:how:batch']], null, v); } catch (e) {} }
   function repaint() { try { if (window.ctProjSet) window.ctProjSet({}); } catch (e) {} }
 
   /* ---- settings ---- */
@@ -89,8 +89,8 @@
   }
   function headToast() {
     var g = goal(), W = weekInfo(), n = W.n;
-    if (!W.dated) { toast('Hands raised', n + ' hands raised in all so far. A hand raised is a homeowner who scanned your card and asked to talk. Your conversations do not carry the day they started yet, so this is a running total and not this week\'s count. Your goal of ' + g + ' a week still sets the plan.'); return; }
-    toast('Hands raised', n + ' of ' + g + ' hands raised this week. A hand raised is a homeowner who scanned your card and asked to talk. ' + n + ' is how many started a conversation since Sunday, counted by the day each one began on your Front Desk. ' + g + ' is the goal you set with plus and minus. About ' + Math.max(0, g - n) + ' to go.');
+    if (!W.dated) { toast('ladder-hands', 'Hands raised', n + ' hands raised in all so far. A hand raised is a homeowner who scanned your card and asked to talk. Your conversations do not carry the day they started yet, so this is a running total and not this week\'s count. Your goal of ' + g + ' a week still sets the plan.'); return; }
+    toast('ladder-hands', 'Hands raised', n + ' of ' + g + ' hands raised this week. A hand raised is a homeowner who scanned your card and asked to talk. ' + n + ' is how many started a conversation since Sunday, counted by the day each one began on your Front Desk. ' + g + ' is the goal you set with plus and minus. About ' + Math.max(0, g - n) + ' to go.');
   }
 
   /* ---- the face: goal stepper and one quiet link ---- */
@@ -195,9 +195,9 @@
   }
   function rateToast(k) {
     var r = rate(k);
-    if (r.src === 'measured') toast('Your rate, measured', 'It comes from your own work: ' + r.num + ' ' + NOUN[k][0] + ' out of ' + r.den + ' ' + NOUN[k][1] + ', which is ' + (Math.round(r.raw * 1000) / 1000) + ', used as ' + r.rate + '. As you do more it follows your real numbers.');
-    else if (r.src === 'yours') toast('Your number', 'You typed 1 in ' + r.n + ', which is ' + r.rate + '. When your own work has enough behind it (' + SOON[k] + '), the measured rate replaces it on its own.');
-    else toast('Building baseline', 'Not enough of your own work yet. I need ' + SOON[k] + '. You have ' + r.den + ' so far. Type a number you know and I will use it as your number until your own is measured.');
+    if (r.src === 'measured') toast('ladder-rate-measured', 'Your rate, measured', 'It comes from your own work: ' + r.num + ' ' + NOUN[k][0] + ' out of ' + r.den + ' ' + NOUN[k][1] + ', which is ' + (Math.round(r.raw * 1000) / 1000) + ', used as ' + r.rate + '. As you do more it follows your real numbers.');
+    else if (r.src === 'yours') toast('ladder-rate-typed', 'Your number', 'You typed 1 in ' + r.n + ', which is ' + r.rate + '. When your own work has enough behind it (' + SOON[k] + '), the measured rate replaces it on its own.');
+    else toast('ladder-rate-building', 'Building baseline', 'Not enough of your own work yet. I need ' + SOON[k] + '. You have ' + r.den + ' so far. Type a number you know and I will use it as your number until your own is measured.');
   }
 
   /* ---- clicks ---- */
@@ -213,7 +213,7 @@
     if (a === 'use') { var o = calc(goal()); if (o.cards == null || !window.ctLadderPlan) return; var r = window.ctLadderPlan.apply(o.cards, goal()); undone = 'Your Plan is now about ' + nf(r.pd) + ' cards a day on ' + r.n + ' day' + (r.n === 1 ? '' : 's') + '.'; draw(); repaint(); return; }
     if (a === 'undo') { if (window.ctLadderPlan) window.ctLadderPlan.undo(); undone = 'Plan put back the way it was.'; draw(); repaint(); return; }
     if (a.indexOf('r:') === 0) { rateToast(a.slice(2)); return; }
-    if (a.indexOf('f:') === 0) { var f = formula(a.slice(2)); if (f) toast(f[0], f[1]); }
+    if (a.indexOf('f:') === 0) { var f = formula(a.slice(2)); if (f) toast('ladder-' + ({cards:'cards',fwd:'forward'}[a.slice(2)] || a.slice(2)), f[0], f[1]); }
   }, true);
 
   /* ---- mount on the week view ---- */
