@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* Dec 24: the claimtract.app front page is the adjuster sign-in only; selling stays on claimtract.com */try{if(/(^|\.)claimtract\.app$/.test(location.hostname)&&location.pathname==='/'&&!location.search&&!location.hash)location.replace('/free/app/');else if(/(^|\.)claimtract\.app$/.test(location.hostname)&&location.pathname==='/')location.replace('https://claimtract.com/'+location.search+location.hash)}catch(e){}</script>
+<script>/* Dec 24, fixed Dec 27: on claimtract.app the front page is the adjuster app only; a sales link (code or name in the address) goes to claimtract.com; everything else, including the app's own windows, opens the app */try{if(/(^|\.)claimtract\.app$/.test(location.hostname)&&location.pathname==='/'){var q=location.search;if(/[?&](c|fn|ln)=/.test(q))location.replace('https://claimtract.com/'+q+location.hash);else location.replace('/free/app/'+q+location.hash)}}catch(e){}</script>
 
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
