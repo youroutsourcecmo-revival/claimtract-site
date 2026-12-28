@@ -11,7 +11,7 @@
   var css=document.createElement('style');
   css.textContent='.ctpj{display:block;margin:2px 0 0;color:#F4F4F5}.ctpj *{box-sizing:border-box}'+
   '.ctpj svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}'+
-  '.ctpj-hd{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:15px;font-weight:800}.ctpj-hl,.ctpj-hr{display:flex;align-items:center;gap:2px}.ctpj-hl{flex:1 1 auto;min-width:0}.ctpj-hr{flex:none}.ctpj-ttl{display:block;min-width:0;flex:1 1 auto;font-size:19px;font-weight:800;line-height:1.15;color:#F4F4F5;overflow:hidden;overflow-wrap:anywhere}.ctpj-back[style*="none"]+.ctpj-ttl{padding-left:4px}'+
+  '.ctpj-hd{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:15px;font-weight:800}.ctpj-hl,.ctpj-hr{display:flex;align-items:center;gap:2px}.ctpj-hl{flex:1 1 auto;min-width:0}.ctpj-hr{flex:none}.ctpj-ttl{display:flex;align-items:center;min-height:44px;min-width:0;flex:1 1 auto;font-size:34px;font-weight:800;line-height:1.05;color:#7CE04A;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}.ctpj-ttl:focus-visible{outline:2px solid #7CE04A;outline-offset:2px}.ctpj-back{display:none!important}.ctpj-back[style*="none"]+.ctpj-ttl{padding-left:4px}'+
   '.ctpj-ib{width:44px;height:44px;background:none;border:0;font-size:24px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:#6b778f}.ctpj-ib.on{color:#F2A600}.ctpj-back{display:none;color:#F2A600;margin-left:-12px}'+
   '.ctpj-bd{font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;border:1px solid #F2A600;color:#F2A600}'+
   '.ctpj-bn{font-size:34px;font-weight:800;line-height:1.1;color:#7CE04A}.ctpj-hd2{cursor:pointer;display:block;width:100%;background:none;border:0;padding:4px 0;text-align:left;color:#7CE04A;font:inherit;min-height:44px}.ctpj-bl{font-size:20px;font-weight:800;color:#7CE04A}.ctpj-sb{font-size:13px;color:#B9C4D6}'+
@@ -65,7 +65,7 @@
   var KEYS=Object.keys(I),RESET=['i','close','k','towns','d','sc','vv','bk','sr','vps','lu','lv','pieces','shares','duty','w','tg','dw','cap','days'];
   function html(extra){
     return '<div class="ctpj" data-proj="1" aria-label="Your next 52 weeks.">'+
-    '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span class="ctpj-ttl" data-pz="ttl"></span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="padre" style="display:none"></button><button type="button" class="ctpj-ib" data-pz="mode" aria-label="Show each week" aria-pressed="false">'+ic('bars')+'</button><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button></span></div>'+
+    '<div class="ctpj-hd"><span class="ctpj-hl"><button type="button" class="ctpj-ib ctpj-back" data-pz="back" aria-label="Back to all my data">'+ic('arrow-left')+'</button><span class="ctpj-ttl" data-pz="ttl" role="button" tabindex="0" aria-label="Back to all my data"></span></span><span class="ctpj-hr"><button type="button" class="ctpj-ib" data-pz="padre" style="display:none"></button><button type="button" class="ctpj-ib" data-pz="mode" aria-label="Show each week" aria-pressed="false">'+ic('bars')+'</button><button type="button" class="ctpj-ib" data-pz="reset" aria-label="Reset everything to my starting hypothesis">'+ic('rotate-2')+'</button></span></div>'+
     '<button type="button" class="ctpj-hd2" data-pz="hd" aria-label="What this number is. Tap to hear Esther."><span class="ctpj-bn" data-pz="bn"></span> <span class="ctpj-bl" data-pz="bl"></span></button><div class="ctpj-sb" data-pz="bs"></div><div class="ctpj-pb" data-pz="pb" style="display:none"><i></i></div><div data-ladder style="display:none"></div><button type="button" class="ctpj-qt" data-pz="qt" aria-label="The quiet count. Tap to see how it is worked out."></button>'+
     '<div class="ctpj-st" data-pz="st" style="display:none"></div>'+
     '<svg class="ctpj-ch" data-pz="svg" viewBox="0 0 320 190" role="img" aria-label="Line chart"></svg>'+
@@ -227,7 +227,8 @@
       root.querySelector('.ctpj-back').style.display=k==='convo'?'none':'flex';
       var mb=root.querySelector('[data-pz="mode"]');mb.className='ctpj-ib'+(st.mode?' on':'');mb.setAttribute('aria-pressed',st.mode?'true':'false');
       root.querySelector('[data-pz="reset"]').className='ctpj-ib'+(changed()?' on':'');
-      var WKM=!!st.mode,pl=plan();$('ttl').textContent=WKM?'This week':I[k][1];$('bn').textContent=WKM?nf(pl.P):nf(m[k][w]);$('bl').textContent=WKM?'target':(k==='convo'?(m[k][w]===1?'new conversation':'new conversations'):k==='views'?'estimated views':I[k][1].toLowerCase())+' by week '+w;
+      var WKM=!!st.mode,pl=plan();$('ttl').textContent=WKM?'This week':I[k][1];$('bn').textContent=WKM?nf(pl.P):nf(m[k][w]);$('bl').textContent=WKM?'target':(k==='convo'?(m[k][w]===1?'new conversation':'new conversations'):k==='views'?'estimated views':I[k][1].toLowerCase())+' by week '+w+(WKM?'':' '+((k==='convo'&&CAL&&CAL.real&&CAL.real[w]!=null)?'actual':'estimated'));
+      fitTtl();
       $('bs').textContent=WKM?(function(){var A=actual(pl);if(!A.days)return nf(pl.pd)+' \u00d7 '+pl.dd;return nf(A.tot)+' of '+nf(A.P)})():(isOff(k)?'Off. Not counted until you turn it on.':(k==='convo'&&w>0?(function(){var rr=CAL&&CAL.real?CAL.real[w]:null,pj=CAL&&CAL.proj&&rr!=null?CAL.proj[w]:wkArr(m,'convo')[w],t0=rr!=null?'Week '+w+': projected '+(pj<.5?'under 1':wn(pj))+', actual '+rr+'.':'Week '+w+' on its own: '+(pj<.5?'under 1 new conversation.':'about '+wn(pj)+' new conversation'+(Math.round(pj)===1?'':'s')+'.');if(CAL&&CAL.n>=4)t0+=Math.abs(CAL.cal-1)<.05?' Running about as projected.':' Running at '+n1(CAL.cal)+' times your projection. The weeks ahead move with it.';return t0})():''));
       $('wl').textContent=WKM?'':'Week '+w+(m[k][WK]!==bs[k][WK]?' \u00b7 dashed grey is your starting hypothesis':'');
       if(!WKM){st.full=(st.fixed?'This one is fixed until your real weeks measure it, so there is nothing to change here. ':'')+$('bn').textContent+' '+$('bl').textContent+'. '+$('bs').textContent+' '+(m[k][WK]!==bs[k][WK]?'The dashed grey line is your starting hypothesis.':'');st.fixed=0;var off0=isOff(k);$('bl').textContent='week '+w;$('bs').textContent=off0?'Off':'';$('wl').textContent=''}
@@ -391,6 +392,7 @@
       if(key==='bp'){ACT('batch:');return}
       if(key==='gp'){ACT('gap');return}
       if(key.indexOf('dk:')===0){ACT(key);return}
+      if(key==='ttl'){if(st.cur!=='convo'){st.cur='convo';st.openC=false;paint()}return}
       if(key==='back'||key==='cx'){st.cur='convo';st.openC=false;paint();return}
       if(key==='reset'){if(!changed()){vtoast('home-starting-same','Starting hypothesis','You are already at your starting hypothesis.');return}RESET.forEach(function(x){st[x]=D[x]});st.r=D.close/100;st.cur='convo';st.mode=0;st.openC=true;paint();vtoast('home-starting-reset','Starting hypothesis','Back to the baseline: direct marketing pieces, shares and on duty are all off, and the card is back on conversations.');return}
       if(key==='w-'){st.w=Math.max(1,st.w-1);keep=true;paint();keep=false;return}
@@ -409,6 +411,17 @@
       if(key==='hd'){if(st.mode){if(window.ctLadder)window.ctLadder.headToast();else if(soundOn())planToast();return}var Lh=I[st.cur][3];if(st.cur==='booked'&&st.duty)Lh=Lh.concat(SWL.duty);vtoast(MKEY[st.cur],I[st.cur][1],(st.full?st.full+' ':'')+I[st.cur][2],[['How it works','pz:how:'+st.cur]],(isOff(st.cur)?[]:fld(Lh)).concat([{show:true,slider:true,label:'Week',min:1,max:WK,step:1,val:st.w,unit:'',on:function(v){st.w=v;keep=true;paint();keep=false}}]));return}
       if(key.indexOf('ic:')===0){var x=key.slice(3);if(st.cur===x){st.cur='convo';st.openC=false}else{st.cur=x;st.openC=false}paint();if(soundOn())vtoast(MKEY[st.cur],I[st.cur][1],I[st.cur][2],[['How it works','pz:how:'+st.cur]]);return}
     };
+    /* Dec 28: title is the way back (no arrow). Shrinks only as far as needed so the longest word never runs off the side. */
+    function fitTtl(){var t=$('ttl');if(!t)return;var fs=34;t.style.fontSize=fs+'px';var ws=(t.textContent||'').split(/\s+/),sp=document.createElement('span');sp.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-weight:800;font-family:inherit';t.appendChild(sp);var avail=t.clientWidth||t.getBoundingClientRect().width;if(avail>0){while(fs>20){sp.style.fontSize=fs+'px';var mx=0;ws.forEach(function(x){sp.textContent=x;mx=Math.max(mx,sp.getBoundingClientRect().width)});if(mx<=avail)break;fs--}}t.removeChild(sp);t.style.fontSize=fs+'px'}
+    window.addEventListener('resize',function(){try{fitTtl()}catch(e){}});
+    root.querySelector('[data-pz="ttl"]').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();H({target:e.target,stopImmediatePropagation:function(){},preventDefault:function(){},stopPropagation:function(){}})}});
+    /* Dec 28: 20 seconds with no touch returns to the default view; any touch or scroll restarts the clock; never while an Esther toast is open */
+    var lastT=Date.now(),bump=function(){lastT=Date.now()};
+    ['pointerdown','touchstart','wheel','scroll','keydown'].forEach(function(ev){document.addEventListener(ev,bump,true)});
+    var idle=setInterval(function(){if(!document.contains(root)){clearInterval(idle);return}
+      if(document.documentElement.classList.contains('ctfz-open')){lastT=Date.now();return}
+      if(Date.now()-lastT>=20000&&st.cur!=='convo'){lastT=Date.now();st.cur='convo';st.openC=false;paint()}},1000);
+    document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!document.contains(root)||document.documentElement.classList.contains('ctfz-open'))return;if(st.cur!=='convo'){st.cur='convo';st.openC=false;paint()}});
     window.addEventListener('click',H,true);
     root.addEventListener('input',function(e){var t=e.target,key=t.getAttribute&&t.getAttribute('data-pz');if(!key)return;e.stopPropagation();
       if(key==='rng'){st.w=+t.value;keep=true;paint();keep=false;return}

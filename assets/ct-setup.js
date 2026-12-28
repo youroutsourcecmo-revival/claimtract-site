@@ -194,39 +194,73 @@
     '#sutoast{position:absolute;left:12px;right:12px;bottom:84px;z-index:60;background:#16181C;color:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:11px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}#sutoast b{font-size:12px}#sutoast.on{opacity:1;transform:none}';
   document.head.appendChild(css);
 })();
-/* Home: a "Finish your setup" card under the board until everything required is done (Ezekiel 12/5).
-   Dec 11: a gold light runs around its border; once every required item is checked off it goes away for good
-   (remembered on this device per account). He reopens and changes any item from Settings > Set up. */
+/* Home: a slim "Finish your setup  N of M" row just under the tagline, shown only while required setup items are still open (Ezekiel 12/28).
+   It replaces the old banner at the top. Once every required item is checked off it goes away for good (remembered on this device per account).
+   Tap opens Esther's note with Take me there. He reopens and changes any item from Settings > Set up. */
 (function () {
   var C = window.__ct; if (!C || !C.V || !C.V.home || !window.__ctSetup) return;
   var st = document.createElement('style');
-  st.textContent = '@property --ctsua{syntax:"<angle>";inherits:false;initial-value:0deg}' +
-    '.card.ctsu{position:relative;isolation:isolate;border:0!important;background:transparent!important;overflow:hidden}' +
-    '.card.ctsu::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:conic-gradient(from var(--ctsua),rgba(245,165,36,.45) 0deg,rgba(245,165,36,.45) 250deg,#F5A524 300deg,#FFE7B0 330deg,#F5A524 345deg,rgba(245,165,36,.45) 360deg);animation:ctsuspin 2.8s linear infinite}' +
-    '.card.ctsu::after{content:"";position:absolute;inset:1.5px;z-index:-1;border-radius:calc(16px - 1.5px);background:var(--cd,#1A1C21)}' +
-    '@keyframes ctsuspin{to{--ctsua:360deg}}@media (prefers-reduced-motion:reduce){.card.ctsu::before{animation:none;background:#F5A524}}';
+  st.textContent = '.ctsur{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;margin:4px 0 2px;padding:0 4px 0 6px;border-radius:10px;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent}' +
+    '.ctsur b{font-size:14px;font-weight:800;line-height:1.2;color:#F5A524}.ctsur span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap;color:#fff}.ctsur span i{font-style:normal;font-size:20px;line-height:1;color:#F5A524}';
   document.head.appendChild(st);
   function key() { var s = {}; try { s = C.state() || {}; } catch (e) {} var real = !!(s.R && s.ME) && !/[?&]demo=/.test(location.search); return 'ct_su_done_' + (real ? ((s.ME.adjuster && s.ME.adjuster.id) || 'me') : 'demo'); }
   function gone() { try { return localStorage.getItem(key()) === '1'; } catch (e) { return false; } }
   var _home = C.V.home;
   C.V.home = function () {
-    var h = _home.apply(this, arguments); if (gone()) return h.replace('<!--ctsu-->', '');
+    var h = _home.apply(this, arguments).replace('<!--ctsu-->', ''); if (gone()) return h.replace('<!--ctsurow-->', '');
     var L = window.__ctSetup.items(), n = L.filter(function (i) { return i.ok; }).length,
       req = L.filter(function (i) { return !i.opt; }), left = req.filter(function (i) { return !i.ok; }).length;
-    if (!left) { try { localStorage.setItem(key(), '1'); } catch (e) {} return h.replace('<!--ctsu-->', ''); }
-    /* Dec 12 (Ezekiel): "Finish your setup is pretty self explanatory." No sub-line under it, the item a little bigger,
-       and the count shown as little lines, one per step, the done ones filled in. The card still hides itself once setup is done. */
-    var seg = L.map(function (i) { return '<span style="flex:1 1 0;min-width:0;height:5px;border-radius:3px;background:' + (i.ok ? 'var(--go)' : 'var(--gd)') + '"></span>'; }).join('');
-    var card = '<div class="card row ctsu" data-go="setup" style="margin:0 0 8px;border-radius:16px;min-height:54px;padding:11px 12px 11px 14px"><div><span style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><b style="font-size:15px;line-height:1.25">Finish your setup</b><span style="font-weight:800;font-size:12px;color:var(--go);white-space:nowrap">' + n + '/' + L.length + '</span></span><span role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + n + '" style="display:flex;gap:3px;margin-top:7px">' + seg + '</span></div><span style="color:var(--mu);font-size:20px">&#8250;</span></div>';
-    return h.indexOf('<!--ctsu-->') >= 0 ? h.replace('<!--ctsu-->', card) : h.replace('<div class="scr">', '<div class="scr">' + card);
+    if (!left) { try { localStorage.setItem(key(), '1'); } catch (e) {} return h.replace('<!--ctsurow-->', ''); }
+    var row = '<div class="ctsur" data-ctw="setup" role="button" tabindex="0" aria-label="Finish your setup, ' + n + ' of ' + L.length + '. Tap to hear why."><b>Finish your setup</b><span>' + n + ' of ' + L.length + '<i aria-hidden="true">&rsaquo;</i></span></div>';
+    return h.replace('<!--ctsurow-->', row);
   };
-  /* Home can paint a moment before this card is wired in; if so, paint it again once, so the card is never missing */
+  /* Home can paint a moment before this row is wired in; if so, paint it again once, so the row is never missing */
   [300, 900, 2000, 4000].forEach(function (ms) { setTimeout(function () { try {
-    if (!C.cur || C.cur() !== 'home' || document.querySelector('.ctsu')) return;
+    if (!C.cur || C.cur() !== 'home' || document.querySelector('.ctsur')) return;
     var el = document.querySelector('.view[data-v="home"] .scr'); if (!el) return;
     var ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) return;
-    var h = C.V.home(); if (h.indexOf('class="card row ctsu"') < 0) return; el.outerHTML = h;
+    var h = C.V.home(); if (h.indexOf('class="ctsur"') < 0) return; el.outerHTML = h;
   } catch (e) {} }, ms); });
+})();
+
+/* Esther's note for the slim setup row and the website icon (Dec 28). Final approved lines (go-setup, go-mypage). No voice clip is wired. */
+(function () {
+  var C = window.__ct; if (!C) return;
+  var LN = {
+    setup: ['Finish your setup', 'This shows how much of your setup is complete and takes you to the next step. I need those details in place to put the whole system to work. Every piece you finish helps your website represent you accurately. Let\u2019s finish the next one.', 'ctw:go:setup'],
+    site: ['Your website', 'This opens your live website exactly as homeowners see it, and you can adjust anything right from here. While you work or sleep, I keep your pages standing strong so a stranger feels safe enough to reach out.', 'ctw:go:site'],
+    'site:build': ['Your website', 'This opens your live website exactly as homeowners see it, and you can adjust anything right from here. While you work or sleep, I keep your pages standing strong so a stranger feels safe enough to reach out.', 'ctw:go:build']
+  };
+  var seq = 0;
+  function open(k) {
+    var d = LN[k], F = window.ctFoundToast; if (!d || !F || !F.add) return false;
+    var id = 'CTW_' + (++seq); F.add(id, [d[0], d[1], null, 0, [['Take me there', d[2]]], '/assets/esther-face.png', 'Esther', null]); F.open(id); return true;
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-ctw]'); if (!t || e.target.closest('.ctfz')) return;
+    e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); open(t.getAttribute('data-ctw'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return; var t = e.target.closest && e.target.closest('.ctsur[data-ctw]'); if (!t) return; e.preventDefault(); open(t.getAttribute('data-ctw'));
+  }, true);
+  function hook() {
+    var p = window.ctToastAct; if (!p || p.__ctw) return;
+    var w = function (a) {
+      a = String(a);
+      if (a.indexOf('ctw:go:') === 0) {
+        var v = a.slice(7);
+        try {
+          if (v === 'setup') C.go('setup');
+          else if (v === 'site') C.go('mypage');
+          else if (v === 'build') { if (!C.cur || C.cur() !== 'setup') C.go('setup'); setTimeout(function () { try { window.ctSiteBuild && window.ctSiteBuild.open(); } catch (x) {} }, 60); }
+        } catch (x) {}
+        return;
+      }
+      return p.apply(this, arguments);
+    };
+    w.__ctw = 1; window.ctToastAct = w;
+  }
+  hook(); setInterval(hook, 1000);
 })();
 
 /* First thing after he signs in with Google: Set up opens on its own, once, until it's finished (Ezekiel 12/5) */
