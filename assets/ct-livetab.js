@@ -132,7 +132,7 @@
   function cad() { var o = null; try { o = JSON.parse(localStorage.getItem(CADK) || 'null'); } catch (e) {} if (!o || !o.days || !o.days.length) return JSON.parse(JSON.stringify(CAD0)); o.len = Math.min(3, Math.max(1, +o.len || 2)); o.start = +o.start; o.end = +o.end; if (!(o.end > o.start)) { o.start = 8; o.end = 18; } o.win = o.win === 0 ? 0 : 1; return o; }
   /* notification switches: one per event type, saved with the other sample settings */
   var NSK = 'ct_nsw_demo' + (window.top !== window.self ? '_f' : '');
-  var NEV = [['watch', 'People are watching'], ['box', 'Someone chose a box'], ['name', 'Someone left a name'], ['typing', 'People are typing'], ['talking', 'Your assistant is talking with someone'], ['photos', 'Someone uploaded photos'], ['picked', 'Someone picked a time'], ['other', 'Someone needed other times'], ['saved', 'Someone saved the binder'], ['booked', 'Booked'], ['insurer', 'Insurer email'], ['arrive', 'A new person arrives']];
+  var NEV = [['watch', 'People are watching'], ['box', 'Someone chose a box'], ['name', 'Someone left a name'], ['typing', 'People are typing'], ['talking', 'Your assistant is talking with someone'], ['photos', 'Someone uploaded photos'], ['picked', 'Someone picked a time'], ['other', 'Someone needed other times'], ['saved', 'Someone saved the claim folder'], ['booked', 'Booked'], ['insurer', 'Insurer email'], ['arrive', 'A new person arrives']];
   var NPRE = { all: NEV.map(function (e) { return e[0]; }), imp: ['name', 'saved', 'photos', 'booked', 'other'], quiet: ['booked'] };
   /* one level per event: b = blue, nothing to do, silent. w = white, normal, quiet sound. g = gold, needs him now, strong sound. Change a level here and every banner, lock notice and Settings dot follows. */
   /* one colour per event, set by him in My notifications; these are the defaults. blue = needs a look, silent; gold = needs him now; white = filed, nothing to do */
@@ -329,8 +329,8 @@
   function proArchN() { return proList(1).length; }
   function binderSaved(id) {
     var c = D[id] || (/^s\d+$/.test(id) && pool()[+id.slice(1)] && sconv(+id.slice(1))); if (!c || PRO[id]) return; PRO[id] = {}; var f = String(c.name).split(' ')[0];
-    pNote('saved', id, f, f + ' saved the binder', 'Now a prospect');
-    drop(f + ' saved the binder', 'Now a prospect', id, 0, 'saved', f, 2); paint(); try { if (window.__ctMsg) window.__ctMsg.refresh(); } catch (e) {}
+    pNote('saved', id, f, f + ' saved the claim folder', 'Now a prospect');
+    drop(f + ' saved the claim folder', 'Now a prospect', id, 0, 'saved', f, 2); paint(); try { if (window.__ctMsg) window.__ctMsg.refresh(); } catch (e) {}
   }
   function takeCase(id, silent) {
     var c = D[id]; if (!c || !PRO[id]) return; PRO[id].cl = 1; var o = pool()[+id.slice(1)] || {};
