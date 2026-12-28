@@ -2634,7 +2634,7 @@ function apply(P){if(!P)return;window.ctMe=P;try{localStorage.setItem("ct_me",JS
  var h1=document.querySelector("#hero h1");if(h1&&!h1.querySelector("[data-k]")&&/^\s*Every claim/.test(h1.textContent))h1.textContent=P.fn+", every claim you work finds you the next one."}
 var Q=new URLSearchParams(location.search),P=null;
 if(Q.get("fn")&&Q.get("ln"))P=norm({fn:Q.get("fn"),ln:Q.get("ln"),lic:Q.get("lic"),city:Q.get("city"),st:Q.get("st")});
-if(!P&&!Q.get("c")){try{P=norm(JSON.parse(localStorage.getItem("ct_me")||"null"))}catch(e){}}
+/* Dec 28 (Ezekiel): the plain address always shows the fallback words; no remembered name fills in without a link that carries one */
 apply(P);
 addEventListener("ctme",function(e){var n=norm(e.detail);if(n)apply(n)});
 })();</script>
