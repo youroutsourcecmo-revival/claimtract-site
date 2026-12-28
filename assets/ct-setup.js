@@ -207,7 +207,7 @@
   function gone() { try { return localStorage.getItem(key()) === '1'; } catch (e) { return false; } }
   var _home = C.V.home;
   C.V.home = function () {
-    var h = _home.apply(this, arguments).replace('<!--ctsu-->', ''); if (gone()) return h.replace('<!--ctsurow-->', '');
+    var h = _home.apply(this, arguments).replace('<!--ctsu-->', ''); return h.replace('<!--ctsurow-->', ''); /* Dec 28 (Ezekiel: drop the older Finish your setup row; the welcome checklist on Home replaces it) */
     var L = window.__ctSetup.items(), n = L.filter(function (i) { return i.ok; }).length,
       req = L.filter(function (i) { return !i.opt; }), left = req.filter(function (i) { return !i.ok; }).length;
     if (!left) { try { localStorage.setItem(key(), '1'); } catch (e) {} return h.replace('<!--ctsurow-->', ''); }
