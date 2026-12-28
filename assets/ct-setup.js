@@ -277,3 +277,23 @@
     if (!C.cur || C.cur() === 'home') C.go('setup');
   }, 500);
 })();
+
+/* Dec 28 (Ezekiel): the whole top icon grid on Home is bare icons, no box, circle or border; rows are kept even (no lone icon on a last row), none hidden. */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = 'html .app .ctbd .ctbd-i,html .app .ctbd .ctbd-i[data-seeds],html .app .ctbd .ctbd-i[aria-pressed],html .app .ctbd .ctbd-i.on{border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;outline:0}' +
+    'html .app .ctbd .hd.ctbd-t{grid-template-columns:34px repeat(var(--ctc,5),minmax(0,1fr))!important}' +
+    'html .app .ctbd .hd.ctbd-t>.ver{grid-column:2/-1!important}html .app .ctbd .hd.ctbd-t .ctbd-tg{grid-column:1/-1!important}';
+  document.head.appendChild(st);
+  var tm = 0;
+  function fix() {
+    tm = 0;
+    document.querySelectorAll('.ctbd-t').forEach(function (t) {
+      var n = 0, k = t.children, i; for (i = 0; i < k.length; i++) if (k[i].classList.contains('ctbd-i') && k[i].offsetParent !== null) n++;
+      if (!n) return; var c = Math.max(6, Math.ceil(n / 2)) - 1; if (t.style.getPropertyValue('--ctc') !== String(c)) t.style.setProperty('--ctc', c);
+    });
+  }
+  function q() { if (!tm) tm = setTimeout(fix, 60); }
+  new MutationObserver(q).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('resize', q); q();
+})();
