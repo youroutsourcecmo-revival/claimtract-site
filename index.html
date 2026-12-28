@@ -467,15 +467,15 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
     <div class="pg" style="top:0;--rot:-4deg"><b>PAGE 8</b><h5>Should I hire a public adjuster?</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:70%"></i></div>
     <div class="pg" style="top:40px;--rot:2deg"><b>PAGE 7</b><h5>What is recoverable depreciation?</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:60%"></i></div>
     <div class="pg" style="top:80px"><b>PAGE 1</b><h5>Public adjuster vs. insurance adjuster: who works for you</h5><small class="pgby" data-p="{full} · License #{lic}">Your name · License #</small><i></i><i></i><i style="width:80%"></i></div>
-    <div class="cnt">13<small>on day one</small></div>
+    <div class="cnt">6+<small>on day one</small></div>
    </div>
   </div>
   <figure class="mch" hidden>
    <figcaption class="mct">New answer pages keep coming, on top of the 13.</figcaption>
    <div class="mlg"><span><i style="background:#F5A524"></i>Your answer pages</span></div>
-   <div class="msv"><svg viewBox="0 0 360 230" role="img" aria-label="A line of your answer pages that starts at your 13 and keeps rising as time goes on."></svg><div class="mtip" hidden></div></div>
+   <div class="msv"><svg viewBox="0 0 360 230" role="img" aria-label="A line of your answer pages that starts at your half dozen or more and keeps rising as time goes on."></svg><div class="mtip" hidden></div></div>
    <p class="mcap">Page counts only. Not a promise of traffic, rankings or claims.</p>
-   <p class="sr">Your answer pages start at 13 and keep rising as time goes on.</p>
+   <p class="sr">Your answer pages start at a half dozen or more and keep rising as time goes on.</p>
   </figure>
  </div>
  <div class="copy">
@@ -1694,7 +1694,7 @@ function drawChart(){var svg=$("#math .msv svg"),W=360,Hh=230,L=20,R=20,T=16,B=3
  g+='<text class="ax" x="'+(L+pw/2)+'" y="'+(Hh-10)+'" text-anchor="middle">As time goes on</text>';
  var d="",y0=T+ph*.9,pts=[];for(var i=0;i<=40;i++){var u=i/40,x=L+u*pw,y=y0-(u*.55+u*u*.3)*ph;pts.push([x,y]);d+=(i?" L":"M")+x.toFixed(1)+" "+y.toFixed(1)}
  g+='<path class="ln" stroke="#F5A524" d="'+d+'"/>';var e=pts[pts.length-1];
- g+='<circle class="pt" r="4.5" fill="#F5A524" cx="'+pts[0][0]+'" cy="'+pts[0][1]+'"/><text class="dl" x="'+(pts[0][0]+8)+'" y="'+(pts[0][1]-8)+'">Your 13</text>';
+ g+='<circle class="pt" r="4.5" fill="#F5A524" cx="'+pts[0][0]+'" cy="'+pts[0][1]+'"/><text class="dl" x="'+(pts[0][0]+8)+'" y="'+(pts[0][1]-8)+'">Your 6+</text>';
  g+='<circle class="pt" r="5" fill="#F5A524" cx="'+e[0]+'" cy="'+e[1]+'"/><text class="dl" x="'+(e[0]-8)+'" y="'+(e[1]+20)+'" text-anchor="end">Always growing</text>';
  svg.innerHTML=g;
  if(!RM)$$(".ln",svg).forEach(function(p){var n=p.getTotalLength();p.style.strokeDasharray=n;p.style.strokeDashoffset=n;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.6s ease";p.style.strokeDashoffset=0})}
