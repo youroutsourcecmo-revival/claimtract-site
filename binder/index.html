@@ -123,6 +123,7 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  <button type="button" id="grab" aria-expanded="false" aria-controls="binder" aria-label="Papers and photos" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
  <div class="stage" id="stage">
   <div id="appt" role="note" hidden></div>
+  <a id="lorgo" hidden style="flex:none;align-items:center;justify-content:center;height:40px;margin:6px 8px 0;border-radius:10px;background:#F5A524;color:#111;font-weight:800;font-size:14px;text-decoration:none">Sign letter</a>
   <main id="talk" aria-live="polite"></main>
   <div class="st" id="say" role="status" hidden></div>
   <button type="button" id="pushon" hidden>Alert me</button>
@@ -281,7 +282,8 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
   h=h||'<div class="day">No messages</div>';if(h===drawn)return;var p=$('talk'),end=!drawn||p.scrollHeight-p.scrollTop-p.clientHeight<80;drawn=h;p.innerHTML=h;if(end)p.scrollTop=p.scrollHeight}
 
  /* Your appointment (Dec 11): shows only when the claim has one (D.appointment: {label} or {at, kind}); otherwise nothing */
- function paintAppt(){var a=D&&D.appointment,el=$('appt');if(!a){el.hidden=true;return}
+ function paintSign(){var u=D&&D.lor&&D.lor.sign_url,el=$('lorgo');el.hidden=!u;el.style.display=u?'flex':'none';if(u)el.href=u}
+ function paintAppt(){paintSign();var a=D&&D.appointment,el=$('appt');if(!a){el.hidden=true;return}
   var t=a.label;if(!t&&a.at){var d=new Date(a.at);if(!isNaN(d))t=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+', '+clock(a.at)+(a.kind?', '+(a.kind==='video'?'video call':'in person'):'')}
   if(!t){el.hidden=true;return}
   el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div><b>Your appointment with '+esc(a.with||D.adjuster.first)+'</b><span data-user>'+esc(t)+'</span></div>';el.hidden=false}
