@@ -922,7 +922,7 @@
     if (t._cr && g !== 'read' && g !== 'type' && g !== 'photo' && g !== 'human') { b = '<div class="pkv" style="background-image:url(/assets/claimphotos/roof3.jpg)"><b>' + esc(String(t.last).replace(/^Just landed/, 'Landed')) + '</b>' + (g === 'pa' ? vbar(t, true) : '') + '</div>'; }
     else if (g === 'read') { b = '<div class="pkv" style="background-image:url(' + (t.src === 'wb' ? '/assets/claimphotos/roof3.jpg' : '/assets/claimphotos/ceiling.jpg') + ')"><b>' + (t._cr ? 'Watching Attention Homeowners' : t.src === 'wb' ? 'Reading an article' : 'Watching your video') + '</b>' + vbar(t, true) + '</div>'; }
     else {
-      var m = (t.msgs || []).filter(function (x) { return x[0] === 'h' || x[0] === 'a' || x[0] === 'c' || x[0] === 'me'; }).slice(-4);
+      var m = (t.msgs || []).filter(function (x) { return x[0] === 'h' || x[0] === 'a' || x[0] === 'c' || x[0] === 'me'; }).slice(-12);
       b = m.map(function (x) { var im = x[1] === '[photo]' ? [].concat(x[2] || []) : []; if (x[1] !== '[photo]' && String(x[1]).charAt(0) === '[') return ''; return '<div class="pkb' + (x[0] === 'h' ? ' me' : '') + '">' + (x[1] === '[photo]' ? 'Photo' + im.map(function (u) { return '<img src="' + esc(u) + '" alt="">'; }).join('') : esc(x[1])) + '</div>'; }).join('');
       if (g === 'type') b += '<div class="pkt"><i></i><i></i><i></i></div>';
     }

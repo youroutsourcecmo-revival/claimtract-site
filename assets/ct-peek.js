@@ -21,7 +21,7 @@
     '#ctpk .pkh div{flex:1;min-width:0}#ctpk .pkh b{display:block;font:700 15px/1.25 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '#ctpk .pkh small{display:block;font:500 12.5px/1.3 Inter,system-ui,sans-serif;color:#8696A0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '#ctpk .pkx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#E9EDEF;font:400 30px/1 Inter,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer}' +
-    '#ctpk .pkc{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 12px 8px;-webkit-overflow-scrolling:touch}' +
+    '#ctpk .pkc{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 12px 8px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}' +
     '#ctpk .pkb{max-width:88%;margin:6px 0;padding:8px 11px;border-radius:14px;font:14px/1.35 Inter,system-ui,sans-serif;background:#2A2E36;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}' +
     '#ctpk .pkb.me{margin-left:auto;background:#F5A524;color:#14161A}' +
     '#ctpk .pkb img,#ctpk .pkv img{display:block;width:100%;border-radius:8px;margin-top:6px}' +
@@ -30,14 +30,14 @@
     '#ctpk .pkf{flex:none;padding:6px 12px 14px}#ctpk .pkn{display:block;width:100%;min-height:44px;border:0;border-radius:14px;background:#fff;color:#111;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}';
   document.head.appendChild(css);
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var el = null, cb = null;
+  var el = null, cb = null, ovf = null;
   function key(e) { if (e.key === 'Escape') close(); }
   function close() {
-    if (!el) return; var f = cb; el.remove(); el = null; cb = null; removeEventListener('keydown', key);
+    if (!el) return; var f = cb; el.remove(); el = null; cb = null; removeEventListener('keydown', key); if (ovf !== null) { document.documentElement.style.overflow = ovf; ovf = null; }
     if (typeof f === 'function') { try { f(); } catch (e) {} }
   }
   function open(o) {
-    o = o || {}; if (el) { var f0 = cb; cb = null; el.remove(); el = null; removeEventListener('keydown', key); }
+    o = o || {}; if (el) { var f0 = cb; cb = null; el.remove(); el = null; removeEventListener('keydown', key); if (ovf !== null) { document.documentElement.style.overflow = ovf; ovf = null; } }
     cb = o.onClose;
     el = document.createElement('div'); el.id = 'ctpk'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     el.innerHTML = '<div class="pkw"><i class="l m"></i><i class="l u"></i><i class="l d"></i><i class="r p"></i><div class="pk"><div class="pks"><div class="pki"></div><div class="pkh"><div><b>' + esc(o.name) + '\u2019s phone</b><small>' + esc(o.sub || 'Sample, nothing is sent') + '</small></div><button class="pkx" type="button" aria-label="Close" data-pkx>\u00D7</button></div>' +
@@ -48,6 +48,11 @@
       ev.stopPropagation();
     });
     document.body.appendChild(el); addEventListener('keydown', key);
+    /* locked in place: the page behind cannot move; only the conversation inside the phone scrolls (starts at the newest line) */
+    ovf = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+    el.addEventListener('touchmove', function (ev) { if (!ev.target.closest('.pkc')) ev.preventDefault(); }, { passive: false });
+    el.addEventListener('wheel', function (ev) { if (!ev.target.closest('.pkc')) ev.preventDefault(); }, { passive: false });
+    var sc = el.querySelector('.pkc'); if (sc) sc.scrollTop = sc.scrollHeight;
     return el;
   }
   window.ctPeek = open; open.close = close; open.esc = esc;
