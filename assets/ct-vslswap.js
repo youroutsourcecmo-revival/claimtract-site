@@ -70,6 +70,12 @@ function swapOut(){if(!on)return;
  s.classList.remove('ended');s.classList.add('playing');v.controls=true;v.muted=false;
  var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play()})}
 strip.addEventListener('click',function(){if(on)swapOut();else swapIn()});
+/* end screen (founder, Dec 28): the gold strip slides up to the top of the finished screen, above See my website; See my website and Watch again sit side by side under it */
+(function(){var sve=w.querySelector('.sve');if(!sve)return;var go=sve.querySelector('.go'),sva=sve.querySelector('.sva');if(!go||!sva||sve.querySelector('.ah-end'))return;
+var row=document.createElement('div');row.className='ah-row';go.parentNode.insertBefore(row,go);row.appendChild(go);row.appendChild(sva);
+var eb=document.createElement('button');eb.type='button';eb.className='ah-end';eb.innerHTML=ICON_PLAY+'<span>See what your homeowners see</span>';sve.insertBefore(eb,row);
+eb.addEventListener('click',function(){if(!on)swapIn()});
+var c=document.createElement('style');c.textContent='#story .sve .ah-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}#story .sve .ah-end{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:#F5A524;color:#111;font:800 17px/1.2 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(245,165,36,.35)}#story .sve .ah-end svg{width:18px;height:18px;flex:none}#story.ended .sve .ah-end{animation:ahUp .7s cubic-bezier(.2,.8,.2,1) both}#story.ended .ah-strip{display:none}@keyframes ahUp{from{transform:translateY(90px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){#story.ended .sve .ah-end{animation:none}}@media (max-width:899px){#story .sve .ah-end{font-size:15px;padding:0 20px}}';document.head.appendChild(c)})();
 v2.addEventListener('play',function(){H.classList.add('ct-story-on')});
 v2.addEventListener('pause',function(){H.classList.remove('ct-story-on')});
 v2.addEventListener('ended',function(){H.classList.remove('ct-story-on');if(H.classList.contains('alx-open'))return;swapOut()});
