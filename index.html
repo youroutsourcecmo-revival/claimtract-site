@@ -297,6 +297,21 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
 <link rel="stylesheet" href="/assets/ct-phone.css?v=1226a">
 <style id="ctlogin-css">/* Dec 28 (Ezekiel): .com is Alex's house; members log in on .app, which is Esther's */.ctlogin{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:var(--pad,16px);z-index:8;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;background:rgba(8,18,32,.4);color:#fff;font:700 15px/1 Inter,system-ui,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}.ctlogin:hover,.ctlogin:focus-visible{background:rgba(255,255,255,.18)}html.inph .ctlogin{display:none}</style>
 <style id="ctft-css">/* Dec 28 (Ezekiel, outside brains agree): a real footer so a skeptical adjuster sees who runs this */.ctft{scroll-snap-align:end;background:#0A111D;color:#C9D2E0;padding:36px var(--pad,16px) calc(28px + env(safe-area-inset-bottom,0px));font:400 15px/1.6 Inter,system-ui,sans-serif}.ctft .w{max-width:1040px;margin:0 auto;display:grid;gap:26px}.ctft b.nm{display:block;color:#fff;font-size:20px;font-weight:800}.ctft .tg{color:#F5C451;font-weight:700}.ctft h3{margin:0 0 6px;color:#fff;font-size:15px;letter-spacing:.06em;text-transform:uppercase}.ctft a{color:#E8EEF8;text-decoration:none;display:flex;align-items:center;min-height:44px;font-weight:600}.ctft a:hover,.ctft a:focus-visible{color:#F5C451;text-decoration:underline}.ctft .ph{font-size:22px;font-weight:800;color:#F5C451}.ctft .fine{font-size:14px;color:#9AA7BC;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}@media(min-width:760px){.ctft .w{grid-template-columns:1.3fr 1fr 1fr 1fr}.ctft .fine{grid-column:1/-1}}html.inph .ctft{display:none}</style>
+<style id="ctadd-css">/* Dec 28: hero founder line, comparison section, phone sticky bar */
+.hfl{margin:0;font-size:15px;line-height:22px;color:#C9D2E0;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}.hfl button{min-height:44px;padding:0 4px;margin:0 0 -16px;border:0;background:none;color:#F5C451;font:700 15px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#vs{justify-content:center;padding-bottom:8px!important;padding-top:10px!important}#vs h2:last-of-type,#vs .vsq{padding-right:56px}#vs .vsw{width:100%;max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:7px}#vs h2:last-of-type{font-size:19px;margin-top:4px}#vs h2{margin:0;font-size:clamp(20px,5.6vw,34px);line-height:1.15}#vs .vsp{margin:0;font-size:15px;line-height:1.4;color:#D5DCE8}#vs .vsq{margin:0;font-size:16px;line-height:1.35;color:#fff}
+#vs .vsg{display:grid;gap:8px;grid-template-columns:1fr}#vs .vc{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:7px 12px;background:rgba(255,255,255,.05)}#vs .vc b{display:block;font-size:16px;line-height:1.2;color:#fff}#vs .vc span{display:block;margin-top:2px;font-size:15px;line-height:1.3;color:#C9D2E0}
+#vs .vc.me{background:#F5A524;border-color:#F5A524;box-shadow:0 8px 24px rgba(245,165,36,.3)}#vs .vc.me b,#vs .vc.me span{color:#111}#vs .vc.me span{font-weight:600}
+@media (min-width:760px){#vs h2:last-of-type{font-size:clamp(26px,3vw,38px)}#vs h2:last-of-type,#vs .vsq{padding-right:0}#vs .vsg{grid-template-columns:repeat(4,1fr);gap:12px}#vs .vc{padding:16px}#vs .vc b{font-size:19px}#vs .vc span{font-size:16px;margin-top:6px}#vs .vsw{gap:16px}#vs h2{font-size:clamp(26px,3vw,38px)}}
+.fq .a .ftb::before,.fq .a .ftb::after{display:none!important;content:none!important}.fq .a .ftb{white-space:nowrap;width:auto;text-align:center;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-top:8px;border:0;border-radius:99px;background:#F5C451;color:#111;font:800 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
+@media (max-width:899px){#hero .vis{flex:1 0 64px;margin-top:2px}.hfl{margin-top:-4px}#hero .hcta{margin-top:2px}}
+@media (min-width:900px){.hfl button{min-height:30px;margin:0}}
+.ctsb{display:none}
+@media (max-width:760px){.stb{display:none!important}.ctsb{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(14,23,38,.96);box-shadow:0 -6px 20px rgba(0,0,0,.28);transform:translateY(120%);visibility:hidden;transition:transform .3s,visibility 0s .3s}html.ctsb-on .ctsb{transform:none;visibility:visible;transition:transform .3s}
+.ctsb .go{margin:0;width:100%;max-width:420px;min-height:52px;font-size:18px}.ctsb small{font-size:13px;line-height:1.2;color:#F5C451;font-weight:700}
+html.rail-on .ctsb,html.alx-open .ctsb,html.inph .ctsb,html.ct-story-on .ctsb,html.vs-in .ctsb,html.sheet-on .ctsb,html.look-on .ctsb,html.tour-on .ctsb,html.ctft-in .ctsb{transform:translateY(120%)!important;visibility:hidden!important;pointer-events:none}
+#faq{padding-bottom:84px}html.ctsb-on #alx-tab{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
+</style>
 <style id="ctfd-css">.ctft .ftbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;margin:2px 0 4px;border-radius:99px;border:0;background:#F5C451;color:#111;font:800 16px/1 Inter,system-ui,sans-serif;cursor:pointer}.ctfd{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,10,18,.72)}.ctfd.on{display:flex}.ctfd .bx{position:relative;max-width:440px;width:100%;background:#fff;color:#111;border-radius:18px;padding:26px 22px 22px;font:400 18px/1.55 Inter,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.5)}.ctfd h2{margin:0 0 10px;font-size:22px;line-height:1.25}.ctfd p{margin:0 0 16px}.ctfd .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:99px;background:#0E1726;color:#fff;font:800 17px/1 Inter,system-ui,sans-serif;cursor:pointer}.ctfd .no{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:#5B6472;font:700 16px/1 Inter,system-ui,sans-serif;cursor:pointer}.ctfd .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:#5B6472;font:700 26px/1 Inter,sans-serif;cursor:pointer}</style>
 </head>
 <body>
@@ -325,6 +340,7 @@ html.xs .card{min-height:80px;padding:10px}html.xs .card .ic{width:52px;height:5
   </ul>
   <h2 class="cl cl1">Homeowners already search the problems you solve. Now they find you.</h2>
   <div class="hcta"><a class="go js-rail" href="#rail">Try the whole system for $1</a><a class="slk js-tostory" href="#story">See how it works</a></div>
+ <div class="hfl">Rather talk to a person? <button type="button" class="js-founder">Talk to the founder</button></div>
  </div>
  <div class="vis"><div class="stage" data-w="330" data-h="300" role="img" aria-label="A homeowner searches her problem and finds a roofer, an attorney and a plumber. Not you.">
   <div class="hcard" aria-hidden="true" style="position:relative">
@@ -668,6 +684,22 @@ window.ctCtrStop=stop})();</script>
  </div>
 </section>
 
+<!-- 9b COMPARISON -->
+<section class="s dk" id="vs" data-anim="vs">
+ <div class="vsw">
+  <h2>Four ways to find your next claim. Only one grows from the claims you already work.</h2>
+  <p class="vsp">Every option costs you something. Only one grows from claims you already worked.</p>
+  <div class="vsg">
+   <div class="vc"><b>Lead vendors</b><span>You pay for shared names and race other adjusters to the phone.</span></div>
+   <div class="vc"><b>A $2,000 website</b><span>Looks nice, then sits still. A web person every time you want a new page.</span></div>
+   <div class="vc"><b>Doing nothing</b><span>Referrals and the phone you hope rings.</span></div>
+   <div class="vc me"><b>ClaimTract</b><span>You talk about a claim you worked. Your pages go up where homeowners search, plus a Facebook and Instagram push.</span></div>
+  </div>
+  <h2>Every claim you work finds you the next one.</h2>
+  <p class="vsq"><b>Which would you rather be waiting on a year from now?</b></p>
+ </div>
+</section>
+
 <!-- 10 RAIL + OFFER -->
 <section class="s dk" id="rail" data-anim="rail">
  <div class="rlh">
@@ -755,6 +787,8 @@ window.ctCtrStop=stop})();</script>
  </div>
 </section>
 
+<div class="ctsb" id="ctsb"><a class="go js-rail" href="#rail">Start 14 days for $1</a><small>Founder price, first 40 only</small></div>
+<script>document.addEventListener("DOMContentLoaded",function(){var H=document.documentElement,hero=document.getElementById("hero"),ft=document.getElementById("footer");if(!hero||!window.IntersectionObserver)return;new IntersectionObserver(function(es){es.forEach(function(e){H.classList.toggle("ctsb-on",e.intersectionRatio<.5)})},{threshold:[0,.5,1]}).observe(hero);var vs=document.getElementById("vs");if(vs)new IntersectionObserver(function(es){es.forEach(function(e){H.classList.toggle("vs-in",e.intersectionRatio>.4)})},{threshold:[0,.4,.6,1]}).observe(vs);if(ft)new IntersectionObserver(function(es){es.forEach(function(e){H.classList.toggle("ctft-in",e.isIntersecting)})},{threshold:0}).observe(ft)});</script>
 <footer class="ctft" id="footer"><div class="w">
  <div><b class="nm">ClaimTract</b><span class="tg">The Public Adjuster Visibility System</span><p style="margin:10px 0 0">Operated by Ezekiel Enterprises LLC<br>1837 Haviland Dr<br>Virginia Beach, VA 23454</p></div>
  <div><h3>Talk to a person</h3><button type="button" class="ftbtn js-founder">Talk to the founder</button><a href="mailto:ezekiel@claimtract.app">ezekiel@claimtract.app</a><a href="https://claimtract.app/" rel="noopener">Member log in</a></div>
@@ -881,7 +915,11 @@ var D={
   ["Will this rank me?","Nobody honest can promise that. What you do get is answers going up under your name and license, again and again.","Where would you rather be when she searches?"],
   ["What's in the first pages?","Your main article, who works for the homeowner and who doesn't, plus answers to what homeowners ask first: what a public adjuster is, what one charges, when it's too late to hire one, recoverable depreciation, the appraisal clause and more. Every one carries your name, photo and license.","Which of those questions did a homeowner ask you this month?"],
   ["Is that my real license record?","It's the state's public record. You confirm it's you before anything carries your name.","Isn't that the same record a homeowner checks before calling you?"],
-  ["Do my old files have to be on my phone?","No. Photos on your phone, folders on your hard drive, old claim files: they all feed it.","How many old claims are sitting in your archive?"]
+  ["Do my old files have to be on my phone?","No. Photos on your phone, folders on your hard drive, old claim files: they all feed it.","How many old claims are sitting in your archive?"],
+  ["Do I have to give up my current website?","No. Keep it. ClaimTract adds your own library of answer pages beside it.","What could a library of answers do next to the site you already have?"],
+  ["What if I am not good with apps?","You talk. If you can leave a voicemail you can use it. The system turns what you say into the page.","Could you leave a voicemail about a claim?"],
+  ["Who approves what goes up?","You do. Nothing is published without your approval.","Shouldn't the last word be yours?"],
+  ["How do I reach the founder?","He lives in Thailand, so leave a message with Alex, his chief of staff, and Alex makes sure he gets it.<br><button type=\"button\" class=\"ftb js-founder\">Talk to the founder</button>","What would you want to tell him?"]
  ]};
 function esc(s){return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 document.querySelectorAll(".drw[data-drw]").forEach(function(drw){var F=D[drw.dataset.drw],fq=drw.querySelector(".fqs"),dx=drw.querySelector(".dx"),k=drw.dataset.drw;
