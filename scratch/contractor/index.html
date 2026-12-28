@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Contractor binder: mock-up</title>
+<title>Contractor claim folder: mock-up</title>
 <link rel="icon" href="/favicon-32.png">
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=' embed'</script>
 <script>if(/[?&]navy=1/.test(location.search))document.documentElement.className+=' navy'</script>
@@ -71,6 +71,11 @@ html.nar .fr{padding:0;border-radius:18px;background:#000;box-shadow:0 8px 22px 
 html.nar .col.act .fr{box-shadow:0 8px 22px rgba(0,0,0,.18)}
 html.nar .sc{border-radius:18px}
 html.nar .flash{top:40px}
+html.nar .vo{display:none}
+html.nar .seg button{min-height:40px;font-size:14px}
+html.nar .cap p{font-size:16px;line-height:1.35}
+html.nar .cap{min-height:58px}
+html.nar .nav button{min-height:44px;font-size:15px}
 @media (max-width:600px){
  h1{font-size:15px;gap:6px}.mk{font-size:10.5px;padding:4px 8px}
  .seg{gap:4px;width:100%}.seg button{flex:1 1 0;min-width:0;min-height:38px;padding:0 6px;font-size:13px}
@@ -102,7 +107,7 @@ html.navy.nar .sc{box-shadow:none}
 <body>
 <div class="wrap">
  <header>
-  <h1>The contractor binder <span class="mk">Mock-up · coming after launch</span></h1>
+  <h1>The contractor claim folder <span class="mk">Mock-up · coming after launch</span></h1>
   <span class="smp">Sample</span>
   <div class="seg mtog" id="mtog" role="group" aria-label="Which phone">
    <button type="button" data-p="mar">The Roofer</button>
@@ -111,9 +116,9 @@ html.navy.nar .sc{box-shadow:none}
   </div>
  </header>
  <main class="stage" id="stage">
-  <div class="col" id="col-mar"><div class="lbl">The roofer<small>Bayline Roofing</small></div><div class="fr" id="fr-mar"><div class="sc"><iframe id="if-mar" title="The roofer's phone, mock-up" src="marcus.html" data-src="marcus.html"></iframe></div></div></div>
-  <div class="col" id="col-ced"><div class="lbl">You, the adjuster<small>sample adjuster</small></div><div class="fr" id="fr-ced"><div class="sc"><iframe id="if-ced" title="Your phone, the adjuster, mock-up" src="cedric.html" data-src="cedric.html"></iframe></div></div></div>
-  <div class="col" id="col-glo"><div class="lbl">Your client, the homeowner<small>&nbsp;</small></div><div class="fr" id="fr-glo"><div class="sc"><iframe id="if-glo" title="The homeowner's phone, mock-up" src="gloria.html" data-src="gloria.html"></iframe></div></div></div>
+  <div class="col" id="col-mar"><div class="lbl">The roofer<small>Bayline Roofing</small></div><div class="fr" id="fr-mar"><div class="sc"><iframe id="if-mar" title="The roofer's phone, mock-up" data-src="marcus.html"></iframe></div></div></div>
+  <div class="col" id="col-ced"><div class="lbl">You, the adjuster<small>sample adjuster</small></div><div class="fr" id="fr-ced"><div class="sc"><iframe id="if-ced" title="Your phone, the adjuster, mock-up" data-src="cedric.html"></iframe></div></div></div>
+  <div class="col" id="col-glo"><div class="lbl">Your client, the homeowner<small>&nbsp;</small></div><div class="fr" id="fr-glo"><div class="sc"><iframe id="if-glo" title="The homeowner's phone, mock-up" data-src="gloria.html"></iframe></div></div></div>
  </main>
  <footer>
   <div class="cap" role="status" aria-live="polite"><small id="cnum">Step 1</small><p id="ctx"></p></div>
@@ -128,53 +133,59 @@ var $=function(i){return document.getElementById(i)},S=window.CTS,P=['mar','ced'
 var wide=function(){return innerWidth>=(/[?&]embed=1/.test(location.search)?880:960)};
 function nar(){document.documentElement.classList.toggle('nar',!wide())}nar();
 var EMB=/[?&]embed=1/.test(location.search);
-if(EMB)P.forEach(function(p){var f=$('if-'+p);f.src=f.getAttribute('data-src')+'?embed=1'});
+var loaded={};function loadP(p){if(loaded[p])return;loaded[p]=1;var f=$('if-'+p);f.src=f.getAttribute('data-src')+(EMB?'?embed=1':'')}
+/* Dec 28 (founder: make this section efficient for a phone): on a phone only the phone on screen loads, and the walk-through is six short steps, not nineteen (the full nineteen stay on a laptop). */
+var ORD=[0,1,2,8,10,12],SHORT={0:'You offer your client up to three roofers. Your client picks.',1:'Your client picks one. Only that roofer gets your client’s number and address.',2:'The roofer gets a text from your business number. No app, no sign-in.',8:'Photos and estimates go straight into the claim folder, not a text thread.',10:'Everything comes to you first. You decide what your client sees.',12:'Every piece files itself by claim, ready for your website’s claim story.'};
+function short(){return !wide()}
+function LAST(){return short()?ORD[ORD.length-1]:T.length-1}
+function af(j){if(!short())return j+1;for(var i=0;i<ORD.length;i++)if(ORD[i]>j)return ORD[i];return j}
+function bf(j){if(!short())return j-1;for(var i=ORD.length-1;i>=0;i--)if(ORD[i]<j)return ORD[i];return j}
 /* Ezekiel's voice, one file per step: step N plays assets/contractor/vo-NN.mp3 (vo-01 … vo-19). Silent until the visitor's first tap,
    and silent (captions still show) when a file isn't there yet. Voice on/off like the tour's. */
 var au=new Audio(),snd=true,heard=false;try{snd=localStorage.getItem('ct_ctr_snd')!=='0'}catch(x){}au.preload='none';au.addEventListener('error',function(){});
 function vStop(){try{if(!au.paused)au.pause()}catch(x){}}
-function vPlay(){vStop();if(!snd||!heard)return;try{au.src='/assets/contractor/vo-'+('0'+(k+1)).slice(-2)+'.mp3';var pr=au.play();if(pr&&pr.then)pr.then(function(){try{parent!==window&&parent.postMessage({ctcPlay:1},location.origin)}catch(x){}},function(){})}catch(x){}}
+function vPlay(){vStop();if(!snd||!heard||!wide())return;try{au.src='/assets/contractor/vo-'+('0'+(k+1)).slice(-2)+'.mp3';var pr=au.play();if(pr&&pr.then)pr.then(function(){try{parent!==window&&parent.postMessage({ctcPlay:1},location.origin)}catch(x){}},function(){})}catch(x){}}
 function vUI(){var b=$('vo');b.setAttribute('aria-pressed',snd?'true':'false');b.setAttribute('aria-label',snd?'Voice on. Tap to mute':'Voice off. Tap to hear it');b.classList.toggle('off',!snd)}
 function tap(){if(!heard){heard=true}}
 /* each step: the words under the phones, the phone it happens on (fo), and the taps that move it on (adv: 'phone:event') */
 var T=[
  {fo:'ced',adv:[],cap:'It starts on your phone. The homeowner’s roof needs a tarp. In Settings › Contractors, you check three roofers for the Wind claim: Bayline from your own list, and two from the directory other adjusters share. On <b>your phone</b>, tap the three, then Send (or tap Next).'},
- {fo:'glo',adv:['glo:pick'],flash:['glo','3 roofers sent'],cap:'The three land in the homeowner’s claim binder as contractor cards, your pick on top. Only the one she picks gets her number and address. On <b>the homeowner’s phone</b>, tap “I pick this one” on Bayline Roofing (or tap Next).'},
+ {fo:'glo',adv:['glo:pick'],flash:['glo','3 roofers sent'],cap:'The three land in the homeowner’s claim folder as contractor cards, your pick on top. Only the one she picks gets her number and address. On <b>the homeowner’s phone</b>, tap “I pick this one” on Bayline Roofing (or tap Next).'},
  {fo:'mar',adv:['mar:tapNote'],flash:['mar','New text from you'],flash2:['ced','The roofer has been told'],cap:'The wow moment. The second the homeowner taps Bayline, the roofer gets a text from you, not an app. It comes from your business number with your name on it, and your chat shows the roofer has been told. On <b>the roofer’s phone</b>, tap the text.'},
  {fo:'mar',adv:['mar:openLink'],cap:'The text opens in the roofer’s own Messages, like any other text: who you are, who picked them, and one link with a preview of your card. Nothing to download, no sign-in. On <b>the roofer’s phone</b>, tap the link.'},
- {fo:'mar',adv:['mar:openBinder'],cap:'The link opens the roofer’s card in the phone’s browser, built like your homeowners’ cards: your intro video (tap it), Esther’s one-minute How this works on the gold bar, your verified license, and a big button that calls the homeowner inside ClaimTract. Tap “Open the claim binder”.'},
- {fo:'mar',adv:['mar:alertsOn'],cap:'First time in, the binder asks the roofer to save it to the home screen (the same save sheet the homeowner gets), then to turn on alerts. Tap “I already saved it”, then “Turn on alerts” (or tap Next).'},
+ {fo:'mar',adv:['mar:openBinder'],cap:'The link opens the roofer’s card in the phone’s browser, built like your homeowners’ cards: your intro video (tap it), Esther’s one-minute How this works on the gold bar, your verified license, and a big button that calls the homeowner inside ClaimTract. Tap “Open the claim folder”.'},
+ {fo:'mar',adv:['mar:alertsOn'],cap:'First time in, the claim folder asks the roofer to save it to the home screen (the same save sheet the homeowner gets), then to turn on alerts. Tap “I already saved it”, then “Turn on alerts” (or tap Next).'},
  {fo:'mar',adv:['mar:tapAlert'],cap:'From now on, the roofer’s alerts are about this claim only: a payment on its way, a question from the insurance company. Nothing else. Tap an alert.'},
- {fo:'mar',adv:[],cap:'The roofer’s claim binder, one tap from the home screen. On top: your face, name and license, with Call and Video. The gold line above the buttons says it plainly: upload photos, documents, estimates, anything you need to know. The green claim bar pulls down the job, like the homeowner’s. Tap Next.'},
+ {fo:'mar',adv:[],cap:'The roofer’s claim folder, one tap from the home screen. On top: your face, name and license, with Call and Video. The gold line above the buttons says it plainly: upload photos, documents, estimates, anything you need to know. The green claim bar pulls down the job, like the homeowner’s. Tap Next.'},
  {fo:'mar',adv:[],cap:'The roofer is on the roof. Tap the glowing <b>camera</b> (three photos), then the <b>scanner</b> and pick Estimate. Each one is filed to the claim and sent to you. On a wide screen, watch your Documents fill in.'},
  {fo:'mar',adv:[],cap:'Later, the roofer is driving and can’t type. The insurance adjuster just called about the ridge. Tap the glowing <b>microphone</b>: the roofer talks, the words are written out, and it’s filed to the claim and sent to you.'},
  {fo:'ced',adv:[],cap:'The most important part: everything the roofer sends goes to you only. You decide what the homeowner sees. Each item has two buttons. Share the photos and the estimate with the homeowner, and keep the voice note to yourself (or tap Next and it’s done that way).'},
- {fo:'glo',adv:[],flash:['glo','You shared 2 items'],cap:'The homeowner’s binder shows only what you shared, each one labeled as from Bayline, shared by you. The voice note you kept never reaches her. Pull down her claim binder to see them under Photos and Documents.'},
+ {fo:'glo',adv:[],flash:['glo','You shared 2 items'],cap:'The homeowner’s claim folder shows only what you shared, each one labeled as from Bayline, shared by you. The voice note you kept never reaches her. Pull down her claim folder to see them under Photos and Documents.'},
  {fo:'ced',adv:[],cap:'And none of it needs filing. Every piece saved itself into your own Google Drive (or Dropbox), by claim, by who sent it, by type: Bayline’s photos, estimate and voice note, each in its own folder. Nobody renames or drags a file. Look at <b>your phone</b>, then tap Next.'},
  {fo:'ced',adv:[],cap:'It works the same the other way. The homeowner sends a photo of her ceiling. It goes to you only. The roofer never sees it unless you share it. On <b>your phone</b>, tap Share (or tap Next).'},
  {fo:'mar',adv:[],flash:['mar','You shared a photo'],cap:'The roofer gets the homeowner’s photo, labeled as shared by you, with your note on what to check. You stay the hub: nothing passes between them without you.'},
- {fo:'ced',adv:[],cap:'You talk back the same way. On <b>your phone</b>, record a voice note for the roofer about the window flashing. Add the homeowner if she should hear it, then tap Send (or tap Next). It lands in the roofer’s binder, written out, and saves to your Drive under the claim.'},
+ {fo:'ced',adv:[],cap:'You talk back the same way. On <b>your phone</b>, record a voice note for the roofer about the window flashing. Add the homeowner if she should hear it, then tap Send (or tap Next). It lands in the roofer’s claim folder, written out, and saves to your Drive under the claim.'},
  {fo:'ced',adv:[],flash:['glo','DryRight is on the way'],cap:'The ceiling is dripping, so you call out a water mitigation company too: DryRight Restoration. Your Team view puts the claim in the middle and every contractor around it: the roofer, the mitigation crew, the HVAC pro, the next one the homeowner picks. Each has their own chat, their own Share or Keep, their own Drive folder. Six contractors or more on one claim, and nobody needs another phone.'},
  {fo:'ced',adv:['ced:switchOn'],cap:'Optional extra. Direct chat is off by default, the way everything above works. If you want, you can let the homeowner and the roofer talk directly. On <b>your phone</b>, tap the switch (or tap Next).'},
- {fo:'glo',adv:[],flash:['glo','The roofer can message her now'],cap:'Switch on. The homeowner gets a button to message the roofer, and the roofer gets one back. They sort out the side gate. Your hub lists three chats, and you see every word. Turn the switch off, and everything goes back through you only. That’s the contractor binder.'}];
+ {fo:'glo',adv:[],flash:['glo','The roofer can message her now'],cap:'Switch on. The homeowner gets a button to message the roofer, and the roofer gets one back. They sort out the side gate. Your hub lists three chats, and you see every word. Turn the switch off, and everything goes back through you only. That’s the contractor claim folder.'}];
 var k=0,taps=[],dec={},gdec=null,cvs=false,cvg=false,cpk={},phone='glo',ready={};
 function win(p){try{return $('if-'+p).contentWindow}catch(x){return null}}
 function st(){return {k:k,taps:taps.slice(),dec:Object.assign({},dec),gdec:gdec,cvs:cvs,cvg:cvg,cpk:Object.assign({},cpk)}}
 function push(){P.forEach(function(p){var w=win(p);if(ready[p]&&w&&w.ph)w.ph.set(st())})}
-function paint(){var s=T[k],L=T.length;
- $('cnum').textContent=(EMB&&!wide()?'Sample · ':'')+'Step '+(k+1)+' of '+L+' · '+NAME[s.fo];$('ctx').innerHTML=s.cap;
- $('bk').disabled=k===0;$('nx').textContent=k===L-1?'Done':'Next';
- $('dots').innerHTML=T.map(function(_,i){return '<i class="'+(i===k?'on':'')+'"></i>'}).join('');
+function paint(){var s=T[k],L=short()?ORD.length:T.length,kn=short()?ORD.indexOf(k)+1:k+1;
+ $('cnum').textContent=(EMB&&!wide()?'Sample · ':'')+'Step '+kn+' of '+L+' · '+NAME[s.fo];$('ctx').innerHTML=(short()&&SHORT[k])?SHORT[k]:s.cap;
+ $('bk').disabled=k===0;$('nx').textContent=k===LAST()?'Done':'Next';
+ $('dots').innerHTML=(short()?ORD:T).map(function(_,i){return '<i class="'+((short()?ORD[i]===k:i===k)?'on':'')+'"></i>'}).join('');
  P.forEach(function(p){$('col-'+p).classList.toggle('act',p===s.fo);var b=document.querySelector('#mtog [data-p="'+p+'"]');b.classList.toggle('dot',p===s.fo&&p!==phone)});
  push();fit()}
 function go(i,auto){var was=k;if(!auto)tap();k=Math.max(0,Math.min(T.length-1,i));
  if(k===S.SEND&&was!==S.SEND)taps=[];if(k===S.VOICE&&was!==S.VOICE)taps=['cam','scan'];if(k===S.ROUTE&&was!==S.ROUTE)dec={};if(k===S.GADD&&was!==S.GADD)gdec=null;
  if(k===S.CPICK)cpk={};if(k<S.ROUTE)dec={};if(k<S.GADD)gdec=null;if(k<=S.CVOICE&&!(k===S.CVOICE&&was===S.CVOICE)){cvs=false;if(k<S.CVOICE)cvg=false}
  paint();if(k!==was||!auto)vPlay();var s=T[k];if(s.flash&&k>was)flash(s.flash[0],s.flash[1]);if(s.flash2&&k>was)flash(s.flash2[0],s.flash2[1]);if(!wide()&&k!==was)setTimeout(function(){show(s.fo)},auto?700:0)}
-function next(){if(k===T.length-1){flash('ced','Start over, or tap Back to look again.');return}
+function next(){if(k===LAST()){flash('ced','Start over, or tap Back to look again.');return}
  if(k===S.CPICK)S.ROOF.forEach(function(r){cpk[r.id]=1});
- if(k===S.ROUTE)S.ORDER.forEach(function(x){if(!dec[x])dec[x]=S.DEF[x]});if(k===S.GADD&&!gdec)gdec='share';if(k===S.CVOICE&&!cvs){cvs=true;flash('mar','Voice note from you')}go(k+1)}
-$('nx').onclick=next;$('bk').onclick=function(){go(k-1)};
+ if(k===S.ROUTE)S.ORDER.forEach(function(x){if(!dec[x])dec[x]=S.DEF[x]});if(k===S.GADD&&!gdec)gdec='share';if(k===S.CVOICE&&!cvs){cvs=true;flash('mar','Voice note from you')}go(af(k))}
+$('nx').onclick=next;$('bk').onclick=function(){go(bf(k))};
 $('vo').onclick=function(){heard=true;snd=!snd;try{localStorage.setItem('ct_ctr_snd',snd?'1':'0')}catch(x){}vUI();if(snd)vPlay();else vStop()};vUI();
 $('so').onclick=function(){taps=[];dec={};gdec=null;cvs=false;cvg=false;cpk={};go(0)};
 function flash(p,t){var f=$('fr-'+p).querySelector('.sc'),el=document.createElement('div');el.className='flash';el.textContent=t;f.appendChild(el);setTimeout(function(){el.remove()},2700)}
@@ -186,20 +197,20 @@ addEventListener('message',function(e){if(e.origin!==location.origin)return;var 
  if(d.ev==='ready'){ready[d.cx]=1;var w=win(d.cx);if(w&&w.ph)w.ph.set(st());return}
  var key=d.cx+':'+d.ev,s=T[k];
  if(d.ev==='sent'&&(k===S.SEND||k===S.VOICE)){if(taps.indexOf(d.x)<0)taps.push(d.x);push();flash('ced','From the roofer: '+S.ITEMS[d.x].label);
-  var need=k===S.SEND?['cam','scan']:['mic'];if(need.every(function(x){return taps.indexOf(x)>=0})){var at=k;setTimeout(function(){if(k===at)go(k+1,1)},1600)}return}
- if(d.ev==='dec'&&k===S.ROUTE){dec[d.x.item]=d.x.v;push();if(S.ORDER.every(function(x){return dec[x]})){setTimeout(function(){if(k===S.ROUTE)go(S.GSEES,1)},1300)}return}
+  var need=k===S.SEND?['cam','scan']:['mic'];if(need.every(function(x){return taps.indexOf(x)>=0})){var at=k;setTimeout(function(){if(k===at)go(af(k),1)},1600)}return}
+ if(d.ev==='dec'&&k===S.ROUTE){dec[d.x.item]=d.x.v;push();if(S.ORDER.every(function(x){return dec[x]})){setTimeout(function(){if(k===S.ROUTE)go(short()?af(S.ROUTE):S.GSEES,1)},1300)}return}
  if(d.ev==='gdec'&&k===S.GADD){gdec=d.x;push();setTimeout(function(){if(k===S.GADD)go(S.MSEES,1)},1300);return}
  if(d.ev==='cpk'&&k===S.CPICK){if(cpk[d.x])delete cpk[d.x];else cpk[d.x]=1;push();return}
  if(d.ev==='csend'&&k===S.CPICK){push();setTimeout(function(){if(k===S.CPICK)go(S.OFFER,1)},900);return}
  if(d.ev==='cvg'&&k===S.CVOICE&&!cvs){cvg=!cvg;push();return}
  if(d.ev==='cvsend'&&k===S.CVOICE&&!cvs){cvs=true;push();flash('mar','Voice note from you');if(cvg)flash('glo','Voice note from you');setTimeout(function(){if(k===S.CVOICE)go(S.TEAM,1)},1700);return}
  if(d.ev==='switchOff'&&k>=S.DIRECT){go(S.SWITCH);return}
- if(s.adv.indexOf(key)>=0){go(k+1,1);return}
+ if(s.adv.indexOf(key)>=0){go(af(k),1);return}
  if(/^(openLink|openBinder|alertsOn|tapAlert|switchOn|switchOff|dec|gdec|sent|cvg|cvsend|cpk|csend)$/.test(d.ev)){var w2=win(d.cx);if(w2&&w2.ph)w2.ph.toast('In this mock-up, tap Next below the phones.');return}
  var w3=win(d.cx);if(w3&&w3.ph)w3.ph.toast('In this mock-up, tap Next below the phones.')});
 
 /* one phone at a time on narrow screens */
-function show(p){phone=p;P.forEach(function(x){$('col-'+x).classList.toggle('off',x!==p);document.querySelector('#mtog [data-p="'+x+'"]').classList.toggle('on',x===p)});paint();fit()}
+function show(p){if(wide())P.forEach(loadP);else loadP(p);phone=p;P.forEach(function(x){$('col-'+x).classList.toggle('off',x!==p);document.querySelector('#mtog [data-p="'+x+'"]').classList.toggle('on',x===p)});paint();fit()}
 $('mtog').addEventListener('click',function(e){var b=e.target.closest('button');if(b){tap();show(b.dataset.p)}});
 
 /* fit the phones to the room the page leaves them (same scaling as the hand-off viewer) */
@@ -208,7 +219,7 @@ function fit(){var st=$('stage'),sw=st.clientWidth-20,sh=st.clientHeight-4;
   if(wide()){var lb=col.querySelector('.lbl'),ih=Math.max(300,Math.min(800,sh-(lb.offsetHeight||30)-6-18));w=Math.round(ih*390/844);var maxw=Math.floor((sw-72)/3)-18;if(w>maxw){w=maxw;ih=Math.round(w*844/390)}h=ih}
   else{h=Math.max(240,sh-2);w=Math.min(sw,innerWidth>600?Math.round(h*430/844):440)}
   fr.style.width=w+'px';fr.style.height=h+'px';var kk=w/390;f.style.transform='scale('+kk.toFixed(4)+')';f.style.height=Math.ceil(h/kk)+'px'})}
-addEventListener('resize',function(){nar();show(phone)});
+addEventListener('resize',function(){nar();if(short()&&ORD.indexOf(k)<0){k=Math.min(af(k),ORD[ORD.length-1])}show(phone)});
 show('ced');go(0,1);
 })();
 </script>

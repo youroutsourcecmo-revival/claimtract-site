@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Gloria's phone inside the contractor binder mock-up (/scratch/contractor/). Sample only: nothing is sent or saved.
-     Her chat and claim binder are the real homeowner binder page (/binder/?c=sample) with this story's sample put in,
-     the same way the hand-off viewer does it. Her three roofers use the binder's own contractor-card markup.
-     Drawn here (not in her binder yet): the two chat buttons, Cedric / Marcus, once Cedric lets them talk directly. -->
+<!-- Gloria's phone inside the contractor claim folder mock-up (/scratch/contractor/). Sample only: nothing is sent or saved.
+     Her chat and claim folder are the real homeowner binder page (/binder/?c=sample) with this story's sample put in,
+     the same way the hand-off viewer does it. Her three roofers use the claim folder's own contractor-card markup.
+     Drawn here (not in her claim folder yet): the two chat buttons, Cedric / Marcus, once Cedric lets them talk directly. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -24,7 +24,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
 <body>
 <div class="ph">
  <div class="sbar"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.5" y="2.5" width="17" height="7" rx="1.5" fill="currentColor"/><path d="M24.5 4v4" stroke-width="2"/></svg></i></div>
- <iframe id="bfr" title="Gloria's chat and claim binder" src="about:blank"></iframe>
+ <iframe id="bfr" title="Gloria's chat and claim folder" src="about:blank"></iframe>
  <div id="toast" hidden></div>
 </div>
 <script src="story.js"></script>
@@ -42,7 +42,7 @@ function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return
 var bStarted=false;function bLoad(){if(bStarted)return;bStarted=true;var f=$('bfr');f.src='/binder/?c=sample';f.addEventListener('load',function(){var n=0,iv=setInterval(function(){var w;try{w=f.contentWindow}catch(e){}if((w&&w.ctBinderSample)||++n>80){clearInterval(iv);bw=w;bReady=!!(w&&w.ctBinderSample);if(bReady)hook(w);var q=bq;bq=[];q.forEach(function(fn){fn()})}},100)})}
 function withB(fn){if(bReady)fn();else{bq.push(fn);bLoad()}}
 
-/* her three roofers, drawn with the binder's own contractor-card markup (binder/index.html ctrLoad) */
+/* her three roofers, drawn with the claim folder's own contractor-card markup (binder/index.html ctrLoad) */
 var ROOF=[{ref:'bay',name:'Bayline Roofing',trade:'Roofing',city:'Jacksonville',label:'Cedric’s pick',phone:'(904) 555-0131'},{ref:'tide',name:'Tidewater Roof & Tarp',trade:'Roofing',city:'Jacksonville'},{ref:'marsh',name:'Marsh Point Roofing',trade:'Roofing',city:'Orlando'}];
 function ctrHtml(picked){var h='<div style="font:800 13px Inter;margin:12px 0 4px">Contractors for roofing</div><p style="font-size:13px;margin:0 0 8px;opacity:.75">Cedric suggests these. You choose.</p>';
  h+=ROOF.map(function(c){var tapped=picked&&c.ref==='bay';return '<div style="border:1px solid '+(tapped?'#0F766E':'rgba(0,0,0,.12)')+';border-radius:12px;padding:10px;margin-bottom:8px'+(picked&&!tapped?';opacity:.55':'')+'"><b>'+esc(c.name)+'</b><div style="font-size:13px;opacity:.75">'+esc([c.trade,c.city].join(' · '))+(c.label?' · '+esc(c.label):'')+'</div>'+
@@ -78,7 +78,7 @@ function paintBinder(){withB(function(){var w=bw,B=w.ctBinderSample.data(),D=B.D
  else{D.adjuster=CED;
   msgs=[{who:'adjuster',kind:'msg',text:'Gloria, the insurance adjuster is coming Friday at 1 to look at all three claims.',at:iso(1,15,20)},
    {who:'homeowner',kind:'msg',text:'Thank you. Water came in again last night by the bedroom window.',at:iso(1,19,2)},
-   {who:'adjuster',kind:'msg',text:'Gloria, I need a roofer to put a tarp on the roof. Pull down your claim binder and pick one of three roofers, or choose your own.',at:iso(0,9,30)}];
+   {who:'adjuster',kind:'msg',text:'Gloria, I need a roofer to put a tarp on the roof. Pull down your claim folder and pick one of three roofers, or choose your own.',at:iso(0,9,30)}];
   if(k<S.OFFER)msgs.pop();
   if(k>=S.PICKED)msgs.push({who:'system',kind:'event',text:'You picked Bayline Roofing. Only they got your number and address.',at:iso(0,9,42)});
   /* only what Cedric shared from Bayline reaches her */

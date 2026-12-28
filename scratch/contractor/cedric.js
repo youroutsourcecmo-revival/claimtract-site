@@ -16,7 +16,7 @@ var LIP='<div class="mblip">'+[
  ['M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5','Add a file'],
  ['M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z|M19 10v2a7 7 0 0 1-14 0v-2M12 19v4','Record a voice note'],
  ['M4 19.5A2.5 2.5 0 0 1 6.5 17H20|M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z','Articles from this claim'],
- ['M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8|M16 6l-4-4-4 4M12 2v13','Share the claim binder']].map(function(x){return '<button type="button" data-ev="tool" aria-label="'+x[1]+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+x[0].split('|').map(function(d){return '<path d="'+d+'"/>'}).join('')+(x[2]||'')+'</svg></button>'}).join('')+'</div>';
+ ['M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8|M16 6l-4-4-4 4M12 2v13','Share the claim folder']].map(function(x){return '<button type="button" data-ev="tool" aria-label="'+x[1]+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+x[0].split('|').map(function(d){return '<path d="'+d+'"/>'}).join('')+(x[2]||'')+'</svg></button>'}).join('')+'</div>';
 var MR='<span class="mtav mr">MR</span>',GG='<span class="mtav">GG</span>';
 var DRIVEIC='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
 function drv(x){return '<span class="drv">'+DRIVEIC+'Saved to '+esc(S.dpath(x))+'</span>'}
@@ -27,8 +27,8 @@ function sent(){return S.sent(ST.k,ST.taps)}
 function dec(){return S.dec(ST.k,ST.dec)}
 function gdec(){return S.gdec(ST.k,ST.gdec)}
 function direct(){return ST.k>=S.DIRECT}
-/* the app's chat header: back, avatar, name, place, Tags, call + video, and the pull handle for the claim binder */
-function head(av,name,sub,back,o){o=o||{};return '<div class="mth"'+(o.pull?' data-ev="sheet"':'')+'>'+(o.pull?'<div class="mbh att" data-ev="sheet" role="button" aria-label="Pull down for the claim binder"><i></i></div>':'')+'<button type="button" class="mtb" data-ev="'+back+'" aria-label="Back">&#8249;</button>'+av+'<div class="who"><b>'+esc(name)+'</b><small>'+esc(sub)+'</small>'+(o.tags?'<button type="button" class="mtgc" data-ev="hint">Tags &middot; '+o.tags+'</button>':'')+'</div>'+(o.calls?'<button type="button" class="mtcall" style="margin-left:auto" data-ev="hint" aria-label="Call">'+IC.call+'</button><button type="button" class="mtcall" data-ev="hint" aria-label="Video call">'+IC.vid+'</button>':'')+'</div>'}
+/* the app's chat header: back, avatar, name, place, Tags, call + video, and the pull handle for the claim folder */
+function head(av,name,sub,back,o){o=o||{};return '<div class="mth"'+(o.pull?' data-ev="sheet"':'')+'>'+(o.pull?'<div class="mbh att" data-ev="sheet" role="button" aria-label="Pull down for the claim folder"><i></i></div>':'')+'<button type="button" class="mtb" data-ev="'+back+'" aria-label="Back">&#8249;</button>'+av+'<div class="who"><b>'+esc(name)+'</b><small>'+esc(sub)+'</small>'+(o.tags?'<button type="button" class="mtgc" data-ev="hint">Tags &middot; '+o.tags+'</button>':'')+'</div>'+(o.calls?'<button type="button" class="mtcall" style="margin-left:auto" data-ev="hint" aria-label="Call">'+IC.call+'</button><button type="button" class="mtcall" data-ev="hint" aria-label="Video call">'+IC.vid+'</button>':'')+'</div>'}
 function note(t,cls){return '<div class="mtn'+(cls?' '+cls:'')+'"><span>&#128274; '+esc(t)+'</span><small>Only you and Sophia see this</small></div>'}
 function sys(t){return '<div class="mtn"><span>'+esc(t)+'</span></div>'}
 function row(who,html){var me=who==='c';return '<div class="mtr'+(me?' c':'')+'">'+(me?'':(who==='m'?MR:GG))+'<div class="mtm'+(me?' c':'')+'"><p>'+html+'</p></div></div>'}
@@ -52,12 +52,12 @@ function vGloria(){var k=ST.k,picked=k>=S.PICKED,g=gdec();
  h+='<div class="mtr c"><div class="mtm c mpk"><p>Gloria, I need a roofing contractor to come out and put a tarp on the roof. Here are three roofers to pick from. Pick one or all of them, and they’ll contact you. You’re not obligated to choose any of them.</p>'+
   [['Bayline Roofing','Cedric’s pick'],['Tidewater Roof & Tarp','Used by 6 adjusters near Gloria'],['Marsh Point Roofing','Used by 3 adjusters near Gloria']].map(function(x,i){var on=picked&&i===0;return '<button type="button" class="mpo'+(on?' on':'')+'" data-ev="hint"><i>'+(on?'&#10003;':'')+'</i><span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span></button>'}).join('')+
   '<div class="mpd">'+(picked?'Sent. Only the roofer Gloria picked gets her number and address.':'Waiting on Gloria to pick.')+'</div></div></div>';
- if(picked)h+=note('Gloria picked Bayline Roofing. Marcus got a text from your business number with his card: your intro video and the claim binder for the Wind claim.',k===S.PICKED?'mflash':'');
+ if(picked)h+=note('Gloria picked Bayline Roofing. Marcus got a text from your business number with his card: your intro video and the claim folder for the Wind claim.',k===S.PICKED?'mflash':'');
  if(k>=S.GSEES){var d=dec(),sh=S.ORDER.filter(function(x){return d[x]==='share'});h+=note(sh.length?'You shared '+sh.map(function(x){return S.ITEMS[x].short}).join(' and ')+' from Bayline with Gloria.':'You kept everything from Bayline with you.')}
  if(k>=S.GADD){h+=row('g','<img src="'+S.GPHOTO+'" alt="" style="display:block;width:150px;height:110px;object-fit:cover;border-radius:8px;margin-bottom:3px">Water came in again by the bedroom window. Here’s the ceiling.'+drv('g'))+dz('g',g,'g',k===S.GADD)}
  if(k>=S.TEAM)h+=note('Gloria’s ceiling is dripping. You called out DryRight Restoration for water mitigation. Eric Lund is on the way, 2:10 PM. Only Eric got Gloria’s number and address.',k===S.TEAM?'mflash':'');
  if(S.cvSent(k,ST.cvs)&&ST.cvg)h+=row('c',cvBody(1));
- if(direct())h+=note('You let Gloria and Marcus talk directly. Their chat is in the claim binder, and you see every word.');
+ if(direct())h+=note('You let Gloria and Marcus talk directly. Their chat is in the claim folder, and you see every word.');
  return h+'</div>'+composer('Message Gloria')}
 
 /* ---------- Marcus's chat on Cedric's side, with Share / Keep on each item */
@@ -76,7 +76,7 @@ function vMarcus(){var k=ST.k,d=dec(),list=S.marcusCedric(k,sent(),gdec(),ST.cvs
 function vGM(){var list=S.gloriaMarcus(ST.k);
  var h=head('<span class="msa duo"><span>GG</span><span>MR</span></span>','Gloria & Marcus','Direct chat · Wind claim','sheet')+'<div class="mtc" id="sc">';
  h+=list.map(function(m){if(m.sy)return sys(m.t);return '<div class="mtr">'+(m.who==='m'?MR:GG)+'<div class="mtm"><p><span class="from" style="color:var(--go)">'+(m.who==='m'?'Marcus Reyes':'Gloria Grant')+'</span>'+esc(m.t)+'</p></div></div>'}).join('');
- return h+'</div><div class="ro">You see every word of this chat, and it is part of Gloria’s claim. Turn direct chat off in the claim binder any time.</div>'+composer('Write to both')}
+ return h+'</div><div class="ro">You see every word of this chat, and it is part of Gloria’s claim. Turn direct chat off in the claim folder any time.</div>'+composer('Write to both')}
 
 /* ---------- Settings › Contractors: the app's own light screen (assets/ct-contractors.js), Gloria's Wind claim picked */
 function vContractors(){var k=ST.k,c=ST.cpk||{},n=Object.keys(c).length,done=k>S.CPICK;
@@ -128,7 +128,7 @@ function vTeam(){var h='<div id="mbp"><div class="mbt"><b>Gloria Grant’s team<
  h+='<p class="dnt">Six contractors or more on one claim. Each has their own chat, their own Share or Keep, and their own Drive folder.</p>';
  return h+'</div><div class="mbft">'+LIP+'<div class="mbx" data-ev="close" role="button" aria-label="Close the team"><i></i></div></div></div>'}
 
-/* ---------- the claim binder sheet, Wind tab */
+/* ---------- the claim folder sheet, Wind tab */
 function hubSvg(on){var g=on?'#5BD48A':'#3A3F45',dash=on?'':' stroke-dasharray="5 6"';
  return '<svg class="hub" viewBox="0 0 320 132" role="img" aria-label="'+(on?'Gloria and Marcus talk directly, and Cedric sees both':'Gloria and Marcus each talk only to Cedric')+'">'+
   '<defs><clipPath id="cc"><circle cx="160" cy="34" r="24"/></clipPath></defs>'+
@@ -144,12 +144,12 @@ function hubSvg(on){var g=on?'#5BD48A':'#3A3F45',dash=on?'':' stroke-dasharray="
 var CALL16=IC.call.replace(/width="20" height="20"/,'width="16" height="16"'),CHAT16=IC.chat.replace(/width="18" height="18"/,'width="16" height="16"');
 function cl(nm,role,ph){return '<div class="mbr"><span><b>'+esc(nm)+'</b> '+esc(role)+'<br><small>'+esc(ph)+'</small></span><button type="button" class="mbdl" data-ev="hint" aria-label="Call '+esc(nm)+'">'+CALL16+'</button></div>'}
 function vSheet(){var k=ST.k,s=sent(),d=dec(),on=direct(),fresh=s.filter(function(x){return !d[x]}).length;
- var h='<div id="mbp"><div class="mbt"><b>Gloria Grant’s claim binder</b><button type="button" class="mbcx" data-ev="close" aria-label="Close the claim binder">&times;</button></div>'+
+ var h='<div id="mbp"><div class="mbt"><b>Gloria Grant’s claim folder</b><button type="button" class="mbcx" data-ev="close" aria-label="Close the claim folder">&times;</button></div>'+
   '<button type="button" class="mbsee" data-ev="see"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>See what Gloria sees</span><em>&#8250;</em></button>'+
   '<div class="mbtabs">'+['Master','Wind','Kitchen','HVAC'].map(function(n){return '<button type="button" data-ev="'+(n==='Wind'?'none':'hint')+'"'+(n==='Wind'?' class="on"':'')+'>'+n+'</button>'}).join('')+'</div><div id="mbin">';
  h+='<p class="mbg">Roof and ceiling, wind · Citizens · Claim CL-0417-22</p>';
  h+='<p class="mbl">Adjusters</p>'+cl('Mark Ellis','independent adjuster','(904) 555-0190')+cl('Dana Ruiz','desk adjuster','(800) 555-0142 ×318');
- h+='<p class="mbl">Contractor</p><div class="mbr"><span><b>Marcus Reyes</b> roofer · Bayline Roofing<br><small>(904) 555-0131 · '+(k>=S.SAVE?'opened the claim binder 9:43 AM':'texted the claim binder')+'</small>'+(fresh?'<br><small class="go">'+fresh+' new · you decide who sees '+(fresh>1?'them':'it')+'</small>':'')+'</span>'+
+ h+='<p class="mbl">Contractor</p><div class="mbr"><span><b>Marcus Reyes</b> roofer · Bayline Roofing<br><small>(904) 555-0131 · '+(k>=S.SAVE?'opened the claim folder 9:43 AM':'texted the claim folder')+'</small>'+(fresh?'<br><small class="go">'+fresh+' new · you decide who sees '+(fresh>1?'them':'it')+'</small>':'')+'</span>'+
   '<span class="two"><button type="button" class="mbdl'+(fresh&&k>=S.VOICE?' hot':'')+'" data-ev="openMarcus" aria-label="Chat with Marcus">'+CHAT16+'</button><button type="button" class="mbdl" data-ev="hint" aria-label="Call Marcus">'+CALL16+'</button></span></div>';
  if(k>=S.TEAM)h+='<div class="mbr"><span><b>Eric Lund</b> water mitigation · DryRight Restoration<br><small>(904) 555-0188 · on the way 2:10 PM</small></span><span class="two"><button type="button" class="mbdl" data-ev="tchat" data-n="Eric" aria-label="Chat with Eric">'+CHAT16+'</button><button type="button" class="mbdl" data-ev="hint" aria-label="Call Eric">'+CALL16+'</button></span></div>';
  h+='<div class="mbr" data-ev="team"><span><b>The whole team</b> · every contractor on Gloria’s claims</span><span>&#8250;</span></div>';
@@ -162,7 +162,7 @@ function vSheet(){var k=ST.k,s=sent(),d=dec(),on=direct(),fresh=s.filter(functio
   '<div class="mbr" data-ev="openGloria"><span style="display:flex;gap:8px;align-items:center"><span class="msa">GG</span><span><b>Gloria</b> and you</span></span><span>&#8250;</span></div>'+
   '<div class="mbr" data-ev="openMarcus"><span style="display:flex;gap:8px;align-items:center"><span class="msa" style="background:#4A3A12;color:var(--go)">MR</span><span><b>Marcus</b> and you</span></span><span>&#8250;</span></div>'+
   (on?'<div class="mbr" data-ev="openGM"><span style="display:flex;gap:8px;align-items:center"><span class="msa duo"><span>GG</span><span>MR</span></span><span><b>Gloria and Marcus</b> direct<br><small>Marcus: I can put the tarp on Thursday at 9…</small></span></span><span><b class="go">New</b> &#8250;</span></div>':'')+'</div>';
- return h+'</div><div class="mbft">'+LIP+'<div class="mbx" data-ev="close" role="button" aria-label="Close the claim binder"><i></i></div></div></div>'}
+ return h+'</div><div class="mbft">'+LIP+'<div class="mbx" data-ev="close" role="button" aria-label="Close the claim folder"><i></i></div></div></div>'}
 
 function paint(){document.body.classList.toggle('lite',scr==='ct');var v=$('view'),h=scr==='ct'?vContractors():scr==='mm'?vMarcus():scr==='gm'?vGM():scr==='dr'?vDrive():vGloria();if(scr==='tm')h+=vTeam();else if(sheet&&scr==='gl')h+=vSheet();v.innerHTML=h;
  var sc=$('sc');if(sc)sc.scrollTop=scr==='ct'?0:sc.scrollHeight;
@@ -175,17 +175,17 @@ document.addEventListener('click',function(e){var mb=$('mbp');if(mb&&!mb.contain
  if(ev==='none')return;
  if(ev==='hint'||ev==='tool'){hint();return}
  if(ev==='intro'){toast('Your recordings get a new slot: “Your intro for contractors.” Record it once; every contractor a client picks sees it.');return}
- if(ev==='see'){tell('see');toast('The homeowner’s phone shows her own claim binder: only what you shared.');return}
+ if(ev==='see'){tell('see');toast('The homeowner’s phone shows her own claim folder: only what you shared.');return}
  if(ev==='sheet'){scr='gl';sheet=true;paint();return}
  if(ev==='close'&&scr==='dr'){scr='gl';sheet=true;paint();return}
  if(ev==='close'||ev==='openGloria'){sheet=false;scr='gl';paint();return}
  if(ev==='drive'){scr='dr';sheet=false;paint();return}
  if(ev==='team'){if(k<S.TEAM){toast('The whole team fills in as the homeowner picks contractors. Tap Next below the phones.');return}scr='tm';sheet=false;paint();return}
  if(ev==='tchat'){toast(t.dataset.n+' has their own chat with you, their own Share or Keep, and their own Drive folder, the same as Marcus.');return}
- if(ev==='addc'){toast('Add a contractor: offer Gloria two or three, or add one she already uses. Each gets their own card and claim binder.');return}
+ if(ev==='addc'){toast('Add a contractor: offer Gloria two or three, or add one she already uses. Each gets their own card and claim folder.');return}
  if(ev==='cback'){scr='gl';sheet=false;paint();return}
  if(ev==='cpk'){if(k!==S.CPICK){toast(k>S.CPICK?'Sent. Tap Start over to try it again.':'Tap Next below the phones.');return}tell('cpk',t.dataset.k);return}
- if(ev==='csend'){if(k!==S.CPICK){toast('Sent. Gloria picks in her claim binder.');return}if(!Object.keys(ST.cpk||{}).length){toast('Check the roofers to offer Gloria first.');return}tell('csend');return}
+ if(ev==='csend'){if(k!==S.CPICK){toast('Sent. Gloria picks in her claim folder.');return}if(!Object.keys(ST.cpk||{}).length){toast('Check the roofers to offer Gloria first.');return}tell('csend');return}
  if(ev==='cvg'){if(k!==S.CVOICE||ST.cvs){hint();return}tell('cvg');return}
  if(ev==='cvsend'){if(k!==S.CVOICE||ST.cvs){hint();return}tell('cvsend');return}
  if(ev==='openMarcus'){if(k<S.SAVE){hint();return}scr='mm';sheet=false;paint();return}

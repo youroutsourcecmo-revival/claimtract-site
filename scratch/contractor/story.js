@@ -2,7 +2,7 @@
    Rule: everything Marcus sends goes to Cedric only, and everything Gloria sends goes to Cedric only. Cedric decides who else sees it.
    Steps (index = voice slot vo-NN minus 1): 0 Cedric picks three roofers in Settings › Contractors · 1 offer · 2 picked: a text from Cedric's
           business number lands on Marcus's lock screen (+ Cedric's alert) · 3 the text in Marcus's Messages, link preview · 4 the link opens
-          Marcus's card in his phone's browser · 5 save + alerts · 6 lock-screen alerts · 7 the binder · 8 photos + estimate · 9 voice note
+          Marcus's card in his phone's browser · 5 save + alerts · 6 lock-screen alerts · 7 the claim folder · 8 photos + estimate · 9 voice note
           from the truck · 10 Cedric decides · 11 Gloria sees what Cedric shared · 12 it all filed itself into Cedric's Drive · 13 Gloria adds
           a photo, Cedric decides · 14 Marcus sees what Cedric shared · 15 Cedric's voice note · 16 the claim's team · 17 direct chat switch · 18 on.
    Sample only: nothing is sent, saved or texted. */
@@ -52,7 +52,7 @@ var S={
  gdec:function(k,g){if(k<S.GADD)return null;if(k===S.GADD)return g||null;return g||'share'},
  /* Marcus and Cedric's chat, the same on both phones. who: 'm' Marcus, 'c' Cedric */
  marcusCedric:function(k,sent,gd,cvs){var a=[];if(k<S.OPEN)return a;
-  a.push({sy:1,t:'Gloria Grant picked Bayline Roofing. This is your claim binder for her Wind claim. No app, no sign-in.'});
+  a.push({sy:1,t:'Gloria Grant picked Bayline Roofing. This is your claim folder for her Wind claim. No app, no sign-in.'});
   a.push({who:'c',t:'Marcus, thanks for taking Gloria’s roof. Before the insurance adjuster comes Friday at 1, send me photos of the back slope and your estimate. Everything you add here comes to me and helps the claim.',at:'9:44 AM'});
   (sent||[]).forEach(function(x){a.push({who:'m',item:x,at:x==='cam'?'10:12 AM':x==='scan'?'10:31 AM':'11:52 AM'})});
   if(k>=S.MSEES&&gd==='share'){a.push({who:'c',gitem:1,at:'1:05 PM'});a.push({who:'c',t:'Marcus, Gloria sent this from inside. Water came in by the bedroom window again. Check the flashing above that window when you tarp.',at:'1:06 PM'})}

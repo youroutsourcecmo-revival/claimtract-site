@@ -1,4 +1,4 @@
-/* Marcus's phone (marcus.html): lock screen, his card, save + alerts, his claim binder. Sample only: nothing is sent. */
+/* Marcus's phone (marcus.html): lock screen, his card, save + alerts, his claim folder. Sample only: nothing is sent. */
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i)},S=window.CTS,ST={k:-1,taps:[]},open=false,th='c',extra={c:[],g:[]},recT=0,sheetOn=false,progClose=false,KEY='ctInstall:/scratch';
@@ -49,7 +49,7 @@ function show(on){open=on;$('binder').classList.toggle('open',on);$('scrim').hid
 function paint(){paintHead();paintTalk();paintLip();if(open)paintBinder();$('thr').hidden=ST.k<S.DIRECT}
 
 /* the save sheet: the real assets/ct-install.js (same as the hand-off viewer), then the alerts sheet */
-function sheet(on){if(on){if(sheetOn)return;sheetOn=true;try{window.ctInstall.reset()}catch(e){}var go=function(){if(!window.ctInstall)return setTimeout(go,100);window.ctInstall.open('Marcus, save this claim binder to your home screen. Two taps, no download. Then Gloria’s claim is one tap away.');watch()};go()}
+function sheet(on){if(on){if(sheetOn)return;sheetOn=true;try{window.ctInstall.reset()}catch(e){}var go=function(){if(!window.ctInstall)return setTimeout(go,100);window.ctInstall.open('Marcus, save this claim folder to your home screen. Two taps, no download. Then Gloria’s claim is one tap away.');watch()};go()}
  else if(sheetOn){var x=document.querySelector('[role=dialog] [data-a=x]');if(x){progClose=true;x.click()}sheetOn=false}}
 function watch(){var iv=setInterval(function(){if(document.querySelector('[role=dialog][aria-label]'))return;clearInterval(iv);var was=sheetOn;sheetOn=false;if(progClose){progClose=false;return}if(!was)return;
  var saved=false;try{saved=localStorage.getItem(KEY)==='saved'}catch(e){}if(saved)$('nsh').hidden=false;else toast('In this mock-up, tap “I already saved it”, or tap Next.')},250)}
@@ -69,7 +69,7 @@ window.ph={set:function(s){var was=ST.k;ST=s;var k=s.k;
 
 /* ---------- taps */
 function tool(t){var k=ST.k;
- if(t==='ask'){toast('Esther answers questions about how this binder works, any time.');return}
+ if(t==='ask'){toast('Esther answers questions about how this claim folder works, any time.');return}
  if(t==='clip'){if(want().length)toast('Attach sends any file from the phone. Here, use the glowing buttons.');else hint();return}
  if(th!=='c'||want().indexOf(t)<0){if(sent().indexOf(t)>=0)toast('Already sent to Cedric.');else hint();return}
  if(t==='cam'){toast('Three photos of the back slope');tell('sent',t);return}
@@ -90,7 +90,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(ev==='hang'){$('call').hidden=true;return}
  if(ev==='imBack'||ev==='verify'){toast(ev==='verify'?'Cedric’s Florida license, checked by ClaimTract against the State’s records.':'In this mock-up, tap the link.');return}
  if(ev==='intro'){if($('intro').classList.contains('es')){esther(false);return}var iv=$('intro'),vt=iv.querySelector('.vt');if(!vt){var c=document.createElement('span');c.className='vt';c.textContent='“'+S.INTRO+'”';iv.appendChild(c)}else vt.remove();return}
- if(ev==='toon'){var on=!$('intro').classList.contains('es');esther(on);if(on)toast('Esther’s one-minute cartoon: how the claim binder works. Chat with Cedric, send photos, scans and voice notes, all filed to the claim.');return}
+ if(ev==='toon'){var on=!$('intro').classList.contains('es');esther(on);if(on)toast('Esther’s one-minute cartoon: how the claim folder works. Chat with Cedric, send photos, scans and voice notes, all filed to the claim.');return}
  if(ev==='nshx'){$('nsh').hidden=true;toast('In this mock-up, tap “Turn on alerts”, or tap Next.');return}
  if(/^(tapNote|openLink|openBinder|alertsOn|tapAlert)$/.test(ev)){tell(ev);return}
  hint()});
