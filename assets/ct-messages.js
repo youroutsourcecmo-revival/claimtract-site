@@ -751,7 +751,7 @@
     if (t.dataset.mbo || t.dataset.mbx) { e.stopPropagation(); bOpen = !!t.dataset.mbo; var p = document.getElementById('mbp'); if (p) p.classList.toggle('on', bOpen); if (!bOpen) estChatMaybe(); return; }
     e.stopPropagation();
     if (t.dataset.msf) { filt = t.dataset.msf; return refresh(); }
-    if (t.dataset.msopen && !real() && !t.closest('.hop') && hpop(t.dataset.msopen)) return;
+    if (t.dataset.msopen && !real() && !t.closest('.hop') && !t.closest('#ctpk') && hpop(t.dataset.msopen)) return;
     if (t.dataset.msopen) { binTab = 0; open = t.dataset.msopen; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; return C.go('thread'); }
     if (t.dataset.msloc) { var tl = curT(), lm = tl && tl.msgs && tl.msgs[+t.dataset.msloc]; if (tl && lm) { t = { dataset: { msappt: tl.id } }; tl._locAddr = lm[2]; } }
     if (t.dataset.msappt) {
@@ -919,17 +919,17 @@
     var t = (list || []).filter(function (y) { return y.id === id; })[0]; if (!t) return false; var g = stg(t);
     if (g !== 'read' && g !== 'type' && g !== 'photo' && g !== 'human' && !(t._cr && (g === 'arr' || g === 'art' || g === 'about' || g === 'lic' || g === 'pa' || g === 'name'))) return false;
     var f = String(t.name).split(' ')[0], b = '';
-    if (t._cr && g !== 'read' && g !== 'type' && g !== 'photo' && g !== 'human') { b = '<div class="hv" style="background-image:url(/assets/claimphotos/roof3.jpg)"><b>' + esc(String(t.last).replace(/^Just landed/, 'Landed')) + '</b>' + (g === 'pa' ? vbar(t, true) : '') + '</div>'; }
-    else if (g === 'read') { b = '<div class="hv" style="background-image:url(' + (t.src === 'wb' ? '/assets/claimphotos/roof3.jpg' : '/assets/claimphotos/ceiling.jpg') + ')"><b>' + (t._cr ? 'Watching Attention Homeowners' : t.src === 'wb' ? 'Reading an article' : 'Watching your video') + '</b>' + vbar(t, true) + '</div>'; }
+    if (t._cr && g !== 'read' && g !== 'type' && g !== 'photo' && g !== 'human') { b = '<div class="pkv" style="background-image:url(/assets/claimphotos/roof3.jpg)"><b>' + esc(String(t.last).replace(/^Just landed/, 'Landed')) + '</b>' + (g === 'pa' ? vbar(t, true) : '') + '</div>'; }
+    else if (g === 'read') { b = '<div class="pkv" style="background-image:url(' + (t.src === 'wb' ? '/assets/claimphotos/roof3.jpg' : '/assets/claimphotos/ceiling.jpg') + ')"><b>' + (t._cr ? 'Watching Attention Homeowners' : t.src === 'wb' ? 'Reading an article' : 'Watching your video') + '</b>' + vbar(t, true) + '</div>'; }
     else {
       var m = (t.msgs || []).filter(function (x) { return x[0] === 'h' || x[0] === 'a' || x[0] === 'c' || x[0] === 'me'; }).slice(-4);
-      b = m.map(function (x) { var im = x[1] === '[photo]' ? [].concat(x[2] || []) : []; if (x[1] !== '[photo]' && String(x[1]).charAt(0) === '[') return ''; return '<div class="hb' + (x[0] === 'h' ? ' h' : '') + '">' + (x[1] === '[photo]' ? 'Photo' + im.map(function (u) { return '<img src="' + esc(u) + '" alt="">'; }).join('') : esc(x[1])) + '</div>'; }).join('');
-      if (g === 'type') b += '<div class="hty"><i></i><i></i><i></i></div>';
+      b = m.map(function (x) { var im = x[1] === '[photo]' ? [].concat(x[2] || []) : []; if (x[1] !== '[photo]' && String(x[1]).charAt(0) === '[') return ''; return '<div class="pkb' + (x[0] === 'h' ? ' me' : '') + '">' + (x[1] === '[photo]' ? 'Photo' + im.map(function (u) { return '<img src="' + esc(u) + '" alt="">'; }).join('') : esc(x[1])) + '</div>'; }).join('');
+      if (g === 'type') b += '<div class="pkt"><i></i><i></i><i></i></div>';
     }
-    var o = document.createElement('div'); o.className = 'hop';
-    o.innerHTML = '<div class="hp"><div class="hn">' + esc(f) + '\u2019s phone</div>' + b + '<button class="ho" type="button">Open chat</button></div>';
-    o.addEventListener('click', function (ev) { if (ev.target.classList.contains('ho')) { o.remove(); binTab = 0; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); } else if (!ev.target.closest('.hp')) o.remove(); ev.stopPropagation(); });
-    document.body.appendChild(o); return true;
+    /* Dec 28 (Ezekiel): the one standard peek phone (assets/ct-peek.js), 14px text, 44px buttons, X to close, labeled Sample */
+    function show() { window.ctPeek({ name: f, sub: 'Sample, nothing is sent', body: b, btn: 'Open chat', onBtn: function () { binTab = 0; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); } }); }
+    if (window.ctPeek) show(); else { var sp = document.createElement('script'); sp.src = '/assets/ct-peek.js?v=1'; sp.onload = show; document.head.appendChild(sp); }
+    return true;
   }
   function pickMove() {
     if (real() || !list) return null; var now = Date.now(), C = {}, by = {}, live = [], tgt = 0;
