@@ -265,7 +265,7 @@
     load();
     var all = list || [], live = all.filter(function (t) { return t.live && !(t._s && real()); });
     var smx = !real(); var lim = smx ? lim0 : 9999; var nL = all.filter(function (t) { return t.kind === 'lead' && t.live; }).length, nP = all.filter(function (t) { return t.kind === 'lead' && (smx ? !t.live : t.unread); }).length + (window.ctLiveTab && window.ctLiveTab.proCount ? window.ctLiveTab.proCount() : 0), nC = all.filter(function (t) { return t.kind === 'client' && (smx || t.unread); }).length;
-    var h = '<div class="msq"><input id="msq" type="search" placeholder="Search names and words" value="' + esc(q) + '" autocomplete="off"></div>';
+    var h = (window.ctBo9 ? window.ctBo9.attn() : '') + '<div class="msq"><input id="msq" type="search" placeholder="Search names and words" value="' + esc(q) + '" autocomplete="off"></div>';
     if (smx && filt === 'all' && !q) filt = 'people';
     if (smx) { nL = all.filter(isLiveNow).length; nP = all.filter(isPros).length; }
     h += '<div class="seg msf">' + (smx ? [['cc', 'Command' + (ccNeed() ? ' <em class="r gl">' + ccNeed() + '</em>' : '')], ['people', 'Prospects' + (nP ? ' <em class="r' + (Date.now() - pbAt < 2300 ? ' pb' : '') + '">' + nP + '</em>' : '')], ['live', 'Live' + (nL ? ' <em class="g">' + nL + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]] : [['all', 'All'], ['live', 'Live now' + (window.ctLiveTab && window.ctLiveTab.count() ? ' <em class="g">' + window.ctLiveTab.count() + '</em>' : '')], ['people', 'Prospects' + (nP ? ' <em class="r">' + nP + '</em>' : '')], ['clients', 'Clients' + (nC ? ' <em class="y">' + nC + '</em>' : '')]]).concat(dxSegs()).map(function (f) { return '<span class="' + (filt === f[0] ? 'on' : '') + '" data-msf="' + f[0] + '">' + f[1] + '</span>'; }).join('') + '</div>';
@@ -531,7 +531,7 @@
       if (who === 'n') return '<div class="mtn" id="mm' + mi + '"><span>&#128274; ' + esc(m[1]) + '</span><small>Only you and Sophia see this</small>' + (m[2] && m[2].art != null && A[m[2].art] ? '<button type="button" class="ctbec' + (estB === 'chat' ? ' pul' : '') + '" data-masel="' + m[2].art + '" style="display:inline-flex;align-items:center;gap:5px;margin-top:5px;border:0;background:none;padding:2px 0;color:#F5A524;font:700 12px Inter,sans-serif;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>Became an article</button>' : '') + '</div>';
       var cm = (window.ctCourse && String(m[1]).charAt(0) !== '[') ? window.ctCourse.match(m[1]) : [];
       if (cm.length) av = '<span class="mtac">' + av + window.ctCourse.btn(cm) + '</span>';
-      return '<div class="mtr ' + who + '" id="mm' + mi + '">' + av + '<div class="mtm ' + who + '"><p>' + txt + '</p></div></div>';
+      return '<div class="mtr ' + who + '" id="mm' + mi + '">' + av + '<div class="mtm ' + who + '"><p>' + txt + '</p>' + (who === 'c' && window.ctBo9 ? window.ctBo9.mark(m, mi) : '') + '</div></div>';
     }).join('') + '</div>';
     /* Dec 11 (founder rule): a claim folder is issued only when an appointment is set. Set appointment opens Bookings prefilled;
        saving it issues the binder and moves the person to Clients (ct-livetab.js window.ctApptMade). */
@@ -793,10 +793,26 @@
       var add = function () { th.msgs = th.msgs || []; th.msgs.push(['c', v]); th.last = 'You: ' + v; th.at = 'Now'; note = ''; refresh(); };
       if (!real() && th.sc) { inp.value = ''; bcast(th.id, [['c', v]], 'You: ' + v, null); return scrReply(th); }
       if (!real()) return add();
-      t.disabled = true;
-      raw('POST', '/api/app/messages/' + encodeURIComponent(th.id), { text: v }).then(function (j) { if (j.ok) return add(); t.disabled = false; note = j._s === 409 ? (th.name.split(' ')[0] + ' left the chat and has no claim folder yet' + (j.phone ? '. Call ' + j.phone + '.' : '.')) : j._s === 403 ? 'Answering from here isn\'t switched on for your account yet.' : 'Not sent. Check your connection and try again.'; refresh(); });
+      /* Dec 28: the message shows at once as Sending, then Sent, or "Message not sent. Tap to try again." and stays in the chat */
+      th.msgs = th.msgs || []; var sm = ['c', v, 'sending']; th.msgs.push(sm); th.last = 'You: ' + v; th.at = 'Now'; note = '';
+      postMsg(th, sm);
       return;
     }
+  }, true);
+  function postMsg(th, sm) {
+    sm[2] = 'sending'; refresh();
+    var fin = function (ok, why) { sm[2] = ok ? 'sent' : 'failed'; note = ok ? '' : (why || ''); refresh(); };
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return fin(false);
+    raw('POST', '/api/app/messages/' + encodeURIComponent(th.id), { text: sm[1] }).then(function (j) {
+      if (j.ok) return fin(true);
+      fin(false, j._s === 409 ? (th.name.split(' ')[0] + ' left the chat and has no claim folder yet' + (j.phone ? '. Call ' + j.phone + '.' : '.')) : j._s === 403 ? 'Answering from here isn\'t switched on for your account yet.' : '');
+    }, function () { fin(false); });
+  }
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest && e.target.closest('[data-bo9retry]'); if (!r) return;
+    e.preventDefault(); e.stopPropagation();
+    var th = curT(), sm = th && th.msgs && th.msgs[+r.getAttribute('data-bo9retry')];
+    if (sm && sm[2] === 'failed') postMsg(th, sm);
   }, true);
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 'hmq') { q = e.target.value; paintHome(); return; } if (e.target && e.target.id === 'msq') { q = e.target.value; var el = document.getElementById('tnpv'), pos = e.target.selectionStart; if (el && C.cur() === 'messages') { el.innerHTML = view(); var n = document.getElementById('msq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } } });
   var ay = null;
