@@ -927,7 +927,7 @@
       if (g === 'type') b += '<div class="pkt"><i></i><i></i><i></i></div>';
     }
     /* Dec 28 (Ezekiel): the one standard peek phone (assets/ct-peek.js), 14px text, 44px buttons, X to close, labeled Sample */
-    function show() { window.ctPeek({ name: f, sub: 'Sample, nothing is sent', body: b, btn: 'Open chat', onBtn: function () { binTab = 0; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); } }); }
+    function show() { window.ctPeek({ name: String(t.name), role: (t.kind === 'contractor' ? 'Contractor' : 'Homeowner'), sub: 'Sample, nothing is sent', body: b, btn: 'Open chat', onBtn: function () { binTab = 0; open = id; bOpen = false; aOpen = 0; aRead = -1; pendVN = null; C.go('thread'); } }); }
     if (window.ctPeek) show(); else { var sp = document.createElement('script'); sp.src = '/assets/ct-peek.js?v=1'; sp.onload = show; document.head.appendChild(sp); }
     return true;
   }
