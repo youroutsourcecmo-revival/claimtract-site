@@ -87,7 +87,7 @@ function open(L){var d=T[L];if(!d)return;css();close();
   g.addEventListener('click',function(e){e.stopPropagation()});
  })();
  x.addEventListener('click',function(e){e.stopPropagation();close()});
- if(!pz)go();else if(d[2])show(false);
+ if(!pz)go();else if(d[2]){if(sndOn()){show(true);go()}else show(false)}
  pb.hidden=pb.hidden}
 /* Compose toast (Ezekiel, Dec 24): Esther asks, you type right on the toast, Send. o={title,prompt,face,speaker,who,placeholder,send:function(text,name)->Promise} */
 function compose(o){T._C=[o.title||'Message',o.prompt||'',null,0,[],o.face||'/assets/esther-face.png',o.speaker||'Esther'];open('_C');if(!cur)return;
