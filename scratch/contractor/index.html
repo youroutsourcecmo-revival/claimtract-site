@@ -135,7 +135,7 @@ function nar(){document.documentElement.classList.toggle('nar',!wide())}nar();
 var EMB=/[?&]embed=1/.test(location.search);
 var loaded={};function loadP(p){if(loaded[p])return;loaded[p]=1;var f=$('if-'+p);f.src=f.getAttribute('data-src')+(EMB?'?embed=1':'')}
 /* Dec 28 (founder: make this section efficient for a phone): on a phone only the phone on screen loads, and the walk-through is six short steps, not nineteen (the full nineteen stay on a laptop). */
-var ORD=[0,1,2,8,10,12],SHORT={0:'You offer your client up to three roofers. Your client picks.',1:'Your client picks one. Only that roofer gets your client’s number and address.',2:'The roofer gets a text from your business number. No app, no sign-in.',8:'Photos and estimates go straight into the claim folder, not a text thread.',10:'Everything comes to you first. You decide what your client sees.',12:'Every piece files itself by claim, ready for your website’s claim story.'};
+var ORD=[0,1,2,8,10,12],SHORT={0:'You offer three roofers.',1:'Your client picks one.',2:'The roofer gets your text. No app.',8:'Photos and estimates land in the claim folder.',10:'You decide what your client sees.',12:'It all files itself to the claim story.'};
 function short(){return !wide()}
 function LAST(){return short()?ORD[ORD.length-1]:T.length-1}
 function af(j){if(!short())return j+1;for(var i=0;i<ORD.length;i++)if(ORD[i]>j)return ORD[i];return j}
