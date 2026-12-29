@@ -151,7 +151,7 @@ input[type=text],input[type=tel],select{width:100%;min-height:44px;border:1px so
 </section>
 
 </div>
-<aside class="rail"><div class="phone"><iframe id="ph1" title="ContractorMate app sample" src="/scratch/contractor/marcus.html?embed=1" loading="lazy"></iframe></div></aside>
+<aside class="rail"><div class="phone"><iframe id="ph1" title="ContractorMate app sample" src="/scratch/contractor/?embed=1&navy=1" loading="lazy"></iframe></div></aside>
 </div>
 
 <div class="bar"><button class="btn g" type="button" data-open>See the live app</button><a class="btn a" href="#try">Try it for $1</a></div>
@@ -160,7 +160,7 @@ input[type=text],input[type=tel],select{width:100%;min-height:44px;border:1px so
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},ov=$('ov'),f=ov.querySelector('iframe');
-function open(){f.src='/scratch/contractor/marcus.html?embed=1';ov.classList.add('on')}
+function open(){f.src='/scratch/contractor/?embed=1&navy=1';ov.classList.add('on')}
 function close(){ov.classList.remove('on');f.removeAttribute('src')}
 document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=open});
 $('cl').onclick=close;
