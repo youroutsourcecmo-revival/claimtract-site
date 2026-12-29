@@ -76,7 +76,8 @@ ul.no li{margin-top:8px}
 .g .miss{background:#FFF4E0;border:1px dashed #E08A1E;border-radius:10px;padding:10px;font-size:14px;color:#7a4a05;text-align:center}
 .sticky-note{font-size:13px;color:var(--mut);margin-top:10px}
 @media(max-width:900px){
- .rail{display:flex;position:sticky;top:0;z-index:30;height:50svh;padding:8px 0;background:linear-gradient(180deg,var(--bg) 70%,transparent)}
+ .wrap{display:flex;flex-direction:column}
+ .rail{order:-1;display:flex;position:sticky;top:0;z-index:30;height:50svh;padding:8px 0;background:linear-gradient(180deg,var(--bg) 70%,transparent)}
  .phone{width:min(86vw,330px);height:calc(50svh - 16px)}
  section.s{min-height:62svh;padding:28px 0 90px}
  h1{font-size:34px}
