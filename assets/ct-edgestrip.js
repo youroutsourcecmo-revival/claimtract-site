@@ -33,13 +33,22 @@ function build(){var Q=window.ctQT||[];
   '<button type="button" class="sw" data-qs="side" aria-label="Move this strip to the other side" title="Other side">'+ICON(SWAP)+'</button></div>'}
 function open(){if(!on())return;build();st.classList.add('on');flag()}
 function close(){st.classList.remove('on');flag()}
+/* CT-CSCAN 20261229 begin: what the Contractor code button encodes. Signed in: this adjuster's own contractor address (GET /api/app/contractor-scan.json), so a scan lands a
+   contractor on his join page. Sample, signed out, or no code to give (not Pro, no name yet, no connection): the address the button already used. Sends nothing. */
+var kN=0;
+function kOwn(plain,draw){var n=++kN,s=null;try{s=window.__ct.state()}catch(e){}
+ if(!s||!s.R||!s.ME){draw(plain);return}
+ window.__ct.apiRaw('GET','/api/app/contractor-scan.json').then(function(j){if(n===kN)draw(j&&j.ok&&j.url?j.url:plain)}).catch(function(){if(n===kN)draw(plain)})}
+/* CT-CSCAN end */
 function showCode(kind){close();var T=kind==='trade';
  var u='';try{u=(typeof qmBase==='function'?qmBase():'https://claimtract.app/cedric-moore/').split('?')[0]}catch(e){u='https://claimtract.app/cedric-moore/'}
  var video=true;try{if(window.ctIntroOk&&!window.ctIntroOk())video=false}catch(e){}
  if(video)u+=T?'?watch=video&s=trade':'?watch=video&s=shield';
  var el=document.getElementById('ctqfq');
- try{var q=qrcode(0,'H');q.addData(u);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})+'<i class="fc"></i>'}catch(e){el.innerHTML='<div style="color:#333;font:700 14px Inter;padding:30% 8%">The code could not be drawn. Reload and try again.</div>'}
+ var draw=function(u){try{var q=qrcode(0,'H');q.addData(u);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})+'<i class="fc"></i>'}catch(e){el.innerHTML='<div style="color:#333;font:700 14px Inter;padding:30% 8%">The code could not be drawn. Reload and try again.</div>'}window.ctOwnFace&&window.ctOwnFace(el)};
+ kN++;if(T){el.innerHTML='';kOwn(u,draw)}else draw(u);
  var n='';try{var nb=document.querySelector('#qm .qmc>b');n=nb?nb.textContent:''}catch(e){}
+ try{var s0=window.__ct.state();if(s0&&s0.R&&s0.ME)n=window.__ct.fullName()||n}catch(e){}
  document.getElementById('ctqfn').textContent=(T?'Contractor code':n);var sm=fs.querySelector('small');if(sm)sm.textContent=T?'A contractor points a camera at it, and sees you':'Point your camera at the code';fs.classList.add('on');flag();if(!T)setTimeout(function(){try{if(fs.classList.contains('on')&&window.ctFoundToast)window.ctFoundToast.open('QR')}catch(e){}},500)}
 st.addEventListener('click',function(e){var b=e.target.closest('[data-qs]');
  if(b){e.stopPropagation();if(b.dataset.qs==='scan')showCode();else if(b.dataset.qs==='trade')showCode('trade');else if(b.dataset.qs==='meet'){close();if(window.ctMeet)window.ctMeet.open()}else{SIDE=SIDE==='r'?'l':'r';try{localStorage.setItem('ct_qs_side',SIDE)}catch(x){}tab.className=(tab.className.indexOf('on')>-1?'on ':'')+SIDE;build()}return}
