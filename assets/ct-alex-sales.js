@@ -4,7 +4,6 @@
 (function(){
 "use strict";
 var API="https://claimtract.com/api/v1/public/alex/message";
-var CALL_TEL="+19123359729";
 
 /* ---------- session + known lead ---------- */
 function sid(){
@@ -77,7 +76,6 @@ html.rail-on #alx-tab,html.ct-story-on #alx-tab,html.look-on #alx-tab,html.sheet
 .alx-dots i{width:6px;height:6px;border-radius:50%;background:#93A1B5;animation:alxb 1.1s infinite ease-in-out}\
 .alx-dots i:nth-child(2){animation-delay:.15s}.alx-dots i:nth-child(3){animation-delay:.3s}\
 @keyframes alxb{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}\
-#alx-call{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:2px 0 0 29px;padding:8px 14px;border-radius:999px;background:#F5A524;color:#111;font:800 13.5px/1 Inter,sans-serif;text-decoration:none}\
 #alx-ft{display:flex;align-items:flex-end;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,.1);background:#0E1726}\
 #alx-in{flex:1 1 auto;resize:none;max-height:90px;min-height:38px;padding:9px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:#16233A;color:#fff;font:400 14.5px/1.3 Inter,sans-serif;outline:none}\
 #alx-in::placeholder{color:#6B7688}\
@@ -116,13 +114,6 @@ function bubble(role,text){
  var d=document.createElement("div");d.className="alx-m "+(role==="user"?"u":"a");d.textContent=text;
  row.appendChild(ava);row.appendChild(d);
  log.appendChild(row);log.scrollTop=log.scrollHeight;lastRole=role;return d;
-}
-function callBubble(){
- var row=document.createElement("div");row.className="alx-row a";
- var ava=document.createElement("div");ava.className="ava";
- var a=document.createElement("a");a.id="alx-call";a.href="tel:"+CALL_TEL;
- a.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1L6.6 10.8z"/></svg>Call Ezekiel now';
- row.appendChild(ava);row.appendChild(a);log.appendChild(row);log.scrollTop=log.scrollHeight;lastRole="alex";
 }
 var dotsEl=null;
 function dotsOn(){
@@ -182,7 +173,7 @@ function ask(msg,extra){
   .then(function(d){
    dotsOff();busy=false;send.disabled=false;
    bubble("alex",(d&&d.reply)||"Sorry — something glitched on my end. Try that again in a moment, or email ezekiel@claimtract.app.");
-   if(d&&d.escalate)callBubble();
+   
   })
   .catch(function(){
    dotsOff();busy=false;send.disabled=false;
