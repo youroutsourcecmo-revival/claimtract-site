@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- MOCK-UP (Dec 30, 2026): ClaimTract sales page in the one-phone style, adapted from the contractormate draft. Phone = the real adjuster sample app. Nothing here is live. Phone slot runs the existing contractor sample code; Ezekiel designs the real app screens later. Billing is off: the $1 step saves and sends nothing. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ClaimTract one-phone mock-up (draft)</title>
+<style>
+:root{--t:#2DD4BF;--bg:#0A1F1E;--bg2:#0E2B29;--a:#F5A524;--ink:#F3EFE6;--mut:#A9BFBB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(1200px 700px at 85% -10%,rgba(45,212,191,.16),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(245,165,36,.10),transparent 60%),linear-gradient(180deg,var(--bg) 0,var(--bg2) 50%,var(--bg) 100%);background-attachment:fixed;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;max-width:1200px;margin:0 auto;padding:0 28px}
+.col{min-width:0}
+.rail{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center}
+.phone{width:340px;height:calc(min(100svh - 40px,700px));max-height:700px;background:#050B0B;border-radius:40px;padding:10px;position:relative;box-shadow:0 0 0 1px rgba(45,212,191,.35),0 0 90px rgba(45,212,191,.28),0 30px 80px rgba(0,0,0,.6)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:30px;background:#000;display:block}
+section.s{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:64px 0}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.eye{font:800 14px/1 Inter,sans-serif;color:var(--a);margin-bottom:18px}
+h1{font-size:clamp(44px,7vw,78px);line-height:.98;letter-spacing:-.03em;color:#fff;font-weight:900}
+h1 em{font-style:normal;color:var(--a)}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;color:#fff;font-weight:850}
+h2.cl{margin-top:30px;color:var(--a)}
+p{margin-top:16px;max-width:32em;color:var(--ink)}
+p.q{color:var(--mut);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{background:rgba(255,255,255,.07);border:1px solid rgba(45,212,191,.4);border-radius:999px;padding:11px 16px;font-size:16px;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:14px;font:800 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.a{background:var(--a);color:#1B1203;box-shadow:0 8px 30px rgba(245,165,36,.4)}
+.btn.g{background:transparent;color:#fff;border:2px solid var(--t)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.small{font-size:15px;color:var(--mut);margin-top:12px}
+.steps{list-style:none;margin-top:22px;display:grid;gap:12px;max-width:34em}
+.steps li{background:rgba(255,255,255,.06);border:1px solid rgba(45,212,191,.28);border-radius:14px;padding:14px 16px}
+.steps b{color:var(--a)}
+.tag{display:inline-block;font:800 13px/1 Inter,sans-serif;padding:6px 9px;border-radius:7px;background:var(--a);color:#1B1203;margin-left:10px;vertical-align:middle;}
+.founder{display:flex;gap:16px;align-items:center;margin-top:18px}
+.founder img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--a)}
+ul.no{margin-top:16px;padding-left:22px}
+ul.no li{margin-top:8px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(245,165,36,.5);border-radius:20px;padding:24px;max-width:30em;margin-top:22px;box-shadow:0 0 60px rgba(245,165,36,.12)}
+.card .big{font:900 28px/1 Inter,sans-serif;color:#fff}
+.bar{display:none}
+#ov{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column}
+#ov.on{display:flex}
+#ov header{flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#050B0B;color:#fff;font-size:15px}
+#ov header button{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--a);color:#1B1203;font:800 16px Inter,sans-serif}
+#ov iframe{flex:1;border:0;width:100%}
+@media(max-width:900px){
+ .wrap{display:block;padding:0 20px}
+ .rail{display:none}
+ .bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px;background:rgba(10,31,30,.96);border-top:1px solid rgba(45,212,191,.3)}
+ .bar .btn{flex:1;min-height:52px;padding:0 10px;font-size:16px}
+ section.s{padding:56px 0 100px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="col">
+
+<section class="s" id="s1">
+ <div class="eye">For public adjusters</div>
+ <h1>Homeowners Google their pain. <em>They find everybody but you.</em></h1>
+ <p>ClaimTract makes you the one they find. It works from the claims you already handle. You approve everything.</p>
+ <div class="row"><a class="btn a" href="#try">Try it for $1</a><button class="btn g" type="button" data-open>See the live app</button></div>
+ <p class="small">Then your own marketing department, in your pocket.</p>
+ <h2 class="cl">What if the claims you already work built your own front door?</h2>
+</section>
+
+<section class="s" id="s2">
+ <h2>Homeowners don't search "public adjuster." They search their problem.</h2>
+ <div class="chips"><span>water stain on my ceiling</span><span>why was my claim denied</span><span>roof leaks after the adjuster left</span></div>
+ <p>Who shows up when they type it? Not the person who could actually help.</p>
+ <h2 class="cl">Who answers first when a ceiling stains?</h2>
+</section>
+
+<section class="s" id="s3">
+ <h2>Your claim becomes the article. You tap.</h2>
+ <ul class="steps">
+  <li><b>You work the claim.</b> Add what you found. Names stay out.</li>
+  <li><b>ClaimTract writes.</b> A page for homeowners with that exact problem, in your name.</li>
+  <li><b>You approve.</b> Nothing is published until you do.</li>
+ </ul>
+ <p class="q">Could you put your name and license on that page?</p>
+ <h2 class="cl">Nothing goes out until you tap.</h2>
+</section>
+
+<section class="s" id="s4">
+ <h2>Out in the field, a door ticket does the knocking.</h2>
+ <p>A ticket with a code and a short video. A homeowner scans it and raises a hand. You see who, and when.</p>
+ <p class="q">How many doors did you pass this month with nothing left behind?</p>
+ <h2 class="cl">Leave something worth scanning.</h2>
+</section>
+
+<section class="s" id="s5">
+ <h2>Esther answers. Your back office shows you who raised a hand.</h2>
+ <p>Esther, your chief of staff, answers homeowners and keeps the people in order. You see visitors, people, clients and claim folders in one place.</p>
+ <p class="q">What would you do with an evening you didn't spend chasing?</p>
+ <h2 class="cl">Hands raised, in one place.</h2>
+</section>
+
+<section class="s" id="s6">
+ <h2>Built by someone who stood where you stand.</h2>
+ <div class="founder"><img src="/assets/ezekiel-sample-head.jpg" alt="Ezekiel Guichard"><p style="margin:0">Ezekiel Guichard. Seventeen years a Florida public adjuster who no longer practices. Author of two books on getting found.</p></div>
+ <ul class="no"><li>No lead selling.</li><li>No promised rank or income.</li><li>You stay the adjuster. ClaimTract stops at scan and contact.</li></ul>
+ <p class="q">Which would you rather rent: leads, or your own front door?</p>
+ <h2 class="cl">Your name. Your front door.</h2>
+</section>
+
+<section class="s" id="try">
+ <div id="offer">
+  <h2>Try it for $1.</h2>
+  <div class="card"><div class="big">$1 <span style="font-size:16px;font-weight:600">for 14 days</span></div>
+   <p style="margin-top:10px">Then the founder price for the first 40 seats. It goes up after.</p>
+   <p class="small">Cancel steps are shown before you confirm.</p>
+   <div class="row"><button class="btn a" type="button" id="go">Try it for $1</button></div></div>
+ </div>
+ <div id="done" hidden>
+  <h2>Mock-up only.</h2>
+  <div class="card"><p style="margin:0">This is a design mock-up. Nothing here collects or sends anything.</p>
+  <div class="row"><button class="btn g" type="button" data-back>Back to the page</button></div></div>
+ </div>
+</section>
+
+</div>
+<aside class="rail"><div class="phone"><iframe id="ph1" title="ClaimTract app sample" src="/free/app/?demo=1&tap=1" loading="lazy"></iframe></div></aside>
+</div>
+
+<div class="bar"><button class="btn g" type="button" data-open>See the live app</button><a class="btn a" href="#try">Try it for $1</a></div>
+<div id="ov"><header><span>Sample app</span><button type="button" id="cl">Back to the page</button></header><iframe title="ClaimTract app sample"></iframe></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},ov=$('ov'),f=ov.querySelector('iframe');
+function open(){f.src='/free/app/?demo=1&tap=1';ov.classList.add('on')}
+function close(){ov.classList.remove('on');f.removeAttribute('src')}
+document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=open});
+$('cl').onclick=close;
+function show(id){['offer','done'].forEach(function(x){$(x).hidden=x!==id})}
+$('go').onclick=function(){show('done')};
+document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(){show('offer')}});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.15});document.querySelectorAll('section.s>*').forEach(function(n){n.classList.add('rv');io.observe(n)});
+})();
+</script>
+</body>
+</html>
