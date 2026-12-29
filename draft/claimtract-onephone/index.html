@@ -179,8 +179,9 @@ setTimeout(function(){for(var k=3;k<13;k++)(function(k){setTimeout(function(){lo
 var curStep=0,ph=$('ph'),arw=$('arw'),hit=$('hit'),tEl=null;
 function stepTo(n,tries){var f=sc[8];try{var d=f.contentDocument,nx=d.getElementById('nx'),bk=d.getElementById('bk');if(!nx||!bk)throw 0;while(curStep<n){nx.click();curStep++}while(curStep>n){bk.click();curStep--}}catch(e){if((tries||0)<12)setTimeout(function(){stepTo(n,(tries||0)+1)},700)}}
 function vis(e){var r=e.getBoundingClientRect();return r.width>8&&r.height>8}
+var started=0;addEventListener('message',function(e){if(e.data&&e.data.ct==='started')started=1});
 function arrow(){var s=secs[curSec],sel=s.getAttribute('data-tap'),free=s.getAttribute('data-free');ph.classList.toggle('free',!!free);var f=sc[cur];
- if(!sel||free||!f||f.tagName!=='IFRAME'){arw.hidden=true;tEl=null;return}
+ if(!f||f.tagName!=='IFRAME'){arw.hidden=true;tEl=null;return}var tg=null;try{tg=f.contentDocument.getElementById('tapgo')}catch(e){}if(tg){if(started){try{f.contentWindow.postMessage({ct:'start'},'*')}catch(e){}}else{sel='#tapgo span';free=0}}if(!sel||free){arw.hidden=true;tEl=null;return}
  try{var d=f.contentDocument,el=sel==='first'?[].slice.call(d.querySelectorAll('button,a.btn,[role=button]')).filter(vis)[0]:d.querySelector(sel);
   if(!el){arw.hidden=true;return}tEl=el;var r=el.getBoundingClientRect(),H=f.clientHeight;if(r.bottom<0||r.top>H){arw.hidden=true;return}
   var x=f.offsetLeft+r.left,y=f.offsetTop+r.top;hit.style.cssText='left:'+x+'px;top:'+y+'px;width:'+r.width+'px;height:'+r.height+'px';
