@@ -1797,8 +1797,8 @@ function personalize(w){var P=PERSON;if(!P||P.code||!w||w.__v9p===P.full)return;
  function sw(root){if(!root)return;var tw=w.document.createTreeWalker(root,4,null),n,ns=[];while((n=tw.nextNode()))ns.push(n);
   ns.forEach(function(n){var v=n.nodeValue,o=v;if(v==="CM"){n.nodeValue=ini;return}if(!/Cedric|W123456|cedric|Orlando/.test(v))return;M.forEach(function(m){if(v.indexOf(m[0])>-1)v=v.split(m[0]).join(m[1])});if(v!==o)n.nodeValue=v});
   var q=root.querySelectorAll?root:w.document;
-  [].forEach.call(q.querySelectorAll('img[src*="cedric-headshot"]'),function(e){e.style.visibility="hidden"});
-  [].forEach.call(q.querySelectorAll('[style*="cedric-headshot"]'),function(e){e.style.backgroundImage="none";e.style.backgroundColor="#E9A53F"});
+  [].forEach.call(q.querySelectorAll('img[src*="cedric-headshot"],img[src*="ezekiel-sample-head"]:not(.ctfz-f)'),function(e){e.style.visibility="hidden"});
+  [].forEach.call(q.querySelectorAll('[style*="cedric-headshot"],[style*="ezekiel-sample-head"]:not(.ctfz-f)'),function(e){e.style.backgroundImage="none";e.style.backgroundColor="#E9A53F"});
   [].forEach.call(q.querySelectorAll("input[value*='Cedric']"),function(e){e.value=e.value.split("Cedric Moore").join(P.full).split("Cedric").join(P.fn)});
   [].forEach.call(q.querySelectorAll('iframe[src^="/cedric-moore/"]'),function(f){if(f.dataset.v9)return;f.dataset.v9=1;var p=new URLSearchParams({app:"1",fn:P.fn,ln:P.ln,lic:P.lic||"",city:P.city||"",st:P.st||"FL"});f.src="/cedric-moore/?"+p.toString()})}
  sw(w.document.body);new w.MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)sw(n);else if(n.nodeType===3&&n.parentNode)sw(n.parentNode)})})}).observe(w.document.body,{childList:true,subtree:true})}
@@ -2102,7 +2102,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)stop(
 .dq.dk{width:256px;max-width:86%;padding:0;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#1c1e21;text-align:left}
 .dq.dk .dqs{display:none}.dq.dk>small{display:none}
 .dqx b,.dqx p,.dqx small,.dqx em,.dqx span{display:block;margin:0;font-style:normal}
-.dqh{display:flex;align-items:center;gap:8px;padding:9px 10px 6px}.dqh .av{flex:none;width:30px;height:30px;border-radius:50%;background:#2a4a7a url(/assets/cedric-headshot.jpg) center/cover;box-shadow:0 0 0 2px #fff}
+.dqh{display:flex;align-items:center;gap:8px;padding:9px 10px 6px}.dqh .av{flex:none;width:30px;height:30px;border-radius:50%;background:#2a4a7a url(/assets/ezekiel-sample-head.jpg) center/cover;box-shadow:0 0 0 2px #fff}
 .dqh>div{min-width:0;flex:1}.dqh b{font-weight:800;font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dqh small{font:500 10.5px/1.2 Inter,system-ui,sans-serif;color:#65676b}
 .dqh .lg{flex:none;width:20px;height:20px;border-radius:5px;display:grid;place-items:center;color:#fff;font:900 13px/1 Inter,system-ui,sans-serif}
 .dqx .tx{padding:0 10px 8px;font:500 12.5px/1.35 Inter,system-ui,sans-serif;color:#1c1e21}

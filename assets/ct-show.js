@@ -84,7 +84,7 @@ var CSS=`
 .s1-pg{position:absolute;inset:0;padding:68px 14px 16px;background:#fff;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
 .s1-pg.in{transform:none}.s1-pg.out{transform:translateY(-12%) scale(.94);opacity:.0;transition:transform .38s,opacity .38s}
 .s1-pg h4{margin:6px 0 8px;font:800 15px/1.2 Inter,sans-serif}.s1-pg .bar{height:7px;border-radius:4px;background:#E7E7E2;margin:6px 0}.s1-pg .bar.s{width:62%}.s1-pg .hd{height:70px;border-radius:12px;background:linear-gradient(135deg,#2b3340,#121418);margin-bottom:8px}
-.s1-pg .who{display:flex;align-items:center;gap:8px}.s1-pg .who i{width:34px;height:34px;border-radius:50%;background:url(/assets/cedric-headshot.jpg) center 20%/cover;border:2px solid #F5A524}
+.s1-pg .who{display:flex;align-items:center;gap:8px}.s1-pg .who i{width:34px;height:34px;border-radius:50%;background:url(/assets/ezekiel-sample-head.jpg) center 20%/cover;border:2px solid #F5A524}
 .s1-pg .lic{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:7px 10px;border-radius:10px;background:#E8F7EF;color:#0E7A4F;font:800 12px Inter,sans-serif}
 .s1-ct{position:absolute;right:10px;top:40px;z-index:5;background:#F5A524;color:#111;border-radius:999px;padding:4px 9px;font:800 11px 'JetBrains Mono',ui-monospace,monospace}
 .s1-sp{position:absolute;inset:0;display:flex;gap:14px;justify-content:center;align-items:center;padding:12px;opacity:0;transition:opacity .6s}
@@ -100,7 +100,7 @@ var CSS=`
 .s1-sp .r i{flex:none;width:20px;height:20px;border-radius:50%;background:#E8EAED;color:#5F6368;display:flex;align-items:center;justify-content:center;font:700 11px Arial;font-style:normal}.s1-sp .r i.fb{background:#0866FF;color:#fff}
 .s1-sp .r span{min-width:0;display:block}.s1-sp .r b{display:block;font:400 11px/1.25 Arial;color:#1A0DAB}.s1-sp .r small{display:block;font:400 9.5px/1.3 Arial;color:#5F6368}
 .s1-sp .hd{text-align:center;padding-bottom:8px;border-bottom:1px solid #EEE}
-.s1-sp .hd .av{display:block;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:url(/assets/cedric-headshot.jpg) center 20%/cover;border:2px solid #F5A524}
+.s1-sp .hd .av{display:block;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:url(/assets/ezekiel-sample-head.jpg) center 20%/cover;border:2px solid #F5A524}
 .s1-sp .hd b{display:block;font:800 13px/1.2 Inter,sans-serif}.s1-sp .hd small{display:block;font:500 10px/1.3 Inter,sans-serif;color:#5F6368}
 .s1-sp .lc{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:999px;background:#E8F7EF;color:#0E7A4F;font:800 9px Inter,sans-serif}
 .s1-sp .cl{margin:8px 0 6px;padding:7px;border-radius:999px;background:#F5A524;color:#111;text-align:center;font:800 11px Inter,sans-serif}
@@ -144,7 +144,7 @@ var CSS=`
 .tap{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(245,165,36,.45);transform:scale(0);pointer-events:none}.tap.go{animation:tap .7s ease-out forwards}
 @keyframes tap{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .ring{position:absolute;inset:0;background:#0E1014;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;transition:opacity .4s;font:700 14px Inter,sans-serif}
-.ring.in{opacity:1}.ring .av{width:84px;height:84px;border-radius:50%;background:url(/assets/cedric-headshot.jpg) center 20%/cover;border:3px solid #F5A524}
+.ring.in{opacity:1}.ring .av{width:84px;height:84px;border-radius:50%;background:url(/assets/ezekiel-sample-head.jpg) center 20%/cover;border:3px solid #F5A524}
 .ring .ph{width:54px;height:54px;border-radius:50%;background:#22C55E;display:flex;align-items:center;justify-content:center;font-size:24px;animation:shake .5s ease-in-out infinite;margin-top:14px}
 .ring small{color:#9AA0A8;font-weight:600}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}

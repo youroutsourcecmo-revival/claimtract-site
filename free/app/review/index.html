@@ -66,7 +66,7 @@ var mn=$('mn'),editing=false,fr=null,lastKey='';
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function say(t){var s=$('tst');s.textContent=t;s.hidden=false;clearTimeout(say._t);say._t=setTimeout(function(){s.hidden=true},4200)}
 function nm(){var p=A.prof(),q=new URLSearchParams(p.q||'');return ((q.get('fn')||'Sample')+' '+(q.get('ln')||'Adjuster')).trim()}
-function face(){var p=A.prof(),q=new URLSearchParams(p.q||'');return q.get('hd')||'/assets/sample-adjuster-headshot.jpg'}
+function face(){var p=A.prof(),q=new URLSearchParams(p.q||'');return q.get('hd')||'/assets/ezekiel-sample-head.jpg'}
 function city(){var q=new URLSearchParams(A.prof().q||'');return (q.get('city')||'Jacksonville')+', '+(q.get('st')||'FL')}
 function bar(a){
  document.title=a.t+' · Back office';$('tt').textContent=a.t;
