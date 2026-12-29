@@ -153,7 +153,7 @@ function open(){f.src='/scratch/contractor/?embed=1&navy=1';ov.classList.add('on
 function close(){ov.classList.remove('on');f.removeAttribute('src')}
 document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=open});
 $('cl').onclick=close;
-function show(id){['offer','form','done'].forEach(function(x){$(x).hidden=x!==id})}
+function show(id){['offer','done'].forEach(function(x){$(x).hidden=x!==id})}
 $('go').onclick=function(){show('done')};
 document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(){show('offer')}});
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.15});document.querySelectorAll('section.s>*').forEach(function(n){n.classList.add('rv');io.observe(n)});
