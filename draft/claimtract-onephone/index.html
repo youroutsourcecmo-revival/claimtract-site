@@ -53,8 +53,9 @@ ul.no li{margin-top:8px}
 @media(max-width:900px){
  .wrap{display:block;padding:0 20px}
  .rail{display:none}
- .bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px;background:rgba(10,31,30,.96);border-top:1px solid rgba(45,212,191,.3)}
- .bar .btn{flex:1;min-height:52px;padding:0 10px;font-size:16px}
+ .bar{display:flex;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;transform:translateX(-50%);transition:opacity .25s ease,transform .25s ease}
+ .bar.hide{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+ .bar .btn{min-height:44px;padding:0 20px;font-size:15px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12)}
  section.s{padding:56px 0 100px}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
@@ -185,7 +186,7 @@ function prog(){var n=+secs[curSec].getAttribute('data-sc'),a=curSec,b=curSec;wh
 function apply(){var e=sc[cur];if(!e||ph.classList.contains('free'))return;try{if(e.tagName==='IFRAME'){var d=e.contentWindow.document.scrollingElement;e.contentWindow.scrollTo(0,(d.scrollHeight-e.clientHeight)*curY)}else{e.scrollTop=(e.scrollHeight-e.clientHeight)*curY}}catch(x){}}
 function tick(){raf=0;tgt=prog();curY+=(tgt-curY)*.18;if(Math.abs(tgt-curY)>.002){raf=requestAnimationFrame(tick)}else curY=tgt;apply()}
 function go(){pick();if(!raf)raf=requestAnimationFrame(tick)}
-addEventListener('scroll',go,{passive:true});addEventListener('resize',go);pick();typeIn(sc[0]);
+addEventListener('scroll',go,{passive:true});var bar=document.querySelector('.bar'),bt=0;addEventListener('scroll',function(){if(bar)bar.classList.add('hide');clearTimeout(bt);bt=setTimeout(function(){if(bar)bar.classList.remove('hide')},700)},{passive:true});addEventListener('resize',go);pick();typeIn(sc[0]);
 setTimeout(function(){for(var k=3;k<13;k++)(function(k){setTimeout(function(){load(k)},(k-3)*900)})(k)},2500);
 var curStep=0,ph=$('ph'),arw=$('arw'),hit=$('hit'),tEl=null;
 function stepTo(n,tries){var f=sc[8];try{var d=f.contentDocument,nx=d.getElementById('nx'),bk=d.getElementById('bk');if(!nx||!bk)throw 0;while(curStep<n){nx.click();curStep++}while(curStep>n){bk.click();curStep--}}catch(e){if((tries||0)<12)setTimeout(function(){stepTo(n,(tries||0)+1)},700)}}
