@@ -6,6 +6,14 @@ function mark(){[].forEach.call(document.querySelectorAll('[data-door]'),functio
  var n=0;[].forEach.call(document.querySelectorAll('.tile'),function(a){if(seen.indexOf(a.getAttribute('data-door'))>=0)n++});
  [].forEach.call(document.querySelectorAll('[data-count]'),function(c){c.textContent=n+' of '+c.getAttribute('data-count')+' doors opened'})}
 mark();
+/* tile screens: the real sample page, shrunk to the card's width */
+function fit(){[].forEach.call(document.querySelectorAll('.home .tile iframe'),function(f){f.style.transform='scale('+(f.parentNode.clientWidth/390)+')'})}
+/* the tile screens start past the app's opening logo */
+if(document.body.classList.contains('home'))try{localStorage.setItem('ct_spl_done',String(Date.now()));sessionStorage.setItem('ct_sx_once','1')}catch(e){}
+else try{sessionStorage.removeItem('ct_sx_once')}catch(e){} /* door demos still play the welcome */
+/* and never show the logo or welcome video over a tile screen */
+[].forEach.call(document.querySelectorAll('.home .tile iframe'),function(f){f.addEventListener('load',function(){try{var d=f.contentDocument,st=d.createElement('style');st.textContent='#spl,#sgx,#tapgo{display:none!important}';d.head.appendChild(st)}catch(e){}})});
+fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
 [].forEach.call(document.querySelectorAll('.tile,.rv'),function(el){io?io.observe(el):el.classList.add('in')});
 var lz='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var f=e.target;if(!f.src)f.src=f.getAttribute('data-src');lz.unobserve(f)}})},{rootMargin:'400px'}):null;
