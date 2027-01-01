@@ -90,5 +90,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px;padding:0 10px}
 }
 @media(prefers-reduced-motion:reduce){.tile,.rv{opacity:1!important;transform:none!important;transition:none!important}.orb{animation:none}}
 .tile:last-child:nth-child(odd){grid-column:1/-1;min-height:170px}
-.tile small{padding:0 58px;text-align:center;min-height:32px;display:flex;align-items:center;justify-content:center;line-height:1.15}
-.tile .seen{top:8px;right:8px;padding:1px 8px}
+.tile small{padding:0 28px;text-align:center;min-height:32px;display:flex;align-items:center;justify-content:center;line-height:1.15}
+.tile .seen{top:8px;right:8px;padding:0;font-size:0;width:26px;height:26px;display:none;place-items:center}
+.tile.is-seen .seen{display:grid}
+.tile .seen::before{content:"\2713";font-size:15px;line-height:1}
