@@ -14,8 +14,7 @@ function put(ev,f){if(owner())return;var o={ev:ev,page:P,ts:Date.now()};if(FR)o.
 function flush(end){if(!q.length)return;var body=JSON.stringify({visitor:vid(),session:S,events:q.splice(0)});
  try{if(end&&navigator.sendBeacon&&navigator.sendBeacon('/api/taps',new Blob([body],{type:'application/json'})))return}catch(e){}
  try{fetch('/api/taps',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){})}catch(e){}}
-window.ctLog=put;setInterval(flush,5000);addEventListener('pagehide',function(){try{dwellOut()}catch(e){}put('leave',{secs:Math.round((Date.now()-t0)/1000),sec:window.__ctCur||'',what:lastTap||'',val:Math.max.apply(null,[0].concat(Object.keys(dp).map(Number)))});flush(1)});
-document.addEventListener('visibilitychange',function(){if(document.hidden)flush(1)});
+window.ctLog=put;setInterval(flush,5000);
 /* page view */
 var UA=navigator.userAgent,os=/iPad|Macintosh.*Mobile/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'iPadOS':/iPhone/.test(UA)?'iOS':/Android/.test(UA)?'Android':/Windows/.test(UA)?'Windows':/Mac/.test(UA)?'macOS':/Linux/.test(UA)?'Linux':'other',
  br=/Edg\//.test(UA)?'Edge':/CriOS|Chrome\//.test(UA)?'Chrome':/FxiOS|Firefox/.test(UA)?'Firefox':/Safari/.test(UA)?'Safari':'other';
@@ -55,11 +54,24 @@ document.addEventListener('volumechange',function(e){var v=e.target;if(!v||v.tag
 /* seen: every section and every button/link that came into view (cold = seen but never tapped) */
 try{var seen={},io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var t=x.target,k=t.id||label(t);io.unobserve(t);if(seen[k])return;seen[k]=1;put('seen',{what:t.matches('section,[id]')&&!t.matches('a,button')?'#'+t.id:label(t),sec:sect(t),tag:t.tagName.toLowerCase()})})},{threshold:.5});
  var scan=function(){document.querySelectorAll('section[id],a,button,summary,[role=button],[data-tab],video').forEach(function(t){if(!t.__ctS&&t.offsetWidth){t.__ctS=1;io.observe(t)}})};scan();setTimeout(scan,2000);setTimeout(scan,6000)}catch(e){}
-/* dwell: seconds each section stays on screen, and re-reads (scrolled back to it) */
-var DW={},DS={},DC={};function dwellOut(){var n=Date.now();for(var k in DS){DW[k]=(DW[k]||0)+(n-DS[k]);DS[k]=n}for(var j in DW){if(DW[j]>=1000)put('dwell',{what:j,val:Math.round(DW[j]/1000),secs:DC[j]||1})}DW={}}
-try{var dio=new IntersectionObserver(function(es){var n=Date.now();es.forEach(function(x){var k=x.target.id;if(x.isIntersecting){if(!DS[k]){DS[k]=n;DC[k]=(DC[k]||0)+1;window.__ctCur=k}}else if(DS[k]){DW[k]=(DW[k]||0)+(n-DS[k]);delete DS[k]}})},{threshold:.35});
- var dscan=function(){document.querySelectorAll('section[id]').forEach(function(t){if(!t.__ctD){t.__ctD=1;dio.observe(t)}})};dscan();setTimeout(dscan,3000);
- document.addEventListener('visibilitychange',function(){if(document.hidden)dwellOut()})}catch(e){}
+/* time on page and per section, sent AS THE VISITOR GOES (first at 3 s, then every 12 s, and when the page hides or closes).
+   Only visible time counts. The server keeps ONE row per page (and per section) and raises it, so repeats never add rows.
+   Stops counting after 30 min with no input and no video with sound; back after 30 min hidden = a new stretch. */
+var DW={},DC={},IN={},sent={},vis=0,maxP=0,stretch=1,last=Date.now(),lastIn=last,hiddenAt=document.hidden?last:0,AWAY=18e5;
+function watching(){var v=document.getElementsByTagName('video');for(var i=0;i<v.length;i++)if(!v[i].paused&&!v[i].muted)return true;return false}
+function acct(){var n=Date.now(),d=Math.min(15000,Math.max(0,n-last));last=n;if(hiddenAt||(n-lastIn>AWAY&&!watching()))return;vis+=d;for(var k in IN)DW[k]=(DW[k]||0)+d}
+function beat(fin){acct();var tag=fin?'':'beat',id='ct-t'+stretch,s=Math.round(vis/1000),key=s+'/'+maxP;
+ if(fin||sent._!==key){sent._=key;put('leave',{secs:s,sec:window.__ctCur||'',what:lastTap||'',val:maxP,href:id,tag:tag})}
+ for(var k in DW){var t=Math.round(DW[k]/1000);if(t>=1&&(fin||sent['#'+k]!==t)){sent['#'+k]=t;put('dwell',{what:k,val:t,secs:DC[k]||1,href:id,tag:tag})}}
+ flush(fin)}
+function hide(){if(hiddenAt)return;beat(1);hiddenAt=Date.now()}
+function show(){if(!hiddenAt)return;var n=Date.now();if(n-hiddenAt>=AWAY){stretch++;vis=0;maxP=0;dp={};DW={};sent={};DC={};for(var k in IN)DC[k]=1}hiddenAt=0;last=lastIn=n}
+addEventListener('pagehide',function(){try{hide();flush(1)}catch(e){}});addEventListener('pageshow',function(){if(!document.hidden)show()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)hide();else show()});
+['pointerdown','pointermove','scroll','keydown','touchstart','wheel'].forEach(function(n){addEventListener(n,function(){lastIn=Date.now()},{passive:true,capture:true})});
+setTimeout(function(){if(!hiddenAt)beat()},3000);setInterval(function(){if(!hiddenAt)beat()},12000);
+try{var dio=new IntersectionObserver(function(es){acct();es.forEach(function(x){var k=x.target.id;if(x.isIntersecting){if(!IN[k]){IN[k]=1;DC[k]=(DC[k]||0)+1;window.__ctCur=k}}else delete IN[k]})},{threshold:.35});
+ var dscan=function(){document.querySelectorAll('section[id]').forEach(function(t){if(!t.__ctD){t.__ctD=1;dio.observe(t)}})};dscan();setTimeout(dscan,3000)}catch(e){}
 /* forms: which field they start, finish, or stop at (never what they type) */
 document.addEventListener('focusin',function(e){var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)&&t.type!=='range')put('field_in',{what:t.name||t.id||t.placeholder||t.type,sec:sect(t)})},true);
 document.addEventListener('focusout',function(e){var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)&&t.type!=='range')put('field_out',{what:t.name||t.id||t.placeholder||t.type,val:t.value?'filled':'empty',sec:sect(t)})},true);
@@ -69,7 +81,7 @@ try{if(navigator.share&&!navigator.share.__w){var sh=navigator.share.bind(naviga
 document.addEventListener('copy',function(){put('copy',{what:String(getSelection()).slice(0,80)})});
 addEventListener('beforeinstallprompt',function(){put('install_offer',{})});addEventListener('appinstalled',function(){put('installed',{})});
 /* scroll depth */
-var dp={};addEventListener('scroll',function(){var h=document.documentElement,p=Math.round(100*(scrollY+innerHeight)/Math.max(1,h.scrollHeight));[25,50,75,100].forEach(function(m){if(p>=m&&!dp[m]){dp[m]=1;put('scroll',{val:m})}})},{passive:true});
+var dp={};addEventListener('scroll',function(){var h=document.documentElement,p=Math.min(100,Math.round(100*(scrollY+innerHeight)/Math.max(1,h.scrollHeight)));if(p>maxP)maxP=p;[25,50,75,100].forEach(function(m){if(p>=m&&!dp[m]){dp[m]=1;put('scroll',{val:m})}})},{passive:true});
 /* explainers: which one played, on/off switch */
 function wrap(o,n,ev){if(!o||!o[n]||o[n].__w)return;var f=o[n];o[n]=function(a){try{put(ev,{what:typeof a==='string'?a:(a&&a.id)||''})}catch(e){}return f.apply(this,arguments)};o[n].__w=1}
 function hook(){wrap(window.CTEsther,'play','explainer');wrap(window.CTExplain,'play','explainer');if(typeof window.hbExplain==='function'&&!window.hbExplain.__w){var h=window.hbExplain;window.hbExplain=function(id){put('explainer',{what:id});return h.apply(this,arguments)};window.hbExplain.__w=1}}
