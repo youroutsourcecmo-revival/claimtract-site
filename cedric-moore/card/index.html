@@ -481,6 +481,7 @@ const ROT_MS = 12000;
 const AH_VIDEO = (() => { const d = { src: '/assets/toon/owed-v8.mp4', poster: '/assets/toon/owed-poster.jpg?v=7' }; try { const q = new URLSearchParams(location.search); if (q.get('ah') === 'live') { d.src = '/assets/toon/owed-live.mp4?v=1221a'; d.poster = '/assets/toon/owed-live-poster.jpg?v=1221a'; } const v = q.get('ahv') || '', pp = q.get('ahp') || ''; if (/^\/[A-Za-z0-9_\/.-]+\.(mp4|webm)$/i.test(v)) d.src = v; if (/^\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i.test(pp)) d.poster = pp; } catch (e) {} return d; })();
 const AI_URL = "/api/esther/homeowner";
 const AI_SPEAK = "/api/esther/homeowner/speak";
+const ALEX_URL = "/api/pages/alex-chat", ALEX_SITE = /(^|\.)claimtract\.com$/.test(location.hostname) && location.pathname.indexOf("/" + ["ced", "ric-mo", "ore"].join("") + "/card") === 0; /* Jan 1 2027: on claimtract.com the sample card asks Alex first; if Alex cannot answer, the next try goes to the usual address */
 const HINTS = [["Shingles in the yard", "Stain on a ceiling", "It's an older roof"],
   ["Cabinet floor is soft", "It leaked a while back", "A slow drip"],
   ["The fridge line leaked", "Washer hose burst", "Floor lifted by it"],
@@ -799,7 +800,7 @@ class Component extends DCLogic {
     setTimeout(() => { if (this.tk === tk && this.repTk !== tk) this.setState({ flowTyping: true }); }, 400);
     const go = (n) => {
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const to = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, 30000);
-    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, device: CT_DEVICE, handoff: this.hoFrom || undefined, starter: this.starter || undefined, noImprove: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), messages: msgs, page: (function(){ try { const u = new URLSearchParams(location.search); return { path: u.get('pg') || '', title: u.get('pt') || '', topic: u.get('topic') || '' }; } catch (e) { return {}; } })() }), signal: ctl ? ctl.signal : undefined })
+    fetch(n === 0 && ALEX_SITE ? ALEX_URL : AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adjuster: ADJ, sid: this.sid, device: CT_DEVICE, handoff: this.hoFrom || undefined, starter: this.starter || undefined, noImprove: (function(){ try { return localStorage.getItem('ct_noimprove') === '1'; } catch (e) { return false; } })(), messages: msgs, page: (function(){ try { const u = new URLSearchParams(location.search); return { path: u.get('pg') || '', title: u.get('pt') || '', topic: u.get('topic') || '' }; } catch (e) { return {}; } })() }), signal: ctl ? ctl.signal : undefined })
       .then((r) => { if (!r.ok) throw 0; return r.json(); })
       .then((j) => { clearTimeout(to); const rep = j && (j.reply || j.message || ''); if (!rep || /error occurred|contact support/i.test(rep)) throw 0; this.repTk = tk; this.ai = true; if (this.tk === tk) this.aiShow(String(rep), tk, j.action); })
       .catch(() => { clearTimeout(to); if (this.tk !== tk) return; if (n < 2) { setTimeout(() => { if (this.tk === tk) go(n + 1); }, 1500 * (n + 1)); return; }
