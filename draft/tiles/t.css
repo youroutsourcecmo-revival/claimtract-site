@@ -164,3 +164,4 @@ h2.cl{color:var(--blue)}
 }
 @media(prefers-reduced-motion:reduce){.orb{animation:none}}
 .sec.hero .txt{max-width:900px;justify-self:center}
+@media(min-width:820px){.home .tile,.home .tile:last-child:nth-child(odd){flex-basis:calc(33.333% - 10px)}}
