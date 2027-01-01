@@ -880,8 +880,98 @@ function dueCards(){var pro=!(plan==='free');if(!pro)return '';
 (function(){var st=document.createElement('style');st.textContent='.due{border-radius:14px;margin-top:6px}.due b{font-size:13.5px}.due-b{flex:none;height:34px;padding:0 16px;border:0;border-radius:17px;background:#F5A524;color:#111;font:700 13px Inter,system-ui;cursor:pointer}.due-f{display:flex;gap:6px;align-items:center;margin:4px 0 6px;padding:8px 11px;border-radius:12px;background:#FFF6D6;color:#5a4410;font:600 12px Inter,system-ui;cursor:pointer}';document.head.appendChild(st)})();
 function dueCount(){try{return (dueCards().match(/card row due/g)||[]).length}catch(e){return 0}}
 function readySheet(){shFilter=null;shT.textContent='Ready to send';sht.classList.remove('full');shB.innerHTML='<p class="s" style="margin:0 2px 8px">Cards waiting for your Send.</p>'+(dueCards().replace('<p class="lb" style="margin-top:2px">Ready to send</p>','')||'<p class="s" style="margin:10px 2px">Nothing waiting to send.</p>');sht.classList.add('on');shd.classList.add('on')}
-function tkInfo(){var t=(typeof ME!=='undefined'&&ME&&ME.tokens)||null;if(!t)t={used:8700,total:10000};var n=new Date(),r=new Date(n.getFullYear(),n.getMonth()+1,1);return {topup:+t.topup||20000,used:+t.used||0,total:+t.total||10000,refill:t.refill?new Date(t.refill):r,now:n}}
-function tkMeter(){if(plan==='free')return '';var t=tkInfo(),p=Math.min(100,Math.round(t.used/t.total*100)),c=p<75?'#22C55E':(p<85?'#EAB308':'#EF4444');return '<i class="tkm" data-tkm aria-label="Assistant tokens: '+p+'% used"><b style="width:'+p+'%;background:'+c+'"></b></i>'}
+
+/* Runway line: how much of this month's tokens is left. One formula, used by every screen.
+   The allowance (total) comes from lib/tokens.js balance(): base + crew seats + this month's top-ups. It is never set here.
+   state = { kind: 'own' | 'sample' | 'none', used, total, topup, refill, why } */
+(function () {
+  'use strict';
+  var TOPUP_DOLLARS = 25, AMBER = 0.25, RED = 0.10;
+  var css = '.rw{display:block;width:100%;height:44px;position:relative;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}' +
+    '.rw .rwk{text-decoration:none;display:block;position:absolute;left:16px;right:16px;top:20px;height:4px;border-radius:2px;background:rgba(128,132,142,.4);overflow:hidden}.rw b{display:block;height:4px}' +
+    '.rw em{position:absolute;left:16px;right:16px;top:26px;font:600 13px/16px system-ui,sans-serif;font-style:normal;text-align:center;white-space:nowrap;letter-spacing:0;text-transform:none}' +
+    '.rws{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;z-index:2147483500;background:#fff;color:#111;border-radius:16px 16px 0 0;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);padding:4px 16px calc(4px + env(safe-area-inset-bottom,0px));font:500 14px/1.3 system-ui,sans-serif;letter-spacing:0;text-transform:none}' +
+    '.rws .facts{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:8px}.rws .facts p{font-size:13px}' +
+    '.rws *{box-sizing:border-box}.rws .top{display:flex;align-items:center;justify-content:space-between}' +
+    '.rws h3{margin:0;font:700 16px system-ui,sans-serif;color:#111}.rws p{margin:4px 0 0;font-size:14px;color:#333}.rws .n{font-size:16px;font-weight:700;color:#111}' +
+    '.rws .bar{height:4px;border-radius:2px;background:#e6e6e6;overflow:hidden;margin-top:4px}.rws .bar b{display:block;height:4px}' +
+    '.rws button{display:block;width:100%;height:32px;margin:4px 0 0;border:0;border-radius:10px;padding:0;font:700 14px system-ui,sans-serif;cursor:pointer;background:#eee;color:#111}' +
+    '.rws .top .no{width:72px;margin:0}.rws .go{background:#f5a524}.rws .go[disabled]{background:#e4e4e4;color:#555;cursor:default}' +
+    '.rws .auto{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;font-weight:700;font-size:15px}' +
+    '.rws .auto button{width:48px;height:24px;margin:0;border-radius:16px;background:#cfd2d8;position:relative;cursor:default;flex:none}' +
+    '.rws .auto button::after{content:"";position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:8px;background:#fff}' +
+    '.rwt{position:fixed;left:12px;right:12px;top:100px;max-width:520px;margin:0 auto;z-index:2147483600;background:#111;color:#fff;border-radius:12px;padding:10px 14px;font:600 14px/1.4 system-ui,sans-serif;text-align:center;letter-spacing:0;text-transform:none}';
+  var st = document.createElement('style'); st.id = 'rw-css'; st.textContent = css; document.head.appendChild(st);
+
+  function num(n) { return Number(n).toLocaleString('en-US'); }
+  /* THE formula: share = tokens left / this month's allowance */
+  function math(s) {
+    if (!s || s.kind === 'none' || !(+s.total > 0)) return null;
+    var total = +s.total, left = Math.max(0, total - (+s.used || 0)), share = Math.min(1, left / total);
+    var pct = left > 0 && share < 0.01 ? '<1' : String(Math.floor(share * 100));
+    return { total: total, left: left, share: share, pct: pct, colour: share <= RED ? '#dc2626' : share <= AMBER ? '#f59e0b' : '#14b8a6' };
+  }
+  function formula(s) {
+    var m = math(s); if (!m) return (s && s.why) || 'No number';
+    return (s.kind === 'sample' ? 'Sample numbers. ' : '') + 'Left ÷ this month\'s allowance: ' + num(m.left) + ' ÷ ' + num(m.total) + ' = ' + m.pct + '%';
+  }
+  var toastEl = null, toastT = 0;
+  function toast(text) {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'rwt'; toastEl.setAttribute('role', 'status'); toastEl.addEventListener('click', function () { toastEl.remove(); }); }
+    toastEl.textContent = text; document.body.appendChild(toastEl);
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.remove(); }, 6000);
+  }
+  function inner(s) {
+    var m = math(s);
+    var note = !m ? (s && s.why) || 'No number' : s.kind === 'sample' ? 'Sample: ' + num(m.left) + ' of ' + num(m.total) + ' tokens' : '';
+    return '<u class="rwk">' + (m ? '<b style="width:' + (m.share * 100) + '%;background:' + m.colour + '"></b>' : '') + '</u>' + (note ? '<em>' + note + '</em>' : '');
+  }
+  /* must not end in a number: the app's explainer (ct-tips.js) reads "...-63" as a filter chip and eats the first tap */
+  function label(s) { var m = math(s); return m ? 'Show ' + (s.kind === 'sample' ? 'sample ' : '') + 'tokens: ' + m.pct + '% left' : 'Show tokens: no number'; }
+  function day(x) { var d = x ? new Date(x) : null; return d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : 'the 1st'; }
+  function close() { var o = document.querySelector('.rws'); if (o) o.remove(); if (toastEl) toastEl.remove(); document.removeEventListener('keydown', esc, true); document.removeEventListener('click', outside, true); }
+  /* a tap outside closes the sheet and does nothing else */
+  function outside(e) { if (!e.isTrusted) return; /* a page's own scripted clicks are not his tap */ if (e.target.closest && e.target.closest('.rws,.rwt')) return; e.preventDefault(); e.stopPropagation(); close(); }
+  function esc(e) { if (e.key === 'Escape') close(); }
+  /* opts = { onTopup: function or null (null = the button is off and says so) }. Kept under a quarter of the screen: it is not a form. */
+  function sheet(s, opts) {
+    if (document.querySelector('.rws')) return;
+    opts = opts || {};
+    var m = math(s), o = document.createElement('div'); o.className = 'rws'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Runway');
+    var title = !m ? 'Runway' : num(m.left) + ' tokens left' + (s.kind === 'sample' ? ' (sample)' : '');
+    var h = '<div class="top"><h3>' + title + '</h3><button type="button" class="no">Close</button></div>';
+    if (!m) h += '<p>' + ((s && s.why) || 'No number') + '</p>';
+    else {
+      /* two added items, both from the live numbers: "Used" this month, and days until the refill */
+      var days = s.refill ? Math.max(0, Math.ceil((new Date(s.refill) - Date.now()) / 86400000)) : 0;
+      h += '<div class="facts"><p>of ' + num(m.total) + '</p><p>Used ' + num(m.total - m.left) + '</p><p>Refills ' + day(s.refill) + '</p>' + (days > 0 ? '<p>' + days + (days === 1 ? ' day' : ' days') + ' left</p>' : '') + '</div><div class="bar"><b style="width:' + (m.share * 100) + '%;background:' + m.colour + '"></b></div>';
+      h += '<button type="button" class="go"' + (opts.onTopup ? '' : ' disabled') + '>Top up $' + TOPUP_DOLLARS + (opts.onTopup ? (+s.topup > 0 ? ': ' + num(+s.topup) + ' tokens' : '') : ': off here') + '</button>';
+      h += '<div class="auto"><span>Auto-reload</span><button type="button" role="switch" aria-checked="false" aria-label="Auto-reload" aria-disabled="true" disabled></button></div><p>Off. Nothing charges</p>';
+    }
+    o.innerHTML = h;
+    o.addEventListener('click', function (e) {
+      if (e.target.closest('.no')) return close();
+      if (opts.onTopup && e.target.closest('.go')) opts.onTopup();
+    });
+    document.body.appendChild(o); document.addEventListener('keydown', esc, true); document.addEventListener('click', outside, true);
+  }
+  function tap(s, opts) { sheet(s, opts); toast(formula(s)); }
+  window.ctRunway = { math: math, formula: formula, inner: inner, label: label, tap: tap, sheet: sheet, close: close };
+})();
+/* Runway line in the adjuster back office: a signed-in adjuster sees his or her own numbers; the Sample Adjuster shows labelled sample numbers.
+   Sits just above the bottom icons. Replaces the old 1px token meter. No allowance figure is typed here: it always comes from the server. */
+var RW_DRY=false;/*rw-flag*/
+var RW_LIVE=null;/* {base, topup} from GET /api/pages/runway-allowance, for the sample only */
+var RW_SAMPLE_LEFT=0.63;/* the sample shows this much of the live allowance left */
+function rwReal(){return typeof R!=='undefined'&&!!R}
+function rwState(){
+  if(rwReal()){var t=(typeof ME!=='undefined'&&ME&&ME.tokens)||null;
+    /* a real account with no token numbers gets no number at all, never the sample */
+    return t&&+t.total>0?{kind:'own',used:+t.used||0,total:+t.total,topup:+t.topup||0,refill:t.refill}:{kind:'none',why:'No number'}}
+  if(!RW_LIVE)return {kind:'none',why:'Not connected'};
+  var n=new Date();return {kind:'sample',used:RW_LIVE.base-Math.round(RW_LIVE.base*RW_SAMPLE_LEFT),total:RW_LIVE.base,topup:RW_LIVE.topup,refill:new Date(n.getFullYear(),n.getMonth()+1,1,12)}
+}
+function tkMeter(){if(plan==='free')return '';var s=rwState();return '<i class="rw rwapp" data-tkm role="button" tabindex="0" aria-label="'+ctRunway.label(s)+'">'+ctRunway.inner(s)+'</i>'}
 function nav(on){return '<div class="nav">'+tkMeter()+NAV.map(function(n){var up=n[0]==='sophia'&&plan==='free',sl=window.__seatsLeft;return '<span data-tab="'+n[0]+'" aria-label="'+n[2]+'" title="'+n[2]+'" class="'+(n[0]===on?'on':'')+(up?' nup':'')+'">'+I(n[1],22)+''+(n[0]==='activity'&&unread&&(smpOn()||(typeof R!=='undefined'&&R))?'<i class="bd">'+unread+'</i>':'')+'</span>'}).join('')+'</div>'}
 /* Same header + count strip on every screen (Ezekiel 11/29) */
 function hdr(){return '<div class="hd hdc hdc2"><img class="ctb-d" src="/assets/brand/ct-emblem-dark-sm.png" alt="ClaimTract"><img class="ctb-l" src="/assets/brand/ct-emblem-sm.png" alt="ClaimTract"><span class="ver" data-ver="1" role="button" aria-label="What is in this version"><b>ClaimTract</b><small>FL PA Edition v2.0 &rsaquo;</small></span><em class="ctgl" data-ver="1">The Public Adjuster Visibility System</em></div>'}
@@ -2405,16 +2495,21 @@ V.crm=function(){if(!R||!crmOn())setTimeout(crmExplain,500);
 })();
 
 (function(){var st=document.createElement('style');st.textContent='.hd .hdr{display:flex;align-items:center;gap:8px}.hd .alx{width:42px;height:42px;padding:0;border:2px solid #F5A524;border-radius:50%;overflow:hidden;background:#fff;cursor:pointer;flex:none}.hd .alx img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}';document.head.appendChild(st)})();
-/* Pro token meter: 1px line above the nav. Green < 75%, yellow 75-85%, red 85%+. Red = top-up nudge ($25 = twice the monthly tokens). */
-(function(){var st=document.createElement('style');st.textContent='.nav{position:relative}.tkm{position:absolute;left:0;right:0;top:-8px;height:16px;display:block;cursor:pointer;z-index:2}.tkm b{position:absolute;left:0;top:7px;height:1px;display:block;transition:width .6s}.tks{position:fixed;inset:0;z-index:2147483400;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}.tks>div{width:100%;max-width:520px;background:#fff;color:#111;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));font:500 13.5px/1.45 Inter,system-ui}.tks b.t{display:block;font-size:15px;margin-bottom:4px}.tks .bar{height:6px;border-radius:3px;background:#eee;margin:10px 0 6px;overflow:hidden}.tks .bar i{display:block;height:100%}.tks small{display:block;color:#666;font-size:12px}.tks p{margin:10px 0 0}.tks .row2{display:flex;gap:8px;margin-top:14px}.tks button{flex:1;height:40px;border:0;border-radius:10px;font:700 14px Inter,system-ui;cursor:pointer}.tks .go{background:#F5A524;color:#111}.tks .no{background:#f0f0f0;color:#111}';document.head.appendChild(st);
- var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];function d(x){return M[x.getMonth()]+' '+x.getDate()}
- function sheet(auto){if(document.querySelector('.tks'))return;var t=tkInfo(),p=Math.min(100,Math.round(t.used/t.total*100)),c=p<75?'#22C55E':(p<85?'#EAB308':'#EF4444'),left=Math.max(0,t.total-t.used),red=p>=85;
-  var o=document.createElement('div');o.className='tks';o.innerHTML='<div role="dialog" aria-label="Assistant tokens"><b class="t">Your assistant&#39;s tokens</b><small>'+t.used.toLocaleString()+' of '+t.total.toLocaleString()+' used this month · '+left.toLocaleString()+' left</small><div class="bar"><i style="width:'+p+'%;background:'+c+'"></i></div><small>Refills on '+d(t.refill)+'</small>'+
-   (red?'<p>Your tokens refill on '+d(t.refill)+', and today is '+d(t.now)+'. You&#39;ve used '+p+'%.</p><p><b>Here&#39;s the wall:</b> at zero, your assistant goes quiet on your website until '+d(t.refill)+'. Homeowners who try to talk to her get only your Call and Text buttons, and if you&#39;re up on a roof, phone tag starts.</p><p><b>Top up for $25 and get '+(t.topup||20000).toLocaleString()+' more tokens,</b> twice your monthly amount.</p><div class="row2"><button class="no">Not now</button><button class="go">Top up for $25</button></div>':'<p>Every homeowner your assistant talks to on your website uses a few tokens. At zero she goes quiet until '+d(t.refill)+', and homeowners get only your Call and Text buttons.'+(p>=75?' You&#39;re past 75%, so keep an eye on it.':'')+'</p><div class="row2"><button class="no">Close</button></div>')+'</div>';
-  document.body.appendChild(o);o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.no')){o.remove();return}if(e.target.closest('.go')){try{track('token_topup_tap',{p:p})}catch(x){}var done=function(u){if(u){location.href=u}else{o.remove();toast('Top-up','Checkout opens here (sample).')}};if(typeof R!=='undefined'&&R&&ME){api('POST','/api/app/tokens/topup',{}).then(function(j){done(j&&j.url)}).catch(function(){done(null)})}else done(null)}});
+/* runway: tap, sheet and top-up (was the 1px meter sheet) */
+(function(){
+ var st=document.createElement('style');st.textContent='.nav{position:relative}.nav:has(.rwapp){padding-top:44px!important}.rwapp{position:absolute;left:0;right:0;top:0;font-style:normal;z-index:2;color:#6B6F78}.rwapp .rwk{top:36px}.rwapp em{top:16px}.rws{bottom:100px;border-radius:16px}';document.head.appendChild(st);
+ function repaint(){[].forEach.call(document.querySelectorAll('.rwapp'),function(el){var s=rwState();el.innerHTML=ctRunway.inner(s);el.setAttribute('aria-label',ctRunway.label(s))})}
+ window.rwRepaint=repaint;
+ fetch('/api/pages/runway-allowance',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok&&+j.base>0){RW_LIVE={base:+j.base,topup:+j.topup||0};repaint()}}).catch(function(){});
+ function topup(p){try{track('token_topup_tap',{p:p})}catch(x){}var done=function(u){if(u){location.href=u}else{ctRunway.close();toast('Top-up','Checkout opens here (sample).')}};if(rwReal()&&ME){api('POST','/api/app/tokens/topup',{}).then(function(j){done(j&&j.url)}).catch(function(){done(null)})}else done(null)}
+ function open(auto){if(document.querySelector('.rws'))return;var s=rwState(),m=ctRunway.math(s),p=m?100-Math.floor(m.share*100):0;
+  var opts={onTopup:RW_DRY?null:function(){topup(p)},offText:'Staged: top-up off'};
+  if(auto)ctRunway.sheet(s,opts);else ctRunway.tap(s,opts);
   try{track(auto?'token_nudge':'token_open',{p:p})}catch(x){}}
- document.addEventListener('click',function(e){if(e.target.closest('[data-tkm]')){e.stopPropagation();sheet(false)}},true);
- setTimeout(function(){if(plan==='free')return;if(typeof R==='undefined'||!R)return;/* the sample doesn't open on the token wall */if(typeof ME==='undefined'||!ME||!ME.tokens)return;/* only ever from a real account's own numbers */var t=tkInfo();if(t.used/t.total<.85)return;var k='ct_tk_nudge',today=new Date().toDateString();try{if(localStorage.getItem(k)===today)return;localStorage.setItem(k,today)}catch(x){}sheet(true)},4000);
+ document.addEventListener('click',function(e){if(e.target.closest('[data-tkm]')){e.stopPropagation();open(false)}},true);
+ document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-tkm]')){e.preventDefault();open(false)}},true);
+ /* unchanged from the old meter: once a day, at 85% used, only from a real account's own numbers */
+ setTimeout(function(){if(plan==='free'||!rwReal())return;var s=rwState(),m=ctRunway.math(s);if(!m||s.kind!=='own'||m.share>0.15)return;var k='ct_tk_nudge',today=new Date().toDateString();try{if(localStorage.getItem(k)===today)return;localStorage.setItem(k,today)}catch(x){}open(true)},4000);
 })();
 /* Nov 23: installable Back office */
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/free/app/sw.js',{scope:'/free/app/'})}catch(e){}
@@ -2847,5 +2942,91 @@ v.addEventListener('timeupdate',function(){if(done)return;if(last>3&&v.currentTi
 v.addEventListener('ended',function(){if(!done){done=true;d.classList.add('dim')}})}catch(e){}})()</script><script>/* Help in the desktop banner brings Alex (Ezekiel, Dec 19) */
 (function(){document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#dkHelp');if(!h)return;if(window.ctOfficeOk&&window.ctOfficeOk()&&window.ctSophiaOffice){e.preventDefault();window.ctSophiaOffice({who:'alex'})}},true)})()</script><script>/* Dec 24: on claimtract.app the address bar stays plain claimtract.app (Ezekiel 03:02) */window.addEventListener('load',function(){try{if(/(^|\.)claimtract\.app$/.test(location.hostname)&&location.pathname==='/free/app/'&&!location.search&&!location.hash)history.replaceState(null,'','/')}catch(e){}});</script>
 <script src="/assets/ct-bo9.js?v=999f5423" defer></script><!-- Dec 28: back office nine -->
-<script src="/assets/ct-scrub.js?v=a606d31d"></script><style id="ftx">#deskx footer{height:auto!important;min-height:48px;flex-wrap:wrap;gap:4px 18px;padding-top:6px!important;padding-bottom:6px!important;font-size:13px!important}#deskx footer span{white-space:normal!important}#deskx footer a{min-height:24px;display:inline-block;line-height:24px}#deskx footer .cty{font-weight:400}</style><script>document.addEventListener("DOMContentLoaded",function(){var e=document.querySelector("#deskx footer .cty");if(e)e.textContent=new Date().getFullYear()})</script></body></html>
+<script src="/assets/ct-scrub.js?v=a606d31d"></script><style id="ftx">#deskx footer{height:auto!important;min-height:48px;flex-wrap:wrap;gap:4px 18px;padding-top:6px!important;padding-bottom:6px!important;font-size:13px!important}#deskx footer span{white-space:normal!important}#deskx footer a{min-height:24px;display:inline-block;line-height:24px}#deskx footer .cty{font-weight:400}</style><script>document.addEventListener("DOMContentLoaded",function(){var e=document.querySelector("#deskx footer .cty");if(e)e.textContent=new Date().getFullYear()})</script><script id="sfix">
+/* SAMPLE ADJUSTER PAGE ONLY: the screen-check fixes. Signed-in adjusters' pages are not touched.
+   Words and layout only: every data attribute and tap handler stays where it was (the one exception is noted at "Open website"). */
+(function () {
+  'use strict';
+  if (!(/^\/backoffice\/sampleadjuster/.test(location.pathname) || /[?&]demo\b/.test(location.search))) return;
+  var css = document.createElement('style'); css.id = 'sfix-css';
+  css.textContent = [
+    /* the app is the page, not a pop-up over it: same box, no longer "fixed" */
+    'html body #app.app,html.ctfull.ctdt body #app#app.app{position:absolute!important}#app.app{isolation:isolate}#ctcol{position:absolute!important}',
+    '.app .ctg-big .ctg-odo{font-size:16px!important}',
+    '.app .nav>span[data-tab]{min-width:44px!important}',
+    '.app .ctsl-s{margin-bottom:6px}.app button.ctsl-k{width:40px!important;height:40px!important;top:-4px!important;margin-left:-20px!important}.app button.ctsl-k:before{left:10px!important;top:10px!important}',
+    '.ctscrubx{left:0!important;right:0!important;width:auto!important;margin:0!important;transform:none!important}',
+    /* header: words where an icon was not obvious; the row wraps */
+    '.app .ctbd .hd.ctbd-t{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px}.app .ctbd .hd.ctbd-t>.ver{flex:1 1 60%}',
+    '.app .ctbd .hd button.sfix-w{width:auto!important;min-width:40px!important;padding:0 8px!important;font:700 13px Inter,system-ui!important}.sfix-w>svg,.sfix-w>i:empty{display:none!important}',
+    '.eeat{position:static!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0 0}.eeat button,.ctfound-b button{width:auto!important;height:28px!important;min-height:24px!important;padding:0 8px!important;border-radius:14px!important;font:700 13px Inter,system-ui!important}',
+    '.ctfound-b{flex-wrap:wrap;gap:4px!important}.ctfound-b button::after{display:none}',
+    '.ctbd-c>button{height:40px!important;min-height:40px!important;max-height:40px}',
+    '.cttd-r{height:40px!important;min-height:40px!important;max-height:40px}.cttd-r>svg,.ctcn-b button>svg,.ctlc svg{display:none!important}',
+    '#ctox2:not(.sfix-up){position:static!important;display:flex!important;flex-direction:row!important;gap:8px;margin:8px 12px;width:auto!important;height:auto!important;transform:none!important}#ctox2 button{width:auto!important;height:40px!important;padding:0 12px!important;font:700 13px Inter,system-ui!important}#ctox2 button>svg,#ctview button.sfix-w>svg,#ctview button.sfix-w>s{display:none!important}',
+    '#ctview{gap:0!important;padding:2px!important;width:auto!important;right:6px!important}#ctview button{height:40px!important;min-height:40px!important;max-height:40px}#ctview button.sfix-w{width:auto!important;min-width:40px!important;padding:0 8px!important;font:700 13px Inter,system-ui!important}',
+    '#esb.sfix-w{background:#F5A524!important;color:#111!important;height:40px!important;width:auto!important;min-height:40px!important;padding:0 14px!important;border-radius:20px!important;font:700 14px Inter,system-ui!important}#esb.sfix-w>i{display:none!important}',
+    'button.dlv-pop>svg{display:none!important}.ctlc{padding-top:8px!important;padding-bottom:8px!important}',
+    '.sfix-open{display:block;width:100%;height:40px;margin:0 0 4px;border:0;border-radius:10px;background:#F5A524;color:#111;font:700 14px Inter,system-ui;cursor:pointer}'
+  ].join('');
+  document.head.appendChild(css);
+  function all(s, f) { [].forEach.call(document.querySelectorAll(s), f); }
+  function text(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+  /* put a word in a control, keeping its other children (badges, dots) */
+  function word(el, v) {
+    if (!el) return; var s = el.querySelector(':scope > .sfix-t');
+    if (!s) { [].slice.call(el.childNodes).forEach(function (n) { if (n.nodeType === 3) el.removeChild(n); }); s = document.createElement('span'); s.className = 'sfix-t'; el.insertBefore(s, el.firstChild); el.classList.add('sfix-w'); }
+    text(s, v);
+    /* the little status dot becomes an underline in the same colour */
+    var d = el.querySelector(':scope > i:empty'); if (d) { var bg = getComputedStyle(d).backgroundColor; if (s.style.borderBottomColor !== bg) s.style.borderBottom = '2px solid ' + bg; }
+  }
+  var HD = [['button[data-act="dispsh"]', 'Theme'], ['button[data-go="doors"]', 'Codes'], ['button[data-ctw="site"]', 'Site'], ['button[data-go="earn"]', 'Refer'], ['button[aria-label="Seeds of inspiration"]', 'Seeds'], ['button.ctbd-av', 'Status'], ['button.ctbd-keep', 'Video']];
+  var VIEW = [['button[data-v="full"]', 'Full'], ['button[data-v="phone"]', 'Frame'], ['button[data-tray]', 'Notices'], ['button[data-hide]', 'Hide'], ['button[data-os="ho"]', 'Homeowner'], ['button[data-os="ct"]', 'Contractor']];
+  var EEAT = { e1: 'Experience', e2: 'Expertise', a: 'Authority', t: 'Trust' };
+  var ROWS = { 'A homeowner is waiting to talk': 'Lead waiting', 'An appointment starts in about 5 hours': '5-hour visit', 'A claim folder has been quiet for 7 days': '7-day quiet' };
+  var CHIPS = { 'Facts are wrong': 'Wrong facts', "Not how I'd say it": 'Off voice', 'Names or address showing': 'Private info' };
+  function apply() {
+    var sp = document.querySelector('.ctbd .hd button.spk'); if (sp) word(sp, /off/i.test(sp.getAttribute('aria-label') || '') ? 'Voice off' : 'Voice on');
+    HD.forEach(function (p) { all('.ctbd .hd ' + p[0], function (b) { word(b, p[1]); }); });
+    VIEW.forEach(function (p) { all('#ctview ' + p[0], function (b) { word(b, p[1]); }); all('#ctox2 ' + p[0], function (b) { word(b, p[1]); }); });
+    all('#ctview > button:nth-of-type(7)', function (b) { word(b, 'Report'); });
+    all('.eeat button[data-eeat]', function (b) { var v = EEAT[b.getAttribute('data-eeat')]; if (v) text(b, v); });
+    all('.ctfound-b button[data-w]', function (b) { text(b, b.getAttribute('data-w')); });
+    all('.ctbd-c > button[aria-label="Facebook"] i, .ctbd-c > button[aria-label="Facebook"] .n > :not(b):not(svg)', function (i) { if (i.textContent.trim() === 'f') { var s = document.createElement('span'); s.textContent = 'FB'; i.parentNode.replaceChild(s, i); } });
+    all('.cttd-r > span', function (s) { var v = ROWS[s.textContent.trim()]; if (v) text(s, v); });
+    all('#rsc > span', function (s) { var v = CHIPS[s.textContent.trim()]; if (v) text(s, v); });
+    text(document.querySelector('#rs > b'), 'Why send back?');
+    all('.ctg-x > span', function (s) { if (s.textContent.trim() === 'Month 1') text(s, 'Start'); });
+    all('.ctcn-l', function (p) { if (p.textContent.trim() === 'Tap a count to see what it is') text(p, 'Tap a count'); });
+    all('.ctlc-t', function (s) { if (/^No one on your site right\s+now$/.test(s.textContent.trim())) text(s, 'Nobody here'); });
+    all('.ctrl-e', function (s) { if (/^When a homeowner arrives/.test(s.textContent.trim())) text(s, 'Visitors show here'); });
+    all('button[data-ctab="0"]', function (b) { text(b, 'Views'); });
+    var a = document.getElementById('arL'); if (a && /🔗/.test(a.textContent)) text(a, 'Copy link');
+    var o = document.getElementById('arLo'); if (o && /↗/.test(o.textContent)) text(o, 'Open live');
+    var x = document.getElementById('shX'); if (x && !x.getAttribute('aria-label')) x.setAttribute('aria-label', 'Close');
+    all('button.dlv-pop', function (b) { if (/Open as my app/.test(b.textContent)) word(b, 'Get app'); });
+    var e = document.getElementById('esb'); if (e) word(e, 'Esther');
+    /* E E A T chips, now full words, sit under the graph instead of on top of its title */
+    var ee = document.querySelector('.ctsb .eeat'), sl = document.querySelector('.ctsb .ctsl');
+    if (ee && sl && sl.previousElementSibling !== ee) sl.parentNode.insertBefore(ee, sl);
+    /* the two side switches move out of the floating corner into the page, under the board */
+    var side = document.getElementById('ctox2'), board = document.querySelector('.card.ctsb');
+    /* while a phone window is open the switches go back to their floating spot on top of it, so the same button can close it */
+    var up = !!(side && side.querySelector('button[aria-pressed="true"]'));
+    if (side) side.classList.toggle('sfix-up', up);
+    if (up) { if (side.parentNode !== document.body) document.body.appendChild(side); }
+    else if (side && board && side.previousElementSibling !== board) board.parentNode.insertBefore(side, board.nextSibling);
+    /* "Open website": the whole graph was one 400px button. Its action moves to a 40px button above the graph; the graph itself no longer opens. */
+    all('.ctbd-go[data-go]', function (g) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'sfix-open'; b.setAttribute('data-go', g.getAttribute('data-go')); b.textContent = 'Open website';
+      g.removeAttribute('data-go'); g.removeAttribute('role'); g.removeAttribute('tabindex'); g.removeAttribute('aria-label'); g.style.cursor = 'default';
+      g.insertBefore(b, g.firstChild);
+    });
+  }
+  var due = 0;
+  new MutationObserver(function () { if (!due) due = requestAnimationFrame(function () { due = 0; apply(); }); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-pressed'] });
+  apply();
+})();
+</script>
+</body></html>
 <!-- pillar-first -->
