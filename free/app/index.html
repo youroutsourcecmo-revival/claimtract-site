@@ -2432,17 +2432,38 @@ V.crm=function(){if(!R||!crmOn())setTimeout(crmExplain,500);
  var RMA={};function loadAdd(cb){fetch('/api/roadmap',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){RMA={};(j.items||[]).forEach(function(x){RMA[x.title]=x})}cb()}).catch(function(){cb()})}
  function addRows(t){return ((RMA[t]||{}).addons||[]).map(function(a){return '<div data-rmadd="1" style="margin-top:6px;padding-left:8px;border-left:2px solid #F5A524;font-size:13px;line-height:1.4;overflow-wrap:anywhere"><b>'+hx(a.initials)+'</b> '+hx(a.text)+'</div>'}).join('')}
  function loadLog(cb){if(!R){LOG=false;return cb()}api('GET','/api/app/wrench/log').then(function(j){LOG=(j&&j.ok&&Array.isArray(j.items))?j.items:false;cb()}).catch(function(){LOG=false;cb()})}
+ var WT=null,WTD={},WTO=0,WTE='',WTB=false; /* ct-wrench-thread */
+ function loadWt(cb){if(!R){return cb()}api('GET','/api/app/wrench/thread').then(function(j){if(j&&j.ok&&Array.isArray(j.threads))WT=j;cb()}).catch(function(){cb()})}
+ function wth(x){if(!WT)return '';var t=WT.threads.filter(function(t){return t.text===x.text&&t.initials===x.initials&&t.type===x.type})[0];if(!t)return '';
+  var h=t.replies.map(function(r){return '<div data-wtr data-user style="margin-top:6px;padding-left:8px;border-left:2px solid #F5A524;font-size:13px;line-height:1.4;overflow-wrap:anywhere"><b>'+hx(r.from)+'</b> '+hx(r.text)+(r.waiting?' <span style="color:var(--mu)">· Waiting</span>':'')+'</div>'}).join('');
+  if(!WT.can_reply)return h;
+  var b='min-height:32px;border:1px solid var(--ln,#333);background:transparent;color:inherit;border-radius:8px;padding:4px 14px;font:700 13px Inter,system-ui;cursor:pointer';
+  if(WTO!==t.id)return h+'<button type="button" data-wto="'+t.id+'" style="'+b+';margin-top:6px">Reply</button>';
+  return h+'<textarea data-wtt="'+t.id+'" maxlength="600" aria-label="Your reply" style="box-sizing:border-box;width:100%;height:64px;margin-top:6px;border-radius:8px;border:1px solid var(--ln,#333);background:transparent;color:inherit;font:16px/1.3 Inter,system-ui;padding:6px 8px">'+hx(WTD[t.id]||'')+'</textarea>'+(WTE?'<div role="status" style="font-size:13px;color:#FCA5A5">'+hx(WTE)+'</div>':'')+'<button type="button" data-wts="'+t.id+'" style="'+b+';margin-top:4px">'+(WTB?'Sending…':'Send')+'</button>'}
+ function wtPaint(){if(!cur||cur.dataset.v!=='roadmap')return;var sc=cur&&cur.querySelector('.scr');var y=sc?sc.scrollTop:0;render('roadmap');var s2=cur&&cur.querySelector('.scr');if(s2)s2.scrollTop=y}
+ document.addEventListener('input',function(e){var t=e.target;if(t&&t.dataset&&t.dataset.wtt)WTD[t.dataset.wtt]=t.value});
+ document.addEventListener('click',function(e){var t=e.target.closest('[data-wto]');if(t){WTO=+t.dataset.wto;WTE='';wtPaint();return}
+  t=e.target.closest('[data-wts]');if(!t||WTB)return;var id=+t.dataset.wts,v=(WTD[id]||'').trim();if(!v)return;WTB=true;WTE='';wtPaint();
+  var no=function(m){WTB=false;WTE=m;wtPaint()};
+  api('POST','/api/app/wrench/thread/'+id+'/reply',{text:v}).then(function(j){if(!j||!j.ok)return no((j&&j.error)||'Not sent');try{var mn=JSON.parse(localStorage.getItem('ct_wt_mine')||'[]');mn.push(j.id);localStorage.setItem('ct_wt_mine',JSON.stringify(mn.slice(-200)))}catch(e){}delete WTD[id];WTO=0;loadWt(function(){WTB=false;wtPaint()})}).catch(function(){no('Not sent')})},true);
+ /* red badge: approved replies from others, newer than the last look. Kept on this phone only. */
+ function wtNew(){if(!WT)return 0;var s=0;try{s=+localStorage.getItem('ct_wt_seen')||0}catch(e){}var mn=[];try{mn=JSON.parse(localStorage.getItem('ct_wt_mine')||'[]')}catch(e){}var k=0;WT.threads.forEach(function(t){t.replies.forEach(function(r){if(!r.waiting&&r.id>s&&mn.indexOf(r.id)<0)k++})});return k}
+ function wtSeen(){if(!WT)return;var m=0;WT.threads.forEach(function(t){t.replies.forEach(function(r){if(!r.waiting&&r.id>m)m=r.id})});try{if(m>(+localStorage.getItem('ct_wt_seen')||0))localStorage.setItem('ct_wt_seen',String(m))}catch(e){}wtBadge()}
+ function wtDot(el,k){if(!el)return;var d=el.querySelector('[data-wtn]');if(!k){if(d)d.remove();return}if(!d){d=document.createElement('i');d.setAttribute('data-wtn','1');d.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;border-radius:9px;background:#DC2626;color:#fff;font:700 13px/1 Inter,system-ui;font-style:normal;padding:0 4px;margin-left:6px;pointer-events:none';if(el.id==='wr')d.style.cssText+=';position:absolute;top:-6px;right:-6px;margin:0';el.appendChild(d)}var v=String(k>9?'9+':k);if(d.textContent!==v)d.textContent=v}
+ function wtBadge(){var k=wtNew();wtDot(document.getElementById('wr'),k);wtDot(document.querySelector('#wrs [data-w="road"]'),k);wtDot(document.querySelector('[data-rm="log"]'),k)}
+ function wtPoll(){if(!R||!ME||document.hidden)return;loadWt(wtBadge)}
+ setTimeout(wtPoll,4000);setTimeout(wtPoll,15000);setInterval(wtPoll,300000);setInterval(wtBadge,1500);
  function st(x){var c={received:['Received','#2A2E36','#C4C8CF'],contacted:['✓ Ezekiel checked in','#1E2A1E','#86EFAC'],in_progress:['In progress','#2A2414','#FCD58A'],deployed:['Deployed','#14281C','#22C55E']}[x.status]||['Received','#2A2E36','#C4C8CF'];
   return '<span style="background:'+c[1]+';color:'+c[2]+';border-radius:99px;padding:3px 9px;font-size:10.5px;font-weight:800;white-space:nowrap">'+c[0]+(x.status==='deployed'&&x.deployed_on?' · '+hx(x.deployed_on):'')+'</span>'}
  var RMAT=0;V.roadmap=function(){if(!RMAT){RMAT=1;loadAdd(function(){if(cur&&cur.dataset.v==='roadmap')render('roadmap')})}var showLog=LOG&&LOG.length;
   var seg=showLog?'<div class="seg" style="margin-bottom:10px"><span data-rm="road" class="'+(tabR==='road'?'on':'')+'">Roadmap</span><span data-rm="log" class="'+(tabR==='log'?'on':'')+'">What we’ve fixed</span></div>':'';
   var body=(!showLog||tabR==='road')?'<div class="card" style="margin-bottom:10px;padding:12px;border:1px solid #5a4a1c;background:#1f1a0e"><b style="display:block;font-size:14px;margin-bottom:4px;color:#FCD58A">Built for founders. You shape it.</b><small style="display:block;font-size:13px;line-height:1.45;color:var(--mu)">What would make your day easier? Tap any item, or add your own. If it helps you, it helps every founder.'+'</small></div>'+'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><p class="s" style="margin:0">What’s being built, in order.</p><button type="button" data-rmref="1" style="display:flex;align-items:center;gap:5px;min-height:40px;border:1px solid var(--ln,#333);background:transparent;color:inherit;border-radius:9px;padding:6px 12px;font:700 13px Inter,system-ui;cursor:pointer">&#8635; Refresh</button></div>'+'<div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;font-size:11px"><button type="button" data-rmnew="1" style="flex:1;min-height:42px;padding:9px;border:0;border-radius:10px;background:#F5A524;color:#111;font:800 13px Inter,system-ui;cursor:pointer">'+''+'+ Suggest something new</button></div>'+ROAD.map(function(r,i){var bt=r[2]==='Built',ip=r[2]==='In progress',sy=RSYN[r[0]]||'',op=!!RMO[r[0]],pr=rmPro();return '<div class="card" data-rmi="'+String(r[0]).replace(/"/g,'&quot;')+'" style="margin-bottom:8px;padding:12px;cursor:pointer"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b style="font-size:13.5px">'+(i+1)+'. '+r[0]+'</b><span style="background:'+(bt?'#14281C':ip?'#1a2433':'#2A2414')+';color:'+(bt?'#22C55E':ip?'#7cc4ff':'#FCD58A')+';border-radius:99px;padding:3px 9px;font-size:12px;font-weight:800;white-space:nowrap">'+(bt?'&#10003; Built':r[2])+'</span></div><div style="margin-top:4px;color:var(--mu);font-size:13px;line-height:1.4">'+r[1]+(sy?(op?' '+sy:'')+' <button type="button" data-rmmore="'+String(r[0]).replace(/"/g,'&quot;')+'" aria-expanded="'+op+'" style="display:inline-flex;align-items:center;min-height:40px;margin:-10px 0;padding:0 6px;border:0;background:transparent;color:#7cc4ff;font:700 13px Inter,system-ui;cursor:pointer;vertical-align:middle">'+(op?'Less':'More')+'</button>':'')+'</div>'+addRows(r[0])+'<button type="button" style="display:flex;align-items:center;gap:6px;min-height:40px;margin-top:4px;padding:0;border:0;background:transparent;font:700 13px Inter,system-ui;color:#F5A524;cursor:pointer">'+(pr?'&#127908;':'&#127908;')+' Tell us how you see it</button></div>'}).join('')
-   :'<p class="s" style="margin-bottom:8px">Problems and ideas from adjusters like you, and where each one stands.</p>'+LOG.map(function(x){return '<div class="card" style="margin-bottom:8px;padding:11px 12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:12.5px">'+hx(x.initials||'')+' · '+(x.type==='idea'?'Idea':'Problem')+'</b>'+st(x)+'</div><small style="display:block;margin-top:5px;font-size:12px;line-height:1.45">'+hx(x.text||'')+'</small></div>'}).join('');
+   :'<p class="s" style="margin-bottom:8px">Problems and ideas from adjusters like you, and where each one stands.</p>'+LOG.map(function(x){return '<div class="card" style="margin-bottom:8px;padding:11px 12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:12.5px">'+hx(x.initials||'')+' · '+(x.type==='idea'?'Idea':'Problem')+'</b>'+st(x)+'</div><small style="display:block;margin-top:5px;font-size:12px;line-height:1.45">'+hx(x.text||'')+'</small>'+wth(x)+'</div>'}).join('');
   return top('Roadmap')+'<div class="scr">'+seg+body+'</div>'};
- document.addEventListener('click',function(e){var t=e.target.closest('[data-rm]');if(!t)return;tabR=t.dataset.rm;render('roadmap')},true);
+ document.addEventListener('click',function(e){var t=e.target.closest('[data-rm]');if(!t)return;tabR=t.dataset.rm;render('roadmap');if(tabR==='log')loadWt(function(){if(tabR==='log'){wtPaint();wtSeen()}})},true);
  document.addEventListener('click',function(e){var t=e.target.closest('[data-rmmore]');if(t){e.preventDefault();e.stopPropagation();var k=t.dataset.rmmore;RMO[k]=!RMO[k];var sc=cur&&cur.querySelector('.scr');var y=sc?sc.scrollTop:0;render('roadmap');var s2=cur&&cur.querySelector('.scr');if(s2)s2.scrollTop=y;return}t=e.target.closest('[data-rmref]');if(t){t.innerHTML='&#8635; Checking...';loadRoad(function(){var sc=cur&&cur.querySelector('.scr');var y=sc?sc.scrollTop:0;render('roadmap');var s2=cur&&cur.querySelector('.scr');if(s2)s2.scrollTop=y;if(typeof toast==='function')toast('Roadmap is up to date','Built items show a green check.')});return}t=e.target.closest('[data-rmnew]');if(t){if(window.ctIdea){var ok=rmPro();window.ctIdea('A new idea');var ta=document.getElementById('wrt');if(ok&&ta)ta.value=''}return}t=e.target.closest('[data-rmi]');if(t&&window.ctIdea)window.ctIdea(t.dataset.rmi,(RMA[t.dataset.rmi]||{}).id)},true);
  var RM_HB='Aen5CtVL9L7U';function rmX(){if(RM_HB&&tog.xp&&typeof hbExplain==='function'){try{if(typeof hbResolve==='function')hbResolve(RM_HB);hbExplain(RM_HB)}catch(_){}}}
- var _go=go;go=function(n){if(n==='roadmap'){loadRoad(function(){if(LOG===null){loadLog(function(){_go(n)})}else{_go(n)}});return}_go(n)};
+ var _go=go;go=function(n){if(n==='roadmap'){loadRoad(function(){var on=function(){loadWt(function(){var k=wtNew();if(k&&LOG&&LOG.length)tabR='log';_go(n);if(tabR==='log')wtSeen()})};if(LOG===null){loadLog(on)}else{on()}});return}_go(n)};
 })();
 /* ===== SAMPLE rows in a new real account (Ezekiel Dec 9): alerts (Home "Right now", Activity, This week, What's working), Bookings and Claim folders.
    Only when the account's own list is empty and ctSample says samples are on. Every sample row is tagged; its buttons are toasts (ct-samples.js), nothing is saved or sent. ===== */
@@ -3028,5 +3049,268 @@ v.addEventListener('ended',function(){if(!done){done=true;d.classList.add('dim')
   apply();
 })();
 </script>
+<script>/* ct-founder-chat: "Ask Ezekiel" at the top of Front Desk, for who the server lets in. Route: /api/app/founder-thread (already live). */
+(function () {
+  'use strict';
+  if (/[?&]demo=/.test(location.search) || window.top !== window.self) return;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function when(iso) { try { return new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function cid() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  var css = document.createElement('style');
+  css.textContent = '.ctfc-x{box-sizing:border-box;width:100%;max-width:480px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#fff;color:#111;padding:12px;font:14px/1.4 Inter,system-ui}' +
+    
+    '.ctfc-x .ctfc-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:700}' +
+    '.ctfc-x .ctfc-l{flex:1;min-height:0;overflow:auto;margin:8px 0}.ctfc-x .ctfc-m{margin:0 0 8px;overflow-wrap:anywhere}.ctfc-x .ctfc-m small{display:block;color:#555;font-size:13px}' +
+    '.ctfc-x textarea{box-sizing:border-box;width:100%;height:64px;font:16px Inter,system-ui;padding:8px;border:1px solid #bbb;border-radius:10px;background:#fff;color:#111}' +
+    '.ctfc-b{height:34px;padding:0 14px;border-radius:10px;border:1px solid #888;background:#fff;color:#111;font:700 13px Inter,system-ui;cursor:pointer}' +
+    '.ctfc-x .ctfc-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:13px}';
+  document.head.appendChild(css);
+  function sheet(title, load, send) {
+    var x = document.createElement('div'); x.className = 'ctfc-x';
+    x.innerHTML = '<div class="ctfc-h"><button type="button" class="ctfc-b" data-fc="x">Back</button><span data-user>' + esc(title) + '</span></div>' +
+      '<div class="ctfc-l"></div><textarea maxlength="2000" aria-label="Your message" placeholder="Your message"></textarea><div class="ctfc-f"><span class="ctfc-s"></span><button type="button" class="ctfc-b" data-fc="s">Send</button></div>';
+    // a full screen of its own: the page behind is hidden, not covered, and comes back as it was
+    var hid = [].slice.call(document.body.children).filter(function (n) { return !/^(SCRIPT|STYLE|LINK)$/.test(n.nodeName); }).map(function (n) { var d = n.style.getPropertyValue('display'), p = n.style.getPropertyPriority('display'); n.style.setProperty('display', 'none', 'important'); return [n, d, p]; });
+    var sy = window.scrollY;
+    document.body.appendChild(x); window.scrollTo(0, 0);
+    function close() { x.remove(); hid.forEach(function (h) { if (h[1]) h[0].style.setProperty('display', h[1], h[2]); else h[0].style.removeProperty('display'); }); window.scrollTo(0, sy); }
+    var list = x.querySelector('.ctfc-l'), ta = x.querySelector('textarea'), st = x.querySelector('.ctfc-s'), busy = false, id = null;
+    function show(msgs) { list.innerHTML = (msgs || []).map(function (m) { return '<div class="ctfc-m" data-user><small>' + esc(m.name) + ' · ' + esc(when(m.at)) + '</small><span data-user>' + esc(m.text) + '</span></div>'; }).join(''); list.scrollTop = list.scrollHeight; }
+    function refresh() { return load().then(function (j) { if (j && j.ok) show(j.messages); else st.textContent = 'Could not load'; }, function () { st.textContent = 'Could not load'; }); }
+    x.addEventListener('click', function (e) {
+      var k = e.target.getAttribute && e.target.getAttribute('data-fc');
+      if (k === 'x') { close(); return; }
+      if (k !== 's' || busy) return;
+      var t = ta.value.trim(); if (!t) { st.textContent = 'Write it first'; return; }
+      busy = true; st.textContent = 'Sending…'; id = id || cid();
+      send(t, id).then(function (j) { busy = false; if (j && j.ok) { id = null; ta.value = ''; st.textContent = 'Sent'; return refresh(); } st.textContent = (j && j.error) || 'Not sent'; }, function () { busy = false; st.textContent = 'Not sent'; });
+    });
+    refresh();
+  }
+
+  var API = '/api/app/founder-thread', state = null, asked = 0;
+  function call(body) {
+    var o = { credentials: 'same-origin', headers: { 'Accept': 'application/json' } };
+    if (body) { o.method = 'POST'; o.headers['Content-Type'] = 'application/json'; o.headers['X-CT-App'] = '1'; o.body = JSON.stringify(body); }
+    return fetch(API, o).then(function (r) { return r.json(); });
+  }
+  function mount() {
+    var views = document.querySelectorAll('.view[data-v="messages"] .scr'), scr = views[views.length - 1];
+    if (!scr || scr.querySelector('[data-fco]')) return;
+    if (state !== true) {
+      if (state === null && Date.now() - asked > 15000) { asked = Date.now(); call().then(function (j) { state = !!(j && j.ok); mount(); }, function () {}); }
+      return;
+    }
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ctfc-b'; b.setAttribute('data-fco', '1'); b.textContent = 'Ask Ezekiel';
+    b.style.cssText = 'display:block;width:100%;margin:0 0 8px';
+    b.addEventListener('click', function () { sheet('Ezekiel', function () { return call(); }, function (t, id) { return call({ text: t, cid: id }); }); });
+    scr.insertBefore(b, scr.firstChild);
+  }
+  var queued = false;
+  new MutationObserver(function () { if (queued) return; queued = true; setTimeout(function () { queued = false; mount(); }, 120); }).observe(document.body, { childList: true, subtree: true });
+  mount();
+})();</script>
+<script>/* ct-claim-due: "Claim dates" at the top of Home. Route: GET /api/app/claim-timeline (already live, read only). Links open his own mail or phone; nothing is sent from here. */
+(function () {
+  'use strict';
+  if (/[?&]demo=/.test(location.search) || window.top !== window.self) return;
+  var items = null, asked = 0, all = false;
+  var LABEL = { desk_email: 'Email desk', call_task: 'Call desk', confirm_email: 'Confirm call' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function day(iso) { try { return new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
+  var css = document.createElement('style');
+  css.textContent = '.ctdu{margin:0 0 10px;border:1px solid var(--ln,#ccc);border-radius:14px;background:var(--cd,#fff);padding:8px 10px}.ctdu-h{font-size:14px;font-weight:700}' +
+    '.ctdu-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--ln,#ddd);margin-top:6px}.ctdu-t{flex:1;min-width:0;font-size:13px;line-height:1.3;overflow-wrap:anywhere}.ctdu-t small{display:block;font-size:13px;color:var(--mu,#666)}' +
+    '.ctdu-a{flex:none;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--ln,#888);color:inherit;background:none;font:700 13px Inter,system-ui;text-decoration:none;cursor:pointer}';
+  document.head.appendChild(css);
+  function row(x) {
+    return '<div class="ctdu-r"><span class="ctdu-t" data-user><b>' + esc(x.claim || 'Claim') + '</b><small>' + (x.due_now ? 'Due ' : 'Coming ') + esc(day(x.due)) + (x.to ? ' · ' + esc(x.to) : '') + '</small>' + (x.url ? '' : '<small>' + esc(x.missing) + '</small>') + '</span>' +
+      (x.url && /^(mailto|tel):/.test(x.url) ? '<a class="ctdu-a" href="' + esc(x.url) + '">' + LABEL[x.kind] + '</a>' : '') + '</div>';
+  }
+  function mount() {
+    var views = document.querySelectorAll('.view[data-v="home"] .scr'), scr = views[views.length - 1];
+    if (!scr) return;
+    if (Date.now() - asked > 60000) {
+      asked = Date.now();
+      fetch('/api/app/claim-timeline', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }).then(function (j) {
+        items = j && j.ok ? j.items.filter(function (x) { return LABEL[x.kind]; }) : null;
+        var old = document.querySelectorAll('[data-ctdu]'); for (var i = 0; i < old.length; i++) old[i].remove();
+        mount();
+      }, function () {});
+    }
+    if (!items || !items.length || scr.querySelector('[data-ctdu]')) return;
+    var b = document.createElement('div'); b.className = 'ctdu'; b.setAttribute('data-ctdu', '1');
+    function paint() {
+      var show = all ? items : items.slice(0, 3);
+      b.innerHTML = '<div class="ctdu-h">Claim dates</div>' + show.map(row).join('') + (items.length > 3 && !all ? '<div class="ctdu-r"><button type="button" class="ctdu-a" data-ctdu-more="1">' + (items.length - 3) + ' more</button></div>' : '');
+    }
+    b.addEventListener('click', function (e) { e.stopPropagation(); if (e.target.getAttribute('data-ctdu-more')) { all = true; paint(); } });
+    paint();
+    scr.insertBefore(b, scr.children[1] || null);
+  }
+  var queued = false;
+  new MutationObserver(function () { if (queued) return; queued = true; setTimeout(function () { queued = false; mount(); }, 120); }).observe(document.body, { childList: true, subtree: true });
+  mount();
+})();</script>
+<script>/* ct-briefing: "Brief me" on Home. Four answers from routes already live, read only: unread people, today's bookings, claim dates due, new alerts. Nothing is pushed or sent. */
+(function () {
+  'use strict';
+  if (/[?&]demo=/.test(location.search) || window.top !== window.self) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var css = document.createElement('style');
+  css.textContent = '.ctbr{box-sizing:border-box;width:100%;max-width:480px;margin:0 auto;height:100vh;height:100dvh;overflow:auto;background:#fff;color:#111;padding:12px;font:14px/1.35 Inter,system-ui}' +
+    '.ctbr-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}.ctbr-b{height:34px;padding:0 14px;border-radius:10px;border:1px solid #888;background:#fff;color:#111;font:700 13px Inter,system-ui;cursor:pointer}' +
+    '.ctbr-s{margin-top:12px;font-size:14px;font-weight:700}.ctbr-r{padding:5px 0;border-top:1px solid #ddd;font-size:13px;overflow-wrap:anywhere}';
+  document.head.appendChild(css);
+  function get(url) { return fetch(url, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }).then(function (j) { return j && j.ok ? j : null; }, function () { return null; }); }
+  var dayOf = function (t) { try { return new Date(t).toLocaleDateString('en-US', { timeZone: 'America/New_York' }); } catch (e) { return ''; } };
+  var timeOf = function (t) { try { return new Date(t).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
+  var PARTS = [
+    ['Waiting on you', '/api/app/messages', function (j) { return (j.threads || []).filter(function (t) { return t.unread; }).map(function (t) { return t.name + ': ' + (t.last || ''); }); }],
+    ['Visits today', '/api/app/bookings', function (j) { var today = dayOf(Date.now()); return (j.bookings || []).filter(function (b) { return dayOf(b.slot_at) === today && !/cancel/i.test(b.status || ''); }).map(function (b) { return timeOf(b.slot_at) + ' ' + (b.name || ''); }); }],
+    ['Claim dates due', '/api/app/claim-timeline', function (j) { var what = { desk_email: 'Email desk', call_task: 'Call desk', confirm_email: 'Confirm call' }; return (j.items || []).filter(function (x) { return x.due_now && what[x.kind]; }).map(function (x) { return what[x.kind] + ', ' + (x.claim || 'claim'); }); }],
+    ['New', '/api/app/alerts', function (j) { return (j.alerts || []).filter(function (a) { return !a.seen; }).map(function (a) { return a.text; }); }]
+  ];
+  function open() {
+    var x = document.createElement('div'); x.className = 'ctbr';
+    x.innerHTML = '<div class="ctbr-h"><button type="button" class="ctbr-b" data-br="x">Back</button><span>Your day</span></div>' +
+      PARTS.map(function (p, i) { return '<div class="ctbr-s">' + p[0] + '</div><div data-brp="' + i + '"><div class="ctbr-r">Loading…</div></div>'; }).join('');
+    var hid = [].slice.call(document.body.children).filter(function (n) { return !/^(SCRIPT|STYLE|LINK)$/.test(n.nodeName); }).map(function (n) { var d = n.style.getPropertyValue('display'), p = n.style.getPropertyPriority('display'); n.style.setProperty('display', 'none', 'important'); return [n, d, p]; });
+    var sy = window.scrollY; document.body.appendChild(x); window.scrollTo(0, 0);
+    x.addEventListener('click', function (e) {
+      if (!e.target.getAttribute || e.target.getAttribute('data-br') !== 'x') return;
+      x.remove(); hid.forEach(function (h) { if (h[1]) h[0].style.setProperty('display', h[1], h[2]); else h[0].style.removeProperty('display'); }); window.scrollTo(0, sy);
+    });
+    PARTS.forEach(function (p, i) {
+      get(p[1]).then(function (j) {
+        var list = null; try { list = j && p[2](j); } catch (e) { list = null; }
+        var rows = !list ? ['Could not load'] : !list.length ? ['Nothing'] : list.slice(0, 3).concat(list.length > 3 ? [(list.length - 3) + ' more'] : []);
+        x.querySelector('[data-brp="' + i + '"]').innerHTML = rows.map(function (t) { return '<div class="ctbr-r" data-user>' + esc(String(t).slice(0, 80)) + '</div>'; }).join('');
+      });
+    });
+  }
+  function mount() {
+    var views = document.querySelectorAll('.view[data-v="home"] .scr'), scr = views[views.length - 1];
+    if (!scr || scr.querySelector('[data-bro]')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ctbr-b'; b.setAttribute('data-bro', '1'); b.textContent = 'Brief me';
+    b.style.cssText = 'display:block;width:100%;margin:0 0 8px;background:transparent;color:inherit';
+    b.addEventListener('click', function (e) { e.stopPropagation(); open(); });
+    scr.insertBefore(b, scr.children[1] || null);
+  }
+  var queued = false;
+  new MutationObserver(function () { if (queued) return; queued = true; setTimeout(function () { queued = false; mount(); }, 120); }).observe(document.body, { childList: true, subtree: true });
+  mount();
+})();</script>
+<script>/* ct-team-voice: one voice note to every contractor on a claim. Route: POST /api/app/ctr-matrix/claims/<id>/voice (already live). Records only after a tap; sends only on Send. */
+(function () {
+  'use strict';
+  if (/[?&]demo=/.test(location.search) || window.top !== window.self) return;
+  var st = { claim: null, mode: 'idle', note: '', rec: null, blob: null };
+  var css = document.createElement('style');
+  css.textContent = '.cttv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.cttv button{height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--ln,#888);background:transparent;color:inherit;font:700 13px Inter,system-ui;cursor:pointer}.cttv small{font-size:13px;color:var(--mu,#666)}.cttv audio{width:100%;height:36px}';
+  document.head.appendChild(css);
+  function reset(note) { if (st.rec && st.rec.state !== 'inactive') { st.rec.onstop = null; st.rec.stop(); st.rec.stream.getTracks().forEach(function (t) { t.stop(); }); } if (st.url) URL.revokeObjectURL(st.url); st.rec = null; st.blob = null; st.url = null; st.mode = 'idle'; st.note = note || ''; }
+  function paint() {
+    var box = document.querySelector('#cbind [data-cttv]'); if (!box) return;
+    var b = function (k, t) { return '<button type="button" data-ctv="' + k + '">' + t + '</button>'; };
+    box.innerHTML = (st.mode === 'idle' ? b('rec', 'Voice note') : st.mode === 'rec' ? b('stop', 'Stop') + '<small>Recording</small>' : st.mode === 'busy' ? '<small>Sending…</small>' : '<audio controls src="' + st.url + '"></audio>' + b('send', 'Send') + b('drop', 'Discard')) + (st.note ? '<small></small>' : '');
+    if (st.note) box.lastChild.textContent = st.note;
+  }
+  function record() {
+    st.note = '';
+    if (!navigator.mediaDevices || !window.MediaRecorder) { st.note = 'This phone cannot record here'; return paint(); }
+    var claim = st.claim;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      if (st.claim !== claim || st.mode !== 'idle') { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+      var parts = [], r = new MediaRecorder(stream);
+      r.ondataavailable = function (e) { if (e.data && e.data.size) parts.push(e.data); };
+      r.onstop = function () { stream.getTracks().forEach(function (t) { t.stop(); }); st.blob = new Blob(parts, { type: r.mimeType || 'audio/webm' }); st.url = URL.createObjectURL(st.blob); st.mode = 'ready'; paint(); };
+      st.rec = r; st.mode = 'rec'; r.start(); paint();
+    }, function () { st.note = 'Allow the microphone, then tap again'; paint(); });
+  }
+  function send() {
+    var fd = new FormData(), claim = st.claim; fd.append('to', 'all'); fd.append('file', st.blob, 'voice-note.' + (/mp4/.test(st.blob.type) ? 'm4a' : 'webm'));
+    var blob = st.blob, url = st.url; st.mode = 'busy'; st.note = ''; paint();
+    function back(msg) { if (st.claim !== claim) return; st.mode = 'ready'; st.blob = blob; st.url = url; st.note = msg; paint(); }
+    fetch('/api/app/ctr-matrix/claims/' + claim + '/voice', { method: 'POST', credentials: 'same-origin', headers: { 'X-CT-App': '1' }, body: fd }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) return back((j && j.error) || 'Not sent');
+      if (st.claim !== claim) return; var n = Array.isArray(j.sent) ? j.sent.length : j.sent; reset('Sent to ' + n); paint();
+    }, function () { back('Not sent'); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#cbind [data-ctv]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+    var k = b.getAttribute('data-ctv');
+    if (k === 'rec') record(); else if (k === 'stop') st.rec.stop(); else if (k === 'send' && st.blob) send(); else if (k === 'drop') { reset(); paint(); }
+  }, true);
+  function mount() {
+    var block = document.querySelector('#cbind [data-cbk]'), a = document.querySelector('#cbind a[href^="/api/app/esther-plan/claim/"]');
+    var id = a && (/\/claim\/(cb_[a-f0-9]{12})$/.exec(a.getAttribute('href')) || [])[1];
+    if (!block || !id) { if (st.mode === 'rec' && !document.getElementById('cbind')) reset(); return; }
+    if (st.claim !== id) { reset(); st.claim = id; }
+    if (block.parentNode.querySelector('[data-cttv]')) return;
+    var box = document.createElement('div'); box.className = 'cttv'; box.setAttribute('data-cttv', '1');
+    block.parentNode.insertBefore(box, block.nextSibling); paint();
+  }
+  var queued = false;
+  new MutationObserver(function () { if (queued) return; queued = true; setTimeout(function () { queued = false; mount(); }, 120); }).observe(document.body, { childList: true, subtree: true });
+  mount();
+})();</script>
+<script>/* ct-scan-result: what the declarations scan read, in the claim folder. Routes: .../claim-binders/<id>/declarations/(scan-result|lines|confirm). Shows nothing while the scan is switched off. */
+(function () {
+  'use strict';
+  if (/[?&]demo=/.test(location.search) || window.top !== window.self) return;
+  var claim = null, data = null, asked = false, note = '', typed = {};
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var css = document.createElement('style');
+  css.textContent = '.ctsr{margin:8px 0;border:1px solid var(--ln,#ccc);border-radius:12px;padding:8px 10px}.ctsr-h{font-size:14px;font-weight:700}.ctsr-r{display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-top:1px solid var(--ln,#ddd);margin-top:6px;padding-top:6px;font-size:13px}' +
+    '.ctsr-t{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.ctsr-t small{display:block;font-size:13px;color:var(--mu,#666)}.ctsr input{flex:1 1 100%;box-sizing:border-box;height:32px;font:16px Inter,system-ui;padding:4px 8px;border:1px solid var(--ln,#888);border-radius:8px;background:transparent;color:inherit}' +
+    '.ctsr button{height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--ln,#888);background:transparent;color:inherit;font:700 13px Inter,system-ui;cursor:pointer}.ctsr-n{font-size:13px;margin-top:6px}.ctsr small{font-size:13px}';
+  document.head.appendChild(css);
+  var base = function () { return '/api/app/claim-binders/' + claim + '/declarations/'; };
+  function load() {
+    var id = claim;
+    fetch(base() + 'scan-result', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }).then(function (j) { if (claim !== id) return; data = j && j.ok && j.scanned && j.lines ? j : null; paint(); }, function () {});
+  }
+  function paint() {
+    var box = document.querySelector('#cbind [data-ctsr]'); if (!box) return;
+    box.hidden = !data; box.className = data ? 'ctsr' : ''; if (!data) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="ctsr-h">Declarations</div>' + data.lines.map(function (l) {
+      var open = l.read === 'Unreadable' && !l.filled;
+      return '<div class="ctsr-r"><span class="ctsr-t" data-user><small>' + esc(l.label) + '</small>' + (l.filled ? esc(l.text) : 'Unreadable') + '</span>' +
+        (open ? '<input data-ctsr-in="' + esc(l.key) + '" aria-label="' + esc(l.label) + '" placeholder="Type it" value="' + esc(typed[l.key] || '') + '">' : l.confirmed ? '<small>Confirmed</small>' : l.filled && l.read === 'Read' ? '<button type="button" data-ctsr-ok="' + esc(l.key) + '">Confirm</button>' : '') + '</div>';
+    }).join('') + (data.lines.some(function (l) { return l.read === 'Unreadable' && !l.filled; }) ? '<div class="ctsr-r"><button type="button" data-ctsr-save="1">Save</button></div>' : '') + (note ? '<div class="ctsr-n" data-user>' + esc(note) + '</div>' : '');
+  }
+  function post(what, body) {
+    var id = claim; note = '';
+    fetch(base() + what, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-CT-App': '1' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (claim !== id) return;
+      if (!j || !j.ok) { var e = j && j.errors ? Object.keys(j.errors).map(function (k) { return j.errors[k]; }).join(' ') : ''; note = e || (j && j.error) || 'Not saved'; return paint(); }
+      typed = {}; load();
+    }, function () { note = 'Not saved'; paint(); });
+  }
+  document.addEventListener('input', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-ctsr-in'); if (k) typed[k] = e.target.value; });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#cbind [data-ctsr] button'); if (!b || !data) return; e.preventDefault(); e.stopPropagation();
+    var k = b.getAttribute('data-ctsr-ok');
+    if (k) { var l = data.lines.filter(function (x) { return x.key === k; })[0], pl = {}; pl[k] = l.page_line; return post('confirm', { confirm: [k], scan_id: l.scan_id, page_lines: pl }); }
+    var lines = {}; Object.keys(typed).forEach(function (x) { if (typed[x].trim()) lines[x] = typed[x].trim(); });
+    if (!Object.keys(lines).length) { note = 'Type a line first'; return paint(); }
+    post('lines', { lines: lines });
+  }, true);
+  function mount() {
+    var a = document.querySelector('#cbind a[href^="/api/app/esther-plan/claim/"]');
+    var id = a && (/\/claim\/(cb_[a-f0-9]{12})$/.exec(a.getAttribute('href')) || [])[1];
+    if (!id) return;
+    if (claim !== id) { claim = id; data = null; note = ''; typed = {}; asked = false; }
+    var box = document.querySelector('#cbind [data-ctsr]');
+    if (box) return;
+    box = document.createElement('div'); box.setAttribute('data-ctsr', '1'); box.hidden = true; a.parentNode.appendChild(box);
+    if (!asked) { asked = true; load(); } else paint();
+  }
+  var queued = false;
+  new MutationObserver(function () { if (queued) return; queued = true; setTimeout(function () { queued = false; mount(); }, 120); }).observe(document.body, { childList: true, subtree: true });
+  mount();
+})();</script>
 </body></html>
 <!-- pillar-first -->

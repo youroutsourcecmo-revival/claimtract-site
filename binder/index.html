@@ -481,5 +481,31 @@ body,.app{background:#000;color:#F2F5F7;color-scheme:dark}
  bar('Pick a time with '+af,false,open);var tk=document.getElementById('talk');if(tk)tk.style.paddingBottom='64px';open();
 })();</script>
 <script src="/assets/ct-binderhome.js?v=1" defer></script>
+<script>/* ct-binder-save: a small "save to your home screen" card on a real claim folder, on phones, in the browser. Waits for Esther's card to close. */
+(function () {
+  var q = new URLSearchParams(location.search), ua = navigator.userAgent || '';
+  if (window.top !== window || !q.get('c') || !q.get('k')) return;
+  var ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua), key = 'ctBinderSave:' + q.get('c');
+  if (!ios && !android) return;
+  if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) return;
+  try { if (localStorage.getItem(key) || sessionStorage.getItem(key)) return; } catch (e) {}
+  var n = 0, t = setInterval(function () {
+    var nm = document.getElementById('nm');
+    if (++n > 300 || document.querySelector('#talk .err')) return clearInterval(t);
+    if (n < 4 || !nm || nm.textContent === 'Your adjuster' || document.getElementById('hoe')) return;
+    clearInterval(t);
+    var box = document.createElement('div'); box.id = 'ctbs';
+    box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(120px + env(safe-area-inset-bottom));z-index:60;max-width:480px;margin:0 auto;background:#fff;color:#111;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.4);padding:10px 12px;font:14px/1.35 system-ui';
+    var b = 'height:34px;padding:0 14px;border-radius:10px;border:1px solid #888;background:#fff;color:#111;font:700 13px system-ui;cursor:pointer';
+    box.innerHTML = '<b style="font-size:14px">Save your folder</b><div style="margin:4px 0 8px;font-size:13px">' + (ios ? 'Share, Add to Home' : 'Menu, Add to Home') + '</div>' +
+      '<div style="display:flex;justify-content:space-between;gap:8px"><button type="button" data-s="x" style="' + b + '">Close</button><button type="button" data-s="done" style="' + b + '">Saved</button></div>';
+    box.addEventListener('click', function (e) {
+      var a = e.target.getAttribute && e.target.getAttribute('data-s'); if (!a) return;
+      try { (a === 'done' ? localStorage : sessionStorage).setItem(key, '1'); } catch (x) {}
+      box.remove();
+    });
+    document.body.appendChild(box);
+  }, 2000);
+})();</script>
 </body>
 </html>
