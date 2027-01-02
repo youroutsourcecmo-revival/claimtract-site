@@ -216,3 +216,4 @@ body.home #ez.mini.talk{height:84svh;width:52svh;right:3vw;bottom:12px}
 
 .sec .vis.tallpic{max-width:100%}.tallpic img{display:block;width:auto;height:auto;max-width:100%;border-radius:18px}
 @media(min-width:820px){.sec:has(.tallpic){padding-top:16px;padding-bottom:16px;align-items:center}.tallpic img{max-height:calc(100svh - 110px)}}
+@media(min-width:820px){.sec.flip .tallpic{max-width:100%}}
