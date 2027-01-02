@@ -86,6 +86,30 @@ if(FND){PER.sophia.hello='Hi, it’s Sophia. What should we write for ClaimTract
 var ORDER=(function(){var o=window.ctOfficePeople;o=Array.isArray(o)?o.filter(function(k){return PER[k]}):[];return o.length?o:['esther','sophia','alex']})(),WHO=ORDER[0],FACE=PER[WHO].face,RN={};
 function NM(){return PER[WHO].n}
 
+/* Jan 2 (Ezekiel): keyword routing in Alex's office on his dashboard. Plain logic, no model guess: a short message that is just a keyword
+   (after filler like "open", "show me", "take me to") opens that place, and Alex says where she took him. Anything longer or unknown goes to
+   Alex as usual. Live numbers beside each keyword come next. List: notes/dashboard-keyword-list-dec30.md */
+var KWR=[
+ ['north star','northstar','Opening the North Star.'],['vision','northstar','Opening the North Star.'],
+ ['roadmap','roadmap','Opening the Roadmap.'],['plan','roadmap','Opening the Roadmap.'],
+ ['power dialer','calls','Opening Calls. The power dialer is inside it.'],['dialer','calls','Opening Calls. The dialer is inside it.'],['keypad','calls','Opening Calls. The keypad is inside the dialer.'],
+ ['missed calls','calls','Opening Calls.'],['calls','calls','Opening Calls.'],
+ ['refunds','money','Opening Money. The refund panel is inside it.'],['refund','money','Opening Money. The refund panel is inside it.'],
+ ['revenue','money','Opening Money.'],['money','money','Opening Money.'],['income','money','Opening Money.'],['payments','money','Opening Money.'],['subscriptions','money','Opening Money.'],['stripe','money','Opening Money.'],
+ ['briefing','today','Opening Today.'],['today','today','Opening Today.'],['home','today','Opening Today.'],
+ ['email','email','Opening Email.'],['emails','email','Opening Email.'],['replies','email','Opening Email.'],['inbox','email','Opening Email.'],['sent','email','Opening Email.'],
+ ['people','cust','Opening People.'],['contacts','cust','Opening People.'],
+ ['settings','sys','Opening System.'],['systems','sys','Opening System.'],['system','sys','Opening System.'],
+ ['wrench','today','Opening Today. The wrench reports are on it.'],['bugs','today','Opening Today. The wrench reports are on it.'],['errors','today','Opening Today. The wrench reports are on it.'],
+ ['alerts','today','Opening Today. Your phone alert settings are on it.'],['notifications','today','Opening Today. Your phone alert settings are on it.'],
+ ['partners','today','Opening Today. The partner finder is on it.'],['roofer','today','Opening Today. The partner finder is on it.']
+];
+function kwRoute(t){
+ var x=String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\b(please|alex|hey|hi|can you|could you|will you|open|show me|show|take me to|go to|pull up|bring up|get me|the|my|a|screen|page|tab|panel|to)\b/g,' ').replace(/\s+/g,' ').trim();
+ if(!x||x.split(' ').length>3)return null;
+ for(var i=0;i<KWR.length;i++)if(KWR[i][0]===x)return {go:KWR[i][1],say:KWR[i][2]};
+ return null}
+
 var css=document.createElement('style');css.id='ctsc-css';css.textContent=
 '.ctsc{position:relative;isolation:isolate;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#0B0F14;color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}'+
 '.ctsc *{box-sizing:border-box}'+
@@ -388,6 +412,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
   function end(){done=true;clearTimeout(t);busy=false;sendB.disabled=false;typing(false)}
   function back(msg){if(o.kind==='keys'&&meEl){meEl.remove();cur.msgs.pop();saveTh(smp,cur);openKeys(text);sys(msg+' Your message is back in the box; send it again in a moment.');return}
    pend={text:text,o:{kind:o.kind}};sys(msg,['Send again','data-ctscagain'])}
+  if(FND&&k==='alex'&&typeof window.ctFounderGo==='function'){var kr=kwRoute(text);if(kr){end();her(kr.say);setTimeout(function(){try{if(window.ctFounderGo(kr.go))leave(root)}catch(e){}},900);return}}
   if(k==='alex'&&!FND){if(!window.ctFounderSend){end();return back('Not sent.')}
    window.ctFounderSend(text).then(function(s){if(done)return;end();
     if(s==='sent'){her(ALN++?'Sent. Ezekiel gets that too.':'Got it. That went to Ezekiel.');sys('Sent to Ezekiel');return}
