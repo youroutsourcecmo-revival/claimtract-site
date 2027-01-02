@@ -212,3 +212,6 @@ body.home #ez.mini.talk{height:84svh;width:52svh;right:3vw;bottom:12px}
 
 /* phones: avatar never sits on the words */
 @media(max-width:700px){body.home #ez{height:30svh;width:18.5svh;bottom:4px}body.home .panel .txt{padding-bottom:31svh}body.home #ez.mini{height:88px;width:54px;right:0;bottom:4px}body.home #ez.mini .em{width:24px;height:24px;margin-left:-12px}body.home #ez.mini.talk{height:42svh;width:26svh;right:-2vh;bottom:68px}}
+
+.howpic{grid-column:1/-1;width:100%;max-width:1180px;justify-self:center}.howpic .wide{display:block;width:100%;height:auto;border-radius:18px}.howpic figure{display:none}
+@media(max-width:700px){.howpic .wide{display:none}.howpic figure{display:block;margin:0 0 18px}.howpic figure img{display:block;width:100%;height:auto;border-radius:16px}.howpic figcaption{font-weight:800;font-size:18px;line-height:1.3;margin-top:8px;text-align:center}}
