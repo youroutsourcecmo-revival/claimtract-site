@@ -233,3 +233,4 @@ body.home #ez.mini.talk{height:84svh;width:52svh;right:3vw;bottom:12px}
 .tp-k.hit{background:#8fb8ee;transform:scale(1.25) translateY(-1cqw)}
 .tp-scr.res .tp-kb{display:none}.tp-scr.res .tp-list{display:block}.tp-scr.res .tp-tabs{visibility:visible}.tp-scr.res .tp-box em{display:none}
 .tp-scr.r1 .r1,.tp-scr.r2 .r2,.tp-scr.r3 .r3,.tp-scr.r4 .r4,.tp-scr.r5 .r5{opacity:1;transform:none}
+.blank{min-height:70svh}.blank .slot{display:flex;align-items:center;justify-content:center;width:100%;min-height:52svh;border:2px dashed #c9ccd3;border-radius:18px;color:#a4a8b0;font-size:16px}.blank h2,.blank p{color:#a4a8b0}
