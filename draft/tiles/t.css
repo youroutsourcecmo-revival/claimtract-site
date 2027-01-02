@@ -200,3 +200,12 @@ body.home #ez{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 
 .ed{outline:2px dashed rgba(10,111,224,.45);outline-offset:4px;cursor:text}.ed:focus{outline:3px solid #0a6fe0;background:#fffbe8}
 .edbar{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:12px;align-items:center;background:#111;color:#fff;border-radius:14px;padding:8px 8px 8px 14px;font-size:14px}.edbar button{min-height:40px;border:0;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}
+
+body.home #ez{transition:height .35s,width .35s,right .35s,bottom .35s}
+body.home #ez.mini{height:170px;width:104px;right:6px;bottom:6px}
+body.home #ez.mini .em{width:28px;height:28px;margin-left:-14px}
+@media(max-width:700px){body.home #ez.mini{height:124px;width:76px;right:2px}}
+
+/* full size while he talks, then back to the corner */
+body.home #ez.mini.talk{height:84svh;width:52svh;right:3vw;bottom:12px}
+@media(max-width:700px){body.home #ez.mini.talk{height:42svh;width:26svh;right:-2vh;bottom:68px}}

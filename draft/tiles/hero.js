@@ -16,7 +16,7 @@ var talking=false;window.ctEz={done:false,talking:function(){return talking},pau
 function toggle(){if(talking&&v.paused&&!v.ended){var pr=v.play();pr&&pr.catch&&pr.catch(function(){});return}if(!talking){talking=true;ez.classList.add("talk");v.src=SRC.intro;v.loop=false;v.muted=false;var p=v.play();p&&p.catch&&p.catch(function(){v.muted=true;v.play()})}else{talking=false;ez.classList.remove("talk");v.muted=true;v.loop=true;v.src=SRC.loop;v.play()}}
 v.addEventListener("ended",function(){if(talking){window.ctEz.done=true;toggle()}});
 ez.addEventListener("click",toggle);ez.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
-/* he stays with the opening screen and steps aside for the tiles; keeps playing if he is talking */
+/* large on the opening screen; shrinks into the lower right corner and keeps moving */
 var h=document.querySelector(".panel .txt");
-if(h&&"IntersectionObserver" in window)new IntersectionObserver(function(e){ez.classList.toggle("away",!e[0].isIntersecting&&!talking)},{threshold:.25}).observe(h);
+if(h&&"IntersectionObserver" in window)new IntersectionObserver(function(e){ez.classList.toggle("mini",!e[0].isIntersecting)},{threshold:.25}).observe(h);
 })();
