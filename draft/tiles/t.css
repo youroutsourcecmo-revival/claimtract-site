@@ -184,3 +184,16 @@ body.home #ez{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 
 
 .addsup{margin:18px 0 22px;width:min(1180px,calc(100vw - 72px));position:relative;left:50%;transform:translateX(-50%)}.addsup img{display:block;width:100%;height:auto;border-radius:18px}.addsup-m{display:none;text-align:left;margin:16px 0 20px}.addsup-m .am-h{font-weight:800;font-size:20px;line-height:1.25;margin:0 0 12px}.addsup-m ol{list-style:none;margin:0;padding:0}.addsup-m li{border:1px solid #d9dee3;border-left:5px solid #0f766e;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35}.addsup-m i{font-style:normal;color:#0f766e;font-weight:700}.addsup-m .now{background:#0f766e;color:#fff}.addsup-m .am-f{font-size:14px;margin:12px 0 0}@media(max-width:760px){.addsup{display:none}.addsup-m{display:block}}
+
+/* hero: words on the left, Ezekiel large on the right (Jan 2 2027) */
+.home .panel{text-align:left}
+.home .panel .txt{margin:0;max-width:900px}
+.home .panel .row{justify-content:flex-start}
+.home .panel .lede{font-size:clamp(20px,5vw,30px);line-height:1.3;font-weight:750;color:var(--ink);margin-top:18px}
+@media(min-width:900px){
+ .home .panel{display:flex;flex-direction:column;justify-content:center;padding:40px 6% 40px}
+ .home .panel .txt{max-width:calc(100% - 44svh);align-self:flex-start}
+ .home .panel h1{font-size:clamp(44px,5.4vw,80px)}
+ body.home #ez{height:84svh;width:52svh;right:3vw;bottom:12px}
+}
+@media(max-width:700px){body.home #ez{height:42svh;width:26svh}body.home .panel .txt{padding-bottom:38svh}}
