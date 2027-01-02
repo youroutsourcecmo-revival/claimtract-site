@@ -209,3 +209,6 @@ body.home #ez.mini .em{width:28px;height:28px;margin-left:-14px}
 /* full size while he talks, then back to the corner */
 body.home #ez.mini.talk{height:84svh;width:52svh;right:3vw;bottom:12px}
 @media(max-width:700px){body.home #ez.mini.talk{height:42svh;width:26svh;right:-2vh;bottom:68px}}
+
+/* phones: avatar never sits on the words */
+@media(max-width:700px){body.home #ez{height:30svh;width:18.5svh;bottom:4px}body.home .panel .txt{padding-bottom:31svh}body.home #ez.mini{height:88px;width:54px;right:0;bottom:4px}body.home #ez.mini .em{width:24px;height:24px;margin-left:-12px}body.home #ez.mini.talk{height:42svh;width:26svh;right:-2vh;bottom:68px}}
