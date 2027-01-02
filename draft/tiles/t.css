@@ -179,3 +179,5 @@ h2.cl{color:var(--blue)}
 @media(max-width:700px){#ez{height:34svh;width:21svh}body.home .panel .txt{padding-bottom:30svh}}
 .steps.row{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;width:auto}.steps.row .btn{width:auto;padding-left:14px;padding-right:14px;font-size:14px}
 body.home #ez{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.txt p a,.faq p a{color:#0A6CD6;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.six{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
