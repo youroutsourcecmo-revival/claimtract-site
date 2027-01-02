@@ -181,3 +181,5 @@ h2.cl{color:var(--blue)}
 body.home #ez{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 .txt p a,.faq p a{color:#0A6CD6;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .six{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+.stack{margin:18px 0 22px;text-align:left;display:inline-block}.stack .sr{display:flex;align-items:center;gap:6px;margin:6px 0}.stack span{width:62px;font-size:13px;font-weight:600}.stack i{width:34px;height:24px;border-radius:6px;background:#c9ced3}.stack i.new{background:#0f766e}.stack em{display:block;margin:8px 0 0 68px;font-size:13px;opacity:.7}
