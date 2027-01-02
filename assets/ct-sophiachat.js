@@ -167,6 +167,17 @@ var css=document.createElement('style');css.id='ctsc-css';css.textContent=
 '.ctsc-ov{position:absolute;inset:0;z-index:160;display:flex;flex-direction:column;background:#0B0F14}'+'.ctsc-bg{transition:opacity .45s ease}.ctsc-bg.fade{opacity:0}.ctsc-m{padding-top:108px;-webkit-mask-image:linear-gradient(transparent 90px,#000 122px);mask-image:linear-gradient(transparent 90px,#000 122px)}.ctsc-d[hidden]{display:none!important}.ctsc-f .snd{background:var(--acc,#F5A524)}.ctsc-d.on,.ctsc-d.on b{color:var(--acc,#F5A524)}.ctsc{overscroll-behavior-x:none}.ctsw-top{position:absolute;z-index:7;left:50%;transform:translateX(-50%);top:max(32px,calc(env(safe-area-inset-top,0px) + 6px));display:flex;flex-direction:column;align-items:center;gap:4px;max-width:calc(100% - 104px);pointer-events:none}.ctsw-role{display:flex;align-items:center;gap:7px;max-width:100%;height:38px;padding:0 13px 0 4px;border-radius:19px;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);box-shadow:0 2px 10px rgba(0,0,0,.3);color:#fff;font:600 13px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.6)}.ctsw-role img{width:30px;height:30px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid var(--acc,#F5A524)}.ctsw-role b{flex:none;font-weight:800}.ctsw-role span{min-width:0;overflow:hidden;text-overflow:ellipsis;opacity:.88}.ctsc[data-who=alex] .ctsw-role{background:rgba(30,64,175,.62);border-color:rgba(147,197,253,.6)}.ctsw-role.pop{animation:ctswpop .35s ease-out}@keyframes ctswpop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}.ctsw-dots{display:flex;pointer-events:auto}.ctsw-dots[hidden]{display:none}.ctsw-dot{width:26px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}.ctsw-dot i{display:block;width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.5);box-shadow:0 1px 3px rgba(0,0,0,.55);transition:width .25s,background .25s}.ctsw-dot.on i{width:18px;background:var(--acc,#F5A524)}.ctsw-hint{font:600 11.5px/1.2 Inter,system-ui,sans-serif;color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.7);transition:opacity .6s;white-space:nowrap}.ctsw-hint.gone{opacity:0}.ctsc-m{transition:transform .22s ease-out}.ctsc-m.swd{transition:none}@media (prefers-reduced-motion:reduce){.ctsc-bg{transition:none}.ctsw-role.pop{animation:none}.ctsc-m{transition:none}}';
 document.head.appendChild(css);
 
+/* Jan 2 (Ezekiel): while the message window is open in any office, toasts step out of the way (hidden, never closed; a talking toast keeps talking)
+   and a medium scrim fades in over the backdrop so the agent still moves but the glass bubbles read easily. Toasts in the office also sit at the top, never over the dock. */
+(function(){var c2=document.createElement('style');c2.id='ctsc-scrim';c2.textContent=
+'.ctsc-bg:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(6,10,16,.40);opacity:0;transition:opacity .3s ease}'+
+'.ctsc-typing .ctsc-bg:before{opacity:1}'+
+'.ctsc-typing .ctsc-r.her .ctsc-b{background:linear-gradient(rgba(255,255,255,.20),rgba(255,255,255,.09)),rgba(12,16,22,.42);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}'+
+'.ctsc-typing .ctsc-ex{opacity:0;visibility:hidden;pointer-events:none}'+
+'body:has(.ctsc-typing) .ctfz,body:has(.ctsc-typing) .cetst,body:has(.ctsc-typing) #toast,body:has(.ctsc-typing) .toast,body:has(.ctsc-typing) .mppop{opacity:0!important;visibility:hidden!important;pointer-events:none!important}'+
+'body:has([data-ctsc]) .cetst{bottom:auto!important;top:74px!important}';
+document.head.appendChild(c2)})();
+
 var SV=function(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'};
 var I={
  back:SV('<path d="M15 5l-7 7 7 7"/>'),
@@ -391,6 +402,7 @@ function init(root){if(root.__ctsc)return;root.__ctsc=1;vbind(root);
 
  /* ---- KEYBOARD ---- */
  function grow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,64)+'px'}
+ function typ(){try{root.classList.toggle('ctsc-typing',!form.hidden)}catch(e){}}typ();try{new MutationObserver(typ).observe(form,{attributes:true,attributeFilter:['hidden']})}catch(e){}
  function openKeys(text){stopSpeak();if(hv)hvCancel(true);form.hidden=false;dockOn('keys');if(text!=null){ta.value=text;}grow();try{ta.focus();var n=ta.value.length;ta.setSelectionRange(n,n)}catch(_){}scrollEnd()}
  function closeKeys(){form.hidden=true;try{ta.blur()}catch(_){}dockOn(null)}
  ta.addEventListener('input',grow);
